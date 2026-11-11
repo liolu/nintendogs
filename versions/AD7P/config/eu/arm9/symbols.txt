@@ -6006,7 +6006,6 @@ data_021305f5 kind:data(any) addr:0x021305f5
 data_021305f6 kind:data(any) addr:0x021305f6
 data_021305f7 kind:data(any) addr:0x021305f7
 data_021305f8 kind:data(any) addr:0x021305f8
-data_021305f9 kind:data(any) addr:0x021305f9
 data_021306b4 kind:data(any) addr:0x021306b4
 data_021306c0 kind:data(any) addr:0x021306c0
 data_021306cc kind:data(any) addr:0x021306cc
@@ -6471,9 +6470,7 @@ data_02133787 kind:data(any) addr:0x02133787
 data_0213378e kind:data(any) addr:0x0213378e
 data_0213378f kind:data(any) addr:0x0213378f
 data_02133790 kind:data(any) addr:0x02133790
-data_02133797 kind:data(any) addr:0x02133797
 data_02133798 kind:data(any) addr:0x02133798
-data_02133799 kind:data(any) addr:0x02133799
 data_021337c4 kind:data(any) addr:0x021337c4
 data_021337d0 kind:data(any) addr:0x021337d0
 data_02133828 kind:data(any) addr:0x02133828
@@ -6550,7 +6547,6 @@ data_02133e0c kind:data(any) addr:0x02133e0c
 data_0213680c kind:data(any) addr:0x0213680c
 data_02136834 kind:data(any) addr:0x02136834
 data_0213687c kind:data(any) addr:0x0213687c
-data_0213687d kind:data(any) addr:0x0213687d
 data_02136f94 kind:data(any) addr:0x02136f94
 data_02136f9c kind:data(any) addr:0x02136f9c
 data_02136fa4 kind:data(any) addr:0x02136fa4
@@ -6585,12 +6581,10 @@ data_021371e8 kind:data(any) addr:0x021371e8
 data_02137204 kind:data(any) addr:0x02137204
 data_02137254 kind:data(any) addr:0x02137254
 data_021372e4 kind:data(any) addr:0x021372e4
-data_021372fa kind:data(any) addr:0x021372fa
 data_02137394 kind:data(any) addr:0x02137394
 data_021374b4 kind:data(any) addr:0x021374b4
 data_021374b6 kind:data(any) addr:0x021374b6
 data_021374b8 kind:data(any) addr:0x021374b8
-data_021374ba kind:data(any) addr:0x021374ba
 data_021376a4 kind:data(any) addr:0x021376a4
 data_02137a14 kind:data(any) addr:0x02137a14
 data_02137f04 kind:data(any) addr:0x02137f04
@@ -6757,15 +6751,10 @@ data_0213bf3c kind:data(any) addr:0x0213bf3c
 data_0213bf58 kind:data(any) addr:0x0213bf58
 data_0213bf74 kind:data(any) addr:0x0213bf74
 data_0213bf90 kind:data(any) addr:0x0213bf90
-data_0213bf92 kind:data(any) addr:0x0213bf92
-data_0213bf93 kind:data(any) addr:0x0213bf93
 data_0213bfb0 kind:data(any) addr:0x0213bfb0
 data_0213bfd4 kind:data(any) addr:0x0213bfd4
 data_0213c010 kind:data(any) addr:0x0213c010
 data_0213c04c kind:data(any) addr:0x0213c04c
-data_0213c05e kind:data(any) addr:0x0213c05e
-data_0213c067 kind:data(any) addr:0x0213c067
-data_0213c082 kind:data(any) addr:0x0213c082
 data_0213c08c kind:data(any) addr:0x0213c08c
 data_0213c0e8 kind:data(any) addr:0x0213c0e8
 data_0213c14c kind:data(any) addr:0x0213c14c
@@ -6798,8 +6787,6 @@ data_0213ccb4 kind:data(any) addr:0x0213ccb4
 data_0213ccb8 kind:data(any) addr:0x0213ccb8
 data_0213ccbc kind:data(any) addr:0x0213ccbc
 data_0213d620 kind:data(any) addr:0x0213d620
-data_0213d626 kind:data(any) addr:0x0213d626
-data_0213d627 kind:data(any) addr:0x0213d627
 data_0213e940 kind:data(any) addr:0x0213e940
 data_0213e94c kind:data(any) addr:0x0213e94c
 data_0213ea30 kind:data(any) addr:0x0213ea30
@@ -10549,9 +10536,7 @@ data_0214fde4 kind:bss addr:0x0214fde4
 data_0214fe70 kind:bss addr:0x0214fe70
 data_0214fe98 kind:bss addr:0x0214fe98
 data_0214ff98 kind:bss addr:0x0214ff98
-data_02150001 kind:bss addr:0x02150001
 data_02150098 kind:bss addr:0x02150098
-data_021500a3 kind:bss addr:0x021500a3
 data_02150198 kind:bss addr:0x02150198
 data_021501b4 kind:bss addr:0x021501b4
 data_021501b8 kind:bss addr:0x021501b8
@@ -10567,7 +10552,6 @@ data_02150260 kind:bss addr:0x02150260
 data_02150c60 kind:bss addr:0x02150c60
 data_02150c80 kind:bss addr:0x02150c80
 data_02150cc0 kind:bss addr:0x02150cc0
-data_02150fdd kind:bss addr:0x02150fdd
 data_021512e0 kind:bss addr:0x021512e0
 data_02151300 kind:bss addr:0x02151300
 data_02151520 kind:bss addr:0x02151520
@@ -10914,7 +10898,6 @@ data_0215b114 kind:bss addr:0x0215b114
 data_0215b118 kind:bss addr:0x0215b118
 data_0215b11c kind:bss addr:0x0215b11c
 data_0215b138 kind:bss addr:0x0215b138
-data_0215b13e kind:bss addr:0x0215b13e
 data_0215b528 kind:bss addr:0x0215b528
 data_0215b52c kind:bss addr:0x0215b52c
 data_0215b530 kind:bss addr:0x0215b530
