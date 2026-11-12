@@ -1,0 +1,3 @@
+#include "m2c.h"
+
+void func_0211cfe0(void) {}

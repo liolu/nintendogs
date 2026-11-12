@@ -26,3 +26,19 @@ src/data/ov014_data_0215a820.c:
 src/data/ov014_data_0215a838.c:
     complete
     .data       start:0x0215a838 end:0x0215a840
+
+src/auto/func_ov014_0215a0a0.c:
+    complete
+    .text       start:0x0215a0a0 end:0x0215a170
+
+src/auto/func_ov014_0215a170.c:
+    complete
+    .text       start:0x0215a170 end:0x0215a1b8
+
+src/auto/func_ov014_0215a71c.c:
+    complete
+    .text       start:0x0215a71c end:0x0215a7ec
+
+src/auto/func_ov014_0215a7ec.c:
+    complete
+    .text       start:0x0215a7ec end:0x0215a7f0

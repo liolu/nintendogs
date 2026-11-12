@@ -58,3 +58,11 @@ src/data/ov002_data_0215a8b8.c:
 src/data/ov002_data_0215a8d8.c:
     complete
     .data       start:0x0215a8d8 end:0x0215a8e0
+
+src/auto/func_ov002_0215a4d4.c:
+    complete
+    .text       start:0x0215a4d4 end:0x0215a5ac
+
+src/auto/func_ov002_0215a0a0.c:
+    complete
+    .text       start:0x0215a0a0 end:0x0215a0f4

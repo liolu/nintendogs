@@ -1,0 +1,3 @@
+#include "m2c.h"
+
+void func_020f2480(void) {}
