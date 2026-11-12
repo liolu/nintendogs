@@ -2,3 +2,15 @@
     .ctor       start:0x0215871c end:0x0215871c kind:rodata align:4
     .data       start:0x02158720 end:0x02158740 kind:data align:32
     .bss        start:0x02158740 end:0x02158760 kind:bss align:32
+
+src/data/ov012_bss_02158740.c:
+    complete
+    .bss        start:0x02158740 end:0x02158758
+
+src/data/ov012_bss_02158758.c:
+    complete
+    .bss        start:0x02158758 end:0x02158760
+
+src/data/ov012_data_02158720.c:
+    complete
+    .data       start:0x02158720 end:0x02158740

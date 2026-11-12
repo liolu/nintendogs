@@ -1,0 +1,16 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+extern u8 func_0207b7b8[];
+extern u8 func_0207b7dc[];
+extern u8 func_0207b81c[];
+extern u8 func_0207b8cc[];
+extern u8 func_0207b9a4[];
+extern u8 func_0207ba04[];
+extern u8 func_0207ba8c[];
+extern u8 func_0207bb78[];
+
+u32 data_0213b370[8] = {
+    (u32)&func_0207bb78, (u32)&func_0207ba8c, (u32)&func_0207ba04, (u32)&func_0207b9a4,
+    (u32)&func_0207b8cc, (u32)&func_0207b81c, (u32)&func_0207b7dc, (u32)&func_0207b7b8
+};

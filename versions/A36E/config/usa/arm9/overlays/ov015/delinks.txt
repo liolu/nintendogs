@@ -3,3 +3,39 @@
     .ctor       start:0x02158a78 end:0x02158a78 kind:rodata align:4
     .data       start:0x02158a80 end:0x02158ac0 kind:data align:32
     .bss        start:0x02158ac0 end:0x02158b00 kind:bss align:32
+
+src/data/ov015_bss_02158ac0.c:
+    complete
+    .bss        start:0x02158ac0 end:0x02158ac4
+
+src/data/ov015_bss_02158ac4.c:
+    complete
+    .bss        start:0x02158ac4 end:0x02158ac8
+
+src/data/ov015_bss_02158ac8.c:
+    complete
+    .bss        start:0x02158ac8 end:0x02158acc
+
+src/data/ov015_bss_02158acc.c:
+    complete
+    .bss        start:0x02158acc end:0x02158adc
+
+src/data/ov015_bss_02158adc.c:
+    complete
+    .bss        start:0x02158adc end:0x02158b00
+
+src/data/ov015_data_02158a80.c:
+    complete
+    .data       start:0x02158a80 end:0x02158a88
+
+src/data/ov015_data_02158a88.c:
+    complete
+    .data       start:0x02158a88 end:0x02158a9c
+
+src/data/ov015_data_02158a9c.c:
+    complete
+    .data       start:0x02158a9c end:0x02158ac0
+
+src/data/ov015_rodata_02158a68.c:
+    complete
+    .rodata     start:0x02158a68 end:0x02158a78

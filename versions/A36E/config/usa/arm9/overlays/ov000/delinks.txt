@@ -1,3 +1,7 @@
     .text       start:0x02157fe0 end:0x02158548 kind:code align:32
     .ctor       start:0x02158548 end:0x02158548 kind:rodata align:4
     .bss        start:0x02158560 end:0x02158580 kind:bss align:32
+
+src/data/ov000_bss_02158560.c:
+    complete
+    .bss        start:0x02158560 end:0x02158580
