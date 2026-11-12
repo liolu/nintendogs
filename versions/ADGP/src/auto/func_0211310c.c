@@ -1,0 +1,16 @@
+/* compiler: 1.2/sp2p3 */
+#include "engine.h"
+#include "m2c.h"
+
+void func_0207cfb8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+
+extern void *data_0215bca8;
+
+void func_0211310c(s32 arg0) {
+    if (!(M2C_FIELD(data_0215bca8, s32 *, 0x4870) & 0x40000000)) {
+        return;
+    }
+    func_0207cfb8(0x13, M2C_FIELD(data_0215bca8, s32 *, 0x4840), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x1C));
+    func_0207cfb8(0xE, 0x1C0, M2C_FIELD(arg0, s32 *, 0x10), 0x40);
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+}

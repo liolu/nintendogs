@@ -1,0 +1,14 @@
+/* func_020bd8d4 from projets/nintendogs-dachshund/src/auto/func_020bd8d4.c (same code in another game of this workspace),
+ * reused by tools/donor_match.py */
+// clang-format off
+asm void func_020bd8d4(void) {
+    ldrh r2, [r0, #0x20]
+    add r1, r0, #0x1
+    bic r2, r2, #0x1
+    strh r2, [r0, #0x20]
+    ldrb r0, [r0, #0x1]
+    bic r0, r0, #0x1
+    swpb r0, r0, [r1]
+    bx lr
+}
+// clang-format on

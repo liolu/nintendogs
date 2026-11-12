@@ -1,0 +1,158 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_020d32b0 from projets/nintendogs-shiba-friends/src/donor/func_020d32b0.c (same code in another game of this workspace),
+ * reused by tools/donor_match.py */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed short s16;
+typedef signed int s32;
+typedef signed long long s64;
+typedef s32 fx32;
+typedef struct {
+    fx32 x, y, z;
+} VecFx32;
+typedef struct {
+    u8 pad00[0x54];
+    s32 f54;
+} Eff;
+typedef struct {
+    u8 pad00[0xc];
+    fx32 fc;
+    u8 pad10[0xc];
+    Eff *eff;
+} Work;
+typedef struct Dog {
+    u8 pad00[0x88];
+    s16 f88;
+    u8 pad8a[0x12];
+    s16 f9c;
+    u8 pad9e[0xa];
+    s32 fa8;
+    u8 padac[4];
+    VecFx32 fb0;
+    VecFx32 pos;
+    u8 padc8[0x190 - 0xc8];
+    u8 f190[0x214 - 0x190];
+    Work *work;
+} Dog;
+typedef struct {
+    u32 seed;
+    Dog *dog;
+    u8 pad08[0x18];
+    s16 count;
+} Game;
+typedef struct {
+    u8 pad00[0x30];
+    VecFx32 v30;
+    u8 pad3c[0xc];
+    VecFx32 v48;
+} Cam;
+typedef struct {
+    u8 pad00[0x1c];
+    Cam *cam;
+    u8 pad20[0x64];
+    u16 flags;
+} Sys;
+typedef struct {
+    u8 pad00[0x4c];
+    fx32 m[3][3];
+} CamMtx;
+extern Game *data_021592cc;
+extern Sys *data_021592a8;
+extern s32 *data_0215bc94;
+extern CamMtx data_02152bf8;
+extern s32 func_02044ca0(s32 a);
+extern void func_020be520(Dog *a, VecFx32 *b, s32 c);
+extern void func_020ab19c(s32 a, VecFx32 *b, VecFx32 *c);
+extern void func_0209d57c(void *a, s32 b);
+extern void func_020e5ae0(Dog *a);
+extern void func_02081678(s32 a, Eff *b);
+extern void func_01ff832c(fx32 a, const VecFx32 *b, const VecFx32 *c, VecFx32 *d);
+extern Eff *func_020817a0(s32 a, s32 b, VecFx32 *c);
+extern void func_02068624(const VecFx32 *a, const VecFx32 *b, VecFx32 *c);
+extern void func_020684f4(const VecFx32 *a, const VecFx32 *b, VecFx32 *c);
+extern s32 func_020c6028(Dog *a);
+static inline s32 GetHeap(void) {
+    return (data_0215bc94 != ((void *) 0)) ? *data_0215bc94 : 0;
+}
+static inline u16 RandM(u16 mask) {
+    u32 s               = data_021592cc->seed * 0x10dcd + 1;
+    data_021592cc->seed = s;
+    return (u16) (s & mask);
+}
+static inline void VEC_Set(VecFx32 *v, fx32 x, fx32 y, fx32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+static inline Dog *GetDog(void) {
+    if (data_021592cc->count <= 0) {
+        return ((void *) 0);
+    }
+    return data_021592cc->dog;
+}
+s32 func_020e55f0(Dog *p) {
+    VecFx32 v0;
+    VecFx32 dir;
+    VecFx32 right;
+    VecFx32 cpos;
+    VecFx32 d;
+    VecFx32 cr;
+    VecFx32 dir0;
+    s32 r;
+    Work *w;
+    VecFx32 *tp;
+    s16 r2;
+    fx32 a;
+    fx32 k;
+
+    r = func_02044ca0(p->f9c);
+    w = p->work;
+    if (r == 0) {
+        return r;
+    }
+    if (p->f88 == 0) {
+        func_020be520(p, &v0, 0x4010);
+        func_020ab19c(r, &p->pos, &v0);
+        if (data_021592a8->flags & 2) {
+            func_0209d57c(p->f190, 5);
+        }
+        func_020e5ae0(p);
+        p->fa8 = 0;
+        return 0;
+    }
+    tp = &GetDog()->pos;
+    if (w->eff != ((void *) 0)) {
+        func_02081678(GetHeap(), w->eff);
+        w->eff = ((void *) 0);
+    }
+    dir = data_021592a8->cam->v48;
+    func_01ff832c(0x4cd, &dir, tp, &p->pos);
+    p->pos.y += 0xee2;
+    w->eff = func_020817a0(GetHeap(), 14, &p->pos);
+    if (w->eff == ((void *) 0)) {
+        return (s32) w->eff;
+    }
+    w->fc       = ((s32) (((s64) ((s16) RandM(0xfff)) * (0x800) + 0x800) >> 12)) + 0xccd;
+    w->eff->f54 = (s16) w->fc;
+    r2          = (s16) RandM(0xfff);
+    a           = ((s32) (((s64) ((s16) RandM(0xfff)) * (0x290) + 0x800) >> 12)) - 0x148;
+    cpos        = data_021592a8->cam->v30;
+    func_02068624(&p->pos, &cpos, &d);
+    d.y    = 0;
+    dir0   = dir;
+    dir0.y = d.y;
+    func_020684f4(&dir0, &d, &cr);
+    a -= cr.y >> 4;
+    k        = ((s32) (((s64) (r2) * (0x333) + 0x800) >> 12)) + 0x333;
+    p->fb0.x = ((s32) (((s64) (dir.x) * (k) + 0x800) >> 12));
+    p->fb0.y = ((s32) (((s64) (dir.y) * (k) + 0x800) >> 12));
+    p->fb0.z = ((s32) (((s64) (dir.z) * (k) + 0x800) >> 12));
+    VEC_Set(&right, data_02152bf8.m[0][0], data_02152bf8.m[1][0], data_02152bf8.m[2][0]);
+    func_01ff832c(a, &right, &p->fb0, &p->fb0);
+    {
+        s32 k2   = ((s32) (((s64) ((s16) RandM(0xfff)) * (0xcd) + 0x800) >> 12));
+        p->fb0.y = k2 + ((s32) (((s64) (p->pos.y - 0x6000) * (0x19a) + 0x800) >> 12));
+    }
+    return func_020c6028(p);
+}
