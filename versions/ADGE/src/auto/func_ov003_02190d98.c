@@ -1,0 +1,91 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+typedef struct {
+    u32 w0;
+    u32 w1;
+    u32 w2;
+} Blk12;
+
+extern u16 *data_0215a04c;
+
+s32 func_02028114(s32);
+s32 func_020361ac(s32);
+s32 func_020abb3c(s32);
+void func_02039128(void *);
+void func_02037130(void *, s32);
+s32 func_0203535c(s32);
+s32 func_0203560c(s32, s32);
+void func_0203e5e8(s32, s32);
+void func_02035fd8(void *);
+void func_0202fa5c(s32);
+s32 func_02026c30(s32, s32);
+s32 func_ov003_02198408(s32);
+void func_02024f08(s32, s32, s32);
+
+static inline s32 chk(u8 *p) {
+    if (*(s16 *) (p + 144) == 0 || *(s16 *) (p + 144) == 2) {
+        return 1;
+    }
+    if (*(s16 *) (p + 148) == 53) {
+        if (func_020abb3c((s32) p) == 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+s32 func_ov003_02190d98(u8 *arg0) {
+    s32 x;
+    s64 v;
+    u8 *p;
+    s32 r0;
+    s32 t;
+
+    x = func_02028114((s32) arg0);
+    v = (s64) x * 0x1EB;
+    v = v + 0x800;
+    func_02024f08((s32) arg0, 1, (s32) ((u64) v >> 12));
+    p = (u8 *) func_020361ac((s32) arg0);
+    if (p != NULL) {
+        t = chk(p);
+        if (t == 0) {
+            func_02039128(arg0);
+            *(Blk12 *) (arg0 + 632) = *(Blk12 *) (p + 188);
+            func_02037130(arg0, 768);
+        }
+    }
+    t = func_0203535c((s32) arg0);
+    if (t == 0) {
+        return t;
+    }
+    t = func_0203560c((s32) arg0, (s32) p);
+    if (t != 0) {
+        return t;
+    }
+    *(s32 *) (arg0 + 1160) += 1;
+    if (*data_0215a04c == 0x8003) {
+        r0 = 0;
+    } else if (*(s16 *) (arg0 + 250) == 35) {
+        r0 = 0;
+    } else {
+        if (p == NULL || chk(p)) {
+            func_0203e5e8((s32) arg0, 93);
+            func_02035fd8(arg0);
+            r0 = 1;
+        } else {
+            r0 = func_02026c30((s32) arg0, (s32) p);
+            if (r0 == 0) {
+                r0 = 0;
+            } else {
+                func_0202fa5c((s32) arg0);
+                func_02035fd8(arg0);
+                r0 = 1;
+            }
+        }
+    }
+    if (r0 != 0) {
+        return r0;
+    }
+    return func_ov003_02198408((s32) arg0);
+}

@@ -5823,3 +5823,7 @@ src/auto/func_ov003_02175d98.c:
 src/auto/func_ov003_02178740.c:
     complete
     .text       start:0x02178740 end:0x021787d0
+
+src/auto/func_ov003_02190d98.c:
+    complete
+    .text       start:0x02190d98 end:0x02190f8c
