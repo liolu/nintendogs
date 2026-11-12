@@ -1,0 +1,58 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_0210e3c0 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_0210e3c0.c (license: none), reused by
+ * tools/donor_match.py */
+typedef unsigned char u8;
+typedef signed int s32;
+extern u8 *data_02154940;
+extern void func_020da444(void);
+extern s32 func_020ee230(void);
+extern void func_020ee214(void);
+void func_020eac34(s32 *param_1) {
+    s32 iVar1;
+
+    *param_1 = *param_1 + 1;
+    if (*param_1 <= 0x14) {
+        return;
+    }
+    switch (*(s32 *) (data_02154940 + 0xbc)) {
+        case 0:
+            break;
+        case 1:
+            break;
+        case 2:
+            break;
+        case 3:
+            goto LAB_43c;
+        case 4:
+            goto LAB_43c;
+        case 5:
+            break;
+        case 6:
+            break;
+        case 7:
+            goto LAB_44c;
+        case 8:
+            break;
+        case 9:
+            break;
+        case 10:
+            goto LAB_43c;
+        case 11:
+            break;
+        case 13:
+            break;
+        case 14:
+        LAB_43c:
+            func_020da444();
+            return;
+        case 12:
+        LAB_44c:
+            iVar1 = func_020ee230();
+            if (iVar1 == 0) {
+                return;
+            }
+            func_020da444();
+            func_020ee214();
+            break;
+    }
+}

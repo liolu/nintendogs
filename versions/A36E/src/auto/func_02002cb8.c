@@ -1,0 +1,32 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* PM_Initialize from https://github.com/RonyxDumb/mkds src/arm9/021500a0_PM_Initialize.c (license: none), reused by
+ * tools/donor_match.py */
+extern unsigned short data_0214ab7c;
+extern int data_0214ab94[2];
+extern short data_0214abb8;
+extern char data_0214aba4;
+extern int data_0214ab8c;
+extern void func_02002bcc(void);
+extern void func_0206c6e4(void);
+extern int func_0206c8c8(int bit, int word);
+extern void func_0206c8f0(int a, void *b);
+extern void func_0207f974(char *p);
+#pragma opt_strength_reduction off
+void func_02002cb8(void) {
+    int i;
+    if (data_0214ab7c != 0) {
+        return;
+    }
+    data_0214ab7c    = 1;
+    data_0214ab94[0] = 0;
+    data_0214ab94[1] = 0;
+    func_0206c6e4();
+    while (func_0206c8c8(8, 1) == 0)
+        ;
+    func_0206c8f0(8, (void *) func_02002bcc);
+    for (i = 0; i < 4; i++) {
+        *(short *) ((char *) &data_0214abb8 + (i << 3)) = 0;
+    }
+    func_0207f974(&data_0214aba4);
+    data_0214ab8c = *(int *) 0x27ffc3c;
+}

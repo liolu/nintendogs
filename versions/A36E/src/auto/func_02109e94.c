@@ -1,0 +1,24 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_0210ca34 from projets/nintendogs-shiba-friends/src/donor/func_0210ca34.c (same code in another game of this workspace),
+ * reused by tools/donor_match.py */
+typedef unsigned char u8;
+typedef signed int s32;
+typedef signed long long s64;
+extern s32 data_021490f8;
+extern void func_020678c4(void *a, void *b, void *c);
+void func_02109e94(u8 *param_1, s32 *param_2) {
+    s64 lVar1;
+    s32 iVar3;
+    s32 *piVar2;
+    s32 b0;
+
+    iVar3 = *(s32 *) (param_1 + 0x214);
+    func_020678c4(param_1 + 0xbc, param_2, param_1 + 0xbc);
+    piVar2                    = &data_021490f8;
+    b0                        = *(s32 *) (param_1 + 0xb0);
+    lVar1                     = (s64) b0 * (s64) data_021490f8 + 0x800;
+    *(s32 *) (param_1 + 0xb0) = b0 - (s32) (lVar1 >> 12);
+    lVar1                     = (s64) * (s32 *) (param_1 + 0xb8) * (s64) *piVar2 + 0x800;
+    *(s32 *) (param_1 + 0xb8) = *(s32 *) (param_1 + 0xb8) - (s32) (lVar1 >> 12);
+    *(s32 *) (param_1 + 0xb4) = *(s32 *) (param_1 + 0xb4) + *(s32 *) (iVar3 + 0xc) / 2;
+}

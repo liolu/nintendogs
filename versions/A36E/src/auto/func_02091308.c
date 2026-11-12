@@ -1,0 +1,14 @@
+/* func_02091308 from projets/nintendogs-dachshund/src/auto/func_02091308.c (same code in another game of this workspace),
+ * reused by tools/donor_match.py */
+typedef signed char s8;
+typedef short s16;
+typedef unsigned short u16;
+typedef long s32;
+extern void *data_021534c8;
+void func_02091308(s32 arg0) {
+    void *temp_r1;
+
+    temp_r1                                 = (*(void **) ((s8 *) (data_021534c8) + (0x141C)));
+    (*(s16 *) ((s8 *) (temp_r1) + (0x7E)))  = (s16) arg0;
+    (*(u16 *) ((s8 *) (temp_r1) + (0x6AE))) = (u16) ((*(u16 *) ((s8 *) (temp_r1) + (0x6AE))) | 1);
+}

@@ -1,0 +1,7 @@
+#include "m2c.h"
+
+extern s32 data_0214ac14;
+
+void func_02003498(void) {
+    data_0214ac14 = 0;
+}

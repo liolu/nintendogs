@@ -1,0 +1,31 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_020f1d84 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_020f1d84.c (license: none), reused by
+ * tools/donor_match.py */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+extern u8 data_02154938[];
+extern u32 func_020038a8(u32 *p, u32 a);
+extern u16 *func_0208b320(u32 *p);
+extern void func_020cee50(void);
+void func_020cf5e0(u32 *param_1, u32 param_2) {
+    u8 *piVar1;
+    u32 uVar2;
+    u32 uVar3;
+    u32 iVar4;
+    u16 *puVar5;
+    iVar4                                     = func_020038a8(param_1, 0x28);
+    *(u32 *) data_02154938                    = iVar4;
+    puVar5                                    = func_0208b320(param_1);
+    uVar2                                     = (u32) func_020cee50;
+    piVar1                                    = *(u8 **) data_02154938;
+    *(u16 **) (*(u8 **) data_02154938 + 0x1c) = puVar5;
+
+    *(u32 *) (*(u8 **) (*(u8 **) data_02154938 + 0x1c) + 0x2c) = uVar2;
+    *(u32 *) *(u8 **) data_02154938                            = 0;
+    *(u32 *) (*(u8 **) data_02154938 + 4)                      = 1;
+    *(u16 *) (*(u8 **) data_02154938 + 0x10)                   = 0xffff;
+    *(u32 *) (*(u8 **) data_02154938 + 0x14)                   = 0;
+    *(u32 *) (*(u8 **) data_02154938 + 0x18)                   = 0;
+    *(u32 *) (*(u8 **) data_02154938 + 0x20)                   = param_2;
+}

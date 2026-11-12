@@ -1,0 +1,36 @@
+/* compiler: 1.2/sp2p3 */
+/* func_02121c08 from projets/nintendogs-miniature-dachshund-friends/src/auto/func_02121c08.c (same code in another game of
+ * this workspace), reused by tools/donor_match.py */
+typedef signed char s8;
+typedef short s16;
+typedef long s32;
+typedef s32 M2C_UNK;
+extern s32 func_0210ff40();
+extern M2C_UNK func_02116574(M2C_UNK, M2C_UNK, s16, M2C_UNK);
+extern void *data_021538d8;
+extern void *data_02154ae8;
+void func_02121c08(M2C_UNK arg0) {
+    s16 temp_r2;
+    s16 temp_r2_2;
+    s32 temp_r0;
+    void *var_r5;
+
+    temp_r2 = (*(s16 *) ((s8 *) (data_021538d8) + (0x7A)));
+    if (((s32) temp_r2 < 0) || ((s32) (*(s16 *) ((s8 *) (data_02154ae8) + (0x20))) <= (s32) temp_r2)) {
+        var_r5 = ((void *) 0);
+    } else {
+        var_r5 = (*(void **) ((s8 *) ((data_02154ae8 + (temp_r2 * 4))) + (4)));
+    }
+    temp_r0 = func_0210ff40();
+    if (var_r5 == ((void *) 0)) {
+        return;
+    }
+    if (temp_r0 == -1) {
+        return;
+    }
+    temp_r2_2 = (*(s16 *) ((s8 *) (var_r5) + (0x98)));
+    if (temp_r0 != temp_r2_2) {
+        return;
+    }
+    func_02116574(arg0, 0x10, temp_r2_2, 4);
+}

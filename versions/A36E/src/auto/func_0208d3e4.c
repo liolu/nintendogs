@@ -1,0 +1,14 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_020c5630 from projets/nintendogs-shiba-friends/src/donor/func_020c5630.c (same code in another game of this workspace),
+ * reused by tools/donor_match.py */
+typedef unsigned int u32;
+extern u32 *data_021534c4;
+extern u32 func_0208e170(u32 *a, u32 b, u32 c);
+u32 func_0208d3e4(u32 param_1) {
+    u32 *iVar2;
+    u32 uVar1;
+
+    iVar2 = (u32 *) data_021534c4[1];
+    uVar1 = func_0208e170(iVar2, param_1 + 0x514, 0);
+    return iVar2[2] + ((u32 *) iVar2[1])[uVar1 & 0xffff];
+}

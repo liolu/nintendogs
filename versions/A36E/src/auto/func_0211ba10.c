@@ -1,0 +1,13 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_0211e2ec from projets/nintendogs-shiba-friends/src/donor/func_0211e2ec.c (same code in another game of this workspace),
+ * reused by tools/donor_match.py */
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef signed int s32;
+extern u32 data_02154b50;
+extern s32 func_0211d46c(u32 p);
+void func_0211ba10(u32 param_1) {
+    if (func_0211d46c(param_1) != 0) {
+        *(u32 *) (*(u8 **) &data_02154b50 + 0x28) = 1;
+    }
+}

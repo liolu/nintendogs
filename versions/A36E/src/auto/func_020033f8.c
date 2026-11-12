@@ -1,0 +1,23 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+extern M2C_UNK data_0214ac1c;
+extern M2C_UNK data_0214acf8;
+extern M2C_UNK data_0214b5d8;
+extern M2C_UNK data_027c0000;
+
+void func_020033f8(void) {
+    u16 temp_r4;
+
+    temp_r4 = *(u16 *) 0x04000006;
+    if (M2C_FIELD(&data_0214acf8, M2C_UNK(**)(M2C_UNK *, u16), 0x14) != NULL) {
+        M2C_FIELD(&data_0214acf8, M2C_UNK(**)(M2C_UNK *, u16), 0x14)(&data_0214acf8, temp_r4);
+    }
+    if (M2C_FIELD(&data_0214ac1c, M2C_UNK(**)(M2C_UNK *, u16), 0x14) != NULL) {
+        M2C_FIELD(&data_0214ac1c, M2C_UNK(**)(M2C_UNK *, u16), 0x14)(&data_0214ac1c, temp_r4);
+    }
+    if (M2C_FIELD(&data_0214b5d8, M2C_UNK(**)(M2C_UNK *, u16), 0x10) != NULL) {
+        M2C_FIELD(&data_0214b5d8, M2C_UNK(**)(M2C_UNK *, u16), 0x10)(&data_0214b5d8, temp_r4);
+    }
+    M2C_FIELD(&data_027c0000, s32 *, 0x3FF8) = (s32) (M2C_FIELD(&data_027c0000, s32 *, 0x3FF8) | 2);
+}

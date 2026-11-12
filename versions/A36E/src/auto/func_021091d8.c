@@ -1,0 +1,26 @@
+/* compiler: 1.2/sp2p3 */
+/* func_021091d8 from projets/nintendogs-dachshund/src/auto/func_021091d8.c (same code in another game of this workspace),
+ * reused by tools/donor_match.py */
+typedef signed char s8;
+typedef short s16;
+typedef unsigned short u16;
+typedef long s32;
+typedef s32 M2C_UNK;
+extern void func_02103e28(M2C_UNK);
+extern void func_02104ac8(M2C_UNK);
+extern void func_02108fd0(M2C_UNK, M2C_UNK);
+void func_021091d8(s32 arg0) {
+    void **temp_r2;
+    void *temp_r2_2;
+    void *temp_r4;
+
+    temp_r4                                = (*(void **) ((s8 *) (arg0) + (0x1B0)));
+    (*(s16 *) ((s8 *) (temp_r4) + (0x9C))) = 0;
+    func_02108fd0((s32) temp_r4, (*(s32 *) ((s8 *) (arg0) + (0x28))));
+    temp_r2                                  = (*(void ***) ((s8 *) (temp_r4) + (0x214)));
+    *temp_r2                                 = (*(void **) ((s8 *) (arg0) + (0x1BC)));
+    temp_r2_2                                = *temp_r2;
+    (*(u16 *) ((s8 *) (temp_r2_2) + (0x20))) = (u16) ((*(u16 *) ((s8 *) (temp_r2_2) + (0x20))) | 1);
+    func_02104ac8((s32) temp_r4);
+    func_02103e28((s32) temp_r4);
+}
