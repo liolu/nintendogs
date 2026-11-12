@@ -1,0 +1,12 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+s32 func_ov003_021830d8(void *, s32);
+void func_0203e4e8(void *, s16);
+
+void func_ov003_02182b00(void *arg0, s32 arg1) {
+    if (func_ov003_021830d8(arg0, arg1) != 0) {
+        return;
+    }
+    func_0203e4e8(arg0, (s16) (arg1 + 0xEC));
+}

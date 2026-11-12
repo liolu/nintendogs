@@ -1,0 +1,27 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+s32 func_ov003_021708ac(void *, s32, s32, s32);
+void func_0203e4e8(void *, s32);
+void func_ov003_0218a2d0(void *, s32);
+
+void func_ov003_0216d674(void *arg0) {
+    s32 temp_r0;
+    s16 temp_r2;
+    u16 temp_r0_2;
+
+    temp_r0 = func_ov003_021708ac(arg0, 0x119, -1, 0);
+    temp_r2 = M2C_FIELD(arg0, s16 *, 0xEA);
+    if (((s32) temp_r2 >= 0x119) && ((s32) temp_r2 <= 0x121)) {
+        return;
+    }
+    if (temp_r0 == 0) {
+        return;
+    }
+    temp_r0_2 = M2C_FIELD(arg0, u16 *, 0xF4);
+    if (((u32) temp_r0_2 >= 0x4FU) && ((u32) temp_r0_2 < 0x63U)) {
+        func_0203e4e8(arg0, 0x438);
+        return;
+    }
+    func_ov003_0218a2d0(arg0, 0);
+}

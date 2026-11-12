@@ -1,0 +1,8 @@
+#include "engine.h"
+#include "m2c.h"
+
+extern void *data_ov028_02159f70;
+
+void func_ov028_02159608(s32 arg0) {
+    M2C_FIELD(data_ov028_02159f70, s32 *, 0x14) = arg0;
+}

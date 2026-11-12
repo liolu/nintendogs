@@ -39,3 +39,19 @@ src/data/ov015_data_02158a9c.c:
 src/data/ov015_rodata_02158a68.c:
     complete
     .rodata     start:0x02158a68 end:0x02158a78
+
+src/auto/func_ov015_0215845c.c:
+    complete
+    .text       start:0x0215845c end:0x021585b8
+
+src/auto/func_ov015_0215897c.c:
+    complete
+    .text       start:0x0215897c end:0x02158980
+
+src/auto/func_ov015_02157fe0.c:
+    complete
+    .text       start:0x02157fe0 end:0x02158080
+
+src/auto/func_ov015_02158080.c:
+    complete
+    .text       start:0x02158080 end:0x02158084

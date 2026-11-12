@@ -1,0 +1,8 @@
+#include "m2c.h"
+
+M2C_UNK func_ov003_021856b0(void *, M2C_UNK);       /* extern */
+
+void func_ov003_021855f0(void *arg0) {
+    M2C_FIELD(arg0, s16 *, 0x12E) = 0x6000;
+    func_ov003_021856b0(arg0, 8);
+}

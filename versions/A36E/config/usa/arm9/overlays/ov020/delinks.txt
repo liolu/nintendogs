@@ -18,3 +18,27 @@ src/data/ov020_bss_02158558.c:
 src/data/ov020_data_02158520.c:
     complete
     .data       start:0x02158520 end:0x02158540
+
+src/auto/func_ov020_02158090.c:
+    complete
+    .text       start:0x02158090 end:0x02158094
+
+src/auto/func_ov020_02158094.c:
+    complete
+    .text       start:0x02158094 end:0x021580b0
+
+src/auto/func_ov020_021580b0.c:
+    complete
+    .text       start:0x021580b0 end:0x021581fc
+
+src/auto/func_ov020_0215839c.c:
+    complete
+    .text       start:0x0215839c end:0x021583a8
+
+src/auto/func_ov020_021583a8.c:
+    complete
+    .text       start:0x021583a8 end:0x021583e8
+
+src/auto/func_ov020_021584fc.c:
+    complete
+    .text       start:0x021584fc end:0x02158500
