@@ -1,0 +1,5 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+char data_0214c498[20] = "/friendInfo.bncl";
+char data_0214c4ac[28] = "/fs_friendInfo_obj.nce.bncd";
