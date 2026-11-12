@@ -1,0 +1,6 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+u32 data_0214fa08[4];
+u32 data_0214fa18[10];
+u32 data_0214fa40[640];

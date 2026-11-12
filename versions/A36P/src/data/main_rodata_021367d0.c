@@ -1,0 +1,10 @@
+/* compiler: 2.0/sp1p5 */
+#include "m2c.h"
+
+extern u8 data_0214d528[];
+extern u8 data_0214d540[];
+extern u8 data_0214d570[];
+
+const u32 data_021367d0[3] = {
+    (u32)&data_0214d528, (u32)&data_0214d540, (u32)&data_0214d570
+};

@@ -208,7 +208,7 @@ from:0x021602e0 kind:arm_call to:0x02069d98 module:main
 from:0x0216042c kind:arm_call to:0x02069d98 module:main
 from:0x0216069c kind:load to:0x0216ff4c module:overlay(4)
 from:0x021606a4 kind:load to:0x02170320 module:overlay(4)
-from:0x021606a8 kind:load to:0x0216fd36 module:overlay(4)
+from:0x021606a8 kind:load to:0x0216fd34 add:0x2 module:overlay(4)
 from:0x021606ac kind:load to:0x0216fd34 module:overlay(4)
 from:0x021606cc kind:arm_call to:0x01ffdb08 module:itcm
 from:0x02160728 kind:arm_call to:0x020280e4 module:main
