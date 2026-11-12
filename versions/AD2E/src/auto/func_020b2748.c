@@ -1,0 +1,30 @@
+/* compiler: 1.2/sp2p3 */
+/* func_020b2748 from projets/nintendogs-dachshund/src/auto/func_020b2748.c (same code in another game of this workspace),
+ * reused by tools/donor_match.py */
+typedef signed char s8;
+typedef long s32;
+typedef s32 M2C_UNK;
+extern s32 func_02044980();
+extern M2C_UNK func_0208b9c8();
+extern M2C_UNK func_020a7fdc();
+extern M2C_UNK func_020a80bc();
+extern M2C_UNK func_020afbc4();
+extern M2C_UNK func_020afbf4();
+extern s32 func_021144f0();
+extern void *data_021555f8;
+void func_020b2748(void *arg0, M2C_UNK arg1) {
+    s32 temp_r4;
+
+    temp_r4 = func_02044980(0);
+    func_020a80bc(arg0, arg0 + 0xBC, arg1);
+    func_020a7fdc(arg0, arg0 + 0xC8);
+    if ((*(s32 *) ((s8 *) (data_021555f8) + (0x24))) != 0) {
+        func_020afbc4(arg0);
+        return;
+    }
+    if (func_021144f0(temp_r4, arg0 + 0xBC, (*(s32 *) ((s8 *) (arg0) + (0x120)))) == 0) {
+        return;
+    }
+    func_020afbf4(arg0);
+    func_0208b9c8(arg0 + 0x190, 5);
+}

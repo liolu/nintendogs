@@ -1,0 +1,28 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_02124960 from projets/nintendogs-shiba-friends/src/donor/func_02124960.c (same code in another game of this workspace),
+ * reused by tools/donor_match.py */
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef signed short s16;
+extern u8 func_02116da0(u8 *p);
+extern u8 func_02116cb4(u8 *p);
+extern u32 func_02116f14(u8 *p);
+u32 func_02124960(u8 *param_1) {
+    u8 t;
+    switch (*(s16 *) (param_1 + 0x2e)) {
+        case 0:
+            return func_02116da0(param_1);
+        case 1:
+            break;
+        case 2:
+            break;
+        case 3:
+            break;
+        case 4:
+            t = func_02116cb4(param_1);
+            if (t == 0) {
+                return t;
+            }
+            return func_02116f14(param_1);
+    }
+}

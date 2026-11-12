@@ -1,0 +1,12 @@
+/* compiler: 1.2/sp2p3 */
+/* func_020f3cd0 from projets/nintendogs-dachshund/src/auto/func_020f3cd0.c (same code in another game of this workspace),
+ * reused by tools/donor_match.py */
+typedef long s32;
+typedef s32 M2C_UNK;
+extern M2C_UNK func_02080978(void);
+extern s32 data_02159fec;
+extern s32 data_02159ff0;
+void func_020f3cd0(void) {
+    data_02159ff0 = 0;
+    data_02159fec = func_02080978();
+}

@@ -1,0 +1,76 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_0200314c from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_0200314c.c (license: none), reused by
+ * tools/donor_match.py */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef unsigned long long u64;
+typedef signed int s32;
+typedef volatile u16 vu16;
+typedef volatile u32 vu32;
+extern u8 data_02153e78[];
+extern u8 data_0214cd5c[];
+extern u32 data_0213cadc;
+extern void func_02080284(void);
+extern u64 func_02080978(void);
+extern void func_0207f4a0(int a, int b);
+extern void func_020808b0(void *a, int b);
+extern void func_02003250(void);
+extern void func_020801ac(void);
+extern void func_02080ab0(void);
+extern void func_02080b4c(void);
+extern void func_02068740(void);
+extern void func_020688f4(void);
+extern void func_0206884c(void);
+extern void func_0207ef2c(int a, int b);
+extern void func_020033f8(void);
+extern void func_0200347c(void);
+extern void func_0207ed9c(int a);
+extern u64 func_02080c14(void);
+extern void func_02068894(int a);
+extern void func_020688c4(int a);
+extern void func_02002cb8(void);
+extern void func_02002754(int a);
+extern void func_0200273c(int a);
+extern void func_0206db24(void);
+extern void func_02088344(int a);
+extern void func_02088414(int a);
+extern u8 func_02006678(void);
+u8 func_0200313c(void) {
+    u64 uVar7;
+    int iVar4;
+    vu16 *hp;
+
+    func_02080284();
+    uVar7                        = func_02080978();
+    *(u64 *) (data_0214cd5c + 4) = uVar7;
+    iVar4                        = *(s32 *) (data_02153e78 + 8);
+    *(s32 *) data_0214cd5c       = iVar4;
+    func_0207f4a0(iVar4, 0x100);
+    func_020808b0((void *) func_02003250, 0);
+    func_020801ac();
+    func_02080ab0();
+    func_02080b4c();
+    func_02068740();
+    data_0213cadc = 3;
+    func_020688f4();
+    func_0206884c();
+    *(vu32 *) 0x04001000 = *(vu32 *) 0x04001000 & 0xfffeffff;
+    func_0207ef2c(1, (int) func_0200347c);
+    func_0207ef2c(2, (int) func_020033f8);
+    func_0207ed9c(1);
+    func_0207ed9c(2);
+    hp = (vu16 *) 0x04000208;
+    (void) *hp;
+    *hp   = 1;
+    uVar7 = func_02080c14();
+    func_02068894(1);
+    func_020688c4(1);
+    func_02002cb8();
+    func_02002754(1);
+    func_0200273c(2);
+    func_0206db24();
+    func_02088344(-1);
+    func_02088414(-1);
+    return func_02006678();
+}
