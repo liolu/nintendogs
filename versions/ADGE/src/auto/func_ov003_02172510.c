@@ -1,0 +1,44 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+M2C_UNK func_02028fd4(void *, M2C_UNK, M2C_UNK);
+s32 func_0202df7c(void *);
+s32 func_02035264(void *, M2C_UNK);
+s32 func_020399a4(void *);
+M2C_UNK func_0203e5ac(void *, M2C_UNK, M2C_UNK);
+M2C_UNK func_0203e5e8(void *, M2C_UNK);
+M2C_UNK func_020a5a1c(M2C_UNK, s8);
+s32 func_020a5fcc();
+M2C_UNK func_02122cf8(s8, s16);
+M2C_UNK func_02122f74(M2C_UNK);
+
+void func_ov003_02172510(void *arg0) {
+    s32 var_r0;
+
+    if (func_02035264(arg0, 1) != 0) {
+        func_0203e5ac(arg0, 1, 0);
+    }
+    if ((u32) M2C_FIELD(arg0, u16 *, 0xFC) > 0x64U) {
+        if (func_0202df7c(arg0) != 0) {
+            func_02122f74(3);
+        }
+        func_02122cf8(M2C_FIELD(arg0, s8 *, 0x88), M2C_FIELD(arg0, s16 *, 0xF6));
+        func_02028fd4(arg0, 0x57, 1);
+        func_0203e5e8(arg0, 4);
+        var_r0 = 1;
+    } else {
+        var_r0 = 0;
+    }
+    if (var_r0 == 0) {
+        return;
+    }
+    if (func_020399a4(arg0) == 0) {
+        return;
+    }
+    {
+        u8 *q               = (u8 *) func_020a5fcc() + 0x88;
+        s32 zero            = 0;
+        *(s32 *) (q + 0x6C) = zero;
+    }
+    func_020a5a1c(2, M2C_FIELD(arg0, s8 *, 0x88));
+}

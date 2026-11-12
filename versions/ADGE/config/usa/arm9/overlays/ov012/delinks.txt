@@ -26,3 +26,7 @@ src/auto/func_ov012_0215a208.c:
 src/auto/func_ov012_0215a570.c:
     complete
     .text       start:0x0215a570 end:0x0215a6a0
+
+src/auto/func_ov012_0215a308.c:
+    complete
+    .text       start:0x0215a308 end:0x0215a4dc

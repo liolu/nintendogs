@@ -79,3 +79,7 @@ src/auto/func_ov011_0215ac2c.c:
 src/auto/func_ov011_0215b254.c:
     complete
     .text       start:0x0215b254 end:0x0215b324
+
+src/auto/func_ov011_0215a8cc.c:
+    complete
+    .text       start:0x0215a8cc end:0x0215aa9c

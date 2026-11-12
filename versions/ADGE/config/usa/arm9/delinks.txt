@@ -39779,3 +39779,11 @@ src/auto/LZ77UnCompReadNormalWrite8bit.c:
 src/auto/Mod.c:
     complete
     .text       start:0x0200007e end:0x02000084
+
+src/auto/func_02066718.c:
+    complete
+    .text       start:0x02066718 end:0x02066724
+
+src/auto/func_020667fc.c:
+    complete
+    .text       start:0x020667fc end:0x02066818

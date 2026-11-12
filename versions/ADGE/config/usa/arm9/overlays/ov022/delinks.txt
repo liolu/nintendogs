@@ -66,3 +66,15 @@ src/auto/func_ov022_0215a608.c:
 src/auto/func_ov022_0215a164.c:
     complete
     .text       start:0x0215a164 end:0x0215a180
+
+src/auto/func_ov022_0215a0a0.c:
+    complete
+    .text       start:0x0215a0a0 end:0x0215a158
+
+src/auto/func_ov022_0215a5dc.c:
+    complete
+    .text       start:0x0215a5dc end:0x0215a5fc
+
+src/auto/func_ov022_0215a670.c:
+    complete
+    .text       start:0x0215a670 end:0x0215a728
