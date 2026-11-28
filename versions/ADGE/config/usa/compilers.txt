@@ -5238,3 +5238,9 @@ src/auto/func_ov003_021674d4.c 1.2/sp2p3
 src/auto/func_ov003_02175d98.c 1.2/sp2p3
 src/auto/func_ov003_02178740.c 1.2/sp2p3
 src/auto/func_ov003_02190d98.c 1.2/sp2p3
+src/auto/func_ov003_021957dc.c 1.2/sp2p3 -pid
+src/auto/func_ov003_0219588c.c 1.2/sp2p3 -pid
+src/auto/func_ov003_0219593c.c 1.2/sp2p3 -pid
+src/auto/func_ov003_021959ec.c 1.2/sp2p3 -pid
+src/auto/func_ov003_02195a9c.c 1.2/sp2p3 -pid
+src/auto/func_ov003_02195b4c.c 1.2/sp2p3 -pid

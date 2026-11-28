@@ -5827,3 +5827,27 @@ src/auto/func_ov003_02178740.c:
 src/auto/func_ov003_02190d98.c:
     complete
     .text       start:0x02190d98 end:0x02190f8c
+
+src/auto/func_ov003_021957dc.c:
+    complete
+    .text       start:0x021957dc end:0x0219588c
+
+src/auto/func_ov003_0219588c.c:
+    complete
+    .text       start:0x0219588c end:0x0219593c
+
+src/auto/func_ov003_0219593c.c:
+    complete
+    .text       start:0x0219593c end:0x021959ec
+
+src/auto/func_ov003_021959ec.c:
+    complete
+    .text       start:0x021959ec end:0x02195a9c
+
+src/auto/func_ov003_02195a9c.c:
+    complete
+    .text       start:0x02195a9c end:0x02195b4c
+
+src/auto/func_ov003_02195b4c.c:
+    complete
+    .text       start:0x02195b4c end:0x02195bfc
