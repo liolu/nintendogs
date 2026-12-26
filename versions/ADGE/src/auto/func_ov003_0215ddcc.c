@@ -1,78 +1,48 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02023580();
-extern void func_02025a74();
-extern void func_02026c14();
-extern void func_0202d6e0();
-extern void func_02081208();
-extern void func_0208ff8c();
-extern char data_021384e0[];
-extern char data_02139dd0[];
-extern char data_0214da84[];
-extern char data_0215a02c[];
-// clang-format off
-asm void func_ov003_0215ddcc(void) {
-    stmfd sp!, {r4, lr}
-    ldr r1, =data_0214da84
-    mov r4, r0
-    ldr ip, [r1, #0x0]
-    ldr r1, =0x10dcd
-    ldr r3, [ip, #0x0]
-    add r2, r4, #0x100
-    mul r1, r3, r1
-    add r3, r1, #0x1
-    mov r1, r3, lsl #0x10
-    mov r1, r1, lsr #0x1f
-    mov r1, r1, lsl #0x10
-    mov r1, r1, lsr #0x10
-    str r3, [ip, #0x0]
-    add r1, r1, #0x1f0
-    strh r1, [r2, #0x52]
-    add r2, r4, #0x97
-    mov r1, #0x4
-    swpb r1, r1, [r2]
-    bl func_02026c14
-    mov r0, r4
-    bl func_02025a74
-    ldr r1, =data_02139dd0
-    mov r0, r4
-    ldr r1, [r1, #0x4]
-    bl func_0202d6e0
-    ldr r0, =data_0215a02c
-    ldrsb r3, [r4, #0x88]
-    ldr r0, [r0, #0x0]
-    ldr r2, =data_021384e0
-    cmp r0, #0x0
-    ldrne r0, [r0, #0x0]
-    ldr r2, [r2, r3, lsl #0x2]
-    moveq r0, #0x0
-    mov r1, #0x73
-    bl func_02081208
-    ldr r0, =data_0215a02c
-    ldrsb r3, [r4, #0x88]
-    ldr r0, [r0, #0x0]
-    ldr r2, =data_021384e0
-    cmp r0, #0x0
-    ldrne r0, [r0, #0x0]
-    ldr r2, [r2, r3, lsl #0x2]
-    moveq r0, #0x0
-    mov r1, #0x72
-    bl func_02081208
-    ldr r0, =data_0215a02c
-    ldrsb r3, [r4, #0x88]
-    ldr r0, [r0, #0x0]
-    ldr r2, =data_021384e0
-    cmp r0, #0x0
-    ldrne r0, [r0, #0x0]
-    ldr r2, [r2, r3, lsl #0x2]
-    moveq r0, #0x0
-    mov r1, #0x74
-    bl func_02081208
-    mov r0, r4
-    bl func_02023580
-    mov r0, #0x51
-    bl func_0208ff8c
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_0215fd2c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern s32 *data_0214da84;
+extern s32 *data_0215a02c;
+extern u8 *data_021384e0[];
+extern s32 data_02139dd0[];
+extern void func_02026c14(u8 *p);
+extern void func_02025a74(u8 *p);
+extern void func_0202d6e0(u8 *p, s32 a);
+extern void func_02081208(s32 a, s32 b, u8 *c);
+extern void func_02023580(u8 *p);
+extern void func_0208ff8c(s32 a);
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+void func_ov003_0215ddcc(u8 *param_1)
+{
+    s32 iVar2;
+    s32 *piVar1;
+    u16 t;
+
+    iVar2 = *data_0214da84 * 0x10dcd + 1;
+    *data_0214da84 = iVar2;
+    t = (u16)(((u32)iVar2 << 16) >> 31);
+    *(u16 *)(param_1 + 0x152) = (u16)(t + 0x1f0);
+    SwapByte(4, (vu8 *)(param_1 + 0x97));
+    func_02026c14(param_1);
+    func_02025a74(param_1);
+    func_0202d6e0(param_1, data_02139dd0[1]);
+    piVar1 = data_0215a02c;
+    iVar2 = piVar1 != 0 ? *piVar1 : 0;
+    func_02081208(iVar2, 0x73, data_021384e0[*(s8 *)(param_1 + 0x88)]);
+    piVar1 = data_0215a02c;
+    iVar2 = piVar1 != 0 ? *piVar1 : 0;
+    func_02081208(iVar2, 0x72, data_021384e0[*(s8 *)(param_1 + 0x88)]);
+    piVar1 = data_0215a02c;
+    iVar2 = piVar1 != 0 ? *piVar1 : 0;
+    func_02081208(iVar2, 0x74, data_021384e0[*(s8 *)(param_1 + 0x88)]);
+    func_02023580(param_1);
+    func_0208ff8c(0x51);
+}

@@ -1,45 +1,28 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_ov004_0216e3c0[];
-extern char func_02105824[];
-// clang-format off
-asm void func_ov004_0215a6b4(void) {
-    ldr r2, =data_ov004_0216e3c0
-    ldr r0, [r2, #0x0]
-    add r0, r0, #0x3000
-    ldr r1, [r0, #0x6c4]
-    add r0, r1, #0x2200
-    ldrsb r0, [r0, #0x95]
-    cmp r0, #0x0
-    blt L_0215a718
-    add r1, r1, r0
-    ldr r0, =0x285
-    add r1, r1, #0x2000
-    add r1, r1, r0
-    mov r0, #0x0
-    swpb r0, r0, [r1]
-    ldr r1, =0x295
-    ldr r0, [r2, #0x0]
-    mvn r3, #0x0
-    add r0, r0, #0x3000
-    ldr r0, [r0, #0x6c4]
-    add r0, r0, #0x2000
-    add r1, r0, r1
-    swpb r0, r3, [r1]
-    ldr r0, [r2, #0x0]
-    add r0, r0, #0x3000
-    str r3, [r0, #0x3ac]
-L_0215a718:
-    ldr r0, =data_ov004_0216e3c0
-    ldr r1, =0x315
-    ldr r0, [r0, #0x0]
-    ldr ip, =func_02105824
-    add r0, r0, #0x3000
-    ldr r0, [r0, #0x6c4]
-    mov r2, #0x0
-    add r0, r0, #0x2000
-    add r1, r0, r1
-    swpb r0, r2, [r1]
-    bx ip
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov004_0215c614 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u8 *data_ov004_0216e3c0;
+extern void func_02105824(void);
+
+void func_ov004_0215a6b4(void)
+{
+    s32 i3;
+    u8 *q;
+    u8 *a;
+
+    q = *(u8 **)(data_ov004_0216e3c0 + 0x36c4);
+    i3 = *(s8 *)(q + 0x2295);
+    if (i3 >= 0) {
+        a = q + i3 + 0x2000;
+        *(a + 0x285) = 0;
+        q = *(u8 **)(data_ov004_0216e3c0 + 0x36c4);
+        a = q + 0x2000;
+        *(s8 *)(a + 0x295) = -1;
+        *(s32 *)(data_ov004_0216e3c0 + 0x33ac) = -1;
+    }
+    q = *(u8 **)(data_ov004_0216e3c0 + 0x36c4);
+    a = q + 0x2000;
+    *(a + 0x315) = 0;
+    func_02105824();
 }
-// clang-format on

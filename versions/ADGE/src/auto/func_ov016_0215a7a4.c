@@ -1,307 +1,116 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_ov016_0215a0a0();
-extern void func_ov016_0215a428();
-extern char data_0214d5fc[];
-extern char data_0214d624[];
-extern char data_ov016_0215b260[];
-// clang-format off
-asm void func_ov016_0215a7a4(void) {
-    stmfd sp!, {r4, lr}
-    ldr r0, =data_0214d624
-    ldrh r1, [r0, #0x2]
-    ands r1, r1, #0x1
-    beq L_0215a8b8
-    ldrb r4, [r0, #0x0]
-    ldrb r3, [r0, #0x1]
-    mov r1, r4, asr #0x2
-    mov r2, r3, asr #0x2
-    add r1, r4, r1, lsr #0x1d
-    add r2, r3, r2, lsr #0x1d
-    mov r3, r1, asr #0x3
-    mov r1, r2, asr #0x3
-    subs r2, r3, #0x8
-    sub r1, r1, #0x8
-    bmi L_0215a8b8
-    ldr r3, =data_ov016_0215b260
-    ldr r4, [r3, #0x0]
-    ldr r3, [r4, #0xd04]
-    cmp r2, r3
-    bge L_0215a8b8
-    cmp r1, #0x0
-    blt L_0215a8b8
-    ldr r3, [r4, #0xd08]
-    cmp r1, r3
-    bge L_0215a8b8
-    ldrh r0, [r0, #0x2]
-    ands r0, r0, #0x2
-    beq L_0215a838
-    add r0, r4, r1, lsl #0x4
-    add r0, r0, r2
-    ldrb r0, [r0, #0xc04]
-    cmp r0, #0x0
-    moveq r0, #0x1
-    streq r0, [r4, #0xe0c]
-    movne r0, #0x0
-    strne r0, [r4, #0xe0c]
-L_0215a838:
-    ldr ip, =data_ov016_0215b260
-    ldr r3, [ip, #0x0]
-    ldr r0, [r3, #0xe0c]
-    cmp r0, #0x0
-    beq L_0215a884
-    add r3, r3, r1, lsl #0x4
-    ldr r0, =0xc04
-    add r3, r3, r2
-    add r3, r3, r0
-    mov r0, #0x1
-    swpb r0, r0, [r3]
-    add r0, r1, #0x8
-    add r0, r2, r0, lsl #0x5
-    ldr r1, [ip, #0x0]
-    add r0, r0, #0x8
-    add r0, r1, r0, lsl #0x1
-    mov r1, #0x2
-    strh r1, [r0, #0x4]
-    b L_0215a8b8
-L_0215a884:
-    add r3, r3, r1, lsl #0x4
-    ldr r0, =0xc04
-    add r3, r3, r2
-    add r3, r3, r0
-    mov r0, #0x0
-    swpb r0, r0, [r3]
-    add r0, r1, #0x8
-    add r0, r2, r0, lsl #0x5
-    ldr r1, [ip, #0x0]
-    add r0, r0, #0x8
-    add r0, r1, r0, lsl #0x1
-    mov r1, #0x1
-    strh r1, [r0, #0x4]
-L_0215a8b8:
-    ldr r1, =data_0214d5fc
-    ldrh r0, [r1, #0x2]
-    and r0, r0, #0x200
-    mov r0, r0, lsl #0x10
-    movs r0, r0, lsr #0x10
-    beq L_0215a8e8
-    ldrh r0, [r1, #0x0]
-    and r0, r0, #0x2
-    mov r0, r0, lsl #0x10
-    movs r0, r0, lsr #0x10
-    beq L_0215a8e8
-    bl func_ov016_0215a428
-L_0215a8e8:
-    ldr r0, =data_0214d5fc
-    ldrh r0, [r0, #0x0]
-    and r0, r0, #0x20
-    mov r0, r0, lsl #0x10
-    movs r0, r0, lsr #0x10
-    beq L_0215a9e0
-    ldr ip, =data_ov016_0215b260
-    ldr r2, [ip, #0x0]
-    ldr r0, [r2, #0xd04]
-    cmp r0, #0x1
-    ble L_0215a9e0
-    ldr r1, [r2, #0xd08]
-    mov r0, #0x0
-    add r3, r1, #0x1
-    add r3, r3, r3, lsr #0x1f
-    add r4, r1, r3, asr #0x1
-    cmp r4, #0x0
-    mov r3, r3, asr #0x1
-    ble L_0215a970
-    mov lr, r0
-L_0215a938:
-    ldr r4, [ip, #0x0]
-    add r1, r0, #0x8
-    ldr r2, [r4, #0xd04]
-    sub r1, r1, r3
-    add r1, r2, r1, lsl #0x5
-    add r1, r1, #0x7
-    add r1, r4, r1, lsl #0x1
-    strh lr, [r1, #0x4]
-    ldr r2, [ip, #0x0]
-    add r0, r0, #0x1
-    ldr r1, [r2, #0xd08]
-    add r4, r1, r3
-    cmp r0, r4
-    blt L_0215a938
-L_0215a970:
-    ldr r4, [r2, #0xd04]
-    mov r3, r4, lsr #0x1f
-    rsb r0, r3, r4, lsl #0x1f
-    add r0, r3, r0, ror #0x1f
-    cmp r0, #0x1
-    bne L_0215a9d4
-    add r0, r4, #0x1
-    add r0, r0, r0, lsr #0x1f
-    cmp r1, #0x0
-    mov ip, r0, asr #0x1
-    mov r4, #0x0
-    ble L_0215a9d4
-    ldr r0, =data_ov016_0215b260
-    mov r3, r4
-L_0215a9a8:
-    add r1, r4, #0x8
-    mov r1, r1, lsl #0x5
-    add r1, r1, #0x8
-    sub r1, r1, ip
-    add r1, r2, r1, lsl #0x1
-    strh r3, [r1, #0x4]
-    ldr r2, [r0, #0x0]
-    add r4, r4, #0x1
-    ldr r1, [r2, #0xd08]
-    cmp r4, r1
-    blt L_0215a9a8
-L_0215a9d4:
-    ldr r0, [r2, #0xd04]
-    sub r0, r0, #0x1
-    str r0, [r2, #0xd04]
-L_0215a9e0:
-    ldr r0, =data_0214d5fc
-    ldrh r0, [r0, #0x0]
-    and r0, r0, #0x10
-    mov r0, r0, lsl #0x10
-    movs r0, r0, lsr #0x10
-    beq L_0215aa68
-    ldr r1, =data_ov016_0215b260
-    ldr r3, [r1, #0x0]
-    ldr r0, [r3, #0xd04]
-    cmp r0, #0x10
-    bge L_0215aa68
-    ldr r2, [r3, #0xd08]
-    mov r0, #0x0
-    cmp r2, #0x0
-    ble L_0215aa5c
-L_0215aa1c:
-    ldr ip, [r1, #0x0]
-    add r2, r0, #0x8
-    ldr r4, [ip, #0xd04]
-    add r3, ip, r0, lsl #0x4
-    add r3, r4, r3
-    ldrb r3, [r3, #0xc04]
-    add r2, r4, r2, lsl #0x5
-    add r2, r2, #0x8
-    add r3, r3, #0x1
-    add r2, ip, r2, lsl #0x1
-    strh r3, [r2, #0x4]
-    ldr r3, [r1, #0x0]
-    add r0, r0, #0x1
-    ldr r2, [r3, #0xd08]
-    cmp r0, r2
-    blt L_0215aa1c
-L_0215aa5c:
-    ldr r0, [r3, #0xd04]
-    add r0, r0, #0x1
-    str r0, [r3, #0xd04]
-L_0215aa68:
-    ldr r0, =data_0214d5fc
-    ldrh r0, [r0, #0x0]
-    and r0, r0, #0x40
-    mov r0, r0, lsl #0x10
-    movs r0, r0, lsr #0x10
-    beq L_0215ab60
-    ldr ip, =data_ov016_0215b260
-    ldr r2, [ip, #0x0]
-    ldr r0, [r2, #0xd08]
-    cmp r0, #0x1
-    ble L_0215ab60
-    ldr r1, [r2, #0xd04]
-    mov r0, #0x0
-    add r3, r1, #0x1
-    add r3, r3, r3, lsr #0x1f
-    add r4, r1, r3, asr #0x1
-    cmp r4, #0x0
-    mov r3, r3, asr #0x1
-    ble L_0215aaf0
-    mov r4, r0
-L_0215aab8:
-    ldr r2, [ip, #0x0]
-    ldr r1, [r2, #0xd08]
-    add r1, r1, #0x7
-    add r1, r0, r1, lsl #0x5
-    add r1, r1, #0x8
-    sub r1, r1, r3
-    add r1, r2, r1, lsl #0x1
-    strh r4, [r1, #0x4]
-    ldr r2, [ip, #0x0]
-    add r0, r0, #0x1
-    ldr r1, [r2, #0xd04]
-    add lr, r1, r3
-    cmp r0, lr
-    blt L_0215aab8
-L_0215aaf0:
-    ldr ip, [r2, #0xd08]
-    mov r3, ip, lsr #0x1f
-    rsb r0, r3, ip, lsl #0x1f
-    add r0, r3, r0, ror #0x1f
-    cmp r0, #0x1
-    bne L_0215ab54
-    add r0, ip, #0x1
-    add r0, r0, r0, lsr #0x1f
-    cmp r1, #0x0
-    mov r0, r0, asr #0x1
-    mov r4, #0x0
-    ble L_0215ab54
-    rsb r0, r0, #0x8
-    mov ip, r0, lsl #0x5
-    ldr r0, =data_ov016_0215b260
-    mov r3, r4
-L_0215ab30:
-    add r1, ip, #0x8
-    add r1, r2, r1, lsl #0x1
-    strh r3, [r1, #0x4]
-    ldr r2, [r0, #0x0]
-    add r4, r4, #0x1
-    ldr r1, [r2, #0xd04]
-    add ip, ip, #0x1
-    cmp r4, r1
-    blt L_0215ab30
-L_0215ab54:
-    ldr r0, [r2, #0xd08]
-    sub r0, r0, #0x1
-    str r0, [r2, #0xd08]
-L_0215ab60:
-    ldr r0, =data_0214d5fc
-    ldrh r0, [r0, #0x0]
-    and r0, r0, #0x80
-    mov r0, r0, lsl #0x10
-    movs r0, r0, lsr #0x10
-    beq L_0215abe8
-    ldr r1, =data_ov016_0215b260
-    ldr r3, [r1, #0x0]
-    ldr r0, [r3, #0xd08]
-    cmp r0, #0x10
-    bge L_0215abe8
-    ldr r2, [r3, #0xd04]
-    mov r0, #0x0
-    cmp r2, #0x0
-    ble L_0215abdc
-L_0215ab9c:
-    ldr lr, [r1, #0x0]
-    ldr ip, [lr, #0xd08]
-    add r2, lr, ip, lsl #0x4
-    add r3, r0, r2
-    add r2, ip, #0x8
-    add r2, r0, r2, lsl #0x5
-    ldrb r3, [r3, #0xc04]
-    add r2, r2, #0x8
-    add r2, lr, r2, lsl #0x1
-    add r3, r3, #0x1
-    strh r3, [r2, #0x4]
-    ldr r3, [r1, #0x0]
-    add r0, r0, #0x1
-    ldr r2, [r3, #0xd04]
-    cmp r0, r2
-    blt L_0215ab9c
-L_0215abdc:
-    ldr r0, [r3, #0xd08]
-    add r0, r0, #0x1
-    str r0, [r3, #0xd08]
-L_0215abe8:
-    bl func_ov016_0215a0a0
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov016_0215c704 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 x;
+    u8 y;
+    u16 flags;
+} TouchInfo;
+
+typedef struct {
+    u16 trg;
+    u16 cont;
+} PadInfo;
+
+typedef struct {
+    u32 unk0;
+    u16 map[0x600];
+    u8 cells[16][16];
+    s32 w;
+    s32 h;
+    u8 unkd0c[0x100];
+    s32 mode;
+} Editor;
+
+extern TouchInfo data_0214d624;
+extern Editor *data_ov016_0215b260;
+extern PadInfo data_0214d5fc;
+
+void func_ov016_0215a428(void);
+void func_ov016_0215a0a0(void);
+
+void func_ov016_0215a7a4(void)
+{
+    s32 x;
+    s32 y;
+    s16 tx;
+    s16 ty;
+    TouchInfo *tp = &data_0214d624;
+
+    if (tp->flags & 1) {
+        tx = tp->x;
+        ty = tp->y;
+        x = tx / 8 - 8;
+        y = ty / 8 - 8;
+        if (x >= 0 && x < data_ov016_0215b260->w && y >= 0 && y < data_ov016_0215b260->h) {
+            if (tp->flags & 2) {
+                if (data_ov016_0215b260->cells[y][x] == 0) {
+                    data_ov016_0215b260->mode = 1;
+                } else {
+                    data_ov016_0215b260->mode = 0;
+                }
+            }
+            if (data_ov016_0215b260->mode != 0) {
+                data_ov016_0215b260->cells[y][x] = 1;
+                data_ov016_0215b260->map[(y + 8) * 32 + x + 8] = 2;
+            } else {
+                data_ov016_0215b260->cells[y][x] = 0;
+                data_ov016_0215b260->map[(y + 8) * 32 + x + 8] = 1;
+            }
+        }
+    }
+    if ((u16)(data_0214d5fc.cont & 0x200) && (u16)(data_0214d5fc.trg & 2)) {
+        func_ov016_0215a428();
+    }
+    if ((u16)(data_0214d5fc.trg & 0x20)) {
+        if (data_ov016_0215b260->w > 1) {
+            s32 n;
+            n = (data_ov016_0215b260->h + 1) / 2;
+            for (y = 0; y < data_ov016_0215b260->h + n; y++) {
+                data_ov016_0215b260->map[(y + 8 - n) * 32 + data_ov016_0215b260->w + 7] = 0;
+            }
+            if (data_ov016_0215b260->w % 2 == 1) {
+                s32 m;
+                m = (data_ov016_0215b260->w + 1) / 2;
+                for (y = 0; y < data_ov016_0215b260->h; y++) {
+                    data_ov016_0215b260->map[(y + 8) * 32 + 8 - m] = 0;
+                }
+            }
+            data_ov016_0215b260->w--;
+        }
+    }
+    if ((u16)(data_0214d5fc.trg & 0x10)) {
+        if (data_ov016_0215b260->w < 16) {
+            for (y = 0; y < data_ov016_0215b260->h; y++) {
+                data_ov016_0215b260->map[(y + 8) * 32 + data_ov016_0215b260->w + 8] = data_ov016_0215b260->cells[y][data_ov016_0215b260->w] + 1;
+            }
+            data_ov016_0215b260->w++;
+        }
+    }
+    if ((u16)(data_0214d5fc.trg & 0x40)) {
+        if (data_ov016_0215b260->h > 1) {
+            s32 n;
+            n = (data_ov016_0215b260->w + 1) / 2;
+            for (x = 0; x < data_ov016_0215b260->w + n; x++) {
+                data_ov016_0215b260->map[(data_ov016_0215b260->h + 7) * 32 + x + 8 - n] = 0;
+            }
+            if (data_ov016_0215b260->h % 2 == 1) {
+                n = (data_ov016_0215b260->h + 1) / 2;
+                for (x = 0; x < data_ov016_0215b260->w; x++) {
+                    data_ov016_0215b260->map[(8 - n) * 32 + x + 8] = 0;
+                }
+            }
+            data_ov016_0215b260->h--;
+        }
+    }
+    if ((u16)(data_0214d5fc.trg & 0x80)) {
+        if (data_ov016_0215b260->h < 16) {
+            for (x = 0; x < data_ov016_0215b260->w; x++) {
+                data_ov016_0215b260->map[(data_ov016_0215b260->h + 8) * 32 + x + 8] = data_ov016_0215b260->cells[data_ov016_0215b260->h][x] + 1;
+            }
+            data_ov016_0215b260->h++;
+        }
+    }
+    func_ov016_0215a0a0();
 }
-// clang-format on

@@ -1,72 +1,38 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020280f0();
-extern void func_02028fd4();
-extern char data_0214da84[];
-// clang-format off
-asm void func_ov004_0216ae98(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0x4
-    mov r4, r1
-    mov r5, r0
-    cmp r4, #0x1
-    beq L_0216aecc
-    cmp r4, #0x2
-    beq L_0216aeec
-    cmp r4, #0x3
-    beq L_0216af60
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
-L_0216aecc:
-    mov r1, #0x4d
-    mov r2, #0x1
-    bl func_02028fd4
-    add r1, r5, #0xb7
-    add sp, sp, #0x4
-    swpb r0, r4, [r1]
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
-L_0216aeec:
-    bl func_020280f0
-    cmp r0, #0x0
-    bne L_0216af3c
-    ldr r0, =data_0214da84
-    ldr r2, =0x10dcd
-    ldr r3, [r0, #0x0]
-    mov r0, r5
-    ldr ip, [r3, #0x0]
-    mov r1, #0x4e
-    mul r2, ip, r2
-    add ip, r2, #0x1
-    mov r2, ip, lsl #0x10
-    mov r2, r2, lsr #0x1f
-    mov r2, r2, lsl #0x10
-    mov r2, r2, lsr #0x10
-    add r2, r2, #0x1
-    and r2, r2, #0xff
-    str ip, [r3, #0x0]
-    bl func_02028fd4
-    b L_0216af4c
-L_0216af3c:
-    mov r0, r5
-    mov r1, #0x4e
-    mov r2, #0x3
-    bl func_02028fd4
-L_0216af4c:
-    add r1, r5, #0xb7
-    add sp, sp, #0x4
-    swpb r0, r4, [r1]
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
-L_0216af60:
-    mov r1, #0x4f
-    mov r2, #0x1
-    bl func_02028fd4
-    add r1, r5, #0xb7
-    swpb r0, r4, [r1]
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov004_0216cdf8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u32 data_0214da84;
+extern void func_02028fd4(u32 obj, u32 a, u32 b);
+extern s8 func_020280f0(u32 obj);
+
+static inline u32 SwapByte(u32 v, vu8 *p)
+{
+    u32 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+
+void func_ov004_0216ae98(u32 param_1, s32 param_2)
+{
+    switch (param_2) {
+    case 1:
+        func_02028fd4(param_1, 0x4d, 1);
+        { SwapByte(param_2, (u8 *)param_1 + 0xb7); return; }
+    case 2:
+        if (func_020280f0(param_1) == 0) {
+            s32 *pp = (*(s32 **)&data_0214da84);
+            s32 iVar3 = *pp * 0x10dcd + 1;
+            *pp = iVar3;
+            func_02028fd4(param_1, 0x4e, (u8)(1 + (u16)((u32)(iVar3 * 0x10000) >> 31)));
+        } else {
+            func_02028fd4(param_1, 0x4e, 3);
+        }
+        { SwapByte(param_2, (u8 *)param_1 + 0xb7); return; }
+    case 3:
+        func_02028fd4(param_1, 0x4f, 1);
+        { SwapByte(param_2, (u8 *)param_1 + 0xb7); return; }
+    }
+    return;
+}

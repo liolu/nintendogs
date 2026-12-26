@@ -1,35 +1,22 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02020814();
-extern void func_02023644();
-extern void func_02025594();
-extern void func_020264e4();
-extern void func_0202d804();
-// clang-format off
-asm void func_ov003_021698bc(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    add r1, r4, #0x100
-    mov r2, #0x27
-    strh r2, [r1, #0x52]
-    bl func_02020814
-    add r1, r4, #0x100
-    strh r0, [r1, #0x54]
-    mov r0, r4
-    add r2, r4, #0x97
-    mov r1, #0x4
-    swpb r1, r1, [r2]
-    bl func_020264e4
-    mov r0, r4
-    bl func_02025594
-    mov r0, r4
-    mov r1, #0x3
-    mov r2, #0x2
-    bl func_02023644
-    mov r0, r4
-    mov r1, #0x3
-    bl func_0202d804
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_0216b81c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern void func_020264e4(u8 *p);
+extern void func_02025594(u8 *p);
+extern void func_02023644(u8 *p, u32 a, u32 b);
+extern void func_0202d804(u8 *p, u32 b);
+extern int func_02020814(u8 *p);
+
+void func_ov003_021698bc(u8 *param_1)
+{
+    int r;
+    *(u16 *)((u8 *)param_1 + 256 + 82) = 39;
+    r = func_02020814(param_1);
+    *(u16 *)((u8 *)param_1 + 256 + 84) = (u16)r;
+    *(param_1 + 151) = 4;
+    func_020264e4(param_1);
+    func_02025594(param_1);
+    func_02023644(param_1, 3, 2);
+    func_0202d804(param_1, 3);
 }
-// clang-format on

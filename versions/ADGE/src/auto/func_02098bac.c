@@ -1,57 +1,37 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020e1294 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02071ae4();
-extern void func_02071ce4();
-extern void func_02097a2c();
-extern void func_020c608c();
-extern void func_020c629c();
-extern char data_0213d1ac[];
-// clang-format off
-asm void func_02098bac(void) {
-    stmfd sp!, {r4, r5, r6, r7, lr}
-    sub sp, sp, #0x14
-    mov r4, r2
-    mov r2, #0x0
-    ldr r3, =data_0213d1ac
-    str r2, [sp, #0x0]
-    ldr r6, [r3, #0x0]
-    mov r7, r1
-    mov r1, #0x2
-    mov r3, #0x1f40
-    mov r5, r0
-    str r6, [sp, #0x4]
-    bl func_02097a2c
-    mov r0, r7
-    bl func_02071ce4
-    cmp r0, #0x0
-    addeq sp, sp, #0x14
-    ldmeqfd sp!, {r4, r5, r6, r7, lr}
-    bxeq lr
-    ldr r0, [r0, #0x0]
-    bl func_02071ae4
-    movs r7, r0
-    addeq sp, sp, #0x14
-    ldmeqfd sp!, {r4, r5, r6, r7, lr}
-    bxeq lr
-    add r3, sp, #0x8
-    mov r1, r4
-    mov r2, #0x3c
-    bl func_020c629c
-    mov lr, r5, lsr #0x10
-    add r3, sp, #0x8
-    mov r6, #0x4
-    mov r1, r4
-    swpb r4, r6, [r3]
-    add ip, sp, #0xe
-    mov r2, #0x3c
-    mov r0, r7
-    strh r5, [sp, #0xa]
-    strh lr, [sp, #0xc]
-    swpb r4, r2, [ip]
-    bl func_020c608c
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, lr}
-    bx lr
+extern u32 data_0213d1ac;
+extern void func_02097a2c(u8 *p, u32 a, u32 b, u32 c, u32 d, u32 e);
+extern u8 *func_02071ce4(u32 a);
+extern u32 func_02071ae4(u32 a);
+extern void func_020c629c(u32 a, u32 b, u32 c, u8 *d);
+extern void func_020c608c(u32 a, u32 b, u32 c, u8 *d);
+
+static inline void SwapB(u32 v, u8 *p)
+{
+    *(u8 *)(p) = (u8)(v);
 }
-// clang-format on
+
+void func_02098bac(u8 *param_1, u32 param_2, u32 param_3)
+{
+    u8 buf[8];
+    u8 *puVar1;
+    u32 uVar2;
+    func_02097a2c(param_1, 2, 0, 8000, 0, data_0213d1ac);
+    puVar1 = func_02071ce4(param_2);
+    if (puVar1 == 0) {
+        return;
+    }
+    uVar2 = func_02071ae4(*(u32 *)puVar1);
+    if (uVar2 == 0) {
+        return;
+    }
+    func_020c629c(uVar2, param_3, 60, buf);
+    SwapB(4, buf);
+    SwapB(60, buf + 6);
+    *(u16 *)(buf + 2) = (u16)(u32)param_1;
+    *(u16 *)(buf + 4) = (u16)((u32)param_1 >> 16);
+    func_020c608c(uVar2, param_3, 60, buf);
+}

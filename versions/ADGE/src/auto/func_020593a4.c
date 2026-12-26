@@ -1,40 +1,31 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_020596c4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02023644();
-extern void func_02025690();
-extern void func_02026468();
-extern char data_0214da84[];
-// clang-format off
-asm void func_020593a4(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    add r1, r4, #0x100
-    mov r2, #0xec
-    strh r2, [r1, #0x52]
-    add r2, r4, #0x97
-    mov r1, #0x1
-    swpb r1, r1, [r2]
-    bl func_02026468
-    mov r0, r4
-    bl func_02025690
-    ldr r0, =data_0214da84
-    ldr r2, =0x10dcd
-    ldr ip, [r0, #0x0]
-    mov r0, r4
-    ldr r3, [ip, #0x0]
-    mov r1, #0x3b
-    mul r2, r3, r2
-    add r3, r2, #0x1
-    mov r2, r3, lsl #0x10
-    mov r2, r2, lsr #0x1f
-    mov r2, r2, lsl #0x10
-    str r3, [ip, #0x0]
-    mov r3, r2, lsr #0x10
-    mov r2, #0x1
-    str r3, [r4, #0x464]
-    bl func_02023644
-    ldmfd sp!, {r4, lr}
-    bx lr
+extern u32 *data_0214da84;
+extern void func_02026468(u8 *p);
+extern void func_02025690(u8 *p);
+extern void func_02023644(u8 *p, u32 a, u32 b);
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+void func_020593a4(u8 *param_1)
+{
+    u32 *q;
+    u32 v;
+
+    *(u16 *)(param_1 + 0x152) = 0xec;
+    SwapByte(1, (vu8 *)(param_1 + 0x97));
+    func_02026468(param_1);
+    func_02025690(param_1);
+    q = data_0214da84;
+    v = *q * 0x10dcd + 1;
+    *q = v;
+    *(u32 *)(param_1 + 0x464) = (u16)((v << 16) >> 31);
+    func_02023644(param_1, 0x3b, 1);
+}

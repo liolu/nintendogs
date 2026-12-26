@@ -1,24 +1,31 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02020758();
-extern void func_02025538();
-extern void func_02026b9c();
-// clang-format off
-asm void func_ov003_02164ed0(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    add r1, r4, #0x100
-    mov r2, #0x68
-    strh r2, [r1, #0x52]
-    add r2, r4, #0x93
-    mov r1, #0xd
-    swpb r1, r1, [r2]
-    bl func_02026b9c
-    mov r0, r4
-    bl func_02025538
-    mov r0, r4
-    bl func_02020758
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_02166e30 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern void func_02026b9c(u8 *p);
+extern void func_02025538(u8 *p);
+extern void func_02020758(u8 *p);
+
+typedef struct {
+    u8 pad0[0x93];
+    u8 b93;
+    u8 pad1[0xbe];
+    u16 h152;
+} Obj;
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+void func_ov003_02164ed0(u8 *p)
+{
+    Obj *o = (Obj *)p;
+    o->h152 = 104;
+    SwapByte(13, (vu8 *)&o->b93);
+    func_02026b9c(p);
+    func_02025538(p);
+    func_02020758(p);
+}

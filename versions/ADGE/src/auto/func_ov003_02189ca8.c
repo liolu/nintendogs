@@ -1,113 +1,61 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02039588();
-extern void func_020395c4();
-extern void func_02039600();
-extern void func_0203968c();
-extern void func_020396cc();
-extern void func_0203e5ac();
-extern void func_ov003_02189e10();
-// clang-format off
-asm void func_ov003_02189ca8(void) {
-    stmfd sp!, {r4, lr}
-    sub sp, sp, #0x8
-    mov r4, r0
-    ldrsb r2, [r4, #0x8b]
-    cmp r2, #0x5
-    addls pc, pc, r2, lsl #0x2
-    b L_02189e04
-L_02189cc4:
-    b L_02189dd8
-    b L_02189da0
-    b L_02189d5c
-    b L_02189d4c
-    b L_02189d14
-    b L_02189cdc
-L_02189cdc:
-    mov ip, #0x2
-    mov r2, #0x3c
-    mov r3, #0xc8
-    str ip, [sp, #0x0]
-    bl func_ov003_02189e10
-    cmp r0, #0x0
-    addne sp, sp, #0x8
-    ldmnefd sp!, {r4, lr}
-    bxne lr
-    mov r0, r4
-    bl func_02039588
-    add sp, sp, #0x8
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_02189d14:
-    mov ip, #0x1
-    mov r2, #0x3c
-    mov r3, #0x32
-    str ip, [sp, #0x0]
-    bl func_ov003_02189e10
-    cmp r0, #0x0
-    addne sp, sp, #0x8
-    ldmnefd sp!, {r4, lr}
-    bxne lr
-    mov r0, r4
-    bl func_020395c4
-    add sp, sp, #0x8
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_02189d4c:
-    bl func_02039600
-    add sp, sp, #0x8
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_02189d5c:
-    add r1, r4, #0x100
-    ldrh r1, [r1, #0x1e]
-    cmp r1, #0x14
-    bls L_02189d7c
-    mov r1, #0x2
-    mov r2, #0x10
-    bl func_0203e5ac
-    b L_02189d88
-L_02189d7c:
-    mov r1, #0x2
-    mov r2, #0x3
-    bl func_0203e5ac
-L_02189d88:
-    add r1, r4, #0x97
-    mov r0, #0x1
-    swpb r0, r0, [r1]
-    add sp, sp, #0x8
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_02189da0:
-    mov ip, #0x0
-    mov r2, #0x1e
-    mov r3, #0x6
-    str ip, [sp, #0x0]
-    bl func_ov003_02189e10
-    cmp r0, #0x0
-    addne sp, sp, #0x8
-    ldmnefd sp!, {r4, lr}
-    bxne lr
-    mov r0, r4
-    bl func_0203968c
-    add sp, sp, #0x8
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_02189dd8:
-    mov ip, #0x0
-    mov r2, #0x3c
-    mov r3, #0xc
-    str ip, [sp, #0x0]
-    bl func_ov003_02189e10
-    cmp r0, #0x0
-    addne sp, sp, #0x8
-    ldmnefd sp!, {r4, lr}
-    bxne lr
-    mov r0, r4
-    bl func_020396cc
-L_02189e04:
-    add sp, sp, #0x8
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_0218bc08 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern s32 func_ov003_02189e10(u8 *p, s32 a, s32 b, s32 c, s32 d);
+extern s32 func_02039588(u8 *p);
+extern s32 func_020395c4(u8 *p);
+extern s32 func_02039600(u8 *p);
+extern void func_0203e5ac(u8 *p, s32 a, s32 b);
+extern s32 func_0203968c(u8 *p);
+extern s32 func_020396cc(u8 *p);
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+void func_ov003_02189ca8(u8 *param_1, s32 param_2)
+{
+    s32 uVar2;
+
+    switch (*(s8 *)(param_1 + 0x8b)) {
+    case 5:
+        uVar2 = func_ov003_02189e10(param_1, param_2, 60, 200, 2);
+        if (uVar2 != 0) {
+            (u32)uVar2; return;
+        }
+        (u32)func_02039588(param_1); return;
+    case 4:
+        uVar2 = func_ov003_02189e10(param_1, param_2, 60, 50, 1);
+        if (uVar2 != 0) {
+            (u32)uVar2; return;
+        }
+        (u32)func_020395c4(param_1); return;
+    case 3:
+        (u32)func_02039600(param_1); return;
+    case 2:
+        if (*(u16 *)(param_1 + 0x11e) > 20) {
+            func_0203e5ac(param_1, 2, 16);
+        } else {
+            func_0203e5ac(param_1, 2, 3);
+        }
+        (u32)SwapByte(1, (vu8 *)(param_1 + 0x97)); return;
+    case 1:
+        uVar2 = func_ov003_02189e10(param_1, param_2, 30, 6, 0);
+        if (uVar2 != 0) {
+            (u32)uVar2; return;
+        }
+        (u32)func_0203968c(param_1); return;
+    case 0:
+        uVar2 = func_ov003_02189e10(param_1, param_2, 60, 12, 0);
+        if (uVar2 != 0) {
+            (u32)uVar2; return;
+        }
+        (u32)func_020396cc(param_1); return;
+    default:
+        break;
+    }
+}

@@ -1,70 +1,46 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02023644();
-extern void func_02025ba0();
-extern void func_0202674c();
-// clang-format off
-asm void func_ov003_02162b7c(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    add r1, r4, #0x100
-    mov r2, #0x12
-    strh r2, [r1, #0x52]
-    add r2, r4, #0x93
-    mov r1, #0x5
-    swpb r1, r1, [r2]
-    bl func_0202674c
-    mov r0, r4
-    bl func_02025ba0
-    ldrsh r0, [r4, #0xee]
-    sub r0, r0, #0x39c
-    cmp r0, #0x7
-    addls pc, pc, r0, lsl #0x2
-    b L_02162bfc
-L_02162bbc:
-    b L_02162bdc
-    b L_02162bec
-    b L_02162bdc
-    b L_02162bec
-    b L_02162bdc
-    b L_02162bec
-    b L_02162bdc
-    b L_02162bec
-L_02162bdc:
-    add r1, r4, #0x98
-    mov r0, #0x7
-    swpb r0, r0, [r1]
-    b L_02162c1c
-L_02162bec:
-    add r1, r4, #0x98
-    mov r0, #0x8
-    swpb r0, r0, [r1]
-    b L_02162c1c
-L_02162bfc:
-    ldrsb r0, [r4, #0x96]
-    cmp r0, #0x1
-    addeq r1, r4, #0x98
-    moveq r0, #0x7
-    swpeqb r0, r0, [r1]
-    addne r1, r4, #0x98
-    movne r0, #0x8
-    swpneb r0, r0, [r1]
-L_02162c1c:
-    ldrsb r0, [r4, #0x98]
-    cmp r0, #0x7
-    bne L_02162c40
-    mov r0, r4
-    mov r1, #0x23
-    mov r2, #0x3
-    bl func_02023644
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_02162c40:
-    mov r0, r4
-    mov r1, #0x23
-    mov r2, #0x4
-    bl func_02023644
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_02164adc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern void func_0202674c(u8 *p);
+extern void func_02025ba0(u8 *p);
+extern void func_02023644(u8 *p, u32 a, u32 b);
+
+static inline void SwapByte(u32 v, vu8 *p)
+{
+    *(u8 *)(p) = (u8)(v);
 }
-// clang-format on
+
+void func_ov003_02162b7c(u8 *param_1)
+{
+    *(u16 *)(param_1 + 0x152) = 0x12;
+    SwapByte(5, (vu8 *)(param_1 + 147));
+    func_0202674c(param_1);
+    func_02025ba0(param_1);
+    switch (*(s16 *)(param_1 + 0xee)) {
+    case 0x39c:
+    case 0x39e:
+    case 0x3a0:
+    case 0x3a2:
+        SwapByte(7, (vu8 *)(param_1 + 152));
+        break;
+    case 0x39d:
+    case 0x39f:
+    case 0x3a1:
+    case 0x3a3:
+        SwapByte(8, (vu8 *)(param_1 + 152));
+        break;
+    default:
+        if (*(s8 *)(param_1 + 0x96) == 1) {
+            SwapByte(7, (vu8 *)(param_1 + 152));
+        } else {
+            SwapByte(8, (vu8 *)(param_1 + 152));
+        }
+        break;
+    }
+    if (*(volatile s8 *)(param_1 + 152) == 7) {
+        func_02023644(param_1, 0x23, 3);
+        return;
+    }
+    func_02023644(param_1, 0x23, 4);
+}

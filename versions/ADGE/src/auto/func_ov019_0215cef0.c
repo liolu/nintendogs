@@ -1,30 +1,13 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_ov019_0215ad78();
-// clang-format off
-asm void func_ov019_0215cef0(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    bl func_ov019_0215ad78
-    cmp r0, #0x0
-    movne r1, #0x100
-    strne r1, [r0, #0x24]
-    strne r1, [r0, #0x28]
-    movne r1, #0xcd0
-    strne r1, [r0, #0x2c]
-    mov r0, r4
-    bl func_ov019_0215ad78
-    cmp r0, #0x0
-    ldmeqfd sp!, {r4, lr}
-    bxeq lr
-    ldrh r2, [r0, #0x20]
-    add r1, r0, #0x1
-    bic r2, r2, #0x1
-    strh r2, [r0, #0x20]
-    ldrb r0, [r0, #0x1]
-    bic r0, r0, #0x1
-    swpb r0, r0, [r1]
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov019_0215ee50 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+static inline u8 SwapByte(u32 v, vu8 *p) { u8 old; *(u8 *)(p) = (u8)(v); return old; }
+typedef struct { u8 f0; u8 f1; u8 pad2[0x1e]; u16 f20; u16 pad22; s32 f24; s32 f28; s32 f2c; } Unk;
+extern Unk *func_ov019_0215ad78(void *obj);
+
+void func_ov019_0215cef0(void *obj) {
+    Unk *p = func_ov019_0215ad78(obj);
+    if (p) { p->f24 = 0x100; p->f28 = 0x100; p->f2c = 0xcd0; }
+    p = func_ov019_0215ad78(obj);
+    if (p) { p->f20 = p->f20 & ~1; SwapByte(p->f1 & ~1, &p->f1); }
 }
-// clang-format on

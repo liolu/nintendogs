@@ -1,58 +1,33 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_ov004_0216ddf4[];
-extern char data_ov004_0216df50[];
-extern char data_ov004_0216dfcc[];
-extern char data_ov004_0216e3c0[];
-// clang-format off
-asm void func_ov004_0215a9d8(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x30
-    ldr r4, =data_ov004_0216df50
-    add lr, sp, #0x0
-    mov r5, r0
-    mov r2, #0x4
-L_0215a9f0:
-    ldrb r0, [r4], #0x1
-    ldrb r1, [r4], #0x1
-    subs r2, r2, #0x1
-    swpb r0, r0, [lr]
-    add lr, lr, #0x1
-    swpb r0, r1, [lr]
-    add lr, lr, #0x1
-    bne L_0215a9f0
-    ldr r7, =data_ov004_0216dfcc
-    add r6, sp, #0xc
-    ldmia r7!, {r0, r1, r2, r3}
-    mov ip, r6
-    stmia r6!, {r0, r1, r2, r3}
-    ldrb r8, [r4, #0x0]
-    ldmia r7, {r0, r1, r2, r3}
-    stmia r6, {r0, r1, r2, r3}
-    ldr r4, =data_ov004_0216e3c0
-    swpb r0, r8, [lr]
-    ldr r1, [r4, #0x0]
-    ldr r3, =data_ov004_0216ddf4
-    add r0, r1, #0x3000
-    ldr r0, [r0, #0x6c4]
-    add r2, r0, #0x2000
-    add r1, r0, #0x2200
-    ldrb lr, [r2, #0x305]
-    ldrsb r4, [r1, #0xa2]
-    add r0, r0, #0x2300
-    add r1, r3, lr, lsl #0x2
-    ldrsb r4, [r4, r1]
-    add r3, sp, #0x0
-    mov r1, #0x3
-    ldr r4, [ip, r4, lsl #0x2]
-    ldrsb lr, [r0, #0x14]
-    mla r0, r4, r1, r3
-    ldrsb r0, [r5, r0]
-    add r2, r2, #0x314
-    add r0, lr, r0
-    swpb r0, r0, [r2]
-    add sp, sp, #0x30
-    ldmfd sp!, {r4, r5, r6, r7, r8, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov004_0215c938 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct { s8 v[3][3]; } Tbl33;
+typedef struct { s32 v[8]; } Map8;
+
+typedef struct {
+    u8 pad0[0x22a2];
+    s8 f22a2;
+    u8 pad1[0x2305 - 0x22a3];
+    u8 f2305;
+    u8 pad2[0x2314 - 0x2306];
+    s8 f2314;
+} Work;
+
+typedef struct {
+    u8 pad[0x36c4];
+    Work *work;
+} Mgr;
+
+extern Mgr *data_ov004_0216e3c0;
+extern const s8 data_ov004_0216ddf4[][4];
+extern const Tbl33 data_ov004_0216df50;
+extern const Map8 data_ov004_0216dfcc;
+
+void func_ov004_0215a9d8(s32 param_1)
+{
+    Tbl33 tbl = data_ov004_0216df50;
+    Map8 map = data_ov004_0216dfcc;
+    Work *w = data_ov004_0216e3c0->work;
+    w->f2314 += tbl.v[map.v[data_ov004_0216ddf4[w->f2305][w->f22a2]]][param_1];
 }
-// clang-format on

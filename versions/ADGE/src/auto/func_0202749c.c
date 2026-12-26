@@ -1,10 +1,5 @@
-#include "m2c.h"
-
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_0202749c(void) {
-    add r2, r0, #0x89
-    swpb r0, r1, [r2]
-    bx lr
-}
-// clang-format on
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020274ac from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+static inline u8 SwapByte(u32 v, vu8 *p) { u8 old; *(u8 *)(p) = (u8)(v); return old; }
+void func_0202749c(u8 *obj, u32 v) { SwapByte(v, obj + 0x89); return; }

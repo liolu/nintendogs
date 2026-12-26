@@ -1,45 +1,52 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" */
+/* func_0204294c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_0214da84[];
-// clang-format off
-asm void func_0204262c(void) {
-    ldr r1, =data_0214da84
-    mvn r0, #0x0
-    ldr r2, [r1, #0x0]
-    ldrsb r1, [r2, #0x9]
-    cmp r1, r0
-    bxeq lr
-    cmp r1, #0x0
-    blt L_02042654
-    cmp r1, #0x3
-    blt L_0204265c
-L_02042654:
-    mov r2, #0x0
-    b L_02042664
-L_0204265c:
-    add r0, r2, r1, lsl #0x2
-    ldr r2, [r0, #0x54]
-L_02042664:
-    cmp r2, #0x0
-    bxeq lr
-    add r1, r2, #0xa8
-    mov ip, #0x0
-    swpb r0, ip, [r1]
-    add r0, r2, #0x100
-    strh ip, [r0, #0x12]
-    mov r0, #0x59
-    strh r0, [r2, #0xf0]
-    add r1, r2, #0xa5
-    mov r0, #0x3
-    swpb r0, r0, [r1]
-    ldr r2, =data_0214da84
-    mvn r3, #0x0
-    ldr r0, [r2, #0x0]
-    add r1, r0, #0x9
-    swpb r0, r3, [r1]
-    ldr r0, [r2, #0x0]
-    str ip, [r0, #0x40]
-    bx lr
+extern u8 *data_0214da84;
+
+static inline void SwapByte(u32 v, vu8 *p)
+{
+    *(u8 *)(p) = (u8)(v);
 }
-// clang-format on
+
+static inline void SwapR0(u32 v, vu8 *p)
+{
+    *(u8 *)(p) = (u8)(v);
+}
+
+void func_0204262c(void)
+{
+    s32 n;
+    u8 *o;
+    u8 *g;
+    u32 z;
+    s32 m1;
+    u8 * volatile *gp;
+    u8 *gq;
+    g = data_0214da84;
+    n = *(s8 *)(g + 9);
+    if (n == -1) {
+        return;
+    }
+    if (n < 0) goto Lzero;
+    if (n < 3) goto Ltab;
+Lzero:
+    o = 0;
+    goto Ljoin;
+Ltab:
+    o = *(u8 **)(g + n * 4 + 0x54);
+Ljoin:
+    if (o == 0) {
+        return;
+    }
+    z = 0;
+    SwapR0(z, (vu8 *)(o + 168));
+    *(u16 *)((u32)(o + 256) + 18) = (u16)z;
+    *(u16 *)(o + 0xf0) = 89;
+    SwapByte(3, (vu8 *)(o + 165));
+    m1 = -1;
+    gp = (u8 * volatile *)&data_0214da84;
+    gq = *gp + 9;
+    SwapR0(m1, (vu8 *)gq);
+    *(u32 *)(*gp + 0x40) = z;
+}

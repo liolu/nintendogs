@@ -1,40 +1,34 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02025594();
-extern void func_0202674c();
-extern void func_02033e78();
-extern void func_020e1478();
-extern char data_0215a04c[];
-// clang-format off
-asm void func_ov003_0216e6b0(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    add r1, r4, #0x100
-    mov r2, #0x12
-    strh r2, [r1, #0x52]
-    mov r3, #0x1
-    strh r3, [r1, #0x56]
-    add r2, r4, #0x93
-    mov r1, #0x5
-    swpb r1, r1, [r2]
-    add r2, r4, #0x98
-    swpb r1, r3, [r2]
-    bl func_0202674c
-    mov r0, r4
-    bl func_02025594
-    ldr r1, [r4, #0x948]
-    mov r0, r4
-    orr r1, r1, #0x1
-    str r1, [r4, #0x948]
-    bl func_02033e78
-    ldr r0, =data_0215a04c
-    ldr r0, [r0, #0x0]
-    ldrh r0, [r0, #0x0]
-    cmp r0, #0x1
-    ldmnefd sp!, {r4, lr}
-    bxne lr
-    bl func_020e1478
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_02170610 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern void func_0202674c(u8 *p);
+extern void func_02025594(u8 *p);
+extern void func_02033e78(u8 *p);
+extern void func_020e1478(void);
+extern void *data_0215a04c;
+
+typedef struct { u8 pad[0x152]; u16 s0; u8 pad2[2]; u16 s1; } Lo;
+
+typedef struct {
+    u8 pad[0x948];
+    u32 flags;
+} Obj;
+
+void func_ov003_0216e6b0(u8 *p)
+{
+    u32 fl;
+    Lo *l = (Lo *)p;
+    l->s0 = 18;
+    l->s1 = 1;
+    *(u8 *)(p + 147) = 5;
+    *(u8 *)(p + 152) = 1;
+    func_0202674c(p);
+    func_02025594(p);
+    fl = ((Obj *)p)->flags;
+    ((Obj *)p)->flags = fl | 1;
+    func_02033e78(p);
+    if (*(u16 *)data_0215a04c == 1) {
+        func_020e1478();
+    }
 }
-// clang-format on

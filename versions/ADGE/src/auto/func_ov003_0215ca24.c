@@ -1,56 +1,43 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02023580();
-extern void func_02025594();
-extern void func_020264e4();
-extern void func_0202d6e0();
-extern void func_02081208();
-extern void func_0208d438();
-extern char data_021384a4[];
-extern char data_02138510[];
-extern char data_0215a02c[];
-// clang-format off
-asm void func_ov003_0215ca24(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    ldr r2, =0x1e7
-    add r1, r4, #0x100
-    strh r2, [r1, #0x52]
-    add r2, r4, #0x97
-    mov r1, #0x4
-    swpb r1, r1, [r2]
-    bl func_020264e4
-    mov r0, r4
-    bl func_02025594
-    mov r0, r4
-    mov r1, #0x7
-    bl func_0202d6e0
-    ldr r0, =data_0215a02c
-    ldrsb r3, [r4, #0x88]
-    ldr r0, [r0, #0x0]
-    ldr r2, =data_02138510
-    cmp r0, #0x0
-    ldrne r0, [r0, #0x0]
-    ldr r2, [r2, r3, lsl #0x2]
-    moveq r0, #0x0
-    mov r1, #0xf
-    bl func_02081208
-    ldr r0, =data_0215a02c
-    ldrsb r3, [r4, #0x88]
-    ldr r0, [r0, #0x0]
-    ldr r2, =data_021384a4
-    cmp r0, #0x0
-    ldrne r0, [r0, #0x0]
-    ldr r2, [r2, r3, lsl #0x2]
-    moveq r0, #0x0
-    mov r1, #0x10
-    bl func_02081208
-    mov r0, #0x1e
-    mov r1, #0x7f
-    bl func_0208d438
-    mov r0, r4
-    bl func_02023580
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_0215e984 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 pad[0x52];
+    s16 v;
+} Blk1;
+
+extern s32 *data_0215a02c;
+extern void *data_02138510[];
+extern void *data_021384a4[];
+extern void func_020264e4(u8 *);
+extern void func_02025594(u8 *);
+extern void func_0202d6e0(u8 *, s32);
+extern void func_02081208(s32, s32, void *);
+extern void func_0208d438(s32, s32);
+extern void func_02023580(u8 *);
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+void func_ov003_0215ca24(u8 *p)
+{
+    s32 *q;
+    s32 val;
+
+    ((Blk1 *)(p + 0x100))->v = 0x1e7;
+    SwapByte(4, p + 151);
+    func_020264e4(p);
+    func_02025594(p);
+    func_0202d6e0(p, 7);
+    q = data_0215a02c;
+    func_02081208(q != 0 ? *q : 0, 15, data_02138510[*(s8 *)(p + 0x88)]);
+    q = data_0215a02c;
+    func_02081208(q != 0 ? *q : 0, 16, data_021384a4[*(s8 *)(p + 0x88)]);
+    func_0208d438(0x1e, 0x7f);
+    func_02023580(p);
+}

@@ -1,28 +1,27 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0208e264 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void _s32_div_f();
-extern char data_02159e28[];
-// clang-format off
-asm void func_020c91d0(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0x4
-    ldr r1, =data_02159e28
-    ldr r1, [r1, #0x0]
-    ldr r1, [r1, #0x8]
-    add r4, r1, r0, lsl #0x2
-    ldrb r3, [r4, #0x1]
-    ldrb r2, [r1, r0, lsl #0x2]
-    ldrb r1, [r4, #0x2]
-    add r0, r3, #0x1
-    add r2, r2, r3
-    and r5, r2, #0xff
-    bl _s32_div_f
-    add r2, r4, #0x1
-    swpb r0, r1, [r2]
-    mov r0, r5
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+extern u8 *data_02159e28;
+extern u64 _s32_div_f(u32 a, u32 b);
+
+u8 func_020c91d0(u32 p)
+{
+    u8 sum;
+    u8 *w;
+    u8 *e;
+    u8 b0;
+    u8 b1;
+    u8 b2;
+    u64 r;
+
+    w = *(u8 **)(data_02159e28 + 8);
+    e = w + (p << 2);
+    b1 = e[1];
+    b0 = w[p << 2];
+    b2 = e[2];
+    sum = (b0 + b1) & 0xff;
+    r = _s32_div_f(b1 + 1, b2);
+    e[1] = (u8)(r >> 32);
+    return sum;
 }
-// clang-format on

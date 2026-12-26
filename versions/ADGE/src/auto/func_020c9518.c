@@ -1,69 +1,56 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_strength_reduction off" */
+/* func_0208e5ac from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020038a8();
-extern void func_0206cbf8();
-// clang-format off
-asm void func_020c9518(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x14
-    mov r8, r2
-    str r1, [sp, #0x4]
-    mov r1, r8, lsl #0x5
-    str r0, [sp, #0x0]
-    mov r7, r3
-    ldr r6, [sp, #0x38]
-    bl func_020038a8
-    mov r5, r0
-    cmp r8, #0x0
-    mov r4, #0x0
-    ble L_020c95ec
-    str r4, [sp, #0xc]
-    mov r9, r4
-    str r4, [sp, #0x8]
-    mov r11, #0x1000
-L_020c955c:
-    ldr r0, [r7, #0x4]
-    ldr r10, [sp, #0x8]
-    cmp r0, #0x0
-    beq L_020c95a4
-    ldrb r1, [r0, #0x18]
-    ldr r0, [sp, #0x0]
-    mov r1, r1, lsl #0x1
-    add r1, r1, #0x1c
-    bic r10, r1, #0x3
-    mov r1, r10
-    bl func_020038a8
-    ldr r1, [sp, #0xc]
-    mov r2, r10
-    str r1, [sp, #0x10]
-    mov r10, r0
-    ldr r0, [sp, #0x10]
-    mov r1, r10
-    bl func_0206cbf8
-L_020c95a4:
-    add r2, r5, r4, lsl #0x5
-    swpb r0, r9, [r2]
-    add r1, r2, #0x1
-    swpb r0, r9, [r1]
-    add r4, r4, #0x1
-    strh r9, [r2, #0x2]
-    strh r9, [r2, #0x4]
-    strh r9, [r2, #0x6]
-    str r11, [r2, #0x8]
-    ldr r0, [sp, #0x4]
-    str r9, [r2, #0xc]
-    strh r0, [r2, #0x10]
-    strh r9, [r2, #0x12]
-    str r7, [r2, #0x14]
-    str r10, [r2, #0x18]
-    str r6, [r2, #0x1c]
-    cmp r4, r8
-    blt L_020c955c
-L_020c95ec:
-    mov r0, r5
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+extern s32 func_020038a8(u32 *p, u32 n);
+extern void func_0206cbf8(s32 a, u32 *b, u32 n);
+
+
+u32 *func_020c9518(u32 *param_1, u16 param_2, s32 param_3, u8 *param_4, u32 param_5)
+{
+    u32 p5c;
+    u8 *base;
+    u32 k;
+    s32 i;
+    u8 *e;
+    u32 *puVar2;
+    u32 uVar5;
+    u16 z;
+
+    p5c = param_5;
+    base = (u8 *)func_020038a8(param_1, param_3 << 5);
+    i = 0;
+    if (param_3 > 0) {
+        u32 vA;
+        u32 vB;
+        vu32 vC;
+        z = 0;
+        vB = 0;
+        vA = 0;
+        k = 0x1000;
+        do {
+            puVar2 = (u32 *)vA;
+            if (*(s32 *)(param_4 + 4) != 0) {
+                uVar5 = (u32)(*(u8 *)(*(s32 *)(param_4 + 4) + 0x18) * 2 + 0x1c) & 0xfffffffc;
+                puVar2 = (u32 *)func_020038a8(param_1, uVar5);
+                vC = vB;
+                func_0206cbf8(vC, puVar2, uVar5);
+            }
+            e = base + i * 32;
+            e[0] = z;
+            e[1] = z;
+            *(u16 *)(e + 2) = z;
+            *(u16 *)(e + 4) = z;
+            *(u16 *)(e + 6) = z;
+            *(u32 *)(e + 8) = k;
+            *(u32 *)(e + 0xc) = z;
+            *(u16 *)(e + 0x10) = param_2;
+            *(u16 *)(e + 0x12) = z;
+            *(u8 **)(e + 0x14) = param_4;
+            *(u32 **)(e + 0x18) = puVar2;
+            *(u32 *)(e + 0x1c) = p5c;
+            i = i + 1;
+        } while (i < param_3);
+    }
+    return (u32 *)base;
 }
-// clang-format on

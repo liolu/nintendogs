@@ -1,109 +1,48 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020093f8();
-extern void func_02023580();
-extern void func_02025594();
-extern void func_020264e4();
-extern void func_02028120();
-extern void func_0202d6e0();
-extern void func_0208ff8c();
-// clang-format off
-asm void func_ov003_0215c4e8(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
-    sub sp, sp, #0x14
-    mov r4, r0
-    add r1, r4, #0x100
-    mov r2, #0x1b
-    strh r2, [r1, #0x52]
-    mov r2, #0x1
-    strh r2, [r1, #0x54]
-    add r2, r4, #0x97
-    mov r1, #0x4
-    swpb r1, r1, [r2]
-    bl func_020264e4
-    mov r0, r4
-    bl func_02025594
-    mov r0, r4
-    mov r1, #0x2
-    bl func_0202d6e0
-    add r0, r4, #0x2dc
-    add r3, sp, #0x4
-    ldmia r0, {r0, r1, r2}
-    stmia r3, {r0, r1, r2}
-    mov r0, r4
-    bl func_02028120
-    ldr r2, =0x1ccd
-    mov lr, #0x0
-    umull r9, r8, r0, r2
-    mov ip, #0x800
-    adds r9, r9, ip
-    mla r8, r0, lr, r8
-    mov r7, r0, asr #0x1f
-    mla r8, r7, r2, r8
-    ldr r1, [sp, #0x8]
-    mov r9, r9, lsr #0xc
-    adc r0, r8, #0x0
-    orr r9, r9, r0, lsl #0x14
-    add r0, r1, r9
-    add r3, sp, #0x4
-    str r0, [sp, #0x8]
-    add r6, r4, #0x490
-    ldmia r3, {r0, r1, r2}
-    stmia r6, {r0, r1, r2}
-    mov r5, #0x1
-    mov r2, lr
-    mov r0, r4
-    mov r1, #0x4f
-    str r5, [sp, #0x0]
-    bl func_020093f8
-    mov r0, r5
-    str r0, [sp, #0x0]
-    mov r0, r4
-    mov r1, #0x49
-    mov r2, #0x0
-    add r3, sp, #0x4
-    bl func_020093f8
-    mov r0, r5
-    str r0, [sp, #0x0]
-    mov r0, r4
-    mov r1, #0x4a
-    mov r2, #0x0
-    add r3, sp, #0x4
-    bl func_020093f8
-    mov r0, r5
-    str r0, [sp, #0x0]
-    mov r0, r4
-    mov r1, #0x4b
-    mov r2, #0x0
-    add r3, sp, #0x4
-    bl func_020093f8
-    mov r0, r5
-    str r0, [sp, #0x0]
-    mov r0, r4
-    mov r1, #0x4c
-    mov r2, #0x0
-    add r3, sp, #0x4
-    bl func_020093f8
-    mov r0, r5
-    str r0, [sp, #0x0]
-    mov r0, r4
-    mov r1, #0x4d
-    mov r2, #0x0
-    add r3, sp, #0x4
-    bl func_020093f8
-    mov r0, r5
-    str r0, [sp, #0x0]
-    mov r0, r4
-    mov r1, #0x4e
-    mov r2, #0x0
-    add r3, sp, #0x4
-    bl func_020093f8
-    mov r0, r4
-    bl func_02023580
-    mov r0, #0x45
-    bl func_0208ff8c
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_0215e448 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u32 w[3];
+} T3;
+
+extern void func_020264e4(int a);
+extern void func_02025594(int a);
+extern void func_0202d6e0(int a, int b);
+extern u32 func_02028120(int a);
+extern void func_020093f8(int a, int b, int c, s32 *d, int e);
+extern void func_02023580(int a);
+extern void func_0208ff8c(int a);
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+void func_ov003_0215c4e8(int param_1)
+{
+    s32 blk[4];
+    u32 uVar1;
+
+    *(u16 *)((u8 *)param_1 + 256 + 82) = 0x1b;
+    *(u16 *)((u8 *)param_1 + 256 + 84) = 1;
+    SwapByte(4, (vu8 *)(151 + param_1));
+    func_020264e4(param_1);
+    func_02025594(param_1);
+    func_0202d6e0(param_1, 2);
+    *(T3 *)&blk[0] = *(T3 *)(param_1 + 0x2dc);
+    uVar1 = func_02028120(param_1);
+    blk[1] += (s32)((((s64)(int)uVar1) * 0x1ccd + 0x800) >> 12);
+    *(T3 *)((u32)param_1 + 0x490) = *(T3 *)&blk[0];
+    func_020093f8(param_1, 0x4f, 0, &blk[0], 1);
+    func_020093f8(param_1, 0x49, 0, &blk[0], 1);
+    func_020093f8(param_1, 0x4a, 0, &blk[0], 1);
+    func_020093f8(param_1, 0x4b, 0, &blk[0], 1);
+    func_020093f8(param_1, 0x4c, 0, &blk[0], 1);
+    func_020093f8(param_1, 0x4d, 0, &blk[0], 1);
+    func_020093f8(param_1, 0x4e, 0, &blk[0], 1);
+    func_02023580(param_1);
+    func_0208ff8c(0x45);
+}

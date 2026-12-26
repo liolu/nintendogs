@@ -1,185 +1,118 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02026e58();
-extern void func_02027ed0();
-extern void func_0202a520();
-extern void func_0202bdf0();
-extern void func_0203614c();
-extern void func_0203e5e8();
-extern void func_ov003_0218c400();
-extern char data_0214da84[];
-extern char data_0215a064[];
-// clang-format off
-asm void func_ov003_0217df20(void) {
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r6, r0
-    ldrsb r0, [r6, #0x93]
-    mov r5, r1
-    mov r4, r2
-    cmp r0, #0x0
-    beq L_0217dfc8
-    cmp r5, #0x8
-    addls pc, pc, r5, lsl #0x2
-    b L_0217dfb0
-L_0217df48:
-    b L_0217dfb0
-    b L_0217dfb0
-    b L_0217dfb0
-    b L_0217dfb0
-    b L_0217dfb0
-    b L_0217df90
-    b L_0217df90
-    b L_0217df6c
-    b L_0217df6c
-L_0217df6c:
-    ldr r0, [r6, #0x484]
-    cmp r0, #0x0
-    addeq r0, r6, #0x100
-    moveq r1, #0x5000
-    streqh r1, [r0, #0x2e]
-    addne r0, r6, #0x100
-    movne r1, #0xb000
-    strneh r1, [r0, #0x2e]
-    b L_0217dfb0
-L_0217df90:
-    ldr r0, [r6, #0x484]
-    cmp r0, #0x0
-    addeq r0, r6, #0x100
-    moveq r1, #0x2000
-    streqh r1, [r0, #0x2e]
-    addne r0, r6, #0x100
-    movne r1, #0xe000
-    strneh r1, [r0, #0x2e]
-L_0217dfb0:
-    ldr r0, =data_0215a064
-    add r3, r6, #0x3b4
-    ldr r0, [r0, #0x0]
-    add r0, r0, #0x9c
-    ldmia r0, {r0, r1, r2}
-    stmia r3, {r0, r1, r2}
-L_0217dfc8:
-    ldr r0, =0x4000304
-    ldrh r0, [r0, #0x0]
-    and r0, r0, #0x8000
-    movs r0, r0, asr #0xf
-    bne L_0217e038
-    ldr r0, =data_0215a064
-    ldr r1, [r0, #0x0]
-    ldrh r0, [r1, #0x84]
-    ands r0, r0, #0x1
-    beq L_0217e038
-    ldr r0, [r1, #0x98]
-    ldr r1, [r1, #0x94]
-    cmp r0, #0x0
-    rsble r0, r0, #0x0
-    cmp r1, #0x0
-    rsble r1, r1, #0x0
-    add r0, r1, r0
-    cmp r0, #0xa
-    ble L_0217e028
-    mov r0, r6
-    mov r1, #0x5
-    mov r2, #0x1e
-    bl func_02027ed0
-    b L_0217e038
-L_0217e028:
-    mov r0, r6
-    mov r1, #0x5
-    mvn r2, #0x9
-    bl func_02027ed0
-L_0217e038:
-    mov r0, r6
-    bl func_02026e58
-    cmp r0, #0x0
-    addne r0, r6, #0x100
-    movne r1, #0x0
-    strneh r1, [r0, #0x1c]
-    addeq r0, r6, #0x100
-    ldreqh r1, [r0, #0x1c]
-    addeq r1, r1, #0x1
-    streqh r1, [r0, #0x1c]
-    ldr r0, =data_0215a064
-    ldr r0, [r0, #0x0]
-    ldr r1, [r0, #0x98]
-    ldr r0, [r0, #0x94]
-    cmp r1, #0x0
-    rsble r1, r1, #0x0
-    cmp r0, #0x0
-    rsble r0, r0, #0x0
-    add r0, r0, r1
-    cmp r0, #0x2
-    addgt r0, r6, #0x100
-    ldrgth r1, [r0, #0x1e]
-    addgt r1, r1, #0x1
-    strgth r1, [r0, #0x1e]
-    bgt L_0217e0b0
-    add r0, r6, #0x100
-    ldrh r1, [r0, #0x1e]
-    cmp r1, #0x0
-    subne r1, r1, #0x1
-    strneh r1, [r0, #0x1e]
-L_0217e0b0:
-    ldr r1, [r6, #0x488]
-    add r0, r6, #0x100
-    add r1, r1, #0x1
-    str r1, [r6, #0x488]
-    ldrh r0, [r0, #0x1c]
-    mov r2, r4
-    cmp r0, #0x0
-    addeq r1, r6, #0xb9
-    moveq r0, #0x1
-    swpeqb r0, r0, [r1]
-    addne r1, r6, #0xb9
-    movne r0, #0x0
-    swpneb r0, r0, [r1]
-    mov r1, r5
-    mov r0, r6
-    bl func_0202bdf0
-    cmp r0, #0x0
-    movne r0, #0x1
-    ldmnefd sp!, {r4, r5, r6, lr}
-    bxne lr
-    mov r0, r6
-    bl func_0203614c
-    cmp r0, #0x0
-    beq L_0217e120
-    mov r0, r6
-    bl func_0202a520
-    cmp r0, #0x0
-    beq L_0217e134
-L_0217e120:
-    mov r0, r6
-    mov r1, r5
-    bl func_ov003_0218c400
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0217e134:
-    ldr r1, =data_0214da84
-    ldr r0, =0x10dcd
-    ldr r3, [r1, #0x0]
-    mov r1, #0x190
-    ldr r2, [r3, #0x0]
-    mul r0, r2, r0
-    add r2, r0, #0x1
-    mov r0, r2, lsl #0x10
-    mov r0, r0, lsr #0x10
-    mul r1, r0, r1
-    mov r0, r1, lsr #0x10
-    mov r0, r0, lsl #0x10
-    movs r0, r0, lsr #0x10
-    str r2, [r3, #0x0]
-    movne r0, #0x0
-    ldmnefd sp!, {r4, r5, r6, lr}
-    bxne lr
-    ldr r2, [r6, #0x484]
-    ldr r1, =0x222
-    mov r0, r6
-    add r1, r2, r1
-    mov r1, r1, lsl #0x10
-    mov r1, r1, asr #0x10
-    bl func_0203e5e8
-    mov r0, #0x1
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_0217fe80 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+typedef struct { s32 v[3]; } T3;
+extern u8 *data_0215a064;
+extern u32 *data_0214da84;
+
+s32 func_02026e58(u8 *p);
+void func_02027ed0(u8 *p, s32 a, s32 b);
+s64 func_0202bdf0(u8 *p, u32 a, s32 b);
+s32 func_0203614c(u8 *p);
+s32 func_0202a520(u8 *p);
+s32 func_ov003_0218c400(u8 *p, u32 a);
+void func_0203e5e8(u8 *p, s32 a);
+
+s32 func_ov003_0217df20(u8 *param_1, u32 param_2, s32 param_3)
+{
+    s32 iVar2;
+    s32 iVar3;
+    u32 uVar6;
+    s64 lVar7;
+    s32 uVar4;
+    s32 uVar5;
+    u8 bVar1;
+
+    if (*(s8 *)(param_1 + 0x93) != 0) {
+        switch (param_2) {
+        case 7:
+        case 8:
+            if (*(s32 *)(param_1 + 0x484) == 0) {
+                *(u16 *)(param_1 + 0x12e) = 0x5000;
+            } else {
+                *(u16 *)(param_1 + 0x12e) = 0xb000;
+            }
+            break;
+        case 5:
+        case 6:
+            if (*(s32 *)(param_1 + 0x484) == 0) {
+                *(u16 *)(param_1 + 0x12e) = 0x2000;
+            } else {
+                *(u16 *)(param_1 + 0x12e) = 0xe000;
+            }
+            break;
+        }
+        *(T3 *)(param_1 + 0x3b4) = *(T3 *)(data_0215a064 + 0x9c);
+    }
+    if (((*(vu16 *)0x04000304 & 0x8000) >> 15) == 0 &&
+        (*(u16 *)(data_0215a064 + 0x84) & 1) != 0) {
+        iVar3 = *(s32 *)(data_0215a064 + 0x98);
+        iVar2 = *(s32 *)(data_0215a064 + 0x94);
+        if (iVar3 <= 0) {
+            iVar3 = -iVar3;
+        }
+        if (iVar2 <= 0) {
+            iVar2 = -iVar2;
+        }
+        if (iVar2 + iVar3 > 10) {
+            func_02027ed0(param_1, 5, 30);
+        } else {
+            func_02027ed0(param_1, 5, -10);
+        }
+    }
+    iVar2 = func_02026e58(param_1);
+    if (iVar2 != 0) {
+        *(u16 *)(param_1 + 0x11c) = 0;
+    } else {
+        *(u16 *)(param_1 + 0x11c) = *(u16 *)(param_1 + 0x11c) + 1;
+    }
+    iVar2 = *(s32 *)(data_0215a064 + 0x98);
+    iVar3 = *(s32 *)(data_0215a064 + 0x94);
+    if (iVar2 <= 0) {
+        iVar2 = -iVar2;
+    }
+    if (iVar3 <= 0) {
+        iVar3 = -iVar3;
+    }
+    if (iVar3 + iVar2 > 2) {
+        *(u16 *)(param_1 + 0x11e) = *(u16 *)(param_1 + 0x11e) + 1;
+    } else {
+        if (*(u16 *)(param_1 + 0x11e) != 0) {
+            *(u16 *)(param_1 + 0x11e) = *(u16 *)(param_1 + 0x11e) - 1;
+        }
+    }
+    *(s32 *)(param_1 + 0x488) = *(s32 *)(param_1 + 0x488) + 1;
+    if (*(u16 *)(param_1 + 0x11c) == 0) {
+        SwapByte(1, (vu8 *)(param_1 + 0xb9));
+    } else {
+        SwapByte(0, (vu8 *)(param_1 + 0xb9));
+    }
+    lVar7 = func_0202bdf0(param_1, param_2, param_3);
+    if ((s32)lVar7 != 0) {
+        return 1;
+    }
+    if (func_0203614c(param_1) == 0) {
+        goto TAIL;
+    }
+    if (func_0202a520(param_1) == 0) {
+        goto SEED;
+    }
+TAIL:
+    return func_ov003_0218c400(param_1, param_2);
+SEED:
+    uVar6 = *data_0214da84 * 0x10dcd + 1;
+    *data_0214da84 = uVar6;
+    if ((u16)(((u32)(u16)uVar6 * 400u) >> 16) != 0) {
+        return 0;
+    }
+    func_0203e5e8(param_1, (s16)(*(s32 *)(param_1 + 0x484) + 0x222));
+    return 1;
+}

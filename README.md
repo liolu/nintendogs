@@ -54,4 +54,5 @@ matching workflow.
 
 ## License
 
-See [LICENSE](LICENSE). Nintendogs is a trademark of Nintendo. No ROM is included: bring your own dump.
+This project's own contributions are under [LICENSE](LICENSE) (CC0). Files adapted from other decompilations keep the terms
+of their authors, and some of those authors state no license: see [THIRD_PARTY.md](THIRD_PARTY.md). Nintendogs is a trademark of Nintendo. No ROM is included: bring your own dump.

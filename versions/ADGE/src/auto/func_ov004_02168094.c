@@ -1,86 +1,67 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0202daec();
-extern void func_020350fc();
-extern void func_0203e5ac();
-extern void func_ov004_0216c608();
-extern char data_0215a064[];
-// clang-format off
-asm void func_ov004_02168094(void) {
-    stmfd sp!, {r4, lr}
-    sub sp, sp, #0x10
-    mov r4, r0
-    bl func_ov004_0216c608
-    cmp r0, #0x0
-    bne L_021680c4
-    ldr r0, =data_0215a064
-    ldr r0, [r0, #0x0]
-    ldrh r0, [r0, #0x84]
-    ands r0, r0, #0x2
-    movne r0, #0x0
-    strne r0, [r4, #0x488]
-L_021680c4:
-    ldr r0, [r4, #0x488]
-    cmp r0, #0x64
-    bge L_02168178
-    ldr r0, =data_0215a064
-    add r3, sp, #0x0
-    ldr r0, [r0, #0x0]
-    ldr r0, [r0, #0x1c]
-    add r0, r0, #0x30
-    ldmia r0, {r0, r1, r2}
-    stmia r3, {r0, r1, r2}
-    mov r0, r4
-    bl func_0202daec
-    cmp r0, #0x6
-    addls pc, pc, r0, lsl #0x2
-    b L_02168178
-L_02168100:
-    b L_0216811c
-    b L_0216814c
-    b L_0216814c
-    b L_0216814c
-    b L_0216811c
-    b L_0216811c
-    b L_0216811c
-L_0216811c:
-    mov r0, r4
-    mov r1, #0x2
-    mov r2, #0x9
-    bl func_0203e5ac
-    add r1, r4, #0x93
-    mov r0, #0x5
-    swpb r0, r0, [r1]
-    add r3, r4, #0x3b4
-    add r0, sp, #0x0
-    ldmia r0, {r0, r1, r2}
-    stmia r3, {r0, r1, r2}
-    b L_02168178
-L_0216814c:
-    mov r0, r4
-    mov r1, #0x2
-    mov r2, #0x6
-    bl func_0203e5ac
-    add r1, r4, #0x93
-    mov r0, #0xa
-    swpb r0, r0, [r1]
-    add r3, r4, #0x3b4
-    add r0, sp, #0x0
-    ldmia r0, {r0, r1, r2}
-    stmia r3, {r0, r1, r2}
-L_02168178:
-    mov r0, r4
-    bl func_020350fc
-    cmp r0, #0x0
-    addeq sp, sp, #0x10
-    ldmeqfd sp!, {r4, lr}
-    bxeq lr
-    mov r0, r4
-    mov r1, #0x2
-    mov r2, #0x1
-    bl func_0203e5ac
-    add sp, sp, #0x10
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov004_02169ff4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u32 a;
+    u32 b;
+    u32 c;
+} Vec3;
+
+extern u8 *data_0215a064;
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+extern s32 func_ov004_0216c608(u8 *p);
+extern s32 func_0202daec(u8 *p);
+extern void func_0203e5ac(u8 *p, u32 a, u32 b);
+extern s32 func_020350fc(u8 *p);
+
+void func_ov004_02168094(u8 *param_1)
+{
+    s32 bVar1;
+    s32 iVar2;
+    Vec3 v;
+
+    bVar1 = func_ov004_0216c608(param_1);
+    if (bVar1 == 0 && (*(u16 *)(*(u8 **)&data_0215a064 + 0x84) & 2) != 0) {
+        *(u32 *)(param_1 + 0x488) = 0;
+    }
+    if (*(s32 *)(param_1 + 0x488) >= 100) {
+        goto dflt;
+    }
+    v = *(Vec3 *)(*(u8 **)(*(u8 **)&data_0215a064 + 0x1c) + 0x30);
+    iVar2 = func_0202daec(param_1);
+    switch (iVar2) {
+    case 0:
+    case 4:
+    case 5:
+    case 6:
+        goto c9;
+    case 1:
+    case 2:
+    case 3:
+        goto c6;
+    default:
+        goto dflt;
+    }
+c9:
+    func_0203e5ac(param_1, 2, 9);
+    SwapByte(5, (vu8 *)(param_1 + 0x93));
+    *(Vec3 *)(param_1 + 0x3b4) = v;
+    goto dflt;
+c6:
+    func_0203e5ac(param_1, 2, 6);
+    SwapByte(10, (vu8 *)(param_1 + 0x93));
+    *(Vec3 *)(param_1 + 0x3b4) = v;
+dflt:
+    iVar2 = func_020350fc(param_1);
+    if (iVar2 == 0) {
+        return;
+    }
+    func_0203e5ac(param_1, 2, 1);
+}

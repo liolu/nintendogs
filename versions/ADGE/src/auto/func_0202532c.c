@@ -1,48 +1,26 @@
-#include "m2c.h"
-
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_01ff832c();
-// clang-format off
-asm void func_0202532c(void) {
-    stmfd sp!, {r4, lr}
-    mov ip, r0
-    ldrb r0, [ip, #0xac]
-    cmp r0, #0x0
-    beq L_020253ac
-    ldr r2, [ip, #0x1a4]
-    mov r0, #0x800
-    smull r4, r3, r2, r1
-    adds r4, r4, r0
-    adc r2, r3, #0x0
-    mov r3, r4, lsr #0xc
-    orr r3, r3, r2, lsl #0x14
-    str r3, [ip, #0x260]
-    ldr r3, [ip, #0x1a8]
-    add r2, ip, #0xac
-    smull lr, r4, r3, r1
-    adds lr, lr, r0
-    adc r3, r4, #0x0
-    mov r4, lr, lsr #0xc
-    orr r4, r4, r3, lsl #0x14
-    str r4, [ip, #0x264]
-    ldr lr, [ip, #0x1ac]
-    mov r3, #0x0
-    smull r4, r1, lr, r1
-    adds r4, r4, r0
-    adc r0, r1, #0x0
-    mov r1, r4, lsr #0xc
-    orr r1, r1, r0, lsl #0x14
-    str r1, [ip, #0x268]
-    swpb r0, r3, [r2]
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_020253ac:
-    add r2, ip, #0x260
-    mov r0, r1
-    mov r3, r2
-    add r1, ip, #0x1a4
-    bl func_01ff832c
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0202533c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef signed long long s64;
+typedef volatile unsigned char vu8;
+extern u32 func_01ff832c(s32 a, u8 *b, u8 *c, u8 *d);
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+void func_0202532c(u8 *param_1, s32 param_2)
+{
+    u8 *q;
+    if (param_1[0xac] != 0) {
+        *(s32 *)(param_1 + 0x260) = (s32)(((s64)*(s32 *)(param_1 + 0x1a4) * param_2 + 0x800) >> 12);
+        q = param_1 + 172;
+        *(s32 *)(param_1 + 0x264) = (s32)(((s64)*(s32 *)(param_1 + 0x1a8) * param_2 + 0x800) >> 12);
+        *(s32 *)(param_1 + 0x268) = (s32)(((s64)*(s32 *)(param_1 + 0x1ac) * param_2 + 0x800) >> 12);
+        SwapByte(0, q); return;
+    }
+    func_01ff832c(param_2, param_1 + 0x1a4, param_1 + 0x260, param_1 + 0x260); return;
+}

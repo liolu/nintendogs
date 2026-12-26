@@ -1,70 +1,53 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_020bd6e8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0208abf8();
-extern void r1();
-// clang-format off
-asm void func_020a72f0(void) {
-    stmfd sp!, {r4, lr}
-    movs r4, r0
-    ldmeqfd sp!, {r4, lr}
-    bxeq lr
-    ldr r1, [r4, #0x1f0]
-    cmp r1, #0x0
-    beq L_020a7310
-    blx r1
-L_020a7310:
-    mvn r0, #0x0
-    strh r0, [r4, #0x94]
-    ldrh r0, [r4, #0x20]
-    add r1, r4, #0x1
-    orr r0, r0, #0x1
-    strh r0, [r4, #0x20]
-    ldrb r0, [r4, #0x1]
-    orr r0, r0, #0x1
-    swpb r0, r0, [r1]
-    ldr r1, [r4, #0x18c]
-    cmp r1, #0x0
-    beq L_020a7360
-    ldrh r0, [r1, #0x20]
-    orr r0, r0, #0x1
-    strh r0, [r1, #0x20]
-    ldr r1, [r4, #0x18c]
-    ldrb r0, [r1, #0x1]
-    add r1, r1, #0x1
-    orr r0, r0, #0x1
-    swpb r0, r0, [r1]
-L_020a7360:
-    mov r1, #0x0
-    strh r1, [r4, #0x90]
-    strh r1, [r4, #0x8a]
-    mvn r0, #0x0
-    strh r0, [r4, #0x98]
-    strh r0, [r4, #0x8c]
-    strh r0, [r4, #0x9a]
-    strh r0, [r4, #0x8e]
-    strh r0, [r4, #0x9c]
-    strh r1, [r4, #0x9e]
-    str r1, [r4, #0x1f4]
-    str r1, [r4, #0x1f8]
-    str r1, [r4, #0x1fc]
-    str r1, [r4, #0x1f0]
-    str r1, [r4, #0x208]
-    str r1, [r4, #0x20c]
-    str r1, [r4, #0x214]
-    add r0, r4, #0x190
-    bl func_0208abf8
-    ldr r2, [r4, #0x1e0]
-    cmp r2, #0x0
-    ldmeqfd sp!, {r4, lr}
-    bxeq lr
-    ldr r1, [r2, #0x1c]
-    mov r0, #0x0
-    bic r1, r1, #0x1
-    orr r1, r1, #0x1
-    str r1, [r2, #0x1c]
-    str r0, [r4, #0x1e0]
-    ldmfd sp!, {r4, lr}
-    bx lr
+static inline void SwapByte(u32 v, u8 *p)
+{
+    *(u8 *)(p) = (u8)(v);
 }
-// clang-format on
+
+void func_0208abf8(u8 *p);
+
+void func_020a72f0(u8 *param_1)
+{
+    void (*cb)(u8 *);
+    u8 *iVar1;
+
+    if (param_1 == 0) {
+        return;
+    }
+    cb = *(void (**)(u8 *))(param_1 + 0x1f0);
+    if (cb != 0) {
+        cb(param_1);
+    }
+    *(s16 *)(param_1 + 0x94) = -1;
+    *(u16 *)(param_1 + 0x20) = *(u16 *)(param_1 + 0x20) | 1;
+    SwapByte(*(u8 *)(param_1 + 1) | 1, param_1 + 1);
+    iVar1 = *(u8 **)(param_1 + 0x18c);
+    if (iVar1 != 0) {
+        *(u16 *)(iVar1 + 0x20) = *(u16 *)(iVar1 + 0x20) | 1;
+        SwapByte(*(u8 *)(*(u8 **)(param_1 + 0x18c) + 1) | 1, *(u8 **)(param_1 + 0x18c) + 1);
+    }
+    *(s16 *)(param_1 + 0x90) = 0;
+    *(s16 *)(param_1 + 0x8a) = 0;
+    *(s16 *)(param_1 + 0x98) = -1;
+    *(s16 *)(param_1 + 0x8c) = -1;
+    *(s16 *)(param_1 + 0x9a) = -1;
+    *(s16 *)(param_1 + 0x8e) = -1;
+    *(s16 *)(param_1 + 0x9c) = -1;
+    *(s16 *)(param_1 + 0x9e) = 0;
+    *(u32 *)(param_1 + 0x1f4) = 0;
+    *(u32 *)(param_1 + 0x1f8) = 0;
+    *(u32 *)(param_1 + 0x1fc) = 0;
+    *(u32 *)(param_1 + 0x1f0) = 0;
+    *(u32 *)(param_1 + 0x208) = 0;
+    *(u32 *)(param_1 + 0x20c) = 0;
+    *(u32 *)(param_1 + 0x214) = 0;
+    func_0208abf8(param_1 + 400);
+    iVar1 = *(u8 **)(param_1 + 0x1e0);
+    if (iVar1 != 0) {
+        *(u32 *)(iVar1 + 0x1c) = (*(u32 *)(iVar1 + 0x1c) & ~1) | 1;
+        *(u32 *)(param_1 + 0x1e0) = 0;
+    }
+}

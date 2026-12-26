@@ -1,23 +1,22 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02093c7c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+extern u8 *data_02159e38;
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_02159e38[];
-// clang-format off
-asm void func_020ceb58(void) {
-    ldr r1, =data_02159e38
-    ldr r1, [r1, #0x0]
-    add r1, r1, #0x1000
-    ldr r3, [r1, #0x41c]
-    add r2, r3, #0x60
-    ldrsb r1, [r2, #0x25]
-    cmp r1, r0
-    bxeq lr
-    add r1, r2, #0x25
-    swpb r0, r0, [r1]
-    add r0, r3, #0x600
-    ldrh r1, [r0, #0xae]
-    orr r1, r1, #0x1
-    strh r1, [r0, #0xae]
-    bx lr
+static inline void SwapB(register u32 v, register vu8 *p)
+{
+    *(u8 *)(p) = (u8)(v);
 }
-// clang-format on
+
+void func_020ceb58(s32 v)
+{
+    u8 *s;
+    u8 *q;
+    s = *(u8 **)(data_02159e38 + 0x1000 + 0x41c);
+    q = s + 96;
+    if (*(s8 *)(q + 37) == v) {
+        return;
+    }
+    SwapB(v, (vu8 *)(q + 37));
+    *(u16 *)(s + 1536 + 174) = *(u16 *)(s + 1536 + 174) | 1;
+}

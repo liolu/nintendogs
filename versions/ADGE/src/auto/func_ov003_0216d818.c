@@ -1,24 +1,24 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02025964();
-extern void func_02025f1c();
-// clang-format off
-asm void func_ov003_0216d818(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    ldr r2, =0x147
-    add r1, r4, #0x100
-    strh r2, [r1, #0x52]
-    add r2, r4, #0x93
-    mov r1, #0x7
-    swpb r1, r1, [r2]
-    bl func_02025f1c
-    mov r0, r4
-    bl func_02025964
-    add r1, r4, #0xb2
-    mov r0, #0x2
-    swpb r0, r0, [r1]
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_0216f778 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef volatile unsigned char vu8;
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+extern void func_02025f1c(u8 *p);
+extern void func_02025964(u8 *p);
+void func_ov003_0216d818(u8 *param_1)
+{
+    u8 uVar1;
+    *(u16 *)(param_1 + 0x152) = 0x147;
+    SwapByte(7, param_1 + 147);
+    func_02025f1c(param_1);
+    func_02025964(param_1);
+    uVar1 = SwapByte(2, param_1 + 178);
+    return;
+}

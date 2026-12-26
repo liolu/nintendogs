@@ -1,59 +1,50 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02026e58();
-extern void func_020298c0();
-extern void func_0202c2b8();
-extern void func_02035450();
-extern void func_0203e5e8();
-extern void func_ov003_0218a0f0();
-// clang-format off
-asm void func_ov003_02186a0c(void) {
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r5, r0
-    mov r1, #0x7
-    bl func_02035450
-    mov r4, r0
-    mov r0, r5
-    bl func_02026e58
-    mov r6, r0
-    mov r0, r5
-    mov r1, r6
-    bl func_ov003_0218a0f0
-    cmp r6, #0x0
-    add r0, r5, #0x100
-    mov r3, #0x1
-    strh r3, [r0, #0x1c]
-    mov r2, #0x0
-    addne r1, r5, #0xb9
-    strh r2, [r0, #0x1e]
-    swpneb r0, r3, [r1]
-    addeq r1, r5, #0xb9
-    swpeqb r0, r2, [r1]
-    mov r1, #0x3
-    mov r0, r5
-    bl func_0202c2b8
-    cmp r0, #0x0
-    movne r0, #0x1
-    bne L_02186a98
-    mov r0, r5
-    mov r1, #0x3
-    mov r2, #0x1f
-    mov r3, #0x0
-    bl func_020298c0
-    cmp r0, #0x0
-    movne r0, #0x1
-    moveq r0, #0x0
-L_02186a98:
-    cmp r0, #0x0
-    ldmnefd sp!, {r4, r5, r6, lr}
-    bxne lr
-    cmp r4, #0x0
-    ldmeqfd sp!, {r4, r5, r6, lr}
-    bxeq lr
-    ldr r1, =0x16a
-    mov r0, r5
-    bl func_0203e5e8
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_0218896c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern s32 func_02035450(u8 *p, s32 a);
+extern s32 func_02026e58(u8 *p);
+extern void func_ov003_0218a0f0(u8 *p, s32 a);
+extern s32 func_0202c2b8(u8 *p, s32 a);
+extern s32 func_020298c0(u8 *p, s32 a, s32 b, s32 c);
+extern void func_0203e5e8(u8 *p, s32 v);
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+void func_ov003_02186a0c(u8 *param_1)
+{
+    s32 flag;
+    s32 iVar2;
+    s32 iVar3;
+    u32 one;
+    u32 zero;
+
+    iVar2 = func_02035450(param_1, 7);
+    iVar3 = func_02026e58(param_1);
+    func_ov003_0218a0f0(param_1, iVar3);
+    one = 1;
+    zero = 0;
+    *(u16 *)(param_1 + 0x11c) = one;
+    *(u16 *)(param_1 + 0x11e) = zero;
+    if (iVar3 != 0) {
+        SwapByte(one, (vu8 *)(param_1 + 0xb9));
+    } else {
+        SwapByte(zero, (vu8 *)(param_1 + 0xb9));
+    }
+    if (func_0202c2b8(param_1, 3) != 0) {
+        flag = 1;
+        goto test;
+    }
+    flag = (func_020298c0(param_1, 3, 0x1f, 0) != 0);
+test:
+    if (flag == 0) {
+        if (iVar2 != 0) {
+            func_0203e5e8(param_1, 0x16a);
+        }
+    }
+}

@@ -1,37 +1,31 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02066f88();
-extern void func_ov019_0215ad78();
-// clang-format off
-asm void func_ov019_0215ea34(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    bl func_ov019_0215ad78
-    cmp r0, #0x0
-    ldrne r1, =0xb36
-    strne r1, [r0, #0x24]
-    strne r1, [r0, #0x28]
-    strne r1, [r0, #0x2c]
-    mov r0, r4
-    bl func_ov019_0215ad78
-    cmp r0, #0x0
-    beq L_0215ea80
-    ldrh r2, [r0, #0x20]
-    add r1, r0, #0x1
-    bic r2, r2, #0x1
-    strh r2, [r0, #0x20]
-    ldrb r0, [r0, #0x1]
-    bic r0, r0, #0x1
-    swpb r0, r0, [r1]
-L_0215ea80:
-    add r0, r4, #0x48
-    bl func_02066f88
-    ldr r0, [r4, #0xac]
-    mov r1, #0x0
-    str r1, [r0, #0x0]
-    ldr r0, [r4, #0xac]
-    str r1, [r0, #0x4]
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov019_02160994 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern void *func_ov019_0215ad78(u8 *p);
+extern void func_02066f88(u8 *p);
+
+static inline void SwapByte(u32 v, vu8 *p)
+{
+    *(u8 *)(p) = (u8)(v);
 }
-// clang-format on
+
+void func_ov019_0215ea34(u8 *param_1)
+{
+    u8 *iVar2;
+
+    iVar2 = (u8 *)func_ov019_0215ad78(param_1);
+    if (iVar2 != NULL) {
+        *(u32 *)(iVar2 + 0x24) = 0xb36;
+        *(u32 *)(iVar2 + 0x28) = 0xb36;
+        *(u32 *)(iVar2 + 0x2c) = 0xb36;
+    }
+    iVar2 = (u8 *)func_ov019_0215ad78(param_1);
+    if (iVar2 != NULL) {
+        *(u16 *)(iVar2 + 0x20) = *(u16 *)(iVar2 + 0x20) & ~1;
+        SwapByte(*(iVar2 + 1) & ~1, iVar2 + 1);
+    }
+    func_02066f88(param_1 + 0x48);
+    **(u32 **)(param_1 + 0xac) = 0;
+    *(*(u32 **)(param_1 + 0xac) + 1) = 0;
+}

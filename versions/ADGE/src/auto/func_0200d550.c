@@ -1,69 +1,38 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0200d560 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0200da50();
-extern void func_02026568();
-extern void func_02026b9c();
-extern void func_02028114();
-extern void func_02034e44();
-extern void func_0203535c();
-extern void func_02037130();
-extern void func_0203910c();
-extern void func_0203e5ac();
-// clang-format off
-asm void func_0200d550(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0x4
-    mov r4, r0
-    bl func_0203910c
-    mov r0, r4
-    mov r1, #0x300
-    bl func_02037130
-    mov r5, r0
-    mov r0, r4
-    bl func_02028114
-    mov r1, #0x9
-    mul r1, r0, r1
-    cmp r5, r1
-    bge L_0200d5b0
-    mov r0, r4
-    mov r1, #0x0
-    mov r2, #0x90
-    bl func_0203e5ac
-    mov r0, r4
-    bl func_02026568
-    add r1, r4, #0x93
-    mov r0, #0x2
-    swpb r0, r0, [r1]
-    b L_0200d600
-L_0200d5b0:
-    ldr r2, =0x111
-    mov r0, r4
-    mov r1, #0x0
-    bl func_0203e5ac
-    mov r0, r4
-    bl func_02034e44
-    mov r2, r0
-    mov r0, r4
-    mov r1, #0x3
-    bl func_0203e5ac
-    mov r0, r4
-    bl func_02026b9c
-    add r2, r4, #0x93
-    mov r1, #0x0
-    swpb r1, r1, [r2]
-    mov r0, r4
-    bl func_0203535c
-    cmp r0, #0x0
-    movne r0, #0x1
-    strne r0, [r4, #0x464]
-L_0200d600:
-    ldr r2, [r4, #0x464]
-    mov r0, r4
-    mov r1, #0x0
-    bl func_0200da50
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+extern void func_0203910c(u8 *p);
+extern s32 func_02037130(u8 *p, u32 v);
+extern s32 func_02028114(u8 *p);
+extern void func_0203e5ac(u8 *p, u32 a, u32 b);
+extern void func_02026568(u8 *p);
+extern u32 func_02034e44(u8 *p);
+extern void func_02026b9c(u8 *p);
+extern s32 func_0203535c(u8 *p);
+extern void func_0200da50(u8 *p, u32 a, u32 b);
+
+void func_0200d550(u8 *param_1)
+{
+    s32 iVar1;
+    s32 iVar2;
+    u32 r;
+    func_0203910c(param_1);
+    iVar1 = func_02037130(param_1, 0x300);
+    iVar2 = func_02028114(param_1);
+    if (iVar1 < iVar2 * 9) {
+        func_0203e5ac(param_1, 0, 0x90);
+        func_02026568(param_1);
+        *(u8 *)(param_1 + 0x93) = 2;
+    } else {
+        func_0203e5ac(param_1, 0, 0x111);
+        r = func_02034e44(param_1);
+        func_0203e5ac(param_1, 3, r);
+        func_02026b9c(param_1);
+        *(u8 *)(param_1 + 0x93) = 0;
+        if (func_0203535c(param_1) != 0) {
+            *(u32 *)(param_1 + 0x464) = 1;
+        }
+    }
+    func_0200da50(param_1, 0, *(u32 *)(param_1 + 0x464));
 }
-// clang-format on

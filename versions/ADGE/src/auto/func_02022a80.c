@@ -1,72 +1,50 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" -pragma "opt_common_subs off" */
+/* func_02022a90 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_0214da84[];
-// clang-format off
-asm void func_02022a80(void) {
-    mov r1, #0x0
-    ldr r3, =data_0214da84
-    mov r0, r1
-L_02022a8c:
-    ldr r2, [r3, #0x0]
-    add r2, r2, r1, lsl #0x2
-    add r2, r2, #0x7000
-    ldr r2, [r2, #0x3e0]
-    cmp r2, #0x0
-    beq L_02022b14
-    ldr ip, [r2, #0x8]
-    cmp ip, #0x0
-    beq L_02022ac4
-L_02022ab0:
-    ldrh r2, [ip, #0x2c]
-    strh r2, [ip, #0x2e]
-    ldr ip, [ip, #0x0]
-    cmp ip, #0x0
-    bne L_02022ab0
-L_02022ac4:
-    ldr r2, [r3, #0x0]
-    add r2, r2, r1, lsl #0x2
-    add r2, r2, #0x7000
-    ldr r2, [r2, #0x3e0]
-    ldr ip, [r2, #0x10]
-    cmp ip, #0x0
-    beq L_02022af4
-L_02022ae0:
-    ldrh r2, [ip, #0x2c]
-    strh r2, [ip, #0x2e]
-    ldr ip, [ip, #0x0]
-    cmp ip, #0x0
-    bne L_02022ae0
-L_02022af4:
-    ldr r2, [r3, #0x0]
-    add r2, r2, r1, lsl #0x2
-    add r2, r2, #0x7000
-    ldr ip, [r2, #0x3e0]
-    ldr r2, [ip, #0x1c]
-    bic r2, r2, #0x1
-    orr r2, r2, #0x1
-    str r2, [ip, #0x1c]
-L_02022b14:
-    ldr ip, [r3, #0x0]
-    add r2, r1, #0x1
-    add ip, ip, r1, lsl #0x2
-    mov r1, r2, lsl #0x10
-    add r2, ip, #0x7000
-    mov r1, r1, asr #0x10
-    str r0, [r2, #0x3e0]
-    cmp r1, #0x9
-    blt L_02022a8c
-    ldr r1, [r3, #0x0]
-    mvn ip, #0x0
-    add r2, r1, #0xc
-    swpb r1, r0, [r2]
-    ldr r1, [r3, #0x0]
-    strh r0, [r1, #0x2a]
-    ldr r0, [r3, #0x0]
-    add r1, r0, #0xa
-    swpb r0, ip, [r1]
-    ldr r0, [r3, #0x0]
-    strh ip, [r0, #0x20]
-    bx lr
+extern u8 *data_0214da84;
+
+static inline void SwapA(u32 v, vu8 *p)
+{
+    *(u8 *)(p) = (u8)(v);
 }
-// clang-format on
+
+static inline void SwapB(u32 v, vu8 *p)
+{
+    *(u8 *)(p) = (u8)(v);
+}
+
+void func_02022a80(void)
+{
+    s32 i;
+    u32 *p;
+    s32 neg;
+    i = 0;
+    do {
+        if (*(u32 **)(data_0214da84 + i * 4 + 0x73e0) != 0) {
+            p = *(u32 **)(*(u8 **)(data_0214da84 + i * 4 + 0x73e0) + 8);
+            if (p != 0) {
+                do {
+                    *(u16 *)((u8 *)p + 0x2e) = *(u16 *)((u8 *)p + 0x2c);
+                    p = (u32 *)*p;
+                } while (p != 0);
+            }
+            p = *(u32 **)(*(u8 **)(data_0214da84 + i * 4 + 0x73e0) + 0x10);
+            if (p != 0) {
+                do {
+                    *(u16 *)((u8 *)p + 0x2e) = *(u16 *)((u8 *)p + 0x2c);
+                    p = (u32 *)*p;
+                } while (p != 0);
+            }
+            *(u32 *)(*(u8 **)(data_0214da84 + i * 4 + 0x73e0) + 0x1c) =
+                (*(u32 *)(*(u8 **)(data_0214da84 + i * 4 + 0x73e0) + 0x1c) & 0xfffffffe) | 1;
+        }
+        *(u32 *)(data_0214da84 + i * 4 + 0x73e0) = 0;
+        i = (s16)(i + 1);
+    } while (i < 9);
+    neg = -1;
+    SwapA(0, (vu8 *)(data_0214da84 + 12));
+    *(u16 *)(data_0214da84 + 42) = 0;
+    SwapB(neg, (vu8 *)(data_0214da84 + 10));
+    *(s16 *)(data_0214da84 + 32) = neg;
+}

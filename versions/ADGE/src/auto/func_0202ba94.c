@@ -1,86 +1,59 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0202bdb4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_01ff8980();
-extern void func_02009f28();
-// clang-format off
-asm void func_0202ba94(void) {
-    stmfd sp!, {r4, lr}
-    sub sp, sp, #0x10
-    mov r4, r0
-    add r0, r4, #0x490
-    add r3, sp, #0x0
-    ldmia r0, {r0, r1, r2}
-    stmia r3, {r0, r1, r2}
-    ldr r2, [r4, #0x2a0]
-    ldr r1, [sp, #0x0]
-    mov r0, #0x0
-    sub r1, r2, r1
-    str r1, [r4, #0x260]
-    str r0, [r4, #0x264]
-    ldr r2, [r4, #0x2a8]
-    ldr r1, [sp, #0x8]
-    add r0, r4, #0x260
-    sub r1, r2, r1
-    str r1, [r4, #0x268]
-    bl func_01ff8980
-    ldr r1, [r4, #0x260]
-    ldr r0, =0x668
-    mov r1, r1, asr #0x3
-    str r1, [r4, #0x260]
-    str r0, [r4, #0x264]
-    ldr r1, [r4, #0x268]
-    add r0, r4, #0x260
-    mov r2, r1, asr #0x3
-    add r1, r4, #0x18c
-    str r2, [r4, #0x268]
-    bl func_02009f28
-    cmp r0, #0x0
-    beq L_0202bb6c
-    ldr r1, [r4, #0x9e8]
-    ldr r0, =0xfffff448
-    ldrsh r3, [r1, #0x1c]
-    add r1, r4, #0xd2
-    mov r2, #0x1
-    add r0, r3, r0
-    mov r0, r0, lsl #0x10
-    movs r3, r0, asr #0x10
-    swpb r0, r2, [r1]
-    movmi r3, #0x0
-    ldr r0, =0x2710
-    ldr r1, [r4, #0x9e8]
-    cmp r3, r0
-    movgt r3, r0
-    mov r0, #0x410
-    strh r3, [r1, #0x1c]
-    strh r0, [r4, #0xea]
-    mov r0, #0x0
-    add sp, sp, #0x10
-    strh r0, [r4, #0xfa]
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_0202bb6c:
-    ldr r1, [r4, #0x9e8]
-    ldr r0, =0xfffff448
-    ldrsh r3, [r1, #0x1c]
-    add r1, r4, #0xd2
-    mov r2, #0x1
-    add r0, r3, r0
-    mov r0, r0, lsl #0x10
-    movs r3, r0, asr #0x10
-    swpb r0, r2, [r1]
-    movmi r3, #0x0
-    ldr r0, =0x2710
-    ldr r1, [r4, #0x9e8]
-    cmp r3, r0
-    movgt r3, r0
-    ldr r0, =0x411
-    strh r3, [r1, #0x1c]
-    strh r0, [r4, #0xea]
-    mov r0, #0x0
-    strh r0, [r4, #0xfa]
-    add sp, sp, #0x10
-    ldmfd sp!, {r4, lr}
-    bx lr
+typedef struct { u32 w[3]; } V3;
+
+extern void func_01ff8980(s32 *p);
+extern u32 func_02009f28(s32 *p, s32 *q);
+
+static inline void SwapOld(vu8 *p, u32 v)
+{
+    *(u8 *)(p) = (u8)(v);
 }
-// clang-format on
+
+void func_0202ba94(u8 *param_1)
+{
+    V3 loc;
+    s32 t0;
+    s32 t2;
+    s32 iVar3;
+    u32 bVar2;
+
+    loc = *(V3 *)(param_1 + 1168);
+    *(s32 *)(param_1 + 0x260) = *(s32 *)(param_1 + 0x2a0) - loc.w[0];
+    *(u32 *)(param_1 + 0x264) = 0;
+    *(s32 *)(param_1 + 0x268) = *(s32 *)(param_1 + 0x2a8) - loc.w[2];
+    func_01ff8980((s32 *)(param_1 + 0x260));
+    t0 = *(s32 *)(param_1 + 0x260) >> 3;
+    *(s32 *)(param_1 + 0x260) = t0;
+    *(u32 *)(param_1 + 0x264) = 0x668;
+    t2 = *(s32 *)(param_1 + 0x268) >> 3;
+    *(s32 *)(param_1 + 0x268) = t2;
+    bVar2 = func_02009f28((s32 *)(param_1 + 0x260), (s32 *)(param_1 + 0x18c));
+    if (bVar2 != 0) {
+        iVar3 = (s16)(*(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x1c) + -3000);
+        SwapOld((vu8 *)(param_1 + 210), 1);
+        if (iVar3 < 0) {
+            iVar3 = 0;
+        }
+        if (iVar3 > 10000) {
+            iVar3 = 10000;
+        }
+        *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x1c) = (s16)iVar3;
+        *(u16 *)(param_1 + 234) = 0x410;
+        *(u16 *)(param_1 + 250) = 0;
+        return;
+    }
+    iVar3 = (s16)(*(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x1c) + -3000);
+    SwapOld((vu8 *)(param_1 + 210), 1);
+    if (iVar3 < 0) {
+        iVar3 = 0;
+    }
+    if (iVar3 > 10000) {
+        iVar3 = 10000;
+    }
+    *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x1c) = (s16)iVar3;
+    *(u16 *)(param_1 + 234) = 0x411;
+    *(u16 *)(param_1 + 250) = 0;
+}

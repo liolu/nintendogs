@@ -1,73 +1,42 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0201da4c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_01ff8930();
-extern void func_02022ddc();
-extern void func_02023644();
-extern void func_02025ba0();
-extern void func_02026bc0();
-extern void func_02028120();
-extern void func_0202bdcc();
-// clang-format off
-asm void func_0201da3c(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0x4
-    mov r4, r0
-    add r1, r4, #0x100
-    mov r2, #0x178
-    strh r2, [r1, #0x52]
-    add r2, r4, #0x97
-    mov r1, #0x4
-    swpb r1, r1, [r2]
-    bl func_02026bc0
-    mov r0, r4
-    bl func_02025ba0
-    mov r0, r4
-    bl func_02028120
-    bl func_01ff8930
-    mvn r1, #0xbf
-    mvn r2, #0x0
-    umull r5, lr, r0, r1
-    mov r3, #0x800
-    mla lr, r0, r2, lr
-    mov ip, r0, asr #0x1f
-    mla lr, ip, r1, lr
-    adds r3, r5, r3
-    adc r0, lr, #0x0
-    mov r1, r3, lsr #0xc
-    orr r1, r1, r0, lsl #0x14
-    mov r0, r4
-    str r1, [r4, #0x25c]
-    bl func_0202bdcc
-    mov r0, r4
-    mov r1, #0x26
-    mov r2, #0x2
-    bl func_02023644
-    ldrb r0, [r4, #0xa3]
-    cmp r0, #0x0
-    addeq sp, sp, #0x4
-    ldmeqfd sp!, {r4, r5, lr}
-    bxeq lr
-    ldrsh r1, [r4, #0xf2]
-    ldrb r2, [r4, #0xa6]
-    mov r0, r4
-    bl func_02022ddc
-    cmp r0, #0x0
-    addeq sp, sp, #0x4
-    ldmeqfd sp!, {r4, r5, lr}
-    bxeq lr
-    ldr r1, [r4, #0x18c]
-    ldr r0, =0x668
-    mov r1, r1, asr #0x3
-    rsb r1, r1, #0x0
-    str r1, [r4, #0x260]
-    str r0, [r4, #0x264]
-    ldr r0, [r4, #0x194]
-    mov r0, r0, asr #0x3
-    rsb r0, r0, #0x0
-    str r0, [r4, #0x268]
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+static inline void SwapB(u32 v, vu8 *p) { *(u8 *)(p) = (u8)(v); }
+
+extern void func_02026bc0(u8 *p);
+extern void func_02025ba0(u8 *p);
+extern s32 func_02028120(u8 *p);
+extern u32 func_01ff8930(s32 a);
+extern void func_0202bdcc(u8 *p);
+extern void func_02023644(u8 *p, u32 a, u32 b);
+extern s32 func_02022ddc(u8 *p, s32 a, u32 b);
+
+void func_0201da3c(u8 *param_1)
+{
+    s32 spare14;
+    s32 iVar2;
+    s64 t;
+    u32 uVar3;
+
+    *(u16 *)(param_1 + 0x152) = 0x178;
+    SwapB(4, (vu8 *)(param_1 + 0x97));
+    func_02026bc0(param_1);
+    func_02025ba0(param_1);
+    iVar2 = func_02028120(param_1);
+    uVar3 = func_01ff8930(iVar2);
+    t = (s64)(s32)uVar3 * -192;
+    *(u32 *)(param_1 + 0x25c) = (u32)((t + 0x800) >> 12);
+    func_0202bdcc(param_1);
+    func_02023644(param_1, 0x26, 2);
+    if (*(u8 *)(param_1 + 0xa3) == 0) {
+        return;
+    }
+    iVar2 = func_02022ddc(param_1, *(s16 *)(param_1 + 0xf2), *(u8 *)(param_1 + 0xa6));
+    if (iVar2 != 0) {
+        *(s32 *)(param_1 + 0x260) = -(*(s32 *)(param_1 + 0x18c) >> 3);
+        *(u32 *)(param_1 + 0x264) = 0x668;
+        *(s32 *)(param_1 + 0x268) = -(*(s32 *)(param_1 + 0x194) >> 3);
+        return;
+    }
 }
-// clang-format on

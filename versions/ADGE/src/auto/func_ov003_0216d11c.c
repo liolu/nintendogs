@@ -1,29 +1,22 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02025538();
-extern void func_02025dc4();
-extern void func_02034e44();
-// clang-format off
-asm void func_ov003_0216d11c(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    ldr r2, =0x111
-    add r1, r4, #0x100
-    strh r2, [r1, #0x52]
-    bl func_02034e44
-    add r1, r4, #0x100
-    strh r0, [r1, #0x58]
-    add r1, r4, #0x93
-    mov r0, #0x5
-    swpb r0, r0, [r1]
-    mov r0, r4
-    add r2, r4, #0x97
-    mov r1, #0x1
-    swpb r1, r1, [r2]
-    bl func_02025dc4
-    mov r0, r4
-    bl func_02025538
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_0216f07c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u16 func_02034e44(u8 *p);
+extern void func_02025dc4(u8 *p);
+extern u8 func_02025538(u8 *p);
+
+typedef struct { u8 pad[0x152]; u16 s0; u8 pad2[4]; u16 s1; } Obj;
+
+u8 func_ov003_0216d11c(u8 *p)
+{
+    Obj *o = (Obj *)p;
+    u16 r;
+    o->s0 = 0x111;
+    r = func_02034e44(p);
+    o->s1 = r;
+    *(u8 *)(p + 147) = 5;
+    *(u8 *)(p + 151) = 1;
+    func_02025dc4(p);
+    return func_02025538(p);
 }
-// clang-format on

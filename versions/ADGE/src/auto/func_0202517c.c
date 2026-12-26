@@ -1,67 +1,34 @@
-#include "m2c.h"
-
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_01ff832c();
-// clang-format off
-asm void func_0202517c(void) {
-    stmfd sp!, {r4, lr}
-    mov ip, r0
-    add r0, ip, #0x100
-    ldrsh r4, [r0, #0x62]
-    ldrsh r3, [r0, #0x52]
-    cmp r4, r3
-    bne L_020251a8
-    ldrsh r0, [r0, #0x4e]
-    cmp r0, r1
-    movle r0, #0x1
-    ble L_020251ac
-L_020251a8:
-    mov r0, #0x0
-L_020251ac:
-    cmp r0, #0x0
-    beq L_02025248
-    ldrb r0, [ip, #0xac]
-    cmp r0, #0x0
-    beq L_02025228
-    ldr r1, [ip, #0x1a4]
-    mov r0, #0x800
-    smull r4, r3, r1, r2
-    adds r4, r4, r0
-    adc r1, r3, #0x0
-    mov r3, r4, lsr #0xc
-    orr r3, r3, r1, lsl #0x14
-    str r3, [ip, #0x260]
-    ldr r3, [ip, #0x1a8]
-    add r1, ip, #0xac
-    smull lr, r4, r3, r2
-    adds lr, lr, r0
-    adc r3, r4, #0x0
-    mov r4, lr, lsr #0xc
-    orr r4, r4, r3, lsl #0x14
-    str r4, [ip, #0x264]
-    ldr lr, [ip, #0x1ac]
-    mov r3, #0x0
-    smull r4, r2, lr, r2
-    adds r4, r4, r0
-    adc r0, r2, #0x0
-    mov r2, r4, lsr #0xc
-    orr r2, r2, r0, lsl #0x14
-    str r2, [ip, #0x268]
-    swpb r0, r3, [r1]
-    b L_0202523c
-L_02025228:
-    mov r0, r2
-    add r2, ip, #0x260
-    mov r3, r2
-    add r1, ip, #0x1a4
-    bl func_01ff832c
-L_0202523c:
-    mov r0, #0x1
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_02025248:
-    mov r0, #0x0
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0202518c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+extern void func_01ff832c(s32 a, u8 *b, u8 *c, u8 *d);
+u32 func_0202517c(u8 *param_1, s32 param_2, s32 param_3)
+{
+    u32 f;
+    u32 zero;
+    u8 *t;
+    u32 old;
+    if (*(s16 *)(param_1 + 0x162) != *(s16 *)(param_1 + 0x152)) goto Z;
+    if (*(s16 *)(param_1 + 0x14e) <= param_2) {
+        f = 1;
+        goto T;
+    }
+Z:
+    f = 0;
+T:
+    if (f == 0) goto RET0;
+    if (*(u8 *)(param_1 + 0xac) == 0) goto CALL;
+    *(s32 *)(param_1 + 0x260) = (s32)(((s64)*(s32 *)(param_1 + 0x1a4) * param_3 + 0x800) >> 12);
+    *(s32 *)(param_1 + 0x264) = (s32)(((s64)*(s32 *)(param_1 + 0x1a8) * param_3 + 0x800) >> 12);
+    *(s32 *)(param_1 + 0x268) = (s32)(((s64)*(s32 *)(param_1 + 0x1ac) * param_3 + 0x800) >> 12);
+    zero = 0;
+    t = param_1 + 172;
+    *(u8 *)(t) = (u8)(zero);
+    goto END;
+CALL:
+    func_01ff832c(param_3, param_1 + 0x1a4, param_1 + 0x260, param_1 + 0x260);
+END:
+    return 1;
+RET0:
+    return 0;
 }
-// clang-format on

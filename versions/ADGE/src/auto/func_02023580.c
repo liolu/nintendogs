@@ -1,16 +1,11 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02023590 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_02023580(void) {
-    add r2, r0, #0xa4
-    mov r3, #0x0
-    swpb r1, r3, [r2]
-    add r2, r0, #0xa6
-    strh r3, [r0, #0xf2]
-    swpb r1, r3, [r2]
-    add r0, r0, #0x100
-    strh r3, [r0, #0x16]
-    bx lr
+void func_02023580(u8 *p)
+{
+    *(u8 *)(p + 0xa4) = 0;
+    *(u16 *)(p + 0xf2) = 0;
+    *(u8 *)(p + 0xa6) = 0;
+    *(u16 *)(p + 0x116) = 0;
 }
-// clang-format on

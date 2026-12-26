@@ -1,60 +1,35 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0200925c();
-extern void func_020142a4();
-extern void func_020274c8();
-extern void func_0202fa5c();
-extern void func_0203e5ac();
-extern void func_0208a2b4();
-// clang-format off
-asm void func_ov003_0219178c(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    ldrh r1, [r4, #0xfc]
-    cmp r1, #0x6
-    beq L_021917b0
-    cmp r1, #0x12
-    beq L_021917b0
-    cmp r1, #0x1e
-    bne L_021917d4
-L_021917b0:
-    mov r0, r4
-    bl func_020274c8
-    ldr r2, =0x95c
-    mov r1, r0
-    add r0, r4, r2
-    mov r2, #0x0
-    bl func_0208a2b4
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_021917d4:
-    cmp r1, #0x32
-    bne L_02191828
-    mov r1, #0x6a
-    mov r2, #0x3
-    bl func_0200925c
-    mov r0, r4
-    mov r1, #0x6b
-    mov r2, #0x3
-    bl func_0200925c
-    mov r0, r4
-    mov r1, #0x2
-    mov r2, #0x14
-    bl func_0203e5ac
-    add r3, r4, #0x97
-    mov r2, #0x4
-    swpb r2, r2, [r3]
-    mov r0, r4
-    mov r1, #0x0
-    bl func_020142a4
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_02191828:
-    cmp r1, #0x5a
-    ldmlsfd sp!, {r4, lr}
-    bxls lr
-    bl func_0202fa5c
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_021936ec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+s32 func_020274c8(u8 *p);
+void func_0208a2b4(u8 *p, s32 a, s32 b);
+void func_0200925c(u8 *p, s32 a, s32 b);
+void func_0203e5ac(u8 *p, s32 a, s32 b);
+void func_020142a4(u8 *p, s32 a);
+void func_0202fa5c(u8 *p);
+
+void func_ov003_0219178c(u8 *param_1)
+{
+    u16 uVar1;
+    s32 iVar2;
+
+    uVar1 = *(u16 *)(param_1 + 252);
+    if (uVar1 == 6 || uVar1 == 18 || uVar1 == 30) {
+        iVar2 = func_020274c8(param_1);
+        func_0208a2b4(param_1 + 0x95c, iVar2, 0);
+        return;
+    }
+    if (uVar1 == 50) {
+        func_0200925c(param_1, 106, 3);
+        func_0200925c(param_1, 107, 3);
+        func_0203e5ac(param_1, 2, 20);
+        param_1[151] = 4;
+        func_020142a4(param_1, 0);
+        return;
+    }
+    if (uVar1 <= 90) {
+        return;
+    }
+    func_0202fa5c(param_1);
 }
-// clang-format on

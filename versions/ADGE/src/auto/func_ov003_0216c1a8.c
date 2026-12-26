@@ -1,21 +1,21 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02025640();
-extern void func_0202674c();
-// clang-format off
-asm void func_ov003_0216c1a8(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    add r1, r4, #0x100
-    mov r2, #0x12
-    strh r2, [r1, #0x52]
-    add r2, r4, #0x93
-    mov r1, #0x2
-    swpb r1, r1, [r2]
-    bl func_0202674c
-    mov r0, r4
-    bl func_02025640
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_0216e108 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern void func_0202674c(u8 *p);
+extern u8 func_02025640(u8 *p);
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+u8 func_ov003_0216c1a8(u8 *p)
+{
+    *(u16 *)(p + 0x152) = 0x12;
+    SwapByte(2, (vu8 *)(p + 0x93));
+    func_0202674c(p);
+    return func_02025640(p);
+}

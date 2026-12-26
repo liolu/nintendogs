@@ -1,73 +1,47 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_loop_invariants off" -pragma "opt_common_subs off" -pragma "opt_lifetimes off" */
+/* func_020e0cb8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void _s32_div_f();
-extern void func_02067ca0();
-// clang-format off
-asm void func_020985d0(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x4
-    ldr r4, [sp, #0x2c]
-    ldrsh r7, [sp, #0x28]
-    mov r5, r1
-    cmp r4, #0x1
-    ldreq r9, =0x7fff
-    sub r8, r2, r5
-    mov r10, r3
-    mov r6, r0
-    sub r0, r7, r10
-    movne r9, #0xff
-    mov r0, r0, lsl #0xc
-    mov r1, r8, lsl #0xc
-    bl func_02067ca0
-    mov r1, r9, lsl #0xc
-    bl func_02067ca0
-    mov r7, r0
-    mov r0, r10
-    mov r1, r9
-    bl _s32_div_f
-    cmp r8, #0x0
-    addls sp, sp, #0x4
-    mov r1, r0, lsl #0xc
-    mov r2, #0x0
-    ldmlsfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxls lr
-    add r0, r6, r5
-L_02098640:
-    cmp r4, #0x1
-    bne L_0209867c
-    mov ip, r2, lsl #0x1
-    add r10, r6, r5, lsl #0x1
-    ldrsh r9, [ip, r10]
-    mov r3, #0x800
-    mov r9, r9, lsl #0xc
-    smull r11, lr, r9, r1
-    adds r9, r11, r3
-    adc r3, lr, #0x0
-    mov r9, r9, lsr #0xc
-    orr r9, r9, r3, lsl #0x14
-    mov r3, r9, asr #0xc
-    strh r3, [ip, r10]
-    b L_020986a4
-L_0209867c:
-    ldrsb r9, [r0, #0x0]
-    mov r3, #0x800
-    mov r9, r9, lsl #0xc
-    smull ip, r10, r9, r1
-    adds r9, ip, r3
-    adc r3, r10, #0x0
-    mov r9, r9, lsr #0xc
-    orr r9, r9, r3, lsl #0x14
-    mov r3, r9, asr #0xc
-    swpb r3, r3, [r0]
-L_020986a4:
-    add r2, r2, #0x1
-    cmp r2, r8
-    add r1, r1, r7
-    add r0, r0, #0x1
-    blo L_02098640
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+extern s32 func_02067ca0(s32 a, s32 b);
+
+
+void func_020985d0(u8 *param_1, s32 param_2, u32 param_3, s32 param_4, s16 param_5, s32 param_6)
+{
+    s32 from;
+    s32 max;
+    s32 mode;
+    u32 i;
+    s32 cur;
+    u8 *p;
+    s32 val;
+    u32 count;
+    s32 v;
+    u8 *buf;
+    s32 start;
+
+    mode = param_6;
+    v = param_5;
+    start = param_2;
+    max = (mode == 1) ? 0x7fff : 0xff;
+    count = param_3 - start;
+    from = param_4;
+    buf = param_1;
+    v = func_02067ca0(func_02067ca0((v - from) << 12, count << 12), max << 12);
+    cur = (from / max) << 12;
+    i = 0;
+    if (i < count) {
+        p = buf + start;
+        do {
+            if (mode == 1) {
+                val = ((s16 *)(buf + start * 2))[i] << 12;
+                ((s16 *)(buf + start * 2))[i] = ((s32)(((s64)(val) * (cur) + 0x800) >> 12)) >> 12;
+            } else {
+                val = *(s8 *)p << 12;
+                *p = ((s32)(((s64)(val) * (cur) + 0x800) >> 12)) >> 12;
+            }
+            i++;
+            cur += v;
+            p++;
+        } while (i < count);
+    }
 }
-// clang-format on

@@ -1,42 +1,24 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0207ca98();
-extern char data_ov002_0215a8e0[];
-// clang-format off
-asm void func_ov002_0215a300(void) {
-    stmfd sp!, {lr}
-    sub sp, sp, #0x4
-    ldr r0, =data_ov002_0215a8e0
-    ldr r3, [r0, #0x0]
-    ldr r1, [r3, #0x8]
-    ldr r2, [r3, #0x18]
-    add r1, r1, #0x1
-    str r1, [r3, #0x8]
-    ldr r1, [r0, #0x0]
-    add lr, r2, #0x23
-    ldr r0, [r1, #0x8]
-    cmp r0, #0x3e
-    movge r0, #0x0
-    strge r0, [r1, #0x8]
-    ldr r0, =data_ov002_0215a8e0
-    add r1, r2, #0x22
-    ldr r0, [r0, #0x0]
-    ldr r0, [r0, #0x8]
-    cmp r0, #0x20
-    andlt ip, r0, #0xff
-    rsbge r0, r0, #0x3e
-    andge ip, r0, #0xff
-    orr r0, ip, ip, lsl #0x5
-    swpb r0, r0, [r1]
-    mov r3, ip, asr #0x3
-    orr ip, r3, ip, lsl #0x2
-    swpb ip, ip, [lr]
-    mov r0, #0x1f
-    mov r1, #0x0
-    mov r3, #0x200
-    bl func_0207ca98
-    add sp, sp, #0x4
-    ldmfd sp!, {lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov002_0215c228 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct { u8 pad[8]; s32 count; u8 pad0c[12]; u8 *pal; } Ctx;
+extern Ctx *data_ov002_0215a8e0;
+extern void func_0207ca98(int a, int b, void *c, int d);
+
+void func_ov002_0215a300(void)
+{
+    u8 *pal = data_ov002_0215a8e0->pal;
+    u8 v;
+
+    data_ov002_0215a8e0->count++;
+    if (data_ov002_0215a8e0->count >= 62)
+        data_ov002_0215a8e0->count = 0;
+    if (data_ov002_0215a8e0->count < 32)
+        v = data_ov002_0215a8e0->count;
+    else
+        v = 62 - data_ov002_0215a8e0->count;
+    pal[0x22] = v | (v << 5);
+    pal[0x23] = (v >> 3) | (v << 2);
+    func_0207ca98(31, 0, pal, 512);
 }
-// clang-format on

@@ -1,27 +1,31 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_ov019_0215ad78();
-// clang-format off
-asm void func_ov019_0215eac0(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    bl func_ov019_0215ad78
-    cmp r0, #0x0
-    beq L_0215eaf0
-    ldrh r2, [r0, #0x20]
-    add r1, r0, #0x1
-    orr r2, r2, #0x1
-    strh r2, [r0, #0x20]
-    ldrb r0, [r0, #0x1]
-    orr r0, r0, #0x1
-    swpb r0, r0, [r1]
-L_0215eaf0:
-    ldr r0, [r4, #0xac]
-    mov r1, #0x0
-    str r1, [r0, #0x0]
-    ldr r0, [r4, #0xac]
-    str r1, [r0, #0x4]
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov019_02160a20 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u32 func_ov019_0215ad78(u32);
+
+typedef struct {
+    u8 pad0;
+    u8 flag;
+    u8 pad[0x1e];
+    u16 state;
+} Rec;
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+void func_ov019_0215eac0(u8 *param_1)
+{
+    u8 *iVar1;
+    iVar1 = (u8 *)func_ov019_0215ad78((u32)param_1);
+    if (iVar1 != NULL) {
+        ((Rec *)iVar1)->state = ((Rec *)iVar1)->state | 1;
+        SwapByte(((Rec *)iVar1)->flag | 1, &((Rec *)iVar1)->flag);
+    }
+    **(u32 **)(param_1 + 0xac) = 0;
+    *(u32 *)(*(u8 **)(param_1 + 0xac) + 4) = 0;
+}

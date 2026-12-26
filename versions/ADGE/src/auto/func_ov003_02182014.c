@@ -1,171 +1,90 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02025d60();
-extern void func_02028120();
-extern void func_020298c0();
-extern void func_0202dabc();
-extern void func_02037130();
-extern void func_02039128();
-extern void func_0203e5ac();
-extern void func_0203e5e8();
-extern void func_02114564();
-extern void func_ov003_02189ca8();
-extern char data_0214da80[];
-extern char data_0215a064[];
-// clang-format off
-asm void func_ov003_02182014(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0x4
-    mov r4, r0
-    bl func_02028120
-    mov r5, r0
-    mov r0, r4
-    bl func_02028120
-    smull r2, r1, r0, r5
-    mov r0, #0x800
-    adds r2, r2, r0
-    adc r1, r1, #0x0
-    mov r5, r2, lsr #0xc
-    orr r5, r5, r1, lsl #0x14
-    ldr r1, =0x1004
-    ldr r3, =data_0214da80
-    umull r2, ip, r5, r1
-    adds lr, r2, r0
-    mov r2, #0x0
-    mla ip, r5, r2, ip
-    mov r2, r5, asr #0x1f
-    mla ip, r2, r1, ip
-    ldr r0, [r3, #0x0]
-    adc r3, ip, #0x0
-    mov r2, lr, lsr #0xc
-    add r1, r4, #0x378
-    orr r2, r2, r3, lsl #0x14
-    bl func_02114564
-    cmp r0, #0x0
-    bne L_02182160
-    mov r0, r4
-    bl func_02028120
-    mov r5, r0
-    mov r0, r4
-    bl func_02028120
-    smull r2, r1, r0, r5
-    mov r0, #0x800
-    adds r2, r2, r0
-    adc r1, r1, #0x0
-    mov r5, r2, lsr #0xc
-    orr r5, r5, r1, lsl #0x14
-    ldr r1, =0x14d2
-    ldr r3, =data_0214da80
-    umull r2, ip, r5, r1
-    adds lr, r2, r0
-    mov r2, #0x0
-    mla ip, r5, r2, ip
-    mov r2, r5, asr #0x1f
-    mla ip, r2, r1, ip
-    ldr r0, [r3, #0x0]
-    adc r3, ip, #0x0
-    mov r2, lr, lsr #0xc
-    add r1, r4, #0x384
-    orr r2, r2, r3, lsl #0x14
-    bl func_02114564
-    cmp r0, #0x0
-    bne L_02182160
-    mov r0, r4
-    bl func_02028120
-    mov r5, r0
-    mov r0, r4
-    bl func_02028120
-    smull r2, r1, r0, r5
-    mov r0, #0x800
-    adds r2, r2, r0
-    adc r1, r1, #0x0
-    mov ip, r2, lsr #0xc
-    orr ip, ip, r1, lsl #0x14
-    ldr r1, =0x14d2
-    ldr r3, =data_0214da80
-    umull r2, lr, ip, r1
-    adds r5, r2, r0
-    mov r2, #0x0
-    mla lr, ip, r2, lr
-    mov r2, ip, asr #0x1f
-    mla lr, r2, r1, lr
-    ldr r0, [r3, #0x0]
-    adc r3, lr, #0x0
-    mov r2, r5, lsr #0xc
-    add r1, r4, #0x348
-    orr r2, r2, r3, lsl #0x14
-    bl func_02114564
-    cmp r0, #0x0
-    beq L_02182178
-L_02182160:
-    add r0, r4, #0x100
-    mov r1, #0x0
-    strh r1, [r0, #0x1c]
-    mov r1, #0x1
-    strh r1, [r0, #0x1e]
-    b L_0218218c
-L_02182178:
-    add r0, r4, #0x100
-    mov r1, #0x1
-    strh r1, [r0, #0x1c]
-    mov r1, #0x0
-    strh r1, [r0, #0x1e]
-L_0218218c:
-    add r0, r4, #0x100
-    ldrh r0, [r0, #0x1c]
-    cmp r0, #0x0
-    addeq r1, r4, #0xb9
-    moveq r0, #0x1
-    swpeqb r0, r0, [r1]
-    addne r1, r4, #0xb9
-    movne r0, #0x0
-    swpneb r0, r0, [r1]
-    mov r0, r4
-    bl func_0202dabc
-    mov r1, r0
-    mov r0, r4
-    bl func_ov003_02189ca8
-    ldr r0, =data_0215a064
-    add r3, r4, #0x3b4
-    ldr r0, [r0, #0x0]
-    ldr r0, [r0, #0x1c]
-    add r0, r0, #0x30
-    ldmia r0, {r0, r1, r2}
-    stmia r3, {r0, r1, r2}
-    ldrsb r0, [r4, #0xa0]
-    cmp r0, #0x0
-    bne L_0218220c
-    mov r0, r4
-    bl func_02039128
-    mov r1, #0x0
-    mov r0, r4
-    mov r2, r1
-    bl func_0203e5ac
-    mov r0, r4
-    bl func_02025d60
-L_0218220c:
-    mov r0, r4
-    mov r1, #0x300
-    bl func_02037130
-    mov r1, #0x0
-    ldr r2, =0x1ff
-    mov r0, r4
-    mov r3, r1
-    bl func_020298c0
-    cmp r0, #0x0
-    addne sp, sp, #0x4
-    ldmnefd sp!, {r4, r5, lr}
-    bxne lr
-    ldrsb r0, [r4, #0xa1]
-    cmp r0, #0x0
-    addne sp, sp, #0x4
-    ldmnefd sp!, {r4, r5, lr}
-    bxne lr
-    mov r0, r4
-    mov r1, #0xec
-    bl func_0203e5e8
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_02183f74 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern int data_0214da80;
+extern int *data_0215a064;
+extern s32 func_02028120(int a);
+extern s32 func_02114564(int a, int b, int c);
+extern s32 func_0202dabc(int a);
+extern void func_ov003_02189ca8(int a, int b);
+extern void func_02039128(int a);
+extern void func_0203e5ac(int a, int b, int c);
+extern void func_02025d60(int a);
+extern void func_02037130(int a, int b);
+extern s32 func_020298c0(int a, int b, int c, int d);
+extern void func_0203e5e8(int a, int b);
+
+typedef struct {
+    u32 w[3];
+} T3;
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+
+void func_ov003_02182014(int param_1)
+{
+    s32 iVar2;
+    s32 a;
+    s32 b;
+    int *piVar;
+    T3 *dst;
+    T3 *src;
+
+    a = func_02028120(param_1);
+    b = func_02028120(param_1);
+    iVar2 = func_02114564(data_0214da80, param_1 + 888, ((s32)((((s64)(s32)(((s32)((((s64)(s32)(b)) * (s32)(a) + 0x800) >> 12)))) * (s32)(0x1004) + 0x800) >> 12)));
+    if (iVar2 != 0) {
+        goto FAIL;
+    }
+    a = func_02028120(param_1);
+    b = func_02028120(param_1);
+    iVar2 = func_02114564(data_0214da80, param_1 + 900, ((s32)((((s64)(s32)(((s32)((((s64)(s32)(b)) * (s32)(a) + 0x800) >> 12)))) * (s32)(0x14d2) + 0x800) >> 12)));
+    if (iVar2 != 0) {
+        goto FAIL;
+    }
+    a = func_02028120(param_1);
+    b = func_02028120(param_1);
+    iVar2 = func_02114564(data_0214da80, param_1 + 840, ((s32)((((s64)(s32)(((s32)((((s64)(s32)(b)) * (s32)(a) + 0x800) >> 12)))) * (s32)(0x14d2) + 0x800) >> 12)));
+    if (iVar2 == 0) {
+        goto SUCCESS;
+    }
+FAIL:
+    *(u16 *)(param_1 + 0x11c) = 0;
+    *(u16 *)(param_1 + 0x11e) = 1;
+    goto L40ec;
+SUCCESS:
+    *(u16 *)(param_1 + 0x11c) = 1;
+    *(u16 *)(param_1 + 0x11e) = 0;
+L40ec:
+    if (*(u16 *)(param_1 + 0x11c) == 0) {
+        SwapByte(1, (vu8 *)(param_1 + 185));
+    } else {
+        SwapByte(0, (vu8 *)(param_1 + 185));
+    }
+    iVar2 = func_0202dabc(param_1);
+    func_ov003_02189ca8(param_1, iVar2);
+    piVar = (int *)(*(u8 **)((u8 *)data_0215a064 + 0x1c));
+    src = (T3 *)((u8 *)piVar + 48);
+    dst = (T3 *)(param_1 + 948);
+    *dst = *src;
+    if (*(s8 *)(param_1 + 160) == 0) {
+        func_02039128(param_1);
+        func_0203e5ac(param_1, 0, 0);
+        func_02025d60(param_1);
+    }
+    func_02037130(param_1, 0x300);
+    iVar2 = func_020298c0(param_1, 0, 0x1ff, 0);
+    if (iVar2 != 0) {
+        return;
+    }
+    if (*(s8 *)(param_1 + 161) != 0) {
+        return;
+    }
+    func_0203e5e8(param_1, 0xec);
+}

@@ -1,35 +1,32 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02059514 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02025690();
-extern void func_02026468();
-extern char data_0214da84[];
-// clang-format off
-asm void func_020591f4(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    add r1, r4, #0x100
-    mov r2, #0xf0
-    strh r2, [r1, #0x52]
-    add r2, r4, #0x97
-    mov r1, #0x1
-    swpb r1, r1, [r2]
-    bl func_02026468
-    mov r0, r4
-    bl func_02025690
-    ldr r1, =data_0214da84
-    ldr r0, =0x10dcd
-    ldr r2, [r1, #0x0]
-    ldr r1, [r2, #0x0]
-    mul r0, r1, r0
-    add r1, r0, #0x1
-    mov r0, r1, lsl #0x10
-    mov r0, r0, lsr #0x1f
-    mov r0, r0, lsl #0x10
-    str r1, [r2, #0x0]
-    mov r0, r0, lsr #0x10
-    str r0, [r4, #0x464]
-    ldmfd sp!, {r4, lr}
-    bx lr
+extern int *data_0214da84;
+void func_02026468(int p);
+void func_02025690(int p);
+
+void func_020591f4(int param_1)
+{
+    int iVar1;
+    u8 *p;
+    u32 one;
+    u16 *q;
+    int *d;
+    u8 *base;
+    u32 v;
+
+    base = (u8 *)param_1;
+    v = 0xf0;
+    q = (u16 *)(base + 0x100);
+    q[41] = v;
+    p = base + 0x97;
+    one = 1;
+    *(u8 *)(p) = (u8)(one);
+    func_02026468(param_1);
+    func_02025690(param_1);
+    d = data_0214da84;
+    iVar1 = *d * 0x10dcd + 1;
+    *d = iVar1;
+    *(u32 *)(base + 0x464) = (u16)((u32)(iVar1 * 0x10000) >> 31);
 }
-// clang-format on

@@ -1,131 +1,97 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020038a8();
-extern void func_ov019_0215ad78();
-extern void func_ov019_0215f240();
-// clang-format off
-asm void func_ov019_0215d830(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    mov r4, r0
-    mov r0, r1
-    mov r1, #0x150
-    bl func_020038a8
-    str r0, [r4, #0xac]
-    ldr r0, [r4, #0xac]
-    cmp r0, #0x0
-    beq L_0215d91c
-    mov r6, #0x0
-    mov r5, r6
-    mov r1, #0x8000
-    mov r0, r6
-    rsb r3, r1, #0x0
-L_0215d868:
-    ldr r2, [r4, #0xac]
-    add r1, r6, #0x1
-    str r0, [r2, r5]
-    add r2, r2, r5
-    str r0, [r2, #0x4]
-    str r3, [r2, #0x8]
-    ldr r2, [r4, #0xac]
-    mov r1, r1, lsl #0x10
-    add r2, r2, #0x18
-    mov r6, r1, asr #0x10
-    str r0, [r2, r5]
-    add r1, r2, r5
-    str r0, [r1, #0x4]
-    str r0, [r1, #0x8]
-    cmp r6, #0x2
-    add r5, r5, #0xc
-    blt L_0215d868
-    mov ip, r0
-    mov r3, #0x0
-L_0215d8b4:
-    ldr r2, [r4, #0xac]
-    mov r1, r0, lsl #0xc
-    add r2, r2, #0x30
-    str r3, [r2, ip]
-    add r2, r2, ip
-    str r3, [r2, #0x4]
-    rsb r1, r1, #0x0
-    str r1, [r2, #0x8]
-    ldr r1, [r4, #0xac]
-    add r5, r0, #0x1
-    add r1, r1, ip
-    add r0, r1, #0x30
-    add r6, r1, #0x90
-    ldmia r0, {r0, r1, r2}
-    stmia r6, {r0, r1, r2}
-    ldr r1, [r4, #0xac]
-    mov r0, r5, lsl #0x10
-    add r1, r1, #0xf0
-    mov r0, r0, asr #0x10
-    str r3, [r1, ip]
-    add r1, r1, ip
-    str r3, [r1, #0x4]
-    str r3, [r1, #0x8]
-    cmp r0, #0x8
-    add ip, ip, #0xc
-    blt L_0215d8b4
-L_0215d91c:
-    mov r0, r4
-    bl func_ov019_0215ad78
-    cmp r0, #0x0
-    movne r1, #0x100
-    strne r1, [r0, #0x24]
-    strne r1, [r0, #0x28]
-    movne r1, #0xcd0
-    strne r1, [r0, #0x2c]
-    mov r0, r4
-    bl func_ov019_0215ad78
-    cmp r0, #0x0
-    beq L_0215d968
-    ldrh r2, [r0, #0x20]
-    add r1, r0, #0x1
-    bic r2, r2, #0x1
-    strh r2, [r0, #0x20]
-    ldrb r0, [r0, #0x1]
-    bic r0, r0, #0x1
-    swpb r0, r0, [r1]
-L_0215d968:
-    ldrsh r0, [r4, #0x1c]
-    add r0, r0, #0x1
-    mov r0, r0, lsl #0x10
-    mov r8, r0, asr #0x10
-    cmp r8, #0x7
-    ldmgefd sp!, {r4, r5, r6, r7, r8, lr}
-    bxge lr
-    mov r7, #0x0
-    mvn r6, #0x0
-    mov r5, #0x6
-    mov r4, #0x1
-L_0215d994:
-    cmp r8, #0x0
-    blt L_0215d9a4
-    cmp r8, #0x32
-    blt L_0215d9ac
-L_0215d9a4:
-    mov r0, r7
-    b L_0215d9b8
-L_0215d9ac:
-    bl func_ov019_0215f240
-    add r0, r0, r8, lsl #0x2
-    ldr r0, [r0, #0x4]
-L_0215d9b8:
-    cmp r0, #0x0
-    beq L_0215d9d8
-    cmp r0, #0x0
-    ldrnesh r1, [r0, #0x24]
-    moveq r1, r6
-    cmp r1, #0x6
-    strneh r5, [r0, #0x28]
-    strneh r4, [r0, #0x1e]
-L_0215d9d8:
-    add r0, r8, #0x1
-    mov r0, r0, lsl #0x10
-    mov r8, r0, asr #0x10
-    cmp r8, #0x7
-    blt L_0215d994
-    ldmfd sp!, {r4, r5, r6, r7, r8, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" */
+/* func_ov019_0215f790 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern s32 *func_020038a8(s32 *a, s32 b);
+extern u8 *func_ov019_0215ad78(u8 *a);
+extern u8 *func_ov019_0215f240(void);
+
+typedef struct { u32 w[3]; } T3;
+
+void func_ov019_0215d830(u8 *param_1, s32 *param_2)
+{
+    s32 iVar5;
+    s32 iVar6;
+    s32 iVar2;
+    s32 iVar4;
+    s32 iVar8;
+    s16 sVar3;
+    s32 nx;
+    u8 *pt;
+    u8 *pp;
+
+    pp = param_1;
+    *(s32 *)(pp + 0xac) = (s32)func_020038a8(param_2, 0x150);
+    if (*(s32 *)(pp + 0xac) != 0) {
+        iVar5 = 0;
+        iVar6 = 0;
+        do {
+            iVar4 = *(s32 *)(pp + 0xac);
+            *(s32 *)(iVar4 + iVar6) = 0;
+            iVar4 = iVar4 + iVar6;
+            *(s32 *)(iVar4 + 4) = 0;
+            *(s32 *)(iVar4 + 8) = -32768;
+            iVar4 = *(s32 *)(pp + 0xac) + 0x18;
+            *(s32 *)(iVar4 + iVar6) = 0;
+            iVar4 = iVar4 + iVar6;
+            *(s32 *)(iVar4 + 4) = 0;
+            *(s32 *)(iVar4 + 8) = 0;
+            iVar6 = iVar6 + 12;
+            iVar5 = (s16)(iVar5 + 1);
+        } while (iVar5 < 2);
+        iVar2 = 0;
+        iVar6 = iVar2;
+        do {
+            iVar5 = *(s32 *)(pp + 0xac) + 0x30;
+            *(s32 *)(iVar5 + iVar6) = 0;
+            iVar5 = iVar5 + iVar6;
+            *(s32 *)(iVar5 + 4) = 0;
+            *(s32 *)(iVar5 + 8) = iVar2 * -4096;
+            iVar5 = *(s32 *)(pp + 0xac) + iVar6;
+            *(T3 *)(iVar5 + 0x90) = *(T3 *)(iVar5 + 0x30);
+            nx = iVar2 + 1;
+            iVar5 = *(s32 *)(pp + 0xac) + 0xf0;
+            iVar2 = (s16)nx;
+            *(s32 *)(iVar5 + iVar6) = 0;
+            iVar5 = iVar5 + iVar6;
+            *(s32 *)(iVar5 + 4) = 0;
+            *(s32 *)(iVar5 + 8) = 0;
+            iVar6 = iVar6 + 12;
+        } while (iVar2 < 8);
+    }
+    pt = func_ov019_0215ad78(pp);
+    if (pt != 0) {
+        *(s32 *)(pt + 0x24) = 0x100;
+        *(s32 *)(pt + 0x28) = 0x100;
+        *(s32 *)(pt + 0x2c) = 0xcd0;
+    }
+    pt = func_ov019_0215ad78(pp);
+    if (pt != 0) {
+        *(u16 *)(pt + 0x20) = *(u16 *)(pt + 0x20) & ~1;
+        pt[1] = (u8)(pt[1] & ~1);
+    }
+    iVar8 = (s16)(*(s16 *)(pp + 0x1c) + 1);
+    if (iVar8 >= 7) {
+        return;
+    }
+    do {
+        if (iVar8 < 0 || iVar8 >= 50) {
+            iVar2 = 0;
+        } else {
+            iVar4 = (s32)func_ov019_0215f240();
+            iVar2 = *(s32 *)(iVar4 + iVar8 * 4 + 4);
+        }
+        if (iVar2 != 0) {
+            if (iVar2 != 0) {
+                sVar3 = *(s16 *)(iVar2 + 0x24);
+            } else {
+                sVar3 = -1;
+            }
+            if (sVar3 != 6) {
+                *(s16 *)(iVar2 + 0x28) = 6;
+                *(s16 *)(iVar2 + 0x1e) = 1;
+            }
+        }
+        iVar8 = (s16)(iVar8 + 1);
+    } while (iVar8 < 7);
 }
-// clang-format on

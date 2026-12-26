@@ -1,149 +1,84 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020352ec();
-extern void func_0203e5ac();
-extern char data_0213aa2d[];
-extern char data_0214da84[];
-// clang-format off
-asm void func_ov005_0215e07c(void) {
-    stmfd sp!, {r4, r5, r6, r7, lr}
-    sub sp, sp, #0x4
-    mov r7, r0
-    add r4, r7, #0x100
-    ldrh ip, [r4, #0x1e]
-    mov r6, r1
-    mov r5, r2
-    mov r4, r3
-    cmp ip, #0x3c
-    mov r1, #0x0
-    bls L_0215e248
-    ldr r1, [r7, #0x9e8]
-    mov r2, #0x64
-    ldrh ip, [r1, #0x0]
-    ldr r3, =data_0213aa2d
-    mov r1, #0x3
-    mul r2, ip, r2
-    ldrsb r2, [r3, r2]
-    add r2, r2, #0x2
-    mov r2, r2, lsl #0x10
-    mov r2, r2, asr #0x10
-    bl func_0203e5ac
-    add r1, r7, #0x97
-    mov r0, #0x4
-    swpb r0, r0, [r1]
-    add r0, r7, #0x100
-    ldrsh r0, [r0, #0x56]
-    cmp r0, #0x12
-    bgt L_0215e124
-    cmp r0, #0x12
-    bge L_0215e140
-    cmp r0, #0x4
-    bgt L_0215e240
-    cmp r0, #0x0
-    blt L_0215e240
-    cmp r0, #0x0
-    beq L_0215e18c
-    cmp r0, #0x3
-    beq L_0215e18c
-    cmp r0, #0x4
-    beq L_0215e140
-    b L_0215e240
-L_0215e124:
-    cmp r0, #0x14
-    bgt L_0215e138
-    cmp r0, #0x14
-    beq L_0215e140
-    b L_0215e240
-L_0215e138:
-    cmp r0, #0x15
-    bne L_0215e240
-L_0215e140:
-    ldr r1, =data_0214da84
-    ldr r0, =0x10dcd
-    ldr r2, [r1, #0x0]
-    ldr r1, [r2, #0x0]
-    mul r0, r1, r0
-    add r1, r0, #0x1
-    mov r0, r1, lsl #0x10
-    mov r0, r0, lsr #0x10
-    mul r0, r6, r0
-    mov r0, r0, lsr #0x10
-    mov r0, r0, lsl #0x10
-    str r1, [r2, #0x0]
-    movs r0, r0, lsr #0x10
-    bne L_0215e240
-    mov r0, r7
-    mov r1, #0x2
-    mov r2, #0x3
-    bl func_0203e5ac
-    b L_0215e240
-L_0215e18c:
-    mov r0, r7
-    mov r1, #0x2
-    mov r2, #0xa
-    bl func_020352ec
-    cmp r0, #0x0
-    beq L_0215e240
-    ldr r0, =data_0214da84
-    ldr r1, =0x10dcd
-    ldr r0, [r0, #0x0]
-    ldr r2, [r0, #0x0]
-    mul r1, r2, r1
-    add r2, r1, #0x1
-    mov r1, r2, lsl #0x10
-    mov r1, r1, lsr #0x10
-    mul r1, r5, r1
-    mov r1, r1, lsr #0x10
-    mov r1, r1, lsl #0x10
-    mov r1, r1, lsr #0x10
-    str r2, [r0, #0x0]
-    adds r0, r4, r1
-    beq L_0215e1f4
-    cmp r0, #0x1
-    beq L_0215e208
-    cmp r0, #0x2
-    beq L_0215e21c
-    b L_0215e230
-L_0215e1f4:
-    mov r0, r7
-    mov r1, #0x2
-    mov r2, #0x15
-    bl func_0203e5ac
-    b L_0215e240
-L_0215e208:
-    mov r0, r7
-    mov r1, #0x2
-    mov r2, #0x12
-    bl func_0203e5ac
-    b L_0215e240
-L_0215e21c:
-    mov r0, r7
-    mov r1, #0x2
-    mov r2, #0x14
-    bl func_0203e5ac
-    b L_0215e240
-L_0215e230:
-    mov r0, r7
-    mov r1, #0x2
-    mov r2, #0x4
-    bl func_0203e5ac
-L_0215e240:
-    mov r1, #0x1
-    b L_0215e26c
-L_0215e248:
-    cmp ip, #0x14
-    bls L_0215e26c
-    mov r1, #0x2
-    mov r2, #0x4
-    bl func_0203e5ac
-    add r1, r7, #0x97
-    mov r0, #0x4
-    swpb r0, r0, [r1]
-    mov r1, #0x1
-L_0215e26c:
-    mov r0, r1
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov005_0215ffdc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u8 data_0213aa2d[];
+extern u32 *data_0214da84;
+extern s32 func_020352ec(int a, int b, int c);
+extern void func_0203e5ac(int a, int b, int c);
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+u32 func_ov005_0215e07c(int param_1, u32 param_2, u32 param_3, int param_4)
+{
+    u16 x;
+    s16 sVar1;
+    int iVar2;
+    u32 uVar3;
+    u32 ret;
+    u32 *pv;
+
+    ret = 0;
+    x = *(u16 *)((u8 *)param_1 + 256 + 30);
+    if (x <= 0x3c) goto Lsmall;
+    func_0203e5ac(param_1, 3,
+                  (s16)((*(s8 *)(data_0213aa2d + (u32)**(u16 **)((u8 *)param_1 + 0x9e8) * 100) + 2)));
+    SwapByte(4, (vu8 *)(param_1 + 151));
+    sVar1 = *(s16 *)((u8 *)param_1 + 256 + 86);
+    if (sVar1 > 18) goto Lhi;
+    if (sVar1 >= 18) goto Lb;
+    if (sVar1 > 4) goto done1;
+    if (sVar1 < 0) goto done1;
+    if (sVar1 == 0) goto Lc;
+    if (sVar1 == 3) goto Lc;
+    if (sVar1 != 4) goto done1;
+    goto Lb;
+Lhi:
+    if (sVar1 > 20) goto Lhi2;
+    if (sVar1 != 20) goto done1;
+    goto Lb;
+Lhi2:
+    if (sVar1 != 21) goto done1;
+Lb:
+    uVar3 = *data_0214da84 * 0x10dcd + 1;
+    *data_0214da84 = uVar3;
+    if ((u16)(param_2 * (u16)uVar3 >> 16) != 0) goto done1;
+    func_0203e5ac(param_1, 2, 3);
+    goto done1;
+Lc:
+    if (func_020352ec(param_1, 2, 10) == 0) goto done1;
+    pv = data_0214da84;
+    uVar3 = *pv * 0x10dcd + 1;
+    *pv = uVar3;
+    iVar2 = param_4 + (u16)(param_3 * (u16)uVar3 >> 16);
+    if (iVar2 == 0) goto c0;
+    if (iVar2 == 1) goto c1;
+    if (iVar2 != 2) goto def;
+    goto c2;
+c0:
+    func_0203e5ac(param_1, 2, 0x15);
+    goto done1;
+c1:
+    func_0203e5ac(param_1, 2, 0x12);
+    goto done1;
+c2:
+    func_0203e5ac(param_1, 2, 0x14);
+    goto done1;
+def:
+    func_0203e5ac(param_1, 2, 4);
+done1:
+    ret = 1;
+    goto done;
+Lsmall:
+    if (x <= 20) goto done;
+    func_0203e5ac(param_1, 2, 4);
+    SwapByte(4, (vu8 *)(param_1 + 151));
+    ret = 1;
+done:
+    return ret;
+}

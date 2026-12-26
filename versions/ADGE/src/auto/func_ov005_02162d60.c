@@ -1,152 +1,85 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020038a8();
-extern void func_020066f0();
-extern void func_0205ece8();
-extern void func_020782bc();
-extern void func_02078714();
-extern void func_0207e0d0();
-extern void func_0207e124();
-extern void func_020c78f4();
-extern void func_020c93d4();
-extern void func_020c9f18();
-extern void func_020ca3a8();
-extern void func_020ca4b0();
-extern void func_020ca4f4();
-extern void func_020ca944();
-extern void func_020caa6c();
-extern void func_ov005_021616d0();
-extern char data_ov005_02165ec4[];
-extern char data_ov005_02165ec8[];
-extern char data_ov005_02165ee0[];
-extern char data_ov005_02165ef4[];
-extern char data_ov005_02165ef8[];
-extern char data_ov005_02165f0c[];
-extern char data_ov005_02165fa4[];
-extern char func_ov005_02162308[];
-extern char func_ov005_0216231c[];
-// clang-format off
-asm void func_ov005_02162d60(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0x44
-    ldr r1, =data_ov005_02165fa4
-    mov r4, r0
-    ldr r1, [r1, #0x0]
-    cmp r1, #0x0
-    addne sp, sp, #0x44
-    movne r0, r1
-    ldmnefd sp!, {r4, r5, lr}
-    bxne lr
-    mov r1, #0x90
-    bl func_020038a8
-    ldr r1, =data_ov005_02165fa4
-    str r0, [r1, #0x0]
-    bl func_020c9f18
-    ldr r0, =data_ov005_02165fa4
-    ldr r1, =func_ov005_0216231c
-    ldr r0, [r0, #0x0]
-    bl func_020ca4b0
-    ldr r1, =data_ov005_02165fa4
-    mvn r2, #0x0
-    ldr r0, [r1, #0x0]
-    mov r5, #0x0
-    strh r2, [r0, #0x24]
-    mov r3, r5
-L_02162dc4:
-    add r0, r5, #0x1
-    ldr r2, [r1, #0x0]
-    mov r0, r0, lsl #0x10
-    add r2, r2, r5, lsl #0x2
-    mov r5, r0, asr #0x10
-    str r3, [r2, #0x60]
-    cmp r5, #0x6
-    blt L_02162dc4
-    mov r0, r4
-    bl func_ov005_021616d0
-    ldr r1, =data_ov005_02165ec4
-    ldr r2, =data_ov005_02165ec8
-    mov r0, r4
-    bl func_020c78f4
-    mov r5, r0
-    ldr r2, =data_ov005_02165ee0
-    ldr r3, =data_ov005_02165ef4
-    add r0, sp, #0x0
-    mov r1, #0x40
-    bl func_0205ece8
-    add r0, sp, #0x0
-    bl func_0207e0d0
-    mov r1, r0
-    mov r0, r4
-    bl func_020ca3a8
-    ldr r2, =data_ov005_02165fa4
-    mov r1, #0x40
-    ldr r3, [r2, #0x0]
-    ldr r2, =data_ov005_02165ef8
-    str r0, [r3, #0x7c]
-    ldr r3, =data_ov005_02165f0c
-    add r0, sp, #0x0
-    bl func_0205ece8
-    add r0, sp, #0x0
-    bl func_0207e0d0
-    mov r1, #0x0
-    bl func_02078714
-    ldr r1, =data_ov005_02165fa4
-    ldr r1, [r1, #0x0]
-    str r0, [r1, #0x80]
-    mov r0, r5
-    bl func_0207e124
-    ldr r2, =data_ov005_02165fa4
-    mov r0, r4
-    ldr r2, [r2, #0x0]
-    mov r1, #0x88
-    ldr r2, [r2, #0x7c]
-    bl func_020caa6c
-    ldr r1, =data_ov005_02165fa4
-    ldr r2, [r1, #0x0]
-    str r0, [r2, #0x84]
-    ldr r0, [r1, #0x0]
-    ldr r1, [r0, #0x84]
-    bl func_020ca4f4
-    ldr r0, =data_ov005_02165fa4
-    mov r1, #0x1
-    ldr r0, [r0, #0x0]
-    mov r2, #0x1f0000
-    ldr r0, [r0, #0x84]
-    ldr r0, [r0, #0x1c]
-    ldr r0, [r0, #0x8]
-    bl func_020782bc
-    ldr r0, =data_ov005_02165fa4
-    mov r1, #0x1
-    ldr r0, [r0, #0x0]
-    mov r2, #0x3f000000
-    ldr r0, [r0, #0x84]
-    ldr r0, [r0, #0x1c]
-    ldr r0, [r0, #0x8]
-    bl func_020782bc
-    ldr r0, =data_ov005_02165fa4
-    mov r1, r4
-    ldr r0, [r0, #0x0]
-    mov r2, #0x1
-    ldr r0, [r0, #0x84]
-    bl func_020ca944
-    ldr r0, =data_ov005_02165fa4
-    ldr r1, [r0, #0x0]
-    ldr r0, [r1, #0x84]
-    ldr r1, [r1, #0x80]
-    ldr r4, [r0, #0x78]
-    mov r0, r4
-    bl func_020c93d4
-    mov r0, #0x0
-    swpb r0, r0, [r4]
-    ldr r1, =func_ov005_02162308
-    mov r0, #0x1000
-    str r0, [r4, #0x8]
-    mov r0, #0xb
-    bl func_020066f0
-    ldr r0, =data_ov005_02165fa4
-    ldr r0, [r0, #0x0]
-    add sp, sp, #0x44
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov005_02164cc0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+extern u8 data_ov005_02165fa4[];
+extern u8 data_ov005_02165ec4[];
+extern u8 data_ov005_02165ec8[];
+extern u8 data_ov005_02165ee0[];
+extern u8 data_ov005_02165ef4[];
+extern u8 data_ov005_02165ef8[];
+extern u8 data_ov005_02165f0c[];
+extern u8 *func_020038a8(u8 *p, u32 n);
+extern void func_020c9f18(u8 *p);
+extern void func_020ca4b0(u8 *p, u32 fn);
+extern void func_ov005_021616d0(u8 *p);
+extern u8 *func_020c78f4(u8 *p, u32 a, u32 b);
+extern void func_0205ece8(u8 *dst, u32 n, u8 *src, u8 *src2);
+extern u32 func_0207e0d0(u8 *p);
+extern u8 *func_020ca3a8(u8 *p, u32 a);
+extern u32 func_02078714(u32 a, u32 b);
+extern void func_0207e124(u8 *p);
+extern u8 *func_020caa6c(u8 *p, u32 a, u32 b);
+extern void func_020ca4f4(u8 *p, u32 a);
+extern void func_020782bc(u32 a, u32 b, u32 c);
+extern void func_020ca944(u8 *p, u8 *q, u32 a);
+extern void func_020c93d4(u8 *p, u32 a);
+extern void func_020066f0(u32 idx, u32 fn);
+extern void func_ov005_0216231c(void);
+extern void func_ov005_02162308(void);
+
+s32 func_ov005_02162d60(u8 *param_1)
+{
+
+  u8 *puVar3;
+  u8 *puVar4;
+  u8 *puVar5;
+  u8 *puVar7;
+  u8 *pa;
+  s32 iVar6;
+  s32 iVar9;
+  u8 acStack_50[64];
+  if (*(u8 **)data_ov005_02165fa4 != 0) {
+    return (s32)*(u8 **)data_ov005_02165fa4;
+  }
+  puVar3 = func_020038a8(param_1, 0x90);
+  *(u8 **)data_ov005_02165fa4 = puVar3;
+  func_020c9f18(puVar3);
+  func_020ca4b0(*(u8 **)data_ov005_02165fa4, (u32)func_ov005_0216231c);
+
+  *(s16 *)(*(u8 **)data_ov005_02165fa4 + 0x24) = -1;
+  iVar9 = 0;
+  do {
+    *(u32 *)(*(u8 **)data_ov005_02165fa4 + iVar9 * 4 + 0x60) = 0;
+    iVar9 = (s16)(iVar9 + 1);
+  } while (iVar9 < 6);
+  func_ov005_021616d0(param_1);
+  puVar4 = func_020c78f4(param_1, (u32)data_ov005_02165ec4, (u32)data_ov005_02165ec8);
+  func_0205ece8(acStack_50, 0x40, data_ov005_02165ee0, data_ov005_02165ef4);
+  iVar9 = (s32)func_0207e0d0(acStack_50);
+  puVar5 = func_020ca3a8(param_1, (u32)iVar9);
+  *(u8 **)(*(u8 **)data_ov005_02165fa4 + 0x7c) = puVar5;
+  func_0205ece8(acStack_50, 0x40, data_ov005_02165ef8, data_ov005_02165f0c);
+  iVar9 = (s32)func_0207e0d0(acStack_50);
+  iVar9 = (s32)func_02078714((u32)iVar9, 0);
+  *(s32 *)(*(u8 **)data_ov005_02165fa4 + 0x80) = iVar9;
+  func_0207e124(puVar4);
+  puVar7 = func_020caa6c(param_1, 0x88, (u32)*(u8 **)(*(u8 **)data_ov005_02165fa4 + 0x7c));
+  *(u8 **)(*(u8 **)data_ov005_02165fa4 + 0x84) = puVar7;
+  func_020ca4f4(*(u8 **)data_ov005_02165fa4, (u32)*(u8 **)(*(u8 **)data_ov005_02165fa4 + 0x84));
+  func_020782bc((u32)*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)data_ov005_02165fa4 + 0x84) + 0x1c) + 8), 1, 0x1f0000);
+  func_020782bc((u32)*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)data_ov005_02165fa4 + 0x84) + 0x1c) + 8), 1, 0x3f000000);
+  func_020ca944(*(u8 **)(*(u8 **)data_ov005_02165fa4 + 0x84), param_1, 1);
+  puVar3 = *(u8 **)(*(u8 **)(*(u8 **)data_ov005_02165fa4 + 0x84) + 0x78);
+  func_020c93d4(puVar3, (u32)*(u8 **)(*(u8 **)data_ov005_02165fa4 + 0x80));
+  SwapByte(0, (vu8 *)puVar3);
+  *(u32 *)(puVar3 + 8) = 0x1000;
+  func_020066f0(0xb, (u32)func_ov005_02162308);
+  return (s32)*(u8 **)data_ov005_02165fa4;
+}

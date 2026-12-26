@@ -1,32 +1,33 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_020bfe80 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02066f88();
-// clang-format off
-asm void func_020a9a88(void) {
-    stmfd sp!, {r4, lr}
-    movs r4, r0
-    beq L_020a9aac
-    mov r1, #0x0
-    str r1, [r4, #0x30]
-    str r1, [r4, #0x34]
-    add r0, r4, #0x3c
-    str r1, [r4, #0x38]
-    bl func_02066f88
-L_020a9aac:
-    ldr r1, [r4, #0x18c]
-    cmp r1, #0x0
-    ldmeqfd sp!, {r4, lr}
-    bxeq lr
-    ldrh r0, [r1, #0x20]
-    orr r0, r0, #0x1
-    strh r0, [r1, #0x20]
-    ldr r1, [r4, #0x18c]
-    ldrb r0, [r1, #0x1]
-    add r1, r1, #0x1
-    orr r0, r0, #0x1
-    swpb r0, r0, [r1]
-    ldmfd sp!, {r4, lr}
-    bx lr
+extern u32 *func_02066f88(u32 *p);
+
+static inline u8 SwapByte(u32 v, vu8 *p)
+{
+    u8 old;
+    *(u8 *)(p) = (u8)(v);
+    return old;
 }
-// clang-format on
+
+void func_020a9a88(u8 *param_1)
+{
+    u32 *puVar2;
+    u8 *iv;
+    if ((u32)param_1 == 0) {
+        puVar2 = (u32 *)param_1;
+    } else {
+        *(u32 *)(param_1 + 0x30) = 0;
+        *(u32 *)(param_1 + 0x34) = 0;
+        *(u32 *)(param_1 + 0x38) = 0;
+        puVar2 = func_02066f88((u32 *)(param_1 + 0x3c));
+    }
+    iv = *(u8 **)(param_1 + 0x18c);
+    if (iv == NULL) {
+        return;
+    }
+    *(vu16 *)(iv + 0x20) = *(vu16 *)(iv + 0x20) | 1;
+    iv = *(u8 **)(param_1 + 0x18c);
+    (u32 *)(u32)SwapByte((u32)(iv[1] | 1), (vu8 *)(iv + 1)); return;
+}

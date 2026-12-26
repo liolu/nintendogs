@@ -1,57 +1,52 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02006204 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020062a4();
-extern char data_0214d5e0[];
-// clang-format off
-asm void func_020061f4(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0x4
-    ldr r1, =data_0214d5e0
-    ldr ip, [r1, #0x14]
-    ldr lr, [r1, #0x8]
-    ldr r2, [r1, #0x4]
-    add r3, lr, ip
-    cmp r3, r2
-    addhi sp, sp, #0x4
-    ldmhifd sp!, {r4, r5, lr}
-    bxhi lr
-    cmp ip, #0x1
-    bne L_02006270
-    ldrh r3, [r1, #0x18]
-    mov r5, #0x1
-    mov r4, r5
-    mov ip, #0x0
-L_02006238:
-    mov r1, r5, lsl #0x10
-    mov r2, r1, lsr #0x10
-    ands r1, r2, r3
-    beq L_0200625c
-    ands r1, r2, r0
-    mov r1, r4, lsl #0x1
-    orrne ip, ip, r4
-    ands r4, r1, #0xff
-    beq L_02006268
-L_0200625c:
-    mov r5, r5, lsl #0x1
-    cmp r5, #0x10000
-    blo L_02006238
-L_02006268:
-    swpb r0, ip, [lr]
-    b L_02006274
-L_02006270:
-    strh r0, [lr, #0x0]
-L_02006274:
-    mov r0, #0x1
-    mov r1, r0
-    bl func_020062a4
-    ldr r0, =data_0214d5e0
-    ldr r2, [r0, #0x8]
-    ldr r1, [r0, #0xc]
-    cmp r2, r1
-    strhi r2, [r0, #0xc]
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+extern u8 data_0214d5e0[];
+extern void func_020062a4(s32 a, s32 b);
+
+void func_020061f4(u32 param_1)
+{
+    u32 uVar2;
+    u32 uVar3;
+    u32 uVar5;
+    u32 uVar4;
+    u32 uVar7;
+    u32 mask;
+    u16 *puVar8;
+    s32 cnt;
+
+    cnt = *(s32 *)(data_0214d5e0 + 0x14);
+    puVar8 = *(u16 **)(data_0214d5e0 + 8);
+    uVar3 = (u32)puVar8 + cnt;
+    uVar2 = *(u32 *)(data_0214d5e0 + 4);
+    if (uVar3 > uVar2) {
+        return;
+    }
+    if (cnt == 1) {
+        mask = *(u16 *)(data_0214d5e0 + 0x18);
+        uVar5 = 1;
+        uVar4 = 1;
+        uVar7 = 0;
+        do {
+            uVar2 = (u16)uVar5;
+            if ((uVar2 & mask) != 0) {
+                if ((uVar2 & param_1) != 0) {
+                    uVar7 = uVar7 | uVar4;
+                }
+                uVar4 = (uVar4 << 1) & 0xff;
+                if (uVar4 == 0) {
+                    break;
+                }
+            }
+            uVar5 = uVar5 << 1;
+        } while (uVar5 < 0x10000);
+        *(u8 *)puVar8 = (u8)uVar7;
+    } else {
+        *puVar8 = (u16)param_1;
+    }
+    func_020062a4(1, 1);
+    if (*(u32 *)(data_0214d5e0 + 8) > *(u32 *)(data_0214d5e0 + 0xc)) {
+        *(u32 *)(data_0214d5e0 + 0xc) = *(u32 *)(data_0214d5e0 + 8);
+    }
 }
-// clang-format on
