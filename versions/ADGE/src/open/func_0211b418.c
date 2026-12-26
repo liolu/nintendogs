@@ -1,4 +1,12 @@
 #include "m2c.h"
+
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+} Obj;
 u32 func_02080978(void);
 void func_02119744(s16 *, u32, u32 *);
 s32 func_0211b590(u32 *, s32, s32);
@@ -13,24 +21,24 @@ void func_0211b418(s32 arg0, s32 arg1) {
     p = (s8 *) (arg0 + 0x18);
     for (i = 0; i < 4; i++) {
         if (i > 0) {
-            *(s16 *) (p + 0) = i;
-            *(s16 *) (p + 2) = buf[i];
-            *(s16 *) (p + 4) = func_0211b590(&rand, arg1, i);
+            ((Obj *) p)->unk_00 = i;
+            ((Obj *) p)->unk_02 = buf[i];
+            ((Obj *) p)->unk_04 = func_0211b590(&rand, arg1, i);
             switch (i) {
                 case 1:
                     rand             = rand * 0x10DCD + 1;
-                    *(s16 *) (p + 6) = -(s16) ((u16) (((u32) (u16) rand * 0x12D) >> 16) + 0x258);
+                    ((Obj *) p)->unk_06 = -(s16) ((u16) (((u32) (u16) rand * 0x12D) >> 16) + 0x258);
                     break;
                 case 2:
                     rand             = rand * 0x10DCD + 1;
-                    *(s16 *) (p + 6) = -(s16) ((u16) (((u32) (u16) rand * 0x12C) >> 16) + 0x12C);
+                    ((Obj *) p)->unk_06 = -(s16) ((u16) (((u32) (u16) rand * 0x12C) >> 16) + 0x12C);
                     break;
                 case 3:
                     rand             = rand * 0x10DCD + 1;
-                    *(s16 *) (p + 6) = -(s16) ((u16) (((u32) (u16) rand * 0x12C) >> 16));
+                    ((Obj *) p)->unk_06 = -(s16) ((u16) (((u32) (u16) rand * 0x12C) >> 16));
                     break;
             }
-            *(s16 *) (p + 8) = *(s16 *) (p + 6);
+            ((Obj *) p)->unk_08 = ((Obj *) p)->unk_06;
         }
         p += 0xA;
     }

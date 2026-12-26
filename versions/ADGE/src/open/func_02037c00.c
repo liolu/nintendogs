@@ -1,7 +1,14 @@
 #include "m2c.h"
-extern u8 data_02135014[];
-void func_02037c00(s32 arg0, s32 arg1) {
-    s32 v = M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x9E8), s32 *, 0xC);
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x148];
+    s16 unk_148;
+    u8 unk_14a[0x89e];
+    s32 unk_9e8;
+} Obj;
+void func_02037c00(Obj *arg0, s32 arg1) {
+    s32 v = M2C_FIELD(arg0->unk_9e8, s32 *, 0xC);
     s16 i;
     s8 *p;
     s16 idx;
@@ -22,5 +29,5 @@ void func_02037c00(s32 arg0, s32 arg1) {
             break;
         }
     }
-    *(s16 *) (arg0 + 0x148) = i + 0x11;
+    arg0->unk_148 = i + 0x11;
 }

@@ -14,8 +14,7 @@ typedef struct {
 
 static inline void SwapByte(unsigned int v, unsigned char *p)
 {
-    unsigned char old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 void func_ov003_0216688c(int param_1)

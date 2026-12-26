@@ -1,5 +1,5 @@
 #include "m2c.h"
-extern M2C_UNK data_02130ea8;
+#include "globals.h"
 extern s32 data_02143c58;
 extern void func_02002f94();
 extern void func_02002e60();

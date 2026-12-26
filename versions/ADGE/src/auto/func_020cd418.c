@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "opt_lifetimes off" */
 /* func_0209253c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     u32 year;
@@ -10,7 +11,6 @@ typedef struct {
 } RTCDate;
 
 /* days per month, index 1..12 */
-extern s32 data_02130de4[];
 
 s32 func_020cd418(const RTCDate *from, const RTCDate *to) {
     u32 fromDays;

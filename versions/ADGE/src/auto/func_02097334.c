@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020dfa1c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     u32 type;
@@ -20,10 +21,8 @@ typedef struct {
 
 extern u8 data_02154a00;
 extern u8 data_0213d1a0;
-extern s16 data_02154a36[];
 extern MicResult data_02154a30;
 extern s32 data_02154a0c;
-extern s32 data_02154a10;
 extern s32 data_02154a08;
 extern s16 *data_02154a04;
 extern MICAutoParam data_02154a14;

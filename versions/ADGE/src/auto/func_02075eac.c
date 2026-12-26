@@ -1,14 +1,15 @@
 /* compiler: 1.2/base */
 /* func_02075d54 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u8 data_0213cc78[];
-extern u8 data_0213cc84[];
-extern u8 data_0213cc54[];
+typedef struct {
+    u8 unk_00[0xfc];
+    u32 unk_fc;
+} Obj;
+
 extern u8 data_02150e58[];
 extern u8 data_02150ea4[];
-extern u8 data_0213cc4c[];
-extern u8 data_0213cc48[];
 
 extern void func_0207782c(s32, void *, s32);
 extern void func_02077a28(void);
@@ -29,12 +30,12 @@ typedef struct {
     u32 uStack_d8;
     s32 local_d4;
     s32 local_d0;
-    u32 pad0;
+    u32 unk_24;
     u32 auStack_c8[4];
     u32 local_b8;
     u32 local_b4;
     u32 local_b0;
-    u32 pad1;
+    u32 unk_44;
     u32 auStack_a8[16];
     u32 auStack_68[17];
 } Locals;
@@ -101,12 +102,12 @@ BIG:
         do {
             iVar4 = func_0206a744(L.aiStack_e8);
         } while (iVar4 != 0);
-        if ((*(u32 *) (data_02150e58 + 0xfc) & 1) != 0) {
+        if ((((Obj *) data_02150e58)->unk_fc & 1) != 0) {
             puVar5 = (u32 *) func_02074750();
             func_02066fb0(puVar5, L.auStack_a8);
             func_0206780c(L.aiStack_e8, L.auStack_a8, L.aiStack_e8);
         } else {
-            if ((*(u32 *) (data_02150e58 + 0xfc) & 2) != 0) {
+            if ((((Obj *) data_02150e58)->unk_fc & 2) != 0) {
                 func_02066fb0(data_02150ea4, L.auStack_68);
                 func_0206780c(L.aiStack_e8, L.auStack_68, L.aiStack_e8);
             }
@@ -129,7 +130,7 @@ BIG:
             puVar3[5] = -puVar3[7];
             puVar3[4] = puVar3[8];
         }
-        if ((*(u32 *) (data_02150e58 + 0xfc) & 1) != 0) {
+        if ((((Obj *) data_02150e58)->unk_fc & 1) != 0) {
             *(u32 *) 0x04000400 = 0x171012;
             func_0206cc24(data_0213cc4c, (void *) 0x04000400, 8);
             puVar7 = (u32 *) func_0207470c();
@@ -137,7 +138,7 @@ BIG:
             *(u32 *) 0x04000400 = 0x1b19;
             func_0206cc24(data_0213cc54, (void *) 0x04000400, 0x3c);
         } else {
-            if ((*(u32 *) (data_02150e58 + 0xfc) & 2) != 0) {
+            if ((((Obj *) data_02150e58)->unk_fc & 2) != 0) {
                 *(u32 *) 0x04000400 = 0x171012;
                 func_0206cc24(data_0213cc4c, (void *) 0x04000400, 8);
                 puVar7 = (u32 *) func_020747f8();

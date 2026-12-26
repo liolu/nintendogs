@@ -1,6 +1,13 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" */
 /* func_020fb6c0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xc838];
+    s32 unk_c838;
+    s32 unk_c83c;
+} Unk1;
 
 typedef struct {
     s32 v;
@@ -11,7 +18,7 @@ typedef struct {
     s32 a0;
     s32 a4;
     s32 a8;
-    s32 pad0c;
+    s32 unk_0c;
     Pair pr[3];
     s32 t28[3];
     s32 k34;
@@ -26,20 +33,7 @@ typedef struct {
 } Obj;
 
 extern s32 data_02131a08[];
-extern u8 data_0214b8c4[];
-extern u8 data_0214b8d8[];
-extern u8 data_0214b8ec[];
-extern u8 data_0214b90c[];
-extern u8 data_0214b920[];
-extern u8 data_021319f8[];
-extern u8 data_021319ec[];
 extern u8 *data_02159e70;
-extern u8 data_0214b984[];
-extern u8 data_0214b93c[];
-extern u8 data_0214b954[];
-extern u8 data_0214b96c[];
-extern u8 data_021319dc[];
-extern u8 data_02131a14[];
 
 extern void func_020e7f9c(s32 a);
 extern s32 func_020e7ec4(s32 a, void *b);
@@ -118,8 +112,8 @@ void func_0210d30c(Obj *o) {
         } while (i < 4);
     }
 
-    *(s32 *) (data_02159e70 + 0xc838) = 4;
-    *(s32 *) (data_02159e70 + 0xc83c) = 0;
+    ((Unk1 *) data_02159e70)->unk_c838 = 4;
+    ((Unk1 *) data_02159e70)->unk_c83c = 0;
     func_020d6240(0x17, data_0214b93c, data_0214b954, data_0214b96c, data_0214b984);
     o->k4c = func_020ebe24(2, 0x1b) << 12;
     pb     = data_021319dc;

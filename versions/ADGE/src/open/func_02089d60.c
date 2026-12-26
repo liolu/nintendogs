@@ -1,15 +1,20 @@
 #include "m2c.h"
-s32 func_02089d60(u8 *arg0) {
+
+typedef struct {
+    u8 unk_00[0xa];
+    u16 unk_0a;
+} Obj;
+s32 func_02089d60(Obj *arg0) {
     s16 i;
     s32 count;
 
-    count = *(s32 *) arg0;
+    count = *(s32 *) (u8 *) arg0;
     for (i = 0; i < count; i++) {
         u16 mask = (u16) (1 << i);
         ((void) mask);
-        if (((s32 *) (arg0 + 0x18))[i] == 0) {
-            if ((*(u16 *) (arg0 + 0xA) & mask) == 0) {
-                *(u16 *) (arg0 + 0xA) |= mask;
+        if (((s32 *) ((u8 *) arg0 + 0x18))[i] == 0) {
+            if ((arg0->unk_0a & mask) == 0) {
+                arg0->unk_0a |= mask;
                 return i;
             }
         }

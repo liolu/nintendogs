@@ -2,6 +2,13 @@
 /* func_0202b3b0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+    u8 unk_ec[0xe];
+    u16 unk_fa;
+} Obj;
+
 /* transcribed from the original code: a 3-word copy and two calls, a switch on the result of
    func_02009c1c with eight arms. Each arm rolls the LCG at data_0214da84 (a pointer
    global; the seed is *ptr, new seed = seed * 0x10dcd + 1, stored back) and either stores
@@ -28,9 +35,9 @@ static inline u32 Roll(void) {
 void func_0202b090(u8 *param_1) {
     T3 loc;
     s32 h234;
-    h234 = *(s16 *) (param_1 + 234);
+    h234 = ((Obj *) param_1)->unk_ea;
     if (h234 >= 612 && h234 <= 0x26b) {
-        *(u16 *) (param_1 + 250) = 0;
+        ((Obj *) param_1)->unk_fa = 0;
         return;
     }
     loc = *(T3 *) (param_1 + 1168);
@@ -80,7 +87,7 @@ void func_0202b090(u8 *param_1) {
             *(u16 *) ((param_1) + 234) = (612);
         END_c0:;
         }
-            *(u16 *) (param_1 + 250) = 0;
+            ((Obj *) param_1)->unk_fa = 0;
             return;
         case 1: {
             if (((u16) ((((u32) (u16) Roll()) * 3) >> 16)) != 0) {
@@ -126,7 +133,7 @@ void func_0202b090(u8 *param_1) {
             *(u16 *) ((param_1) + 234) = (612);
         END_c1:;
         }
-            *(u16 *) (param_1 + 250) = 0;
+            ((Obj *) param_1)->unk_fa = 0;
             return;
         case 2: {
             if (((u16) ((((u32) (u16) Roll()) * 3) >> 16)) != 0) {
@@ -172,7 +179,7 @@ void func_0202b090(u8 *param_1) {
             *(u16 *) ((param_1) + 234) = (0x265);
         END_c2:;
         }
-            *(u16 *) (param_1 + 250) = 0;
+            ((Obj *) param_1)->unk_fa = 0;
             return;
         case 3: {
             if (((u16) ((((u32) (u16) Roll()) * 3) >> 16)) != 0) {
@@ -218,7 +225,7 @@ void func_0202b090(u8 *param_1) {
             *(u16 *) ((param_1) + 234) = (0x265);
         END_c3:;
         }
-            *(u16 *) (param_1 + 250) = 0;
+            ((Obj *) param_1)->unk_fa = 0;
             return;
         case 4: {
             switch (((u16) ((((u32) (u16) Roll()) * 3) >> 16))) {
@@ -265,7 +272,7 @@ void func_0202b090(u8 *param_1) {
             }
         END_c4:;
         }
-            *(u16 *) (param_1 + 250) = 0;
+            ((Obj *) param_1)->unk_fa = 0;
             return;
         case 5: {
             switch (((u16) ((((u32) (u16) Roll()) * 3) >> 16))) {
@@ -312,7 +319,7 @@ void func_0202b090(u8 *param_1) {
             }
         END_c5:;
         }
-            *(u16 *) (param_1 + 250) = 0;
+            ((Obj *) param_1)->unk_fa = 0;
             return;
         case 6: {
             switch (((u16) ((((u32) (u16) Roll()) * 3) >> 16))) {
@@ -359,7 +366,7 @@ void func_0202b090(u8 *param_1) {
             }
         END_c6:;
         }
-            *(u16 *) (param_1 + 250) = 0;
+            ((Obj *) param_1)->unk_fa = 0;
             return;
         case 7: {
             switch (((u16) ((((u32) (u16) Roll()) * 3) >> 16))) {
@@ -406,7 +413,7 @@ void func_0202b090(u8 *param_1) {
             }
         END_c7:;
         }
-            *(u16 *) (param_1 + 250) = 0;
+            ((Obj *) param_1)->unk_fa = 0;
             return;
         default:
             return;

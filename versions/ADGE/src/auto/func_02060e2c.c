@@ -3,6 +3,12 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    s32 unk_08;
+} Obj;
+
+typedef struct {
     u8 b0, b1, b2, b3;
 } B4;
 
@@ -18,10 +24,10 @@ s32 func_02060e2c(s32 value, u8 *end, B4 a2, B4 a3, ...) {
     s32 width;
     s32 flagc;
 
-    prec    = *(s32 *) ((u8 *) &a3 + 8);
+    prec    = ((Obj *) &a3)->unk_08;
     flagc   = a2.b3;
     conv    = a3.b1;
-    width   = *(s32 *) ((u8 *) &a3 + 4);
+    width   = ((Obj *) &a3)->unk_04;
     mode    = a2.b1;
     p       = end;
     *--p    = 0;

@@ -1,8 +1,18 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xe];
+    u8 unk_0e;
+    u8 unk_0f;
+    u8 unk_10;
+    u8 unk_11;
+    u8 unk_12;
+    u8 unk_13;
+} Obj;
 extern s32 func_020072f4(s32);
 extern s32 func_020072c0(s32);
 #pragma opt_strength_reduction off
-s32 func_020cd6bc(void *arg0) {
+s32 func_020cd6bc(Obj *arg0) {
     u32 date[4];
     u32 time[3];
     s32 flag;
@@ -10,19 +20,19 @@ s32 func_020cd6bc(void *arg0) {
 
     flag = 0;
     for (i = 0; i < 6; i++) {
-        if (M2C_FIELD((s8 *) arg0 + i, u8 *, 8) != 0) {
+        if (M2C_FIELD((s8 *) (u8 *) arg0 + i, u8 *, 8) != 0) {
             flag = 1;
             break;
         }
     }
     if (flag != 0) {
-        date[0] = M2C_FIELD(arg0, u8 *, 0x13);
-        date[1] = M2C_FIELD(arg0, u8 *, 0x12);
-        date[2] = M2C_FIELD(arg0, u8 *, 0x11);
+        date[0] = arg0->unk_13;
+        date[1] = arg0->unk_12;
+        date[2] = arg0->unk_11;
         date[3] = 0;
-        time[0] = M2C_FIELD(arg0, u8 *, 0x10);
-        time[1] = M2C_FIELD(arg0, u8 *, 0xF);
-        time[2] = M2C_FIELD(arg0, u8 *, 0xE);
+        time[0] = arg0->unk_10;
+        time[1] = arg0->unk_0f;
+        time[2] = arg0->unk_0e;
         if (func_020072f4((s32) date) != 0 && func_020072c0((s32) time) != 0) {
             flag = 1;
         } else {

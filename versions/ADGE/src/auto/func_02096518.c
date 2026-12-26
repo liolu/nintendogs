@@ -1,6 +1,13 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_dead_assignments off" */
 /* func_020dec08 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x94];
+    u32 unk_94;
+    s32 unk_98;
+} Obj;
 
 typedef struct {
     s32 bVar22;
@@ -15,24 +22,17 @@ extern u8 data_021545e8;
 extern u32 data_0215467c[];
 extern u32 data_02154670[];
 extern u32 data_0213d17c;
-extern s16 data_021545fc;
 extern u8 *data_021545d8;
 extern u32 data_0215465c;
 extern u32 data_02154658;
 extern u32 data_0215483c[];
 extern u32 data_021546a4[];
-extern u32 data_0213d170;
 extern u32 data_02154638;
-extern u32 data_02154620;
-extern u32 data_0213d174;
 extern u8 *data_02154608;
 extern u8 data_0215460c[];
-extern u8 data_021548bc[];
-extern u8 data_021548c0[];
 extern u32 data_0213d178;
 extern u32 data_02154604;
 extern u16 data_02154600;
-extern u32 data_0215464c;
 
 extern s32 func_020998e8(void);
 extern s32 func_02094814(u8 *a, u32 b, u32 *c, u32 d, s32 e);
@@ -46,7 +46,7 @@ extern void func_02070ed4(u8 *a, s32 b);
 s32 func_02096518(void)
 {
     Frame3 F3;
-    u32 iVar10;
+    Obj *iVar10;
     s32 iVar8;
 
     (void)&F3;
@@ -59,7 +59,7 @@ s32 func_02096518(void)
         F3.bVar22 = 0;
         for (i = 0; i < 3; i++) {
             if ((data_0213d17c & (1 << i)) != 0) {
-                uVar16 = ((vu32 *)data_02154670)[i];
+                uVar16 = ((u32 *)data_02154670)[i];
                 kk = 0;
                 if (uVar16 != 0) {
                     do {
@@ -68,15 +68,15 @@ s32 func_02096518(void)
                         } else {
                             unaff = 0;
                         }
-                        iVar10 = ((vu32 *)data_0215467c)[i] + kk * 24;
-                        if (*(s32 *)(iVar10 + 0x98) == 1) {
-                            *(u32 *)(iVar10 + 0x94) = unaff;
+                        iVar10 = (Obj *) (((u32 *)data_0215467c)[i] + kk * 24);
+                        if (iVar10->unk_98 == 1) {
+                            iVar10->unk_94 = unaff;
                         }
                         uVar16 >>= 1;
                         kk++;
                     } while (uVar16 != 0);
                 }
-                if (((vu32 *)data_02154670)[i] != 0) {
+                if (((u32 *)data_02154670)[i] != 0) {
                     F3.bVar22 = 1;
                 }
             }
@@ -126,7 +126,7 @@ s32 func_02096518(void)
         F3.half = data_0213d174 >> 1;
         do {
             if ((data_0213d174 & (1 << uVar16)) != 0) {
-                uVar20 = ((vu32 *)data_02154670)[uVar16];
+                uVar20 = ((u32 *)data_02154670)[uVar16];
                 kk = 0;
                 if (uVar20 != 0) {
                     do {
@@ -135,9 +135,9 @@ s32 func_02096518(void)
                         } else {
                             unaff = 0;
                         }
-                        iVar10 = ((vu32 *)data_0215467c)[uVar16] + kk * 24;
-                        if (*(s32 *)(iVar10 + 0x98) == 1) {
-                            *(u32 *)(iVar10 + 0x94) = unaff;
+                        iVar10 = (Obj *) (((u32 *)data_0215467c)[uVar16] + kk * 24);
+                        if (iVar10->unk_98 == 1) {
+                            iVar10->unk_94 = unaff;
                         }
                         uVar20 >>= 1;
                         kk++;
@@ -156,11 +156,11 @@ s32 func_02096518(void)
             if (iVar8 == 0) {
                 func_020958c8(data_0215483c, data_0213d174, 0);
             }
-            iVar10 = F3.half * 0x88;
-            if (*(s32 *)(data_021548bc + iVar10) != 0) {
-                data_0213d178 = *(u32 *)((u8 *)data_0215483c + iVar10);
+            iVar10 = (Obj *) (F3.half * 0x88);
+            if (*(s32 *)(data_021548bc + (u32) iVar10) != 0) {
+                data_0213d178 = *(u32 *)((u8 *)data_0215483c + (u32) iVar10);
             } else {
-                data_0213d178 = *(u32 *)(data_021548c0 + iVar10);
+                data_0213d178 = *(u32 *)(data_021548c0 + (u32) iVar10);
             }
         }
         uVar17 = data_0213d174;

@@ -10,19 +10,19 @@ typedef struct {
 } M12;
 
 typedef struct {
-    u8 pad0[0x1c];
+    u8 unk_00[0x1c];
     s16 f1c;
-    u8 pad1e[2];
+    u8 unk_1e[2];
     s16 f20;
     s16 f22;
     s16 f24;
     s16 f26;
     s16 f28;
-    u8 pad2a[2];
+    u8 unk_2a[2];
     s32 f2c;
     s32 f30;
     s32 f34;
-    s32 pad38;
+    s32 unk_38;
     s32 f3c;
     s32 f40;
     s32 f44;
@@ -42,7 +42,7 @@ typedef struct {
 } Obj;
 
 typedef struct {
-    u8 pad0[0x30];
+    u8 unk_00[0x30];
     V3 v30;
     V3 v3c;
     V3 v48;

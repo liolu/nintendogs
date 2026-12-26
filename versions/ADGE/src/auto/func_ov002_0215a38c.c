@@ -50,8 +50,8 @@ void func_ov002_0215a38c(void) {
     func_020055a4((u32) (puVar5 + 0x3c), 2, 0, 0, 0, 2, 1);
     func_020c77e0(piVar4, 2);
     puVar6        = func_020038a8(piVar4, 88);
-    *(vu16 *) arr = 0;
-    func_0206cbc4(*(vu16 *) arr, (u32) puVar6, 88);
+    *(u16 *) arr = 0;
+    func_0206cbc4(*(u16 *) arr, (u32) puVar6, 88);
     puVar6[0]                     = 0;
     puVar6[1]                     = 0;
     puVar6[2]                     = 30;

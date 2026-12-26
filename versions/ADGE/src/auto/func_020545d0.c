@@ -2,6 +2,22 @@
 /* func_020548f0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x61];
+    s16 unk_ea;
+    u8 unk_ec[0x378];
+    s32 unk_464;
+    u8 unk_468[0x1c];
+    s32 unk_484;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Obj;
+
 extern u32 *data_0214da84;
 
 extern s32 func_02027700(u8 *p, u8 *q);
@@ -30,7 +46,7 @@ u32 func_020545d0(u8 *p, u8 *q) {
 
     s32 xv;
 
-    xv = *(s16 *) (q + 0xea);
+    xv = ((Obj *) q)->unk_ea;
     switch (xv) {
         case 0x27d:
             goto R0a;
@@ -46,7 +62,7 @@ u32 func_020545d0(u8 *p, u8 *q) {
     }
 
     iv5 = 0;
-    if (*(s16 *) (p + 0xea) == 0x279 && *(s32 *) (p + 0x464) != 0) {
+    if (((Unk1 *) p)->unk_ea == 0x279 && ((Unk1 *) p)->unk_464 != 0) {
         b1 = 1;
     } else {
         b1 = 0;
@@ -80,13 +96,13 @@ R0c:
 
 T_f4:
     func_0203e5e8(p, 0x301);
-    func_02035fcc(q, (s16) (s32) * (s8 *) (p + 136));
+    func_02035fcc(q, (s16) (s32) ((Unk1 *) p)->unk_88);
     func_0202706c(q, 3);
     return 1;
 
 T_12c:
     func_0203e5e8(p, 0x301);
-    func_02035fcc(q, (s16) (s32) * (s8 *) (p + 136));
+    func_02035fcc(q, (s16) (s32) ((Unk1 *) p)->unk_88);
     func_0202706c(q, 0x1b);
     return 1;
 
@@ -108,13 +124,13 @@ Lz0:
 
 T1cc:
     func_0203e5e8(p, 0x301);
-    func_02035fcc(q, (s16) (s32) * (s8 *) (p + 136));
+    func_02035fcc(q, (s16) (s32) ((Unk1 *) p)->unk_88);
     func_0202706c(q, 3);
     return 1;
 
 T204:
     func_0203e5e8(p, 0x301);
-    func_02035fcc(q, (s16) (s32) * (s8 *) (p + 136));
+    func_02035fcc(q, (s16) (s32) ((Unk1 *) p)->unk_88);
     func_0202706c(q, 0x1b);
     return 1;
 
@@ -178,7 +194,7 @@ L248:
                 return 0;
             }
 
-            *(s32 *) (p + 0x484) = func_02027884(p, iv);
+            ((Unk1 *) p)->unk_484 = func_02027884(p, iv);
             func_0203e5e8(p, 0x295);
 
             return 1;
@@ -195,19 +211,19 @@ L418:
     *data_0214da84 = c;
     switch ((u16) ((c << 16) >> 30)) {
         case 0:
-            func_02035fcc(q, (s16) (s32) * (s8 *) (p + 136));
+            func_02035fcc(q, (s16) (s32) ((Unk1 *) p)->unk_88);
             func_0202706c(q, 9);
             return 1;
         case 1:
-            func_02035fcc(q, (s16) (s32) * (s8 *) (p + 136));
+            func_02035fcc(q, (s16) (s32) ((Unk1 *) p)->unk_88);
             func_0202706c(q, 11);
             return 1;
         case 2:
-            func_02035fcc(q, (s16) (s32) * (s8 *) (p + 136));
+            func_02035fcc(q, (s16) (s32) ((Unk1 *) p)->unk_88);
             func_0202706c(q, 13);
             return 1;
         case 3:
-            func_02035fcc(q, (s16) (s32) * (s8 *) (p + 136));
+            func_02035fcc(q, (s16) (s32) ((Unk1 *) p)->unk_88);
             func_0202706c(q, 15);
             return 1;
         default:

@@ -3,7 +3,14 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad0[8];
+    u8 unk_00[0x1d20];
+    s32 unk_1d20;
+    u8 unk_1d24[0x2b20];
+    s32 unk_4844;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[8];
     s32 n8;
     u16 *src;
 } Sub;
@@ -57,7 +64,6 @@ extern void func_020ebb0c(s32 a, s32 b, s32 c);
 extern void func_020e65dc(Obj *p);
 extern void func_020ebc18(s32 a, s32 b, s32 c, s32 d);
 extern void func_020ebbdc(s32 a, s32 b, s32 c, s32 d);
-extern s32 _s32_div_f(s32 a, s32 b);
 
 void func_020e67f0(Obj *p) {
     Sub *pB;
@@ -89,7 +95,7 @@ void func_020e67f0(Obj *p) {
     func_020e2810();
     func_020d6384(2, 0, 0);
     func_020e6bec(p);
-    func_020e6dbc(p, *(s32 *) (data_02159e70 + 0x1d20), 0);
+    func_020e6dbc(p, ((Unk1 *) data_02159e70)->unk_1d20, 0);
     src = pB->src;
     if (src != 0) {
         iVar6 = 0;
@@ -104,7 +110,7 @@ void func_020e67f0(Obj *p) {
     }
     iVar6  = func_020ec098(2);
     iVar3  = func_020ec0b8(2);
-    iVar9  = *(s32 *) (data_02159e70 + 0x4844);
+    iVar9  = ((Unk1 *) data_02159e70)->unk_4844;
     p->w18 = func_020db0fc(0, iVar6, iVar3, p->h20, iVar9);
     func_020db44c(p->w18, 0);
     func_020db03c(0, p->w18, 14);

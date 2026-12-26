@@ -1,4 +1,9 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x18];
+    s32 unk_18;
+} Obj;
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
 /* func_02058890 from projets/club-house-games/src/donor/func_02058890.c (same code in another game of this workspace), reused
  * by tools/donor_match.py */
@@ -49,7 +54,7 @@ static inline NNSiFndFrmHeapHead *GetFrmHeapHeadPtrFromHeapHead(NNSiFndHeapHead 
 }
 s32 func_0207df6c(s32 arg0) {
     s32 *p = (s32 *) (arg0 + 0x24);
-    p[0]   = *(s32 *) (arg0 + 0x18);
+    p[0]   = ((Obj *) arg0)->unk_18;
     p[2]   = 0;
     return 0;
 }

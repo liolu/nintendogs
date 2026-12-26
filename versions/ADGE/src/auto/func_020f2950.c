@@ -1,9 +1,9 @@
 /* compiler: 1.2/base */
 /* func_02119704 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 extern u32 data_02159e70;
-extern u32 data_021471c0;
 extern u32 data_021471fc, data_02147210, data_02147224, data_02147240, data_02147254;
 extern u32 data_0214726c, data_02147280, data_02147294, data_021472b0, data_021472c4;
 extern u32 data_021472dc, data_021472f0, data_02147304, data_02147320, data_02147334;

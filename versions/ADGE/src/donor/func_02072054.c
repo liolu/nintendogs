@@ -144,7 +144,7 @@ typedef struct SoundArcFileTable {
     SoundArcFileEntry entries[1];
 } SoundArcFileTable;
 typedef struct SoundArc {
-    u8 pad_00[0x10];
+    u8 unk_00[0x10];
     u32 symbolOffset;
     u32 symbolSize;
     u32 infoOffset;

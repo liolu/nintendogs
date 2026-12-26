@@ -2,9 +2,14 @@
 /* func_0205a5a8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-static inline u8 SwapByte(u32 v, vu8 *p) {
+typedef struct {
+    u8 unk_00[0x152];
+    u16 unk_152;
+} Obj;
+
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
-    *(u8 *) (p) = (u8) (v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
@@ -13,8 +18,8 @@ extern u8 func_02025bfc(s32 a);
 
 u8 func_0205a288(s32 param_1) {
     u8 uVar1;
-    *(u16 *) ((u8 *) param_1 + 256 + 82) = 18;
-    SwapByte(7, (vu8 *) ((u8 *) param_1 + 147));
+    ((Obj *) param_1)->unk_152 = 18;
+    SwapByte(7, (u8 *) ((u8 *) param_1 + 147));
     func_0202674c(param_1);
     uVar1 = func_02025bfc(param_1);
     return uVar1;

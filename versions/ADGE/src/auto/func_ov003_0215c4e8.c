@@ -3,6 +3,12 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x152];
+    u16 unk_152;
+    u16 unk_154;
+} Obj;
+
+typedef struct {
     u32 w[3];
 } T3;
 
@@ -14,7 +20,7 @@ extern void func_020093f8(int a, int b, int c, s32 *d, int e);
 extern void func_02023580(int a);
 extern void func_0208ff8c(int a);
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
     *(u8 *)(p) = (u8)(v);
@@ -26,9 +32,9 @@ void func_ov003_0215c4e8(int param_1)
     s32 blk[4];
     u32 uVar1;
 
-    *(u16 *)((u8 *)param_1 + 256 + 82) = 0x1b;
-    *(u16 *)((u8 *)param_1 + 256 + 84) = 1;
-    SwapByte(4, (vu8 *)(151 + param_1));
+    ((Obj *) param_1)->unk_152 = 0x1b;
+    ((Obj *) param_1)->unk_154 = 1;
+    SwapByte(4, (u8 *)(151 + param_1));
     func_020264e4(param_1);
     func_02025594(param_1);
     func_0202d6e0(param_1, 2);

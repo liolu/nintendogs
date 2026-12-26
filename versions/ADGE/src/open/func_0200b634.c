@@ -8,7 +8,7 @@ typedef struct {
 
 s32 func_02067ca0(s32, s32);
 
-#define FX_Mul(x, y) ((s32) (((s64) (x) * (y) + 0x800) >> 12))
+#define FX_Mul(x, y) ((s32) (((s64) x * (y) + 0x800) >> 12))
 
 void func_0200b634(VecFx32 *out, VecFx32 *p1, VecFx32 *p2, VecFx32 *p3, VecFx32 *n) {
     s32 den;

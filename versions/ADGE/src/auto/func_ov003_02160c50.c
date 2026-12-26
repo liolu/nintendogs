@@ -3,6 +3,17 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x14];
+    s32 unk_14;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x152];
+    u16 unk_152;
+    u16 unk_154;
+} Obj;
+
+typedef struct {
     u32 w[3];
 } T3;
 
@@ -15,7 +26,7 @@ extern void func_020093f8(u8 *p, s32 a, s32 b, s32 *c, s32 d);
 extern void func_02023580(u8 *p);
 extern void func_0208ff8c(s32 a);
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
     *(u8 *)(p) = (u8)(v);
@@ -27,12 +38,12 @@ void func_ov003_02160c50(u8 *param_1)
     s32 blk[4];
     u32 uVar1;
 
-    *(u16 *)((u8 *)param_1 + 256 + 82) = 77;
-    *(u16 *)((u8 *)param_1 + 256 + 84) = 67;
-    SwapByte(4, (vu8 *)(param_1 + 151));
+    ((Obj *) param_1)->unk_152 = 77;
+    ((Obj *) param_1)->unk_154 = 67;
+    SwapByte(4, (u8 *)(param_1 + 151));
     func_02026c14(param_1);
     func_02025538(param_1);
-    func_0202d6e0(param_1, *(s32 *)(data_02139dd0 + 0x14));
+    func_0202d6e0(param_1, ((Unk1 *) data_02139dd0)->unk_14);
     *(T3 *)&blk[0] = *(T3 *)(param_1 + 0x2dc);
     uVar1 = func_02028120(param_1);
     blk[1] = blk[1] + (s32)((((s64)(s32)uVar1) * 0x1ccd + 0x800) >> 12);

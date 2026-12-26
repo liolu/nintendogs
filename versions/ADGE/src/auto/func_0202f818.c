@@ -3,9 +3,9 @@
 #include "ctx.h"
 
 typedef struct Dog {
-    u8 pad00[0x8b];
+    u8 unk_00[0x8b];
     s8 f8b;
-    u8 pad8c;
+    u8 unk_8c;
     s8 f8d;
     u8 pad8e[0xea - 0x8e];
     s16 fea;
@@ -14,7 +14,7 @@ typedef struct Dog {
 } Dog;
 
 typedef struct Save {
-    u8 pad00[6];
+    u8 unk_00[6];
     u16 breed;
 } Save;
 

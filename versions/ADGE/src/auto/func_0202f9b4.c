@@ -2,15 +2,20 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+} Obj;
+
 extern s32 data_0214da84;
 
-s32 func_0202f9b4(s32 arg0) {
+s32 func_0202f9b4(Obj *arg0) {
     s32 var_ip;
     s32 var_r0;
 
     var_ip = 0;
 loop_1:
-    if (var_ip != M2C_FIELD(arg0, s8 *, 0x88)) {
+    if (var_ip != arg0->unk_88) {
         if ((var_ip < 0) || (var_ip >= 3)) {
             var_r0 = 0;
         } else {

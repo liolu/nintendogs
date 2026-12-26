@@ -20,7 +20,7 @@ struct Entry {
     unsigned int pad_10;
 };
 struct UnkStruct_020fa3e4_2 {
-    char pad_00[0x20];
+    char unk_00[0x20];
     struct Entry *entries;
     char pad_24[2];
     unsigned short count;

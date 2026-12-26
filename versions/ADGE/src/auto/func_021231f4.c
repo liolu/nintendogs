@@ -572,5 +572,4 @@ void func_021231f4(s16 *param_1) {
         default:
             break;
     }
-    return;
 }

@@ -1,8 +1,5 @@
 #include "m2c.h"
-extern void *data_02143c6c;
-extern void *data_02143c64;
-extern void *data_02143c74;
-extern s8 data_02143cc4[];
+#include "globals.h"
 extern void *data_02159e5c;
 void *func_020038a8();
 M2C_UNK func_020c78f4();

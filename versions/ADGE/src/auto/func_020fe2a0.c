@@ -15,9 +15,9 @@ extern s32 func_01ffdb08(s32 a);
 extern u32 func_02028108(s32 a);
 extern s32 func_020fd5a4(void *p);
 
-static inline void SwapStore(u32 v, vu8 *p)
+static inline void SwapStore(u32 v, u8 *p)
 {
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 s32 func_020fe2a0(s32 param_1, u16 param_2)
@@ -32,12 +32,12 @@ s32 func_020fe2a0(s32 param_1, u16 param_2)
     if (r == 0) {
         return 0;
     }
-    SwapStore(param_1, (vu8 *)&loc.b2);
+    SwapStore(param_1, (u8 *)&loc.b2);
     loc.h0 = param_2;
     t = func_02028108(r);
     tv = ((u32 *)&data_021316ac)[t];
     loc.w4 = 0x94;
-    SwapStore(tv, (vu8 *)((u8 *)&loc + 3));
+    SwapStore(tv, (u8 *)((u8 *)&loc + 3));
     if (func_020fd5a4(&loc) != 0) {
         q = *(u16 **)&data_0215a034;
         q[param_1] = 1;

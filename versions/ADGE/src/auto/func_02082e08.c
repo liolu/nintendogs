@@ -49,7 +49,7 @@ typedef u16 GXRgb;                     /* 5-5-5 colour: R 0x001f, G 0x03e0, B 0x
 /* ---- MI / OS (MI_SendGXCommandAsync func_0206c8b4/func_0206cab0; OS IRQ func_0207ee08) ----------------- */
 typedef void (*MIDmaCallback)(void *arg);
 typedef struct {
-    volatile BOOL isBusy;
+    BOOL isBusy;
     u32 dmaNo;
     u32 src;
     u32 length;
@@ -128,7 +128,7 @@ typedef struct {
     u8 revision;
     u8 numEntry;                       /* < 16: linear search, else Patricia tree */
     u16 sizeDictBlk;
-    u16 dummy_;
+    u16 unk_04;
     u16 ofsEntry;                      /* NNSG3dResDictEntryHeader at (u8 *)dict + ofsEntry */
     NNSG3dResDictTreeNode node[1];
 } NNSG3dResDict;
@@ -177,7 +177,7 @@ typedef struct SHA1Context {
 } SHA1Context;
 
 typedef struct {
-    u8 pad00[0x30];
+    u8 unk_00[0x30];
     fx16 aspectRatio;      /* 0x30 */
     u8 pad32[0x44 - 0x32];
     u32 pad0 : 8;          /* 0x44 */
@@ -188,7 +188,7 @@ typedef struct {
 } SPLResourceHeader;
 
 typedef struct {
-    u8 pad[0x10];
+    u8 unk_00[0x10];
     u32 repeat : 2;        /* 0x10 */
     u32 flip : 2;
     u32 rest : 28;
@@ -196,26 +196,26 @@ typedef struct {
 
 typedef struct {
     SPLResourceHeader *header;  /* 0x00 */
-    u8 pad04[0x10];
+    u8 unk_04[0x10];
     SPLTexture *tex;            /* 0x14 */
 } SPLResource;
 
 typedef struct {
-    u8 pad00[0x18];
+    u8 unk_00[0x18];
     SPLResource *resource;  /* 0x18 */
     u8 pad1c[0x5a - 0x1c];
     GXRgb color;            /* 0x5a */
 } SPLEmitter;
 
 typedef struct {
-    u8 pad00[0x30];
+    u8 unk_00[0x30];
     u32 polygonAttr;        /* 0x30 */
     SPLEmitter *emitter;    /* 0x34 */
     const MtxFx43 *camera;  /* 0x38 */
 } SPLManager;
 
 typedef struct {
-    u8 pad00[0x08];
+    u8 unk_00[0x08];
     VecFx32 position;       /* 0x08 */
     VecFx32 emitterPos;     /* 0x14 */
     VecFx32 velocity;       /* 0x20 */

@@ -3,7 +3,14 @@
 #include "ctx.h"
 
 typedef struct {
-    u32 pad0;
+    u8 unk_00[0xc];
+    u16 unk_0c;
+    u16 unk_0e;
+    u32 unk_10;
+} Obj;
+
+typedef struct {
+    u32 unk_00;
     u32 base;
     u16 uVar2;
     u16 uVar6;
@@ -17,7 +24,7 @@ typedef struct {
 extern s32 data_02159e74;
 extern void func_02086528(u32 *p, u32 a, u32 b, u32 c, u32 d, u32 e);
 
-void func_020dac4c(u32 unused, u8 *o) {
+void func_020dac4c(u32 unused, Obj *o) {
     Q *q;
     u32 rows;
     u32 zero;
@@ -34,11 +41,11 @@ void func_020dac4c(u32 unused, u8 *o) {
     u32 uVar5;
     s32 iVar8;
 
-    q     = (Q *) (o + 0x18);
+    q     = (Q *) ((u8 *) o + 0x18);
     uVar1 = q->uVar1;
     hi    = (uVar1 << 28) >> 16;
-    uVar5 = *(u16 *) (o + 0xe);
-    uVar9 = *(u16 *) (o + 0xc);
+    uVar5 = o->unk_0e;
+    uVar9 = o->unk_0c;
     uVar2 = q->uVar2;
     uVar6 = q->uVar6;
     base  = q->base;
@@ -65,7 +72,7 @@ void func_020dac4c(u32 unused, u8 *o) {
     if (iVar8 != 0) {
         iVar8 = iVar8 + ((s32) (q->hx << 5) / 2) * 2;
     }
-    *(u32 *) (o + 0x10) = iVar8;
-    func_02086528((u32 *) &q->pad1[0], *(u32 *) (o + 0x10), (uVar9 << 19) >> 16, (rows << 19) >> 16, 0, 0);
+    o->unk_10 = iVar8;
+    func_02086528((u32 *) &q->pad1[0], o->unk_10, (uVar9 << 19) >> 16, (rows << 19) >> 16, 0, 0);
     q->flag = 1;
 }

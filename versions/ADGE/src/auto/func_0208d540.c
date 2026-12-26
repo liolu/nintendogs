@@ -5,14 +5,14 @@
 typedef struct {
     s32 h0;
     s32 h1;
-    s32 pad08;
+    s32 unk_08;
     s16 vol0;
     u16 fade0;
-    u8 pad10[8];
+    u8 unk_10[8];
     u16 cnt;
     u16 max;
     s32 active;
-    u8 pad20[2];
+    u8 unk_20[2];
     s16 vol1;
     u16 fade1;
     u8 pad26[0x5c - 0x26];
@@ -26,7 +26,7 @@ typedef struct {
 
 typedef struct {
     s32 busy;
-    s32 pad04;
+    s32 unk_04;
     s32 frames;
     s32 pending;
 } BgmReq;

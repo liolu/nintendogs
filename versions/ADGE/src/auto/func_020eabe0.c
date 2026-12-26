@@ -2,6 +2,21 @@
 /* func_0211195c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xa8];
+    s32 unk_a8;
+    u8 unk_ac[0xc];
+    s32 unk_b8;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    s16 unk_08;
+    s16 unk_0a;
+    s16 unk_0c;
+} Obj;
+
 extern u32 data_02159e70;
 extern void func_0206cc88(u32 a, void *b, s32 c);
 extern void func_0206cbdc(u32 a, void *b, s32 c);
@@ -16,10 +31,10 @@ extern void func_020075e4(s32 a, s32 b, s32 c);
 void func_020eabe0(u8 *param_1) {
     s32 iVar1;
     s32 iVar2;
-    u8 *O;
+    Unk1 *O;
 
-    O = *(u8 **) &data_02159e70;
-    switch (*(s32 *) (param_1 + 4)) {
+    O = (Unk1 *) (*(u8 **) &data_02159e70);
+    switch (((Obj *) param_1)->unk_04) {
         case 1:
             func_0206cc88(0x06204000, param_1 + 0x818, 0x4000);
             func_0206cc88(0x06203000, param_1 + 20, 0x800);
@@ -32,12 +47,12 @@ void func_020eabe0(u8 *param_1) {
             break;
         case 2:
             func_020d6068(2, 8, 1);
-            func_020075fc(*(s16 *) (param_1 + 8), *(s16 *) (param_1 + 10), *(s16 *) (param_1 + 12));
+            func_020075fc(((Obj *) param_1)->unk_08, ((Obj *) param_1)->unk_0a, ((Obj *) param_1)->unk_0c);
             *(s32 *) param_1 = 1;
             break;
         case 3:
             func_020d6068(2, 8, 1);
-            func_020075e4(*(s16 *) (param_1 + 8), *(s16 *) (param_1 + 10), *(s16 *) (param_1 + 12));
+            func_020075e4(((Obj *) param_1)->unk_08, ((Obj *) param_1)->unk_0a, ((Obj *) param_1)->unk_0c);
             *(s32 *) param_1 = 2;
             break;
         case 4:
@@ -47,14 +62,14 @@ void func_020eabe0(u8 *param_1) {
             break;
         case 0:
         default:
-            iVar2 = *(s32 *) (O + 0xa8);
+            iVar2 = O->unk_a8;
             if (iVar2 != 1) {
-                iVar1 = *(s32 *) (O + 0xb8);
+                iVar1 = O->unk_b8;
                 if (iVar1 != 10 && iVar1 != 3 && iVar1 != 0x2a && iVar2 != 11 && *(s32 *) param_1 == 0) {
                     func_020d6068(2, 8, 0);
                 }
             }
             break;
     }
-    *(s32 *) (param_1 + 4) = 0;
+    ((Obj *) param_1)->unk_04 = 0;
 }

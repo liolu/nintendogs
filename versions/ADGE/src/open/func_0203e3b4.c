@@ -1,5 +1,45 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x9e];
+    s8 unk_9e;
+    u8 unk_9f[0x4b];
+    s16 unk_ea;
+    u8 unk_ec[0x374];
+    s32 unk_460;
+    u8 unk_464[0x4b4];
+    s32 unk_918;
+    u8 unk_91c[0xcc];
+    void *unk_9e8;
+} Unk2;
+
+typedef struct {
+    void *unk_00;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+    u8 unk_22[0x2];
+    s32 unk_24;
+    s32 unk_28;
+    s32 unk_2c;
+    u8 unk_30[0x4];
+    s32 unk_34;
+    u8 unk_38[0x4];
+    s32 unk_3c;
+    s32 unk_40;
+    s32 unk_44;
+    s32 unk_48;
+    s32 unk_4c;
+    s32 unk_50;
+    s32 unk_54;
+    s32 unk_58;
+    s32 unk_5c;
+    u8 unk_60[0x28];
+    s16 unk_88;
+} Obj;
+
 extern u8 data_0214da84[];
 
 typedef struct {
@@ -15,7 +55,7 @@ typedef struct {
 } M3x4;
 
 typedef struct {
-    u8 pad[0x3C];
+    u8 unk_00[0x3C];
     M3x4 mat;
 } Node3C;
 
@@ -38,31 +78,31 @@ M2C_UNK func_0203e3b4(s32 arg0) {
     V3 b;
     s32 v;
 
-    i = M2C_FIELD(arg0, s16 *, 0x88);
+    i = ((Obj *) arg0)->unk_88;
     if ((i < 0) || (i >= 3)) {
         p = NULL;
     } else {
-        p = (u8 *) M2C_FIELD((u8 *) M2C_FIELD(data_0214da84, void **, 0) + i * 4, void **, 0x54);
+        p = (u8 *) M2C_FIELD((u8 *) ((Unk1 *) data_0214da84)->unk_00 + i * 4, void **, 0x54);
     }
     if (p == NULL) {
         goto invalid;
     }
-    if (M2C_FIELD(p, s16 *, 0xEA) == 0x47A) {
+    if (((Unk2 *) p)->unk_ea == 0x47A) {
         goto invalid;
     }
-    if (M2C_FIELD(p, s16 *, 0xEA) == 0x47F) {
+    if (((Unk2 *) p)->unk_ea == 0x47F) {
         goto invalid;
     }
     flag                         = 0;
-    M2C_FIELD(arg0, u16 *, 0x20) = M2C_FIELD(arg0, u16 *, 0x20) & ~1;
-    v                            = (s32) (((s64) M2C_FIELD(M2C_FIELD(p, void **, 0x9E8), s32 *, 8) * 0xB54 + 0x800) >> 12);
-    M2C_FIELD(arg0, s32 *, 0x24) = v;
-    M2C_FIELD(arg0, s32 *, 0x28) = v;
-    M2C_FIELD(arg0, s32 *, 0x2C) = v;
-    if (M2C_FIELD(p, s8 *, 0x9E) != 0) {
+    ((Obj *) arg0)->unk_20 = ((Obj *) arg0)->unk_20 & ~1;
+    v                            = (s32) (((s64) M2C_FIELD(((Unk2 *) p)->unk_9e8, s32 *, 8) * 0xB54 + 0x800) >> 12);
+    ((Obj *) arg0)->unk_24 = v;
+    ((Obj *) arg0)->unk_28 = v;
+    ((Obj *) arg0)->unk_2c = v;
+    if (((Unk2 *) p)->unk_9e != 0) {
         goto set;
     }
-    if (M2C_FIELD(p, s32 *, 0x460) >= 0x1000) {
+    if (((Unk2 *) p)->unk_460 >= 0x1000) {
         goto test;
     }
 set:
@@ -76,26 +116,26 @@ test:
         func_0206810c(&a, &b, &c);
         func_01ff8980((s32) &c);
         func_0206810c(&c, &a, &b);
-        M2C_FIELD(arg0, s32 *, 0x3C) = c.x;
-        M2C_FIELD(arg0, s32 *, 0x40) = c.y;
-        M2C_FIELD(arg0, s32 *, 0x44) = c.z;
-        M2C_FIELD(arg0, s32 *, 0x48) = a.x;
-        M2C_FIELD(arg0, s32 *, 0x4C) = a.y;
-        M2C_FIELD(arg0, s32 *, 0x50) = a.z;
-        M2C_FIELD(arg0, s32 *, 0x54) = b.x;
-        M2C_FIELD(arg0, s32 *, 0x58) = b.y;
-        M2C_FIELD(arg0, s32 *, 0x5C) = b.z;
+        ((Obj *) arg0)->unk_3c = c.x;
+        ((Obj *) arg0)->unk_40 = c.y;
+        ((Obj *) arg0)->unk_44 = c.z;
+        ((Obj *) arg0)->unk_48 = a.x;
+        ((Obj *) arg0)->unk_4c = a.y;
+        ((Obj *) arg0)->unk_50 = a.z;
+        ((Obj *) arg0)->unk_54 = b.x;
+        ((Obj *) arg0)->unk_58 = b.y;
+        ((Obj *) arg0)->unk_5c = b.z;
     } else {
         ((Node3C *) arg0)->mat = ((Node3C *) p)->mat;
     }
     *(V3 *) (arg0 + 0x30) = *(V3 *) (p + 0x33C);
     tmp                   = *(V3 *) (p + 0x934);
     func_02068270(arg0 + 0x30, (s32) &tmp, arg0 + 0x30);
-    M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(p, s32 *, 0x918);
+    ((Obj *) arg0)->unk_34 = ((Unk2 *) p)->unk_918;
     goto end;
 
 invalid:
-    M2C_FIELD(arg0, u16 *, 0x20) = M2C_FIELD(arg0, u16 *, 0x20) | 1;
+    ((Obj *) arg0)->unk_20 = ((Obj *) arg0)->unk_20 | 1;
 end:
     return func_01ffe160(arg0);
 }

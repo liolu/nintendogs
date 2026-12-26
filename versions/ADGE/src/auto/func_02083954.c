@@ -36,14 +36,14 @@ typedef struct Resource {
 } Resource;
 
 typedef struct Emitter {
-    u8 pad00[0x18];
+    u8 unk_00[0x18];
     Resource *resource;     /* 0x18 */
-    u8 pad1c[0x3e];
+    u8 unk_1c[0x3e];
     GXRgb color;            /* 0x5a */
 } Emitter;
 
 typedef struct Manager {
-    u8 pad00[0x30];
+    u8 unk_00[0x30];
     u32 polygonAttr;        /* 0x30 */
     Emitter *emitter;       /* 0x34 */
     const MtxFx43 *viewMtx; /* 0x38 */
@@ -56,7 +56,7 @@ typedef struct Visibility {
 } Visibility;
 
 typedef struct Particle {
-    u8 pad00[8];
+    u8 unk_00[8];
     VecFx32 position;       /* 0x08 */
     VecFx32 emitterPos;     /* 0x14 */
     u8 pad20[0x10];

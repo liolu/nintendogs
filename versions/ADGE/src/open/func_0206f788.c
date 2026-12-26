@@ -1,4 +1,20 @@
 #include "m2c.h"
+
+typedef struct {
+    s32 unk_00;
+    u8 unk_04[0x4];
+    u16 unk_08;
+    u16 unk_0a;
+    u8 unk_0c[0x4];
+    s32 unk_10;
+    u8 unk_14[0x124];
+    s32 unk_138;
+    u8 unk_13c[0x4];
+    u16 unk_140;
+    u16 unk_142;
+    u8 unk_144[0x4];
+    s32 unk_148;
+} Obj;
 extern s32 data_0214f574;
 void func_0206f788(s32 arg0) {
     s32 buffer[0x27];
@@ -15,14 +31,14 @@ void func_0206f788(s32 arg0) {
     func_02070008(-1);
     func_02070054(0);
     p                    = (u8 *) func_02070118();
-    *(s32 *) (p + 0x0)   = 0;
-    *(u16 *) (p + 0x8)   = 0;
-    *(u16 *) (p + 0xa)   = 0;
-    *(s32 *) (p + 0x10)  = 0;
-    *(s32 *) (p + 0x138) = 0;
-    *(u16 *) (p + 0x140) = 0;
-    *(u16 *) (p + 0x142) = 0;
-    *(s32 *) (p + 0x148) = arg0;
+    ((Obj *) p)->unk_00   = 0;
+    ((Obj *) p)->unk_08   = 0;
+    ((Obj *) p)->unk_0a   = 0;
+    ((Obj *) p)->unk_10  = 0;
+    ((Obj *) p)->unk_138 = 0;
+    ((Obj *) p)->unk_140 = 0;
+    ((Obj *) p)->unk_142 = 0;
+    ((Obj *) p)->unk_148 = arg0;
     for (i = 0; i < 0x10; i++) {
         p[0x1d7] = 0;
         p += 0x68;

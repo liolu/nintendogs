@@ -7,17 +7,17 @@ typedef struct {
 } Vec;
 
 typedef struct {
-    u8 pad0[0x8A];
+    u8 unk_00[0x8A];
     s16 unk8A;
-    u8 pad1[0x04];
+    u8 unk_8c[0x04];
     s16 state;
-    u8 pad2[0x06];
+    u8 unk_92[0x06];
     s16 unk98;
-    u8 pad3[0x08];
+    u8 unk_9a[0x08];
     u16 unkA2;
-    u8 pad4[0x18];
+    u8 unk_a4[0x18];
     s32 vec[3];
-    u8 pad5[0xA4];
+    u8 unk_c8[0xA4];
     u32 unk16C;
 } Obj;
 

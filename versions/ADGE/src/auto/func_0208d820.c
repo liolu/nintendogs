@@ -3,28 +3,28 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad0[0x18];
+    u8 unk_00[0x18];
     u16 f18;
-    u8 pad1[2];
+    u8 unk_1a[2];
     u32 f1c;
-    u8 pad2[0x1e];
+    u8 unk_20[0x1e];
     s16 f3e;
 } GA;
 
 typedef struct {
     u32 f00;
-    u8 pad0[8];
+    u8 unk_04[8];
     s16 f0c;
     u16 f0e;
     u16 f10;
-    u8 pad1[6];
+    u8 unk_12[6];
     u16 f18;
     u16 f1a;
     u32 f1c;
-    u8 pad2[2];
+    u8 unk_20[2];
     s16 f22;
     u16 f24;
-    u8 pad3[0xe6];
+    u8 unk_26[0xe6];
     u32 f10c;
 } GB;
 
@@ -72,8 +72,8 @@ void func_0208d820(void) {
     if (pg->f00 != 0) {
         if (pg->f1c != 0) {
             iVar7              = pg->f1a - pg->f18;
-            *(vu16 *) &pg->f18 = 0;
-            *(vu32 *) &pg->f1c = 0;
+            *(u16 *) &pg->f18 = 0;
+            *(u32 *) &pg->f1c = 0;
         }
         iVar6 = pg->f0c * 100;
         func_02070e7c(pg, iVar6 / 100, iVar7);

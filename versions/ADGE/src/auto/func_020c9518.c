@@ -2,11 +2,30 @@
 /* func_0208e5ac from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u16 unk_04;
+    u16 unk_06;
+    u32 unk_08;
+    u32 unk_0c;
+    u16 unk_10;
+    u16 unk_12;
+    u8 *unk_14;
+    u32 *unk_18;
+    u32 unk_1c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Obj;
+
 extern s32 func_020038a8(u32 *p, u32 n);
 extern void func_0206cbf8(s32 a, u32 *b, u32 n);
 
 
-u32 *func_020c9518(u32 *param_1, u16 param_2, s32 param_3, u8 *param_4, u32 param_5)
+u32 *func_020c9518(u32 *param_1, u16 param_2, s32 param_3, Obj *param_4, u32 param_5)
 {
     u32 p5c;
     u8 *base;
@@ -30,8 +49,8 @@ u32 *func_020c9518(u32 *param_1, u16 param_2, s32 param_3, u8 *param_4, u32 para
         k = 0x1000;
         do {
             puVar2 = (u32 *)vA;
-            if (*(s32 *)(param_4 + 4) != 0) {
-                uVar5 = (u32)(*(u8 *)(*(s32 *)(param_4 + 4) + 0x18) * 2 + 0x1c) & 0xfffffffc;
+            if (param_4->unk_04 != 0) {
+                uVar5 = (u32)(*(u8 *)(param_4->unk_04 + 0x18) * 2 + 0x1c) & 0xfffffffc;
                 puVar2 = (u32 *)func_020038a8(param_1, uVar5);
                 vC = vB;
                 func_0206cbf8(vC, puVar2, uVar5);
@@ -39,16 +58,16 @@ u32 *func_020c9518(u32 *param_1, u16 param_2, s32 param_3, u8 *param_4, u32 para
             e = base + i * 32;
             e[0] = z;
             e[1] = z;
-            *(u16 *)(e + 2) = z;
-            *(u16 *)(e + 4) = z;
-            *(u16 *)(e + 6) = z;
-            *(u32 *)(e + 8) = k;
-            *(u32 *)(e + 0xc) = z;
-            *(u16 *)(e + 0x10) = param_2;
-            *(u16 *)(e + 0x12) = z;
-            *(u8 **)(e + 0x14) = param_4;
-            *(u32 **)(e + 0x18) = puVar2;
-            *(u32 *)(e + 0x1c) = p5c;
+            ((Unk1 *) e)->unk_02 = z;
+            ((Unk1 *) e)->unk_04 = z;
+            ((Unk1 *) e)->unk_06 = z;
+            ((Unk1 *) e)->unk_08 = k;
+            ((Unk1 *) e)->unk_0c = z;
+            ((Unk1 *) e)->unk_10 = param_2;
+            ((Unk1 *) e)->unk_12 = z;
+            ((Unk1 *) e)->unk_14 = (u8 *) param_4;
+            ((Unk1 *) e)->unk_18 = puVar2;
+            ((Unk1 *) e)->unk_1c = p5c;
             i = i + 1;
         } while (i < param_3);
     }

@@ -1,6 +1,12 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_0208e7b4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u8 *unk_04;
+} Obj;
 
 typedef struct {
     u32 w0;
@@ -18,14 +24,12 @@ typedef struct {
     u32 w20;
 } Ent;
 
-extern s16 data_02142be8;
 extern void *func_020038a8(u8 *p, u32 n);
 extern void func_0206cbf8(u32 a, void *p, u32 n);
 
 static inline void SwapZero(u16 z, u8 *p)
 {
-    u8 old;
-    *(u8 *)(p) = (u8)(z);
+    *(u8 *) p = (u8) z;
 }
 
 Ent *func_020c9720(u8 *param_1, s32 param_2, u8 *param_3)
@@ -47,8 +51,8 @@ Ent *func_020c9720(u8 *param_1, s32 param_2, u8 *param_3)
         zero = 0;
         do {
             puVar4 = 0;
-            if (*(u8 **)(param_3 + 4) != 0) {
-                uVar7 = (*(*(u8 **)(param_3 + 4) + 0x17) * 2 + 0x1c) & 0xfffffffc;
+            if (((Obj *) param_3)->unk_04 != 0) {
+                uVar7 = (*(((Obj *) param_3)->unk_04 + 0x17) * 2 + 0x1c) & 0xfffffffc;
                 puVar4 = func_020038a8(param_1, uVar7);
                 a0 = z2;
                 func_0206cbf8(a0, puVar4, uVar7);

@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_0208677c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef enum {
     FS_RESULT_SUCCESS = 0,
@@ -77,7 +78,6 @@ extern void func_0208831c(FSFile *p_file);
 extern void func_02087000(FSFile *p_dir, u32 id);
 extern FSResult func_020870e4(FSFile *p_file, u32 command);
 extern void func_0206cdc0(const void *src, void *dest, u32 size);
-extern char data_0213ce50[];
 
 static inline BOOL FS_IsDir(volatile const FSFile *p_file) {
     return (p_file->stat & 0x20) ? TRUE : FALSE;

@@ -2,6 +2,23 @@
 /* func_02043b8c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x7404];
+    u32 unk_7404;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x6];
+    s8 unk_06;
+    u8 unk_07[0x7411];
+    u32 unk_7418;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+} Obj;
+
 extern u8 *data_0214da84;
 extern u8 *data_0215a04c;
 extern void func_0203ec80(void);
@@ -37,8 +54,8 @@ u32 func_0204386c(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     int uVar14;
     s32 local_44;
     s16 sVar7;
-    s32 iVar10;
-    s32 iVar2;
+    Obj *iVar10;
+    Unk2 *iVar2;
     s32 iVar11;
     u32 local_30;
     s32 k316;
@@ -49,8 +66,8 @@ u32 func_0204386c(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     u32 iVar19;
     s8 local_40;
 
-    iVar2                  = func_020038a8(param_1, 0x7424);
-    data_0214da84          = (u8 *) iVar2;
+    iVar2                  = (Unk2 *) func_020038a8(param_1, 0x7424);
+    data_0214da84          = (u8 *) (s32) iVar2;
     *(s32 *) data_0214da84 = (s32) func_02080978();
     func_02043bbc();
     uVar18   = 0;
@@ -65,14 +82,14 @@ u32 func_0204386c(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     local_44 = 0;
     local_4c = 1;
     do {
-        iVar2 = uVar18 * 0x14;
-        if ((*(u16 *) (data_0215a04c + iVar2 + 0x20) & 1) != 0) {
+        iVar2 = (Unk2 *) (uVar18 * 0x14);
+        if ((*(u16 *) (data_0215a04c + (s32) iVar2 + 0x20) & 1) != 0) {
             *(u8 *) (data_0214da84 + uVar18 + 0x19) = (u8) local_4c;
-            bVar20                                  = (*(u16 *) (data_0215a04c + iVar2 + 0x20) & 2) != 0;
+            bVar20                                  = (*(u16 *) (data_0215a04c + (s32) iVar2 + 0x20) & 2) != 0;
             *(u8 *) (data_0214da84 + uVar18 + 0x1c) = (u8) (bVar20 ? local_4c : local_44);
             sVar7                                   = (s16) uVar18;
             if (*(s8 *) (data_0214da84 + uVar18 + 0x1c) != 0) {
-                iVar3 = *(s32 *) (data_0215a04c + iVar2 + 0x24);
+                iVar3 = *(s32 *) (data_0215a04c + (s32) iVar2 + 0x24);
                 if (0 != iVar3) {
                     func_0206cbdc(iVar3, (s32) (data_0214da84 + 0x1a4 + local_54), 0x85c);
                 }
@@ -81,15 +98,15 @@ u32 func_0204386c(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
                 iVar11 = local_44;
                 do {
                     iVar8  = local_40;
-                    iVar10 = (s32) (s32) data_0215a04c + 0x20 + iVar2;
-                    iVar3  = *(s32 *) (iVar10 + 8);
+                    iVar10 = (Obj *) ((s32) (s32) data_0215a04c + 0x20 + (s32) iVar2);
+                    iVar3  = iVar10->unk_08;
                     if (iVar3 != 0) {
                         iVar8 = (s16) iVar17 * 0x13c + iVar3;
                     }
-                    iVar10 = *(s32 *) (0xc + iVar10);
+                    iVar10 = (Obj *) (*(s32 *) (0xc + (s32) iVar10));
                     iVar20 = (u8) local_3c;
-                    if (0 != iVar10) {
-                        iVar20 = iVar10 + iVar17 * 0x40;
+                    if (0 != (s32) iVar10) {
+                        iVar20 = (s32) iVar10 + iVar17 * 0x40;
                     }
                     if (iVar8 != 0) {
                         func_0206cbdc(iVar8, (s32) (data_0214da84 + 0x1ab8 + iVar15 + iVar13), k316);
@@ -102,8 +119,8 @@ u32 func_0204386c(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
                     iVar17 = ((1 + iVar17) * 0x1000000) >> 24;
                 } while (iVar17 < 0x14);
             } else {
-                if (*(s8 *) (data_0214da84 + 6) == -1) {
-                    *(s8 *) (data_0214da84 + 6) = (s8) uVar18;
+                if (((Unk1 *) data_0214da84)->unk_06 == -1) {
+                    ((Unk1 *) data_0214da84)->unk_06 = (s8) uVar18;
                 }
                 func_020d04c0((s32) (data_0214da84 + 0x1a4 + local_54), sVar7);
                 uVar12 = local_30;
@@ -128,10 +145,10 @@ u32 func_0204386c(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     } while (uVar18 < 3);
     func_020c6edc(param_1);
     uVar5                             = func_020c710c(param_1);
-    iVar2                             = (s32) data_0214da84;
-    *(u32 *) (iVar2 + 0x7404)         = uVar5;
+    iVar2                             = (Unk2 *) ((s32) data_0214da84);
+    iVar2->unk_7404         = uVar5;
     uVar6                             = func_020c7094(param_1);
-    *(u32 *) (data_0214da84 + 0x7418) = uVar6;
+    ((Unk1 *) data_0214da84)->unk_7418 = uVar6;
     func_020066f0(5, (u32) func_02024144);
     return (u32) data_0214da84;
 }

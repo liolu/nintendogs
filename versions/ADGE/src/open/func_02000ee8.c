@@ -1,4 +1,25 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xac];
+    u32 unk_ac;
+    u16 unk_b0;
+    u8 unk_b2[0xc];
+    u16 unk_be;
+} Unk2;
+
+typedef struct {
+    u16 unk_00;
+    u8 unk_02[0x4];
+    u16 unk_06;
+    u32 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Obj;
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -6,10 +27,7 @@
 typedef volatile u16 vu16;
 typedef u32 OSIrqMask;
 
-extern s32 data_0214cbc4;
 extern u8 data_0214cbc0[];
-extern u8 data_0214cbe0[];
-extern u8 data_0214cbe4[];
 extern OSIrqMask func_0207edd4(OSIrqMask mask);
 extern void func_02000bd4(u16 lockId, void *lock);
 extern void func_02000c88(void *cycles);
@@ -53,26 +71,26 @@ void func_02000ee8(void) {
 
     irq      = func_0207edd4(0x40000);
     savedIme = SetIme(1);
-    func_02000bd4(*(u16 *) (data_0214cbc0 + 2), lock);
+    func_02000bd4(((Obj *) data_0214cbc0)->unk_02, lock);
     exmem = (*(vu16 *) 0x04000204 & 0x8000) >> 15;
     func_02000c88(cycles);
     *(vu16 *) 0x04000204 &= ~0x8000;
     func_0206c660(1, 0x8000080, (void *) ((u32) data_0214cbe0 + 0x80), 0x40);
     *(vu16 *) 0x04000204 = (*(vu16 *) 0x04000204 & ~0x8000) | (exmem << 15);
     func_02000c54(cycles);
-    func_02000bac(*(u16 *) (data_0214cbc0 + 2), lock);
+    func_02000bac(((Obj *) data_0214cbc0)->unk_02, lock);
     info                = (u8 *) 0x027FFC30;
-    *(u16 *) (info + 0) = *(u16 *) (data_0214cbe0 + 0xbe);
+    ((Unk1 *) info)->unk_00 = ((Unk2 *) data_0214cbe0)->unk_be;
     for (i = 0; i < 3; i++) {
         p                        = data_0214cbe0 + i;
         *(u8 *) (0x027FFC32 + i) = p[0xb5];
     }
-    *(u16 *) (info + 6) = *(u16 *) (data_0214cbe0 + 0xb0);
-    *(u32 *) (info + 8) = *(u32 *) (data_0214cbe0 + 0xac);
+    ((Unk1 *) info)->unk_06 = ((Unk2 *) data_0214cbe0)->unk_b0;
+    ((Unk1 *) info)->unk_08 = ((Unk2 *) data_0214cbe0)->unk_ac;
     func_0206cc0c((void *) 0xFFFF0020, data_0214cbe4, 0x9C);
     func_020801ac();
     func_02000b48((((u32) data_0214cbe0 + 0xFE000000) >> 5 << 6) | 1);
-    while (*(vu16 *) data_0214cbc0 != 1) {
+    while (*(u16 *) data_0214cbc0 != 1) {
         WaitByLoop(1);
     }
     SetIme(savedIme);

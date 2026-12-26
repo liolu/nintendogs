@@ -1,8 +1,15 @@
 #include "engine.h"
 #include "m2c.h"
 
-s32 func_0207cf90(s32 arg0) {
-    if (M2C_FIELD(arg0, u16 *, 0xC) == M2C_FIELD(arg0, s32 *, 4)) {
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    u8 unk_08[0x4];
+    u16 unk_0c;
+} Obj;
+
+s32 func_0207cf90(Obj *arg0) {
+    if (arg0->unk_0c == arg0->unk_04) {
         return 1;
     }
     return 0;

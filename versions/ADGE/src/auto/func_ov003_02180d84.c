@@ -2,6 +2,12 @@
 /* func_ov003_02182ce4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x11c];
+    u16 unk_11c;
+    u16 unk_11e;
+} Obj;
+
 extern u32 data_0214da80;
 extern u32 func_02028120(int p);
 extern s32 func_02114564(u32 a, void *b, u32 c);
@@ -15,7 +21,7 @@ extern void func_0201bc54(int p, int a);
 
 static inline void SwapByte(u8 *p, u32 v)
 {
-  *(u8 *)(p) = (u8)(v);
+  *(u8 *) p = (u8) v;
 }
 
 void func_ov003_02180d84(int param_1)
@@ -27,25 +33,25 @@ void func_ov003_02180d84(int param_1)
   func_0201bc54(param_1, -1);
   v1 = func_02028120(param_1);
   v2 = func_02028120(param_1);
-  iVar2 = func_02114564(data_0214da80, (void *)(param_1 + 888), ((u32)((s32)(((s64)(s32)(((u32)((s32)(((s64)(s32)(v2) * (s64)(s32)(v1) + 0x800) >> 12)))) * (s64)(s32)(0x1004) + 0x800) >> 12))));
+  iVar2 = func_02114564(data_0214da80, (void *)(param_1 + 888), ((u32)((s32)(((s64)(s32)(((u32)((s32)(((s64)(s32) v2 * (s64)(s32) v1 + 0x800) >> 12)))) * (s64)(s32) 0x1004 + 0x800) >> 12))));
   if (iVar2 != 0) goto fail;
   v1 = func_02028120(param_1);
   v2 = func_02028120(param_1);
-  iVar2 = func_02114564(data_0214da80, (void *)(param_1 + 900), ((u32)((s32)(((s64)(s32)(((u32)((s32)(((s64)(s32)(v2) * (s64)(s32)(v1) + 0x800) >> 12)))) * (s64)(s32)(0x14d2) + 0x800) >> 12))));
+  iVar2 = func_02114564(data_0214da80, (void *)(param_1 + 900), ((u32)((s32)(((s64)(s32)(((u32)((s32)(((s64)(s32) v2 * (s64)(s32) v1 + 0x800) >> 12)))) * (s64)(s32) 0x14d2 + 0x800) >> 12))));
   if (iVar2 != 0) goto fail;
   v1 = func_02028120(param_1);
   v2 = func_02028120(param_1);
-  iVar2 = func_02114564(data_0214da80, (void *)(param_1 + 840), ((u32)((s32)(((s64)(s32)(((u32)((s32)(((s64)(s32)(v2) * (s64)(s32)(v1) + 0x800) >> 12)))) * (s64)(s32)(0x14d2) + 0x800) >> 12))));
+  iVar2 = func_02114564(data_0214da80, (void *)(param_1 + 840), ((u32)((s32)(((s64)(s32)(((u32)((s32)(((s64)(s32) v2 * (s64)(s32) v1 + 0x800) >> 12)))) * (s64)(s32) 0x14d2 + 0x800) >> 12))));
   if (iVar2 == 0) goto ok;
 fail:
-  *(u16 *)(param_1 + 256 + 28) = 0;
-  *(u16 *)(param_1 + 256 + 30) = 1;
+  ((Obj *) param_1)->unk_11c = 0;
+  ((Obj *) param_1)->unk_11e = 1;
   goto after;
 ok:
-  *(u16 *)(param_1 + 256 + 28) = 1;
-  *(u16 *)(param_1 + 256 + 30) = 0;
+  ((Obj *) param_1)->unk_11c = 1;
+  ((Obj *) param_1)->unk_11e = 0;
 after:
-  if (*(u16 *)(param_1 + 256 + 28) == 0) {
+  if (((Obj *) param_1)->unk_11c == 0) {
     SwapByte((u8 *)param_1 + 185, 1);
   } else {
     SwapByte((u8 *)param_1 + 185, 0);

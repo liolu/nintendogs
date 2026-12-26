@@ -1,14 +1,15 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_loop_invariants off" */
 /* func_020e03c4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     u8 type;
-    u8 pad;
+    u8 unk_01;
     u16 lo;
     u16 hi;
     u8 ch;
-    u8 pad7[5];
+    u8 unk_07[5];
 } Info;
 
 typedef struct {
@@ -25,7 +26,6 @@ typedef struct {
 } G1;
 
 
-extern u32 data_0213d1ac;
 extern void func_0206cdc0(void *a, void *b, s32 c);
 extern void func_020977a0(void *a, s16 *b, s32 c, void *d);
 extern void func_020985d0(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);

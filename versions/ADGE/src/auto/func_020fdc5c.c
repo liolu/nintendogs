@@ -1,9 +1,15 @@
 /* compiler: 1.2/base -pragma "opt_lifetimes off" */
 /* func_020ebf58 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x48];
+    u32 unk_48;
+    u32 unk_4c;
+} Obj;
 
 extern u8 data_0215a030[];
-extern u32 data_021316a0[];
 extern s32 func_020038a8(u8 *p, int n);
 extern void func_020c9f18(u8 *p);
 extern u32 func_020034f0(u8 *p, int n);
@@ -21,7 +27,7 @@ void func_020fdc5c(u8 *param_1) {
     s32 k;
     s32 o;
     s32 b;
-    u8 *pp;
+    Obj *pp;
     s32 o84;
     s32 j;
 
@@ -48,27 +54,27 @@ void func_020fdc5c(u8 *param_1) {
     o84                                      = j;
     *(u32 *) (*(u8 **) data_0215a030 + 0x2c) = j;
     for (; j < 3; j++) {
-        pp = *(u8 **) data_0215a030 + 0x30 + o84;
-        func_0208831c(pp);
-        *(u32 *) (pp + 0x4c) = 0;
-        *(u32 *) (pp + 0x48) = 0;
+        pp = (Obj *) (*(u8 **) data_0215a030 + 0x30 + o84);
+        func_0208831c((u8 *) pp);
+        pp->unk_4c = 0;
+        pp->unk_48 = 0;
         o84 += 0x54;
     }
     a = 0;
     o = a;
     for (; a < 3; a++) {
-        pp                    = *(u8 **) data_0215a030 + 300;
-        *(u32 *) (pp + o)     = 0;
-        *(u32 *) (pp + o + 4) = 0;
-        *(u32 *) (pp + o + 8) = 0;
+        pp                    = (Obj *) (*(u8 **) data_0215a030 + 300);
+        *(u32 *) ((u8 *) pp + o)     = 0;
+        *(u32 *) ((u8 *) pp + o + 4) = 0;
+        *(u32 *) ((u8 *) pp + o + 8) = 0;
         o += 12;
     }
     b = 0;
     o = b;
     for (; b < 3; b++) {
-        pp                    = *(u8 **) data_0215a030 + 336;
-        *(u32 *) (pp + o)     = 0;
-        *(u32 *) (pp + o + 4) = 0;
+        pp                    = (Obj *) (*(u8 **) data_0215a030 + 336);
+        *(u32 *) ((u8 *) pp + o)     = 0;
+        *(u32 *) ((u8 *) pp + o + 4) = 0;
         o += 12;
     }
     *(s16 *) (*(u8 **) data_0215a030 + 256 + 116) = -1;

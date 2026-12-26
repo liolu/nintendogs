@@ -1,6 +1,13 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+typedef struct {
+    s32 *unk_00;
+    s32 *unk_04;
+    u8 unk_08[0x2c];
+    s32 unk_34;
+} Obj;
+
 s32 func_0206d1c0(M2C_UNK, s32 *, M2C_UNK);         /* extern */
 s32 func_0206d274(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_0207f670(M2C_UNK);                     /* extern */
@@ -10,14 +17,14 @@ s32 func_02080c28();                                /* extern */
 M2C_UNK func_02080c3c(s32);                         /* extern */
 M2C_UNK func_02080c98(M2C_UNK);                     /* extern */
 
-s32 func_02066388(void *arg0, s32 *arg1, s32 arg2) {
+s32 func_02066388(Obj *arg0, s32 *arg1, s32 arg2) {
     s32 *temp_r7;
     s32 temp_r0;
     s32 temp_r7_2;
     s32 var_r8;
 
     var_r8 = arg2;
-    if (!(M2C_FIELD(arg0, volatile s32 *, 0x34) & 2)) {
+    if (!(arg0->unk_34 & 2)) {
         M2C_FIELD(arg0, volatile s32 *, 0x34) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x34) | 2);
         if (func_0206d274(0xB, 1) == 0) {
             do {
@@ -26,28 +33,28 @@ s32 func_02066388(void *arg0, s32 *arg1, s32 arg2) {
         }
         func_02066388(arg0, NULL, 1);
     }
-    func_0208022c(M2C_FIELD(arg0, s32 **, 0), 0x40);
+    func_0208022c(arg0->unk_00, 0x40);
     func_0208025c();
 loop_6:
-    M2C_FIELD(arg0, s32 **, 4)            = arg1;
-    M2C_FIELD(arg0, volatile s32 *, 0x34) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x34) | 0x20);
+    arg0->unk_04            = arg1;
+    arg0->unk_34 = (s32) (arg0->unk_34 | 0x20);
     do {
 
     } while (func_0206d1c0(0xB, arg1, 1) < 0);
     if (arg1 == NULL) {
-        temp_r7 = M2C_FIELD(arg0, s32 **, 0);
+        temp_r7 = arg0->unk_00;
         do {
 
         } while (func_0206d1c0(0xB, temp_r7, 1) < 0);
     }
     temp_r7_2 = func_02080c28();
-    if (M2C_FIELD(arg0, volatile s32 *, 0x34) & 0x20) {
+    if (arg0->unk_34 & 0x20) {
         do {
             func_0207f670(0);
-        } while (M2C_FIELD(arg0, volatile s32 *, 0x34) & 0x20);
+        } while (arg0->unk_34 & 0x20);
     }
     func_02080c3c(temp_r7_2);
-    temp_r0 = *M2C_FIELD(arg0, s32 **, 0);
+    temp_r0 = *arg0->unk_00;
     if (temp_r0 == 4) {
         var_r8 -= 1;
         if (var_r8 > 0) {

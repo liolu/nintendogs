@@ -3,7 +3,7 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad0[0x5c];
+    u8 unk_00[0x5c];
     s32 a[16];
     u32 b[16];
     u16 c[16];

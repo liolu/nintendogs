@@ -1,6 +1,16 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x6];
+    u16 unk_06;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2e];
+    u16 unk_2e;
+} Obj;
+
+typedef struct {
     s16 x;
     s16 y;
     s16 z;
@@ -10,11 +20,11 @@ typedef struct {
 extern u32 data_021541a4;
 extern s64 _s32_div_f(s32, s32);
 
-void func_0208599c(S *arg0, void *arg1, s32 *arg2) {
+void func_0208599c(S *arg0, Obj *arg1, s32 *arg2) {
     u32 rnd;
     s32 h;
 
-    if ((s32) (_s32_div_f(M2C_FIELD(arg1, u16 *, 0x2E), M2C_FIELD(arg0, u16 *, 6)) >> 32) != 0) {
+    if ((s32) (_s32_div_f(arg1->unk_2e, ((Unk1 *) arg0)->unk_06) >> 32) != 0) {
         return;
     }
 

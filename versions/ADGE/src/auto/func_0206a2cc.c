@@ -4,8 +4,8 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
-typedef volatile u32 vu32;
-typedef volatile u16 vu16;
+typedef u32 u32;
+typedef u16 u16;
 s32 func_0206a2cc(void) {
     s32 b = (*(volatile u16 *) 0x400000A & 0x1F00) >> 8;
     s32 a = (*(volatile u32 *) 0x4000000 & 0x38000000) >> 0x1B;

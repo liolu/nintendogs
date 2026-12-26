@@ -2,17 +2,67 @@
 /* func_0203e9d8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x1c];
+    u32 unk_1c;
+    u8 unk_20[0xc];
+    u32 unk_2c;
+} Unk5;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u16 unk_08;
+    u16 unk_0a;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u16 unk_08;
+    u16 unk_0a;
+    u8 unk_0c[0x2];
+    u16 unk_0e;
+    u8 unk_10;
+    u8 unk_11;
+    u8 unk_12;
+    u8 unk_13;
+    u8 unk_14;
+    u8 unk_15;
+    u8 unk_16;
+    u8 unk_17;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x640];
+    u32 unk_640;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x9e8];
+    u8 *unk_9e8;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x49];
+    u8 unk_d2;
+    u8 unk_d3[0x915];
+    u8 *unk_9e8;
+} Obj;
+
 extern u8 *data_0215a04c;
 extern u8 *data_0214da84;
 extern u8 *data_0214d750;
 
 
-void func_0203e6b8(u8 *p0)
+void func_0203e6b8(Obj *p0)
 {
     s32 i;
     u32 z3;
     u32 t0;
-    u8 *q;
+    Unk4 *q;
     u32 z1;
     u32 z2;
     u16 st;
@@ -31,10 +81,10 @@ void func_0203e6b8(u8 *p0)
 top:
     {
         s32 c;
-        u32 val;
-        u8 *node;
-        u8 *other;
-        u8 *piv;
+        Unk1 *val;
+        Unk3 *node;
+        Unk2 *other;
+        Unk5 *piv;
         u32 *qa;
         u32 *qb;
 
@@ -45,55 +95,55 @@ top:
             goto ld;
         }
 zv:
-        val = z1;
+        val = (Unk1 *) z1;
         goto chk;
 ld:
-        val = *(u32 *)(data_0214da84 + (u32)i * 4 + 0x54);
+        val = (Unk1 *) (*(u32 *)(data_0214da84 + (u32)i * 4 + 0x54));
 chk:
-        if (i == *(s8 *)(p0 + 0x88)) {
+        if (i == p0->unk_88) {
             goto next;
         }
-        if (val == 0) {
+        if ((u32) val == 0) {
             goto next;
         }
-        node = *(u8 **)(p0 + 0x9e8) + 0x650;
+        node = (Unk3 *) (p0->unk_9e8 + 0x650);
         c = z2;
 srch:
-        if (node == 0) {
+        if ((u8 *) node == 0) {
             goto cnext;
         }
-        other = *(u8 **)(val + 0x9e8);
-        t0 = *(u32 *)(other + 0x640);
-        q = other + 1600;
-        if (*(u32 *)node != t0) {
+        other = (Unk2 *) (val->unk_9e8);
+        t0 = other->unk_640;
+        q = (Unk4 *) ((u8 *) other + 1600);
+        if (*(u32 *)(u8 *) node != t0) {
             goto cnext;
         }
-        if (*(u32 *)(node + 4) != *(u32 *)(q + 4)) {
+        if (node->unk_04 != q->unk_04) {
             goto cnext;
         }
-        if (*(u16 *)(node + 8) != *(u16 *)(q + 8)) {
+        if (node->unk_08 != q->unk_08) {
             goto cnext;
         }
-        if (*(u16 *)(node + 10) != *(u16 *)(q + 10)) {
+        if (node->unk_0a != q->unk_0a) {
             goto cnext;
         }
-        piv = data_0214d750;
-        *(u8 *)(node + 0x15) = (u8)(*(u32 *)(piv + 0x1c));
-        qa = (u32 *)(piv + 0x1c);
-        *(u8 *)(node + 0x14) = (u8)(qa[1]);
-        *(u8 *)(node + 0x13) = (u8)(qa[2]);
-        *(u8 *)(node + 0x12) = (u8)(*(u32 *)(piv + 0x2c));
-        qb = (u32 *)(piv + 0x2c);
-        *(u8 *)(node + 0x11) = (u8)(qb[1]);
-        *(u8 *)(node + 0x10) = (u8)(qb[2]);
-        *(u8 *)(node + 0x16) = (u8)(z3);
-        *(u8 *)(node + 0x17) = (u8)(z3);
-        *(u16 *)(node + 14) = *(u16 *)(p0 + 0x132 + (u32)i * 2);
-        *(u8 *)(p0 + 0xd2) = (u8)(1);
+        piv = (Unk5 *) data_0214d750;
+        node->unk_15 = (u8)(piv->unk_1c);
+        qa = (u32 *)((u8 *) piv + 0x1c);
+        node->unk_14 = (u8)(qa[1]);
+        node->unk_13 = (u8)(qa[2]);
+        node->unk_12 = (u8)(piv->unk_2c);
+        qb = (u32 *)((u8 *) piv + 0x2c);
+        node->unk_11 = (u8)(qb[1]);
+        node->unk_10 = (u8)(qb[2]);
+        node->unk_16 = (u8) z3;
+        node->unk_17 = (u8) z3;
+        node->unk_0e = *(u16 *)((u8 *) p0 + 0x132 + (u32)i * 2);
+        p0->unk_d2 = (u8) 1;
         goto next;
 cnext:
         c = (s16)(c + 1);
-        node = node + 24;
+        node = (Unk3 *) ((u8 *) node + 24);
         if (c < 16) {
             goto srch;
         }

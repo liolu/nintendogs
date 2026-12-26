@@ -2,19 +2,30 @@
 /* func_0202f344 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+    u8 unk_ec[0x4];
+    s16 unk_f0;
+    u8 unk_f2[0x20];
+    u16 unk_112;
+    u8 unk_114[0x8d4];
+    u8 *unk_9e8;
+} Obj;
+
 extern u16 *data_0215a04c;
 extern u32 *data_0214da84;
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
-static inline void SwapR1(vu8 *p, u32 v)
+static inline void SwapR1(u8 *p, u32 v)
 {
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 u32 func_0202f024(u8 *param_1, u32 param_2)
@@ -26,7 +37,7 @@ u32 func_0202f024(u8 *param_1, u32 param_2)
     u32 t;
     u32 sel;
 
-    if (*data_0215a04c == 0x11 && *(u8 *)(*(u8 **)(param_1 + 0x9e8) + 0x72) == 4) {
+    if (*data_0215a04c == 0x11 && *(u8 *)(((Obj *) param_1)->unk_9e8 + 0x72) == 4) {
         return 0;
     }
     switch (param_2) {
@@ -36,10 +47,10 @@ u32 func_0202f024(u8 *param_1, u32 param_2)
         sel = (u16)((t << 16) >> 30);
         switch (sel) {
         case 0:
-            *(s16 *)(param_1 + 0xea) = 0x225;
+            ((Obj *) param_1)->unk_ea = 0x225;
             return 1;
         case 1:
-            *(s16 *)(param_1 + 0xea) = 0x226;
+            ((Obj *) param_1)->unk_ea = 0x226;
             return 1;
         case 2:
         case 3:
@@ -47,8 +58,8 @@ u32 func_0202f024(u8 *param_1, u32 param_2)
         default:
             goto ret0;
         }
-        *(s16 *)(param_1 + 0xea) = 0x224;
-        sVal = *(s16 *)(param_1 + 0xf0);
+        ((Obj *) param_1)->unk_ea = 0x224;
+        sVal = ((Obj *) param_1)->unk_f0;
         if (sVal < 4) goto a2;
         if (sVal <= 8) {
             f = 1;
@@ -59,7 +70,7 @@ u32 func_0202f024(u8 *param_1, u32 param_2)
             f = 1;
             goto j1;
         }
-        hVal = *(s16 *)(param_1 + 0xea);
+        hVal = ((Obj *) param_1)->unk_ea;
         if (hVal < 15) goto b2;
         if (hVal <= 75) {
             f = 1;
@@ -78,7 +89,7 @@ u32 func_0202f024(u8 *param_1, u32 param_2)
             act = 0;
             goto jt;
         }
-        hVal = *(s16 *)(param_1 + 0xea);
+        hVal = ((Obj *) param_1)->unk_ea;
         if (hVal < 1144) goto c2;
         if (hVal <= 1150) {
             act = 0;
@@ -102,20 +113,20 @@ u32 func_0202f024(u8 *param_1, u32 param_2)
         act = 1;
     jt:
         if (act == 0) goto ret1;
-        SwapR1((vu8 *)(param_1 + 0xa8), 0);
-        *(u16 *)(param_1 + 0x112) = 0;
-        *(s16 *)(param_1 + 0xf0) = 11;
-        SwapByte(3, (vu8 *)(param_1 + 0xa5));
+        SwapR1((u8 *)(param_1 + 0xa8), 0);
+        ((Obj *) param_1)->unk_112 = 0;
+        ((Obj *) param_1)->unk_f0 = 11;
+        SwapByte(3, (u8 *)(param_1 + 0xa5));
     ret1:
         return 1;
     case 1:
-        *(s16 *)(param_1 + 0xea) = 0x22f;
+        ((Obj *) param_1)->unk_ea = 0x22f;
         return 1;
     case 2:
-        *(s16 *)(param_1 + 0xea) = 0x233;
+        ((Obj *) param_1)->unk_ea = 0x233;
         return 1;
     case 3:
-        *(s16 *)(param_1 + 0xea) = 0x236;
+        ((Obj *) param_1)->unk_ea = 0x236;
         return 1;
     case 4:
         t = *data_0214da84 * 0x10dcd + 1;
@@ -125,16 +136,16 @@ u32 func_0202f024(u8 *param_1, u32 param_2)
         if (sel != 1) goto ret0;
         goto c4b;
     c4a:
-        *(s16 *)(param_1 + 0xea) = 0x23b;
+        ((Obj *) param_1)->unk_ea = 0x23b;
         return 1;
     c4b:
-        *(s16 *)(param_1 + 0xea) = 0x23c;
+        ((Obj *) param_1)->unk_ea = 0x23c;
         return 1;
     case 5:
-        *(s16 *)(param_1 + 0xea) = 0x243;
+        ((Obj *) param_1)->unk_ea = 0x243;
         return 1;
     case 6:
-        *(s16 *)(param_1 + 0xea) = 0x244;
+        ((Obj *) param_1)->unk_ea = 0x244;
         return 1;
     case 7:
         return 0;

@@ -6,7 +6,7 @@ typedef struct BitmapFind {
     int max;
     int result;
     int current;
-    int pad10;
+    int unk_10;
     unsigned int *bits;
 } BitmapFind;
 int func_0206ec28(BitmapFind *self) {

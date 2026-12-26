@@ -1,12 +1,10 @@
 /* compiler: 1.2/base */
 /* func_ov025_0215c32c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 extern s16 data_ov025_0215a7e4;
-extern s16 data_ov025_0215a7e0;
 extern s32 data_ov025_0215a7f4;
-extern u32 data_ov025_0215a7c0;
-extern u32 data_ov025_0215a7d8;
 extern u32 data_ov025_0215a7e8;
 
 void func_020bf148(void);
@@ -42,5 +40,4 @@ void func_ov025_0215a3cc(u32 param_1) {
         case 4:
             func_020c19f4();
     }
-    return;
 }

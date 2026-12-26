@@ -1,13 +1,18 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x164];
+    s16 unk_164;
+} Obj;
+
 extern s32 *data_0214da84;
 
-s32 func_02020814(s32 arg0) {
+s32 func_02020814(Obj *arg0) {
     s16 temp_r0;
     s32 temp_r1;
 
-    temp_r0 = M2C_FIELD(arg0, s16 *, 0x164);
+    temp_r0 = arg0->unk_164;
     switch (temp_r0) {                              /* irregular */
         case 11:
             return 0xC;

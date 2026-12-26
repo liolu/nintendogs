@@ -3,6 +3,16 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0xf0];
+    s16 unk_f0;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+} Obj;
+
+typedef struct {
     u16 id;
     u16 count;
     u8 pad04[60 - 4];
@@ -18,9 +28,9 @@ typedef struct {
 typedef struct {
     u8 pad00[0x88];
     s8 b88;
-    u8 pad89[2];
+    u8 unk_89[2];
     s8 b8b;
-    u8 pad8c;
+    u8 unk_8c;
     s8 b8d;
     u8 pad8e[0xa5 - 0x8e];
     u8 ba5;
@@ -48,12 +58,12 @@ typedef struct {
 typedef struct {
     u8 pad00[0x90];
     s16 type;
-    u8 pad92[6];
+    u8 unk_92[6];
     s16 h98;
 } Pet;
 
 typedef struct {
-    u32 pad00;
+    u32 unk_00;
     Pet *pets[7];
     s16 count;
 } PetList;
@@ -70,9 +80,9 @@ typedef struct {
 typedef struct {
     u32 seed;
     s8 b4;
-    u8 pad5[2];
+    u8 unk_05[2];
     s8 b7;
-    u8 pad8[5];
+    u8 unk_08[5];
     s8 bd;
 } Sys;
 
@@ -196,7 +206,7 @@ static inline s32 ItemState(Dog *d, Item *it)
         def = data_02138ed4[79];
     else
         def = data_02138ed4[it->id];
-    if (it->count < (*(u8 (*)[5])((u8 *)data_02134fa8 + (def->kind - 1) * 5))[*(vu8 *)&d->owner->level - 1]) return 1;
+    if (it->count < (*(u8 (*)[5])((u8 *)data_02134fa8 + (def->kind - 1) * 5))[*(u8 *)&d->owner->level - 1]) return 1;
     return 2;
 }
 
@@ -378,7 +388,7 @@ void func_0203b934(Dog *dog)
             Pet *pet = GetPet(g->h7a);
 
             if (pet != NULL) {
-                if (*(s16 *)((u8 *)pet + 0x90) == 3) bowl = TRUE;
+                if (((Obj *) pet)->unk_90 == 3) bowl = TRUE;
                 if ((u16)(s16)(pet->type - 4) <= 1) {
                     eat = TRUE;
                     if (idx == pet->h98) mine = TRUE;
@@ -408,7 +418,7 @@ void func_0203b934(Dog *dog)
             return;
         }
         if (w34 == -2 || w34 == -5) {
-            if (idx != data_0214da84->b7 && (*(s16 *)((u8 *)dog + 0xf0) == 111 || *(s16 *)((u8 *)dog + 0xf0) <= 0)
+            if (idx != data_0214da84->b7 && (((Unk1 *) dog)->unk_f0 == 111 || ((Unk1 *) dog)->unk_f0 <= 0)
 ) {
 
                 if (h3a > 0) {

@@ -4,9 +4,9 @@ typedef unsigned char u8;
 typedef int s32;
 
 typedef struct {
-    u8 pad[0x88];
+    u8 unk_00[0x88];
     s8 x88;
-    u8 pad2[2];
+    u8 unk_89[2];
     s8 x8b;
 } Obj;
 

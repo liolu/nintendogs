@@ -1,28 +1,27 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" -pragma "opt_loop_invariants off" */
 /* func_0211093c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     u16 w0;         /* 0x00 */
     s16 id;         /* 0x02 */
-    u8 pad04[8];
+    u8 unk_04[8];
     u16 cnt;        /* 0x0c */
-    u8 pad0e[18];
+    u8 unk_0e[18];
 } Rec;              /* 0x20 */
 
 typedef struct {
     s32 num;        /* 0x00 */
-    u8 pad04[8];
+    u8 unk_04[8];
     s32 sel;        /* 0x0c */
-    u8 pad10[4];
+    u8 unk_10[4];
     s32 cur;        /* 0x14 */
     u8 pad18[0x94 - 0x18];
     Rec recs[70];   /* 0x94 */
     s16 slot[2][3]; /* 0x954 */
 } Board;
 
-extern u16 data_021315a8[];
-extern u16 data_021315b0[];
 
 extern s32 func_0209a094(s32 a);
 extern s32 func_02099ff0(s32 a);

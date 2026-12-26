@@ -15,7 +15,7 @@ extern void *func_0207d024(LinkList *list, void *object);
 extern void func_0207d050(LinkList *list, void *object);
 extern void func_020721a0(void *heap, int level);
 typedef struct SoundHeapItem {
-    u8 pad_00[8];
+    u8 unk_00[8];
     u32 unk_08;
     void (*onUnload)(void *payload, u32 arg1, u32 arg2, u32 arg3);
     u32 unk_10;

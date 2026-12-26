@@ -1,8 +1,15 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_0202a378 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern s32 data_0202a2fc[];
+typedef struct {
+    u8 unk_00[0x12a];
+    u16 unk_12a;
+    u8 unk_12c[0x8bc];
+    u8 *unk_9e8;
+} Obj;
+
 
 static inline s32 Clamp10k(s32 v)
 {
@@ -17,19 +24,19 @@ static inline s32 Clamp10k(s32 v)
 
 void func_0202a0bc(u8 *param_1)
 {
-    *(u16 *)(param_1 + 0x12a) = 0;
+    ((Obj *) param_1)->unk_12a = 0;
     {
-        s32 v = (s16)(*(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x22) + 100);
+        s32 v = (s16)(*(s16 *)(((Obj *) param_1)->unk_9e8 + 0x22) + 100);
         param_1[210] = 1;
-        *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x22) = (s16)Clamp10k(v);
+        *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x22) = (s16)Clamp10k(v);
     }
     {
-        s32 v = (s16)(*(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x1c) - 100);
+        s32 v = (s16)(*(s16 *)(((Obj *) param_1)->unk_9e8 + 0x1c) - 100);
         param_1[210] = 1;
-        *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x1c) = (s16)Clamp10k(v);
+        *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x1c) = (s16)Clamp10k(v);
     }
     {
-        s16 sVar1 = *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x50);
+        s16 sVar1 = *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x50);
         s32 kHi = 5000;
         s32 kLo = -5000;
         s32 v;
@@ -38,7 +45,7 @@ void func_0202a0bc(u8 *param_1)
         s32 hi;
         param_1[210] = 1;
         v = sVar1 + 1;
-        base = *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x3c);
+        base = *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x3c);
         lo = base + kLo;
         hi = base + kHi;
         if (v < lo) {
@@ -47,10 +54,10 @@ void func_0202a0bc(u8 *param_1)
         if (v > hi) {
             v = hi;
         }
-        *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x50) = (s16)Clamp10k(v);
+        *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x50) = (s16)Clamp10k(v);
     }
     {
-        s16 sVar1 = *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x52);
+        s16 sVar1 = *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x52);
         s32 kHi = 5000;
         s32 kLo = -5000;
         s32 v;
@@ -59,7 +66,7 @@ void func_0202a0bc(u8 *param_1)
         s32 hi;
         param_1[210] = 1;
         v = sVar1 + 1;
-        base = *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x3e);
+        base = *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x3e);
         lo = base + kLo;
         hi = base + kHi;
         if (v < lo) {
@@ -68,10 +75,10 @@ void func_0202a0bc(u8 *param_1)
         if (v > hi) {
             v = hi;
         }
-        *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x52) = (s16)Clamp10k(v);
+        *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x52) = (s16)Clamp10k(v);
     }
     {
-        s16 sVar1 = *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x54);
+        s16 sVar1 = *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x54);
         s32 kHi = 5000;
         s32 kLo = -5000;
         s32 v;
@@ -80,7 +87,7 @@ void func_0202a0bc(u8 *param_1)
         s32 hi;
         param_1[210] = 1;
         v = sVar1 - 1;
-        base = *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x40);
+        base = *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x40);
         lo = base + kLo;
         hi = base + kHi;
         if (v < lo) {
@@ -89,10 +96,10 @@ void func_0202a0bc(u8 *param_1)
         if (v > hi) {
             v = hi;
         }
-        *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x54) = (s16)Clamp10k(v);
+        *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x54) = (s16)Clamp10k(v);
     }
     {
-        s16 sVar1 = *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x56);
+        s16 sVar1 = *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x56);
         s32 kHi = 5000;
         s32 kLo = -5000;
         s32 v;
@@ -101,7 +108,7 @@ void func_0202a0bc(u8 *param_1)
         s32 hi;
         param_1[210] = 1;
         v = sVar1 - 1;
-        base = *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x42);
+        base = *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x42);
         lo = base + kLo;
         hi = base + kHi;
         if (v < lo) {
@@ -110,10 +117,10 @@ void func_0202a0bc(u8 *param_1)
         if (v > hi) {
             v = hi;
         }
-        *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x56) = (s16)Clamp10k(v);
+        *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x56) = (s16)Clamp10k(v);
     }
     {
-        s16 sVar1 = *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x58);
+        s16 sVar1 = *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x58);
         s32 kHi = 5000;
         s32 kLo = -5000;
         s32 v;
@@ -122,7 +129,7 @@ void func_0202a0bc(u8 *param_1)
         s32 hi;
         param_1[210] = 1;
         v = sVar1 - 1;
-        base = *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x44);
+        base = *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x44);
         lo = base + kLo;
         hi = base + kHi;
         if (v < lo) {
@@ -131,7 +138,7 @@ void func_0202a0bc(u8 *param_1)
         if (v > hi) {
             v = hi;
         }
-        *(s16 *)(*(u8 **)(param_1 + 0x9e8) + 0x58) = (s16)Clamp10k(v);
+        *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x58) = (s16)Clamp10k(v);
     }
     (void)data_0202a2fc;
 }

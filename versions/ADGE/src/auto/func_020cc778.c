@@ -21,7 +21,7 @@ typedef struct MsgCtx {
     s16 x1a;         /* 0x1a */
     u16 x1c;         /* 0x1c */
     u16 x1e;         /* 0x1e */
-    u8 pad20[8];
+    u8 unk_20[8];
     u32 (*callback)(u32 key, u32 arg);   /* 0x28 */
     u8 pad2c[8];
     u16 sp;          /* 0x34 */

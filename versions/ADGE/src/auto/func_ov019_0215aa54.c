@@ -2,6 +2,11 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x2c];
+    s32 unk_2c;
+} Obj;
+
+typedef struct {
     s32 a;
     s32 b;
     s32 c;
@@ -9,18 +14,18 @@ typedef struct {
 
 s32 func_0200b890(s32, void *, void *);
 
-s32 func_ov019_0215aa54(void *arg0, s32 arg1, s32 arg2) {
+s32 func_ov019_0215aa54(Obj *arg0, s32 arg1, s32 arg2) {
     Triple tmp;
     s32 v;
     s32 r;
 
     if (arg0 != NULL) {
-        v = (arg0 != NULL) ? *(s32 *) ((u8 *) arg0 + 0x2C) : 0;
+        v = (arg0 != NULL) ? arg0->unk_2c : 0;
         if (v != 0) {
             if (arg0 != NULL) {
-                tmp = *(Triple *) ((u8 *) arg0 + 0x5C);
+                tmp = *(Triple *) ((u8 *) (u8 *) arg0 + 0x5C);
             }
-            r = func_0200b890(arg1, (u8 *) arg0 + 0x68, &tmp);
+            r = func_0200b890(arg1, (u8 *) (u8 *) arg0 + 0x68, &tmp);
             if (r < arg2) {
                 return 1;
             }

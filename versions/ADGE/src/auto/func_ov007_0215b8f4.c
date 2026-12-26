@@ -1,11 +1,16 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28;
+} Obj;
+
 s32 func_020c056c();                                /* extern */
 extern void *data_ov007_0215e7e0;
 
 void func_ov007_0215b8f4(void) {
     if (func_020c056c() != 0) {
-        M2C_FIELD(data_ov007_0215e7e0, s32 *, 0x28) = 1;
+        ((Obj *) data_ov007_0215e7e0)->unk_28 = 1;
     }
 }

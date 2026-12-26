@@ -8,7 +8,7 @@ void func_0203e5f0(void *arg0);
 void func_020c6e68(void);
 void func_02043bbc(void);
 typedef struct {
-    u8 pad[0x54];
+    u8 unk_00[0x54];
     void *arr[3];
 } Unk41de0;
 void func_02041de0(void) {

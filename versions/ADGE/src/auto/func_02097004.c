@@ -1,12 +1,8 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" */
 /* func_020df6ec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u8 data_021549f0[];
-extern s16 *data_021549dc;
-extern s16 *data_021549d4;
-extern s32 data_021549e0;
-extern u32 data_021549d8;
 
 void func_02097004(s16 *param_1, s32 param_2, u32 *param_3)
 {

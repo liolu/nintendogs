@@ -1,5 +1,18 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x24];
+    s32 unk_24;
+    u16 unk_28;
+    u16 unk_2a;
+    s32 unk_2c;
+    u8 unk_30[0xc];
+    u16 unk_3c;
+    u16 unk_3e;
+    u8 unk_40[0x14];
+    s32 unk_54;
+} Obj;
+
 extern void *data_02155660;
 
 M2C_UNK func_020bfff4();
@@ -21,13 +34,13 @@ void func_020bdc54(void) {
     if (func_020bfff4() == 0) {
         return;
     }
-    switch (M2C_FIELD(data_02155660, s32 *, 0x24)) {
+    switch (((Obj *) data_02155660)->unk_24) {
         case 1:
             func_020c0448((s32) func_020be920, (s32) &sp[0]);
             return;
         case 2:
-            M2C_FIELD(data_02155660, u16 *, 0x3C) = 0;
-            M2C_FIELD(data_02155660, u16 *, 0x3E) = 0x65;
+            ((Obj *) data_02155660)->unk_3c = 0;
+            ((Obj *) data_02155660)->unk_3e = 0x65;
             n                                     = 1;
             r                                     = func_020bfa64();
             if (r == 0x8000) {
@@ -47,31 +60,31 @@ void func_020bdc54(void) {
             }
         check:
             if (t == 0x16) {
-                if (M2C_FIELD(data_02155660, s32 *, 0x2C) == 1) {
+                if (((Obj *) data_02155660)->unk_2c == 1) {
                     return;
                 }
-                M2C_FIELD(data_02155660, s32 *, 0x2C) = 1;
-                M2C_FIELD(data_02155660, u16 *, 0x28) = t;
-                M2C_FIELD(data_02155660, u16 *, 0x2A) = 0x1E;
+                ((Obj *) data_02155660)->unk_2c = 1;
+                ((Obj *) data_02155660)->unk_28 = t;
+                ((Obj *) data_02155660)->unk_2a = 0x1E;
                 return;
             }
             if (t == 2) {
                 return;
             }
-            if (M2C_FIELD(data_02155660, s32 *, 0x2C) == 1) {
+            if (((Obj *) data_02155660)->unk_2c == 1) {
                 return;
             }
-            M2C_FIELD(data_02155660, s32 *, 0x2C) = 1;
-            M2C_FIELD(data_02155660, u16 *, 0x28) = t;
-            M2C_FIELD(data_02155660, u16 *, 0x2A) = 0x1E;
+            ((Obj *) data_02155660)->unk_2c = 1;
+            ((Obj *) data_02155660)->unk_28 = t;
+            ((Obj *) data_02155660)->unk_2a = 0x1E;
             return;
         case 3:
             if (func_020bff2c((s32) func_020bd9bc,
-                              (M2C_FIELD(data_02155660, s32 *, 0x54) == 1) ? (s32) ((s8 *) data_02155660 + 0x58) : 0,
+                              (((Obj *) data_02155660)->unk_54 == 1) ? (s32) ((s8 *) data_02155660 + 0x58) : 0,
                               &sp[1]) == 0) {
                 return;
             }
-            M2C_FIELD(data_02155660, u16 *, 0x3C) = M2C_FIELD(func_020c081c(), u16 *, 0x36);
+            ((Obj *) data_02155660)->unk_3c = M2C_FIELD(func_020c081c(), u16 *, 0x36);
             return;
     }
 }

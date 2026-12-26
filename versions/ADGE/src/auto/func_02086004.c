@@ -14,9 +14,9 @@ typedef struct {
 
 typedef struct {
     u16 *data;          /* 0x00 */
-    u8 pad04[8];        /* 0x04 */
+    u8 unk_04[8];        /* 0x04 */
     GlyphWidth *widths; /* 0x0c */
-    u8 pad10[4];        /* 0x10 */
+    u8 unk_10[4];        /* 0x10 */
     s16 stride;         /* 0x14 */
     GlyphSize size;     /* 0x16 */
 } Font;

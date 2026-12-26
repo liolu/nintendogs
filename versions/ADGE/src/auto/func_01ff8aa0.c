@@ -1,6 +1,28 @@
 /* compiler: 1.2/base */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x99];
+    signed char unk_99;
+    u8 unk_9a[0x3c2];
+    s32 unk_45c;
+} Unk1;
+
+typedef struct {
+    u32 unk_00;
+    u32 unk_04;
+    u32 unk_08;
+    u32 unk_0c;
+    u32 unk_10;
+    u32 unk_14;
+    u32 unk_18;
+    u32 unk_1c;
+    u32 unk_20;
+    u32 unk_24;
+    u32 unk_28;
+    u32 unk_2c;
+} Obj;
+
 extern u32 data_027c0b64;
 extern void func_01ff9184(u8 *g, u8 *p, s32 f);
 extern void func_01ff810c(u8 *a, u8 *b, u8 *c);
@@ -12,8 +34,8 @@ extern void func_0206ccdc(u8 *a, u8 *b);
 extern s32 func_02027418(u8 *g);
 extern void func_01ff8894(u8 *a, u8 *b, u8 *c);
 
-void func_01ff8aa0(u32 unused, u8 *p) {
-    u8 *g = (u8 *) *(u32 *) &data_027c0b64;
+void func_01ff8aa0(u32 unused, Obj *p) {
+    Unk1 *g = (Unk1 *) ((u8 *) *(u32 *) &data_027c0b64);
     u32 A[3];
     u32 B[3];
     u32 C[3];
@@ -21,18 +43,18 @@ void func_01ff8aa0(u32 unused, u8 *p) {
     u32 s4;
     u32 s8;
 
-    s8 = *(u32 *) (p + 0x2c);
-    s4 = *(u32 *) (p + 0x28);
-    s0 = *(u32 *) (p + 0x24);
-    if (*(signed char *) (g + 0x99) == 0) {
-        func_01ff9184(g, p, 1);
+    s8 = p->unk_2c;
+    s4 = p->unk_28;
+    s0 = p->unk_24;
+    if (g->unk_99 == 0) {
+        func_01ff9184((u8 *) g, (u8 *) p, 1);
     } else {
-        func_01ff810c(p, g + 0x1e0, p);
-        func_0206823c(g + 0x420, g + 0x42c, A);
+        func_01ff810c((u8 *) p, (u8 *) g + 0x1e0, (u8 *) p);
+        func_0206823c((u8 *) g + 0x420, (u8 *) g + 0x42c, A);
         {
-            u32 c2 = *(u32 *) (p + 0x20);
-            u32 c1 = *(u32 *) (p + 0x1c);
-            u32 c0 = *(u32 *) (p + 0x18);
+            u32 c2 = p->unk_20;
+            u32 c1 = p->unk_1c;
+            u32 c0 = p->unk_18;
             C[0]   = c0;
             C[1]   = c1;
             C[2]   = c2;
@@ -50,26 +72,26 @@ void func_01ff8aa0(u32 unused, u8 *p) {
         C[0]                = (u32) ((((s64) (s32) C[0] * 0x10d1) + 0x800) >> 12);
         C[1]                = (u32) ((((s64) (s32) C[1] * 0x10d1) + 0x800) >> 12);
         C[2]                = (u32) ((((s64) (s32) C[2] * 0x10d1) + 0x800) >> 12);
-        *(u32 *) (p + 0x0)  = A[0];
-        *(u32 *) (p + 0x4)  = A[1];
-        *(u32 *) (p + 0x8)  = A[2];
-        *(u32 *) (p + 0xc)  = B[0];
-        *(u32 *) (p + 0x10) = B[1];
-        *(u32 *) (p + 0x14) = B[2];
-        *(u32 *) (p + 0x18) = C[0];
-        *(u32 *) (p + 0x1c) = C[1];
-        *(u32 *) (p + 0x20) = C[2];
-        func_01ff810c(p, g + 0x210, p);
+        p->unk_00  = A[0];
+        p->unk_04  = A[1];
+        p->unk_08  = A[2];
+        p->unk_0c  = B[0];
+        p->unk_10 = B[1];
+        p->unk_14 = B[2];
+        p->unk_18 = C[0];
+        p->unk_1c = C[1];
+        p->unk_20 = C[2];
+        func_01ff810c((u8 *) p, (u8 *) g + 0x210, (u8 *) p);
     }
-    if (*(s32 *) (g + 0x45c) < 0x1000) {
-        func_01ff86bc(g + 0x79c, p, p, *(s32 *) (g + 0x45c));
+    if (g->unk_45c < 0x1000) {
+        func_01ff86bc((u8 *) g + 0x79c, (u8 *) p, (u8 *) p, g->unk_45c);
     }
-    *(u32 *) (p + 0x24) = s0;
-    *(u32 *) (p + 0x28) = s4;
-    *(u32 *) (p + 0x2c) = s8;
-    func_0206ccdc(p, g + 0x79c);
-    if (func_02027418(g) != 1) {
+    p->unk_24 = s0;
+    p->unk_28 = s4;
+    p->unk_2c = s8;
+    func_0206ccdc((u8 *) p, (u8 *) g + 0x79c);
+    if (func_02027418((u8 *) g) != 1) {
         return;
     }
-    func_01ff8894(p, g + 0x1e0, g + 0x360);
+    func_01ff8894((u8 *) p, (u8 *) g + 0x1e0, (u8 *) g + 0x360);
 }

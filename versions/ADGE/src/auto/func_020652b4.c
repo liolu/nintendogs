@@ -1,10 +1,20 @@
 /* compiler: 1.2/base -pragma "opt_common_subs off" */
 /* func_0206566c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x10];
+    u16 unk_10;
+    u8 unk_12[0x2];
+    u32 unk_14;
+    u8 unk_18[0x20];
+    u32 unk_38;
+    u8 unk_3c[0x98];
+    u16 unk_d4;
+} Obj;
 
 extern u8 data_0214ec20[];
-extern u8 data_0214ea80[];
-extern u8 data_0214eac0[];
 extern u8 data_0214f200[];
 extern void func_02065598(void);
 extern void func_020655ec(void);
@@ -30,7 +40,7 @@ void func_020652b4(void) {
     puVar1                   = data_0214ec20;
     *(vu32 *) (puVar1 + 8)   = 0xfffffffd;
     *(vu32 *) (puVar1 + 0xc) = 0;
-    *(u32 *) (puVar1 + 0x14) = 0;
+    ((Obj *) puVar1)->unk_14 = 0;
     *(u32 *) puVar1          = (u32) data_0214ea80;
     MI_CpuClear32(data_0214ea80, 0x40);
     func_0208022c((u32) data_0214ea80, 0x40);
@@ -38,10 +48,10 @@ void func_020652b4(void) {
     func_0208071c(0);
     func_0206cdc0(*(u16 *) 0x027ffc40 == 2 ? 0x023fe940 : 0x027ffe00, data_0214eac0, 352);
     func_0208071c(uVar3);
-    *(u16 *) (puVar1 + 16)   = 0;
-    *(u16 *) (puVar1 + 212)  = 0;
-    *(u32 *) (puVar1 + 0x38) = 4;
-    func_0207f734(puVar1 + 60, (void *) func_02065598, 0, data_0214f200, 1024, *(vu32 *) (puVar1 + 0x38));
+    ((Obj *) puVar1)->unk_10   = 0;
+    ((Obj *) puVar1)->unk_d4  = 0;
+    ((Obj *) puVar1)->unk_38 = 4;
+    func_0207f734(puVar1 + 60, (void *) func_02065598, 0, data_0214f200, 1024, ((Obj *) puVar1)->unk_38);
     func_0207f5c8(puVar1 + 60);
     func_0206d29c(11, (void *) func_020655ec);
     if (*(u16 *) 0x027ffc40 == 2) {

@@ -5,12 +5,12 @@ typedef unsigned int u32;
 typedef signed int s32;
 typedef signed short s16;
 typedef signed long long s64;
-typedef volatile unsigned char vu8;
+typedef unsigned char u8;
 extern u32 func_01ff832c(s32 a, u8 *b, u8 *c, u8 *d);
-static inline u8 SwapByte(vu8 *p, u32 v)
+static inline u8 SwapByte(u8 *p, u32 v)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 u32 func_02024d30(u8 *param_1, s32 param_2, s32 param_3, s32 param_4)

@@ -1,8 +1,13 @@
 #include "m2c.h"
-s32 func_0211a19c(void *arg0) {
+
+typedef struct {
+    u8 unk_00[0x1c];
+    void *unk_1c;
+} Obj;
+s32 func_0211a19c(Obj *arg0) {
     s32 result = 0;
 
-    switch (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1c), s16 *, 4)) {
+    switch (M2C_FIELD(arg0->unk_1c, s16 *, 4)) {
         case 0:
             return 0;
         case 1:

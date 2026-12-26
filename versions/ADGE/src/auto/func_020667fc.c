@@ -1,14 +1,26 @@
 /* compiler: 2.0/sp1p5 -thumb */
 #include "m2c.h"
 
-void func_020667fc(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *) ((u8 *) arg0 + 0x0)  = 0x1000;
-    *(s32 *) ((u8 *) arg0 + 0x4)  = 0;
-    *(s32 *) ((u8 *) arg0 + 0x8)  = 0;
-    *(s32 *) ((u8 *) arg0 + 0xC)  = 0;
-    *(s32 *) ((u8 *) arg0 + 0x10) = arg2;
-    *(s32 *) ((u8 *) arg0 + 0x14) = arg1;
-    *(s32 *) ((u8 *) arg0 + 0x18) = 0;
-    *(s32 *) ((u8 *) arg0 + 0x1C) = 0 - arg1;
-    *(s32 *) ((u8 *) arg0 + 0x20) = arg2;
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+} Obj;
+
+void func_020667fc(Obj *arg0, s32 arg1, s32 arg2) {
+    arg0->unk_00  = 0x1000;
+    arg0->unk_04  = 0;
+    arg0->unk_08  = 0;
+    arg0->unk_0c  = 0;
+    arg0->unk_10 = arg2;
+    arg0->unk_14 = arg1;
+    arg0->unk_18 = 0;
+    arg0->unk_1c = 0 - arg1;
+    arg0->unk_20 = arg2;
 }

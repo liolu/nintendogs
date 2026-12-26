@@ -2,6 +2,31 @@
 /* func_0204ba30 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x98];
+    s8 unk_98;
+    u8 unk_99[0x63];
+    u16 unk_fc;
+    u8 unk_fe[0x54];
+    s16 unk_152;
+    u8 unk_154[0x38];
+    s32 unk_18c;
+    u8 unk_190[0x4];
+    s32 unk_194;
+    u8 unk_198[0xc];
+    s32 unk_1a4;
+    u8 unk_1a8[0x4];
+    s32 unk_1ac;
+    u8 unk_1b0[0xbc];
+    s32 unk_26c;
+    s32 unk_270;
+    s32 unk_274;
+    u8 unk_278[0x28];
+    s32 unk_2a0;
+    s32 unk_2a4;
+    s32 unk_2a8;
+} Obj;
+
 typedef struct { u32 w[3]; } T3;
 
 extern s32 func_02036258(u8 *p);
@@ -21,10 +46,10 @@ void func_0204b710(u8 *param_1)
   s32 iVar1;
 
   iVar1 = func_02036258(param_1);
-  if (*(s16 *)(param_1 + 0x152) == 0x17) {
+  if (((Obj *) param_1)->unk_152 == 0x17) {
     goto blockA;
   }
-  if (*(s16 *)(param_1 + 0x152) != 0x1e3) {
+  if (((Obj *) param_1)->unk_152 != 0x1e3) {
     goto after;
   }
   if (func_02035450(param_1, 0x1e) == 0) {
@@ -38,18 +63,18 @@ void func_0204b710(u8 *param_1)
   goto after;
 blockA:
   *(T3 *)(param_1 + 0x3b4) = *(T3 *)(param_1 + 0x360);
-  if (*(s8 *)(param_1 + 0x98) == 7) {
-    *(s32 *)(param_1 + 0x26c) = *(s32 *)(param_1 + 0x2a0) +
-                                (*(s32 *)(param_1 + 0x18c) - (*(s32 *)(param_1 + 0x1a4) << 1));
-    *(s32 *)(param_1 + 0x270) = *(s32 *)(param_1 + 0x2a4);
-    *(s32 *)(param_1 + 0x274) = *(s32 *)(param_1 + 0x2a8) +
-                                (*(s32 *)(param_1 + 0x194) - (*(s32 *)(param_1 + 0x1ac) << 1));
+  if (((Obj *) param_1)->unk_98 == 7) {
+    ((Obj *) param_1)->unk_26c = ((Obj *) param_1)->unk_2a0 +
+                                (((Obj *) param_1)->unk_18c - (((Obj *) param_1)->unk_1a4 << 1));
+    ((Obj *) param_1)->unk_270 = ((Obj *) param_1)->unk_2a4;
+    ((Obj *) param_1)->unk_274 = ((Obj *) param_1)->unk_2a8 +
+                                (((Obj *) param_1)->unk_194 - (((Obj *) param_1)->unk_1ac << 1));
   } else {
-    *(s32 *)(param_1 + 0x26c) = *(s32 *)(param_1 + 0x2a0) -
-                                (*(s32 *)(param_1 + 0x18c) + (*(s32 *)(param_1 + 0x1a4) << 1));
-    *(s32 *)(param_1 + 0x270) = *(s32 *)(param_1 + 0x2a4);
-    *(s32 *)(param_1 + 0x274) = *(s32 *)(param_1 + 0x2a8) -
-                                (*(s32 *)(param_1 + 0x194) + (*(s32 *)(param_1 + 0x1ac) << 1));
+    ((Obj *) param_1)->unk_26c = ((Obj *) param_1)->unk_2a0 -
+                                (((Obj *) param_1)->unk_18c + (((Obj *) param_1)->unk_1a4 << 1));
+    ((Obj *) param_1)->unk_270 = ((Obj *) param_1)->unk_2a4;
+    ((Obj *) param_1)->unk_274 = ((Obj *) param_1)->unk_2a8 -
+                                (((Obj *) param_1)->unk_194 + (((Obj *) param_1)->unk_1ac << 1));
   }
   func_0203910c(param_1);
   func_02037130(param_1, 0x300);
@@ -57,7 +82,7 @@ blockA:
 after:
   iVar1 = func_0204bb68(param_1, iVar1, 0);
   if (iVar1 == 0) {
-    if (*(u16 *)(param_1 + 0xfc) > 150) {
+    if (((Obj *) param_1)->unk_fc > 150) {
       func_02035fd8(param_1);
       func_0202f9a0(param_1);
     }

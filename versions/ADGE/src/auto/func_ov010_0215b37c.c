@@ -3,12 +3,12 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad[8];
+    u8 unk_00[8];
     s32 f08;        /* 0x08 */
     s32 f0c;        /* 0x0c */
     s32 f10;        /* 0x10 */
     u16 color;      /* 0x14 */
-    u16 pad16;
+    u16 unk_16;
     u32 pix[1];     /* 0x18 */
 } Canvas;
 

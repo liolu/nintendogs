@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
+#include "globals.h"
 
 void func_0208870c(M2C_UNK, M2C_UNK);
 
-extern M2C_UNK data_02130ea8;
 extern s32 data_02143c58;
 
 void func_020d2aa8(void) {

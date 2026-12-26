@@ -11,5 +11,4 @@ void func_0206ecc0(int param_1, uint param_2) {
     *(uint *) (param_1 + 0xc)                     = param_2;
     iVar1                                         = ((int) param_2 >> 5) * 4;
     *(uint *) (*(int *) (param_1 + 0x14) + iVar1) = *(uint *) (*(int *) (param_1 + 0x14) + iVar1) | 1 << (param_2 & 0x1f);
-    return;
 }

@@ -1,9 +1,57 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_ov004_0215ce88 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x10];
+    u16 *unk_10;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+    u8 unk_10[0x14];
+    s32 unk_24;
+    u8 unk_28[0x3390];
+    u8 unk_33b8;
+    u8 unk_33b9;
+    u8 unk_33ba[0x1a];
+    s32 unk_33d4;
+    s32 unk_33d8;
+    u8 unk_33dc[0x148];
+    s16 unk_3524;
+    u8 unk_3526[0xe];
+    s16 unk_3534;
+    u8 unk_3536[0xe];
+    s16 unk_3544;
+    u8 unk_3546[0xe];
+    s16 unk_3554;
+    u8 unk_3556[0xe];
+    s16 unk_3564;
+    u8 unk_3566[0xe];
+    s16 unk_3574;
+    u8 unk_3576[0xe];
+    s16 unk_3584;
+    u8 unk_3586[0xe];
+    s16 unk_3594;
+    u8 unk_3596[0x26];
+    s32 unk_35bc;
+    u8 unk_35c0[0xc];
+    s32 unk_35cc;
+    u8 unk_35d0[0xc];
+    s32 unk_35dc;
+    u8 unk_35e0[0xc];
+    s32 unk_35ec;
+    u8 unk_35f0[0xc];
+    s32 unk_35fc;
+    u8 unk_3600[0xc];
+    s32 unk_360c;
+    u8 unk_3610[0xb4];
+    u8 *unk_36c4;
+} Obj;
 
 extern u8 *data_ov004_0216e3c0;
-extern s32 data_ov004_0216e0ac[];
 extern u8 *data_0215a044;
 extern void func_020e4d2c(s32 a, s32 b, u16 *c, u8 *d, s32 e);
 
@@ -15,21 +63,20 @@ void func_ov004_0215af28(void)
     s32 iVar4;
     s32 i;
     s16 sv;
-    u8 cVar1;
     T17 loc;
 
-    iVar4 = (300 - (*(s32 *)(data_ov004_0216e3c0 + 0x24) - *(s32 *)(*(u8 **)(data_ov004_0216e3c0 + 0x36c4) + 8))) * 0x80;
+    iVar4 = (300 - (((Obj *) data_ov004_0216e3c0)->unk_24 - *(s32 *)(((Obj *) data_ov004_0216e3c0)->unk_36c4 + 8))) * 0x80;
     sv = (s16)(iVar4 / 300);
-    *(s16 *)(data_ov004_0216e3c0 + 0x3564) = sv;
-    *(s16 *)(data_ov004_0216e3c0 + 0x3574) = sv;
-    *(s16 *)(data_ov004_0216e3c0 + 0x3584) = sv;
-    *(s16 *)(data_ov004_0216e3c0 + 0x3594) = sv;
-    iVar4 = (300 - *(s32 *)(data_ov004_0216e3c0 + 0x24)) * 0x80;
+    ((Obj *) data_ov004_0216e3c0)->unk_3564 = sv;
+    ((Obj *) data_ov004_0216e3c0)->unk_3574 = sv;
+    ((Obj *) data_ov004_0216e3c0)->unk_3584 = sv;
+    ((Obj *) data_ov004_0216e3c0)->unk_3594 = sv;
+    iVar4 = (300 - ((Obj *) data_ov004_0216e3c0)->unk_24) * 0x80;
     sv = (s16)(iVar4 / 300);
-    *(s16 *)(data_ov004_0216e3c0 + 0x3524) = sv;
-    *(s16 *)(data_ov004_0216e3c0 + 0x3534) = sv;
-    *(s16 *)(data_ov004_0216e3c0 + 0x3544) = sv;
-    *(s16 *)(data_ov004_0216e3c0 + 0x3554) = sv;
+    ((Obj *) data_ov004_0216e3c0)->unk_3524 = sv;
+    ((Obj *) data_ov004_0216e3c0)->unk_3534 = sv;
+    ((Obj *) data_ov004_0216e3c0)->unk_3544 = sv;
+    ((Obj *) data_ov004_0216e3c0)->unk_3554 = sv;
     loc = *(T17 *)data_ov004_0216e0ac;
     i = 0;
     do {
@@ -41,22 +88,22 @@ void func_ov004_0215af28(void)
         i = i + 1;
     } while (i < 17);
     if (*(u8 *)data_ov004_0216e3c0 <= 1) {
-        if (*(u8 *)(data_ov004_0216e3c0 + 0x3000 + 0x3b8) != 0) {
-            *(u8 *)(data_ov004_0216e3c0 + 0x3000 + 0x3b8) = (u8)(*(u8 *)(data_ov004_0216e3c0 + 0x3000 + 0x3b8) - 1);
+        if (((Obj *) data_ov004_0216e3c0)->unk_33b8 != 0) {
+            ((Obj *) data_ov004_0216e3c0)->unk_33b8 = (u8)(((Obj *) data_ov004_0216e3c0)->unk_33b8 - 1);
         }
-        if (*(u8 *)(data_ov004_0216e3c0 + 0x33b8) < 10) {
-            if (*(s32 *)(data_ov004_0216e3c0 + 0xc) != 0) {
-                *(s32 *)(data_ov004_0216e3c0 + 0x35ec) = 0;
-                *(s32 *)(data_ov004_0216e3c0 + 0x35fc) = 1;
+        if (((Obj *) data_ov004_0216e3c0)->unk_33b8 < 10) {
+            if (((Obj *) data_ov004_0216e3c0)->unk_0c != 0) {
+                ((Obj *) data_ov004_0216e3c0)->unk_35ec = 0;
+                ((Obj *) data_ov004_0216e3c0)->unk_35fc = 1;
             } else {
-                *(s32 *)(data_ov004_0216e3c0 + 0x35ec) = 1;
-                *(s32 *)(data_ov004_0216e3c0 + 0x35fc) = 0;
+                ((Obj *) data_ov004_0216e3c0)->unk_35ec = 1;
+                ((Obj *) data_ov004_0216e3c0)->unk_35fc = 0;
             }
-            *(s32 *)(data_ov004_0216e3c0 + 0x360c) = 0;
+            ((Obj *) data_ov004_0216e3c0)->unk_360c = 0;
         } else {
-            *(s32 *)(data_ov004_0216e3c0 + 0x360c) = 1;
-            *(s32 *)(data_ov004_0216e3c0 + 0x35ec) = 0;
-            *(s32 *)(data_ov004_0216e3c0 + 0x35fc) = 0;
+            ((Obj *) data_ov004_0216e3c0)->unk_360c = 1;
+            ((Obj *) data_ov004_0216e3c0)->unk_35ec = 0;
+            ((Obj *) data_ov004_0216e3c0)->unk_35fc = 0;
         }
         {
             u8 v9 = data_ov004_0216e3c0[0x3000 + 0x3b9];
@@ -66,21 +113,21 @@ void func_ov004_0215af28(void)
                 b9[0x3b9] = v9;
             }
         }
-        if (*(u8 *)(data_ov004_0216e3c0 + 0x33b9) < 10) {
-            if (*(s32 *)(data_ov004_0216e3c0 + 0xc) != 0) {
-                *(s32 *)(data_ov004_0216e3c0 + 0x35bc) = 1;
-                *(s32 *)(data_ov004_0216e3c0 + 0x35cc) = 0;
+        if (((Obj *) data_ov004_0216e3c0)->unk_33b9 < 10) {
+            if (((Obj *) data_ov004_0216e3c0)->unk_0c != 0) {
+                ((Obj *) data_ov004_0216e3c0)->unk_35bc = 1;
+                ((Obj *) data_ov004_0216e3c0)->unk_35cc = 0;
             } else {
-                *(s32 *)(data_ov004_0216e3c0 + 0x35bc) = 0;
-                *(s32 *)(data_ov004_0216e3c0 + 0x35cc) = 1;
+                ((Obj *) data_ov004_0216e3c0)->unk_35bc = 0;
+                ((Obj *) data_ov004_0216e3c0)->unk_35cc = 1;
             }
-            *(s32 *)(data_ov004_0216e3c0 + 0x35dc) = 0;
+            ((Obj *) data_ov004_0216e3c0)->unk_35dc = 0;
         } else {
-            *(s32 *)(data_ov004_0216e3c0 + 0x35dc) = 1;
-            *(s32 *)(data_ov004_0216e3c0 + 0x35bc) = 0;
-            *(s32 *)(data_ov004_0216e3c0 + 0x35cc) = 0;
+            ((Obj *) data_ov004_0216e3c0)->unk_35dc = 1;
+            ((Obj *) data_ov004_0216e3c0)->unk_35bc = 0;
+            ((Obj *) data_ov004_0216e3c0)->unk_35cc = 0;
         }
     }
-    func_020e4d2c(*(s32 *)(data_ov004_0216e3c0 + 0x33d8), *(s32 *)(data_ov004_0216e3c0 + 0x33d4),
-                  *(u16 **)(data_0215a044 + 0x10), data_ov004_0216e3c0 + 0x341c, 0);
+    func_020e4d2c(((Obj *) data_ov004_0216e3c0)->unk_33d8, ((Obj *) data_ov004_0216e3c0)->unk_33d4,
+                  ((Unk1 *) data_0215a044)->unk_10, data_ov004_0216e3c0 + 0x341c, 0);
 }

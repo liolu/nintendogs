@@ -1,4 +1,10 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x6];
+    s16 unk_06;
+    s16 unk_08;
+} Obj;
 M2C_UNK func_02002fc0();
 M2C_UNK func_02002e60();
 void func_02111634(void *arg0, s32 arg1);
@@ -16,15 +22,15 @@ s32 func_02112414(void) {
     func_02111634(sp1c, 2);
     func_02002fc0(sp0, &func_0210e4f0);
     func_02002e60(sp0, sp1c);
-    if (*(s16 *) (sp1c + 6) >= 0) {
-        ret = *(s16 *) (sp1c + 6);
-        func_021115ec(2, 1, *(s16 *) (sp1c + 8), *(s16 *) (sp1c + 6));
+    if (((Obj *) sp1c)->unk_06 >= 0) {
+        ret = ((Obj *) sp1c)->unk_06;
+        func_021115ec(2, 1, ((Obj *) sp1c)->unk_08, ((Obj *) sp1c)->unk_06);
         func_02002fc0(sp0, &func_0210e4f0);
         func_02002e60(sp0, 0);
-        func_021117d4(sp28, *(s16 *) (sp1c + 6), *(s16 *) (sp1c + 8));
+        func_021117d4(sp28, ((Obj *) sp1c)->unk_06, ((Obj *) sp1c)->unk_08);
         func_02002fc0(sp0, &func_0210e4f0);
         func_02002e60(sp0, sp28);
-        func_02111580(*(s16 *) (sp1c + 6), 1, *(s16 *) (sp1c + 8), 2);
+        func_02111580(((Obj *) sp1c)->unk_06, 1, ((Obj *) sp1c)->unk_08, 2);
         func_02002fc0(sp0, &func_0210e4f0);
         func_02002e60(sp0, sp28);
     }

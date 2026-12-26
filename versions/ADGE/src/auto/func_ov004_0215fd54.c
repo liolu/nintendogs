@@ -8,7 +8,7 @@ typedef struct {
 } Move;
 
 typedef struct {
-    u8 pad0[8];
+    u8 unk_00[8];
     s32 n;              /* 0x008 */
     Move moves[300];    /* 0x00c */
     u16 scr[1];         /* 0x264 */
@@ -21,7 +21,7 @@ typedef struct {
 } Mark;
 
 typedef struct {
-    u8 pad0[0x1c];
+    u8 unk_00[0x1c];
     u8 sx;              /* 0x01c */
     u8 sy;              /* 0x01d */
     u8 pad1e[0x28 - 0x1e];

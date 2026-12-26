@@ -1,9 +1,33 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x260e];
+    u16 unk_260e;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0xa4];
+    s32 unk_a4;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x7a];
+    s16 unk_7a;
+    u8 unk_7c[0x86];
+    s16 unk_102;
+    u16 unk_104;
+    u16 unk_106;
+} Obj;
 
 extern void *data_021555f8;
 extern u16 *data_0215a04c;
 extern void *data_02159e64;
-extern void *data_0215a080;
 
 s32 func_020429a4(void);
 void func_020d2c64(s32, s32, s32, s32, s32);
@@ -28,11 +52,11 @@ void func_021216d8(s32 arg0) {
     u16 b;
     u16 a;
 
-    idx = M2C_FIELD(arg0, s16 *, 0x7A);
+    idx = ((Obj *) arg0)->unk_7a;
     if (idx < 0) {
         goto zero;
     }
-    if (M2C_FIELD(data_021555f8, s16 *, 0x20) > idx) {
+    if (((Unk1 *) data_021555f8)->unk_20 > idx) {
         goto load;
     }
 zero:
@@ -42,12 +66,12 @@ load:
     r4 = M2C_FIELD(data_021555f8 + idx * 4, s32 *, 4);
 index_done:
 
-    switch (M2C_FIELD(arg0, s16 *, 0x102)) {
+    switch (((Obj *) arg0)->unk_102) {
         case 0:
             if (func_020429a4() == 0) {
                 return;
             }
-            M2C_FIELD(arg0, s16 *, 0x102) = 1;
+            ((Obj *) arg0)->unk_102 = 1;
             if (*data_0215a04c != 0xB) {
                 func_020d2c64(2, 0xCE5, 0, (s32) func_0212237c, 0);
             } else {
@@ -55,7 +79,7 @@ index_done:
             }
             return;
         case 1:
-            if (M2C_FIELD(data_02159e64, s32 *, 0xA4) == 0) {
+            if (((Unk2 *) data_02159e64)->unk_a4 == 0) {
                 return;
             }
             switch (*data_0215a04c) {
@@ -63,34 +87,34 @@ index_done:
                     u8 *q                         = (u8 *) func_ov004_0215a8a0();
                     u8 hi                         = q[1];
                     u8 lo                         = q[0];
-                    M2C_FIELD(arg0, u16 *, 0x104) = lo;
-                    M2C_FIELD(arg0, u16 *, 0x106) = hi;
+                    ((Obj *) arg0)->unk_104 = lo;
+                    ((Obj *) arg0)->unk_106 = hi;
                 }
                     func_ov004_0215a788();
                     break;
                 case 0xB:
                     a                             = *(volatile u16 *) ((u8 *) data_0215a080 + 0x260C);
-                    b                             = *(volatile u16 *) ((u8 *) data_0215a080 + 0x260E);
-                    M2C_FIELD(arg0, u16 *, 0x104) = a;
-                    M2C_FIELD(arg0, u16 *, 0x106) = b;
+                    b                             = ((Unk3 *) data_0215a080)->unk_260e;
+                    ((Obj *) arg0)->unk_104 = a;
+                    ((Obj *) arg0)->unk_106 = b;
                     break;
                 default: {
                     u8 *q                         = (u8 *) func_020c260c(r4);
                     u8 hi                         = q[1];
                     u8 lo                         = q[0];
-                    M2C_FIELD(arg0, u16 *, 0x104) = lo;
-                    M2C_FIELD(arg0, u16 *, 0x106) = hi;
+                    ((Obj *) arg0)->unk_104 = lo;
+                    ((Obj *) arg0)->unk_106 = hi;
                 } break;
             }
-            M2C_FIELD(arg0, s16 *, 0x102) = 2;
+            ((Obj *) arg0)->unk_102 = 2;
             func_020d2c64(2, 0xCE7, 0, (s32) func_0212237c, 0);
             func_020c2648(r4);
             func_02118da0(arg0);
             func_0208d438(0x1D, 0x7F);
             return;
         case 2:
-            if (M2C_FIELD(data_02159e64, s32 *, 0xA4) != 0) {
-                M2C_FIELD(arg0, s16 *, 0x102) = 3;
+            if (((Unk2 *) data_02159e64)->unk_a4 != 0) {
+                ((Obj *) arg0)->unk_102 = 3;
             }
             return;
         case 3:

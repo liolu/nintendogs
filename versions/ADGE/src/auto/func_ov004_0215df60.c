@@ -1,6 +1,11 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x36c4];
+    u8 *unk_36c4;
+} Obj;
+
 void func_0207ca98(s32, u32, u8 *, s32);
 extern u8 *data_ov004_0216e3c0;
 
@@ -11,7 +16,7 @@ void func_ov004_0215df60(void) {
     s32 n;
     u8 *base;
 
-    base = *(u8 **) (data_ov004_0216e3c0 + 0x36C4);
+    base = ((Obj *) data_ov004_0216e3c0)->unk_36c4;
     x1   = data_ov004_0216e3c0[0x1A];
     a    = base[0];
     y1   = data_ov004_0216e3c0[0x1B];
@@ -54,11 +59,11 @@ void func_ov004_0215df60(void) {
             }
             n = (0x20 - y0) << 6;
             func_0207ca98(0x19, off, (u8 *) ((u16 *) (base + 0x264) + (s32) (off >> 1)), n);
-            func_0207ca98(0x19, off2, (u8 *) ((u16 *) (*(u8 **) (data_ov004_0216e3c0 + 0x36C4) + 0x264) + (s32) (off2 >> 1)),
+            func_0207ca98(0x19, off2, (u8 *) ((u16 *) (((Obj *) data_ov004_0216e3c0)->unk_36c4 + 0x264) + (s32) (off2 >> 1)),
                           n);
             n = (y1 - 0x1F) << 6;
-            func_0207ca98(0x19, 0x1000U, *(u8 **) (data_ov004_0216e3c0 + 0x36C4) + 0x1264, n);
-            func_0207ca98(0x19, 0x1800U, *(u8 **) (data_ov004_0216e3c0 + 0x36C4) + 0x1A64, n);
+            func_0207ca98(0x19, 0x1000U, ((Obj *) data_ov004_0216e3c0)->unk_36c4 + 0x1264, n);
+            func_0207ca98(0x19, 0x1800U, ((Obj *) data_ov004_0216e3c0)->unk_36c4 + 0x1A64, n);
             return;
         }
         if (y0 < 0x20) {
@@ -73,7 +78,7 @@ void func_ov004_0215df60(void) {
         }
         n = ((y1 - y0) + 1) << 6;
         func_0207ca98(0x19, off, (u8 *) ((u16 *) (base + 0x264) + (s32) (off >> 1)), n);
-        func_0207ca98(0x19, off2, (u8 *) ((u16 *) (*(u8 **) (data_ov004_0216e3c0 + 0x36C4) + 0x264) + (s32) (off2 >> 1)), n);
+        func_0207ca98(0x19, off2, (u8 *) ((u16 *) (((Obj *) data_ov004_0216e3c0)->unk_36c4 + 0x264) + (s32) (off2 >> 1)), n);
         return;
     }
     if (y0 < 0x20 && y1 >= 0x20) {
@@ -92,7 +97,7 @@ void func_ov004_0215df60(void) {
             off2 = 0x1800;
         }
         func_0207ca98(0x19, off, (u8 *) ((u16 *) (base + 0x264) + (s32) (off >> 1)), (0x20 - y0) << 6);
-        func_0207ca98(0x19, off2, (u8 *) ((u16 *) (*(u8 **) (data_ov004_0216e3c0 + 0x36C4) + 0x264) + (s32) (off2 >> 1)),
+        func_0207ca98(0x19, off2, (u8 *) ((u16 *) (((Obj *) data_ov004_0216e3c0)->unk_36c4 + 0x264) + (s32) (off2 >> 1)),
                       (y1 - 0x1F) << 6);
         return;
     }

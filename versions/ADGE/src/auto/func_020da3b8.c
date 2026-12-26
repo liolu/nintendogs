@@ -2,6 +2,13 @@
 /* func_02100b14 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    s8 unk_04;
+    s8 unk_05;
+    u8 unk_06;
+} Obj;
+
 extern u32 data_02159e74;
 extern u16 *func_02085ce8(int a, int b);
 extern u32 func_020dafcc(int a, int b);
@@ -20,7 +27,7 @@ typedef struct {
     u16 a : 2;
     u16 b : 2;
 } PH;
-typedef volatile s16 vs16;
+typedef s16 s16;
 
 extern void func_020db800(int a, void *b, int c, S2 d, S2 e, s32 f, s32 g, void *h, u32 i, s32 j, void *k, int l);
 
@@ -40,6 +47,6 @@ void func_020da3b8(int param_1, int param_2, int param_3, int param_4, int param
     loc[1].b  = ((PH *) puVar6)[1].b;
     iVar7     = func_020dafcc(param_1, param_3);
     func_020db03c(param_1, iVar7, ((u32) puVar6[3] << 20) >> 28);
-    func_020db800(param_1, (void *) iVar8, param_3, *(S2 *) &loc[0], *(S2 *) &loc[1], *(s8 *) ((u8 *) puVar6 + 4),
-                  *(s8 *) ((u8 *) puVar6 + 5), param_8, *(u8 *) ((u8 *) puVar6 + 6), -1, (void *) param_5, 0);
+    func_020db800(param_1, (void *) iVar8, param_3, *(S2 *) &loc[0], *(S2 *) &loc[1], ((Obj *) puVar6)->unk_04,
+                  ((Obj *) puVar6)->unk_05, param_8, ((Obj *) puVar6)->unk_06, -1, (void *) param_5, 0);
 }

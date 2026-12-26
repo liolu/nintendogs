@@ -1,26 +1,50 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0xe];
+    u16 unk_0e;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0xc];
+    u32 unk_0c;
+    u8 unk_10[0x9];
+    u8 unk_19;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    u32 unk_08;
+    u8 unk_0c[0xc];
+    u8 unk_18;
+} Obj;
 extern void func_0206cbc4();
 extern s32 func_0207837c();
-extern u32 data_0213cb08;
-void func_02079f2c(s32 arg0, u8 *arg1, s32 arg2) {
+void func_02079f2c(Unk1 *arg0, u8 *arg1, Obj *arg2) {
     volatile u16 pad;
     s32 base;
-    s32 tbl;
+    Unk3 *tbl;
     u32 i;
     s32 ret;
     s32 cnt;
 
-    base                  = arg2 + *(u32 *) (arg2 + 8);
-    *(u32 *) (arg0 + 0xC) = data_0213cb08;
-    *(u8 *) (arg0 + 0x19) = *(u8 *) (arg2 + 0x18);
+    base                  = (s32) arg2 + arg2->unk_08;
+    arg0->unk_0c = data_0213cb08;
+    arg0->unk_19 = arg2->unk_18;
     pad                   = 0;
-    cnt                   = *(volatile u8 *) (arg0 + 0x19);
-    func_0206cbc4(pad, arg0 + 0x1A, cnt * 2, cnt);
+    cnt                   = arg0->unk_19;
+    func_0206cbc4(pad, (s32) arg0 + 0x1A, cnt * 2, cnt);
     for (i = 0; i < arg1[9]; i++) {
-        tbl = (s32) (arg1 + 8) + *(u16 *) (arg1 + 0xE);
-        ret = func_0207837c(base + 4, tbl + *(u16 *) (tbl + 2) + i * 0x10);
+        tbl = (Unk3 *) ((s32) (arg1 + 8) + ((Unk2 *) arg1)->unk_0e);
+        ret = func_0207837c(base + 4, (s32) tbl + tbl->unk_02 + i * 0x10);
         if (ret >= 0) {
-            *(u16 *) (arg0 + ret * 2 + 0x1A) = i | 0x100;
+            *(u16 *) ((s32) arg0 + ret * 2 + 0x1A) = i | 0x100;
         }
     }
 }

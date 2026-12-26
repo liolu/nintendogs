@@ -2,7 +2,7 @@
 #include "m2c.h"
 
 typedef struct G {
-    u8 pad0[0x18];
+    u8 unk_00[0x18];
     void (*f18)(void *);
     u8 pad1c[0xC];
     s32 f28;

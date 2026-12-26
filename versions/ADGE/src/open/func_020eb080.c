@@ -1,4 +1,10 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x4890];
+    u32 unk_4890;
+    u32 unk_4894;
+} Obj;
 extern u8 *data_02159e70;
 void func_020ebc18(s32, s32, s32, s32);
 void func_020ebcb4(s32, s32, s32, s32);
@@ -11,8 +17,8 @@ void func_020eb080(s32 arg0, s32 arg1) {
     if (data_02159e70 == 0) {
         return;
     }
-    *(u32 *) (data_02159e70 + 0x4890) = arg0;
-    *(u32 *) (data_02159e70 + 0x4894) = arg1;
+    ((Obj *) data_02159e70)->unk_4890 = arg0;
+    ((Obj *) data_02159e70)->unk_4894 = arg1;
     mode                              = 4;
     if (((*(volatile u16 *) 0x04000304 & 0x8000) >> 0xF) == 1) {
         mode = 3;

@@ -1,6 +1,18 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+} Obj;
 extern s32 *data_021555fc;
-extern s32 data_0213e8fc;
 s32 func_0200c488(s32, s32);
 void func_020b777c(s32, s32, s32, s32, s32);
 
@@ -16,23 +28,23 @@ typedef struct {
 } Out;
 
 void func_020a7c84(void) {
-    s8 *p;
-    s32 *q;
+    Obj *p;
+    Unk1 *q;
     Out s;
     s32 b;
     s32 v[3];
     s32 w[3];
 
-    p    = (s8 *) func_0200c488(0xD, 0);
-    v[0] = -M2C_FIELD(p, s32 *, 8);
-    v[1] = -M2C_FIELD(p, s32 *, 0xC);
-    v[2] = -M2C_FIELD(p, s32 *, 0x10);
+    p    = (Obj *) ((s8 *) func_0200c488(0xD, 0));
+    v[0] = -p->unk_08;
+    v[1] = -p->unk_0c;
+    v[2] = -p->unk_10;
     v[1] = data_0213e8fc;
-    q    = data_021555fc;
+    q    = (Unk1 *) data_021555fc;
     w[0] = 0;
     w[1] = 0;
     w[2] = 0;
     func_020b777c((s32) v, (s32) w, (s32) &b, (s32) &s, (s32) &s.c);
-    *(u16 *) q             = s.c;
-    M2C_FIELD(q, s32 *, 4) = v[1];
+    *(u16 *) (s32 *) q             = s.c;
+    q->unk_04 = v[1];
 }

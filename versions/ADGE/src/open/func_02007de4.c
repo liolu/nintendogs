@@ -1,7 +1,18 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x18];
+    unsigned int unk_18;
+    u8 unk_1c[0x4];
+    unsigned int unk_20;
+    unsigned int unk_24;
+    unsigned int unk_28;
+    u8 unk_2c[0x28];
+    int unk_54;
+} Obj;
 unsigned char *func_01ffdb08(int);
 short func_02028120(int);
-void func_02007de4(int arg0) {
+void func_02007de4(Obj *arg0) {
     unsigned char *p;
     unsigned int *q;
     short v;
@@ -11,12 +22,12 @@ void func_02007de4(int arg0) {
         return;
     }
     q = (unsigned int *) (p + 0x33C);
-    if (arg0 == 0) {
+    if ((int) arg0 == 0) {
         return;
     }
-    *(unsigned int *) (arg0 + 0x20) = q[0] + *(unsigned int *) (*(unsigned int *) (*(unsigned int *) (arg0 + 0x18)) + 4);
-    *(unsigned int *) (arg0 + 0x24) = q[1] + *(unsigned int *) (*(unsigned int *) (*(unsigned int *) (arg0 + 0x18)) + 8);
-    *(unsigned int *) (arg0 + 0x28) = q[2] + *(unsigned int *) (*(unsigned int *) (*(unsigned int *) (arg0 + 0x18)) + 0xC);
+    arg0->unk_20 = q[0] + *(unsigned int *) (*(unsigned int *) (arg0->unk_18) + 4);
+    arg0->unk_24 = q[1] + *(unsigned int *) (*(unsigned int *) (arg0->unk_18) + 8);
+    arg0->unk_28 = q[2] + *(unsigned int *) (*(unsigned int *) (arg0->unk_18) + 0xC);
     v                               = func_02028120((int) p);
-    *(int *) (arg0 + 0x54)          = (v << 16) >> 16;
+    arg0->unk_54          = (v << 16) >> 16;
 }

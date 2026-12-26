@@ -5,8 +5,6 @@ extern void func_02087e70(FS_File *file, s32 dest, u32 size);
 extern s32 func_02087f84(FS_File *file);
 extern s32 func_020038a8(s32 *arg0, u32 size);
 extern char data_02140e9c[];
-extern void *func_02078714(void *arg0, u32 arg1);
-extern char data_02140eb0[];
 #pragma opt_propagation off
 s32 func_020c6d78(s32 *arg0) {
     FS_File file;

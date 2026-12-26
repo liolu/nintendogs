@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
+#include "globals.h"
 
-extern u32 data_0213ca00;
 
 s32 func_02061d7c(void) {
     u32 temp_r0;

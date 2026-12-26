@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct {
-    u8 pad[0xc];
+    u8 unk_00[0xc];
     u32 flags;
 } Blk;
 void *func_02073a6c(void *, u32);

@@ -1,4 +1,21 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x88];
+    s32 unk_88;
+    s32 unk_8c;
+    s32 unk_90;
+} Unk1;
+
+typedef struct {
+    s32 unk_00;
+    u8 unk_04[0x2f0];
+    s32 unk_2f4;
+    s32 unk_2f8;
+    s32 unk_2fc;
+    u8 unk_300[0x19b8];
+    s16 unk_1cb8;
+} Obj;
 extern u8 data_02159e70[];
 extern void func_020f0ea0(void *);
 extern void func_020d6068(s32, s32, s32);
@@ -14,17 +31,17 @@ extern s32 func_020276f8(s32);
 extern s32 func_020449ac(s32);
 extern s32 func_020ebab8(s32, s32);
 extern void func_020e83d0(s32, s32, s32, s32, s32, s32, s32, s32);
-void func_020ee604(s32 arg0) {
+void func_020ee604(Obj *arg0) {
     s32 state;
     s32 obj;
-    s32 q;
+    Unk1 *q;
     u16 idx;
     s32 i;
 
-    M2C_FIELD(arg0, s32 *, 0)     = 0;
-    M2C_FIELD(arg0, s32 *, 0x2F4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2F8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2FC) = 0;
+    arg0->unk_00     = 0;
+    arg0->unk_2f4 = 0;
+    arg0->unk_2f8 = 0;
+    arg0->unk_2fc = 0;
 
     state = *(s32 *) (*(u8 **) data_02159e70 + 0xBC);
     if (state <= 0xA) {
@@ -50,39 +67,39 @@ void func_020ee604(s32 arg0) {
     }
 
 case_22:
-    func_020f0ea0((u8 *) arg0 + 0x234);
-    func_020f0ea0((u8 *) arg0 + 0x254);
-    func_020f0ea0((u8 *) arg0 + 0x274);
-    switch (M2C_FIELD(arg0, s16 *, 0x1CB8)) {
+    func_020f0ea0((u8 *) (s32) arg0 + 0x234);
+    func_020f0ea0((u8 *) (s32) arg0 + 0x254);
+    func_020f0ea0((u8 *) (s32) arg0 + 0x274);
+    switch (arg0->unk_1cb8) {
         case 0:
             break;
         case 1:
-            func_020f0ea0((u8 *) arg0 + 0x294);
+            func_020f0ea0((u8 *) (s32) arg0 + 0x294);
             break;
         case 2:
-            func_020f0ea0((u8 *) arg0 + 0x294);
-            func_020f0ea0((u8 *) arg0 + 0x2B4);
-            func_020f0ea0((u8 *) arg0 + 0x2D4);
+            func_020f0ea0((u8 *) (s32) arg0 + 0x294);
+            func_020f0ea0((u8 *) (s32) arg0 + 0x2B4);
+            func_020f0ea0((u8 *) (s32) arg0 + 0x2D4);
             break;
     }
-    M2C_FIELD(arg0, s32 *, 0x2F4) = 1;
+    arg0->unk_2f4 = 1;
     func_020d6068(2, 8, 1);
     goto tail;
 
 case_b:
-    func_020f0ea0((u8 *) arg0 + 0x234);
-    func_020f0ea0((u8 *) arg0 + 0x254);
-    func_020f0ea0((u8 *) arg0 + 0x274);
-    switch (M2C_FIELD(arg0, s16 *, 0x1CB8)) {
+    func_020f0ea0((u8 *) (s32) arg0 + 0x234);
+    func_020f0ea0((u8 *) (s32) arg0 + 0x254);
+    func_020f0ea0((u8 *) (s32) arg0 + 0x274);
+    switch (arg0->unk_1cb8) {
         case 0:
             break;
         case 1:
-            func_020f0ea0((u8 *) arg0 + 0x294);
+            func_020f0ea0((u8 *) (s32) arg0 + 0x294);
             break;
         case 2:
-            func_020f0ea0((u8 *) arg0 + 0x294);
-            func_020f0ea0((u8 *) arg0 + 0x2B4);
-            func_020f0ea0((u8 *) arg0 + 0x2D4);
+            func_020f0ea0((u8 *) (s32) arg0 + 0x294);
+            func_020f0ea0((u8 *) (s32) arg0 + 0x2B4);
+            func_020f0ea0((u8 *) (s32) arg0 + 0x2D4);
             break;
     }
     goto tail;
@@ -91,19 +108,19 @@ case_a:
     func_020d6068(2, 8, 0);
 
 def:
-    func_020f1098((u8 *) arg0 + 0x234);
-    func_020f1098((u8 *) arg0 + 0x254);
-    func_020f1098((u8 *) arg0 + 0x274);
-    switch (M2C_FIELD(arg0, s16 *, 0x1CB8)) {
+    func_020f1098((u8 *) (s32) arg0 + 0x234);
+    func_020f1098((u8 *) (s32) arg0 + 0x254);
+    func_020f1098((u8 *) (s32) arg0 + 0x274);
+    switch (arg0->unk_1cb8) {
         case 0:
             break;
         case 1:
-            func_020f1098((u8 *) arg0 + 0x294);
+            func_020f1098((u8 *) (s32) arg0 + 0x294);
             break;
         case 2:
-            func_020f1098((u8 *) arg0 + 0x294);
-            func_020f1098((u8 *) arg0 + 0x2B4);
-            func_020f1098((u8 *) arg0 + 0x2D4);
+            func_020f1098((u8 *) (s32) arg0 + 0x294);
+            func_020f1098((u8 *) (s32) arg0 + 0x2B4);
+            func_020f1098((u8 *) (s32) arg0 + 0x2D4);
             break;
     }
     func_02003d80(0x10);
@@ -115,8 +132,8 @@ tail:
     state = *(s32 *) (*(u8 **) data_02159e70 + 0xA8);
     if (state == 4 || state == 0xA || state == 0xE) {
         func_020e26e0(1);
-        func_020f09f8((u8 *) arg0 + 0x18);
-        func_020f09f8((u8 *) arg0 + 0x54);
+        func_020f09f8((u8 *) (s32) arg0 + 0x18);
+        func_020f09f8((u8 *) (s32) arg0 + 0x54);
     } else if (state == 0) {
         func_020e26e0(0);
     }
@@ -124,10 +141,10 @@ tail:
     for (i = 0; i < 3; i++) {
         obj = func_01ffdb08((s16) i);
         if (obj != 0) {
-            q   = func_020449ac(func_020276f8(obj));
+            q   = (Unk1 *) (func_020449ac(func_020276f8(obj)));
             idx = (u16) (i + 6);
-            func_020e83d0(2, idx, func_020ebab8(2, idx), M2C_FIELD(q, s32 *, 0x88), M2C_FIELD(q, s32 *, 0x8C),
-                          M2C_FIELD(q, s32 *, 0x90), 1, 1);
+            func_020e83d0(2, idx, func_020ebab8(2, idx), q->unk_88, q->unk_8c,
+                          q->unk_90, 1, 1);
         }
     }
 }

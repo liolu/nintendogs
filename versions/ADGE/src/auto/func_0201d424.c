@@ -3,15 +3,15 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad[0x93];
+    u8 unk_00[0x93];
     u8 lock;
-    u8 pad2[0x4];
+    u8 unk_94[0x4];
     u8 b98;
-    u8 pad3[0xb9];
+    u8 unk_99[0xb9];
     u16 state;
-    u8 pad4[2];
+    u8 unk_154[2];
     u16 state2;
-    u8 pad5[0x7f0];
+    u8 unk_158[0x7f0];
     u32 flags;
 } Obj;
 extern void func_02026b9c(Obj *p);

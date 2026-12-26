@@ -1,11 +1,12 @@
 /* compiler: 1.2/base */
 /* func_0208d640 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
-    u8 pad00[0xc];
+    u8 unk_00[0xc];
     u32 stat;          /* 0x0c */
-    u8 pad10[0x38];
+    u8 unk_10[0x38];
 } FSFile;              /* 0x48 */
 
 typedef struct {
@@ -30,7 +31,7 @@ typedef struct {
 
 typedef struct Loader {
     s16 state;         /* 0x00 */
-    u16 pad02;
+    u16 unk_02;
     u8 list[0x24];     /* 0x04 */
     void *heap;        /* 0x28 */
     void (*cb)(struct Loader *p, s32 kind, s32 idx);   /* 0x2c */
@@ -48,7 +49,6 @@ typedef struct Loader {
 } Loader;
 
 extern const char *data_02141080[];
-extern const char data_021410b4[];
 extern void func_02087f84(FSFile *file);
 extern BOOL func_0207e154(void *arc, const char *name, void *bin);
 extern void *func_0207832c(void *mdl);

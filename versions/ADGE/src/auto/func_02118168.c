@@ -2,6 +2,12 @@
 /* func_020aebbc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x7c];
+    s16 unk_7c;
+    s16 unk_7e;
+} Obj;
+
 extern s32 func_02114c08(void);
 extern void func_020d2c64(int a, int b, int c, int d, int e);
 extern s32 func_020a6b10(int a);
@@ -14,7 +20,7 @@ extern void func_02118da0(int a);
 extern void func_02118bd8(void);
 extern void func_02116d20(int a, int b);
 
-void func_02118168(int param_1, u32 param_2) {
+void func_02118168(Obj *param_1, u32 param_2) {
     s32 iVar3;
     int flag;
 
@@ -25,15 +31,15 @@ void func_02118168(int param_1, u32 param_2) {
         case 61:
             if (func_02114c08() != 0) {
                 do {
-                    *(s16 *) ((param_1) + 0x7c)  = ((s16) param_2);
-                    *(s16 *) ((param_1) + 0x2e)  = 2;
-                    *(s16 *) ((param_1) + 0x30)  = 0;
-                    *(s16 *) ((param_1) + 0x100) = (8);
+                    *(s16 *) (((int) param_1) + 0x7c)  = ((s16) param_2);
+                    *(s16 *) (((int) param_1) + 0x2e)  = 2;
+                    *(s16 *) (((int) param_1) + 0x30)  = 0;
+                    *(s16 *) (((int) param_1) + 0x100) = (8);
                 } while (0);
                 return;
             }
             do {
-                *(s16 *) ((param_1) + 0x2a) = 1;
+                *(s16 *) (((int) param_1) + 0x2a) = 1;
                 func_020d2c64(0, 0x44e, 0, 0, 0);
             } while (0);
             return;
@@ -41,15 +47,15 @@ void func_02118168(int param_1, u32 param_2) {
         case 63:
             if (func_02114c08() != 0) {
                 do {
-                    *(s16 *) ((param_1) + 0x7c)  = ((s16) param_2);
-                    *(s16 *) ((param_1) + 0x2e)  = 2;
-                    *(s16 *) ((param_1) + 0x30)  = 0;
-                    *(s16 *) ((param_1) + 0x100) = (9);
+                    *(s16 *) (((int) param_1) + 0x7c)  = ((s16) param_2);
+                    *(s16 *) (((int) param_1) + 0x2e)  = 2;
+                    *(s16 *) (((int) param_1) + 0x30)  = 0;
+                    *(s16 *) (((int) param_1) + 0x100) = (9);
                 } while (0);
                 return;
             }
             do {
-                *(s16 *) ((param_1) + 0x2a) = 1;
+                *(s16 *) (((int) param_1) + 0x2a) = 1;
                 func_020d2c64(0, 0x44e, 0, 0, 0);
             } while (0);
             return;
@@ -60,25 +66,25 @@ void func_02118168(int param_1, u32 param_2) {
         case 105:
         case 106:
             do {
-                *(s16 *) ((param_1) + 0x7c)  = ((s16) param_2);
-                *(s16 *) ((param_1) + 0x2e)  = 2;
-                *(s16 *) ((param_1) + 0x30)  = 0;
-                *(s16 *) ((param_1) + 0x100) = (0x14);
+                *(s16 *) (((int) param_1) + 0x7c)  = ((s16) param_2);
+                *(s16 *) (((int) param_1) + 0x2e)  = 2;
+                *(s16 *) (((int) param_1) + 0x30)  = 0;
+                *(s16 *) (((int) param_1) + 0x100) = (0x14);
             } while (0);
             return;
     }
 
-    if (*(s16 *) (param_1 + 0x7c) != -1) {
-        iVar3 = func_020a6b10(*(s16 *) (param_1 + 0x7c));
+    if (param_1->unk_7c != -1) {
+        iVar3 = func_020a6b10(param_1->unk_7c);
         switch (iVar3) {
             case 2:
             case 7:
             case 15:
-                func_02118dcc(*(s16 *) (param_1 + 0x7c), 1);
+                func_02118dcc(param_1->unk_7c, 1);
                 break;
             case 0:
             case 1:
-                func_02118d1c(param_1);
+                func_02118d1c((int) param_1);
                 break;
         }
     }
@@ -94,16 +100,16 @@ void func_02118168(int param_1, u32 param_2) {
             break;
         case 0:
         case 1:
-            iVar3 = func_021184c8(param_1, param_2);
+            iVar3 = func_021184c8((int) param_1, param_2);
             func_02118dcc(param_2, (s16) (-iVar3));
             break;
     }
-    func_02116dec(param_1, 6);
-    func_02118da0(param_1);
-    *(s16 *) (param_1 + 0x7c) = (s16) param_2;
-    *(s16 *) (param_1 + 0x7e) = -1;
+    func_02116dec((int) param_1, 6);
+    func_02118da0((int) param_1);
+    param_1->unk_7c = (s16) param_2;
+    param_1->unk_7e = -1;
     func_02118bd8();
-    switch (*(s16 *) (param_1 + 0x7c)) {
+    switch (param_1->unk_7c) {
         case 79:
         case 80:
         case 81:
@@ -133,8 +139,8 @@ void func_02118168(int param_1, u32 param_2) {
             break;
     }
     if (flag) {
-        func_02116d20(param_1, 1);
+        func_02116d20((int) param_1, 1);
         return;
     }
-    func_02116d20(param_1, 2);
+    func_02116d20((int) param_1, 2);
 }

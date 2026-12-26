@@ -2,6 +2,31 @@
 /* func_0202c3e0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x6c];
+    u32 unk_6c;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x7];
+    s8 unk_07;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x67];
+    s16 unk_f0;
+    u16 unk_f2;
+    u8 unk_f4[0x1e];
+    u16 unk_112;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xf0];
+    s16 unk_f0;
+} Obj;
+
 extern u8 *data_0214da84;
 extern u64 func_020a5d54(void);
 extern void func_020a5a1c(u32, s16);
@@ -10,7 +35,7 @@ extern u8 *func_020a5fcc(void);
 static inline u32 InRange(u8 *p)
 {
     u32 r = 0;
-    s32 v = *(s16 *)(p + 0xf0);
+    s32 v = ((Obj *) p)->unk_f0;
     if (v > 12 && v < 111)
         r = 1;
     return r;
@@ -18,15 +43,14 @@ static inline u32 InRange(u8 *p)
 
 s32 func_0202c0c0(u8 *param_1, u32 param_2)
 {
-    u32 z;
     s32 iVar4;
     s32 ok;
     s8 cVar1;
 
-    if (*(u16 *)(param_1 + 0x112) != 0) {
+    if (((Unk1 *) param_1)->unk_112 != 0) {
         return 0;
     }
-    iVar4 = *(s16 *)(param_1 + 0xf0);
+    iVar4 = ((Unk1 *) param_1)->unk_f0;
     switch (iVar4) {
     case 4:
     case 5:
@@ -41,10 +65,10 @@ s32 func_0202c0c0(u8 *param_1, u32 param_2)
     default:
         goto dflt;
     }
-    cVar1 = *(s8 *)(param_1 + 0x88);
+    cVar1 = ((Unk1 *) param_1)->unk_88;
     ok = 1;
     if (cVar1 != (s32)func_020a5d54()) {
-        if (cVar1 != *(s8 *)(data_0214da84 + 7)) {
+        if (cVar1 != ((Unk2 *) data_0214da84)->unk_07) {
             ok = 0;
         }
     }
@@ -56,7 +80,7 @@ s32 func_0202c0c0(u8 *param_1, u32 param_2)
         func_020a5a1c(5, cVar1);
         goto after;
     case 1:
-        if (*(u16 *)(param_1 + 0xf2) == 0x1c) {
+        if (((Unk1 *) param_1)->unk_f2 == 0x1c) {
             func_020a5a1c(11, cVar1);
         } else {
             func_020a5a1c(7, cVar1);
@@ -74,12 +98,12 @@ s32 func_0202c0c0(u8 *param_1, u32 param_2)
         break;
     }
 after:
-    if (*(s8 *)(param_1 + 0x88) == *(s8 *)(data_0214da84 + 7)) {
+    if (((Unk1 *) param_1)->unk_88 == ((Unk2 *) data_0214da84)->unk_07) {
         u8 *q = func_020a5fcc() + 0x88;
-        *(u32 *)(q + 0x6c) = 1;
+        ((Unk3 *) q)->unk_6c = 1;
     } else {
         u8 *q = func_020a5fcc() + 0x88;
-        *(u32 *)(q + 0x6c) = 0;
+        ((Unk3 *) q)->unk_6c = 0;
     }
 fin:
     return 0;
@@ -87,8 +111,8 @@ dflt:
     if (InRange(param_1) != 0)
         return 0;
     param_1[168] = 0;
-    *(u16 *)(param_1 + 0x112) = 0;
-    *(s16 *)(param_1 + 0xf0) = 111;
+    ((Unk1 *) param_1)->unk_112 = 0;
+    ((Unk1 *) param_1)->unk_f0 = 111;
     param_1[165] = 0;
     param_1[163] = 0;
     return 0;

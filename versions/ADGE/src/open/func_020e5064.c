@@ -1,14 +1,6 @@
 #include "m2c.h"
 extern void *data_0214d750;
 void func_020ebe84(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void *data_02159e70;
-extern u16 data_02144a78[];
-extern M2C_UNK data_02144c5c;
-extern M2C_UNK data_02144c6c;
-extern M2C_UNK data_02144c7c;
-extern M2C_UNK data_02144c90;
-extern void *data_0215a044;
-extern void *data_0215a064;
 s32 func_020e7ec4(s32, void *);
 void func_020ec2f4(s32, s32);
 void func_020ec328(s32, s32);
@@ -30,10 +22,6 @@ void func_020ddc48(void);
 void func_020ddc68(void);
 void func_020ddc78(void);
 void func_020ebbdc(s32 a, s32 b, s32 c, s32 d);
-extern u16 data_021463bc[];
-extern u16 data_021462dc[];
-extern u16 data_0214634c[];
-extern u16 data_02144f68[];
 void func_020e5064(s32 a, s32 b, s32 c, s32 d) {
     u16 v2;
     u16 v1;

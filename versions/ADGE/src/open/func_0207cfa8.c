@@ -1,13 +1,15 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+} Obj;
 typedef struct {
     u32 quotient;
     u32 remainder;
 } UDivMod;
 
-extern UDivMod _u32_div_f(u32, u32);
-extern void func_020cf19c();
-extern s32 func_020c5d1c(s32, s32);
 void *func_0207d038(void *arg0, void *arg1);
-u16 func_0207cfa8(M2C_UNK arg0, s32 arg1) {
-    return (u16) ((u32) (arg1 + 1) % M2C_FIELD(arg0, u32 *, 4));
+u16 func_0207cfa8(Obj *arg0, s32 arg1) {
+    return (u16) ((u32) (arg1 + 1) % arg0->unk_04);
 }

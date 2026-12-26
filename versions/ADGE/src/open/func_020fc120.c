@@ -1,4 +1,13 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0xe];
+    u16 unk_a0;
+    u8 unk_a2[0x56];
+    s32 unk_f8;
+} Obj;
 void func_020fc20c(void *);
 void func_020b27dc(void *);
 void func_020b26f0(void *, s32, s32, s32, s32, s32, s32);
@@ -14,8 +23,8 @@ s32 func_02085d30(s32);
 void func_0207ca98(s32, s32, s32, s32);
 void func_020afbf4(s32);
 void func_020fc724(s32);
-void func_020fc120(void *arg0) {
-    switch (M2C_FIELD(arg0, s16 *, 0x90)) {
+void func_020fc120(Obj *arg0) {
+    switch (arg0->unk_90) {
         case 1:
             func_020fc20c(arg0);
             break;
@@ -24,8 +33,8 @@ void func_020fc120(void *arg0) {
             break;
         case 3:
             func_020b26f0(arg0, 0x40, 0x40, 0x60, 0x1EC, 0x802, 4);
-            func_020aff08(arg0, M2C_FIELD(arg0, s32 *, 0xF8), 0, 0,
-                          func_020b1d6c(M2C_FIELD(arg0, u16 *, 0xA0), M2C_FIELD(arg0, s32 *, 0xF8)), &func_020fc408,
+            func_020aff08(arg0, arg0->unk_f8, 0, 0,
+                          func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020fc408,
                           &func_020fc3a0, 0, &func_020fc35c, &func_020fc358);
             break;
         case 0:

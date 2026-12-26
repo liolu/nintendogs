@@ -2,6 +2,23 @@
 /* func_ov003_02191820 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x97];
+    u8 unk_97;
+    u8 unk_98;
+    u8 unk_99[0x20];
+    u8 unk_b9;
+    u8 unk_ba[0x74];
+    u16 unk_12e;
+    u8 unk_130[0x288];
+    s32 unk_3b8;
+    u8 unk_3bc[0xa8];
+    s32 unk_464;
+    s32 unk_468;
+    u8 unk_46c[0x20];
+    s32 unk_48c;
+} Obj;
+
 extern u8 data_0215a064[];
 extern u32 data_02150e58[];
 extern u32 data_0214da80[];
@@ -50,18 +67,18 @@ void func_ov003_0218f8c0(u8 *p1)
     }
     iv2 = func_02028120(p1);
     iv3 = func_02028120(p1);
-    uv7 = ((s32)((((s64)(s32)(iv3)) * (s64)(s32)(iv2) + 0x800) >> 12));
-    uv5 = ((s32)((((s64)(s32)(0x1004)) * (s64)(s32)(uv7) + 0x800) >> 12));
+    uv7 = ((s32)((((s64)(s32) iv3) * (s64)(s32) iv2 + 0x800) >> 12));
+    uv5 = ((s32)((((s64)(s32) 0x1004) * (s64)(s32) uv7 + 0x800) >> 12));
     iv2 = func_02114564(*(u32 *)data_0214da80, (s32 *)(p1 + 0x378), uv5);
     if (iv2 != 0) {
-        *(s32 *)(p1 + 0x464) = 0;
+        ((Obj *) p1)->unk_464 = 0;
         goto LJOIN;
     }
 LINC:
-    *(s32 *)(p1 + 0x464) = *(s32 *)(p1 + 0x464) + 1;
+    ((Obj *) p1)->unk_464 = ((Obj *) p1)->unk_464 + 1;
 LJOIN:
     func_0202f694(p1);
-    if (*(s32 *)(p1 + 0x464) == 0) {
+    if (((Obj *) p1)->unk_464 == 0) {
         iv2 = *(s32 *)(*(u8 **)data_0215a064 + 0x1c);
         l34 = *(T12 *)(iv2 + 0x30);
         vA.v[0] = data_02150e58[0x4c / 4];
@@ -70,20 +87,20 @@ LJOIN:
         func_02114658(*(u32 *)data_0214da80, i1c, (s32 *)(p1 + 0x2dc));
         func_0206823c(i1c, (s32 *)(p1 + 0x2dc), i1c);
         func_01ff832c(0x3000, i1c, l34.v, (s32 *)(p1 + 0x3b4));
-        *(s32 *)(p1 + 0x3b8) = *(s32 *)(p1 + 0x3b8) + ((i1c[1] >> 5) - 0x1400);
+        ((Obj *) p1)->unk_3b8 = ((Obj *) p1)->unk_3b8 + ((i1c[1] >> 5) - 0x1400);
         uv5 = func_020681f8(i1c, vA.v);
         if (uv5 > 0) {
-            *(u16 *)(p1 + 0x12e) = 0xf400;
+            ((Obj *) p1)->unk_12e = 0xf400;
         } else {
-            *(u16 *)(p1 + 0x12e) = 0xc00;
+            ((Obj *) p1)->unk_12e = 0xc00;
         }
     } else {
         iv2 = *(s32 *)(*(u8 **)data_0215a064 + 0x1c);
         *(T12 *)(p1 + 0x3b4) = *(T12 *)(iv2 + 0x30);
-        *(s32 *)(p1 + 0x3b8) = *(s32 *)(p1 + 0x3b8) - 0x1000;
-        *(u16 *)(p1 + 0x12e) = 0;
+        ((Obj *) p1)->unk_3b8 = ((Obj *) p1)->unk_3b8 - 0x1000;
+        ((Obj *) p1)->unk_12e = 0;
     }
-    if (*(s32 *)(p1 + 0x464) != 0) {
+    if (((Obj *) p1)->unk_464 != 0) {
         goto DEC;
     }
     a0 = *(s32 *)(*(u8 **)data_0215a064 + 0x98);
@@ -97,21 +114,21 @@ LJOIN:
     if (b0 + a0 <= 2) {
         goto DEC;
     }
-    *(s32 *)(p1 + 0x48c) = *(s32 *)(p1 + 0x48c) - 2;
-    if (*(s32 *)(p1 + 0x48c) < 17) {
-        *(s32 *)(p1 + 0x48c) = 17;
+    ((Obj *) p1)->unk_48c = ((Obj *) p1)->unk_48c - 2;
+    if (((Obj *) p1)->unk_48c < 17) {
+        ((Obj *) p1)->unk_48c = 17;
     }
-    *(s32 *)(p1 + 0x468) = *(s32 *)(p1 + 0x468) + 1;
+    ((Obj *) p1)->unk_468 = ((Obj *) p1)->unk_468 + 1;
     goto DJ;
 DEC:
-    *(s32 *)(p1 + 0x468) = *(s32 *)(p1 + 0x468) - 2;
-    if (*(s32 *)(p1 + 0x468) < 0) {
-        *(s32 *)(p1 + 0x468) = 0;
+    ((Obj *) p1)->unk_468 = ((Obj *) p1)->unk_468 - 2;
+    if (((Obj *) p1)->unk_468 < 0) {
+        ((Obj *) p1)->unk_468 = 0;
     }
 DJ:
-    if (*(s32 *)(p1 + 0x468) > 40) {
-        *(u8 *)(p1 + 151) = (u8)(4);
-        *(u8 *)(p1 + 152) = (u8)(9);
+    if (((Obj *) p1)->unk_468 > 40) {
+        ((Obj *) p1)->unk_97 = (u8) 4;
+        ((Obj *) p1)->unk_98 = (u8) 9;
         {
             s32 flag;
             if (p1[0xb6] & 0x20) {
@@ -126,22 +143,22 @@ DJ:
             }
         }
     } else {
-        if (*(s32 *)(p1 + 0x464) == 0) {
+        if (((Obj *) p1)->unk_464 == 0) {
             func_0203e5ac(p1, 1, 48);
-            *(u8 *)(p1 + 151) = (u8)(3);
+            ((Obj *) p1)->unk_97 = (u8) 3;
         } else {
             func_0203e5ac(p1, 1, 0);
-            *(u8 *)(p1 + 151) = (u8)(0);
+            ((Obj *) p1)->unk_97 = (u8) 0;
         }
     }
     goto TAIL2;
 TAIL:
     ;
 TAIL2:
-    if (*(s32 *)(p1 + 0x464) <= 2) {
-        *(u8 *)(p1 + 185) = (u8)(1);
+    if (((Obj *) p1)->unk_464 <= 2) {
+        ((Obj *) p1)->unk_b9 = (u8) 1;
     } else {
-        *(u8 *)(p1 + 185) = (u8)(0);
+        ((Obj *) p1)->unk_b9 = (u8) 0;
     }
     iv2 = func_ov003_02195e78(p1);
     if (iv2 != 0) {

@@ -1,14 +1,22 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x6];
+    u16 unk_06;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x34];
+    s32 unk_34;
+    s16 unk_38;
+    u8 unk_3a[0x2];
+    s32 unk_3c;
+    u8 unk_40[0x2];
+    s16 unk_42;
+} Obj;
 
 extern s8 *data_0215a048;
-extern s32 data_02140bfc;
-extern s32 data_02140bf0;
-extern s32 data_02140bf4;
-extern s32 data_02140bec;
-extern s32 data_02140bd8;
-extern s32 data_02140bcc;
-extern s32 data_02140bd0;
-extern s32 data_02140c10;
 void func_020c2fec();
 s32 func_020a7e24();
 s32 func_020a7e14();
@@ -16,7 +24,7 @@ s32 func_020b29bc();
 void func_020b50d0();
 s32 func_02061d7c();
 
-void func_020c36c0(s32 arg0, s32 arg1) {
+void func_020c36c0(Obj *arg0, s32 arg1) {
     s32 tmp[3];
     s32 x;
     s32 y;
@@ -28,13 +36,13 @@ void func_020c36c0(s32 arg0, s32 arg1) {
     s32 f;
     s32 v;
 
-    if (*(s32 *) arg0 == arg1) {
+    if (*(s32 *) (s32) arg0 == arg1) {
         return;
     }
-    *(s32 *) arg0 = arg1;
-    switch (*(s32 *) arg0) {
+    *(s32 *) (s32) arg0 = arg1;
+    switch (*(s32 *) (s32) arg0) {
         case 0:
-            func_020c2fec(arg0, 1);
+            func_020c2fec((s32) arg0, 1);
             break;
         case 1:
             x                      = func_020a7e24();
@@ -42,28 +50,28 @@ void func_020c36c0(s32 arg0, s32 arg1) {
             tmp[1]                 = y;
             tmp[0]                 = 0;
             tmp[2]                 = x;
-            *(s16 *) (arg0 + 0x42) = (s16) func_020b29bc(-1);
-            func_020b50d0(arg0 + 4, tmp, *(s16 *) (arg0 + 0x42));
+            arg0->unk_42 = (s16) func_020b29bc(-1);
+            func_020b50d0((s32) arg0 + 4, tmp, arg0->unk_42);
             break;
         case 2:
-            if (M2C_FIELD(data_0215a048, u16 *, 6) != 0x12) {
-                *(s32 *) (arg0 + 0x34) = data_02140bfc;
+            if (((Unk1 *) data_0215a048)->unk_06 != 0x12) {
+                arg0->unk_34 = data_02140bfc;
                 a                      = data_02140bf0;
                 b                      = data_02140bf4;
                 f                      = (func_02061d7c() << 12) / 0x7FFF;
                 d                      = a - b;
                 v                      = b + (s32) (((s64) d * f + 0x800) >> 12);
-                *(s16 *) (arg0 + 0x38) = (s16) (((s64) v * 0xB60B60B60BLL + 0x80000000000LL) >> 44);
-                *(s32 *) (arg0 + 0x3C) = data_02140bec;
+                arg0->unk_38 = (s16) (((s64) v * 0xB60B60B60BLL + 0x80000000000LL) >> 44);
+                arg0->unk_3c = data_02140bec;
             } else {
-                *(s32 *) (arg0 + 0x34) = data_02140bd8;
+                arg0->unk_34 = data_02140bd8;
                 a2                     = data_02140bcc;
                 b2                     = data_02140bd0;
                 f                      = (func_02061d7c() << 12) / 0x7FFF;
                 d                      = a2 - b2;
                 v                      = b2 + (s32) (((s64) d * f + 0x800) >> 12);
-                *(s16 *) (arg0 + 0x38) = (s16) (((s64) v * 0xB60B60B60BLL + 0x80000000000LL) >> 44);
-                *(s32 *) (arg0 + 0x3C) = data_02140c10;
+                arg0->unk_38 = (s16) (((s64) v * 0xB60B60B60BLL + 0x80000000000LL) >> 44);
+                arg0->unk_3c = data_02140c10;
             }
             break;
     }

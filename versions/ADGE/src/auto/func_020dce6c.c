@@ -1,10 +1,8 @@
 /* compiler: 1.2/base */
 /* func_021036b4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u16 data_021448c8[];
-extern u16 data_021448dc[];
-extern u8 data_02159e10[];
 extern void func_020eb9fc(u32 a, u32 b, u32 c);
 extern u32 func_020ec050(u32 a, u32 b);
 extern void func_020ec028(u32 a, u32 b, u32 c);

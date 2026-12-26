@@ -1,13 +1,18 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Obj;
+
+typedef struct {
     s32 unk0;
     s32 mode;
     s32 unk8;
     s32 timer;
     s32 flag;
     u16 counter;
-    u16 pad16;
+    u16 unk_16;
     s32 value;
 } Edd14Obj;
 
@@ -31,7 +36,7 @@ void func_020edd14(Edd14Obj *arg0) {
     f32 z;
 
     ret        = func_020eb5a4(0, data_0214d624[0], data_0214d624[1]);
-    flag       = (*(u16 *) (data_0214d624 + 2) & 2) != 0;
+    flag       = (((Obj *) data_0214d624)->unk_02 & 2) != 0;
     arg0->unk0 = 0;
     if (flag) {
         switch (ret) {

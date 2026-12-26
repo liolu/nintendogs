@@ -1,5 +1,11 @@
 #include "m2c.h"
-s32 func_020cba74(u8 *arg0, s32 arg1, s32 arg2) {
+
+typedef struct {
+    u8 unk_00[0xc];
+    u8 *unk_0c;
+    u32 unk_10;
+} Obj;
+s32 func_020cba74(Obj *arg0, s32 arg1, s32 arg2) {
     s32 res;
     u32 i;
     s32 hi;
@@ -7,9 +13,9 @@ s32 func_020cba74(u8 *arg0, s32 arg1, s32 arg2) {
     u32 entry;
 
     res = -1;
-    for (i = 0; i < *(u16 *) (*(u8 **) (arg0 + 0xC) + 8); i++) {
-        entry = ((u32 *) *(u32 *) (arg0 + 0x10))[i];
-        switch (*(u8 *) (*(u8 **) (arg0 + 0xC) + 0xB)) {
+    for (i = 0; i < *(u16 *) (arg0->unk_0c + 8); i++) {
+        entry = ((u32 *) arg0->unk_10)[i];
+        switch (*(u8 *) (arg0->unk_0c + 0xB)) {
             case 1:
                 hi = entry >> 8;
                 lo = entry & 0xFF;

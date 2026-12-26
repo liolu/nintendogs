@@ -1,5 +1,20 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x100];
+    s16 unk_100;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    s16 unk_06;
+    u8 unk_08[0x4];
+    s32 unk_0c;
+    u8 unk_10[0xc];
+    void *unk_1c;
+} Obj;
+
 extern void *data_0215a064;
 
 M2C_UNK func_02003a00(void);
@@ -11,34 +26,34 @@ typedef struct {
 } Pair;
 
 typedef struct {
-    u8 pad[0x100];
+    u8 unk_00[0x100];
     s16 unk100;
     u16 unk102;
     u16 unk104;
     u16 unk106;
 } Ctx;
 
-void func_02120710(s32 arg0) {
+void func_02120710(Obj *arg0) {
     u16 state;
     void *p;
 
-    state = M2C_FIELD(arg0, u16 *, 4);
+    state = arg0->unk_04;
     switch (state) {
         case 0:
             if (func_02003a00() != 0) {
-                M2C_FIELD(arg0, u16 *, 4) = 0xA00;
-                M2C_FIELD(arg0, s16 *, 6) = 0;
+                arg0->unk_04 = 0xA00;
+                arg0->unk_06 = 0;
             }
             return;
         case 0xA00: {
             Pair *q;
 
-            if (M2C_FIELD(data_0215a064, s16 *, 0x100) != 2) {
+            if (((Unk1 *) data_0215a064)->unk_100 != 2) {
                 return;
             }
-            M2C_FIELD(arg0, u16 *, 4)   = 1;
-            M2C_FIELD(arg0, s32 *, 0xC) = 1;
-            p                           = M2C_FIELD(arg0, void **, 0x1C);
+            arg0->unk_04   = 1;
+            arg0->unk_0c = 1;
+            p                           = arg0->unk_1c;
             if (p == 0) {
                 return;
             }

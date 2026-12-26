@@ -1,5 +1,5 @@
 #include "m2c.h"
-void func_02000bd4(s32 arg0, volatile s32 *arg1) {
+void func_02000bd4(s32 arg0, s32 *arg1) {
     while (1) {
         arg1[1] = func_02080c28();
         arg1[0] = func_0207f044(0x27FFFE8) & 0x40;

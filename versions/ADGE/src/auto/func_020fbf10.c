@@ -2,20 +2,30 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x214];
+    void *unk_214;
+} Obj;
+
 void func_02081174(M2C_UNK, M2C_UNK);
 void func_020a7460(M2C_UNK);
 
 extern s32 *data_0215a02c;
 
-void func_020fbf10(s32 arg0) {
+void func_020fbf10(Obj *arg0) {
     s32 temp_r1;
     s32 var_r0;
     s32 var_r2;
-    void *temp_r4;
+    Unk1 *temp_r4;
 
-    temp_r4 = M2C_FIELD(arg0, void **, 0x214);
-    func_020a7460(arg0);
-    temp_r1 = M2C_FIELD(temp_r4, s32 *, 4);
+    temp_r4 = (Unk1 *) (arg0->unk_214);
+    func_020a7460((s32) arg0);
+    temp_r1 = temp_r4->unk_04;
     if (temp_r1 == 0) {
         return;
     }
@@ -33,5 +43,5 @@ void func_020fbf10(s32 arg0) {
         var_r0 = 0;
     }
     func_02081174(var_r0, temp_r1);
-    M2C_FIELD(temp_r4, s32 *, 4) = 0;
+    temp_r4->unk_04 = 0;
 }

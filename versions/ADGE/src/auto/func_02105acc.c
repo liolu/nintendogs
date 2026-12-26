@@ -7,22 +7,22 @@ typedef struct Node {
     u8 flag;
     u8 mid[0x21];
     u8 b23;
-    u8 pad24[0xc];
+    u8 unk_24[0xc];
     s32 f30;
 } Node;
 
 typedef struct Gp {
     s32 f0;
     s32 f4;
-    u8 pad8[8];
+    u8 unk_08[8];
     u16 f10;
     s8 f12;
-    u8 pad13;
+    u8 unk_13;
     s32 f14;
     s32 f18;
-    u8 pad1c[0x34];
+    u8 unk_1c[0x34];
     Node *tab[3][8][5];
-    u8 pad230[0x24];
+    u8 unk_230[0x24];
     s32 lcg;
 } Gp;
 
@@ -100,7 +100,7 @@ void func_02105acc(s32 param_1) {
                     iVar11  = data_021317e4[outer];
                     iVar10  = iVar11 >> 1;
                     p->f30  = cnt * (iVar11 +
-                                    ((u32) ((((s64) (s32) ((s16) (u16) (st & 0xfff)) * (s64) (s32) (iVar10)) + 0x800) >> 12)) +
+                                    ((u32) ((((s64) (s32) ((s16) (u16) (st & 0xfff)) * (s64) (s32) iVar10) + 0x800) >> 12)) +
                                     iVar10);
                     p->b23  = (u8) v4;
                 }

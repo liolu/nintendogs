@@ -1,6 +1,21 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+typedef struct {
+    s16 unk_00;
+    u8 unk_02[0x2];
+    void *unk_04;
+    u8 unk_08[0xc];
+    s32 unk_14;
+} Unk1;
+
+typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+    u8 unk_04[0xa];
+    u16 unk_0e;
+} Obj;
+
 M2C_UNK func_02003498();                            /* extern */
 M2C_UNK func_02006894();                            /* extern */
 M2C_UNK func_020075a4();                            /* extern */
@@ -48,13 +63,13 @@ void func_0210f4f8(void) {
     s32 var_r0_2;
     u16 temp_r0;
 
-    if (!(M2C_FIELD(data_0215a04c, u16 *, 0) & 0x8000)) {
+    if (!(((Obj *) data_0215a04c)->unk_00 & 0x8000)) {
         func_020c6678();
     }
     func_020fad7c();
     func_020d2c10();
     func_020a5ec8();
-    if (M2C_FIELD(data_0215a044, s32 *, 0x14) != 0) {
+    if (((Unk1 *) data_0215a044)->unk_14 != 0) {
         func_ov006_02163408();
         func_ov006_021627a8();
     }
@@ -100,7 +115,7 @@ void func_0210f4f8(void) {
     func_0211aed4();
     func_020cbd60();
     func_020c7740();
-    temp_r0 = M2C_FIELD(data_0215a04c, u16 *, 0);
+    temp_r0 = ((Obj *) data_0215a04c)->unk_00;
     switch (temp_r0) {
         default:
             break;
@@ -111,7 +126,7 @@ void func_0210f4f8(void) {
             func_020d08c8();
             break;
         case 7:
-            if (M2C_FIELD(M2C_FIELD(data_0215a044, void **, 4), s32 *, 0x18) != 0xC) {
+            if (M2C_FIELD(((Unk1 *) data_0215a044)->unk_04, s32 *, 0x18) != 0xC) {
                 func_020d1bc4(0, 0U, 0);
                 func_020d08e8();
                 func_020d0c6c(0, 0U, 0, 1);
@@ -121,11 +136,11 @@ void func_0210f4f8(void) {
         case 1:
         case 3:
         case 4:
-            if (M2C_FIELD(data_0215a044, s16 *, 0) != 0) {
+            if (((Unk1 *) data_0215a044)->unk_00 != 0) {
                 func_020d1bc4(0, 0U, 0);
-                func_020d1bc4(1, M2C_FIELD(data_0215a04c, u16 *, 0xE), 0);
+                func_020d1bc4(1, ((Obj *) data_0215a04c)->unk_0e, 0);
                 func_020d08e8();
-                func_020d0c6c(1, M2C_FIELD(data_0215a04c, u16 *, 0xE), 0, 1);
+                func_020d0c6c(1, ((Obj *) data_0215a04c)->unk_0e, 0, 1);
                 func_020d0c6c(0, 0U, 0, 1);
                 func_020d08c8();
             }
@@ -140,7 +155,7 @@ void func_0210f4f8(void) {
     func_02006894();
     func_02003498();
     data_0215a044 = NULL;
-    if (M2C_FIELD(data_0215a04c, u16 *, 2) == 0xFFFF) {
+    if (((Obj *) data_0215a04c)->unk_02 == 0xFFFF) {
         return;
     }
     func_020d2aa8();

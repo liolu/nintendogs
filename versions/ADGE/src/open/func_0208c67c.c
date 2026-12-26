@@ -1,14 +1,19 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x40];
+    s32 unk_40;
+} Obj;
 extern M2C_UNK data_02154350;
 void func_02070d1c(s32, s32, s32);
 void func_02070d4c(s32, s32, s32);
 
 void func_0208c67c(s32 arg0) {
-    u8 *p = (u8 *) &data_02154350;
+    Obj *p = (Obj *) ((u8 *) &data_02154350);
     s32 a;
     s32 b;
 
-    if (M2C_FIELD(p, s32 *, 0x40) == 0) {
+    if (p->unk_40 == 0) {
         return;
     }
     if (arg0 >= 0) {
@@ -24,6 +29,6 @@ void func_0208c67c(s32 arg0) {
     if (b > 0xFF) {
         b = 0xFF;
     }
-    func_02070d1c((s32) p, 0xFFFF, a);
-    func_02070d4c((s32) p, 0xFFFF, b);
+    func_02070d1c((s32) (u8 *) p, 0xFFFF, a);
+    func_02070d4c((s32) (u8 *) p, 0xFFFF, b);
 }

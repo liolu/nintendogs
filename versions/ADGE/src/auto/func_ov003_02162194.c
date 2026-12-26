@@ -3,6 +3,30 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x2];
+    s16 unk_94;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x152];
+    u16 unk_152;
+    u8 unk_154[0x2];
+    u16 unk_156;
+    u8 unk_158[0x30c];
+    u32 unk_464;
+    u8 unk_468[0x1c];
+    u32 unk_484;
+    u8 unk_488[0x8];
+    u32 unk_490;
+    u32 unk_494;
+    u32 unk_498;
+    u8 unk_49c[0x4ac];
+    u32 unk_948;
+} Obj;
+
+typedef struct {
     u32 w[3];
 } T3;
 
@@ -19,40 +43,40 @@ void func_ov003_02162194(u8 *param_1)
     T3 loc;
     u32 a14[3];
     s32 bVar1;
-    u8 *iVar2;
+    Unk1 *iVar2;
     u32 t;
 
-    *(u16 *)(param_1 + 0x152) = 0x159;
-    *(u16 *)(param_1 + 0x156) = 1;
+    ((Obj *) param_1)->unk_152 = 0x159;
+    ((Obj *) param_1)->unk_156 = 1;
     param_1[147] = 7;
     param_1[158] = 1;
     func_02025d80(param_1);
     func_02025480(param_1);
-    t = *(u32 *)(param_1 + 0x948);
-    *(u32 *)(param_1 + 0x948) = t | 4;
+    t = ((Obj *) param_1)->unk_948;
+    ((Obj *) param_1)->unk_948 = t | 4;
     *(T3 *)(param_1 + 0x390) = *(T3 *)(param_1 + 0x2e8);
-    *(u32 *)(param_1 + 0x490) = 0;
-    *(u32 *)(param_1 + 0x494) = 0;
-    *(u32 *)(param_1 + 0x498) = 0;
-    *(u32 *)(param_1 + 0x464) = *(u32 *)(param_1 + 0x484);
-    iVar2 = func_020361ac(param_1);
-    if (iVar2 == 0) {
+    ((Obj *) param_1)->unk_490 = 0;
+    ((Obj *) param_1)->unk_494 = 0;
+    ((Obj *) param_1)->unk_498 = 0;
+    ((Obj *) param_1)->unk_464 = ((Obj *) param_1)->unk_484;
+    iVar2 = (Unk1 *) func_020361ac(param_1);
+    if ((u8 *) iVar2 == 0) {
         return;
     }
-    if (*(s16 *)(iVar2 + 0x90) == 0) {
+    if (iVar2->unk_90 == 0) {
         goto yes;
     }
-    if (*(s16 *)(iVar2 + 0x90) != 2) {
+    if (iVar2->unk_90 != 2) {
         goto second;
     }
 yes:
     bVar1 = 1;
     goto done;
 second:
-    if (*(s16 *)(iVar2 + 0x94) != 53) {
+    if (iVar2->unk_94 != 53) {
         goto zero;
     }
-    if (func_020abb3c(iVar2) == 0) {
+    if (func_020abb3c((u8 *) iVar2) == 0) {
         bVar1 = 1;
         goto done;
     }
@@ -64,5 +88,5 @@ done:
     }
     loc = *(T3 *)(data_0215a064 + 0x9c);
     func_0206823c(&loc, (T3 *)(param_1 + 0x2e8), a14);
-    *(u32 *)(param_1 + 0x464) = func_02068038(a14);
+    ((Obj *) param_1)->unk_464 = func_02068038(a14);
 }

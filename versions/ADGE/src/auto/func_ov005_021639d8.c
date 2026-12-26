@@ -1,27 +1,35 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x9c];
+    s16 unk_9c;
+    u8 unk_9e[0x22];
+    s32 unk_c0;
+} Obj;
 
 typedef struct V3 {
     s32 x, y, z;
 } V3;
 typedef struct Pp {
-    u8 pad0[0x18];
+    u8 unk_00[0x18];
     s32 **f18;
     u32 f1c;
     V3 f20;
 } Pp;
 typedef struct Qq {
     s16 f0;
-    u8 pad2[2];
+    u8 unk_02[2];
     Pp *f4;
     s32 f8;
 } Qq;
 typedef struct G {
-    u8 pad0[0x1c];
+    u8 unk_00[0x1c];
     u8 *f1c;
-    u8 pad20[0x64];
+    u8 unk_20[0x64];
     u16 f84;
-    u8 pad86[0x0e];
+    u8 unk_86[0x0e];
     s32 f94;
     s32 f98;
     V3 f9c;
@@ -40,7 +48,6 @@ extern void func_021145d8(s32, void *, V3 *, V3 *);
 extern void func_ov005_021627bc(void);
 extern s32 func_ov005_02162878(V3 *, V3 *);
 extern G *data_0215a064;
-extern s16 data_ov005_02165f10;
 extern s32 data_ov005_02165f14;
 extern s32 data_ov005_02165f1c;
 extern V3 data_ov005_02165f2c;
@@ -58,7 +65,7 @@ void func_ov005_021639d8(u8 *arg0) {
     V3 sp48;
 
     q = *(Qq **) (arg0 + 0x214);
-    func_02044980(*(s16 *) (arg0 + 0x9C));
+    func_02044980(((Obj *) arg0)->unk_9c);
     x     = func_01ffdb08(q->f0);
     spC.x = 0;
     spC.y = 0;
@@ -68,9 +75,9 @@ void func_ov005_021639d8(u8 *arg0) {
     func_01ff832c((s32) (((s64) data_ov005_02165f1c * x + 0x800) >> 12), &spC, &sp18, &sp0);
     func_021145d8(func_02044980(0), arg0 + 0xBC, &sp0, &spC);
     x = func_02028120(func_01ffdb08((*(Qq **) (arg0 + 0x214))->f0));
-    if (*(s32 *) (arg0 + 0xC0) < (s32) (((s64) data_ov005_02165f14 * x + 0x800) >> 12)) {
+    if (((Obj *) arg0)->unk_c0 < (s32) (((s64) data_ov005_02165f14 * x + 0x800) >> 12)) {
         x                      = func_02028120(func_01ffdb08((*(Qq **) (arg0 + 0x214))->f0));
-        *(s32 *) (arg0 + 0xC0) = (s32) (((s64) data_ov005_02165f14 * x + 0x800) >> 12);
+        ((Obj *) arg0)->unk_c0 = (s32) (((s64) data_ov005_02165f14 * x + 0x800) >> 12);
     }
     if (data_0215a064->f84 & 2) {
         func_0208b9c8(arg0 + 0x190, 5);

@@ -1,15 +1,24 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_loop_invariants off" -pragma "opt_common_subs off" */
 /* func_02044478 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u8 data_02135464[];
-extern u8 data_02134fc4[];
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2c];
+    u16 unk_2c;
+} Obj;
+
 
 
 
 void func_02044158(u32 *param_1, s32 param_2, s32 param_3, u16 *param_4, u8 *param_5)
 {
-    u8 *pb;
+    Unk1 *pb;
     s16 idx;
     s16 mx;
     s16 i;
@@ -17,12 +26,12 @@ void func_02044158(u32 *param_1, s32 param_2, s32 param_3, u16 *param_4, u8 *par
     s32 j;
     s32 k;
     u8 *base;
-    u8 *ent;
+    Obj *ent;
     u32 uVar8;
     u16 uVar2;
     s16 v;
 
-    pb = param_5;
+    pb = (Unk1 *) param_5;
     idx = 0;
     mx = idx;
     i = idx;
@@ -34,8 +43,8 @@ void func_02044158(u32 *param_1, s32 param_2, s32 param_3, u16 *param_4, u8 *par
     base = data_02135464 + param_3 * 440 + param_2 * 2;
     j = z;
     do {
-        ent = base + j * 88;
-        uVar2 = *(u16 *)(ent + 0x2c);
+        ent = (Obj *) (base + j * 88);
+        uVar2 = ent->unk_2c;
         uVar8 = *param_1 * 0x10dcd + 1;
         *param_1 = uVar8;
         param_4[j] = (u16)(*(u16 *)(base + j * 88) + (u16)(((u32)uVar2 * (u16)uVar8) >> 16));
@@ -57,26 +66,26 @@ void func_02044158(u32 *param_1, s32 param_2, s32 param_3, u16 *param_4, u8 *par
     } while (k < 9);
     switch (idx) {
     case 0:
-        *(u8 *)(pb + 1) = (u8)(1);
-        { *(u8 *)(pb) = (u8)(0); return; }
+        pb->unk_01 = (u8) 1;
+        { *(u8 *) (u8 *) pb = (u8) 0; return; }
     case 1: {
         u32 zz = 0;
-        *(u8 *)(pb + 1) = (u8)(zz);
-        { *(u8 *)(pb) = (u8)(zz); return; }
+        pb->unk_01 = (u8) zz;
+        { *(u8 *) (u8 *) pb = (u8) zz; return; }
     }
     case 2:
-        *(u8 *)(pb + 1) = (u8)(23);
-        { *(u8 *)(pb) = (u8)(0); return; }
+        pb->unk_01 = (u8) 23;
+        { *(u8 *) (u8 *) pb = (u8) 0; return; }
     case 3:
-        *(u8 *)(pb + 1) = (u8)(22);
-        { *(u8 *)(pb) = (u8)(0); return; }
+        pb->unk_01 = (u8) 22;
+        { *(u8 *) (u8 *) pb = (u8) 0; return; }
     case 4:
-        *(u8 *)(pb + 1) = (u8)(21);
-        { *(u8 *)(pb) = (u8)(0); return; }
+        pb->unk_01 = (u8) 21;
+        { *(u8 *) (u8 *) pb = (u8) 0; return; }
     default: {
         u32 zz = 0;
-        *(u8 *)(pb + 1) = (u8)(zz);
-        { *(u8 *)(pb) = (u8)(zz); return; }
+        pb->unk_01 = (u8) zz;
+        { *(u8 *) (u8 *) pb = (u8) zz; return; }
     }
     }
 }

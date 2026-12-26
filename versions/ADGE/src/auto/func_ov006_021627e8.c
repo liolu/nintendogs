@@ -1,6 +1,12 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 /* func_ov006_02164748 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x20];
+    u8 *unk_20;
+} Obj;
 
 typedef struct {
     s16 a;
@@ -11,9 +17,6 @@ typedef struct {
 } T5;
 
 extern u8 *data_ov006_02164260;
-extern s32 data_ov006_02163ff0;
-extern u32 data_ov006_0216400c[];
-extern s32 data_ov006_02163ff8[];
 extern u8 *data_0214da7c;
 extern u8 *func_020038a8(u8 *a, s32 b);
 extern void func_020c9f18(u8 *a);
@@ -55,7 +58,7 @@ u8 *func_ov006_021627e8(u8 *param_1) {
         } while (iVar5 < 15);
         iVar6 = 0;
         iVar7 = local_3c[iVar9];
-        if (0 < ((Ent *) *(u8 **) (data_0214da7c + 0x20))[iVar7].cnt) {
+        if (0 < ((Ent *) ((Obj *) data_0214da7c)->unk_20)[iVar7].cnt) {
             do {
                 k48                                             = 0x30;
                 *(u32 *) (iVar8 + *pg + (u32) iVar6 * 4 + 0x2c) = (u32) func_020038a8(param_1, k48);
@@ -78,7 +81,7 @@ u8 *func_ov006_021627e8(u8 *param_1) {
                         break;
                 }
                 iVar6 = (s16) (iVar6 + 1);
-            } while (iVar6 < ((Ent *) *(u8 **) (data_0214da7c + 0x20))[iVar7].cnt);
+            } while (iVar6 < ((Ent *) ((Obj *) data_0214da7c)->unk_20)[iVar7].cnt);
         }
         iVar9 = (s16) (iVar9 + 1);
         iVar8 += 60;

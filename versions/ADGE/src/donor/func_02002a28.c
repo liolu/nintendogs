@@ -7,7 +7,7 @@ typedef int BOOL;
 typedef void (*PMCallback)(u32 result, void *arg);
 typedef struct {
     u16 flag;
-    u16 padding;
+    u16 unk_02;
     u16 *buffer;
 } PMData16;
 extern void func_02002694(u32 data);

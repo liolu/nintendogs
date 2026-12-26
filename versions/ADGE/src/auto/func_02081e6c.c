@@ -30,27 +30,27 @@ typedef struct {
 } ResHeader;
 
 typedef struct {
-    u8 pad[8];
+    u8 unk_00[8];
     u16 loop : 1;
     u16 rest : 15;
 } ScaleAnim;
 
 typedef struct {
-    u8 pad[8];
+    u8 unk_00[8];
     u16 randomStart : 1;
     u16 loop : 1;
     u16 rest : 14;
 } ColorAnim;
 
 typedef struct {
-    u8 pad[2];
+    u8 unk_00[2];
     u16 rest : 8;
     u16 loop : 1;
     u16 rest2 : 7;
 } AlphaAnim;
 
 typedef struct {
-    u8 pad[8];
+    u8 unk_00[8];
     u32 rest : 16;
     u32 randomPattern : 1;
     u32 loop : 1;
@@ -113,7 +113,7 @@ typedef struct {
 } List;
 
 typedef struct {
-    u8 pad00[8];
+    u8 unk_00[8];
     List particles;
     u8 pad0c[4];
     List childParticles;
@@ -134,7 +134,7 @@ typedef struct {
 } Emitter;
 
 typedef struct {
-    u8 pad00[0x14];
+    u8 unk_00[0x14];
     List inactive;
     u8 pad18[0x14];
     u32 minPolyID : 6;
@@ -150,7 +150,6 @@ typedef struct {
     s32 loop;
 } AnimFunc;
 
-extern u64 _s32_div_f(u32 a, u32 b);
 extern void func_02084164(Emitter *e, List *l);
 extern void func_02083e9c(Particle *p, Emitter *e, List *l);
 extern Particle *func_02085a98(List *l, Particle *p);

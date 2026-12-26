@@ -56,7 +56,7 @@ u32 func_0207d42c(UnkExpHeap *heap, int alignment) {
     offsetMin = 0xffffffff;
     for (block = heap->unk_24.unk_00.unk_00; block != 0; block = block->unk_0c) {
         void *mem         = GetMemPtrForMBlock(block);
-        void *baseAddress = (void *) ((((alignment) -1) + (u32) (mem)) & ~((alignment) -1));
+        void *baseAddress = (void *) ((((alignment) -1) + (u32) mem) & ~((alignment) -1));
         void *memEnd      = (void *) (block->unk_04 + (u32) mem);
 
         if ((u32) baseAddress < (u32) memEnd) {

@@ -1,4 +1,32 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+    u16 unk_04;
+} Unk4;
+
+typedef struct {
+    s32 unk_00;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s32 unk_88;
+    u8 unk_8c[0x8];
+    s32 unk_94;
+} Unk2;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+} Obj;
 
 typedef struct {
     s32 w[4];
@@ -6,17 +34,6 @@ typedef struct {
 
 extern void *data_02159e70;
 extern void *data_02159e30;
-extern u8 data_0213e528[];
-extern u8 data_0213e538[];
-extern u8 data_0213e548[];
-extern u8 data_0213e558[];
-extern u8 data_0213e574[];
-extern u8 data_0213e5d8[];
-extern u8 data_0213e58c[];
-extern u8 data_0213e5a4[];
-extern u8 data_0213e5bc[];
-extern u8 data_0213e4dc[];
-extern u8 data_0213e4e4[];
 
 void func_020e7f9c(s32);
 s32 func_020e7ec4(s32, void *);
@@ -46,9 +63,9 @@ extern void func_020a4680(void);
 extern void func_020a4704(void);
 
 #pragma opt_strength_reduction off
-void func_020a42e4(s8 *arg0) {
+void func_020a42e4(Unk2 *arg0) {
     s32 h0;
-    s8 *r4;
+    Unk1 *r4;
     s32 h1;
     s32 h2;
     s32 h3;
@@ -57,11 +74,11 @@ void func_020a42e4(s8 *arg0) {
     s32 v;
     s32 i;
     s32 j;
-    s8 *cnt;
+    Unk3 *cnt;
     u16 a[3];
     Q4 b;
 
-    r4 = arg0 + 0x1D10;
+    r4 = (Unk1 *) ((s8 *) arg0 + 0x1D10);
     func_020e7f9c(0x42);
     h0 = func_020e7ec4(0x42, data_0213e528);
     h1 = func_020e7ec4(0x42, data_0213e538);
@@ -85,39 +102,39 @@ void func_020a42e4(s8 *arg0) {
     func_020db55c();
     func_020db0fc(0, h3, h1, 0x15, 0);
     func_020daae8(0, 0x15);
-    func_020da6c4(0, h2, 0x15, 0, M2C_FIELD(data_02159e30, s32 *, 0xc), 0xf6e, 0, (s32) func_020a4704);
+    func_020da6c4(0, h2, 0x15, 0, ((Obj *) data_02159e30)->unk_0c, 0xf6e, 0, (s32) func_020a4704);
     for (i = 0; i < 6; i++) {
         func_020db0fc(0, h3, h1, i + 0x16, 0);
     }
-    handle = func_01ffdb08((s16) M2C_FIELD(r4, s32 *, 0));
+    handle = func_01ffdb08((s16) r4->unk_00);
     for (i = 0; i < 0xf; i++) {
-        M2C_FIELD(arg0 + i * 2, s16 *, 0x68) = -1;
+        M2C_FIELD((s8 *) arg0 + i * 2, s16 *, 0x68) = -1;
     }
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
-    cnt                          = arg0 + 0x88;
+    arg0->unk_88 = 0;
+    cnt                          = (Unk3 *) ((s8 *) arg0 + 0x88);
     for (j = 0; j < 0x14; j++) {
         if (func_02023778(handle, (s16) j) == 2) {
             if (*(u16 *) func_02024104(handle, (s16) j) != 1) {
-                M2C_FIELD(arg0 + M2C_FIELD(arg0, s32 *, 0x88) * 2, u16 *, 0x68) = j;
-                M2C_FIELD(cnt, s32 *, 0)++;
+                M2C_FIELD((s8 *) arg0 + arg0->unk_88 * 2, u16 *, 0x68) = j;
+                cnt->unk_00++;
             }
         }
     }
-    M2C_FIELD(r4, s32 *, 4) = 0;
-    a[0]                    = M2C_FIELD(data_0213e4dc, u16 *, 0);
-    a[1]                    = M2C_FIELD(data_0213e4dc, u16 *, 2);
-    a[2]                    = M2C_FIELD(data_0213e4dc, u16 *, 4);
+    r4->unk_04 = 0;
+    a[0]                    = ((Unk4 *) data_0213e4dc)->unk_00;
+    a[1]                    = ((Unk4 *) data_0213e4dc)->unk_02;
+    a[2]                    = ((Unk4 *) data_0213e4dc)->unk_04;
     b                       = *(Q4 *) data_0213e4e4;
-    func_0209ff1c((s32) arg0, (s32) func_020a4680, &b, a, 3, 6, 0x28, M2C_FIELD(arg0, s32 *, 0x88), M2C_FIELD(r4, s32 *, 4));
-    if (func_020449c4((s16) M2C_FIELD(r4, s32 *, 0)) != 0) {
+    func_0209ff1c((s32) (s8 *) arg0, (s32) func_020a4680, &b, a, 3, 6, 0x28, arg0->unk_88, r4->unk_04);
+    if (func_020449c4((s16) r4->unk_00) != 0) {
         for (i = 0; i < 6; i++) {
             func_020eb9fc(2, (u16) (i + 9), 0);
         }
-        M2C_FIELD(arg0, s32 *, 0x94) = 6;
+        arg0->unk_94 = 6;
         v                            = 1;
     } else {
         v                            = 0;
-        M2C_FIELD(arg0, s32 *, 0x94) = 0;
+        arg0->unk_94 = 0;
     }
     func_020d2c64(2, 0xf6f, v, (void *) func_020a4704, 1);
     func_020e23fc(0);

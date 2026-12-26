@@ -1,6 +1,20 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x8b];
+    s8 unk_8b;
+    u8 unk_8c[0x5e];
+    u16 unk_ea;
+    u8 unk_ec[0x18];
+    u16 unk_104;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x96];
+    s16 unk_96;
+} Obj;
 extern u16 *data_0215a04c;
-s32 func_0203560c(s32 arg0, s32 arg1) {
+s32 func_0203560c(Unk1 *arg0, Obj *arg1) {
     u16 mode;
     s32 t;
 
@@ -9,10 +23,10 @@ s32 func_0203560c(s32 arg0, s32 arg1) {
         return 0;
     }
 
-    if (arg1 == 0) {
+    if ((s32) arg1 == 0) {
         goto Lzero;
     }
-    switch (M2C_FIELD(arg1, s16 *, 0x96)) {
+    switch (arg1->unk_96) {
         case 0:
         case 1:
         case 2:
@@ -28,17 +42,17 @@ s32 func_0203560c(s32 arg0, s32 arg1) {
         return 0;
     }
 
-    if (M2C_FIELD(arg0, u16 *, 0x104) != 0) {
-        M2C_FIELD(arg0, u16 *, 0xEA) = 0x263;
+    if (arg0->unk_104 != 0) {
+        arg0->unk_ea = 0x263;
         return 1;
     }
 
-    if (M2C_FIELD(arg0, s8 *, 0x8B) == 5) {
-        M2C_FIELD(arg0, u16 *, 0xEA) = 0x261;
+    if (arg0->unk_8b == 5) {
+        arg0->unk_ea = 0x261;
         return 1;
     }
-    if (M2C_FIELD(arg0, s8 *, 0x8B) == 4) {
-        M2C_FIELD(arg0, u16 *, 0xEA) = 0x262;
+    if (arg0->unk_8b == 4) {
+        arg0->unk_ea = 0x262;
         return 1;
     }
     return 0;

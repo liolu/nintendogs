@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_ov006_02164aec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     s16 a;
@@ -10,7 +11,7 @@ typedef struct {
 typedef struct {
     u8 count;
     u8 xa[20][2];
-    u8 gap29;
+    u8 unk_29;
     u16 ya[20];
     u8 z[20];
     s8 w[20][2];
@@ -22,7 +23,7 @@ typedef struct {
 } State;
 
 typedef struct {
-    u8 pad0[0x20];
+    u8 unk_00[0x20];
     s32 id[2];
     s32 f28;
     s32 f2c;
@@ -32,35 +33,34 @@ typedef struct {
 } Obj;
 
 typedef struct {
-    u8 pad0[4];
+    u8 unk_00[4];
     u16 f4;
-    u8 pad6[2];
+    u8 unk_06[2];
     s32 f8;
     s32 fc;
     s32 f10;
-    u8 pad14[0x10];
+    u8 unk_14[0x10];
     s32 f24;
 } Obj2;
 
 typedef struct {
-    u8 pad0[0x26];
+    u8 unk_00[0x26];
     s16 n;
 } Info;
 
 typedef struct {
-    u8 pad0[0x20];
+    u8 unk_00[0x20];
     Info *info;
 } Sys;
 
 typedef struct {
-    u8 pad0[0xc];
+    u8 unk_00[0xc];
     s32 scale;
 } Scr;
 
 extern Sys *data_0214da7c;
 extern State *data_ov006_02164264;
 extern Scr *data_0215a048;
-extern u8 data_ov006_02163d5c[][8];
 
 extern void *func_0200c488(s32 a, s16 b);
 extern u8 func_ov006_02162a88(s32 a);

@@ -2,13 +2,26 @@
 /* func_020292c4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-void func_02029008(u8 *param_1, u16 param_2, u8 param_3)
+typedef struct {
+    u8 unk_00[0xa5];
+    u8 unk_a5;
+    u8 unk_a6[0x2];
+    u8 unk_a8;
+    u8 unk_a9[0x41];
+    s16 unk_ea;
+    u8 unk_ec[0x4];
+    s16 unk_f0;
+    u8 unk_f2[0x20];
+    u16 unk_112;
+} Obj;
+
+void func_02029008(Obj *param_1, u16 param_2, u8 param_3)
 {
     s32 s;
     s32 i;
     s32 b;
 
-    s = *(s16 *)(param_1 + 0xf0);
+    s = param_1->unk_f0;
     if (s < 4) goto L20;
     if (s <= 8) {
         b = 1;
@@ -19,7 +32,7 @@ L20:
         b = 1;
         goto L60;
     }
-    i = *(s16 *)(param_1 + 0xea);
+    i = param_1->unk_ea;
     if (i < 15) goto L44;
     if (i <= 75) {
         b = 1;
@@ -38,7 +51,7 @@ L60:
         b = 0;
         goto Lc0;
     }
-    i = *(s16 *)(param_1 + 0xea);
+    i = param_1->unk_ea;
     if (i < 0x478) goto L8c;
     if (i <= 0x47e) {
         b = 0;
@@ -62,8 +75,8 @@ La8:
     }
 Lc0:
     if (b == 0) return;
-    *(u8 *)(param_1 + 168) = 1;
-    *(u16 *)(param_1 + 256 + 18) = 0;
-    *(s16 *)(param_1 + 240) = param_2;
-    *(u8 *)(param_1 + 165) = param_3;
+    param_1->unk_a8 = 1;
+    param_1->unk_112 = 0;
+    param_1->unk_f0 = param_2;
+    param_1->unk_a5 = param_3;
 }

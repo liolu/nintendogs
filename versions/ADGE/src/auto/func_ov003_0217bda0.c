@@ -2,6 +2,21 @@
 /* func_ov003_0217dd00 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x8b];
+    s8 unk_8b;
+    u8 unk_8c;
+    s8 unk_8d;
+    u8 unk_8e[0x62];
+    s16 unk_f0;
+    u8 unk_f2[0xa];
+    u16 unk_fc;
+    u8 unk_fe[0x6];
+    u16 unk_104;
+    u8 unk_106[0x8e2];
+    u8 *unk_9e8;
+} Obj;
+
 extern u8 data_0215a064[];
 extern u8 data_0214da84[];
 extern s8 data_0213aa2d[];
@@ -34,7 +49,7 @@ void func_ov003_0217bda0(u8 *param_1, s32 param_2, s32 param_3)
     u16 t;
 
     r4 = func_020350fc(param_1);
-    switch (*(s16 *)(param_1 + 0xf0)) {
+    switch (((Obj *) param_1)->unk_f0) {
     case -3:
     case -2:
     case -1:
@@ -53,10 +68,10 @@ void func_ov003_0217bda0(u8 *param_1, s32 param_2, s32 param_3)
 c4c:
     func_02029144(param_1);
 c54:
-    if (*(s8 *)(param_1 + 0x8b) == 2) {
+    if (((Obj *) param_1)->unk_8b == 2) {
         goto c9c;
     }
-    switch (*(s8 *)(param_1 + 0x8d)) {
+    switch (((Obj *) param_1)->unk_8d) {
     case 0:
     case 1:
     case 5:
@@ -75,10 +90,10 @@ c9c:
     r8 = 50;
     goto cend;
 ca4:
-    if (*(s8 *)(param_1 + 0x8b) == 2) {
+    if (((Obj *) param_1)->unk_8b == 2) {
         goto cfc;
     }
-    switch (*(s8 *)(param_1 + 0x8d)) {
+    switch (((Obj *) param_1)->unk_8d) {
     case 0:
     case 3:
         goto cec;
@@ -113,7 +128,7 @@ cend:
     func_02014b14(param_1, param_2);
     func_ov003_0218414c(param_1);
 
-    switch (*(s8 *)(param_1 + 0x8b)) {
+    switch (((Obj *) param_1)->unk_8b) {
     case 0:
         goto l0;
     case 1:
@@ -152,13 +167,13 @@ done:
     if (r4 != 0) {
         func_0203e5ac(param_1, 2, 1);
     }
-    if (*(s16 *)(param_1 + 0xf0) == 4) {
-        u16 k = *(u16 *)*(u8 **)(param_1 + 0x9e8);
+    if (((Obj *) param_1)->unk_f0 == 4) {
+        u16 k = *(u16 *)((Obj *) param_1)->unk_9e8;
         func_0203e5ac(param_1, 3, (s16)(data_0213aa2d[100 * k] + 8));
         func_0203e5ac(param_1, 2, 0);
     }
-    if (*(u16 *)(param_1 + 0x104) != 0) {
-        if (*(s16 *)(param_1 + 0xf0) == 1 || func_02022e04(param_1, 1) != 0) {
+    if (((Obj *) param_1)->unk_104 != 0) {
+        if (((Obj *) param_1)->unk_f0 == 1 || func_02022e04(param_1, 1) != 0) {
             pc = *(u32 **)data_0214da84;
             v = *pc * 0x10dcd + 1;
             *pc = v;
@@ -178,7 +193,7 @@ done:
     if (func_0200f8d0(param_1) != 0) {
         return;
     }
-    t = *(u16 *)(param_1 + 252);
+    t = ((Obj *) param_1)->unk_fc;
     if (t < r8) {
         if (t <= r8 - 20) {
             return;

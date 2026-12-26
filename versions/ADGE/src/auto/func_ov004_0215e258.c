@@ -1,9 +1,10 @@
 /* compiler: 1.2/base */
 /* func_ov004_021601b8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
-    u8 pad0[0x11ba];
+    u8 unk_00[0x11ba];
     u16 table[8][18];
     u8 pad1[0x36c4 - 0x11ba - 8 * 36];
     u8 *pos;
@@ -15,8 +16,6 @@ typedef struct {
 
 extern Game *data_ov004_0216e3c0;
 extern const Dirs data_ov004_0216dfec;
-extern u8 data_ov004_0216ddd4[];
-extern u8 data_ov004_0216ddd6[];
 extern void *func_0206a1a0(void);
 
 static inline u32 ScrOffset(u8 x, u8 y) {
@@ -47,12 +46,9 @@ s32 func_ov004_0215e258(void) {
     BOOL hit;
     s32 n;
     s32 m;
-    s32 k;
     long i;
     u16 tile;
-    u16 t2;
     u8 *p;
-    u8 *c;
     open = data_ov004_0216dfec;
     for (i = 0; i < 8; i++) {
         found[i] = 0;

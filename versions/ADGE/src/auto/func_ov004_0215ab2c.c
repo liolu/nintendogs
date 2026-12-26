@@ -2,6 +2,16 @@
 /* func_ov004_0215ca8c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x36c4];
+    u8 *unk_36c4;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Obj;
+
 extern u8 *data_0215a078;
 extern u8 *data_ov004_0216e3c0;
 extern s32 func_01ffdb08(s32 a);
@@ -12,10 +22,10 @@ static inline u8 SwapAt(u32 v, u8 *base, s32 idx, s32 off)
 {
     u8 old;
     u8 *q = base + idx;
-    vu8 *r;
+    u8 *r;
     q = q + 0x2000;
-    r = (vu8 *)(q + off);
-    *(u8 *)(r) = (u8)(v);
+    r = (u8 *)(q + off);
+    *(u8 *) r = (u8) v;
     return old;
 }
 
@@ -23,13 +33,12 @@ void func_ov004_0215ab2c(void)
 {
     u8 *pp;
     u8 *sa;
-    u8 *sb;
     s32 iVar9;
     s32 iVar7;
     s32 iVar3;
     s32 iVar8;
 
-    iVar3 = func_01ffdb08(*(s16 *)(data_0215a078 + 2));
+    iVar3 = func_01ffdb08(((Obj *) data_0215a078)->unk_02);
     iVar9 = 0;
     do {
         u32 uVar6;
@@ -38,7 +47,7 @@ void func_ov004_0215ab2c(void)
         s32 res;
         s32 h;
 
-        sa = *(u8 **)(data_ov004_0216e3c0 + 0x36c4);
+        sa = ((Unk1 *) data_ov004_0216e3c0)->unk_36c4;
         SwapAt(0, sa, iVar9, 709);
         iVar8 = -1;
         pp = func_020280d4(iVar3, (s16)iVar9);

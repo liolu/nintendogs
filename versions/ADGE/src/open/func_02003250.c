@@ -1,11 +1,7 @@
 #include "m2c.h"
+#include "globals.h"
 
-extern u16 data_02124d14[];
 extern u16 data_0214d5fc;
-extern u8 data_02134f2c[];
-extern u8 data_02134f38[];
-extern u8 data_02134f44[];
-extern u8 data_02134f50[];
 
 void func_02006350(void);
 void func_0207eb80(s32, s32);

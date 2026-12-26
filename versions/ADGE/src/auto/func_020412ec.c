@@ -15,10 +15,10 @@ typedef struct {
 } Item;
 
 typedef struct {
-    u8 pad00[0x18];
+    u8 unk_00[0x18];
     s16 p[46];
-    u8 pad74;
-    u8 pad74b;
+    u8 unk_74;
+    u8 unk_75;
     u8 pad76[0x88 - 0x76];
     s16 p88;
     u8 pad8a[0x90 - 0x8a];
@@ -26,7 +26,7 @@ typedef struct {
 } Stat;
 
 typedef struct {
-    u8 pad00[0x8e];
+    u8 unk_00[0x8e];
     s8 type;
     u8 pad8f[0xd2 - 0x8f];
     u8 dirty;
@@ -40,7 +40,7 @@ typedef struct {
 } Clock;
 
 typedef struct {
-    u8 pad00[0x2c];
+    u8 unk_00[0x2c];
     Clock clock;
 } Sys;
 

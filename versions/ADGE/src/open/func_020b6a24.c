@@ -1,4 +1,13 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x18];
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+    s32 unk_24;
+} Obj;
 
 typedef struct {
     s32 f0;
@@ -6,8 +15,6 @@ typedef struct {
     s32 f8;
 } Struct12;
 
-extern s32 data_0213eeb4;
-extern s32 data_0213eebc;
 
 s32 func_020b2c40(Struct12 *);
 void func_02068270(Struct12 *, Struct12 *, Struct12 *);
@@ -21,7 +28,7 @@ s32 func_02068038(Struct12 *);
 void func_01ff832c(s32, Struct12 *, Struct12 *, Struct12 *);
 M2C_UNK func_02067ca0(M2C_UNK, M2C_UNK);
 M2C_UNK func_02068654(M2C_UNK);
-void func_020b6a24(M2C_UNK arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3) {
+void func_020b6a24(Obj *arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3) {
     Struct12 dir;
     Struct12 xAxis;
     Struct12 yAxis;
@@ -106,15 +113,15 @@ void func_020b6a24(M2C_UNK arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3) {
         d = q2;
     }
     s                            = func_02068654(d);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) (((s64) s * 0x1680000 + 0x80000) >> 20);
+    arg0->unk_24 = (s32) (((s64) s * 0x1680000 + 0x80000) >> 20);
     if (count == 1 && arg3 == 0) {
-        M2C_FIELD(arg0, s32 *, 0x24) = data_0213eeb4;
-    } else if (M2C_FIELD(arg0, s32 *, 0x24) > data_0213eebc) {
-        M2C_FIELD(arg0, s32 *, 0x24) = data_0213eebc;
+        arg0->unk_24 = data_0213eeb4;
+    } else if (arg0->unk_24 > data_0213eebc) {
+        arg0->unk_24 = data_0213eebc;
     }
-    *(Struct12 *) arg0               = target;
-    *(Struct12 *) ((u32) arg0 + 0xC) = dir;
-    M2C_FIELD(arg0, s32 *, 0x18)     = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C)     = 0x1000;
-    M2C_FIELD(arg0, s32 *, 0x20)     = 0;
+    *(Struct12 *) (M2C_UNK) arg0               = target;
+    *(Struct12 *) ((u32) (M2C_UNK) arg0 + 0xC) = dir;
+    arg0->unk_18     = 0;
+    arg0->unk_1c     = 0x1000;
+    arg0->unk_20     = 0;
 }

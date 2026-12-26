@@ -13,7 +13,7 @@ typedef struct {
 } Screen;
 
 typedef struct {
-    u8 pad0[0xc1a];
+    u8 unk_00[0xc1a];
     u16 fill;
     u8 pad1[0x109a - 0xc1c];
     u16 keys[8];
@@ -24,7 +24,7 @@ typedef struct {
 } Game;
 
 typedef struct {
-    u8 pad[8];
+    u8 unk_00[8];
     u8 n;
 } Info;
 

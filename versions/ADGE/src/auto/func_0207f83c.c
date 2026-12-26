@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_0207f720 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct OSThread OSThread;
 struct OSThread {
@@ -28,7 +29,6 @@ typedef struct {
     OSThread *entry[16];
 } OSThreadInfo;
 
-extern u32 data_02153e70;
 extern OSThreadInfo data_02153e78;
 extern OSThread **data_02153e6c;
 extern OSThread data_02153f60;

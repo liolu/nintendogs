@@ -7,7 +7,7 @@ typedef struct {
 } Struct12;
 
 typedef struct {
-    u8 pad[0xFC];
+    u8 unk_00[0xFC];
     u32 flags;
 } StructE58;
 

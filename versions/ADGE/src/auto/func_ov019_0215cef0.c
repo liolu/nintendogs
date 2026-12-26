@@ -1,7 +1,7 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" */
 /* func_ov019_0215ee50 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-static inline u8 SwapByte(u32 v, vu8 *p) { u8 old; *(u8 *)(p) = (u8)(v); return old; }
+static inline u8 SwapByte(u32 v, u8 *p) { u8 old; *(u8 *) p = (u8) v; return old; }
 typedef struct { u8 f0; u8 f1; u8 pad2[0x1e]; u16 f20; u16 pad22; s32 f24; s32 f28; s32 f2c; } Unk;
 extern Unk *func_ov019_0215ad78(void *obj);
 

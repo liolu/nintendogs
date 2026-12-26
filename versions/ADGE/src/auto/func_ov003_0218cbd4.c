@@ -2,12 +2,22 @@
 /* func_ov003_0218eb34 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-static inline u8 SwapByte(u32 v, vu8 *p) { u8 old; *(u8 *)(p) = (u8)(v); return old; }
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x1c];
+    s32 unk_1c;
+} Unk1;
+
+static inline u8 SwapByte(u32 v, u8 *p) { u8 old; *(u8 *)(p) = (u8)(v); return old; }
 
 typedef struct { s32 v[3]; } T3;
 
 typedef struct Obj {
-    u8 pad0[0x88];
+    u8 unk_00[0x88];
     s8 f88;
     u8 pad89[0x93 - 0x89];
     u8 f93;
@@ -62,7 +72,7 @@ void func_ov003_0218cbd4(Obj *p)
     s16 sVar1;
 
     func_020361ac(p);
-    iVar2 = *(s32 *)(data_0215a064 + 0x1c);
+    iVar2 = ((Unk1 *) data_0215a064)->unk_1c;
     p->t3b4 = *(T3 *)(iVar2 + 0x30);
     if (p->ffa == 0x22) {
         p->f46c = 400;
@@ -100,17 +110,17 @@ else_b:
         if (0 < p->f464 && (p->f464 = p->f464 - 1, p->f464 == 0)) {
             if (p->f468 < 10) {
                 func_0203e5ac(p, 0, 0x10e);
-                SwapByte(0, (vu8 *)&p->f93);
+                SwapByte(0, (u8 *)&p->f93);
                 p->f464 = 5;
                 p->f468 = 0x11;
             } else if (p->f468 < 0x14) {
                 func_0203e5ac(p, 0, 0x10f);
-                SwapByte(0, (vu8 *)&p->f93);
+                SwapByte(0, (u8 *)&p->f93);
                 p->f464 = 10;
                 p->f468 = 0x11;
             } else {
                 func_0203e5ac(p, 0, 0x110);
-                SwapByte(0, (vu8 *)&p->f93);
+                SwapByte(0, (u8 *)&p->f93);
                 p->f464 = 15;
                 p->f468 = 0x12;
             }
@@ -127,7 +137,7 @@ succ:
     iVar2 = func_0203535c(p);
     if (iVar2 != 0) {
         func_0203e5ac(p, 0, 0x14d);
-        SwapByte(5, (vu8 *)&p->f93);
+        SwapByte(5, (u8 *)&p->f93);
         {
             s32 zero = 0;
             p->f464 = zero;
@@ -156,7 +166,7 @@ end_b:
                 iVar3 = func_02024104(p, iVar3);
                 p->f470 = iVar2;
                 if (iVar3 != 0) {
-                    func_02091344(p, iVar2, (u32)*(u16 *)(iVar3 + 2));
+                    func_02091344(p, iVar2, (u32)((Unk2 *) iVar3)->unk_02);
                 }
             }
             break;

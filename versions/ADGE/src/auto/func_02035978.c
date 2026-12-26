@@ -1,8 +1,30 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" */
 /* func_02035c98 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x38];
+    u16 unk_38;
+    u8 unk_3a[0x26];
+    s32 unk_60;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x2];
+    s8 unk_8b;
+    u8 unk_8c;
+    s8 unk_8d;
+    u8 unk_8e[0x6];
+    s8 unk_94;
+    u8 unk_95[0x5b];
+    s16 unk_f0;
+    u8 unk_f2[0x4c];
+    s16 unk_13e;
+} Obj;
 extern u8 *data_0214da84;
-extern u8 data_02139e42[];
 extern void func_02035780(u8 *p);
 extern void func_02035e18(u8 *p, s32 *a, s32 b, s32 c);
 extern void func_02035c9c(u8 *p, s32 *a, s32 b, s32 c);
@@ -13,7 +35,7 @@ extern s32 func_02009bc0(s32 *a, s32 *b);
 
 static inline u32 SwapRet(u32 v, u8 *p) {
     u32 old;
-    *(u8 *) (p) = (u8) (v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
@@ -35,10 +57,10 @@ void func_02035978(u8 *param_1, s32 param_2) {
 
     p  = param_1;
     pe = param_2;
-    if (*(s8 *) (p + 0x88) != *(u16 *) (data_0214da84 + 0x38)) {
+    if (((Obj *) p)->unk_88 != ((Unk1 *) data_0214da84)->unk_38) {
         return;
     }
-    x = *(s16 *) (p + 0xf0);
+    x = ((Obj *) p)->unk_f0;
     if (x < 10) {
         goto zero;
     }
@@ -54,14 +76,14 @@ range_done:
         return;
     }
     st[0]                = 0;
-    *(s16 *) (p + 0x13e) = -1;
-    if (*(s8 *) (p + 0x8b) != 5) {
+    ((Obj *) p)->unk_13e = -1;
+    if (((Obj *) p)->unk_8b != 5) {
         func_02035e18(p, &st[0], 1, pe);
         func_02035c9c(p, &st[0], 1, pe);
         func_02035b44(p, &st[0], 1, pe);
-        iVar5 = *(s32 *) (data_0214da84 + 0x60);
+        iVar5 = ((Unk1 *) data_0214da84)->unk_60;
         if (iVar5 != 0 && func_0200c0ec(iVar5) == 1) {
-            uVar3 = data_02139e42[*(s8 *) (p + 0x8d)];
+            uVar3 = data_02139e42[((Obj *) p)->unk_8d];
             func_0200c0d8(iVar5, &st[1]);
             iVar4 = func_02009bc0(&st[1], (s32 *) (p + 0x2a0));
             iVar2 = iVar4 - uVar3 * (uVar3 << 14);
@@ -78,7 +100,7 @@ range_done:
             found:
                 if (bVar2) {
                     st[0]                = iVar2;
-                    *(s16 *) (p + 0x13e) = 0xb;
+                    ((Obj *) p)->unk_13e = 0xb;
                 }
                 if (pe != 0) {
                     *(T3 *) (p + 0x3b4) = *(T3 *) &st[1];
@@ -89,10 +111,9 @@ range_done:
     if (pe == 0) {
         return;
     }
-    if (*(s16 *) (p + 0x13e) != -1) {
-        r = SwapRet(*(s8 *) (p + 0x94), p + 0x93);
+    if (((Obj *) p)->unk_13e != -1) {
+        r = SwapRet(((Obj *) p)->unk_94, p + 0x93);
     } else {
         r = SwapRet(0, p + 0x93);
     }
-    return;
 }

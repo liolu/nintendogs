@@ -2,6 +2,27 @@
 /* func_020557dc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89;
+    u8 unk_8a;
+    s8 unk_8b;
+    u8 unk_8c[0x3f8];
+    s32 unk_484;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x2];
+    s8 unk_8b;
+    u8 unk_8c[0x5e];
+    s16 unk_ea;
+    u8 unk_ec[0x2];
+    s16 unk_ee;
+} Obj;
+
 extern s32 *data_0214da84;
 
 
@@ -41,7 +62,7 @@ s32 func_020554bc(u8 *param_1, u8 *param_2)
     if (pp2 == 0) {
         return 0;
     }
-    iVar1 = *(s16 *)(pp2 + 0xea);
+    iVar1 = ((Obj *) pp2)->unk_ea;
     if (iVar1 < 0x295) goto F1;
     if (iVar1 <= 0x299) {
         bVar7 = 1;
@@ -96,7 +117,7 @@ L_f4:
         return 0;
     }
     iVar1 = func_020276f8(pp2);
-    *(vu8 *)(pp1 + 0x8a) = (u8)iVar1;
+    ((Unk1 *) pp1)->unk_8a = (u8)iVar1;
     func_0203e5e8(pp1, 0x302);
     return 1;
 L_13c:
@@ -133,7 +154,7 @@ F15:
     bVar7 = 0;
 J15:
     if (!bVar7) goto L_1e0;
-    iVar2 = *(s16 *)(pp2 + 0xee);
+    iVar2 = ((Obj *) pp2)->unk_ee;
     if (iVar2 < 0x282) goto F16;
     if (iVar2 <= 0x284) {
         bVar7 = 1;
@@ -292,7 +313,7 @@ L_2ac:
                     if (uVar5 == 0) {
                         return 0;
                     }
-                    *(s32 *)(pp1 + 0x484) = func_02027884(pp1, uVar5);
+                    ((Unk1 *) pp1)->unk_484 = func_02027884(pp1, uVar5);
                     func_0203e5e8(pp1, 0x295);
                     return 1;
                 case 32:
@@ -333,15 +354,15 @@ L_2ac:
                     if ((v & 128) == 0) {
                         return func_0202fa5c(pp1);
                     }
-                    if ((u8)(s8)(*(s8 *)(pp1 + 0x8b) - 4) <= 1) goto R128;
-                    if ((u8)(s8)(*(s8 *)(pp2 + 0x8b) - 4) > 1) goto B128;
+                    if ((u8)(s8)(((Unk1 *) pp1)->unk_8b - 4) <= 1) goto R128;
+                    if ((u8)(s8)(((Obj *) pp2)->unk_8b - 4) > 1) goto B128;
 R128:
                     return 0;
 B128:
-                    iVar2 = *(s8 *)(pp2 + 0x88);
+                    iVar2 = ((Obj *) pp2)->unk_88;
                     func_02035fcc(pp1, (s16)iVar2);
                     func_0203e5e8(pp1, 0x26e);
-                    iVar2 = *(s8 *)(pp1 + 0x88);
+                    iVar2 = ((Unk1 *) pp1)->unk_88;
                     func_02035fcc(pp2, (s16)iVar2);
                     func_0202706c(pp2, 23);
                     return 1;
@@ -350,15 +371,15 @@ B128:
                     if ((v & 256) == 0) {
                         return func_0202fa5c(pp1);
                     }
-                    if ((u8)(s8)(*(s8 *)(pp1 + 0x8b) - 4) <= 1) goto R256;
-                    if ((u8)(s8)(*(s8 *)(pp2 + 0x8b) - 4) > 1) goto B256;
+                    if ((u8)(s8)(((Unk1 *) pp1)->unk_8b - 4) <= 1) goto R256;
+                    if ((u8)(s8)(((Obj *) pp2)->unk_8b - 4) > 1) goto B256;
 R256:
                     return 0;
 B256:
-                    iVar2 = *(s8 *)(pp2 + 0x88);
+                    iVar2 = ((Obj *) pp2)->unk_88;
                     func_02035fcc(pp1, (s16)iVar2);
                     func_0203e5e8(pp1, 0x26f);
-                    iVar2 = *(s8 *)(pp1 + 0x88);
+                    iVar2 = ((Unk1 *) pp1)->unk_88;
                     func_02035fcc(pp2, (s16)iVar2);
                     func_0202706c(pp2, 24);
                     return 1;
@@ -367,13 +388,13 @@ B256:
                         return 0;
                     }
                     iVar1 = func_020276f8(pp2);
-                    *(vu8 *)(pp1 + 0x8a) = (u8)iVar1;
+                    ((Unk1 *) pp1)->unk_8a = (u8)iVar1;
                     func_0203e5e8(pp1, 0x304);
                     return 1;
                 case 1024:
                     if (pp2 == 0) goto R1024;
                     iVar1 = func_020276f8(pp2);
-                    *(vu8 *)(pp1 + 0x8a) = (u8)iVar1;
+                    ((Unk1 *) pp1)->unk_8a = (u8)iVar1;
                     switch (func_020382c4(pp1)) {
                     case 0:
                         func_0203e5e8(pp1, 0x274);
@@ -402,7 +423,7 @@ R1024:
                     if (pp2 != 0) {
                         if (func_0202daec(pp1) == 0) {
                             iVar1 = func_020276f8(pp2);
-                            *(vu8 *)(pp1 + 0x8a) = (u8)iVar1;
+                            ((Unk1 *) pp1)->unk_8a = (u8)iVar1;
                             func_0203e5e8(pp1, 0x305);
                             return 1;
                         }
@@ -413,7 +434,7 @@ R1024:
                         return 0;
                     }
                     iVar1 = func_020276f8(pp2);
-                    *(vu8 *)(pp1 + 0x8a) = (u8)iVar1;
+                    ((Unk1 *) pp1)->unk_8a = (u8)iVar1;
                     func_0203e5e8(pp1, 0x306);
                     return 1;
                 case 16384:
@@ -421,7 +442,7 @@ R1024:
                         return 0;
                     }
                     iVar1 = func_020276f8(pp2);
-                    *(vu8 *)(pp1 + 0x8a) = (u8)iVar1;
+                    ((Unk1 *) pp1)->unk_8a = (u8)iVar1;
                     func_0203e5e8(pp1, 0x307);
                     return 1;
                 default:
@@ -434,7 +455,7 @@ R1024:
 L_b28:
     piVar3 = data_0214da84;
     *piVar3 = *piVar3 * 0x10dcd + 1;
-    switch (*(s8 *)(pp1 + 0x8b)) {
+    switch (((Unk1 *) pp1)->unk_8b) {
     case 0:
         return func_02056b4c(pp1, pp2);
     case 1:

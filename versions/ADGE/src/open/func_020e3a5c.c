@@ -1,16 +1,13 @@
 #include "m2c.h"
-extern u16 data_02144a78[];
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+} Obj;
 void func_020d5a48(s32, void *, u16, s32, s32);
 void func_020d5c44(s32, void *, s32, s32);
 
-extern void *data_02159e70;
-extern M2C_UNK data_02144c5c;
-extern M2C_UNK data_02144c6c;
-extern M2C_UNK data_02144c7c;
-extern M2C_UNK data_02144c90;
-extern void *data_0215a044;
-extern void *data_0215a064;
-extern void *data_0214d750;
 s32 func_020e7ec4(s32, void *);
 void func_020ec2f4(s32, s32);
 void func_020ec328(s32, s32);
@@ -31,10 +28,6 @@ void func_020ddc48(void);
 void func_020ddc68(void);
 void func_020ddc78(void);
 void func_020ebbdc(s32 a, s32 b, s32 c, s32 d);
-extern u16 data_021463bc[];
-extern u16 data_021462dc[];
-extern u16 data_0214634c[];
-extern u16 data_02144f68[];
 void func_020e3a5c(s32 arg0) {
     s32 i;
     u8 *e;
@@ -42,7 +35,7 @@ void func_020e3a5c(s32 arg0) {
 
     e = (u8 *) arg0 + 0xF0;
     for (i = 0; i < 0x14; i++) {
-        *(u16 *) (e + 4) = 0xFFFF;
+        ((Obj *) e)->unk_04 = 0xFFFF;
         e += 0x10;
     }
     ids = data_02144a78;

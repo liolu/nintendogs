@@ -2,6 +2,14 @@
 /* func_ov003_021817e8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xb9];
+    u8 unk_b9;
+    u8 unk_ba[0x62];
+    u16 unk_11c;
+    u16 unk_11e;
+} Obj;
+
 
 extern s32 data_0214da80;
 
@@ -13,9 +21,9 @@ extern void func_0202f694(u8 *p);
 extern s32 func_0203535c(u8 *p);
 extern void func_0203e5e8(u8 *p, u32 a);
 
-static inline void SwapByte(u32 v, vu8 *p)
+static inline void SwapByte(u32 v, u8 *p)
 {
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 void func_ov003_0217f888(u8 *p)
@@ -24,34 +32,34 @@ void func_ov003_0217f888(u8 *p)
 
     v1 = func_02028120(p);
     v2 = func_02028120(p);
-    f = ((s32)(((s64)(v2) * (v1) + 0x800) >> 12));
-    if (func_02114564(data_0214da80, p + 888, ((s32)(((s64)(f) * (4100) + 0x800) >> 12))) != 0) {
+    f = ((s32)(((s64) v2 * (v1) + 0x800) >> 12));
+    if (func_02114564(data_0214da80, p + 888, ((s32)(((s64) f * (4100) + 0x800) >> 12))) != 0) {
         goto flag1;
     }
     v1 = func_02028120(p);
     v2 = func_02028120(p);
-    f = ((s32)(((s64)(v2) * (v1) + 0x800) >> 12));
-    if (func_02114564(data_0214da80, p + 900, ((s32)(((s64)(f) * (5330) + 0x800) >> 12))) != 0) {
+    f = ((s32)(((s64) v2 * (v1) + 0x800) >> 12));
+    if (func_02114564(data_0214da80, p + 900, ((s32)(((s64) f * (5330) + 0x800) >> 12))) != 0) {
         goto flag1;
     }
     v1 = func_02028120(p);
     v2 = func_02028120(p);
-    f = ((s32)(((s64)(v2) * (v1) + 0x800) >> 12));
-    if (func_02114564(data_0214da80, p + 840, ((s32)(((s64)(f) * (5330) + 0x800) >> 12))) == 0) {
+    f = ((s32)(((s64) v2 * (v1) + 0x800) >> 12));
+    if (func_02114564(data_0214da80, p + 840, ((s32)(((s64) f * (5330) + 0x800) >> 12))) == 0) {
         goto flag0;
     }
 flag1:
-    *(u16 *)(p + 284) = 0;
-    *(u16 *)(p + 286) = 1;
+    ((Obj *) p)->unk_11c = 0;
+    ((Obj *) p)->unk_11e = 1;
     goto after;
 flag0:
-    *(u16 *)(p + 284) = 1;
-    *(u16 *)(p + 286) = 0;
+    ((Obj *) p)->unk_11c = 1;
+    ((Obj *) p)->unk_11e = 0;
 after:
-    if (*(u16 *)(p + 284) == 0) {
-        *(u8 *)(p + 185) = 1;
+    if (((Obj *) p)->unk_11c == 0) {
+        ((Obj *) p)->unk_b9 = 1;
     } else {
-        *(u8 *)(p + 185) = 0;
+        ((Obj *) p)->unk_b9 = 0;
     }
     r = func_0202dabc(p);
     func_ov003_02189ca8(p, r);

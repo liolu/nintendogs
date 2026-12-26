@@ -1,4 +1,29 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4860];
+    s32 unk_4860;
+    u8 unk_4864[0x8];
+    s32 unk_486c;
+    u8 unk_4870[0x48];
+    s32 unk_48b8;
+    s32 unk_48bc;
+} Unk1;
+
+typedef struct {
+    s32 unk_00;
+    u8 unk_04[0x4];
+    s32 unk_08;
+    s32 unk_0c;
+    u8 unk_10[0x1c08];
+    u16 unk_1c18;
+    u16 unk_1c1a;
+} Obj;
 extern void *data_02159e70;
 extern u8 data_0214d624[];
 s32 func_020eb5a4(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -6,88 +31,77 @@ void func_020eb9fc(M2C_UNK, M2C_UNK, M2C_UNK);
 void func_020ddbd8(void);
 void func_020e23fc(M2C_UNK);
 void func_020e1710(M2C_UNK, M2C_UNK);
-extern u16 data_02144f68[];
 void func_020ddc48(void);
 void func_020e64cc(s32 a0, s32 a1, s32 a2);
 void func_020e65dc(s32 a0);
-extern void func_0206cbc4(u16 fill, s32 dest, s32 size);
-extern void func_020db55c(void);
-extern s32 func_020dad78(s32, s32, s32, u16, u16, u16, u16, u16, u16, u16);
-extern void func_020dab90(s32, s32, s32);
-extern void func_020d6a1c(void);
-extern s32 func_020eaddc(void);
-extern void func_020eadc0(void);
-extern void *data_02159fe4;
-extern u8 data_021452a0[];
-extern s32 data_02145278[];
 s32 func_020c7790(u8 *);
 void func_0205ece8(void *, s32, const void *, s32, s32);
 s32 func_0207e0d0(void *);
-void func_020e7a74(s32 arg0) {
+void func_020e7a74(Obj *arg0) {
     s32 b1;
     s32 b0;
     s32 r;
 
-    switch (M2C_FIELD(arg0, s32 *, 8)) {
+    switch (arg0->unk_08) {
         case 0:
-            if (M2C_FIELD(data_02159e70, s32 *, 0x48B8) == 1) {
-                M2C_FIELD(arg0, s32 *, 8) = 2;
+            if (((Unk1 *) data_02159e70)->unk_48b8 == 1) {
+                arg0->unk_08 = 2;
                 return;
             }
-            if (M2C_FIELD(data_02159e70, s32 *, 0x4860) == 0) {
+            if (((Unk1 *) data_02159e70)->unk_4860 == 0) {
                 return;
             }
             b0 = data_0214d624[1];
             b1 = data_0214d624[0];
             r  = func_020eb5a4(2, b1, b0);
-            if ((M2C_FIELD(data_0214d624, u16 *, 2) & 2) == 0) {
+            if ((((Unk2 *) data_0214d624)->unk_02 & 2) == 0) {
                 return;
             }
             switch (r) {
                 case 1:
-                    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+                    arg0->unk_0c = 0;
                     break;
                 case 3:
-                    M2C_FIELD(arg0, s32 *, 0xC) = 1;
+                    arg0->unk_0c = 1;
                     break;
                 case 4:
-                    M2C_FIELD(arg0, s32 *, 0xC) = 2;
+                    arg0->unk_0c = 2;
                     break;
                 case 0:
-                    M2C_FIELD(arg0, s32 *, 0xC) = 3;
+                    arg0->unk_0c = 3;
                     break;
                 case 2:
-                    M2C_FIELD(arg0, s32 *, 0xC) = 4;
+                    arg0->unk_0c = 4;
                     break;
                 case 5:
-                    M2C_FIELD(arg0, s32 *, 0xC) = 5;
+                    arg0->unk_0c = 5;
                     break;
                 case 6:
-                    M2C_FIELD(arg0, s32 *, 0xC) = 6;
+                    arg0->unk_0c = 6;
                     break;
             }
-            if (M2C_FIELD(arg0, s32 *, 0xC) != -1) {
-                M2C_FIELD(arg0, u16 *, 0x1C18) = b1;
-                M2C_FIELD(arg0, u16 *, 0x1C1A) = b0;
+            if (arg0->unk_0c != -1) {
+                arg0->unk_1c18 = b1;
+                arg0->unk_1c1a = b0;
                 func_020eb9fc(2, (u16) (r + 0xE), 1);
                 func_020ddbd8();
                 func_020e23fc(0);
-                M2C_FIELD(arg0, s32 *, 8) = 1;
+                arg0->unk_08 = 1;
             }
             return;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0) = M2C_FIELD(arg0, s32 *, 0) + 1;
-            if (M2C_FIELD(arg0, s32 *, 0) <= 0xA) {
+            arg0->unk_00 = arg0->unk_00 + 1;
+            if (arg0->unk_00 <= 0xA) {
                 return;
             }
-            M2C_FIELD(arg0, s32 *, 0) = 0;
-            M2C_FIELD(arg0, s32 *, 8) = -1;
-            func_020e1710(M2C_FIELD(arg0, s32 *, 0xC), -1);
+            arg0->unk_00 = 0;
+            arg0->unk_08 = -1;
+            func_020e1710(arg0->unk_0c, -1);
             return;
         case 2:
-            if (M2C_FIELD(data_02159e70, s32 *, 0x48BC) == 1) {
-                M2C_FIELD(data_02159e70, s32 *, 0x486C) = 1;
-                M2C_FIELD(arg0, s32 *, 8)               = -1;
+            if (((Unk1 *) data_02159e70)->unk_48bc == 1) {
+                ((Unk1 *) data_02159e70)->unk_486c = 1;
+                arg0->unk_08               = -1;
             }
             return;
     }

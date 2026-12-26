@@ -3,7 +3,6 @@ extern s32 *data_02156ec0;
 s32 func_020beea0(void);
 s32 func_020bef20(void);
 s32 func_020beeb4(void);
-extern s32 data_02156ecc[];
 void func_0206f62c(s32 arg0, s32 arg1, M2C_UNK arg2);
 void func_0206f5a4(s32 arg0, s32 arg1);
 s32 func_020c189c(void) {

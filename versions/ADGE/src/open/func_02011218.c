@@ -1,5 +1,10 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+} Obj;
+
 s32 func_02028120(s32 arg0);
 s32 func_0203535c(void *arg0);
 s32 func_0203e5ac(void *arg0, s32 arg1, s32 arg2);
@@ -11,17 +16,17 @@ s32 func_0203e5e8(void *arg0, s32 arg1);
 extern char data_0214da84[];
 
 typedef struct {
-    u8 pad0[0x8B];
+    u8 unk_00[0x8B];
     s8 unk8B;
-    u8 pad1[0x70];
+    u8 unk_8c[0x70];
     u16 unkFC;
-    u8 pad2[0x54];
+    u8 unk_fe[0x54];
     s16 unk152;
-    u8 pad3[0x260];
+    u8 unk_154[0x260];
     s32 unk3B4;
     s32 unk3B8;
     s32 unk3BC;
-    u8 pad4[0x588];
+    u8 unk_3c0[0x588];
     s32 unk948;
 } Unk_02011218;
 
@@ -32,7 +37,7 @@ void func_02011218(void *arg0) {
     s32 var_r0_2;
     s8 temp_r0_3;
     s8 temp_r0_4;
-    void *temp_r0;
+    Obj *temp_r0;
     u32 *temp_r3;
     u32 temp_r2;
     u16 temp_r0_5;
@@ -64,10 +69,10 @@ void func_02011218(void *arg0) {
         *temp_r3  = temp_r2;
         p->unk3BC = p->unk3BC + offset * (temp_r0_5 - 5);
     }
-    temp_r0 = func_020350fc(arg0);
+    temp_r0 = (Obj *) func_020350fc(arg0);
     if (temp_r0 != NULL) {
         func_0203e5ac(arg0, 2, 1);
-        temp_r0_2 = M2C_FIELD(temp_r0, s16 *, 0x90);
+        temp_r0_2 = temp_r0->unk_90;
         switch (temp_r0_2) {
             case 4:
                 temp_r0_3 = p->unk8B;

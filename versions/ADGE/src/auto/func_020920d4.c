@@ -2,6 +2,32 @@
 /* func_020a3b88 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x1c];
+    s32 unk_1c;
+} Unk2;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    u8 unk_08[0x24];
+    s32 unk_2c;
+    u8 unk_30[0x2];
+    s16 unk_32;
+    u8 unk_34[0x2];
+    u16 unk_36;
+} Obj;
+
 extern u8 data_02154350[];
 extern u8 data_021545bc[];
 extern u8 *data_0215a064;
@@ -37,10 +63,10 @@ void func_020920d4(s32 *param_1, s16 *param_2) {
     if (func_020969e4() == -11) {
         return;
     }
-    if (*(s32 *) (data_02154350 + 4) != 0) {
+    if (((Obj *) data_02154350)->unk_04 != 0) {
         goto f1;
     }
-    if (*(s32 *) (data_02154350 + 0x2c) == 0) {
+    if (((Obj *) data_02154350)->unk_2c == 0) {
         goto f0;
     }
 f1:
@@ -74,7 +100,7 @@ fj:
             break;
         case 1: {
             u8 *d = data_021545bc;
-            switch (*(s32 *) (d + 4)) {
+            switch (((Unk1 *) d)->unk_04) {
                 case 0:
                     i = 0;
                     do {
@@ -87,7 +113,7 @@ fj:
                     break;
                 case 1:
                     i                 = 0;
-                    iVar5             = *(s32 *) (data_0215a064 + 0x1c);
+                    iVar5             = ((Unk2 *) data_0215a064)->unk_1c;
                     *(T12 *) local_24 = *(T12 *) (iVar5 + 0x30);
                     do {
                         iVar5 = func_01ffdb08(i);
@@ -110,9 +136,9 @@ fj:
                     } while (i < 3);
                     break;
             }
-            *(s32 *) (d + 0) = *(s32 *) (d + 4);
-            *(s32 *) (d + 8) = 0;
-            *(s32 *) (d + 4) = 2;
+            ((Unk1 *) d)->unk_00 = ((Unk1 *) d)->unk_04;
+            ((Unk1 *) d)->unk_08 = 0;
+            ((Unk1 *) d)->unk_04 = 2;
             return;
         }
         case 2:
@@ -127,7 +153,7 @@ fj:
             return;
         case 3:
             i                 = 0;
-            iVar5             = *(s32 *) (data_0215a064 + 0x1c);
+            iVar5             = ((Unk2 *) data_0215a064)->unk_1c;
             *(T12 *) local_30 = *(T12 *) (iVar5 + 0x30);
             do {
                 iVar5 = func_01ffdb08(i);
@@ -151,7 +177,7 @@ fj:
         default:
             break;
     }
-    if (*(u16 *) (data_02154350 + 0x36) != 0) {
+    if (((Obj *) data_02154350)->unk_36 != 0) {
         return;
     }
     switch (iVar4) {
@@ -252,11 +278,11 @@ fj:
             if (iVar4 < 30 || iVar4 > 36) {
                 return;
             }
-            x                   = *(s16 *) (data_02154350 + 0x32);
-            *(s32 *) (d + 0xc)  = 1;
-            *(s32 *) (d + 0x14) = iVar4;
-            *(s32 *) (d + 0x18) = 0;
-            *(s32 *) (d + 0x10) = (100 - x) >> 1;
+            x                   = ((Obj *) data_02154350)->unk_32;
+            ((Unk1 *) d)->unk_0c  = 1;
+            ((Unk1 *) d)->unk_14 = iVar4;
+            ((Unk1 *) d)->unk_18 = 0;
+            ((Unk1 *) d)->unk_10 = (100 - x) >> 1;
             return;
         }
         case 34:
@@ -266,11 +292,11 @@ fj:
             if (iVar4 < 30 || iVar4 > 36) {
                 return;
             }
-            x                   = *(s16 *) (data_02154350 + 0x32);
-            *(s32 *) (d + 0xc)  = 1;
-            *(s32 *) (d + 0x14) = iVar4;
-            *(s32 *) (d + 0x18) = 1;
-            *(s32 *) (d + 0x10) = ((100 - x) * 3) >> 2;
+            x                   = ((Obj *) data_02154350)->unk_32;
+            ((Unk1 *) d)->unk_0c  = 1;
+            ((Unk1 *) d)->unk_14 = iVar4;
+            ((Unk1 *) d)->unk_18 = 1;
+            ((Unk1 *) d)->unk_10 = ((100 - x) * 3) >> 2;
             return;
         }
         default:

@@ -12,7 +12,7 @@ typedef struct NNSGfdFrmTexRegionState {
     BOOL bActive;
     const BOOL bHalfSize;
     const u16 index;
-    const u16 pad16_;
+    const u16 unk_12;
     const u32 baseAddress;
 } NNSGfdFrmTexRegionState;
 extern NNSGfdFrmTexRegionState data_0213cd9c[5];

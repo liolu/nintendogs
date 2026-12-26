@@ -1,13 +1,51 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020f7160 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x14];
+    s16 unk_14;
+    s16 unk_16;
+} Unk5;
+
+typedef struct {
+    u8 unk_00[0x9a];
+    s16 unk_9a;
+    u8 unk_9c[0x8];
+    s32 unk_a4;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x58];
+    u16 unk_58;
+    u8 unk_5a[0x5a];
+    u16 unk_b4;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4860];
+    s32 unk_4860;
+} Unk1;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    u8 unk_08[0x4];
+    s32 unk_0c;
+    s32 unk_10;
+    u8 unk_14[0xb8];
+    u16 unk_cc;
+} Obj;
 
 extern u8 *data_02159e70;
 extern u8 *data_02159e64;
 extern u8 data_0214d624[];
-extern u8 data_02131938[];
-extern u8 data_02131940[];
-extern u8 data_02131928[];
 
 
 s32 func_020eb5a4(s32 a, s32 b, s32 c);
@@ -26,29 +64,25 @@ void func_020ebcb4(s32 a, s32 b, s32 c, s32 d);
 void func_02108dac(u8 *param_1)
 {
     u8 *p;
-    u8 *P;
+    Unk1 *P;
     s32 bVar3;
     s32 bVar6;
     s32 r7;
     s32 r6;
     s32 r5;
-    s32 r8;
     s32 r9;
     s32 i;
     u8 *Q;
-    u8 *cur;
     u8 *tab;
-    s32 idx;
-    u8 *pt;
-    s32 v;
+    Unk5 *pt;
     u8 F[184];
     u8 *r5p;
     u32 ix;
 
     p = param_1;
-    *(s32 *)(p + 0) = *(s32 *)(p + 4);
+    ((Obj *) p)->unk_00 = ((Obj *) p)->unk_04;
     r5p = p + 0x1ca0;
-    switch (*(s32 *)(p + 0)) {
+    switch (((Obj *) p)->unk_00) {
     case 0: goto C0;
     case 1: goto C1;
     case 2: goto C2;
@@ -60,30 +94,30 @@ C0:
     bVar3 = 1;
     {
         s32 k1 = 0x6aaa;
-        *(s32 *)(p + 0xc) = *(s32 *)(p + 0xc) - k1;
+        ((Obj *) p)->unk_0c = ((Obj *) p)->unk_0c - k1;
     }
-    if (*(s32 *)(p + 0xc) > 0) {
+    if (((Obj *) p)->unk_0c > 0) {
         bVar3 = 0;
     } else {
-        *(s32 *)(p + 0xc) = 0;
+        ((Obj *) p)->unk_0c = 0;
     }
-    *(s32 *)(p + 0x10) = *(s32 *)(p + 0x10) + 2912;
-    if (*(s32 *)(p + 0x10) >= 0x10000) {
-        *(s32 *)(p + 0x10) = 0x10000;
+    ((Obj *) p)->unk_10 = ((Obj *) p)->unk_10 + 2912;
+    if (((Obj *) p)->unk_10 >= 0x10000) {
+        ((Obj *) p)->unk_10 = 0x10000;
     } else {
         bVar3 = 0;
     }
     if (bVar3 != 0) {
-        *(s32 *)(p + 4) = 1;
+        ((Obj *) p)->unk_04 = 1;
     }
     goto TAIL;
 C1:
-    P = data_02159e70;
-    if (*(s32 *)(P + 0x4860) == 0) goto TAIL;
+    P = (Unk1 *) data_02159e70;
+    if (P->unk_4860 == 0) goto TAIL;
     r6 = data_0214d624[0];
     r5 = data_0214d624[1];
     r7 = func_020eb5a4(2, r6, r5);
-    if ((*(u16 *)(data_0214d624 + 2) & 2) == 0) goto TAIL;
+    if ((((Unk2 *) data_0214d624)->unk_02 & 2) == 0) goto TAIL;
     if (r7 != 0) goto C1b;
     {
         s32 z = 0;
@@ -91,7 +125,7 @@ C1:
     }
     func_020f0bfc(p + 52, (s16)r6, (s16)r5);
     p[112] = 0;
-    *(s32 *)(p + 4) = 2;
+    ((Obj *) p)->unk_04 = 2;
     func_0208ff8c(0);
     goto TAIL;
 C1b:
@@ -103,7 +137,7 @@ C1b:
     }
     func_020f0bfc(p + 52, (s16)r6, (s16)r5);
     p[112] = 1;
-    *(s32 *)(p + 4) = 2;
+    ((Obj *) p)->unk_04 = 2;
     func_0208ff8c(1);
     goto TAIL;
 C1c:
@@ -112,7 +146,7 @@ C1c:
     r5 = 50;
     do {
         if (r7 == Q[0]) {
-            *(u16 *)(p + 204) = (u16)(i + 1);
+            ((Obj *) p)->unk_cc = (u16)(i + 1);
             func_0208ff8c(r5);
         }
         i++;
@@ -122,42 +156,42 @@ C1c:
 C2:
     if (func_020f0af4(p + 52) == 0) goto TAIL;
     func_020cf170(F + 0);
-    if (*(u16 *)(F + 88) < 9) goto L264;
-    if (*(u16 *)(p + 204) >= 9) goto L264;
+    if (((Unk3 *) F)->unk_58 < 9) goto L264;
+    if (((Obj *) p)->unk_cc >= 9) goto L264;
     func_020d2c64(11, 0x2f79, 0, 0, 0);
-    *(s32 *)(p + 4) = 3;
+    ((Obj *) p)->unk_04 = 3;
     goto TAIL;
 L264:
     func_02003c00(20);
-    *(s32 *)(p + 4) = 4;
+    ((Obj *) p)->unk_04 = 4;
     func_0208ff8c(49);
     goto TAIL;
 C3:
     Q = data_02159e64;
-    if (*(s32 *)(Q + 0xa4) == 0) goto TAIL;
-    if (*(s16 *)(Q + 154) != 1) goto C3b;
+    if (((Unk4 *) Q)->unk_a4 == 0) goto TAIL;
+    if (((Unk4 *) Q)->unk_9a != 1) goto C3b;
     func_020cf170(F + 92);
-    *(u16 *)(p + 204) = *(u16 *)(F + 180);
+    ((Obj *) p)->unk_cc = ((Unk3 *) F)->unk_b4;
 C3b:
     func_02003c00(20);
-    *(s32 *)(p + 4) = 4;
+    ((Obj *) p)->unk_04 = 4;
     func_0208ff8c(49);
     goto TAIL;
 C4:
     bVar6 = 1;
     if (func_02003a34() == 0) bVar6 = 0;
-    *(s32 *)(p + 0xc) = *(s32 *)(p + 0xc) + 0x6aaa;
-    if (*(s32 *)(p + 0xc) >= 409600) {
-        *(s32 *)(p + 0xc) = 409600;
+    ((Obj *) p)->unk_0c = ((Obj *) p)->unk_0c + 0x6aaa;
+    if (((Obj *) p)->unk_0c >= 409600) {
+        ((Obj *) p)->unk_0c = 409600;
     } else {
         bVar6 = 0;
     }
     {
         s32 k2 = 0x1111;
-        *(s32 *)(p + 0x10) = *(s32 *)(p + 0x10) - k2;
+        ((Obj *) p)->unk_10 = ((Obj *) p)->unk_10 - k2;
     }
-    if (*(s32 *)(p + 0x10) <= 0) {
-        *(s32 *)(p + 0x10) = 0;
+    if (((Obj *) p)->unk_10 <= 0) {
+        ((Obj *) p)->unk_10 = 0;
     } else {
         bVar6 = 0;
     }
@@ -173,19 +207,18 @@ TAIL:
     r6 = 1;
     for (r9 = 0; r9 < 20; r9++) {
         func_020eb9fc(2, tab[0], 1);
-        func_020ebcb4(2, tab[0], 0, (*(s32 *)(p + 0xc) << 4) >> 16);
+        func_020ebcb4(2, tab[0], 0, (((Obj *) p)->unk_0c << 4) >> 16);
         tab++;
     }
-    ix = *(u16 *)(p + 204);
+    ix = ((Obj *) p)->unk_cc;
     if (ix < 1) goto L410;
     if (ix > 8) goto L410;
     func_020eb9fc(2, 20, 1);
     ix = (u32)ix - 1;
-    pt = p + ix * 4;
-    func_020ebcb4(2, 20, *(s16 *)(pt + 20), (s16)((*(s32 *)(p + 0xc) >> 12) + *(s16 *)(pt + 22)));
-    func_020ebcb4(2, data_02131928[ix], 2, (s16)((*(s32 *)(p + 0xc) >> 12) + 2));
+    pt = (Unk5 *) (p + ix * 4);
+    func_020ebcb4(2, 20, pt->unk_14, (s16)((((Obj *) p)->unk_0c >> 12) + pt->unk_16));
+    func_020ebcb4(2, data_02131928[ix], 2, (s16)((((Obj *) p)->unk_0c >> 12) + 2));
     return;
 L410:
     func_020eb9fc(2, 20, 0);
-    return;
 }

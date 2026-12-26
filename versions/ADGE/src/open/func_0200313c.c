@@ -1,4 +1,13 @@
 #include "m2c.h"
+
+typedef struct {
+    s32 unk_00;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+} Obj;
 extern u8 data_0214cd5c;
 extern u8 data_02153e78;
 extern u8 data_0213cadc;
@@ -36,7 +45,7 @@ void func_0200313c(void) {
     func_02080284();
     now              = func_02080978();
     *(u64 *) (p + 4) = now;
-    cur              = M2C_FIELD(&data_02153e78, s32 *, 8);
+    cur              = ((Obj *) &data_02153e78)->unk_08;
     *(s32 *) p       = cur;
     func_0207f4a0(cur, 0x100);
     func_020808b0(func_02003250, 0);
@@ -44,7 +53,7 @@ void func_0200313c(void) {
     func_02080ab0();
     func_02080b4c();
     func_02068740();
-    M2C_FIELD(&data_0213cadc, s32 *, 0) = 3;
+    ((Unk1 *) &data_0213cadc)->unk_00 = 3;
     func_020688f4();
     func_0206884c();
     *(volatile u32 *) 0x4001000 &= ~0x10000u;

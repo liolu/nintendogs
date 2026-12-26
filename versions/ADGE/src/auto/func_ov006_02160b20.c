@@ -9,7 +9,7 @@ typedef struct {
 } VecFx32;
 
 typedef struct {
-    u8 pad00[0x30];
+    u8 unk_00[0x30];
     VecFx32 pos;        /* 0x30 */
     VecFx32 dir;        /* 0x3c */
 } Ent;
@@ -27,7 +27,7 @@ typedef struct {
 } Work;
 
 typedef struct {
-    u8 pad00[0x2c];
+    u8 unk_00[0x2c];
     Work *work;         /* 0x2c */
 } Obj;
 

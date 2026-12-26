@@ -1,5 +1,24 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+    u8 unk_04[0x88];
+    s32 unk_8c;
+} Unk1;
+
+typedef struct {
+    s16 unk_00;
+    u8 unk_02[0x82];
+    s32 unk_84;
+    s16 unk_88;
+    u8 unk_8a[0x2];
+    s32 unk_8c;
+    s32 unk_90;
+    s32 unk_94;
+    s32 unk_98;
+} Obj;
+
 extern u8 data_021544dc[];
 void func_0206cc88(void *, void *, s32);
 s32 func_01ffdb08(s32);
@@ -7,19 +26,19 @@ s32 func_02022fdc(s32);
 s32 func_020915a8(s32, s32);
 
 void func_02090e7c(void) {
-    u8 *base;
+    Obj *base;
     s16 i;
     s32 r;
     s32 v;
     s32 n;
-    u8 *g;
+    Unk1 *g;
 
-    base = data_021544dc;
-    if (M2C_FIELD(base, s32 *, 0x8C) != 0) {
-        M2C_FIELD(base, s32 *, 0x84)++;
-        if (M2C_FIELD(base, s32 *, 0x84) > 0x78) {
-            func_0206cc88(base + 4, base + 0x44, 0x40);
-            v = M2C_FIELD(base, s16 *, 0);
+    base = (Obj *) data_021544dc;
+    if (base->unk_8c != 0) {
+        base->unk_84++;
+        if (base->unk_84 > 0x78) {
+            func_0206cc88((u8 *) base + 4, (u8 *) base + 0x44, 0x40);
+            v = base->unk_00;
             r = func_02022fdc(func_01ffdb08(v));
             i = 0;
             for (; i < 0x14; i = (s16) (i + 1)) {
@@ -30,32 +49,32 @@ void func_02090e7c(void) {
             i = -1;
         found:
             n                            = 0xFFFF;
-            g                            = data_021544dc;
-            M2C_FIELD(base, s32 *, 0x84) = n;
-            if (M2C_FIELD(g, s32 *, 0x8C) != 0) {
-                M2C_FIELD(g, s32 *, 0x8C) = 0;
-                M2C_FIELD(g, s16 *, 2)    = -1;
+            g                            = (Unk1 *) data_021544dc;
+            base->unk_84 = n;
+            if (g->unk_8c != 0) {
+                g->unk_8c = 0;
+                g->unk_02    = -1;
             }
             if (i == -1) {
-                M2C_FIELD(base, s32 *, 0x98) = 1;
+                base->unk_98 = 1;
             } else {
-                M2C_FIELD(base, s32 *, 0x98) = 0;
+                base->unk_98 = 0;
             }
-            M2C_FIELD(base, s32 *, 0x90) = 0;
+            base->unk_90 = 0;
         }
-        if (M2C_FIELD(base, s32 *, 0x94) != 0) {
-            if (M2C_FIELD(base, s16 *, 0x88) >= 0x10) {
-                M2C_FIELD(base, s32 *, 0x94) = 0;
-                M2C_FIELD(base, s32 *, 0x98) = 0;
+        if (base->unk_94 != 0) {
+            if (base->unk_88 >= 0x10) {
+                base->unk_94 = 0;
+                base->unk_98 = 0;
             }
         }
         return;
     }
-    if (M2C_FIELD(base, s32 *, 0x94) != 0) {
-        M2C_FIELD(base, s32 *, 0x90)++;
-        if (M2C_FIELD(base, s32 *, 0x90) > 0x12C) {
-            M2C_FIELD(base, s32 *, 0x94) = 0;
-            M2C_FIELD(base, s32 *, 0x98) = 0;
+    if (base->unk_94 != 0) {
+        base->unk_90++;
+        if (base->unk_90 > 0x12C) {
+            base->unk_94 = 0;
+            base->unk_98 = 0;
         }
     }
 }

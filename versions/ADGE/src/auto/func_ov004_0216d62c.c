@@ -3,6 +3,11 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0xe0];
+    u32 unk_e0;
+} Obj;
+
+typedef struct {
     u32 w[3];
 } T12;
 
@@ -12,7 +17,7 @@ void func_ov004_0216d62c(u8 *param_1)
     local.w[0] = 32768;
     local.w[1] = 20480;
     local.w[2] = 0u - 40960u;
-    *(u32 *)(param_1 + 0xe0) = 1;
+    ((Obj *) param_1)->unk_e0 = 1;
     param_1[164] = 0;
     *(T12 *)(param_1 + 168) = local;
 }

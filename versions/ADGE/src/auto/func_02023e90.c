@@ -2,10 +2,27 @@
 /* func_02023ea0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x1e];
+    u8 unk_a7;
+    u8 unk_a8[0x2a];
+    u8 unk_d2;
+    u8 unk_d3[0x21];
+    u16 unk_f4;
+    s16 unk_f6;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x9e8];
+    u8 *unk_9e8;
+} Obj;
+
 typedef struct Slot {
     u16 w0;
     u16 w2;
-    u8 pad4[4];
+    u8 unk_04[4];
     u8 b8;
     u8 b9;
     u8 b10;
@@ -14,12 +31,12 @@ typedef struct Slot {
     u8 b13;
     u8 b14;
     u8 b15;
-    u8 pad16[24];
+    u8 unk_10[24];
     u8 cnt[20];
 } Slot;
 
 typedef struct Src {
-    u8 pad0[0x1c];
+    u8 unk_00[0x1c];
     u32 f1c;
     u32 f20;
     u32 f24;
@@ -39,7 +56,7 @@ static inline Slot *GetSlot(u8 *p, s16 sel) {
     if (sel < 0 || sel >= 20) {
         return 0;
     }
-    return (Slot *) (*(u8 **) (p + 0x9e8) + 144 + sel * 60);
+    return (Slot *) (((Obj *) p)->unk_9e8 + 144 + sel * 60);
 }
 
 void func_02023e90(u8 *param_1) {
@@ -50,12 +67,12 @@ void func_02023e90(u8 *param_1) {
     s32 c;
     s16 sel;
 
-    sel = *(s16 *) (param_1 + 0xf6);
-    w   = *(u16 *) (param_1 + 0xf4);
-    bv  = *(u8 *) (param_1 + 0xa7);
+    sel = ((Unk1 *) param_1)->unk_f6;
+    w   = ((Unk1 *) param_1)->unk_f4;
+    bv  = ((Unk1 *) param_1)->unk_a7;
     {
         Slot *pu                       = GetSlot(param_1, sel);
-        *(u8 *) (param_1 + 0xd2)       = 1;
+        ((Unk1 *) param_1)->unk_d2       = 1;
         *(u8 *) (param_1 + sel + 0xd3) = 1;
         pu->w2                         = 1;
         pu->w0                         = (u16) w;
@@ -73,9 +90,9 @@ void func_02023e90(u8 *param_1) {
         pu->b14 = 0;
         pu->b15 = 0;
     }
-    func_02094f1c(*(s8 *) (param_1 + 0x88), sel);
+    func_02094f1c(((Unk1 *) param_1)->unk_88, sel);
     if (w >= 79 && w < 99) {
-        c = *(s8 *) (param_1 + 0x88);
+        c = ((Unk1 *) param_1)->unk_88;
         a = func_02090d94();
         if (*(s8 *) (data_0214da84 + c + 0x19) != 0) {
             b = data_0214da84 + 0x64c8 + c * 0x500 + sel * 0x40;

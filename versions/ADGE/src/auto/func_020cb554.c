@@ -47,7 +47,7 @@ u32 func_020cb554(u8 *param_1, u32 param_2, u32 param_3, s32 (*param_4)(u32, u32
         uVar11 = *puVar7;
         switch ((s32) uVar11) {
             case 10:
-                if (*(volatile s32 *) &param_5 != 0) {
+                if (*(s32 *) &param_5 != 0) {
                     if (uVar10 != 10) {
                         sum = sum + (param_3 + param_1[0x17]);
                     }

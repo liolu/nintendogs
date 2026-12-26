@@ -2,6 +2,16 @@
 /* func_ov028_0215d76c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x1c];
+    s32 unk_1c;
+    s32 unk_20;
+    u16 unk_24;
+    u16 unk_26;
+    s32 unk_28;
+    s16 unk_2c;
+} Obj;
+
 extern u8 *data_ov028_0215c030;
 extern void func_020bf8c0(void);
 extern u32 func_020c080c(void);
@@ -9,12 +19,12 @@ extern u32 func_020c080c(void);
 void func_ov028_0215b80c(void) {
     u32 uVar2;
 
-    if (*(s32 *) (data_ov028_0215c030 + 0x28) != 0) {
-        *(s32 *) (data_ov028_0215c030 + 0x28) = 0;
-        *(u16 *) (data_ov028_0215c030 + 0x24) = 0;
-        *(u16 *) (data_ov028_0215c030 + 0x26) = 0;
+    if (((Obj *) data_ov028_0215c030)->unk_28 != 0) {
+        ((Obj *) data_ov028_0215c030)->unk_28 = 0;
+        ((Obj *) data_ov028_0215c030)->unk_24 = 0;
+        ((Obj *) data_ov028_0215c030)->unk_26 = 0;
     }
-    switch (*(s32 *) (data_ov028_0215c030 + 0x1c)) {
+    switch (((Obj *) data_ov028_0215c030)->unk_1c) {
         default:
             goto fin;
         case 0:
@@ -41,10 +51,10 @@ void func_ov028_0215b80c(void) {
                 default:
                     goto fin;
             }
-            *(s32 *) (data_ov028_0215c030 + 0x1c) = 3;
-            *(s32 *) (data_ov028_0215c030 + 0x20) = 1;
-            if (*(s16 *) (data_ov028_0215c030 + 0x2c) == 0) {
-                *(s16 *) (data_ov028_0215c030 + 0x2c) = 1;
+            ((Obj *) data_ov028_0215c030)->unk_1c = 3;
+            ((Obj *) data_ov028_0215c030)->unk_20 = 1;
+            if (((Obj *) data_ov028_0215c030)->unk_2c == 0) {
+                ((Obj *) data_ov028_0215c030)->unk_2c = 1;
             }
             return;
         case 2:
@@ -68,10 +78,10 @@ void func_ov028_0215b80c(void) {
                 default:
                     goto fin;
             }
-            *(s32 *) (data_ov028_0215c030 + 0x1c) = 3;
-            *(s32 *) (data_ov028_0215c030 + 0x20) = 1;
-            if (*(s16 *) (data_ov028_0215c030 + 0x2c) == 0) {
-                *(s16 *) (data_ov028_0215c030 + 0x2c) = 1;
+            ((Obj *) data_ov028_0215c030)->unk_1c = 3;
+            ((Obj *) data_ov028_0215c030)->unk_20 = 1;
+            if (((Obj *) data_ov028_0215c030)->unk_2c == 0) {
+                ((Obj *) data_ov028_0215c030)->unk_2c = 1;
             }
             break;
     }

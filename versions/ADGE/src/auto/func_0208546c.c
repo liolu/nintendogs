@@ -2,9 +2,19 @@
 /* func_020853fc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x8];
+    u16 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x3a];
+    u16 unk_3a;
+} Obj;
+
 /* Colour animation (in / peak / out keys): o = particle (colour at 0x3a), p2 = resource
    (p2[0] = header with its colour at 0x22, p2[2] = colour anim: start, end, in, peak, out, flags at 8). */
-void func_0208546c(u8 *o, u32 *p2, s32 p3) {
+void func_0208546c(Obj *o, u32 *p2, s32 p3) {
     int ab;
     s32 b;
     int ar;
@@ -30,7 +40,7 @@ void func_0208546c(u8 *o, u32 *p2, s32 p3) {
     b2 = q[4];
     b3 = q[6];
     if (p3 < b2) {
-        *(u16 *) (o + 0x3a) = *(u16 *) q;
+        o->unk_3a = *(u16 *) q;
         return;
     }
     if (p3 < b5) {
@@ -44,13 +54,13 @@ void func_0208546c(u8 *o, u32 *p2, s32 p3) {
         cr  = (C >> 10) & 31;
         den = b5 - b2;
         num = p3 - b2;
-        if ((((u32) * (u16 *) (q + 8) << 29) >> 31) == 0) {
+        if ((((u32) ((Unk1 *) q)->unk_08 << 29) >> 31) == 0) {
             num = den;
         }
         g                   = num * (ag - cg) / den;
         r                   = num * (ar - cr) / den;
         b                   = num * (ab - cb) / den;
-        *(u16 *) (0x3a + o) = (cb + b) | ((cg + g) << 5) | ((cr + r) << 10);
+        *(u16 *) (0x3a + (u8 *) o) = (cb + b) | ((cg + g) << 5) | ((cr + r) << 10);
         return;
     }
     if (p3 < b3) {
@@ -66,14 +76,14 @@ void func_0208546c(u8 *o, u32 *p2, s32 p3) {
         cr   = (C >> 10) & 31;
         num  = p3 - b5;
         den2 = b3 - b5;
-        if ((((u32) * (u16 *) (q + 8) << 29) >> 31) == 0) {
+        if ((((u32) ((Unk1 *) q)->unk_08 << 29) >> 31) == 0) {
             num = den2;
         }
         g                   = num * (cg - ag) / den2;
         r                   = num * (cr - ar) / den2;
         b                   = num * (cb - ab) / den2;
-        *(u16 *) (0x3a + o) = (ab + b) | ((ag + g) << 5) | ((ar + r) << 10);
+        *(u16 *) (0x3a + (u8 *) o) = (ab + b) | ((ag + g) << 5) | ((ar + r) << 10);
         return;
     }
-    *(u16 *) (0x3a + o) = *(u16 *) (2 + q);
+    *(u16 *) (0x3a + (u8 *) o) = *(u16 *) (2 + q);
 }

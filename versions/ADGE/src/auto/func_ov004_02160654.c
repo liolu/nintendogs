@@ -5,12 +5,12 @@
 typedef struct { u8 v[4][29]; } Tbl;
 
 typedef struct {
-    u8 pad[0x264];
+    u8 unk_00[0x264];
     u16 screen[1];
 } Scr;
 
 typedef struct {
-    u8 pad0[0xbe0];
+    u8 unk_00[0xbe0];
     u16 pal[29];
     u16 list[10][72];
     u8 pad1[0x36c4 - 0x11ba];

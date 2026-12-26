@@ -1,7 +1,13 @@
 #include "m2c.h"
+#include "globals.h"
 
 typedef struct {
-    u8 pad[4];
+    u8 unk_00[0x8];
+    u16 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[4];
     u16 f4;
     u16 f6;
 } Obj;
@@ -16,14 +22,13 @@ Obj *func_020c0828(void);                           /* extern */
 u16 func_020bfafc(void);                            /* extern */
 s32 func_020c0088(M2C_UNK, u16 *);                  /* extern */
 void func_020c0b6c(void);                           /* extern */
-extern s32 data_02156eb4;
 extern u16 data_02156ea0;
 extern u16 data_02156ea4;
 
-void func_020c0ba4(u8 *arg0) {
+void func_020c0ba4(Unk1 *arg0) {
     u16 m;
 
-    if (func_020c0050((s32) arg0) == 0) {
+    if (func_020c0050((s32) (u8 *) arg0) == 0) {
         return;
     }
     if (data_02156eb4 != 0) {
@@ -31,7 +36,7 @@ void func_020c0ba4(u8 *arg0) {
         func_020c002c((M2C_UNK) func_020c0b6c, &out);
         return;
     }
-    m = *(u16 *) (arg0 + 8);
+    m = arg0->unk_08;
     switch (m) {
         case 5: {
             Obj *q;

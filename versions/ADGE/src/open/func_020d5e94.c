@@ -1,22 +1,5 @@
 #include "m2c.h"
-extern u8 data_02144280;
-extern u8 data_02144298;
-extern u8 data_021442b0;
-extern u8 data_021442c0;
-extern u8 data_021442d0;
-extern u8 data_021442f0;
-extern u8 data_021442fc;
-extern u8 data_02144314;
-extern u8 data_0214431c;
-extern u8 data_02144324;
-extern u8 data_0214432c;
-extern u8 data_02144344;
-extern u8 data_02144358;
-extern u8 data_0214436c;
-extern u8 data_02144378;
-extern u8 data_02144380;
-extern u8 data_02144394;
-extern u8 data_0214439c;
+#include "globals.h"
 void *func_020d5e94(s32 arg0) {
     void *p;
 

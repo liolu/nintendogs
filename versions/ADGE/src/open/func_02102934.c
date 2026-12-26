@@ -1,4 +1,9 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+} Obj;
 typedef struct {
     M2C_UNK unk_00;
     M2C_UNK unk_04;
@@ -16,10 +21,10 @@ void func_020b23f4(void *arg0, M2C_UNK (*arg1)(void *), void *arg2);
 void func_020b2360(void *arg0, M2C_UNK arg1);
 void func_020b2274(void *arg0);
 extern UnkStruct_020fa0d4 data_02149f8c;
-void func_02102934(void *arg0) {
+void func_02102934(Obj *arg0) {
     UnkStruct_020fa0d4 local;
 
-    switch (M2C_FIELD(arg0, s16 *, 0x90)) {
+    switch (arg0->unk_90) {
         case 2:
             func_02102c84(arg0);
             break;

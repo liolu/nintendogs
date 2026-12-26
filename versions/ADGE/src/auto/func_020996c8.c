@@ -1,10 +1,9 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_strength_reduction off" */
 /* func_020e1db0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 extern u32 data_02154ef4;
-extern s32 data_02154f00;
-extern s32 data_02154ef8;
 extern u32 data_02154ef0;
 extern u8 *data_02154efc;
 extern s16 *func_02097328(void);

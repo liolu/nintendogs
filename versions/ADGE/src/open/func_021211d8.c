@@ -1,4 +1,19 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x38];
+    s32 unk_38;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xe];
+    s16 unk_0e;
+} Obj;
 s32 func_01ffdb08(s32 arg0);
 s32 func_0202816c(s32 arg0);
 void *func_020ce154(s32 arg0);
@@ -12,11 +27,11 @@ s32 func_021211d8(s32 arg0, s32 arg1) {
     s32 ret   = 0;
     s16 found = -1;
     s16 i;
-    u8 *base;
+    Obj *base;
     u16 *p;
 
-    base = data_0215a04c;
-    p    = (u16 *) (base + 0x20);
+    base = (Obj *) data_0215a04c;
+    p    = (u16 *) ((u8 *) base + 0x20);
     for (i = 0; i < 3; i++, p = (u16 *) ((u8 *) p + 0x14)) {
         u16 f = *p;
         if (f & 1) {
@@ -31,7 +46,7 @@ s32 func_021211d8(s32 arg0, s32 arg1) {
             s32 x = 0;
             switch (arg1) {
                 case 0:
-                    x = func_01ffdb08(M2C_FIELD(base, s16 *, 0xE));
+                    x = func_01ffdb08(base->unk_0e);
                     break;
                 case 1:
                     x = func_01ffdb08(found);
@@ -43,8 +58,8 @@ s32 func_021211d8(s32 arg0, s32 arg1) {
         } break;
         case 0x30000:
             if (arg1 == 1) {
-                s32 tmp = M2C_FIELD(data_02159e30, s32 *, 0x38);
-                s16 *q  = (s16 *) func_020ce154(M2C_FIELD(data_0215a050, s16 *, 4));
+                s32 tmp = ((Unk1 *) data_02159e30)->unk_38;
+                s16 *q  = (s16 *) func_020ce154(((Unk2 *) data_0215a050)->unk_04);
                 ret     = func_020cbbe8(tmp, M2C_FIELD(data_02131358 + q[0] * 0xC, s32 *, 8), 1);
             }
             break;

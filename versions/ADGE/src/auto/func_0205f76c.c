@@ -1,6 +1,19 @@
 /* compiler: 1.2/base -pragma "avoid_byte all" */
 /* func_0205fb3c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u8 unk_02;
+    u8 unk_03;
+} Unk1;
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+} Obj;
 
 typedef struct {
     u8 b0;
@@ -18,7 +31,6 @@ typedef struct {
     u8 buf[36];
 } Conv;
 
-extern u16 data_02124d68[];
 extern u8 data_0213c9c8[];
 extern u8 data_0213c9d0[];
 extern u8 data_0213c9d8[];
@@ -51,16 +63,16 @@ u8 *func_0205f76c(u32 lo, u32 hi, u8 *end, u32 flags, u64 p5, u32 p6) {
     s32 nz;
     u32 uv2;
 
-    cv     = ((u8 *) &p5)[1];
+    cv     = ((Obj *) &p5)->unk_01;
     prec   = p6;
-    fl3    = ((u8 *) &flags)[3];
-    fl1    = ((u8 *) &flags)[1];
+    fl3    = ((Unk1 *) &flags)->unk_03;
+    fl1    = ((Unk1 *) &flags)->unk_01;
     c.l.b0 = 0;
     c.l.h2 = 32;
     func_020626bc(&c.l, lo, hi, &c.e);
     p = c.buf + 1 + c.buf[0];
     while (c.buf[0] > 1 && *--p == '0') {
-        c.buf[0] = (u8) (*(vu8 *) c.buf - 1);
+        c.buf[0] = (u8) (*(u8 *) c.buf - 1);
         c.e.exp  = c.e.exp + 1;
     }
     switch (c.buf[1]) {

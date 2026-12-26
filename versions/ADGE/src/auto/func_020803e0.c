@@ -1,11 +1,10 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 /* func_020802c0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 extern int data_021540c0;
 extern u8 data_027c0000[];
-extern u8 data_00001400[];
-extern u8 data_00000c00[];
 extern u32 func_0207fc98(void);
 
 u32 func_020803e0(u32 param_1) {

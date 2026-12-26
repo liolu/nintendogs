@@ -1,9 +1,9 @@
 /* compiler: 1.2/base */
 /* func_ov001_0215d5f0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 extern u8 data_ov001_0215c540[];
-extern u8 data_ov001_0215c1e4[];
 
 void func_ov001_0215b958(void) {
     s32 i = 0;

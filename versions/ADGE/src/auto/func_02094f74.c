@@ -1,15 +1,11 @@
 /* compiler: 1.2/base */
 /* func_020dd654 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 extern u32 data_02154688[];
 extern u32 data_027c005c[];
 extern u32 data_02154650;
-extern u32 data_0213d180[];
-extern u32 data_0213d188[];
-extern u32 data_0213d190[];
-extern u32 data_0213d198[];
-extern s32 data_02154610;
 
 extern void func_02095290(s32 a);
 extern u32 _u32_div_f(u32 a, u32 b);
@@ -67,7 +63,7 @@ s32 func_02094f74(s32 param_1, u32 *param_2, s32 param_3) {
 
     bVar2    = 0;
     *param_2 = data_02154688[4];
-    uVar9    = *(vu32 *) &data_02154688[4];
+    uVar9    = *(u32 *) &data_02154688[4];
     uVar8    = data_027c005c[13];
     bVar1    = 0;
     if (uVar8 >= uVar9 / 10) {

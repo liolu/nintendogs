@@ -1,11 +1,8 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" -pragma "opt_common_subs off" */
 /* func_020f1314 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u8 data_02131a38[];
-extern s32 data_02131a34;
-extern u8 data_02131770[];
-extern u8 data_02131aa4[];
 
 extern s32 func_02080978(s32 a, s32 b, s32 c);
 extern s32 func_020ce8c4(void);

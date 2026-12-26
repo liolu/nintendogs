@@ -2,7 +2,23 @@
 /* func_ov004_0216a5c4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x27];
+    u8 unk_b0;
+    u8 unk_b1[0x4b];
+    u16 unk_fc;
+    u8 unk_fe[0x38a];
+    s32 unk_488;
+} Obj;
+
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
     *(u8 *)(p) = (u8)(v);
@@ -34,18 +50,18 @@ void func_ov004_02168664(u8 *param_1)
     u32 sel;
 
     iVar1 = func_0202f9b4(param_1);
-    if (*(u16 *)(param_1 + 0xfc) < 0x78) {
+    if (((Obj *) param_1)->unk_fc < 0x78) {
         func_0204dd00(param_1, iVar1, 0, 0, 0);
         return;
     }
-    if (*(u16 *)(param_1 + 0xfc) < 0x87) {
+    if (((Obj *) param_1)->unk_fc < 0x87) {
         func_0203e5ac(param_1, 0, 0x8e);
         func_02026504(param_1);
         return;
     }
-    if (*(s32 *)(param_1 + 0x488) <= 0) {
+    if (((Obj *) param_1)->unk_488 <= 0) {
         k = 0x2710;
-        { u8 sw; u32 bv = *(u8 *)(param_1 + 0xb0); sw = SwapByte(bv & ~2u, (vu8 *)(param_1 + 0xb0)); (void)sw; }
+        { u8 sw; u32 bv = ((Obj *) param_1)->unk_b0; sw = SwapByte(bv & ~2u, (u8 *)(param_1 + 0xb0)); (void)sw; }
         func_02027f30(param_1, 0, k);
         func_02027f30(param_1, 6, 0);
         func_02027f30(param_1, 2, 0);
@@ -58,15 +74,15 @@ void func_ov004_02168664(u8 *param_1)
         func_02027f30(iVar1, 2, 0);
         func_02027f30(iVar1, 5, 0);
         func_02027f30(iVar1, 1, 0x2710);
-        func_02027aac(iVar1, (s8)*(s8 *)(param_1 + 0x88), 0);
+        func_02027aac(iVar1, (s8)((Obj *) param_1)->unk_88, 0);
         func_020446b0(16);
         func_0204462c(2);
-        t = *(s8 *)((u8 *)iVar1 + 0x88);
+        t = ((Unk1 *) iVar1)->unk_88;
         func_02035fcc(param_1, (s16)t);
         func_020511a8(param_1);
         return;
     }
-    if (*(s32 *)(param_1 + 0x488) >= 2) {
+    if (((Obj *) param_1)->unk_488 >= 2) {
         uVar3 = *data_0214da84 * 0x10dcd + 1;
         *data_0214da84 = uVar3;
         uVar3 = (u16)(((u32)(u16)uVar3 * 3u) >> 16);

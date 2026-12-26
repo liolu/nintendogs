@@ -1,5 +1,15 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x84];
+    u16 unk_84;
+} Obj;
+
 extern u16 *data_0215a04c;
 extern void *data_0215a064;
 extern u16 data_0214d5fc;
@@ -14,9 +24,9 @@ s32 func_02122174(s32 arg0) {
     ret = 0;
     if (*data_0215a04c == 0) {
         v = 0;
-        if (M2C_FIELD(data_0215a064, u16 *, 0x84) & 1) {
+        if (((Obj *) data_0215a064)->unk_84 & 1) {
             v = 1;
-        } else if ((u16) (M2C_FIELD(&data_0214d5fc, u16 *, 2) & 0xCF3) != 0) {
+        } else if ((u16) (((Unk1 *) &data_0214d5fc)->unk_02 & 0xCF3) != 0) {
             v = 1;
         }
     } else {

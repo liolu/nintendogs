@@ -1,6 +1,30 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xa0];
+    s8 unk_a0;
+    s8 unk_a1;
+    u8 unk_a2[0x58];
+    s16 unk_fa;
+    u8 unk_fc[0x170];
+    s32 unk_26c;
+    s32 unk_270;
+    s32 unk_274;
+    u8 unk_278[0x1ec];
+    s32 unk_464;
+    u8 unk_468[0x20];
+    s32 unk_488;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x2];
+    s16 unk_94;
+    s16 unk_96;
+} Obj;
+
 typedef struct V {
     s32 x;
     s32 y;
@@ -40,10 +64,10 @@ extern M data_02150e58;
 extern u16 *data_0215a04c;
 
 static inline s32 pred(u8 *t) {
-    if (*(s16 *) (t + 0x90) == 0 || *(s16 *) (t + 0x90) == 2) {
+    if (((Obj *) t)->unk_90 == 0 || ((Obj *) t)->unk_90 == 2) {
         return 1;
     }
-    if (*(s16 *) (t + 0x94) == 0x35 && func_020abb3c(t) == 0) {
+    if (((Obj *) t)->unk_94 == 0x35 && func_020abb3c(t) == 0) {
         return 1;
     }
     return 0;
@@ -98,9 +122,9 @@ void func_ov003_02194c60(u8 *arg0) {
         dz = pos.z - tgt.z;
         d2 = (s32) ((((s64) dx * dx) + 0x800) >> 12) + (s32) ((((s64) dz * dz) + 0x800) >> 12);
         if (d2 < 0xE1000 - func_02028114(arg0) * 50) {
-            *(s32 *) (arg0 + 0x26c) = pos.x + dx;
-            *(s32 *) (arg0 + 0x270) = 0;
-            *(s32 *) (arg0 + 0x274) = pos.z + dz;
+            ((Unk1 *) arg0)->unk_26c = pos.x + dx;
+            ((Unk1 *) arg0)->unk_270 = 0;
+            ((Unk1 *) arg0)->unk_274 = pos.z + dz;
             func_0203910c(arg0);
         } else if (d2 > 0xE1000 + func_02028114(arg0) * 50) {
             *(V *) (arg0 + 0x26c) = tgt;
@@ -115,8 +139,8 @@ void func_ov003_02194c60(u8 *arg0) {
         func_0206823c(&tgt, (V *) (arg0 + 0x2a0), &s60);
         f1 = func_02009f28(&s54, &s60) == 0;
         f2 = w.y < 0x800;
-        if (*(s16 *) (t + 0x90) != 3) {
-            *(s32 *) (arg0 + 0x464) = *(s32 *) (arg0 + 0x464) + 1;
+        if (((Obj *) t)->unk_90 != 3) {
+            ((Unk1 *) arg0)->unk_464 = ((Unk1 *) arg0)->unk_464 + 1;
         }
     }
     if (func_02028714(arg0, 0, 1) != 0) {
@@ -125,10 +149,10 @@ void func_ov003_02194c60(u8 *arg0) {
     if (func_0203560c(arg0, t) != 0) {
         return;
     }
-    *(s32 *) (arg0 + 0x488) = *(s32 *) (arg0 + 0x488) + 1;
+    ((Unk1 *) arg0)->unk_488 = ((Unk1 *) arg0)->unk_488 + 1;
     if (*data_0215a04c == 0x8003) {
         res = 0;
-    } else if (*(s16 *) (arg0 + 0xfa) == 0x23) {
+    } else if (((Unk1 *) arg0)->unk_fa == 0x23) {
         res = 0;
     } else {
         if (t == 0 || pred(t) != 0) {
@@ -146,17 +170,17 @@ void func_ov003_02194c60(u8 *arg0) {
     if (res != 0) {
         return;
     }
-    if (f1 != 0 || f2 != 0 || *(s32 *) (arg0 + 0x464) > 8) {
+    if (f1 != 0 || f2 != 0 || ((Unk1 *) arg0)->unk_464 > 8) {
         func_ov003_02198408(arg0);
         return;
     }
-    if (*(s8 *) (arg0 + 0xa0) != 0) {
+    if (((Unk1 *) arg0)->unk_a0 != 0) {
         return;
     }
-    if (*(s8 *) (arg0 + 0xa1) != 0) {
+    if (((Unk1 *) arg0)->unk_a1 != 0) {
         return;
     }
-    if (*(s16 *) (t + 0x96) == 0x11) {
+    if (((Obj *) t)->unk_96 == 0x11) {
         func_0203e5e8(arg0, 0x437);
         return;
     }

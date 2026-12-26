@@ -1,6 +1,25 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x1c];
+    u8 *unk_1c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4c];
+    s32 unk_4c;
+    u8 unk_50[0x8];
+    s32 unk_58;
+    u8 unk_5c[0x8];
+    s32 unk_64;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x9c];
+    s16 unk_9c;
+} Obj;
+
+typedef struct {
     s32 x;
     s32 y;
     s32 z;
@@ -20,20 +39,20 @@ s32 func_02006a20(Vec *arg0, Vec *arg1);
 void func_0206823c(Vec *arg0, Vec *arg1, Vec *arg2);
 void func_0206810c(const Vec *arg0, const Vec *arg1, Vec *arg2);
 
-void func_02100a4c(void *arg0, Mtx33 *arg1) {
+void func_02100a4c(Obj *arg0, Mtx33 *arg1) {
     Vec a;
     Vec d;
     Vec b;
     Vec c;
 
-    func_02044980(M2C_FIELD(arg0, s16 *, 0x9C));
-    a.x = M2C_FIELD(data_02150e58, s32 *, 0x4C);
-    a.y = M2C_FIELD(data_02150e58, s32 *, 0x58);
-    a.z = M2C_FIELD(data_02150e58, s32 *, 0x64);
+    func_02044980(arg0->unk_9c);
+    a.x = ((Unk1 *) data_02150e58)->unk_4c;
+    a.y = ((Unk1 *) data_02150e58)->unk_58;
+    a.z = ((Unk1 *) data_02150e58)->unk_64;
     a.x >>= 2;
     a.y >>= 2;
     a.z >>= 2;
-    b   = *(Vec *) (M2C_FIELD(data_0215a064, u8 **, 0x1C) + 0x48);
+    b   = *(Vec *) (((Unk2 *) data_0215a064)->unk_1c + 0x48);
     c.x = b.x >> 2;
     c.y = b.y >> 2;
     c.z = b.z >> 1;

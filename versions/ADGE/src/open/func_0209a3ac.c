@@ -1,15 +1,16 @@
 #include "m2c.h"
+#include "globals.h"
 
 typedef struct {
     u16 unk_0x00;       /* 0x00 */
     s16 unk_0x02;       /* 0x02 */
     s16 id;             /* 0x04 */
-    u8 pad_0x06[0x6];
+    u8 unk_06[0x6];
     u16 unk_0x0C;       /* 0x0C */
-    u8 pad_0x0E[0x6];
+    u8 unk_0e[0x6];
     u16 unk_0x14;       /* 0x14 */
     s16 unk_0x16;       /* 0x16 */
-    u8 pad_0x18[0x8];
+    u8 unk_18[0x8];
 } Unk_0209a3ac;
 
 typedef struct {
@@ -28,7 +29,6 @@ typedef struct {
 extern Unk_0209a3ac data_02147e8c[];
 extern TblA_0209a3ac data_0213d1b0;
 extern TblB_0209a3ac data_0213d1bc;
-extern s32 data_021555ec;
 extern s32 func_02080978(void);
 
 void func_0209a3ac(s32 arg0) {

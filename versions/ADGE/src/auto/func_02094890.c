@@ -1,6 +1,17 @@
 /* compiler: 1.2/base */
 /* func_020dcfa4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x14];
+    u8 *unk_14;
+} Obj;
 
 typedef struct {
     s32 w[4];
@@ -8,12 +19,11 @@ typedef struct {
 typedef struct {
     s32 w[6];
 } Ent;
-typedef volatile s32 vs32;
+typedef s32 s32;
 
 extern s32 func_02093b94(u8 *p, Ent *e);
 extern s32 func_02092ef8(u8 *p, Ent *e);
 extern s32 _u32_div_f(s32 a, s32 b);
-extern s32 data_0213d16c;
 
 u8 *func_02094890(u8 *param_1, u8 *param_2) {
     s32 k;
@@ -89,7 +99,7 @@ u8 *func_02094890(u8 *param_1, u8 *param_2) {
     }
 
     tab[8].w[0] = cnt;
-    uv          = *(u16 *) (*(u8 **) (param_1 + 0x14));
+    uv          = *(u16 *) (((Obj *) param_1)->unk_14);
     if (uv > 8000) {
         scale = scale + (((s32) (uv - 8000) / 500) << 10);
         if (scale > 10240) {
@@ -136,7 +146,7 @@ u8 *func_02094890(u8 *param_1, u8 *param_2) {
     if (nz == 0) {
         goto else_arm;
     }
-    if (tab[0].w[3] >= *(s32 *) (param_2 + 4) + 0x4800) {
+    if (tab[0].w[3] >= ((Unk1 *) param_2)->unk_04 + 0x4800) {
         goto then_arm;
     }
 else_arm:

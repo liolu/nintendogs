@@ -1,9 +1,14 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x9e8];
+    u8 *unk_9e8;
+} Obj;
 
 extern u8 *data_027c0b64;
 extern s8 data_0213aa2d[];
-extern u8 data_0213aa24[];
 extern void func_01ff810c();
 extern void func_0206823c();
 extern void func_01ff89d0();
@@ -14,7 +19,7 @@ extern void func_01ff8058();
 
 void func_01ff9428(s32 arg0, s32 *obj, s32 idx, s32 extra3) {
     s32 tmp[25];
-    u8 *base;
+    Obj *base;
     s32 r6;
     s32 r5;
     s32 r3;
@@ -22,16 +27,15 @@ void func_01ff9428(s32 arg0, s32 *obj, s32 idx, s32 extra3) {
     s32 v2;
     s32 v1;
     s32 v3;
-    s32 off;
 
-    base = data_027c0b64;
+    base = (Obj *) data_027c0b64;
     r4   = obj[11];
     r5   = obj[10];
     r6   = obj[9];
-    if (*(s8 *) (idx + base + 0x8f) == 3) {
-        func_01ff810c(obj, base + 0x1e0, obj);
+    if (*(s8 *) (idx + (u8 *) base + 0x8f) == 3) {
+        func_01ff810c(obj, (u8 *) base + 0x1e0, obj);
         r3 = idx * 12;
-        func_0206823c(0x3c0 + base + r3, base + 0x3d8 + r3, tmp);
+        func_0206823c(0x3c0 + (u8 *) base + r3, (u8 *) base + 0x3d8 + r3, tmp);
         v3     = obj[8];
         v2     = obj[7];
         tmp[6] = obj[6];
@@ -51,21 +55,21 @@ void func_01ff9428(s32 arg0, s32 *obj, s32 idx, s32 extra3) {
         obj[6] = tmp[6];
         obj[7] = tmp[7];
         obj[8] = tmp[8];
-        func_01ff810c(obj, base + 0x210, obj);
+        func_01ff810c(obj, (u8 *) base + 0x210, obj);
     }
-    if (*(s32 *) (base + idx * 4 + 0x438) < 0x1000) {
-        func_01ff86bc(0x5ec + base + idx * 0x30, obj, obj, *(s32 *) (base + idx * 4 + 0x438));
+    if (*(s32 *) ((u8 *) base + idx * 4 + 0x438) < 0x1000) {
+        func_01ff86bc(0x5ec + (u8 *) base + idx * 0x30, obj, obj, *(s32 *) ((u8 *) base + idx * 4 + 0x438));
     }
     obj[9]  = r6;
     obj[10] = r5;
     obj[11] = r4;
-    func_0206ccdc(obj, base + 0x5ec + idx * 0x30);
-    if (data_0213aa2d[*(u16 *) (*(u8 **) (base + 0x9e8)) * 100] != 0) {
+    func_0206ccdc(obj, (u8 *) base + 0x5ec + idx * 0x30);
+    if (data_0213aa2d[*(u16 *) (base->unk_9e8) * 100] != 0) {
         return;
     }
-    tmp[9]  = *(s32 *) (data_0213aa24 + *(u16 *) (*(u8 **) (base + 0x9e8)) * 100);
+    tmp[9]  = *(s32 *) (data_0213aa24 + *(u16 *) (base->unk_9e8) * 100);
     tmp[10] = 0;
     tmp[11] = tmp[10];
-    func_01ff810c(obj, base + 0x1e0, &tmp[12]);
-    func_01ff8058(&tmp[9], &tmp[12], base + 0x2f4 + idx * 12);
+    func_01ff810c(obj, (u8 *) base + 0x1e0, &tmp[12]);
+    func_01ff8058(&tmp[9], &tmp[12], (u8 *) base + 0x2f4 + idx * 12);
 }

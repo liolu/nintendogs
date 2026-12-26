@@ -3,6 +3,11 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x20];
+    u8 *unk_20;
+} Obj;
+
+typedef struct {
     s32 x;
     s32 y;
     s32 z;
@@ -18,7 +23,7 @@ typedef struct {
 } CEnt;
 
 typedef struct {
-    u8 pad0[4];
+    u8 unk_00[4];
     u8 f04;
     s8 f05;
     s8 f06;
@@ -40,7 +45,7 @@ typedef struct {
     s8 f16[3];
     u8 f19[3];
     u8 f1c[3];
-    u8 pad1f;
+    u8 unk_1f;
     s16 f20;
     u16 f22;
     u16 f24;
@@ -49,7 +54,7 @@ typedef struct {
     u16 f2a;
     u16 f2c[6];
     u16 f38[3];
-    u16 pad3e;
+    u16 unk_3e;
     u32 f40;
     s32 f44;
     u32 f48[3];
@@ -81,9 +86,9 @@ typedef struct {
 } Game;
 
 typedef struct {
-    u8 pad[0x20];
+    u8 unk_00[0x20];
     s32 f20;
-    u8 pad2[4];
+    u8 unk_24[4];
     s32 f28;
 } Res;
 
@@ -202,7 +207,7 @@ void func_02043bbc(void) {
     if (res != 0) {
         data_0214da84->v74 = *(V3 *) ((u8 *) res + 8);
     }
-    n = *(s16 *) (*(u8 **) (data_0214da7c + 0x20) + 0x26);
+    n = *(s16 *) (((Obj *) data_0214da7c)->unk_20 + 0x26);
     for (m = 0; m < n; m++) {
         res = func_0200c488(9, m);
         if (res != 0 && res->f28 != 0) {

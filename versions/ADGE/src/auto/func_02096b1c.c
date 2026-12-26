@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
 /* func_020df20c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 extern u32 data_02154638;
 extern u32 data_0215465c;
@@ -11,7 +12,6 @@ extern u8 data_021545e8[];
 extern u16 data_02154600[];
 extern u8 data_021545e4[];
 extern u16 data_021545f0[];
-extern u32 data_0213d174;
 extern u32 data_0213d178;
 extern u32 func_02099940(void);
 extern void func_020975ac(void);

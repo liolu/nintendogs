@@ -13,8 +13,6 @@ void func_020090bc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_S12 data_021384d4;
 M2C_UNK func_01ffdb08(M2C_UNK);
 void func_020090bc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-extern M2C_S12 data_021384bc;
-extern M2C_S12 data_021384ec;
 void func_02008ae8(M2C_UNK arg0, void *arg1) {
     M2C_S12 buf;
     M2C_UNK ret;

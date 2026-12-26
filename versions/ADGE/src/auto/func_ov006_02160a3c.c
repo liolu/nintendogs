@@ -7,11 +7,11 @@ extern void func_02068270(s32 *a, s32 *b, s32 *c);
 extern void func_ov006_02160f94(s32 p, s32 i);
 
 typedef struct {
-    s32 pad0;
+    s32 unk_00;
     s32 flag[2];
     s32 a[6];
     s32 b[6];
-    u8 pad1[16];
+    u8 unk_3c[16];
     s32 cnt[2];
     u8 *ptr;
     u8 *ptr2[2];

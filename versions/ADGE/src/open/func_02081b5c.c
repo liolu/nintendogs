@@ -18,9 +18,9 @@ typedef struct {
 } UnkResource;
 
 typedef struct {
-    char pad0[0x18];
+    char unk_00[0x18];
     UnkResource *resource; /* 0x18 */
-    char pad1c[4];
+    char unk_1c[4];
     UnkVec32 mid;          /* 0x20 */
     char pad2c[0x10];
     UnkVec16 dir;          /* 0x3c */

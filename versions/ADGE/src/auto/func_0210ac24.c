@@ -3,23 +3,29 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0xc838];
+    s32 unk_c838;
+    s32 unk_c83c;
+} Obj;
+
+typedef struct {
     u16 f0;
-    u8 pad2[0x6e];
+    u8 unk_02[0x6e];
     s16 f70;
-    u8 pad72[0x5da];
+    u8 unk_72[0x5da];
     u16 f64c;
 } DogData;
 
 typedef struct {
-    u8 pad0[0xc];
+    u8 unk_00[0xc];
     u32 fc;
     u32 f10;
-    u8 pad14[0x10];
+    u8 unk_14[0x10];
     u32 f24;
 } MsgSys;
 
 typedef struct {
-    u8 pad0[6];
+    u8 unk_00[6];
     u16 f6;
 } Entry;
 
@@ -244,8 +250,8 @@ void func_0210ac24(Menu *menu)
             break;
         }
     }
-    *(s32 *)(data_02159e70 + 0xc838) = 3;
-    *(s32 *)(data_02159e70 + 0xc83c) = 0;
+    ((Obj *) data_02159e70)->unk_c838 = 3;
+    ((Obj *) data_02159e70)->unk_c83c = 0;
     func_020d6240(64, data_0214b740, data_0214b754, data_0214b768, data_0214b76c);
     if (func_020280f0(dog) == 0) {
         func_020eb9fc(2, 2, 0);

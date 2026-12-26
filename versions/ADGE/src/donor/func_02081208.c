@@ -9,15 +9,15 @@ typedef struct Entry {
     u32 data[8];
 } Entry;
 typedef struct UnkStruct_020fa0fc_2 {
-    u32 pad_00[6];
+    u32 unk_00[6];
     u32 **unk_18;
 } UnkStruct_020fa0fc_2;
 typedef struct Parent {
-    u32 pad_00;
+    u32 unk_00;
     u32 unk_04;
-    u32 pad_08;
+    u32 unk_08;
     u32 unk_0C;
-    u32 pad_10[3];
+    u32 unk_10[3];
     Entry *unk_1C;
 } Parent;
 extern UnkStruct_020fa0fc_2 *func_02085b04(u32 *parent_field_c, UnkStruct_020fa0fc *local);

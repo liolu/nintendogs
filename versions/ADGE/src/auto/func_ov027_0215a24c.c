@@ -1,14 +1,23 @@
 /* compiler: 1.2/b56 */
 /* func_ov027_0215c1b8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    int unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x28];
+    int unk_28;
+} Obj;
 
 typedef struct {
     u16 v;
 } S16;
 
 extern int *data_ov027_0215a660;
-extern u16 data_ov027_0215a600;
-extern u16 data_ov027_0215a604;
 extern int data_02159e30;
 extern int data_02159e5c;
 extern void func_020ca618(int a);
@@ -24,6 +33,6 @@ void func_ov027_0215a24c(void) {
     func_020ca618(*data_ov027_0215a660);
     s1.v   = data_ov027_0215a600;
     s2.v   = data_ov027_0215a604;
-    psVar3 = func_020cbbe8(*(int *) (data_02159e30 + 0x28), 0x27d8, 0);
-    func_020cacf0(asStack_1c, data_02159e5c, *(int *) ((u8 *) data_ov027_0215a660 + 4), s1, s2, 1, 1, psVar3, 1, 0);
+    psVar3 = func_020cbbe8(((Obj *) data_02159e30)->unk_28, 0x27d8, 0);
+    func_020cacf0(asStack_1c, data_02159e5c, ((Unk1 *) data_ov027_0215a660)->unk_04, s1, s2, 1, 1, psVar3, 1, 0);
 }

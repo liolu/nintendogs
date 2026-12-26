@@ -1,4 +1,17 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x42];
+    s32 unk_d4;
+    s32 unk_d8;
+    s32 unk_dc;
+    s32 unk_e0;
+    s32 unk_e4;
+    s32 unk_e8;
+} Obj;
 typedef struct {
     M2C_UNK unk_00;
     M2C_UNK unk_04;
@@ -16,10 +29,8 @@ void func_020b23f4(void *arg0, M2C_UNK (*arg1)(void *), void *arg2);
 void func_020b2360(void *arg0, M2C_UNK arg1);
 void func_020b2274(void *arg0);
 void func_020c454c(void *arg0);
-extern s32 data_02140c14;
-extern s32 data_02140c18;
 extern UnkStruct_020fa0d4 data_02140c1c;
-void func_020c4408(void *arg0) {
+void func_020c4408(Obj *arg0) {
     UnkStruct_020fa0d4 local;
     M2C_UNK vec[6];
     M2C_UNK val;
@@ -27,24 +38,24 @@ void func_020c4408(void *arg0) {
     M2C_UNK a1;
     M2C_UNK a2;
 
-    switch (M2C_FIELD(arg0, s16 *, 0x90)) {
+    switch (arg0->unk_90) {
         case 2:
             func_020b27dc(arg0);
             val    = data_02140c18;
-            a2     = M2C_FIELD(arg0, s32 *, 0xDC);
-            a1     = M2C_FIELD(arg0, s32 *, 0xD8);
-            a0     = M2C_FIELD(arg0, s32 *, 0xD4);
+            a2     = arg0->unk_dc;
+            a1     = arg0->unk_d8;
+            a0     = arg0->unk_d4;
             vec[0] = a0;
             vec[1] = a1;
             vec[2] = a2;
-            a2     = M2C_FIELD(arg0, s32 *, 0xE8);
-            a1     = M2C_FIELD(arg0, s32 *, 0xE4);
-            a0     = M2C_FIELD(arg0, s32 *, 0xE0);
+            a2     = arg0->unk_e8;
+            a1     = arg0->unk_e4;
+            a0     = arg0->unk_e0;
             vec[3] = a0;
             vec[4] = a1;
             vec[5] = a2;
-            func_01ff832c(-val, vec, (void *) ((u8 *) arg0 + 0xBC), (void *) ((u8 *) arg0 + 0xBC));
-            func_01ff832c(-data_02140c14, &vec[3], (void *) ((u8 *) arg0 + 0xBC), (void *) ((u8 *) arg0 + 0xBC));
+            func_01ff832c(-val, vec, (void *) ((u8 *) (u8 *) arg0 + 0xBC), (void *) ((u8 *) (u8 *) arg0 + 0xBC));
+            func_01ff832c(-data_02140c14, &vec[3], (void *) ((u8 *) (u8 *) arg0 + 0xBC), (void *) ((u8 *) (u8 *) arg0 + 0xBC));
             break;
         case 3:
             func_020c471c(arg0);

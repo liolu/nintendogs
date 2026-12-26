@@ -1,6 +1,13 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+    u8 unk_0c[0x1c];
+    s32 unk_28;
+} Obj;
+
 M2C_UNK func_02003aa0(M2C_UNK (*)(), M2C_UNK *);    /* extern */
 M2C_UNK func_02003c90(M2C_UNK);                     /* extern */
 M2C_UNK func_02003de8(M2C_UNK);                     /* extern */
@@ -32,11 +39,11 @@ s32 func_021125bc(s32 *arg0) {
         func_02003fa4();
         func_0207cb18();
         func_02003eec();
-    } while (M2C_FIELD(data_0215a054, s32 *, 8) == 0);
+    } while (((Obj *) data_0215a054)->unk_08 == 0);
     func_02003c90(0x3C);
     func_02003aa0(func_02112674, &func_02112668);
     var_r4 = 0;
-    if (M2C_FIELD(data_0215a054, s32 *, 0x28) == 0) {
+    if (((Obj *) data_0215a054)->unk_28 == 0) {
         var_r4 = 1;
     }
     func_020d0cc8();

@@ -5,7 +5,7 @@
  * by tools/donor_match.py */
 struct Node65 {
     int key;
-    char pad[0x24];
+    char unk_04[0x24];
     struct Node65 *next;
 };
 extern struct Node65 *func_02070064(void);

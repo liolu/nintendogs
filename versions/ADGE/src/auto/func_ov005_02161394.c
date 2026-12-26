@@ -4,7 +4,7 @@
 
 typedef struct {
     s16 f00;
-    u8 pad02[0x0a];
+    u8 unk_02[0x0a];
     u32 f0c;
     u32 f10;
     u32 f14;

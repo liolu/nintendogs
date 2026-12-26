@@ -1,9 +1,18 @@
 #include "m2c.h"
-extern s32 *data_0213ec58;
-extern s32 *data_0213ec5c;
-extern s32 *data_0213ec50;
-extern s32 *data_0213ec4c;
-extern s32 *data_0213ec54;
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    u8 unk_0c[0x4];
+    s32 unk_10;
+    u8 unk_14[0x4];
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+    s32 unk_24;
+} Obj;
 extern s32 func_01ffdb08(s32 arg0);
 extern void func_020b2a54(s32 arg0, void *arg1);
 extern void func_02027658(s32 arg0, void *arg1);
@@ -13,7 +22,7 @@ extern void func_01ff832c(s32 arg0, void *arg1, void *arg2, void *arg3);
 extern s32 func_02067cbc(void *arg0, void *arg1);
 extern void func_02067ca0(s32 arg0, s32 arg1);
 extern s32 func_02068654(void);
-void func_020b2ea8(u8 *dst, s32 arg1) {
+void func_020b2ea8(Obj *dst, s32 arg1) {
     u8 tmp[12];
     s32 idx;
     s32 g;
@@ -26,25 +35,25 @@ void func_020b2ea8(u8 *dst, s32 arg1) {
     idx                = func_01ffdb08(arg1);
     g                  = (s32) data_0213ec58;
     h                  = (s32) data_0213ec5c;
-    *(s32 *) (dst + 0) = 0;
-    *(s32 *) (dst + 4) = h;
-    *(s32 *) (dst + 8) = g;
-    func_020b2a54(idx, dst + 0xC);
-    func_02027658(idx, dst + 0xC);
+    dst->unk_00 = 0;
+    dst->unk_04 = h;
+    dst->unk_08 = g;
+    func_020b2a54(idx, (u8 *) dst + 0xC);
+    func_02027658(idx, (u8 *) dst + 0xC);
     func_02027680(idx, tmp);
     m                     = (s32) data_0213ec50;
     r                     = func_02028120(idx);
-    *(s32 *) (dst + 0x10) = (s32) (((s64) r * m + 0x800) >> 12);
+    dst->unk_10 = (s32) (((s64) r * m + 0x800) >> 12);
     m                     = (s32) data_0213ec4c;
     r                     = func_02028120(idx);
-    func_01ff832c((s32) (((s64) r * m + 0x800) >> 12), tmp, dst + 0xC, dst + 0xC);
-    *(s32 *) (dst + 0x18) = 0;
-    *(s32 *) (dst + 0x1C) = 0x1000;
-    *(s32 *) (dst + 0x20) = 0;
+    func_01ff832c((s32) (((s64) r * m + 0x800) >> 12), tmp, (u8 *) dst + 0xC, (u8 *) dst + 0xC);
+    dst->unk_18 = 0;
+    dst->unk_1c = 0x1000;
+    dst->unk_20 = 0;
     m                     = (s32) data_0213ec54;
     r                     = func_02028120(idx);
-    v                     = func_02067cbc(dst + 0xC, dst);
+    v                     = func_02067cbc((u8 *) dst + 0xC, (u8 *) dst);
     func_02067ca0((s32) (((s64) r * m + 0x800) >> 12), v);
     x                     = func_02068654();
-    *(s32 *) (dst + 0x24) = (s32) (((s64) x * 0x1680000 + 0x80000) >> 20);
+    dst->unk_24 = (s32) (((s64) x * 0x1680000 + 0x80000) >> 20);
 }

@@ -1,8 +1,9 @@
 /* compiler: 1.2/b56 */
 /* func_02097cb4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-typedef volatile s16 vs16;
+typedef s16 s16;
 
 typedef struct Obj {
     u8 p00[12];
@@ -44,14 +45,13 @@ typedef struct {
     u16 h2;
 } Tab4;
 typedef struct {
-    u8 pad[0x18];
+    u8 unk_00[0x18];
     u32 fn18;
 } Vt;
 
 extern Obj *data_02159e64;
 extern u32 data_02159e60;
 extern u32 data_02159e5c;
-extern u16 data_02130f9c;
 extern Tab4 data_0214d624;
 extern Vt data_02134f84;
 
@@ -124,7 +124,7 @@ void func_020d2d84(void) {
             }
             {
                 s32 v = ((s32(*)(s32)) data_02134f84.fn18)(func_02067ca0((s32) data_02159e64->counter << 12, 0xf000));
-                data_02159e64->p92 = ((s32) (((s64) (v) * 786432 + 0x800) >> 12) >> 12) - 192;
+                data_02159e64->p92 = ((s32) (((s64) v * 786432 + 0x800) >> 12) >> 12) - 192;
             }
             return;
         case 2:
@@ -380,7 +380,7 @@ void func_020d2d84(void) {
             }
             {
                 s32 v = ((s32(*)(s32)) data_02134f84.fn18)(func_02067ca0((s32) data_02159e64->counter << 12, 0xf000));
-                data_02159e64->p92 = ((s32) (((s64) (v) * 786432 + 0x800) >> 12) >> 12);
+                data_02159e64->p92 = ((s32) (((s64) v * 786432 + 0x800) >> 12) >> 12);
             }
             break;
         default:

@@ -2,6 +2,21 @@
 /* func_020c154c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x1c];
+    s32 unk_1c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x6];
+    s16 unk_98;
+    s16 unk_9a;
+    u8 unk_9c[0x178];
+    u8 *unk_214;
+} Obj;
+
 extern u8 *data_027c0b64;
 extern s64 data_02124d28;
 extern s32 func_01ffdb08(s32 a);
@@ -18,8 +33,8 @@ extern void func_0206ccdc(u8 *a, s32 *b);
 
 void func_020ab154(s32 p1, s32 *out) {
     u8 **pg;
-    u8 *g;
-    u8 *r7;
+    Obj *g;
+    Unk1 *r7;
     s32 r6;
     u32 r5;
     s32 r0v;
@@ -30,10 +45,10 @@ void func_020ab154(s32 p1, s32 *out) {
     s32 F[58];
 
     pg  = (u8 **) &data_027c0b64;
-    g   = *pg;
-    r7  = *(u8 **) (g + 0x214);
-    r0v = func_01ffdb08(*(s16 *) (g + 0x98));
-    w1  = *(s32 *) (r7 + 0x1c);
+    g   = (Obj *) (*pg);
+    r7  = (Unk1 *) (g->unk_214);
+    r0v = func_01ffdb08(g->unk_98);
+    w1  = r7->unk_1c;
     r6  = 0;
     if (w1 == 1) {
         if (r0v != 0) {
@@ -41,8 +56,8 @@ void func_020ab154(s32 p1, s32 *out) {
             goto JOIN;
         }
     }
-    if (w1 == 0 && *(s16 *) (g + 0x90) == 7 && r0v != 0) {
-        r6 = func_01ffdb08(*(s16 *) (g + 0x9a));
+    if (w1 == 0 && g->unk_90 == 7 && r0v != 0) {
+        r6 = func_01ffdb08(g->unk_9a);
     }
 JOIN:
     if (r6 != 0) {
@@ -60,7 +75,7 @@ JOIN:
         (F + 6)[2] = -(F + 6)[2];
         m4         = (F + 45)[4];
         m3         = (F + 45)[3];
-        func_020a8ac8(g, r6, (F + 0));
+        func_020a8ac8((u8 *) g, r6, (F + 0));
         func_01ff832c(-2458, (F + 3), (F + 0), (F + 0));
         out[0] = (F + 6)[0];
         out[1] = (F + 6)[1];
@@ -84,8 +99,8 @@ JOIN:
         return;
     }
     r5 = func_02067ca0(0xb33, 0x1000);
-    func_020bd064(r7, 0, (F + 21));
-    func_020bd064(r7, 1, (F + 24));
+    func_020bd064((u8 *) r7, 0, (F + 21));
+    func_020bd064((u8 *) r7, 1, (F + 24));
     func_0206823c((F + 24), (F + 21), (F + 27));
     {
         s32 q1 = (F + 27)[1];
@@ -95,7 +110,7 @@ JOIN:
         }
     }
     func_01ff832c(-1638, (F + 27), (F + 21), (F + 30));
-    func_0206ccdc(r7 + 0x20, out);
+    func_0206ccdc((u8 *) r7 + 0x20, out);
     func_02067010((F + 33), r5, r5, r5);
     func_01ff810c((F + 33), out, out);
     {

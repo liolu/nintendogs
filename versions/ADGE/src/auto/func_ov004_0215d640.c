@@ -1,7 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_ov004_0215f5a0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-typedef volatile s32 vs32;
+typedef s32 s32;
 
 typedef struct {
     u8 x;
@@ -19,7 +19,7 @@ typedef struct {
     u8 y;
     s16 px;
     s16 py;
-    u8 pad6[2];
+    u8 unk_06[2];
     s32 n;
     Cell cells[1];
 } Piece;
@@ -34,9 +34,9 @@ typedef struct {
 
 typedef struct {
     u8 state;
-    u8 pad01[7];
+    u8 unk_01[7];
     s32 f08;
-    u8 pad0c[4];
+    u8 unk_0c[4];
     Cam cam;
     u8 pad1a[2];
     u8 f1c;

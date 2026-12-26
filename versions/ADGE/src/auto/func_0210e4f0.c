@@ -1,6 +1,38 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+} Unk4;
+
+typedef struct {
+    u16 unk_00;
+    u8 unk_02[0x2];
+    s32 unk_04;
+} Unk3;
+
+typedef struct {
+    u16 unk_00;
+    u8 unk_02[0x2];
+    s32 unk_04;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+    u8 unk_10[0x8];
+    s32 unk_18;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    void *unk_04;
+    u8 unk_08[0x4];
+    void *unk_0c;
+    void *unk_10;
+} Obj;
+
 M2C_UNK func_02003aa0(M2C_UNK (*)(), M2C_UNK *);    /* extern */
 M2C_UNK func_02003c90(M2C_UNK);                     /* extern */
 M2C_UNK func_02003de8(M2C_UNK);                     /* extern */
@@ -34,23 +66,23 @@ extern M2C_UNK func_0210e6bc;
 s32 func_0210e4f0(void) {
     s32 temp_r4;
     u16 temp_r1;
-    void *temp_r2;
-    void *temp_r2_2;
-    void *var_r2;
+    Unk2 *temp_r2;
+    Unk3 *temp_r2_2;
+    Unk1 *var_r2;
 
     func_0210e924();
     func_02096c3c();
     func_02003de8(0xF);
-    var_r2 = M2C_FIELD(data_0215a044, void **, 4);
-    if (M2C_FIELD(var_r2, s32 *, 0xC) == 0) {
+    var_r2 = (Unk1 *) (((Obj *) data_0215a044)->unk_04);
+    if (var_r2->unk_0c == 0) {
         do {
             func_0200412c();
             func_0210e770();
             func_02003fa4();
-            temp_r2 = M2C_FIELD(data_0215a044, void **, 0xC);
-            func_0206bb1c(M2C_FIELD(temp_r2, s32 *, 4), 0, M2C_FIELD(temp_r2, u16 *, 0) * 8);
-            temp_r2_2 = M2C_FIELD(data_0215a044, void **, 0x10);
-            func_0206bab4(M2C_FIELD(temp_r2_2, s32 *, 4), 0, M2C_FIELD(temp_r2_2, u16 *, 0) * 8);
+            temp_r2 = (Unk2 *) (((Obj *) data_0215a044)->unk_0c);
+            func_0206bb1c(temp_r2->unk_04, 0, temp_r2->unk_00 * 8);
+            temp_r2_2 = (Unk3 *) (((Obj *) data_0215a044)->unk_10);
+            func_0206bab4(temp_r2_2->unk_04, 0, temp_r2_2->unk_00 * 8);
             func_020d6688();
             if (M2C_FIELD(&data_0214d758, M2C_UNK(**)(M2C_UNK *), 0x14) != NULL) {
                 M2C_FIELD(&data_0214d758, M2C_UNK(**)(M2C_UNK *), 0x14)(&data_0214d758);
@@ -62,15 +94,15 @@ s32 func_0210e4f0(void) {
             func_020fe334();
             func_0207cb18();
             func_020422d8();
-            if (M2C_FIELD(data_0215a058, u16 *, 4) & 1) {
+            if (((Unk4 *) data_0215a058)->unk_04 & 1) {
                 func_021137b8();
             }
             func_020d65a0();
             func_02003eec();
-            var_r2 = M2C_FIELD(data_0215a044, void **, 4);
-        } while (M2C_FIELD(var_r2, s32 *, 0xC) == 0);
+            var_r2 = (Unk1 *) (((Obj *) data_0215a044)->unk_04);
+        } while (var_r2->unk_0c == 0);
     }
-    temp_r4 = M2C_FIELD(var_r2, s32 *, 0x18);
+    temp_r4 = var_r2->unk_18;
     if (*data_0215a04c == 0x8003) {
         func_02003c90(0x5A);
         func_0208920c(0x5A);

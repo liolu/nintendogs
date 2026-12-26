@@ -1,11 +1,22 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" -pragma "opt_loop_invariants off" */
 /* func_020fa8fc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x860];
+    s32 unk_860;
+    u8 unk_864[0x54];
+    s32 unk_8b8;
+} Obj;
 
 extern u8 data_02159e70[];
 extern u8 data_0214d624[];
-extern u8 data_021319e0[];
-extern u8 data_021319dc[];
 extern u8 data_02131a08[];
 
 extern u32 func_020e23fc(u32 a);
@@ -30,14 +41,14 @@ void func_0210c548(s32 *param_1) {
     s32 d;
     u32 uVar5;
     u8 *gb;
-    vu32 *pv;
+    u32 *pv;
     s32 *q;
     s32 iv;
     s32 bv;
     s32 i;
     s32 *p = param_1;
 
-    pv    = (vu32 *) p;
+    pv    = (u32 *) p;
     pv[0] = p[1];
     switch (pv[0]) {
         case 0:
@@ -62,14 +73,14 @@ void func_0210c548(s32 *param_1) {
             func_020e23fc(1);
             gb = *(u8 **) data_02159e70;
             gb += 0x4000;
-            if (*(s32 *) (gb + 0x8b8) == 1) {
+            if (((Obj *) gb)->unk_8b8 == 1) {
                 p[1] = 3;
                 return;
             }
-            if (*(s32 *) (gb + 0x860) != 0) {
+            if (((Obj *) gb)->unk_860 != 0) {
                 bVar1 = data_0214d624[0];
                 bVar2 = data_0214d624[1];
-                if ((*(u16 *) (data_0214d624 + 2) & 2) != 0) {
+                if ((((Unk1 *) data_0214d624)->unk_02 & 2) != 0) {
                     uVar5   = func_020eb5a4(2, bVar1, bVar2);
                     i       = 0;
                     pbVar10 = data_021319e0;

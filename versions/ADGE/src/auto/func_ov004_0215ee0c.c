@@ -3,12 +3,12 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad00[0xc];
+    u8 unk_00[0xc];
     u16 rows[1][32];
 } Res;
 
 typedef struct {
-    u8 pad00[0xc];
+    u8 unk_00[0xc];
     void *fc;
     u32 f10;
     void *f14;
@@ -29,7 +29,7 @@ typedef struct {
     u8 y;
     s16 ox;
     s16 oy;
-    u16 pad06;
+    u16 unk_06;
     s32 f8;
     u8 pad0c[0x264 - 0xc];
     u8 map[0x2000];
@@ -57,7 +57,7 @@ typedef struct {
 
 typedef struct {
     u8 mode;
-    u8 pad01[3];
+    u8 unk_01[3];
     s32 f4;
     s32 f8;
     s32 fc;

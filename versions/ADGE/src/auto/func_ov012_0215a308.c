@@ -1,8 +1,13 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+} Obj;
 
 extern u8 *data_ov012_0215a7c0;
-extern u8 data_ov012_0215a7a0[];
 s32 func_02002e50(void);
 s32 func_02002e48(s32);
 u8 *func_020068b4(u32, u16 *);
@@ -45,13 +50,13 @@ void func_ov012_0215a308(void) {
     func_020066f0(3, (s32) func_ov012_0215a790);
     r5 = func_ov012_0215a6a0(r4);
     func_ov012_0215a570(r4, 2);
-    if (*(s32 *) (data_ov012_0215a7c0 + 8) == 0) {
+    if (((Obj *) data_ov012_0215a7c0)->unk_08 == 0) {
         func_020cbea0(r4, 7);
     }
     func_020042d8(r5);
     *(s32 *) data_ov012_0215a7c0 = func_ov012_0215a4dc(r4);
     func_020d44f4();
-    v = *(s32 *) (data_ov012_0215a7c0 + 8);
+    v = ((Obj *) data_ov012_0215a7c0)->unk_08;
     switch (v) {
         case 0:
             func_020e2384();
@@ -78,7 +83,7 @@ void func_ov012_0215a308(void) {
             break;
     }
     func_020058f0();
-    v = *(s32 *) (data_ov012_0215a7c0 + 8);
+    v = ((Obj *) data_ov012_0215a7c0)->unk_08;
     switch (v) {
         case 3:
         case 4:

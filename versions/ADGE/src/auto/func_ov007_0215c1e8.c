@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_ov007_0215e2f0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     u32 unk0;
@@ -8,7 +9,7 @@ typedef struct {
 } Ent;
 
 typedef struct {
-    u8 pad0[0x40];
+    u8 unk_00[0x40];
     u8 *rows[16];
     Ent *tab[34];
     u16 unk108;
@@ -16,12 +17,6 @@ typedef struct {
 } Ctx;
 
 extern Ctx *data_ov007_0215e7fc;
-extern u8 data_ov007_0215e61c[];
-extern u8 data_ov007_0215e630[];
-extern u8 data_ov007_0215e644[];
-extern u8 data_ov007_0215e64c[];
-extern u8 data_ov007_0215e640[];
-extern u8 data_ov007_0215e648[];
 
 extern u32 func_0206ffd0(u16 id);
 extern s32 func_0206ff0c(u32 a, u32 b, s32 *c, s32 *d);

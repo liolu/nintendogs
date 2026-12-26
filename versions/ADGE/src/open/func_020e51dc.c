@@ -1,20 +1,19 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x1113c];
+    u32 unk_1113c;
+} Obj;
 
 typedef struct {
     s32 unk0;
     s16 unk4;
-    u8 pad[2];
+    u8 unk_06[2];
 } Table02144de4;
 
 extern u8 *data_02159e70;
 extern Table02144de4 data_02144de4[];
-extern s16 data_02144de8[];
-extern s8 data_02144e24[];
-extern s8 data_02144e34[];
-extern s8 data_02144e44[];
-extern s8 data_02144e48[];
-extern s8 data_02144e54[];
-extern s8 data_02144e64[];
 
 void func_0205ece8();
 void func_020e8084();
@@ -30,7 +29,7 @@ void func_020e51dc(s32 *out, s32 arg1, s32 arg2) {
     s32 result;
 
     out[0] = arg2;
-    key    = M2C_FIELD(data_02159e70, u32 *, 0x1113C);
+    key    = ((Obj *) data_02159e70)->unk_1113c;
     if (data_02144de4[key].unk0 != 0) {
         func_0205ece8(name, 0x40, data_02144e24, data_02144de8[key * 4]);
     } else {

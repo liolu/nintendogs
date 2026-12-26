@@ -3,6 +3,16 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x24];
+    u16 unk_24;
+} Obj;
+
+typedef struct {
     u16 l20[2];
     u32 l1c;
     u32 l18;
@@ -76,8 +86,8 @@ u8 *func_0210f794(u8 *p) {
     u8 *puVar6;
     s32 *piVar5;
     u8 *puVar7;
-    s32 iVar3;
-    u8 *puVar9;
+    Obj *iVar3;
+    Unk1 *puVar9;
     s32 uVar10;
     u32 uVar4;
     LB lb;
@@ -95,10 +105,10 @@ u8 *func_0210f794(u8 *p) {
         func_020c9220(2, 30, 20);
         func_020c9220(3, 62, 2);
     }
-    iVar3 = (s32) func_020c6df0(p);
-    func_020c91a8(p, iVar3);
-    iVar3 = (s32) func_020c6d78(p);
-    func_020c9180(p, iVar3);
+    iVar3 = (Obj *) ((s32) func_020c6df0(p));
+    func_020c91a8(p, (s32) iVar3);
+    iVar3 = (Obj *) ((s32) func_020c6d78(p));
+    func_020c9180(p, (s32) iVar3);
     func_02110b5c(p, *(u16 *) (*(u8 **) data_0215a04c + 4), *(s16 *) *(u8 **) data_0215a044);
     func_0210fe40(p, *(u16 *) (*(u8 **) data_0215a048 + 6), *(s16 *) *(u8 **) data_0215a044);
     if (*(u16 *) (*(u8 **) data_0215a048 + 6) == 24) {
@@ -108,8 +118,8 @@ u8 *func_0210f794(u8 *p) {
             func_021068d0(p, 8);
         }
     }
-    iVar3 = (s32) func_02110f1c();
-    func_020c81b8(p, iVar3);
+    iVar3 = (Obj *) ((s32) func_02110f1c());
+    func_020c81b8(p, (s32) iVar3);
     func_0204386c(p);
     func_020a6854(p);
     func_020fe444(p);
@@ -169,11 +179,11 @@ u8 *func_0210f794(u8 *p) {
     piVar5    = func_02003558(p);
     puVar6    = func_020c90bc(piVar5, lb.l20);
     if ((*(u16 *) *(u8 **) data_0215a04c & 0x4000) != 0) {
-        iVar3                   = (s32) func_020ca604(puVar6);
-        *(u16 *) (iVar3 + 0x24) = 1;
+        iVar3                   = (Obj *) ((s32) func_020ca604(puVar6));
+        iVar3->unk_24 = 1;
     }
-    puVar9 = *(u8 **) data_0215a04c;
-    uVar10 = *(u16 *) puVar9;
+    puVar9 = (Unk1 *) (*(u8 **) data_0215a04c);
+    uVar10 = *(u16 *) (u8 *) puVar9;
     switch (uVar10) {
         case 0:
         case 5:
@@ -226,7 +236,7 @@ L3e0:
     func_020a5de0(8);
     goto L4fc;
 L3ec: {
-    u32 uv = *(u16 *) (puVar9 + 4);
+    u32 uv = puVar9->unk_04;
     switch (uv) {
         case 1:
             goto L40c;
@@ -301,10 +311,10 @@ L4fc:
     func_02110a28(piVar5);
     func_020034bc(piVar5);
     func_020ca2ec();
-    iVar3 = (s32) func_020ca5d4(puVar6, 0);
-    func_02042120(p, iVar3);
+    iVar3 = (Obj *) ((s32) func_020ca5d4(puVar6, 0));
+    func_02042120(p, (s32) iVar3);
     piVar5 = func_02003558(p);
-    func_02110790(piVar5, iVar3);
+    func_02110790(piVar5, (s32) iVar3);
     func_020034bc(piVar5);
     bVar2 = func_02106ef0();
     if (bVar2 != 0) {
@@ -314,8 +324,8 @@ L4fc:
     func_020a67f8(puVar6);
     func_020fe410(puVar6);
     if (*(s32 *) data_02143c58 == 22) {
-        iVar3 = func_ov004_0216cadc();
-        bVar2 = iVar3 != 0;
+        iVar3 = (Obj *) func_ov004_0216cadc();
+        bVar2 = (s32) iVar3 != 0;
     } else {
         bVar2 = 0;
     }
@@ -329,8 +339,8 @@ L4fc:
         func_ov006_0216278c(puVar6);
     }
     if (*(s32 *) data_02143c58 == 23) {
-        iVar3 = func_ov005_02162f64();
-        bVar2 = iVar3 != 0;
+        iVar3 = (Obj *) func_ov005_02162f64();
+        bVar2 = (s32) iVar3 != 0;
     } else {
         bVar2 = 0;
     }

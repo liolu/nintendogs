@@ -1,8 +1,13 @@
 #include "m2c.h"
 
-s16 func_ov019_0215ae68(void *arg0) {
+typedef struct {
+    u8 unk_00[0x1e];
+    s16 unk_1e;
+} Obj;
+
+s16 func_ov019_0215ae68(Obj *arg0) {
     if (arg0 != NULL) {
-        return M2C_FIELD(arg0, s16 *, 0x1E);
+        return arg0->unk_1e;
     }
     return -1;
 }

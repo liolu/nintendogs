@@ -1,18 +1,7 @@
 #include "m2c.h"
+#include "globals.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
-extern char data_02131658[];
-extern char data_02131659[];
-extern char data_0213165a[];
-extern char data_02131661[];
-extern char data_02131662[];
-extern char data_02131663[];
-extern char data_0213166a[];
-extern char data_0213166b[];
-extern char data_0213166c[];
-extern char data_02131673[];
-extern char data_02131674[];
-extern char data_02131675[];
 extern char data_027c0bb8[];
 extern char data_027c0bc0[];
 extern char data_027c0bc4[];

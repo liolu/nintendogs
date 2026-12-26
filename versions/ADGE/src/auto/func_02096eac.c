@@ -1,4 +1,5 @@
 #include "m2c.h"
+#include "globals.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02070efc();
@@ -16,8 +17,6 @@ extern char data_021545e8[];
 extern char data_02154604[];
 extern char data_02154608[];
 extern char data_0215460c[];
-extern char data_0215462c[];
-extern char data_02154630[];
 extern char data_0215465c[];
 extern char data_02154664[];
 extern char data_0215467c[];

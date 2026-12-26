@@ -3,6 +3,26 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x1c];
+    u32 unk_1c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+    u8 unk_22[0x6e];
+    s16 unk_90;
+    u8 unk_92[0x6];
+    s16 unk_98;
+    u8 unk_9a[0xe];
+    u32 unk_a8;
+    u8 unk_ac[0xdc];
+    u32 unk_188;
+    u8 unk_18c[0x88];
+    u8 *unk_214;
+} Obj;
+
+typedef struct {
     u32 w[3];
 } T12;
 
@@ -13,46 +33,46 @@ extern void func_020a80bc(u8 *p, u32 *a, u32 b);
 extern void func_020bd080(u8 *a, u32 *b);
 extern void func_02028188(s32 a);
 
-void func_020aa940(u8 *param_1) {
-    u8 *piVar1;
+void func_020aa940(Obj *param_1) {
+    Unk1 *piVar1;
     u32 aiStack_18[3];
-    switch (*(s16 *) (param_1 + 0x90)) {
+    switch (param_1->unk_90) {
         case 0:
-            func_020a7460(param_1);
+            func_020a7460((u8 *) param_1);
             return;
         case 1:
             break;
         case 2:
-            piVar1 = *(u8 **) (param_1 + 0x214);
-            func_020a7470(param_1);
-            *(u16 *) (param_1 + 0x20) = *(u16 *) (param_1 + 0x20) | 0x10;
-            func_020a80bc(param_1, aiStack_18, 0x8000);
-            func_020bd080(piVar1, aiStack_18);
-            *(u32 *) (piVar1 + 0x1c) = 0;
+            piVar1 = (Unk1 *) (param_1->unk_214);
+            func_020a7470((u8 *) param_1);
+            param_1->unk_20 = param_1->unk_20 | 0x10;
+            func_020a80bc((u8 *) param_1, aiStack_18, 0x8000);
+            func_020bd080((u8 *) piVar1, aiStack_18);
+            piVar1->unk_1c = 0;
             return;
         case 3:
-            *(u32 *) (*(u8 **) (param_1 + 0x214) + 0x1c) = 0;
-            *(u32 *) (param_1 + 0xa8)                    = 0;
+            *(u32 *) (param_1->unk_214 + 0x1c) = 0;
+            param_1->unk_a8                    = 0;
             return;
         case 4: {
-            s32 rv = func_01ffdb08(*(s16 *) (param_1 + 0x98));
-            if (*(u32 *) (param_1 + 0x188) == 0) {
+            s32 rv = func_01ffdb08(param_1->unk_98);
+            if (param_1->unk_188 == 0) {
                 func_02028188(rv);
-                *(u32 *) (param_1 + 0x188) = 1;
+                param_1->unk_188 = 1;
             }
         }
-            *(T12 *) (param_1 + 380) = *(T12 *) (param_1 + 188);
+            *(T12 *) ((u8 *) param_1 + 380) = *(T12 *) ((u8 *) param_1 + 188);
             return;
         case 5:
-            func_01ffdb08(*(s16 *) (param_1 + 0x98));
+            func_01ffdb08(param_1->unk_98);
             return;
         case 6:
-            func_01ffdb08(*(s16 *) (param_1 + 0x98));
+            func_01ffdb08(param_1->unk_98);
             return;
         case 7:
-            func_01ffdb08(*(s16 *) (param_1 + 0x98));
+            func_01ffdb08(param_1->unk_98);
             return;
         case 8:
-            func_01ffdb08(*(s16 *) (param_1 + 0x98));
+            func_01ffdb08(param_1->unk_98);
     }
 }

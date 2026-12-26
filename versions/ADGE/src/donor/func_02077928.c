@@ -10,7 +10,7 @@ extern void func_0206c8b4(u32 dmaNo, const void *src, u32 commandLength, MIDmaCa
 extern void func_02077a28(void);
 extern void func_02077928(const void *src, u32 szByte);
 extern void func_0207782c(u32 op, const u32 *args, u32 num);
-extern volatile int data_02153dc4;
+extern int data_02153dc4;
 void func_02077a28(void);
 void func_02077a04(void *arg);
 extern BOOL data_02153dc8;

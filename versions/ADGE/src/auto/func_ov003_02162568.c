@@ -21,10 +21,10 @@ void func_ov003_02162568(int param_1)
     q[41] = v;
     p = base + 0x93;
     five = 5;
-    *(u8 *)(p) = (u8)(five);
+    *(u8 *) p = (u8) five;
     p = base + 0x97;
     two = 2;
-    *(u8 *)(p) = (u8)(two);
+    *(u8 *) p = (u8) two;
     func_02026628(param_1);
     func_02025ba0(param_1);
     func_ov003_021625f8(param_1);

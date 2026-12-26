@@ -1,6 +1,13 @@
 #include "m2c.h"
-void func_02014b14(s32 arg0, u8 arg1) {
-    s8 state = *(s8 *) (arg0 + 0x93);
+
+typedef struct {
+    u8 unk_00[0x93];
+    s8 unk_93;
+    u8 unk_94[0x9a];
+    u16 unk_12e;
+} Obj;
+void func_02014b14(Obj *arg0, u8 arg1) {
+    s8 state = arg0->unk_93;
 
     if (state == 0) {
         return;
@@ -20,12 +27,12 @@ void func_02014b14(s32 arg0, u8 arg1) {
         case 7:
         case 9:
         case 11:
-            *(u16 *) (arg0 + 0x12E) = 0xE000;
+            arg0->unk_12e = 0xE000;
             break;
         case 8:
         case 10:
         case 12:
-            *(u16 *) (arg0 + 0x12E) = 0x2000;
+            arg0->unk_12e = 0x2000;
             break;
         case 14:
             break;

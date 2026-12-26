@@ -1,23 +1,23 @@
 #include "m2c.h"
 
 typedef struct {
-    u8 pad_00[0x04];
+    u8 unk_00[0x04];
     s32 unk_04;
     s32 unk_08;
     s32 unk_0C;
-    u8 pad_10[0x04];
+    u8 unk_10[0x04];
     s32 unk_14;
     s32 unk_18;
     u16 unk_1C;
     u16 unk_1E;
     u16 unk_20;
-    u8 pad_22[0x02];
+    u8 unk_22[0x02];
     s32 unk_24;
     s32 unk_28;
     s32 unk_2C;
-    u8 pad_30[0x0A];
+    u8 unk_30[0x0A];
     u16 unk_3A;
-    u8 pad_3C[0x04];
+    u8 unk_3c[0x04];
     u8 unk_40;
     u8 unk_41;
 } Unk02082690Desc;
@@ -63,7 +63,7 @@ typedef struct {
     u8 unk_5C;
     u8 unk_5D;
     s16 unk_5E;
-    u8 pad_60[0x0C];
+    u8 unk_60[0x0C];
     s32 unk_6C;
     s32 unk_70;
     s32 unk_74;
@@ -86,7 +86,7 @@ void func_02082690(Unk02082690 *obj, Unk02082690Handle *handle, Unk02082690Vec *
     obj->unk_3A = 0;
     d           = obj->unk_18->desc;
     v1          = *(volatile u16 *) &d->unk_1C;
-    v2          = *(volatile u16 *) &d->unk_1E;
+    v2          = *(u16 *) &d->unk_1E;
     obj->unk_3C = v1;
     obj->unk_3E = v2;
     obj->unk_40 = d->unk_20;

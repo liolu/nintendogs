@@ -2,9 +2,9 @@
 
 typedef struct {
     void *unk_00;
-    u8 pad_04[0xE];
+    u8 unk_04[0xE];
     s16 unk_12[3];
-    u8 pad_18[0x1E];
+    u8 unk_18[0x1E];
     u16 unk_36;
 } Unk_0208e664;
 

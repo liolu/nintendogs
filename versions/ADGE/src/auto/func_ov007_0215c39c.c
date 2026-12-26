@@ -1,27 +1,22 @@
 /* compiler: 1.2/base */
 /* func_ov007_0215e4a4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
-    u8 pad0[4];
+    u8 unk_00[4];
     s32 len;            /* 0x04 */
 } Ent;
 
 typedef struct {
-    u8 pad0[0x40];
+    u8 unk_00[0x40];
     u8 *names[16];      /* 0x40 */
     Ent *ents[34];      /* 0x80 */
-    u8 pad108[2];
+    u8 unk_108[2];
     u16 lang;           /* 0x10a */
 } Work;
 
 extern Work *data_ov007_0215e7fc;
-extern char data_ov007_0215e650[];
-extern char data_ov007_0215e664[];
-extern char data_ov007_0215e674[];
-extern char data_ov007_0215e678[];
-extern char data_ov007_0215e67c[];
-extern char data_ov007_0215e680[];
 
 extern s32 func_0206ffd0(u16 v);
 extern BOOL func_0206ff0c(s32 id, s32 lang, s32 *a, s32 *b);

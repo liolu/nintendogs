@@ -2,25 +2,41 @@
 /* func_02028f5c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x12];
+    u16 unk_12;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x61];
+    s16 unk_ea;
+    u8 unk_ec[0x4];
+    s16 unk_f0;
+    u8 unk_f2[0x20];
+    u16 unk_112;
+} Obj;
+
 extern u8 data_0214da84[];
 
 static inline u32 SwapR(u32 v, u8 *p)
 {
     u32 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
 void func_02028ca0(u8 *param_1, u32 param_2, u32 param_3)
 {
 
-    if (*(s8 *)(param_1 + 0x88) != *(s8 *)(*(u8 **)data_0214da84 + 7)) goto copyB;
+    if (((Obj *) param_1)->unk_88 != *(s8 *)(*(u8 **)data_0214da84 + 7)) goto copyB;
     {
         s16 sVar1;
         s32 iVar4;
         s32 bVar3;
 
-        sVar1 = *(s16 *)(param_1 + 0xf0);
+        sVar1 = ((Obj *) param_1)->unk_f0;
         if (sVar1 < 4) goto a38;
         if (sVar1 <= 8) {
             bVar3 = 1;
@@ -31,7 +47,7 @@ void func_02028ca0(u8 *param_1, u32 param_2, u32 param_3)
             bVar3 = 1;
             goto a78;
         }
-        iVar4 = *(s16 *)(param_1 + 0xea);
+        iVar4 = ((Obj *) param_1)->unk_ea;
         if (iVar4 < 15) goto a5c;
         if (iVar4 <= 75) {
             bVar3 = 1;
@@ -50,7 +66,7 @@ void func_02028ca0(u8 *param_1, u32 param_2, u32 param_3)
             bVar3 = 0;
             goto aTail;
         }
-        iVar4 = *(s16 *)(param_1 + 0xea);
+        iVar4 = ((Obj *) param_1)->unk_ea;
         if (iVar4 < 0x478) goto aA4;
         if (iVar4 <= 0x47e) {
             bVar3 = 0;
@@ -79,14 +95,14 @@ void func_02028ca0(u8 *param_1, u32 param_2, u32 param_3)
             u8 *pq;
             {
                 u8 *pa = param_1 + 0xa8;
-                *(u8 *)(pa) = (u8)(z);
+                *(u8 *) pa = (u8) z;
             }
             pq = param_1 + 256;
-            *(u16 *)(pq + 18) = z;
-            *(u16 *)(param_1 + 0xf0) = param_2;
+            ((Unk1 *) pq)->unk_12 = z;
+            ((Obj *) param_1)->unk_f0 = param_2;
             {
                 u8 *pb;
-                pb = (__typeof__(pb))((u32)(param_1) + (165));
+                pb = (__typeof__(pb))((u32) param_1 + (165));
                 { SwapR(param_3, pb); return; }
             }
         }
@@ -96,7 +112,7 @@ copyB:
         s16 sVar1;
         s32 iVar4;
         s32 bVar3;
-        sVar1 = *(s16 *)(param_1 + 0xf0);
+        sVar1 = ((Obj *) param_1)->unk_f0;
         if (sVar1 < 4) goto b38;
         if (sVar1 <= 8) {
             bVar3 = 1;
@@ -107,7 +123,7 @@ copyB:
             bVar3 = 1;
             goto b78;
         }
-        iVar4 = *(s16 *)(param_1 + 0xea);
+        iVar4 = ((Obj *) param_1)->unk_ea;
         if (iVar4 < 15) goto b5c;
         if (iVar4 <= 75) {
             bVar3 = 1;
@@ -126,7 +142,7 @@ copyB:
             bVar3 = 0;
             goto bTail;
         }
-        iVar4 = *(s16 *)(param_1 + 0xea);
+        iVar4 = ((Obj *) param_1)->unk_ea;
         if (iVar4 < 0x478) goto bA4;
         if (iVar4 <= 0x47e) {
             bVar3 = 0;
@@ -151,11 +167,11 @@ copyB:
     bTail:
         if (bVar3 == 0) return;
         SwapR(1, param_1 + 0xa8);
-        *(u16 *)(param_1 + 0x112) = 0;
-        *(u16 *)(param_1 + 0xf0) = param_2;
+        ((Obj *) param_1)->unk_112 = 0;
+        ((Obj *) param_1)->unk_f0 = param_2;
         {
             u8 *pb;
-            pb = (__typeof__(pb))((u32)(param_1) + (165));
+            pb = (__typeof__(pb))((u32) param_1 + (165));
             { SwapR(param_3, pb); return; }
         }
     }

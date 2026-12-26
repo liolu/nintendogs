@@ -6,15 +6,13 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
 typedef unsigned long long u64;
-typedef volatile unsigned char vu8;
-static inline u8 SwapByte(u32 v, vu8 *p)
+typedef unsigned char u8;
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
-extern u32 data_02007ddc;
-extern u32 data_02007de0;
 extern u64 _s32_div_f(u32 a, u32 b);
 extern void func_0206a39c(u32 a, u32 b, u32 c);
 void func_02007d78(u8 *param_1)
@@ -25,8 +23,8 @@ void func_02007d78(u8 *param_1)
     s16 sVar2;
     s16 sVar3;
     u64 uVar2;
-    vu8 *p0 = &buf[0];
-    vu8 *p1 = &buf[1];
+    u8 *p0 = &buf[0];
+    u8 *p1 = &buf[1];
     bVar1 = *(u8 *)0x04001048;
     SwapByte(bVar1, p1);
     v = buf[1];

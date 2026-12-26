@@ -3,6 +3,13 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x152];
+    s16 unk_152;
+    u8 unk_154[0x310];
+    s32 unk_464;
+} Obj;
+
+typedef struct {
     s32 a;
     s32 b;
     s32 c;
@@ -24,7 +31,7 @@ extern void func_0201408c(u8 *p, u32 v);
 extern void func_020390b8(u8 *p, s32 v);
 extern void func_0203e5ac(u8 *p, s32 a, s32 b);
 
-void func_02046a04(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
+void func_02046a04(Obj *param_1, s32 param_2, s32 param_3, s32 param_4) {
     s32 iVar3;
     u32 uVar4;
     BOOL bVar1;
@@ -32,24 +39,24 @@ void func_02046a04(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
     s32 iVar2;
     u32 b;
 
-    if (*(s16 *) (param_1 + 0x152) == 0x113) {
-        iVar2 = func_02036258(param_1);
+    if (param_1->unk_152 == 0x113) {
+        iVar2 = func_02036258((u8 *) param_1);
         b     = 0;
-        iVar3 = func_0203547c(param_1, 6);
+        iVar3 = func_0203547c((u8 *) param_1, 6);
         if (iVar3 != 0) {
-            func_02025538(param_1);
+            func_02025538((u8 *) param_1);
         }
         if (iVar2 != 0) {
-            iVar3 = func_02035450(param_1, 0x12);
+            iVar3 = func_02035450((u8 *) param_1, 0x12);
             if (iVar3 != 0) {
-                iVar3 = func_02035424(param_1, 0x1c);
+                iVar3 = func_02035424((u8 *) param_1, 0x1c);
                 if (iVar3 != 0) {
                     uVar4 = func_020276f8(iVar2);
-                    bVar1 = func_0203278c(param_1, uVar4);
-                    if (bVar1 && *(s32 *) (param_1 + 0x464) == 0) {
-                        *(s32 *) (param_1 + 0x464) = 1;
+                    bVar1 = func_0203278c((u8 *) param_1, uVar4);
+                    if (bVar1 && param_1->unk_464 == 0) {
+                        param_1->unk_464 = 1;
                         func_02027658(iVar2, loc);
-                        func_0206823c(loc, (s32 *) (param_1 + 0x2a0), loc);
+                        func_0206823c(loc, (s32 *) ((u8 *) param_1 + 0x2a0), loc);
                         loc[0]                  = ((u32) ((((s64) (s32) (loc[0]) << 10) + 0x800) >> 12));
                         loc[1]                  = ((u32) ((((s64) (s32) (loc[1]) << 10) + 0x800) >> 12));
                         loc[2]                  = ((u32) ((((s64) (s32) (loc[2]) << 10) + 0x800) >> 12));
@@ -59,21 +66,21 @@ void func_02046a04(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 }
             }
         }
-        iVar2 = func_0203535c(param_1);
+        iVar2 = func_0203535c((u8 *) param_1);
         if (iVar2 != 0) {
             b = 1;
-            func_0203e5e8(param_1, 0x2e3);
+            func_0203e5e8((u8 *) param_1, 0x2e3);
         }
-        func_0201408c(param_1, b);
+        func_0201408c((u8 *) param_1, b);
         return;
     }
-    iVar2 = func_02035424(param_1, param_3);
+    iVar2 = func_02035424((u8 *) param_1, param_3);
     if (iVar2 != 0) {
-        func_020390b8(param_1, param_2);
+        func_020390b8((u8 *) param_1, param_2);
     }
-    iVar2 = func_02035450(param_1, param_4);
+    iVar2 = func_02035450((u8 *) param_1, param_4);
     if (iVar2 != 0) {
-        func_0203e5ac(param_1, 0, 0x113);
+        func_0203e5ac((u8 *) param_1, 0, 0x113);
         return;
     }
 }

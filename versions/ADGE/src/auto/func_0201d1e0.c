@@ -2,6 +2,16 @@
 /* func_0201d1f0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x8b];
+    s8 unk_8b;
+    u8 unk_8c[0x7];
+    s8 unk_93;
+    s8 unk_94;
+    u8 unk_95[0xbf];
+    s16 unk_154;
+} Obj;
+
 extern u32 func_020396cc(u8 *);
 extern u32 func_0203968c(u8 *);
 extern u32 func_0203964c(u8 *);
@@ -10,7 +20,7 @@ extern void func_02039588(u8 *);
 extern u8 func_0203574c(u8 *);
 extern void func_02039600(u8 *);
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
     *(u8 *)(p) = (u8)(v);
@@ -25,16 +35,16 @@ void func_0201d1e0(u8 *param_1)
     s16 w;
     u32 ret;
 
-    switch (*(s8 *)(param_1 + 0x8b)) {
+    switch (((Obj *) param_1)->unk_8b) {
     case 5:
         func_02039588(param_1);
         bVar2 = func_0203574c(param_1);
         if (bVar2 == 0) {
             return;
         }
-        SwapByte(6, (vu8 *)(param_1 + 151));
-        SwapByte(0, (vu8 *)(param_1 + 148));
-        bVar1 = SwapByte(*(s8 *)(param_1 + 148), (vu8 *)(param_1 + 147));
+        SwapByte(6, (u8 *)(param_1 + 151));
+        SwapByte(0, (u8 *)(param_1 + 148));
+        bVar1 = SwapByte(((Obj *) param_1)->unk_94, (u8 *)(param_1 + 147));
         return;
     case 4:
         { func_020395c4(param_1); return; }
@@ -51,7 +61,7 @@ void func_0201d1e0(u8 *param_1)
     }
 c3:
     func_02039600(param_1);
-    c = *(s8 *)(param_1 + 147);
+    c = ((Obj *) param_1)->unk_93;
     ret = (u32)(s32)c;
     switch (c) {
     case 0:
@@ -81,7 +91,7 @@ c3:
         goto fin;
     }
 tail:
-    w = *(s16 *)(param_1 + 0x154);
+    w = ((Obj *) param_1)->unk_154;
     if (w > 10) goto hi;
     if (w < 7) goto lo;
     if (w == 7) goto sw;
@@ -97,8 +107,8 @@ hi:
 hi2:
     if (w != 51) return;
 sw:
-    SwapByte(0, (vu8 *)(param_1 + 148));
-    bVar1 = SwapByte(*(s8 *)(param_1 + 148), (vu8 *)(param_1 + 147));
+    SwapByte(0, (u8 *)(param_1 + 148));
+    bVar1 = SwapByte(((Obj *) param_1)->unk_94, (u8 *)(param_1 + 147));
     return;
 c2:
     { func_0203964c(param_1); return; }
@@ -107,5 +117,4 @@ c1:
 c0:
     ret = func_020396cc(param_1);
 fin:
-    return;
 }

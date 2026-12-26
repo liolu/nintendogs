@@ -3,7 +3,7 @@
 typedef void (*UnkDmaCallback)(void *arg);
 
 typedef struct {
-    volatile s32 isBusy;
+    s32 isBusy;
     u32 dmaNo;
     u32 src;
     volatile u32 size;

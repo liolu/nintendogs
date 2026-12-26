@@ -80,8 +80,8 @@ typedef void (*GameCardTaskStep)(CARDiCommon *common);
 struct CARDiCommon {
     CARDiCommandArg *cmd;
     u32 unk_04;
-    volatile int lockOwner;
-    volatile int lockCount;
+    int lockOwner;
+    int lockCount;
     OSThreadQueue lockQueue;
     u32 lockTarget;
     u32 src;
@@ -104,7 +104,6 @@ extern CARDiCommon data_0214ec20;
 extern CARDiRomPage data_0214f220;
 extern u32 data_0214f200;
 extern u32 data_0214f200;
-extern __attribute__((aligned(32))) CARDiRomPage data_0214f220;
 extern void func_020652b4(void);
 extern void func_02065eb0(CARDiRomPage *page);
 extern void func_020665f4(void);

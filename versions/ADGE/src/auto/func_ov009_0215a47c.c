@@ -1,13 +1,54 @@
 /* compiler: 1.2/base -pragma "opt_common_subs off" -pragma "opt_propagation off" -pragma "opt_strength_reduction off" */
 /* func_ov009_0215c3dc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xe8];
+    s32 unk_e8;
+    s32 unk_ec;
+} Unk5;
+
+typedef struct {
+    u8 unk_00[0x1a];
+    u16 unk_1a;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x19];
+    u8 unk_19;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0xd0];
+    s32 unk_d0;
+    u8 unk_d4[0x8];
+    s32 unk_dc;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0xe];
+    u16 unk_0e;
+} Unk1;
+
+typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+    u8 unk_04[0x22];
+    u16 unk_26;
+    u8 unk_28[0x2];
+    u16 unk_2a;
+    u16 unk_2c;
+    u16 unk_2e;
+    u8 unk_30[0x2];
+    u16 unk_32;
+    u16 unk_34;
+    u8 unk_36[0x4];
+    u16 unk_3a;
+    u16 unk_3c;
+} Obj;
 
 extern u8 data_ov009_0215ad80[];
-extern u8 data_ov009_0215ad2c[];
-extern u8 data_ov009_0215ad3c[];
-extern u8 data_ov009_0215ad4c[];
-extern u8 data_ov009_0215ad60[];
-extern u8 data_ov009_0215ad70[];
 
 extern void func_02006890(void);
 extern void func_020067c8(void);
@@ -66,14 +107,14 @@ void func_ov009_0215a47c(void) {
     s32 puVar5;
     s32 piVar7;
     s32 uVar11;
-    s32 uVar12;
+    Unk5 *uVar12;
     u8 F[80];
     u64 uVar14;
 
     iVar2            = func_02002e50();
     piVar3           = func_02002e48(iVar2);
-    *(u16 *) (F + 0) = 0xff;
-    *(u16 *) (F + 2) = 0;
+    ((Obj *) F)->unk_00 = 0xff;
+    ((Obj *) F)->unk_02 = 0;
     func_020068b4(piVar3, (s32) (F + 0));
     func_020068b0(piVar3, 5);
     func_020066f0(0, (s32) func_02006890);
@@ -84,14 +125,14 @@ void func_ov009_0215a47c(void) {
     func_020068ac(piVar3, 2);
     func_020c77e0(piVar3, 0);
     func_02005e08((s32) (F + 36));
-    *(u16 *) (F + 38) = 1;
-    *(u16 *) (F + 42) = 1;
-    *(u16 *) (F + 46) = 1;
-    *(u16 *) (F + 44) = 0;
-    *(u16 *) (F + 50) = 8;
-    *(u16 *) (F + 58) = 7;
-    *(u16 *) (F + 60) = 16;
-    *(u16 *) (F + 52) = 64;
+    ((Obj *) F)->unk_26 = 1;
+    ((Obj *) F)->unk_2a = 1;
+    ((Obj *) F)->unk_2e = 1;
+    ((Obj *) F)->unk_2c = 0;
+    ((Obj *) F)->unk_32 = 8;
+    ((Obj *) F)->unk_3a = 7;
+    ((Obj *) F)->unk_3c = 16;
+    ((Obj *) F)->unk_34 = 64;
     puVar4            = func_0200562c(piVar3, (s32) (F + 36));
     func_020055fc(puVar4 + 44, 1, 0, 0, 1, 5, 1, 0);
     func_020055a4(puVar4 + 44, 1, 0, 0, 0, 5, 1);
@@ -112,7 +153,7 @@ void func_ov009_0215a47c(void) {
     zr = 0;
     func_02077ac8(zr);
     iVarB = func_0207836c(zr);
-    iVar2 = *(s32 *) (iVarB + *(u16 *) (iVarB + 0xe) + 0xc);
+    iVar2 = *(s32 *) (iVarB + ((Unk1 *) iVarB)->unk_0e + 0xc);
     iVarB = iVarB + iVar2;
     func_020c6edc(piVar3, iVar2);
     iVar2                                          = func_020c7184(piVar3, zr);
@@ -134,15 +175,15 @@ void func_ov009_0215a47c(void) {
         s32 zc = i;
         s32 zb = i;
         do {
-            u8 *rec;
-            u8 *ep;
+            Unk3 *rec;
+            Unk4 *ep;
             uVar10 = func_02077f34(f4, *(s32 *) (*(u32 *) data_ov009_0215ad80 + 0xdc), iVarB);
             *(s32 *) (*(u32 *) data_ov009_0215ad80 + i * 4 + 0xd0) = uVar10;
             iVar8                                                  = *(u32 *) data_ov009_0215ad80 + i * 4;
-            func_02074610(*(s32 *) (iVar8 + 0xd0), *(s32 *) (iVar8 + 0xdc), iVarB, zc);
-            rec   = (u8 *) *(s32 *) (*(u32 *) data_ov009_0215ad80 + i * 4 + 0xd0);
+            func_02074610(((Unk2 *) iVar8)->unk_d0, ((Unk2 *) iVar8)->unk_dc, iVarB, zc);
+            rec   = (Unk3 *) ((u8 *) *(s32 *) (*(u32 *) data_ov009_0215ad80 + i * 4 + 0xd0));
             iVar8 = zb;
-            if ((s32) * (u8 *) (rec + 0x19) > 0) {
+            if ((s32) rec->unk_19 > 0) {
                 do {
                     switch (iVar8) {
                         case 10:
@@ -154,8 +195,8 @@ void func_ov009_0215a47c(void) {
                         case 16:
                         case 17:
                             if (i != 2) {
-                                ep                   = rec + iVar8 * 2;
-                                *(u16 *) (ep + 0x1a) = *(u16 *) (ep + 0x1a) & ~0x100;
+                                ep                   = (Unk4 *) ((u8 *) rec + iVar8 * 2);
+                                ep->unk_1a = ep->unk_1a & ~0x100;
                             }
                             goto next;
                         case 18:
@@ -175,18 +216,18 @@ void func_ov009_0215a47c(void) {
                             goto dflt;
                     }
                     if (i != 1) {
-                        ep                   = rec + iVar8 * 2;
-                        *(u16 *) (ep + 0x1a) = *(u16 *) (ep + 0x1a) & ~0x100;
+                        ep                   = (Unk4 *) ((u8 *) rec + iVar8 * 2);
+                        ep->unk_1a = ep->unk_1a & ~0x100;
                     }
                     goto next;
                 dflt:
                     if (i != 0) {
-                        ep                   = rec + iVar8 * 2;
-                        *(u16 *) (ep + 0x1a) = *(u16 *) (ep + 0x1a) & ~0x100;
+                        ep                   = (Unk4 *) ((u8 *) rec + iVar8 * 2);
+                        ep->unk_1a = ep->unk_1a & ~0x100;
                     }
                 next:
                     iVar8++;
-                } while (iVar8 < *(u8 *) (rec + 0x19));
+                } while (iVar8 < rec->unk_19);
             }
             func_020743d8(*(u32 *) data_ov009_0215ad80 + 0x7c, *(s32 *) (*(u32 *) data_ov009_0215ad80 + i * 4 + 0xd0));
             i++;
@@ -194,9 +235,9 @@ void func_ov009_0215a47c(void) {
     }
     uVar10 = func_02077f34((s32) (F + 4), *(s32 *) (*(s32 *) data_ov009_0215ad80 + 0xec), iVarB);
     *(s32 *) (*(s32 *) data_ov009_0215ad80 + 0xe8) = uVar10;
-    uVar12                                         = *(s32 *) data_ov009_0215ad80;
+    uVar12                                         = (Unk5 *) (*(s32 *) data_ov009_0215ad80);
     uVar11                                         = func_0207832c(zr);
-    func_02074610(*(s32 *) (uVar12 + 0xe8), *(s32 *) (uVar12 + 0xec), iVarB, uVar11);
+    func_02074610(uVar12->unk_e8, uVar12->unk_ec, iVarB, uVar11);
     func_020743d8(*(s32 *) data_ov009_0215ad80 + 0x7c, *(s32 *) (*(s32 *) data_ov009_0215ad80 + 0xe8));
     func_0206bcb0(*(s32 *) (*(s32 *) (*(s32 *) data_ov009_0215ad80 + 0xf8) + 0xc), 0, 0x200);
     func_0206b4ac(*(s32 *) (*(s32 *) (*(s32 *) data_ov009_0215ad80 + 0xf4) + 0x14), 0, 0x8000);

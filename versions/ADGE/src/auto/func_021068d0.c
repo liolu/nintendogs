@@ -1,16 +1,17 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020f4c00 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct Node {
     u8 b0;
     u8 b1;
-    u8 pad02[6];
+    u8 unk_02[6];
     u32 w8;
     u32 wc;
-    u8 pad10[0x24];
+    u8 unk_10[0x24];
     s32 w34;
-    u8 pad38[0x40];
+    u8 unk_38[0x40];
     struct Node *p78;
     u8 pad7c[4];
     struct Node *p80;
@@ -18,10 +19,10 @@ typedef struct Node {
 
 typedef struct Obj {
     u32 w0;
-    u8 pad04[4];
+    u8 unk_04[4];
     u32 w8;
     u32 wc;
-    u8 pad10[0x1c];
+    u8 unk_10[0x1c];
     u32 w2c;
     u32 w30;
     u32 w34;
@@ -29,7 +30,7 @@ typedef struct Obj {
     u32 w3c;
     u16 h40;
     u8 b42;
-    u8 pad43;
+    u8 unk_43;
     u32 w44;
     Node *p48;
     Node *p4c;
@@ -39,17 +40,7 @@ typedef struct Obj {
 } Obj;
 
 extern Obj *data_0215a03c;
-extern u8 data_0214b1d0[];
 extern s8 data_02131820[][3][8];
-extern u8 data_021317dc[8];
-extern u8 data_02131808[3][8];
-extern u32 data_0214b170[3][8];
-extern u8 data_0214b1e8[];
-extern u8 data_0214b1fc[];
-extern u8 data_0214b210[];
-extern u8 data_0214b220[];
-extern u8 data_0214b230[];
-extern u8 data_0214b248[];
 extern u8 data_021317d8[3];
 
 extern Obj *func_020038a8(void *heap, s32 size);

@@ -2,6 +2,38 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0xfa];
+    s16 unk_fa;
+    u8 unk_fc[0x38c];
+    s32 unk_488;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x4c];
+    u32 unk_4c;
+    u8 unk_50[0x4];
+    u32 unk_54;
+    u32 unk_58;
+    u8 unk_5c[0x4];
+    u32 unk_60;
+    u32 unk_64;
+    u8 unk_68[0x4];
+    u32 unk_6c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x1c];
+    u8 *unk_1c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x2];
+    s16 unk_94;
+} Obj;
+
+typedef struct {
     u32 w0;
     u32 w1;
     u32 w2;
@@ -23,10 +55,10 @@ void func_0202a7c4(void *);
 void func_01ff832c(s32, s32 *, void *, void *);
 
 static inline s32 cond_type(u8 *p) {
-    if (*(s16 *) (p + 144) == 0 || *(s16 *) (p + 144) == 2) {
+    if (((Obj *) p)->unk_90 == 0 || ((Obj *) p)->unk_90 == 2) {
         return 1;
     }
-    if (*(s16 *) (p + 148) == 53 && func_020abb3c((s32) p) == 0) {
+    if (((Obj *) p)->unk_94 == 53 && func_020abb3c((s32) p) == 0) {
         return 1;
     }
     return 0;
@@ -43,14 +75,14 @@ void func_ov003_0218d07c(u8 *arg0) {
     r5 = (u8 *) func_020361ac((s32) arg0);
     r4 = 0;
     if (r5 != NULL) {
-        src                     = *(Blk12 *) (*(u8 **) ((u8 *) data_0215a064 + 28) + 48);
+        src                     = *(Blk12 *) (((Unk1 *) data_0215a064)->unk_1c + 48);
         *(Blk12 *) (arg0 + 620) = src;
-        b.w0                    = *(u32 *) (data_02150e58 + 84);
-        b.w1                    = *(u32 *) (data_02150e58 + 96);
-        b.w2                    = *(u32 *) (data_02150e58 + 108);
-        a.w0                    = *(u32 *) (data_02150e58 + 76);
-        a.w1                    = *(u32 *) (data_02150e58 + 88);
-        a.w2                    = *(u32 *) (data_02150e58 + 100);
+        b.w0                    = ((Unk2 *) data_02150e58)->unk_54;
+        b.w1                    = ((Unk2 *) data_02150e58)->unk_60;
+        b.w2                    = ((Unk2 *) data_02150e58)->unk_6c;
+        a.w0                    = ((Unk2 *) data_02150e58)->unk_4c;
+        a.w1                    = ((Unk2 *) data_02150e58)->unk_58;
+        a.w2                    = ((Unk2 *) data_02150e58)->unk_64;
         r4                      = 0x23000;
         func_01ff832c(-r4, (s32 *) &b, arg0 + 620, arg0 + 620);
         if (func_02009f28((s32 *) (arg0 + 672), (s32 *) &a) != 0) {
@@ -61,13 +93,13 @@ void func_ov003_0218d07c(u8 *arg0) {
         func_0203910c((s32) arg0);
         r4 = func_02037130((s32) arg0, 0x392);
     }
-    if (*(s16 *) (arg0 + 250) == 32) {
-        *(s16 *) (arg0 + 250) = 0;
+    if (((Unk3 *) arg0)->unk_fa == 32) {
+        ((Unk3 *) arg0)->unk_fa = 0;
     }
-    *(s32 *) (arg0 + 1160) += 1;
+    ((Unk3 *) arg0)->unk_488 += 1;
     if (*data_0215a04c == 0x8003) {
         r0v = 0;
-    } else if (*(s16 *) (arg0 + 250) == 35) {
+    } else if (((Unk3 *) arg0)->unk_fa == 35) {
         r0v = 0;
     } else if (r5 == NULL || cond_type(r5) != 0) {
         func_0203e5e8((s32) arg0, 93);

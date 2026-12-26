@@ -2,6 +2,11 @@
 /* func_02030080 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Obj;
+
 extern u32 *data_0214da84;
 
 static inline u32 Rnd(u32 k) {
@@ -21,40 +26,40 @@ u32 func_0202fd60(u8 *param_1, u32 param_2) {
             v = Rnd(7);
             switch (v) {
                 case 0:
-                    *(s16 *) (param_1 + 0xea) = 0xa1;
+                    ((Obj *) param_1)->unk_ea = 0xa1;
                     return 1;
                 case 1:
-                    *(s16 *) (param_1 + 0xea) = 0xa2;
+                    ((Obj *) param_1)->unk_ea = 0xa2;
                     return 1;
                 case 2:
                 case 3:
-                    *(s16 *) (param_1 + 0xea) = 0x5e;
+                    ((Obj *) param_1)->unk_ea = 0x5e;
                     return 1;
                 case 4:
                 case 5:
-                    *(s16 *) (param_1 + 0xea) = 0x5f;
+                    ((Obj *) param_1)->unk_ea = 0x5f;
                     return 1;
                 case 6:
-                    *(s16 *) (param_1 + 0xea) = 0x60;
+                    ((Obj *) param_1)->unk_ea = 0x60;
                     return 1;
                 default:
                     break;
             }
             break;
         case 1:
-            *(s16 *) (param_1 + 0xea) = 0xac;
+            ((Obj *) param_1)->unk_ea = 0xac;
             return 1;
         case 2:
             v = Rnd(3);
             switch (v) {
                 case 0:
-                    *(s16 *) (param_1 + 0xea) = 0xb2;
+                    ((Obj *) param_1)->unk_ea = 0xb2;
                     return 1;
                 case 1:
-                    *(s16 *) (param_1 + 0xea) = 0x83;
+                    ((Obj *) param_1)->unk_ea = 0x83;
                     return 1;
                 case 2:
-                    *(s16 *) (param_1 + 0xea) = 0x85;
+                    ((Obj *) param_1)->unk_ea = 0x85;
                     return 1;
             }
             break;
@@ -62,30 +67,30 @@ u32 func_0202fd60(u8 *param_1, u32 param_2) {
             v = Rnd(3);
             switch (v) {
                 case 0:
-                    *(s16 *) (param_1 + 0xea) = 0xb3;
+                    ((Obj *) param_1)->unk_ea = 0xb3;
                     return 1;
                 case 1:
-                    *(s16 *) (param_1 + 0xea) = 0x84;
+                    ((Obj *) param_1)->unk_ea = 0x84;
                     return 1;
                 case 2:
-                    *(s16 *) (param_1 + 0xea) = 0x86;
+                    ((Obj *) param_1)->unk_ea = 0x86;
                     return 1;
             }
             break;
         case 4:
-            *(s16 *) (param_1 + 0xea) = 0xba;
+            ((Obj *) param_1)->unk_ea = 0xba;
             return 1;
         case 5:
-            *(s16 *) (param_1 + 0xea) = 0xc0;
+            ((Obj *) param_1)->unk_ea = 0xc0;
             return 1;
         case 6:
-            *(s16 *) (param_1 + 0xea) = 0xc1;
+            ((Obj *) param_1)->unk_ea = 0xc1;
             return 1;
         case 7:
-            *(s16 *) (param_1 + 0xea) = 0xca;
+            ((Obj *) param_1)->unk_ea = 0xca;
             return 1;
         case 8:
-            *(s16 *) (param_1 + 0xea) = 0xcb;
+            ((Obj *) param_1)->unk_ea = 0xcb;
             return 1;
         case 9:
             nw             = *data_0214da84 * 0x10dcd + 1;
@@ -93,10 +98,10 @@ u32 func_0202fd60(u8 *param_1, u32 param_2) {
             v              = (u16) ((nw << 16) >> 31);
             switch (v) {
                 case 0:
-                    *(s16 *) (param_1 + 0xea) = 0xdc;
+                    ((Obj *) param_1)->unk_ea = 0xdc;
                     return 1;
                 case 1:
-                    *(s16 *) (param_1 + 0xea) = 0xde;
+                    ((Obj *) param_1)->unk_ea = 0xde;
                     return 1;
             }
             break;
@@ -106,24 +111,24 @@ u32 func_0202fd60(u8 *param_1, u32 param_2) {
             v              = (u16) ((nw << 16) >> 31);
             switch (v) {
                 case 0:
-                    *(s16 *) (param_1 + 0xea) = 0xdd;
+                    ((Obj *) param_1)->unk_ea = 0xdd;
                     return 1;
                 case 1:
-                    *(s16 *) (param_1 + 0xea) = 0xdf;
+                    ((Obj *) param_1)->unk_ea = 0xdf;
                     return 1;
             }
             break;
         case 11:
-            *(s16 *) (param_1 + 0xea) = 0xe0;
+            ((Obj *) param_1)->unk_ea = 0xe0;
             return 1;
         case 12:
-            *(s16 *) (param_1 + 0xea) = 0xe1;
+            ((Obj *) param_1)->unk_ea = 0xe1;
             return 1;
         case 13:
-            *(s16 *) (param_1 + 0xea) = 0xe6;
+            ((Obj *) param_1)->unk_ea = 0xe6;
             return 1;
         case 14:
-            *(s16 *) (param_1 + 0xea) = 0xe7;
+            ((Obj *) param_1)->unk_ea = 0xe7;
             return 1;
     }
     return 0;

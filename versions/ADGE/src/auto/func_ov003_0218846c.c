@@ -13,22 +13,22 @@ typedef struct {
 } MtxFx33;
 
 typedef struct {
-    u8 pad[0x30];
+    u8 unk_00[0x30];
     VecFx32 pos;
 } Cam;
 
 typedef struct {
-    u8 pad[0x1c];
+    u8 unk_00[0x1c];
     Cam *cam;
 } CamMgr;
 
 typedef struct {
-    u8 pad[0x4c];
+    u8 unk_00[0x4c];
     MtxFx33 m;
 } View;
 
 typedef struct {
-    u8 pad0[0x12e];
+    u8 unk_00[0x12e];
     u16 ang;
     u8 pad130[0x2d0 - 0x130];
     VecFx32 v2d0;

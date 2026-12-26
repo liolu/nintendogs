@@ -84,5 +84,4 @@ bodyB:
         *(u16 *) (*(u8 **) &data_ov007_0215e7e0 + 0x38) = 1;
     }
 fin:
-    return;
 }

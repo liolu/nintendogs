@@ -2,6 +2,16 @@
 /* func_020421b8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xd3];
+    u8 unk_d3;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xd2];
+    u8 unk_d2;
+} Obj;
+
 extern int *data_0214da84;
 extern void func_0203e860(int a);
 extern void func_0203e6b8(int a);
@@ -9,10 +19,10 @@ extern void func_020d0454(int a, int b);
 extern void func_020cf924(int a, int b, int c);
 extern void func_020cf7bc(int a, int b, int c);
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
@@ -40,9 +50,9 @@ void func_02041e98(int param_1)
     }
     func_0203e860(iVar5);
     func_0203e6b8(iVar5);
-    if (*(u8 *)(iVar5 + 0xd2) != 0) {
+    if (((Obj *) iVar5)->unk_d2 != 0) {
         func_020d0454(param_1 * 0x85c + (int)((u8 *)data_0214da84 + 420), param_1);
-        SwapByte(0, (vu8 *)(iVar5 + 210));
+        SwapByte(0, (u8 *)(iVar5 + 210));
     }
     iVar2 = param_1 * 0x18b0;
     iVar7 = param_1 * 0x500;
@@ -52,7 +62,7 @@ void func_02041e98(int param_1)
     vz = 0;
     do {
         p = (u8 *)iVar5 + uVar6;
-        if (*(u8 *)(p + 0xd3) != 0) {
+        if (((Unk1 *) p)->unk_d3 != 0) {
             {
                 s32 t1 = (int)((u8 *)data_0214da84 + 0x1ab8) + iVar2;
                 func_020cf924(t1 + iVar4, param_1, uVar6);
@@ -61,7 +71,7 @@ void func_02041e98(int param_1)
                 s32 t2 = (int)((u8 *)data_0214da84 + 0x64c8) + iVar7;
                 func_020cf7bc(t2 + iVar3, param_1, uVar6);
             }
-            SwapByte(vz, (vu8 *)(p + 211));
+            SwapByte(vz, (u8 *)(p + 211));
         }
         uVar6 = (u32)(s16)(uVar6 + 1);
         iVar4 = iVar4 + 0x13c;

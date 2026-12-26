@@ -1,10 +1,9 @@
 #include "m2c.h"
+#include "globals.h"
 extern u64 _u32_div_f(u32 arg0, u32 arg1);
 extern void func_0206cdc0(u8 *arg0, u16 *arg1, s32 arg2);
 extern void func_020977a0(u8 *arg0, u16 *arg1, s32 arg2, u16 *arg3);
-extern u32 data_0213d1ac;
 extern u16 data_02154e50[];
-extern s32 data_02154e38;
 void func_02099544(u8 *arg0) {
     struct Pair {
         u16 a;

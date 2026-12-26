@@ -2,6 +2,11 @@
 /* func_020a0e04 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x18];
+    u16 unk_18;
+} Obj;
+
 extern u8 data_02129429[];
 extern u32 data_0215422c[];
 extern u32 data_0215449c[];
@@ -24,7 +29,7 @@ u32 func_0208f350(u32 param_1) {
     s32 iVar5;
     s32 *piVar4;
 
-    uVar3 = data_02129429[*(u16 *) ((u8 *) data_0215422c + 24) * 6];
+    uVar3 = data_02129429[((Obj *) data_0215422c)->unk_18 * 6];
     if ((s32) uVar3 >= 61 && (s32) uVar3 <= 65) {
         switch (param_1) {
             case 0:
@@ -63,7 +68,7 @@ u32 func_0208f350(u32 param_1) {
                 bVar1 = 0;
             LAB_020a0f00:
                 if (bVar1) {
-                    uVar2 = data_02129429[*(u16 *) ((u8 *) data_0215422c + 24) * 6];
+                    uVar2 = data_02129429[((Obj *) data_0215422c)->unk_18 * 6];
                     if (uVar2 != 0xff) {
                         func_02070f18(uVar2, 6, 10);
                     }
@@ -76,7 +81,7 @@ u32 func_0208f350(u32 param_1) {
             case 9:
                 uVar2 = func_02070c84((u32) data_02154350);
                 if (uVar2 != 0x2d) {
-                    uVar2 = data_02129429[*(u16 *) ((u8 *) data_0215422c + 24) * 6];
+                    uVar2 = data_02129429[((Obj *) data_0215422c)->unk_18 * 6];
                     if (uVar2 != 0xff) {
                         func_02070f18(uVar2, 6, 10);
                     }

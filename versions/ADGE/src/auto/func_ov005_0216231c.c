@@ -1,10 +1,11 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 /* func_ov005_0216427c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct Sub Sub;
 struct Sub {
-    u8 pad00[0x24];
+    u8 unk_00[0x24];
     u32 e24[3];
     s32 v30[3];
     u32 w3c[9];
@@ -12,18 +13,18 @@ struct Sub {
 
 typedef struct Dog Dog;
 struct Dog {
-    u8 pad00[0x24];
+    u8 unk_00[0x24];
     s16 t24;
-    u8 pad26[6];
+    u8 unk_26[6];
     s16 t2c;
-    u8 pad2e[2];
+    u8 unk_2e[2];
     s16 a30[6];
     s16 c3c[6];
     s16 b48[6];
-    u8 pad54[12];
+    u8 unk_54[12];
     u32 d60[6];
     s16 t78;
-    u8 pad7a[10];
+    u8 unk_7a[10];
     Sub *sub;
     s32 f88;
     s16 t8c;
@@ -31,7 +32,7 @@ struct Dog {
 
 typedef struct Obj Obj;
 struct Obj {
-    u8 pad00[0x6c];
+    u8 unk_00[0x6c];
     s16 x6c;
     s16 x6e;
 };
@@ -40,16 +41,15 @@ typedef struct {
     s32 x, y, z;
 } Vec;
 typedef struct {
-    u8 pad[0x1c];
+    u8 unk_00[0x1c];
     u8 *p;
 } Hold;
 typedef struct {
-    u8 pad[0x4c];
+    u8 unk_00[0x4c];
     u32 m[9];
 } Tab;
 
 extern Dog *data_ov005_02165fa4;
-extern s16 data_ov005_02165eb8[];
 extern Hold *data_0215a064;
 extern Tab data_02150e58;
 

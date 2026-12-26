@@ -1,6 +1,17 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x18];
+    s32 *unk_18;
+    u8 unk_1c[0x4];
+    s32 unk_20;
+    s32 unk_24;
+    s32 unk_28;
+    u8 unk_2c[0x28];
+    s32 unk_54;
+} Obj;
+
+typedef struct {
     s32 x, y, z;
 } Vec;
 
@@ -8,7 +19,7 @@ extern s32 data_02150e58[];
 s32 func_02028120(s32 arg0);
 void func_01ff832c(s32 v, void *m, void *in, void *out);
 
-void func_020090bc(s32 arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
+void func_020090bc(s32 arg0, Obj *arg1, s32 *arg2, s32 *arg3) {
     s32 buf[9];
     s32 a;
     s32 b;
@@ -35,10 +46,10 @@ void func_020090bc(s32 arg0, u8 *arg1, s32 *arg2, s32 *arg3) {
     func_01ff832c(arg3[2], buf + 6, buf, buf);
     func_01ff832c(func_02028120(arg0), buf, arg2, buf);
 
-    if (arg1 != 0) {
-        *(s32 *) (arg1 + 0x20) = buf[0] + (*(s32 **) (*(s32 **) (arg1 + 0x18)))[1];
-        *(s32 *) (arg1 + 0x24) = buf[1] + (*(s32 **) (*(s32 **) (arg1 + 0x18)))[2];
-        *(s32 *) (arg1 + 0x28) = buf[2] + (*(s32 **) (*(s32 **) (arg1 + 0x18)))[3];
-        *(s32 *) (arg1 + 0x54) = (s16) func_02028120(arg0);
+    if ((u8 *) arg1 != 0) {
+        arg1->unk_20 = buf[0] + (*(s32 **) (arg1->unk_18))[1];
+        arg1->unk_24 = buf[1] + (*(s32 **) (arg1->unk_18))[2];
+        arg1->unk_28 = buf[2] + (*(s32 **) (arg1->unk_18))[3];
+        arg1->unk_54 = (s16) func_02028120(arg0);
     }
 }

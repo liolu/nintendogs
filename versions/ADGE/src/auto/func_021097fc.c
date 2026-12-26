@@ -3,7 +3,22 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad[0x18];
+    u8 unk_00[0x64];
+    u8 unk_64;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4860];
+    s32 unk_4860;
+} Obj;
+
+typedef struct {
+    u8 unk_00[0x18];
     s32 m[2][2];
 } ZB;
 
@@ -69,21 +84,21 @@ void func_021097fc(s32 *param_1)
         }
         break;
     case 2:
-        if (*(s32 *)(data_02159e70 + 0x4860) != 0) {
+        if (((Obj *) data_02159e70)->unk_4860 != 0) {
             bVar1 = data_0214d624[0];
             bVar2 = data_0214d624[1];
             uVar6 = func_020eb5a4(2, bVar1, bVar2);
-            if ((*(u16 *)(data_0214d624 + 2) & 2) != 0) {
+            if ((((Unk1 *) data_0214d624)->unk_02 & 2) != 0) {
                 if (uVar6 == 4) {
                     func_020f0ca4(param_1 + 10, 2, 0x1a, 1, 4, 5, 0, 0, 0, 10, 0);
                     func_020f0bfc(param_1 + 10, (s16)bVar1, (s16)bVar2);
-                    *(u8 *)((u8 *)param_1 + 0x64) = (u8)(0);
+                    ((Unk2 *) param_1)->unk_64 = (u8) 0;
                     param_1[1] = 3;
                     func_0208ff8c(0);
                 } else if (uVar6 == 5) {
                     func_020f0ca4(param_1 + 10, 2, 0x1b, 1, 4, 5, 0, 0, 0, 10, 10);
                     func_020f0bfc(param_1 + 10, (s16)bVar1, (s16)bVar2);
-                    *(u8 *)((u8 *)param_1 + 0x64) = (u8)(1);
+                    ((Unk2 *) param_1)->unk_64 = (u8) 1;
                     param_1[1] = 3;
                     func_0208ff8c(1);
                 } else {
@@ -125,7 +140,7 @@ void func_021097fc(s32 *param_1)
             break;
         }
         param_1[2] -= 1;
-        if ((*(u16 *)(data_0214d624 + 2) & 1) == 0) {
+        if ((((Unk1 *) data_0214d624)->unk_02 & 1) == 0) {
             if (param_1[2] <= 0x18) {
                 param_1[1] = 2;
                 {
@@ -143,7 +158,7 @@ void func_021097fc(s32 *param_1)
         if (param_1[2] > 0) {
             break;
         }
-        if (*(s32 *)(data_02159e70 + 0x4860) != 0) {
+        if (((Obj *) data_02159e70)->unk_4860 != 0) {
             uVar6 = func_020eb5a4(2, data_0214d624[0], data_0214d624[1]);
             switch (uVar6) {
             case 0:
@@ -198,7 +213,7 @@ L_def3:
         break;
     case 4:
         param_1[2] -= 1;
-        if (*(s32 *)(data_02159e70 + 0x4860) != 0) {
+        if (((Obj *) data_02159e70)->unk_4860 != 0) {
             uVar6 = func_020eb5a4(2, data_0214d624[0], data_0214d624[1]);
             switch (uVar6) {
             case 0:

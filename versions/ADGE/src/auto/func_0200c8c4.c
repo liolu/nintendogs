@@ -9,8 +9,8 @@ extern BOOL func_02022e04(int a, int b);
 extern void func_02029248(int a);
 extern void func_0202fa18(int a);
 
-static inline void SwapByte(u32 v, vu8 *p) {
-    *(u8 *) (p) = (u8) (v);
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
 }
 
 void func_0200c8c4(int param_1) {
@@ -38,9 +38,9 @@ void func_0200c8c4(int param_1) {
         v  = *(u8 *) ((u32) param_1 + 0xb5);
         pa = (__typeof__(pa)) (param_1);
         v  = v & ~2u;
-        SwapByte(v, (vu8 *) q);
+        SwapByte(v, (u8 *) q);
         v = *(u8 *) ((u32) param_1 + 0xb5) & ~4u;
-        SwapByte(v, (vu8 *) q);
+        SwapByte(v, (u8 *) q);
         func_0202fa18((int) pa);
     }
 }

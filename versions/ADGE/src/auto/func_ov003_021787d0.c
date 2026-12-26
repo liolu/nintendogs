@@ -2,6 +2,15 @@
 /* func_ov003_0217a730 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x97];
+    s8 unk_97;
+    u8 unk_98[0x64];
+    u16 unk_fc;
+    u8 unk_fe[0x366];
+    s32 unk_464;
+} Obj;
+
 typedef struct { u32 w[3]; } T3;
 
 extern u32 data_0214da84;
@@ -31,20 +40,20 @@ void func_ov003_021787d0(u8 *p)
 
   saved = *(T3 *)(p + 948);
   iVar2 = 0;
-  if (*(u16 *)(p + 252) >= 60) {
+  if (((Obj *) p)->unk_fc >= 60) {
     if (Lcg(30) == 0) iVar2 = 1;
   }
   func_ov003_021794dc(p, -1, -1, 0, 1, iVar2, 20, 20);
-  s = *(s8 *)(p + 151);
+  s = ((Obj *) p)->unk_97;
   if (s == 4) goto L4;
   if (s == 5) goto L5;
   if (Lcg(20) == 0) SwapB(p + 151, 5);
   func_02025d60(p);
   return;
 L5:
-  if (*(u16 *)(*(u32 *)&data_0215a064 + 132) & 1) *(s32 *)(p + 0x464) = 0;
-  else *(s32 *)(p + 0x464) += 1;
-  if (*(s32 *)(p + 0x464) > 100) {
+  if (*(u16 *)(*(u32 *)&data_0215a064 + 132) & 1) ((Obj *) p)->unk_464 = 0;
+  else ((Obj *) p)->unk_464 += 1;
+  if (((Obj *) p)->unk_464 > 100) {
     if (Lcg(200) == 0) SwapB(p + 151, 4);
   }
   func_02025d60(p);
@@ -61,5 +70,4 @@ L4:
 R:
   *(T3 *)(p + 948) = saved;
   func_02026c14(p);
-  return;
 }

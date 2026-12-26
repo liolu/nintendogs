@@ -2,6 +2,24 @@
 /* func_ov003_02189fec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x12e];
+    u16 unk_12e;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4c];
+    u32 unk_4c;
+    u8 unk_50[0x4];
+    u32 unk_54;
+    u32 unk_58;
+    u8 unk_5c[0x4];
+    u32 unk_60;
+    u32 unk_64;
+    u8 unk_68[0x4];
+    u32 unk_6c;
+} Obj;
+
 typedef struct { u32 w[3]; } T3;
 typedef struct { u8 pad[0x3b8]; u32 f3b8; } PB8;
 
@@ -19,7 +37,7 @@ extern void func_0203e5ac(int p, int a, int b);
 static inline u8 SwapOld(u32 v, u8 *p)
 {
   u8 old;
-  *(u8 *)(p) = (u8)(v);
+  *(u8 *) p = (u8) v;
   return old;
 }
 
@@ -30,9 +48,9 @@ void func_ov003_0218808c(int param_1)
   s32 uVar2;
   u16 zv;
 
-  st[3] = *(u32 *)((u8 *)&data_02150e58 + 0x4c);
-  st[4] = *(u32 *)((u8 *)&data_02150e58 + 0x58);
-  st[5] = *(u32 *)((u8 *)&data_02150e58 + 0x64);
+  st[3] = ((Obj *) &data_02150e58)->unk_4c;
+  st[4] = ((Obj *) &data_02150e58)->unk_58;
+  st[5] = ((Obj *) &data_02150e58)->unk_64;
   func_02114658(data_0214da80, &st[6], (void *)(param_1 + 0x2c4));
   func_0206823c(&st[6], (void *)(param_1 + 0x2c4), &st[6]);
   *(T3 *)&st[9] = *(T3 *)(*(u8 **)((u8 *)*(u32 *)&data_0215a064 + 0x1c) + 48);
@@ -41,14 +59,14 @@ void func_ov003_0218808c(int param_1)
   uVar2 = func_020681f8(&st[6], &st[3]);
 
   if (uVar2 > 0) {
-    *(s16 *)((u8 *)param_1 + 256 + 46) = 0x1000;
+    ((Unk1 *) param_1)->unk_12e = 0x1000;
   } else {
-    *(u16 *)((u8 *)param_1 + 256 + 46) = 0xf000;
+    ((Unk1 *) param_1)->unk_12e = 0xf000;
   }
   func_ov003_02188bb0(param_1, 0, 0x1ff, (void *)(param_1 + 0x348), 0x14d2, 2);
-  st[0] = *(u32 *)((u8 *)&data_02150e58 + 0x54);
-  st[1] = *(u32 *)((u8 *)&data_02150e58 + 0x60);
-  st[2] = *(u32 *)((u8 *)&data_02150e58 + 0x6c);
+  st[0] = ((Obj *) &data_02150e58)->unk_54;
+  st[1] = ((Obj *) &data_02150e58)->unk_60;
+  st[2] = ((Obj *) &data_02150e58)->unk_6c;
   iVar1 = func_02009dec(&st[0], (void *)(param_1 + 420), (void *)(param_1 + 396));
   if (iVar1 == 1) goto LA;
   if (iVar1 != 2) goto LD;
@@ -58,16 +76,15 @@ LA:
   func_0203e5ac(param_1, 1, 0);
   zv = 0;
   SwapOld(zv, (u8 *)param_1 + 147);
-  *(u16 *)((u8 *)param_1 + 256 + 46) = zv;
+  ((Unk1 *) param_1)->unk_12e = zv;
   return;
 LB:
   func_0203e5ac(param_1, 0, 0x1e2);
   func_0203e5ac(param_1, 1, 0);
   zv = 0;
   SwapOld(zv, (u8 *)param_1 + 147);
-  *(u16 *)((u8 *)param_1 + 256 + 46) = zv;
+  ((Unk1 *) param_1)->unk_12e = zv;
   return;
 LD:
   func_0203e5ac(param_1, 0, 0);
-  return;
 }

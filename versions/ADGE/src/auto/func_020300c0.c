@@ -2,6 +2,11 @@
 /* func_020303e0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xea];
+    u16 unk_ea;
+} Obj;
+
 extern u32 *data_0214da84;
 
 static inline u32 Roll(void) {
@@ -49,25 +54,25 @@ s32 func_020300c0(u8 *param_1, s32 param_2) {
 K0:
     switch ((u16) (((u32) (u16) Roll() * 7) >> 16)) {
         case 0:
-            *(u16 *) (param_1 + 0xea) = (163);
+            ((Obj *) param_1)->unk_ea = (163);
             return 1;
         case 1:
-            *(u16 *) (param_1 + 0xea) = (164);
+            ((Obj *) param_1)->unk_ea = (164);
             return 1;
         case 2:
-            *(u16 *) (param_1 + 0xea) = (165);
+            ((Obj *) param_1)->unk_ea = (165);
             return 1;
         case 3:
-            *(u16 *) (param_1 + 0xea) = (166);
+            ((Obj *) param_1)->unk_ea = (166);
             return 1;
         case 4:
-            *(u16 *) (param_1 + 0xea) = (167);
+            ((Obj *) param_1)->unk_ea = (167);
             return 1;
         case 5:
-            *(u16 *) (param_1 + 0xea) = (168);
+            ((Obj *) param_1)->unk_ea = (168);
             return 1;
         case 6:
-            *(u16 *) (param_1 + 0xea) = (169);
+            ((Obj *) param_1)->unk_ea = (169);
             return 1;
         default:
             goto DEF;
@@ -76,30 +81,30 @@ K0:
 K1:
     switch ((u16) ((Roll() << 16) >> 31)) {
         case 0:
-            *(u16 *) (param_1 + 0xea) = (176);
+            ((Obj *) param_1)->unk_ea = (176);
             return 1;
         case 1:
-            *(u16 *) (param_1 + 0xea) = (177);
+            ((Obj *) param_1)->unk_ea = (177);
             return 1;
         default:
             goto DEF;
     }
 K2:
-    *(u16 *) (param_1 + 0xea) = (182);
+    ((Obj *) param_1)->unk_ea = (182);
     return 1;
 K3:
-    *(u16 *) (param_1 + 0xea) = (183);
+    ((Obj *) param_1)->unk_ea = (183);
     return 1;
 K4:
     switch ((u16) ((Roll() << 16) >> 30)) {
         case 0:
-            *(u16 *) (param_1 + 0xea) = (190);
+            ((Obj *) param_1)->unk_ea = (190);
             return 1;
         case 1:
-            *(u16 *) (param_1 + 0xea) = (191);
+            ((Obj *) param_1)->unk_ea = (191);
             return 1;
         case 2:
-            *(u16 *) (param_1 + 0xea) = (100);
+            ((Obj *) param_1)->unk_ea = (100);
             return 1;
         default:
             goto DEF;
@@ -107,13 +112,13 @@ K4:
 K5:
     switch ((u16) (((u32) (u16) Roll() * 3) >> 16)) {
         case 0:
-            *(u16 *) (param_1 + 0xea) = (198);
+            ((Obj *) param_1)->unk_ea = (198);
             return 1;
         case 1:
-            *(u16 *) (param_1 + 0xea) = (200);
+            ((Obj *) param_1)->unk_ea = (200);
             return 1;
         case 2:
-            *(u16 *) (param_1 + 0xea) = (101);
+            ((Obj *) param_1)->unk_ea = (101);
             return 1;
         default:
             goto DEF;
@@ -121,13 +126,13 @@ K5:
 K6:
     switch ((u16) (((u32) (u16) Roll() * 3) >> 16)) {
         case 0:
-            *(u16 *) (param_1 + 0xea) = (199);
+            ((Obj *) param_1)->unk_ea = (199);
             return 1;
         case 1:
-            *(u16 *) (param_1 + 0xea) = (201);
+            ((Obj *) param_1)->unk_ea = (201);
             return 1;
         case 2:
-            *(u16 *) (param_1 + 0xea) = (102);
+            ((Obj *) param_1)->unk_ea = (102);
             return 1;
         default:
             goto DEF;
@@ -135,16 +140,16 @@ K6:
 K7:
     switch ((u16) (((u32) (u16) Roll() * 40) >> 16)) {
         case 0:
-            *(u16 *) (param_1 + 0xea) = (210);
+            ((Obj *) param_1)->unk_ea = (210);
             return 1;
         case 1:
-            *(u16 *) (param_1 + 0xea) = (212);
+            ((Obj *) param_1)->unk_ea = (212);
             return 1;
         case 2:
-            *(u16 *) (param_1 + 0xea) = (214);
+            ((Obj *) param_1)->unk_ea = (214);
             return 1;
         case 3:
-            *(u16 *) (param_1 + 0xea) = (216);
+            ((Obj *) param_1)->unk_ea = (216);
             return 1;
         default:
             return 0;
@@ -152,16 +157,16 @@ K7:
 K8:
     switch ((u16) (((u32) (u16) Roll() * 40) >> 16)) {
         case 0:
-            *(u16 *) (param_1 + 0xea) = (211);
+            ((Obj *) param_1)->unk_ea = (211);
             return 1;
         case 1:
-            *(u16 *) (param_1 + 0xea) = (213);
+            ((Obj *) param_1)->unk_ea = (213);
             return 1;
         case 2:
-            *(u16 *) (param_1 + 0xea) = (215);
+            ((Obj *) param_1)->unk_ea = (215);
             return 1;
         case 3:
-            *(u16 *) (param_1 + 0xea) = (217);
+            ((Obj *) param_1)->unk_ea = (217);
             return 1;
         default:
             return 0;
@@ -169,10 +174,10 @@ K8:
 K9:
     switch ((u16) (((u32) (u16) Roll() * 20) >> 16)) {
         case 0:
-            *(u16 *) (param_1 + 0xea) = (220);
+            ((Obj *) param_1)->unk_ea = (220);
             return 1;
         case 1:
-            *(u16 *) (param_1 + 0xea) = (222);
+            ((Obj *) param_1)->unk_ea = (222);
             return 1;
         default:
             return 0;
@@ -180,10 +185,10 @@ K9:
 K10:
     switch ((u16) (((u32) (u16) Roll() * 20) >> 16)) {
         case 0:
-            *(u16 *) (param_1 + 0xea) = (221);
+            ((Obj *) param_1)->unk_ea = (221);
             return 1;
         case 1:
-            *(u16 *) (param_1 + 0xea) = (223);
+            ((Obj *) param_1)->unk_ea = (223);
             return 1;
         default:
             return 0;
@@ -191,10 +196,10 @@ K10:
 K11:
     switch ((u16) (((u32) (u16) Roll() * 20) >> 16)) {
         case 0:
-            *(u16 *) (param_1 + 0xea) = (224);
+            ((Obj *) param_1)->unk_ea = (224);
             return 1;
         case 1:
-            *(u16 *) (param_1 + 0xea) = (226);
+            ((Obj *) param_1)->unk_ea = (226);
             return 1;
         default:
             return 0;
@@ -202,19 +207,19 @@ K11:
 K12:
     switch ((u16) (((u32) (u16) Roll() * 20) >> 16)) {
         case 0:
-            *(u16 *) (param_1 + 0xea) = (225);
+            ((Obj *) param_1)->unk_ea = (225);
             return 1;
         case 1:
-            *(u16 *) (param_1 + 0xea) = (227);
+            ((Obj *) param_1)->unk_ea = (227);
             return 1;
         default:
             return 0;
     }
 K13:
-    *(u16 *) (param_1 + 0xea) = (230);
+    ((Obj *) param_1)->unk_ea = (230);
     return 1;
 K14:
-    *(u16 *) (param_1 + 0xea) = (231);
+    ((Obj *) param_1)->unk_ea = (231);
     return 1;
 DEF:
     return 0;

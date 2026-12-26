@@ -1,21 +1,16 @@
 /* compiler: 1.2/base */
 /* func_02117220 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xa8];
+    s32 unk_a8;
+    u8 unk_ac[0x4f88];
+    s32 unk_5034;
+} Obj;
 
 extern u8 *data_02159e70;
-extern u8 data_02146c08[];
-extern u8 data_02146c14[];
-extern u8 data_02146c20[];
-extern u8 data_02146c3c[];
-extern u8 data_02146c54[];
-extern u8 data_02146c8c[];
-extern u8 data_02146c60[];
-extern u8 data_02146c74[];
-extern u8 data_02146c88[];
-extern u8 data_02146bb0[];
-extern u8 data_02146bbc[];
-extern u8 data_02146b84[];
-extern u8 data_02146bc8[];
 
 extern void func_020e7f9c(s32 a);
 extern u32 func_020e7ec4(s32 a, u8 *b);
@@ -116,12 +111,12 @@ void func_020f048c(u32 *param_1) {
     func_020e28d4();
     func_020e13b0();
     g  = (u32 *) *(u8 **) &data_02159e70;
-    iv = *(s32 *) ((u8 *) g + 0xa8);
+    iv = ((Obj *) g)->unk_a8;
     if (iv == 0) {
         goto Z0;
     }
     if (iv == 4) {
-        *(s32 *) ((u8 *) g + 0x5034) = 0;
+        ((Obj *) g)->unk_5034 = 0;
     }
     return;
 Z0:
@@ -137,5 +132,4 @@ S1:
     return;
 S0:
     *(s32 *) (*(u8 **) &data_02159e70 + 0x5034) = 0;
-    return;
 }

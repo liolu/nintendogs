@@ -2,31 +2,57 @@
 /* func_020c4690 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xa6];
+    u16 unk_a6;
+    u8 unk_a8[0x4];
+    u32 unk_ac;
+    u8 unk_b0[0x48];
+    u32 unk_f8;
+    u32 unk_fc;
+    u32 unk_100;
+    u32 unk_104;
+    u32 unk_108;
+    u32 unk_10c;
+    u32 unk_110;
+    u32 unk_114;
+    u32 unk_118;
+    u32 unk_11c;
+    u32 unk_120;
+    u32 unk_124;
+    u32 unk_128;
+    u32 unk_12c;
+    u8 unk_130[0x30];
+    u8 unk_160;
+    u8 unk_161[0x7];
+    u32 unk_168;
+} Obj;
+
 extern u32 data_0213eac0[];
 
-void func_020ae298(s32 param_1, u8 *param_2)
+void func_020ae298(s32 param_1, Obj *param_2)
 {
     u32 *e = (u32 *)((u8 *)data_0213eac0 + param_1 * 16);
     u32 t;
     u32 e0;
-    *(u32 *)(param_2 + 0xf8) = e[2];
+    param_2->unk_f8 = e[2];
     t = e[2];
     e0 = *(u32 *)((u8 *)data_0213eac0 + param_1 * 16);
-    *(u32 *)(param_2 + 0xfc) = t;
-    *(u32 *)(param_2 + 0x100) = e0;
-    *(u32 *)(param_2 + 0x104) = t;
-    *(u32 *)(param_2 + 0x120) = (u32)(((s64)(s32)e[2] * 2048 + 2048) >> 12);
-    *(u32 *)(param_2 + 0x108) = 41;
-    *(u32 *)(param_2 + 0x10c) = 41;
-    *(u32 *)(param_2 + 0x110) = 41;
-    *(u32 *)(param_2 + 0x114) = 20480;
-    *(u32 *)(param_2 + 0x118) = 41;
-    *(u32 *)(param_2 + 0x11c) = 41;
-    *(u32 *)(param_2 + 0x128) = e[3];
-    *(u32 *)(param_2 + 0x124) = *(u32 *)((u8 *)data_0213eac0 + param_1 * 16);
-    *(u32 *)(param_2 + 0x12c) = 4;
-    *(u8 *)(param_2 + 0x160) = 0;
-    *(u32 *)(param_2 + 0x168) = 0;
-    *(u32 *)(param_2 + 0xac) = e[1];
-    *(u16 *)(param_2 + 0xa6) = 2;
+    param_2->unk_fc = t;
+    param_2->unk_100 = e0;
+    param_2->unk_104 = t;
+    param_2->unk_120 = (u32)(((s64)(s32)e[2] * 2048 + 2048) >> 12);
+    param_2->unk_108 = 41;
+    param_2->unk_10c = 41;
+    param_2->unk_110 = 41;
+    param_2->unk_114 = 20480;
+    param_2->unk_118 = 41;
+    param_2->unk_11c = 41;
+    param_2->unk_128 = e[3];
+    param_2->unk_124 = *(u32 *)((u8 *)data_0213eac0 + param_1 * 16);
+    param_2->unk_12c = 4;
+    param_2->unk_160 = 0;
+    param_2->unk_168 = 0;
+    param_2->unk_ac = e[1];
+    param_2->unk_a6 = 2;
 }

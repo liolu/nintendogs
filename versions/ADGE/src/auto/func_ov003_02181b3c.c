@@ -2,8 +2,14 @@
 /* func_ov003_02183a9c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x11c];
+    s16 unk_11c;
+    s16 unk_11e;
+} Obj;
 
-static inline void SwapB(u32 v, vu8 *p) { u8 old; *(u8 *)(p) = (u8)(v); }
+
+static inline void SwapB(u32 v, u8 *p) { u8 old; *(u8 *) p = (u8) v; }
 
 extern u8 *data_0214da80;
 
@@ -29,34 +35,34 @@ void func_ov003_02181b3c(u8 *param_1, s32 param_2, s16 param_3, s32 param_4, s16
     func_02024d30(param_1, param_4, param_5, param_6);
     a1 = func_02028120(param_1);
     a2 = func_02028120(param_1);
-    r = func_02114564(data_0214da80, param_1 + 888, ((s32)(((s64)(((s32)(((s64)(a2) * (s64)(a1) + 0x800) >> 12))) * (s64)(4100) + 0x800) >> 12)));
+    r = func_02114564(data_0214da80, param_1 + 888, ((s32)(((s64)(((s32)(((s64) a2 * (s64) a1 + 0x800) >> 12))) * (s64) 4100 + 0x800) >> 12)));
     if (r != 0) {
         goto Z0;
     }
     a1 = func_02028120(param_1);
     a2 = func_02028120(param_1);
-    r = func_02114564(data_0214da80, param_1 + 900, ((s32)(((s64)(((s32)(((s64)(a2) * (s64)(a1) + 0x800) >> 12))) * (s64)(5330) + 0x800) >> 12)));
+    r = func_02114564(data_0214da80, param_1 + 900, ((s32)(((s64)(((s32)(((s64) a2 * (s64) a1 + 0x800) >> 12))) * (s64) 5330 + 0x800) >> 12)));
     if (r != 0) {
         goto Z0;
     }
     a1 = func_02028120(param_1);
     a2 = func_02028120(param_1);
-    r = func_02114564(data_0214da80, param_1 + 840, ((s32)(((s64)(((s32)(((s64)(a2) * (s64)(a1) + 0x800) >> 12))) * (s64)(5330) + 0x800) >> 12)));
+    r = func_02114564(data_0214da80, param_1 + 840, ((s32)(((s64)(((s32)(((s64) a2 * (s64) a1 + 0x800) >> 12))) * (s64) 5330 + 0x800) >> 12)));
     if (r == 0) {
         goto F1;
     }
 Z0:
-    *(s16 *)(param_1 + 0x11c) = 0;
-    *(s16 *)(param_1 + 0x11e) = 1;
+    ((Obj *) param_1)->unk_11c = 0;
+    ((Obj *) param_1)->unk_11e = 1;
     goto flag;
 F1:
-    *(s16 *)(param_1 + 0x11c) = 1;
-    *(s16 *)(param_1 + 0x11e) = 0;
+    ((Obj *) param_1)->unk_11c = 1;
+    ((Obj *) param_1)->unk_11e = 0;
 flag:
-    if (*(u16 *)(param_1 + 0x11c) == 0) {
-        SwapB(1, (vu8 *)(param_1 + 185));
+    if ((u16) ((Obj *) param_1)->unk_11c == 0) {
+        SwapB(1, (u8 *)(param_1 + 185));
     } else {
-        SwapB(0, (vu8 *)(param_1 + 185));
+        SwapB(0, (u8 *)(param_1 + 185));
     }
     a1 = func_0202dabc(param_1);
     func_ov003_02189ca8(param_1, a1);

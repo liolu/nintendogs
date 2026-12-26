@@ -2,6 +2,24 @@
 /* func_ov003_0216510c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x4c];
+    s32 unk_4c;
+    u8 unk_50[0x4];
+    s32 unk_54;
+    s32 unk_58;
+    u8 unk_5c[0x4];
+    s32 unk_60;
+    s32 unk_64;
+    u8 unk_68[0x4];
+    s32 unk_6c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x152];
+    u16 unk_152;
+} Obj;
+
 extern u32 data_0214da84;
 extern u32 data_02150e58;
 extern void func_02026484(u8 *p);
@@ -11,7 +29,7 @@ extern void func_02039128(u8 *p);
 extern void func_01ff832c(s32 a, s32 *b, u8 *c, u8 *d);
 extern void func_02023644(u8 *p, u32 a, u32 b);
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
     *(u8 *)(p) = (u8)(v);
@@ -27,9 +45,9 @@ void func_ov003_021631ac(u8 *param_1)
     s32 iVar2;
     s32 iVar4;
 
-    *(u16 *)(param_1 + 256 + 82) = 0;
-    SwapByte(7, (vu8 *)(param_1 + 147));
-    SwapByte(9, (vu8 *)(param_1 + 152));
+    ((Obj *) param_1)->unk_152 = 0;
+    SwapByte(7, (u8 *)(param_1 + 147));
+    SwapByte(9, (u8 *)(param_1 + 152));
     func_02026484(param_1);
     func_02025538(param_1);
     func_02033e78(param_1);
@@ -41,12 +59,12 @@ void func_ov003_021631ac(u8 *param_1)
     iVar2 = *(s32 *)P2 * 0x10dcd + 1;
     *(s32 *)P2 = iVar2;
     if ((u16)(((u32)iVar2 << 16) >> 31) != 0) iVar4 = -iVar4;
-    blk[0] = *(s32 *)((u8 *)&data_02150e58 + 0x4c);
-    blk[1] = *(s32 *)((u8 *)&data_02150e58 + 0x58);
-    blk[2] = *(s32 *)((u8 *)&data_02150e58 + 0x64);
-    blk[3] = *(s32 *)((u8 *)&data_02150e58 + 0x54);
-    blk[4] = *(s32 *)((u8 *)&data_02150e58 + 0x60);
-    blk[5] = *(s32 *)((u8 *)&data_02150e58 + 0x6c);
+    blk[0] = ((Unk1 *) &data_02150e58)->unk_4c;
+    blk[1] = ((Unk1 *) &data_02150e58)->unk_58;
+    blk[2] = ((Unk1 *) &data_02150e58)->unk_64;
+    blk[3] = ((Unk1 *) &data_02150e58)->unk_54;
+    blk[4] = ((Unk1 *) &data_02150e58)->unk_60;
+    blk[5] = ((Unk1 *) &data_02150e58)->unk_6c;
     func_02039128(param_1);
     func_01ff832c(iVar4 * 410, blk, param_1 + 672, param_1 + 632);
     func_01ff832c(0xf03c, blk + 3, param_1 + 632, param_1 + 632);

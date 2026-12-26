@@ -1,12 +1,42 @@
 #include "m2c.h"
-extern u8 data_0213942c[];
-extern u8 data_02139044[];
-extern u8 data_02139014[];
+#include "globals.h"
+
+typedef struct {
+    u16 unk_00;
+    u8 unk_02;
+    u8 unk_03;
+} Unk3;
+
+typedef struct {
+    u16 unk_00;
+    u8 unk_02;
+    u8 unk_03;
+    u8 unk_04[0x10];
+    u8 unk_14;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x5];
+    s8 unk_8e;
+    u8 unk_8f[0x959];
+    u8 *unk_9e8;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8b];
+    s8 unk_8b;
+    u8 unk_8c[0x2];
+    s8 unk_8e;
+    u8 unk_8f[0x959];
+    u8 *unk_9e8;
+} Obj;
 extern s32 *data_0214da84;
-s32 func_02027884(void *arg0, void *arg1) {
+s32 func_02027884(Obj *arg0, Unk1 *arg1) {
     s16 x;
-    u8 *p0;
-    u8 *p1;
+    Unk2 *p0;
+    Unk3 *p1;
     u32 v;
     s32 k;
     u32 c;
@@ -16,10 +46,10 @@ s32 func_02027884(void *arg0, void *arg1) {
     s32 count;
     s32 i;
 
-    p0 = M2C_FIELD(arg0, u8 **, 0x9E8);
-    p1 = M2C_FIELD(arg1, u8 **, 0x9E8);
-    v  = *(u32 *) (data_0213942c + M2C_FIELD(p0, u16 *, 0) * 0x4C + M2C_FIELD(p1, u16 *, 0) * 4);
-    x  = *(s16 *) ((u8 *) arg0 + M2C_FIELD(arg1, s8 *, 0x88) * 2 + 0x132);
+    p0 = (Unk2 *) (arg0->unk_9e8);
+    p1 = (Unk3 *) (arg1->unk_9e8);
+    v  = *(u32 *) (data_0213942c + p0->unk_00 * 0x4C + p1->unk_00 * 4);
+    x  = *(s16 *) ((u8 *) (u8 *) arg0 + arg1->unk_88 * 2 + 0x132);
     switch (v) {
         case 3:
             x = (s16) (x + 2000);
@@ -33,8 +63,8 @@ s32 func_02027884(void *arg0, void *arg1) {
             x = (s16) (x - 1000);
             break;
     }
-    k = M2C_FIELD(arg0, s8 *, 0x8E);
-    c = *(u32 *) (data_02139044 + k * 0x14 + M2C_FIELD(arg1, s8 *, 0x8E) * 4);
+    k = arg0->unk_8e;
+    c = *(u32 *) (data_02139044 + k * 0x14 + arg1->unk_8e * 4);
     switch (c) {
         case 0:
             x = (s16) (x - 1000);
@@ -45,7 +75,7 @@ s32 func_02027884(void *arg0, void *arg1) {
             x = (s16) (x + 1000);
             break;
     }
-    switch (M2C_FIELD(arg0, s8 *, 0x8B)) {
+    switch (arg0->unk_8b) {
         case 1:
         case 3:
             x = (s16) (x + 1000);
@@ -54,17 +84,17 @@ s32 func_02027884(void *arg0, void *arg1) {
             x = (s16) (x - 1000);
             break;
     }
-    t = M2C_FIELD(p0, u8 *, 0x14);
+    t = p0->unk_14;
     if (t != 0) {
         if (t == 2) {
-            if (M2C_FIELD(p0, u8 *, 3) == M2C_FIELD(p1, u8 *, 3)) {
+            if (p0->unk_03 == p1->unk_03) {
                 x = (s16) (x + 1000);
             } else {
                 x = (s16) (x - 1000);
             }
         }
     } else {
-        if (M2C_FIELD(p0, u8 *, 3) == M2C_FIELD(p1, u8 *, 3)) {
+        if (p0->unk_03 == p1->unk_03) {
             x = (s16) (x - 1000);
         } else {
             x = (s16) (x + 1000);

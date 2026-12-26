@@ -1,9 +1,8 @@
 /* compiler: 1.2/b56 */
 /* func_ov027_0215c000 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 extern u8 data_ov027_0215a660[];
-extern u8 data_ov027_0215a620[];
-extern u8 data_ov027_0215a624[];
 extern u8 data_02159e30[];
 extern u8 data_02159e5c[];
 extern u8 data_0214d5fc[];
@@ -13,7 +12,7 @@ extern void func_0200412c(void);
 extern void func_020ca618(u8 *p);
 extern u32 func_020cbbe8(u32 a, u32 b, s32 c);
 typedef struct {
-    vu16 v;
+    u16 v;
 } S2;
 extern void func_020cacf0(s16 *a, u32 *b, u32 *c, S2 d, S2 e, s32 f, s32 g, u32 h, s32 i, void *j);
 extern s32 func_02003a00(void);
@@ -29,7 +28,6 @@ extern u32 func_02006894(void);
 extern void func_020c7740(u32 a);
 extern void func_ov027_0215a24c(void);
 extern void func_ov027_0215a204(void);
-extern void SwapB_unused(void);
 
 u32 func_ov027_0215a0a0(void) {
     s32 bVar3 = 1;

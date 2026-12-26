@@ -1,10 +1,23 @@
 #include "m2c.h"
-void *func_0207dbdc(void *arg0, s16 arg1) {
-    volatile s8 *ptr              = *(volatile s8 **) arg0;
-    *(volatile s16 *) ptr         = arg1;
-    *(volatile s16 *) (ptr + 2)   = 0;
-    *(volatile s32 *) (ptr + 4)   = *(volatile s32 *) ((volatile s8 *) arg0 + 4) - (s32) (ptr + 0x10);
-    *(volatile s32 *) (ptr + 8)   = 0;
-    *(volatile s32 *) (ptr + 0xC) = 0;
-    return (void *) ptr;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+} Obj;
+void *func_0207dbdc(Unk1 *arg0, s16 arg1) {
+    Obj *ptr              = (Obj *) (*(s8 **) arg0);
+    *(s16 *) (s8 *) ptr         = arg1;
+    ptr->unk_02   = 0;
+    ptr->unk_04   = arg0->unk_04 - (s32) ((s8 *) ptr + 0x10);
+    ptr->unk_08   = 0;
+    ptr->unk_0c = 0;
+    return (void *) (s8 *) ptr;
 }

@@ -3,6 +3,40 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x20];
+    s32 unk_20;
+    s32 unk_24;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x50];
+    s32 unk_50;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x34];
+    s16 unk_34;
+    s16 unk_36;
+    u8 unk_38[0x40];
+    u32 unk_78;
+    u32 unk_7c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x24];
+    s32 unk_24;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x89];
+    s8 unk_89;
+    u8 unk_8a[0xb4];
+    s16 unk_13e;
+    u8 unk_140[0x324];
+    s32 unk_464;
+} Obj;
+
+typedef struct {
     u32 a;
     u32 b;
     u32 c;
@@ -46,29 +80,29 @@ void func_ov006_0215ead0(u8 *param_1) {
     s32 uVar8;
 
     local_20[0]                = 0;
-    uVar2                      = *(s16 *) (param_1 + 0x13e);
+    uVar2                      = ((Obj *) param_1)->unk_13e;
     *(s16 *) (0x13e + param_1) = -1;
     func_ov006_0215f524((u32) param_1, local_20, 1, 1);
     piVar9 = (s32 *) (0x74 + data_0214da84);
     if (piVar9 != 0) {
         int dist = func_02009bc0(piVar9, (s32 *) (0x2a0 + param_1));
-        dist     = dist - *(s32 *) ((u8 *) piVar9 + 0x24);
+        dist     = dist - ((Unk1 *) piVar9)->unk_24;
         if (dist < local_20[0]) {
             iVar5 = func_02036114((u32) param_1, 12);
             if (iVar5 != 0) {
                 local_20[0] = dist;
                 func_02035fcc((u32) param_1, 12);
             }
-            uVar8                     = *(u32 *) (data_0214da84 + 0x7c);
+            uVar8                     = ((Unk2 *) data_0214da84)->unk_7c;
             *(V3 *) (0x3b4 + param_1) = *(V3 *) piVar9;
         }
     }
     if (*(s16 *) (0x13e + param_1) == -1) {
         func_02035fcc((u32) param_1, (u32) uVar2);
-        uVar7 = *(u32 *) (data_0214da84 + 0x78);
+        uVar7 = ((Unk2 *) data_0214da84)->unk_78;
     }
     piVar6 = (s32 *) func_02036188((u32) param_1);
-    bVar11 = *(s16 *) (param_1 + 0x13e) == 12;
+    bVar11 = ((Obj *) param_1)->unk_13e == 12;
     if (bVar11) {
         piVar9 = (s32 *) (0x74 + data_0214da84);
     } else {
@@ -79,7 +113,7 @@ void func_ov006_0215ead0(u8 *param_1) {
     iVar3  = 0;
     if (piVar6 != 0) {
         *(V3 *) (param_1 + 0x26c) = *(V3 *) (piVar6 + 2);
-        q50                       = *(s32 *) (data_0215a064 + 0x50);
+        q50                       = ((Unk3 *) data_0215a064)->unk_50;
         iVar3                     = func_02027e3c((u32) param_1, 0);
         iVar3                     = (iVar3 + (3 * q50 >> 15)) * 0x10000 >> 16;
         uVar10                    = (u32) func_ov006_021601fc(piVar6[12], 0);
@@ -95,11 +129,11 @@ void func_ov006_0215ead0(u8 *param_1) {
     func_02037130((u32) param_1, 0x310);
     func_02037c00((u32) param_1, iVar3);
     if ((*(u16 *) (0x84 + data_0215a064) & 1) == 0) {
-        *(s32 *) (param_1 + 0x464) = *(s32 *) (param_1 + 0x464) + 1;
+        ((Obj *) param_1)->unk_464 = ((Obj *) param_1)->unk_464 + 1;
     } else {
         *(s32 *) (0x464 + param_1) = 0;
     }
-    if (*(s32 *) (param_1 + 0x464) > 300 && *(s16 *) data_0215a044 == 0) {
+    if (((Obj *) param_1)->unk_464 > 300 && *(s16 *) data_0215a044 == 0) {
         uVar1                  = *(u16 *) (*(u8 **) (0x20 + data_0214da7c) + 0x2e);
         uVar10                 = *(u32 *) data_0214da84 * 0x10dcd + 1;
         *(u32 *) data_0214da84 = uVar10;
@@ -169,23 +203,23 @@ CHK:
         return;
     }
     iVar3 = (s16) piVar6[8];
-    if (*(s8 *) (param_1 + 0x89) > iVar3 && 0 <= piVar6[9]) {
+    if (((Obj *) param_1)->unk_89 > iVar3 && 0 <= piVar6[9]) {
         iVar3 = (s16) piVar6[9];
     }
     iVar5 = func_0200c488(9, (s16) piVar6[15]);
     iVar4 = -1;
-    if (iVar5 != 0 && (iVar4 = (s16) * (s32 *) (iVar5 + 0x20), *(s8 *) (0x89 + param_1) > iVar4) &&
+    if (iVar5 != 0 && (iVar4 = (s16) ((Unk4 *) iVar5)->unk_20, *(s8 *) (0x89 + param_1) > iVar4) &&
         *(s32 *) (0x24 + iVar5) >= 0) {
-        iVar4 = (s16) * (s32 *) (iVar5 + 0x24);
+        iVar4 = (s16) ((Unk4 *) iVar5)->unk_24;
     }
-    if (iVar3 == *(s8 *) (param_1 + 0x89)) {
-        *(s16 *) (data_0214da84 + 0x34) = (s16) iVar3;
+    if (iVar3 == ((Obj *) param_1)->unk_89) {
+        ((Unk2 *) data_0214da84)->unk_34 = (s16) iVar3;
     } else if (iVar4 == *(s8 *) (0x89 + param_1)) {
-        *(s16 *) (data_0214da84 + 0x34) = iVar4;
+        ((Unk2 *) data_0214da84)->unk_34 = iVar4;
     } else {
         *(s16 *) (0x34 + data_0214da84) = (s16) iVar3;
     }
-    *(s16 *) (data_0214da84 + 0x36) = (s16) piVar6[12];
+    ((Unk2 *) data_0214da84)->unk_36 = (s16) piVar6[12];
     if (0 <= iVar3) {
         func_020a5900(iVar3);
         return;

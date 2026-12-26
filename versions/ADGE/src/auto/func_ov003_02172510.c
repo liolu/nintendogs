@@ -1,6 +1,20 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x6c];
+    s32 unk_6c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x6d];
+    s16 unk_f6;
+    u8 unk_f8[0x4];
+    u16 unk_fc;
+} Obj;
+
 M2C_UNK func_02028fd4(void *, M2C_UNK, M2C_UNK);
 s32 func_0202df7c(void *);
 s32 func_02035264(void *, M2C_UNK);
@@ -12,17 +26,17 @@ s32 func_020a5fcc();
 M2C_UNK func_02122cf8(s8, s16);
 M2C_UNK func_02122f74(M2C_UNK);
 
-void func_ov003_02172510(void *arg0) {
+void func_ov003_02172510(Obj *arg0) {
     s32 var_r0;
 
     if (func_02035264(arg0, 1) != 0) {
         func_0203e5ac(arg0, 1, 0);
     }
-    if ((u32) M2C_FIELD(arg0, u16 *, 0xFC) > 0x64U) {
+    if ((u32) arg0->unk_fc > 0x64U) {
         if (func_0202df7c(arg0) != 0) {
             func_02122f74(3);
         }
-        func_02122cf8(M2C_FIELD(arg0, s8 *, 0x88), M2C_FIELD(arg0, s16 *, 0xF6));
+        func_02122cf8(arg0->unk_88, arg0->unk_f6);
         func_02028fd4(arg0, 0x57, 1);
         func_0203e5e8(arg0, 4);
         var_r0 = 1;
@@ -36,9 +50,9 @@ void func_ov003_02172510(void *arg0) {
         return;
     }
     {
-        u8 *q               = (u8 *) func_020a5fcc() + 0x88;
+        Unk1 *q               = (Unk1 *) ((u8 *) func_020a5fcc() + 0x88);
         s32 zero            = 0;
-        *(s32 *) (q + 0x6C) = zero;
+        q->unk_6c = zero;
     }
-    func_020a5a1c(2, M2C_FIELD(arg0, s8 *, 0x88));
+    func_020a5a1c(2, arg0->unk_88);
 }

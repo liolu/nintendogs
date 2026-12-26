@@ -2,6 +2,24 @@
 /* func_0211cc90 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    u8 *unk_04;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s16 unk_08;
+    s16 unk_0a;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x9a];
+    s16 unk_9a;
+    u8 unk_9c[0x8];
+    s32 unk_a4;
+} Obj;
+
 extern u8 *data_02159e64;
 extern u8 *data_0215a044;
 extern void func_0209d824(void);
@@ -75,13 +93,13 @@ void func_0209ba74(s32 *param_1) {
             func_020e1374(*piVar6);
             return;
         case 3:
-            if (*(s32 *) (data_02159e64 + 0xa4) == 0) {
+            if (((Obj *) data_02159e64)->unk_a4 == 0) {
                 return;
             }
-            psVar2 = func_020e8384(*(s16 *) ((u8 *) piVar6 + 8), *(s16 *) ((u8 *) piVar6 + 10));
+            psVar2 = func_020e8384(((Unk1 *) piVar6)->unk_08, ((Unk1 *) piVar6)->unk_0a);
             iVar4  = func_0209b034(psVar2, *piVar6);
-            hi     = *(s16 *) ((u8 *) piVar6 + 10);
-            lo     = *(s16 *) ((u8 *) piVar6 + 8);
+            hi     = ((Unk1 *) piVar6)->unk_0a;
+            lo     = ((Unk1 *) piVar6)->unk_08;
             st[0]  = lo;
             st[1]  = hi;
             switch (*piVar6) {
@@ -92,7 +110,7 @@ void func_0209ba74(s32 *param_1) {
                     return;
                 case 4:
                     func_020ceef8(param_1[2] - param_1[1] * iVar4);
-                    *(s16 *) (*(u8 **) (data_0215a044 + 4) + 10) = *puVar5;
+                    *(s16 *) (((Unk2 *) data_0215a044)->unk_04 + 10) = *puVar5;
                     return;
                 case 3:
                     func_020ceef8(param_1[2] - param_1[1] * iVar4);
@@ -111,10 +129,10 @@ void func_0209ba74(s32 *param_1) {
                     return;
             }
         case 4:
-            if (*(s16 *) (data_02159e64 + 0x9a) == 0) {
+            if (((Obj *) data_02159e64)->unk_9a == 0) {
                 goto zero_arm;
             }
-            if (*(s16 *) (data_02159e64 + 0x9a) == 1) {
+            if (((Obj *) data_02159e64)->unk_9a == 1) {
                 goto one_arm;
             }
             return;

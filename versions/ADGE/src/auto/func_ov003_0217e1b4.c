@@ -18,9 +18,9 @@ void func_ov003_0217e1b4(u8 *param_1) {
     u16 v;
 
     uVar1 = func_02028114(param_1);
-    uVar4 = -((u32) ((((s64) (s32) (uVar1) * (s64) (s32) (-168)) + 0x800) >> 12));
+    uVar4 = -((u32) ((((s64) (s32) uVar1 * (s64) (s32) (-168)) + 0x800) >> 12));
     uVar2 = func_02028114(param_1);
-    uVar5 = -((u32) ((((s64) (s32) (uVar2) * (s64) (s32) (-217)) + 0x800) >> 12));
+    uVar5 = -((u32) ((((s64) (s32) uVar2 * (s64) (s32) (-217)) + 0x800) >> 12));
     iVar3 = func_02024d30(param_1, 11, 34, uVar5);
     if (iVar3 == 0) {
         func_02024d30(param_1, 35, 62, uVar4);
@@ -54,5 +54,4 @@ sw:
         case 3:
             func_0203e5e8(param_1, 0x3af);
     }
-    return;
 }

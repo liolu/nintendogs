@@ -1,16 +1,15 @@
 #include "m2c.h"
+#include "globals.h"
 
 #include "engine.h"
 typedef struct {
-    u8 pad0[0x20];
+    u8 unk_00[0x20];
     u32 unk_20;
     u32 startPosition;
-    u8 pad1[0x1C];
+    u8 unk_28[0x1C];
 } FS_FileL;
 
 extern u8 data_02130fb4[];
-extern u8 data_02140f98[];
-extern u8 data_02140fac[];
 void func_0205ece8(char *buf, s32 size, const char *fmt, ...);
 void func_0208831c(FS_FileL *file);
 s32 func_02087fcc(FS_FileL *file, const char *name);

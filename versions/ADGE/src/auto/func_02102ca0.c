@@ -10,7 +10,7 @@ typedef struct {
     fx32 _00, _01, _02, _10, _11, _12, _20, _21, _22;
 } MtxFx33;
 typedef struct {
-    u8 pad[0x94];
+    u8 unk_00[0x94];
     s16 type;
     u8 pad96[0xc8 - 0x96];
     MtxFx33 mtx;

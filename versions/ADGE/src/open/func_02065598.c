@@ -46,8 +46,8 @@ typedef struct CARDiCommon CARDiCommon;
 struct CARDiCommon {
     void *cmd;
     u32 unk_04;
-    volatile int lockOwner;
-    volatile int lockCount;
+    int lockOwner;
+    int lockCount;
     OSThreadQueue lockQueue;
     u32 lockTarget;
     u32 src;

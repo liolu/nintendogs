@@ -13,14 +13,14 @@ typedef struct {
 } Pos;
 
 typedef struct {
-    u8 pad0[8];
+    u8 unk_00[8];
     s32 num;
     Pos pos[0x117e];
     s32 sel[3];
 } Field;
 
 typedef struct {
-    u8 pad0[0xf7a];
+    u8 unk_00[0xf7a];
     u16 tiles[5];
     u8 pad1[0x1300 - 0xf84];
     s32 count;

@@ -11,13 +11,13 @@ typedef struct {
 } MtxFx33;
 
 typedef struct {
-    u8 pad0[0xc];
+    u8 unk_00[0xc];
     VecFx32 pos;
     u8 pad1[0x30 - 0x18];
 } TabEnt;
 
 typedef struct {
-    u8 pad0[0x30];
+    u8 unk_00[0x30];
     VecFx32 pos;
 } Sub;
 
@@ -30,7 +30,7 @@ typedef struct {
 } Thing;
 
 typedef struct {
-    u8 pad0[0x2c];
+    u8 unk_00[0x2c];
     Thing *thing;
 } Obj;
 

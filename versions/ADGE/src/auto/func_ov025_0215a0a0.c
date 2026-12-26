@@ -16,7 +16,6 @@ extern s32 func_020c186c(void);
 
 s32 func_ov025_0215a0a0(void) {
     s32 bVar1;
-    s16 sVar2;
     s32 iVar3;
 
     switch (*(s16 *) data_ov025_0215a7e4) {

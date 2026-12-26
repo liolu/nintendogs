@@ -2,6 +2,11 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x7c];
+    s16 unk_7c;
+} Obj;
+
 void func_02117964(M2C_UNK);
 
 extern void *data_0215a064;
@@ -9,16 +14,16 @@ extern void *data_0215a064;
 void func_021146e8(s32 arg0) {
     switch (arg0) {                                 /* irregular */
         case 3:
-            M2C_FIELD(data_0215a064, s16 *, 0x7C) = 0x6D;
+            ((Obj *) data_0215a064)->unk_7c = 0x6D;
             break;
         case 1:
-            M2C_FIELD(data_0215a064, s16 *, 0x7C) = 0x6B;
+            ((Obj *) data_0215a064)->unk_7c = 0x6B;
             break;
         case 2:
-            M2C_FIELD(data_0215a064, s16 *, 0x7C) = 0x6C;
+            ((Obj *) data_0215a064)->unk_7c = 0x6C;
             break;
     }
-    if (M2C_FIELD(data_0215a064, s16 *, 0x7C) == -1) {
+    if (((Obj *) data_0215a064)->unk_7c == -1) {
         return;
     }
     func_02117964((s32) data_0215a064);

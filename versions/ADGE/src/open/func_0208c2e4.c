@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 typedef struct {
-    u8 pad[0x5C];
+    u8 unk_00[0x5C];
     u32 arr[16];
 } UnkData;
 

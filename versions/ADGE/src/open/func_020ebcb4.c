@@ -1,8 +1,14 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xa];
+    s16 unk_0a;
+    s16 unk_0c;
+} Obj;
 extern void *data_02159e70;
 void func_020ebcb4(s32 arg0, s32 arg1, s16 arg2, s16 arg3) {
-    s8 *p = (s8 *) data_02159e70 + 0x283c + arg0 * 0x800 + arg1 * 0x10;
+    Obj *p = (Obj *) ((s8 *) data_02159e70 + 0x283c + arg0 * 0x800 + arg1 * 0x10);
 
-    *(s16 *) (p + 0xa) = arg2;
-    *(s16 *) (p + 0xc) = arg3;
+    p->unk_0a = arg2;
+    p->unk_0c = arg3;
 }

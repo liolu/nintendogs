@@ -7,7 +7,7 @@ typedef struct {
 } Vec;
 
 typedef struct {
-    u8 pad0[0x30];
+    u8 unk_00[0x30];
     Vec unk30;
     Vec unk3c;
     Vec unk48;

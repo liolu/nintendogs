@@ -6,10 +6,10 @@ extern u32 data_0214da84;
 extern void func_02028fd4(u32 obj, u32 a, u32 b);
 extern s8 func_020280f0(u32 obj);
 
-static inline u32 SwapByte(u32 v, vu8 *p)
+static inline u32 SwapByte(u32 v, u8 *p)
 {
     u32 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
@@ -34,5 +34,4 @@ void func_ov004_0216ae98(u32 param_1, s32 param_2)
         func_02028fd4(param_1, 0x4f, 1);
         { SwapByte(param_2, (u8 *)param_1 + 0xb7); return; }
     }
-    return;
 }

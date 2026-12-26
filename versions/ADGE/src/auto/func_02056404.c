@@ -2,6 +2,20 @@
 /* func_02056724 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x2];
+    s8 unk_8b;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x2];
+    s8 unk_8b;
+} Obj;
+
 extern u8 data_0214da84[];
 extern s32 func_0202774c(u8 *p, u8 *q);
 extern u32 func_02036258(u8 *p);
@@ -84,19 +98,19 @@ b2A:
     if ((uVar5 & 0x100) == 0) {
         return func_0202fa5c(param_1);
     }
-    if ((u8) (s8) (*(s8 *) (param_1 + 0x8b) - 4) <= 1) {
+    if ((u8) (s8) (((Obj *) param_1)->unk_8b - 4) <= 1) {
         goto r2A;
     }
-    if ((u8) (s8) (*(s8 *) (param_2 + 0x8b) - 4) > 1) {
+    if ((u8) (s8) (((Unk1 *) param_2)->unk_8b - 4) > 1) {
         goto body2A;
     }
 r2A:
     return 0;
 body2A:
-    t = *(s8 *) (param_2 + 0x88);
+    t = ((Unk1 *) param_2)->unk_88;
     func_02035fcc(param_1, (s16) t);
     func_0203e5e8(param_1, 0x26f);
-    t = *(s8 *) (param_1 + 0x88);
+    t = ((Obj *) param_1)->unk_88;
     func_02035fcc(param_2, (s16) t);
     func_0202706c(param_2, 0x18);
     return 1;
@@ -158,19 +172,19 @@ b2B:
     if ((uVar5 & 0x100) == 0) {
         return func_0202fa5c(param_1);
     }
-    if ((u8) (s8) (*(s8 *) (param_1 + 0x8b) - 4) <= 1) {
+    if ((u8) (s8) (((Obj *) param_1)->unk_8b - 4) <= 1) {
         goto r2B;
     }
-    if ((u8) (s8) (*(s8 *) (param_2 + 0x8b) - 4) > 1) {
+    if ((u8) (s8) (((Unk1 *) param_2)->unk_8b - 4) > 1) {
         goto body2B;
     }
 r2B:
     return 0;
 body2B:
-    t = *(s8 *) (param_2 + 0x88);
+    t = ((Unk1 *) param_2)->unk_88;
     func_02035fcc(param_1, (s16) t);
     func_0203e5e8(param_1, 0x26f);
-    t = *(s8 *) (param_1 + 0x88);
+    t = ((Obj *) param_1)->unk_88;
     func_02035fcc(param_2, (s16) t);
     func_0202706c(param_2, 0x18);
     return 1;

@@ -1,11 +1,16 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x141c];
+    s32 unk_141c;
+} Obj;
 extern void *data_02159e38;
 void func_020ce7e8(unsigned short *arg0) {
     short i;
     unsigned short v;
     char *p;
 
-    p = (char *) (M2C_FIELD(data_02159e38, s32 *, 0x141C) + 4);
+    p = (char *) (((Obj *) data_02159e38)->unk_141c + 4);
     for (i = 0; i < 0xB; i = (short) (i + 1)) {
         *(short *) (p + (i * 2) + 0xC) = 0;
     }

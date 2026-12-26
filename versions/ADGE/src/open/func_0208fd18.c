@@ -1,4 +1,9 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x36];
+    u16 unk_36;
+} Obj;
 extern u32 data_0213cf48[];
 extern u8 data_02154300[];
 extern u8 data_02154358[];
@@ -15,7 +20,7 @@ void func_0208fd18(s32 arg0, s32 arg1) {
             if (p[1] == 0x30 && func_0208c9ac(0x1E) != 0) {
                 func_02073328(data_02154358, 0x30, 0x9);
             }
-            *(u16 *) (data_02154350 + 0x36) = 1;
+            ((Obj *) data_02154350)->unk_36 = 1;
         }
     }
     func_0208ff8c(0x21);

@@ -2,6 +2,11 @@
 /* near start: 9 diffs with profile "1.2/sp2p3" */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x6c];
+    s32 unk_6c;
+} Obj;
+
 s32 func_0200ccc4(void *);
 s32 func_0200cdd4(void *);
 s32 func_02027eb8(void *, s32);
@@ -15,7 +20,7 @@ s32 func_ov003_0219593c(void *arg0) {
     s32 r;
     s32 t;
     s32 t5;
-    u8 *x;
+    Obj *x;
 
     t5 = func_0200ccc4(arg0);
     func_02037c80(arg0, func_02027eb8(arg0, 4));
@@ -32,7 +37,7 @@ s32 func_ov003_0219593c(void *arg0) {
     if (t5 >= t * 0x10) {
         return t;
     }
-    x                   = (u8 *) func_020a5fcc() + 0x88;
-    *(s32 *) (x + 0x6C) = 0;
+    x                   = (Obj *) ((u8 *) func_020a5fcc() + 0x88);
+    x->unk_6c = 0;
     return func_0203e5e8(arg0, 0x413);
 }

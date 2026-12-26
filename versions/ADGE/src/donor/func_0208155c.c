@@ -18,7 +18,7 @@ typedef struct Elem {
     char pad[0x14 - 8];
 } Elem;
 typedef struct Obj {
-    char pad20[0x20];
+    char unk_00[0x20];
     Elem *list;
     char pad24[0x26 - 0x24];
     u16 count;

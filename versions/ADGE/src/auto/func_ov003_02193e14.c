@@ -3,6 +3,21 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x2];
+    s16 unk_94;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xfa];
+    s16 unk_fa;
+    u16 unk_fc;
+    u8 unk_fe[0x38a];
+    s32 unk_488;
+} Obj;
+
+typedef struct {
     u32 w[3];
 } V3;
 
@@ -29,22 +44,22 @@ void func_ov003_02193e14(u8 *p) {
     if (func_02028714(p, 4, 1) != 0) {
         return;
     }
-    if (*(u16 *) (p + 252) <= 100) {
+    if (((Obj *) p)->unk_fc <= 100) {
         return;
     }
     if (func_0203560c(p, r4) != 0) {
         return;
     }
-    *(s32 *) (p + 0x488) = *(s32 *) (p + 0x488) + 1;
+    ((Obj *) p)->unk_488 = ((Obj *) p)->unk_488 + 1;
     if (*(u16 *) data_0215a04c == 0x8003) {
         bVar2 = 0;
-    } else if (*(s16 *) (p + 250) == 35) {
+    } else if (((Obj *) p)->unk_fa == 35) {
         bVar2 = 0;
     } else {
         if (r4 != 0) {
-            if (*(s16 *) (r4 + 144) == 0 || *(s16 *) (r4 + 144) == 2) {
+            if (((Unk1 *) r4)->unk_90 == 0 || ((Unk1 *) r4)->unk_90 == 2) {
                 bVar2 = 1;
-            } else if (*(s16 *) (r4 + 148) == 53 && func_020abb3c(r4) == 0) {
+            } else if (((Unk1 *) r4)->unk_94 == 53 && func_020abb3c(r4) == 0) {
                 bVar2 = 1;
             } else {
                 bVar2 = 0;

@@ -1,8 +1,18 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" -pragma "opt_common_subs off" */
 /* func_020c5360 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern s32 data_0213ebb0;
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x98];
+    s16 unk_98;
+} Obj;
+
 extern s32 data_0213ebb4;
 extern s32 func_01ffdb08(s32 i);
 extern s32 func_02068038(u8 *p);
@@ -13,7 +23,7 @@ typedef struct {
     s32 x4;
 } A;
 typedef struct {
-    u8 pad[0x18];
+    u8 unk_00[0x18];
     s32 f18;
 } B;
 typedef struct {
@@ -29,7 +39,7 @@ typedef struct {
 
 void func_020aef68(u8 *param_1) {
     Q *iVar4;
-    u8 *pa;
+    Unk1 *pa;
     B *pb;
     s32 iVar1;
     s32 iVar2;
@@ -39,12 +49,12 @@ void func_020aef68(u8 *param_1) {
     u8 *pf;
 
     iVar4 = *(Q **) (param_1 + 0x214);
-    pa    = (u8 *) &iVar4->a;
+    pa    = (Unk1 *) ((u8 *) &iVar4->a);
     pl    = &data_0213ebb0;
     pb    = &iVar4->b;
     pf    = (u8 *) &pb->f18;
     iVar3 = 0;
-    if (*(s32 *) (pa + 4) <= *pl) {
+    if (pa->unk_04 <= *pl) {
         iVar1 = func_02068038(pf);
         if (iVar1 > data_0213ebb4) {
             iVar3 = 1;
@@ -54,7 +64,7 @@ void func_020aef68(u8 *param_1) {
         i = 0;
         do {
             iVar2 = func_01ffdb08(i);
-            if (i != *(s16 *) (param_1 + 0x98) && iVar2 != 0) {
+            if (i != ((Obj *) param_1)->unk_98 && iVar2 != 0) {
                 func_0202706c(iVar2, 0x20);
                 iVar4->arr[i]  = 0;
                 iVar4->arr2[i] = 0;

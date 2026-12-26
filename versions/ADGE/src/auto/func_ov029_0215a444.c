@@ -12,7 +12,6 @@ extern void func_020055a4(u8 *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern void func_020d45fc(u8 *p);
 
 u16 *func_ov029_0215a444(s32 *param_1) {
-    u32 pad[4];
     u16 b[20];
     u8 *puVar1;
 

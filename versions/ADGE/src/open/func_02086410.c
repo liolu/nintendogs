@@ -1,16 +1,27 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x4];
+    u16 *unk_04;
+    u16 *unk_08;
+    u8 unk_0c[0x6];
+    u16 unk_12;
+    u8 unk_14[0x4];
+    u16 unk_18;
+    u16 unk_1a;
+} Obj;
+
+typedef struct {
     u16 lo;
     u16 hi;
 } Range;
 
 s32 func_020864c4(u32 key, s32 lo, s32 hi, u16 *table, u16 found_off, u16 notfound_val);
 
-s32 func_02086410(u8 *arg0, u32 arg1) {
+s32 func_02086410(Obj *arg0, u32 arg1) {
     s32 i;
     s32 acc;
-    volatile u16 *ranges;
+    u16 *ranges;
     u16 *plain;
     s32 count;
     u16 lo;
@@ -18,11 +29,11 @@ s32 func_02086410(u8 *arg0, u32 arg1) {
     u16 l2;
     u16 h2;
 
-    count = *(u16 *) (arg0 + 0x1a);
+    count = arg0->unk_1a;
     acc   = 0;
     i     = 0;
     if (count > 0) {
-        ranges = *(volatile u16 **) (arg0 + 8);
+        ranges = arg0->unk_08;
         plain  = (u16 *) ranges;
         do {
             lo = ranges[i * 2];
@@ -38,5 +49,5 @@ s32 func_02086410(u8 *arg0, u32 arg1) {
             i++;
         } while (i < count);
     }
-    return func_020864c4(arg1, 0, *(u16 *) (arg0 + 0x18) - 1, *(u16 **) (arg0 + 4), (u16) acc, *(u16 *) (arg0 + 0x12));
+    return func_020864c4(arg1, 0, arg0->unk_18 - 1, arg0->unk_04, (u16) acc, arg0->unk_12);
 }

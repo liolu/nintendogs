@@ -3,14 +3,14 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad00[0x72];
+    u8 unk_00[0x72];
     u8 b72;
     u8 pad73[0x64e - 0x73];
     u16 h64e;
 } Owner;
 
 typedef struct {
-    u8 pad00[0x8b];
+    u8 unk_00[0x8b];
     s8 b8b;
     u8 pad8c[0xa5 - 0x8c];
     u8 ba5;
@@ -85,7 +85,6 @@ static inline u16 Rand(u16 max) {
 }
 
 BOOL func_0202e1e0(Dog *d, u32 cmd, u32 v) {
-    BOOL r;
 
     switch (cmd) {
         case 0:

@@ -1,9 +1,40 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" -pragma "opt_common_subs off" */
 /* func_ov011_0215ce2c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    u32 unk_08;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x6];
+    u16 unk_06;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x866];
+    s16 unk_866;
+    s16 unk_868;
+    u8 unk_86a[0x6];
+    s32 unk_870;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x34];
+    s32 unk_34;
+    u8 unk_38[0x3c];
+    u8 *unk_74;
+    u8 unk_78[0x1c];
+    u16 unk_94;
+    u8 unk_96[0x2];
+    s32 unk_98;
+    s32 unk_9c;
+    s32 unk_a0;
+} Obj;
 extern u8 data_ov011_0215b3c4[];
 extern u8 data_0214d5fc[];
-extern u8 data_ov011_0215b3c0[];
 extern s32 func_020c7ae4(u32 a, s32 b);
 extern s32 func_020c7a3c(u32 a, s32 b);
 extern void func_020ca7c8(u8 *p, s32 a);
@@ -12,10 +43,9 @@ extern void func_020c7a6c(u32 a, s32 b);
 extern void func_020c7ab8(u32 a, s32 b);
 extern void func_01ffe160(u8 *p);
 
-static inline void SwapR(u32 v, vu8 *p)
+static inline void SwapR(u32 v, u8 *p)
 {
-    u32 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 static inline void Loop3(s32 flag)
@@ -50,25 +80,25 @@ void func_ov011_0215aecc(u8 *param_1)
     u32 k6;
 
     obj = *(u8 **)data_ov011_0215b3c4;
-    iVar9 = *(u8 **)(param_1 + 0x74);
+    iVar9 = ((Obj *) param_1)->unk_74;
     pF = iVar9 + 0x14;
     local_2c = 0x1000;
-    sel = *(s16 *)(obj + 0x866);
-    if (*(s16 *)(obj + 0x868) != sel) {
-        *(s16 *)(obj + 0x868) = sel;
+    sel = ((Unk1 *) obj)->unk_866;
+    if (((Unk1 *) obj)->unk_868 != sel) {
+        ((Unk1 *) obj)->unk_868 = sel;
         Loop3(0);
     }
     bVar3 = func_020c7ae4(*(u32 *)(*(u8 **)data_ov011_0215b3c4 + 4), 0);
     if (bVar3 != 0) {
         func_020ca7c8(param_1, func_020c7a3c(*(u32 *)(*(u8 **)data_ov011_0215b3c4 + 4), 0));
         Loop3(0);
-        SwapR(0, (vu8 *)(iVar9 + 0x14));
+        SwapR(0, (u8 *)(iVar9 + 0x14));
         func_020c7a6c(*(u32 *)(*(u8 **)data_ov011_0215b3c4 + 4), 0);
         func_020c7ab8(*(u32 *)(*(u8 **)data_ov011_0215b3c4 + 4), 0);
     }
     obj = *(u8 **)data_ov011_0215b3c4;
-    if (*(s32 *)(obj + 0x870) != 0) {
-        k6 = *(u16 *)(data_0214d5fc + 6);
+    if (((Unk1 *) obj)->unk_870 != 0) {
+        k6 = ((Unk2 *) data_0214d5fc)->unk_06;
         local_2c = 0;
         if ((u16)(k6 & 0x400) != 0) {
             local_2c = 0x1000;
@@ -83,12 +113,12 @@ void func_ov011_0215aecc(u8 *param_1)
             Loop3(1);
         }
     }
-    *(u32 *)(pF + 8) = local_2c;
-    f1 = *(s32 *)(param_1 + 0x9c);
-    *(s32 *)(param_1 + 0x9c) = f1 + (s32)(((s64)(-f1) * (s64)*(s32 *)(param_1 + 0x98) + 0x800) >> 12);
-    f1 = *(s32 *)(param_1 + 0xa0);
-    *(s32 *)(param_1 + 0xa0) = f1 + (s32)(((s64)(-f1) * (s64)*(s32 *)(param_1 + 0x98) + 0x800) >> 12);
-    *(u16 *)(param_1 + 0x94) = (u16)(*(u16 *)(param_1 + 0x94) + 1);
-    *(s32 *)(param_1 + 0x34) = -*(s32 *)data_ov011_0215b3c0;
+    ((Unk3 *) pF)->unk_08 = local_2c;
+    f1 = ((Obj *) param_1)->unk_9c;
+    ((Obj *) param_1)->unk_9c = f1 + (s32)(((s64)(-f1) * (s64)((Obj *) param_1)->unk_98 + 0x800) >> 12);
+    f1 = ((Obj *) param_1)->unk_a0;
+    ((Obj *) param_1)->unk_a0 = f1 + (s32)(((s64)(-f1) * (s64)((Obj *) param_1)->unk_98 + 0x800) >> 12);
+    ((Obj *) param_1)->unk_94 = (u16)(((Obj *) param_1)->unk_94 + 1);
+    ((Obj *) param_1)->unk_34 = -*(s32 *)data_ov011_0215b3c0;
     func_01ffe160(param_1);
 }

@@ -6,7 +6,6 @@ s32 func_0203535c(M2C_UNK);
 void func_0204f918(M2C_UNK);
 void func_0202507c(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 void func_0202fa5c(M2C_UNK);
-extern u32 data_0214da84;
 void func_02046f18(M2C_UNK arg0) {
     s32 v;
 

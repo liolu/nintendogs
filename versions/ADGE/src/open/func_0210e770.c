@@ -1,8 +1,37 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u16 unk_00;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0xfc];
+    u32 unk_fc;
+} Unk2;
+
+typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+    void *unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u8 *unk_04;
+    s32 unk_08;
+    u8 *unk_0c;
+    u8 *unk_10;
+    s32 unk_14;
+} Obj;
 extern void *data_0215a044;
 extern void *data_02159e70;
 extern u8 data_02150e58[];
-extern u8 data_02150e60[];
 extern void *data_0215a058;
 extern u8 data_0214d5fc[];
 void func_0211bd4c(void);
@@ -27,7 +56,7 @@ void func_020fad08(void *);
 void func_02113ac4(void);
 void func_02089240(void);
 void func_0210e770(void) {
-    u8 *p;
+    Unk1 *p;
     u8 *h;
     u8 *obj;
     u8 mtx[0x30];
@@ -35,18 +64,18 @@ void func_0210e770(void) {
     volatile s32 fill2;
 
     func_0211bd4c();
-    h = M2C_FIELD(data_0215a044, u8 **, 4);
+    h = ((Obj *) data_0215a044)->unk_04;
     (*(void (**)(void *))(h + 0x10))(h);
 
-    p                      = M2C_FIELD(data_0215a044, u8 **, 0xC);
-    M2C_FIELD(p, u16 *, 2) = 0;
+    p                      = (Unk1 *) (((Obj *) data_0215a044)->unk_0c);
+    p->unk_02 = 0;
     fill1                  = 0xC0;
-    func_0206cbf8(fill1, M2C_FIELD(p, void **, 4), M2C_FIELD(p, u16 *, 0) << 3);
+    func_0206cbf8(fill1, p->unk_04, p->unk_00 << 3);
 
-    p                      = M2C_FIELD(data_0215a044, u8 **, 0x10);
-    M2C_FIELD(p, u16 *, 2) = 0;
+    p                      = (Unk1 *) (((Obj *) data_0215a044)->unk_10);
+    p->unk_02 = 0;
     fill2                  = 0xC0;
-    func_0206cbf8(fill2, M2C_FIELD(p, void **, 4), M2C_FIELD(p, u16 *, 0) << 3);
+    func_0206cbf8(fill2, p->unk_04, p->unk_00 << 3);
 
     if (data_02159e70 != NULL) {
         func_020d6a50();
@@ -63,14 +92,14 @@ void func_0210e770(void) {
     func_020a644c();
     func_020fe340();
 
-    if (M2C_FIELD(data_0215a044, s32 *, 0x14) != 0) {
+    if (((Obj *) data_0215a044)->unk_14 != 0) {
         func_ov006_021627e4();
     }
-    func_020ca618(M2C_FIELD(data_0215a044, s32 *, 8));
-    obj = (u8 *) func_020ca604(M2C_FIELD(data_0215a044, s32 *, 8));
+    func_020ca618(((Obj *) data_0215a044)->unk_08);
+    obj = (u8 *) func_020ca604(((Obj *) data_0215a044)->unk_08);
     func_020fad44();
 
-    if ((M2C_FIELD(data_02150e58, u32 *, 0xFC) & 1) == 0) {
+    if ((((Unk2 *) data_02150e58)->unk_fc & 1) == 0) {
         *(s32 *) 0x4000440 = 0;
         func_0206a4e4((s32) data_02150e60);
     }
@@ -78,11 +107,11 @@ void func_0210e770(void) {
     func_0206ab00(obj + 0x30, obj + 0x54, obj + 0x3C, 1, mtx);
     func_020fad08(mtx);
 
-    if (M2C_FIELD(data_0215a058, u16 *, 4) & 1) {
+    if (((Unk3 *) data_0215a058)->unk_04 & 1) {
         func_02113ac4();
     }
 
-    if ((u16) (M2C_FIELD(data_0214d5fc, u16 *, 0) & 4) == 0) {
+    if ((u16) (((Unk4 *) data_0214d5fc)->unk_00 & 4) == 0) {
         return;
     }
     func_02089240();

@@ -1,5 +1,10 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x20];
+    void *unk_20;
+} Obj;
+
 s32 func_0200c488(s32, s32);
 void func_02035fcc(s32, s16);
 s32 func_02036164(s32);
@@ -14,7 +19,7 @@ void func_0200ddd8(s32 p) {
     s32 r;
     u16 v;
 
-    for (i = 0; i < M2C_FIELD(M2C_FIELD(data_0214da7c, void **, 0x20), s16 *, 0x2E); i = (s16) (i + 1)) {
+    for (i = 0; i < M2C_FIELD(((Obj *) data_0214da7c)->unk_20, s16 *, 0x2E); i = (s16) (i + 1)) {
         if (func_0200c488(0xB, i) != 0) {
             func_02035fcc(p, (s16) (i + 0xD));
 

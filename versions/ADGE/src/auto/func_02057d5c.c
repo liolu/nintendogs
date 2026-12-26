@@ -12,7 +12,7 @@ extern s32 func_020382c4(u8 *p);
 extern void func_02027658(s32 a, s32 *b);
 extern u32 func_0203913c(u8 *p, s32 *a, s32 b);
 
-static inline void SwapByte(u32 v, vu8 *p)
+static inline void SwapByte(u32 v, u8 *p)
 {
     *(u8 *)(p) = (u8)(v);
 }
@@ -38,13 +38,13 @@ u32 func_02057d5c(u8 *param_1, s32 param_2, s32 param_3)
                 return 0;
             }
             iVar1 = func_020276f8(param_2);
-            SwapByte((u32)iVar1, (vu8 *)(param_1 + 0x8a));
+            SwapByte((u32)iVar1, (u8 *)(param_1 + 0x8a));
             func_0203e5e8(param_1, 0x304);
             return 1;
         case 1:
             if (param_2 != 0 && (iVar1 = func_0202daec(param_1), iVar1 == 0)) {
                 iVar1 = func_020276f8(param_2);
-                SwapByte((u32)iVar1, (vu8 *)(param_1 + 0x8a));
+                SwapByte((u32)iVar1, (u8 *)(param_1 + 0x8a));
                 func_0203e5e8(param_1, 0x305);
                 return 1;
             }
@@ -52,7 +52,7 @@ u32 func_02057d5c(u8 *param_1, s32 param_2, s32 param_3)
         case 2:
             if (param_2 != 0) {
                 iVar1 = func_020276f8(param_2);
-                SwapByte((u32)iVar1, (vu8 *)(param_1 + 0x8a));
+                SwapByte((u32)iVar1, (u8 *)(param_1 + 0x8a));
                 iVar1 = func_020382c4(param_1);
                 switch (iVar1) {
                 case 0:
@@ -88,13 +88,13 @@ u32 func_02057d5c(u8 *param_1, s32 param_2, s32 param_3)
                 return 0;
             }
             iVar1 = func_020276f8(param_2);
-            SwapByte((u32)iVar1, (vu8 *)(param_1 + 0x8a));
+            SwapByte((u32)iVar1, (u8 *)(param_1 + 0x8a));
             func_0203e5e8(param_1, 0x304);
             return 1;
         case 1:
             if (param_2 != 0 && (iVar1 = func_0202daec(param_1), iVar1 == 0)) {
                 iVar1 = func_020276f8(param_2);
-                SwapByte((u32)iVar1, (vu8 *)(param_1 + 0x8a));
+                SwapByte((u32)iVar1, (u8 *)(param_1 + 0x8a));
                 func_0203e5e8(param_1, 0x305);
                 return 1;
             }
@@ -102,7 +102,7 @@ u32 func_02057d5c(u8 *param_1, s32 param_2, s32 param_3)
         case 2:
             if (param_2 != 0) {
                 iVar1 = func_020276f8(param_2);
-                SwapByte((u32)iVar1, (vu8 *)(param_1 + 0x8a));
+                SwapByte((u32)iVar1, (u8 *)(param_1 + 0x8a));
                 iVar1 = func_020382c4(param_1);
                 switch (iVar1) {
                 case 0:
@@ -138,13 +138,13 @@ u32 func_02057d5c(u8 *param_1, s32 param_2, s32 param_3)
                 return 0;
             }
             iVar1 = func_020276f8(param_2);
-            SwapByte((u32)iVar1, (vu8 *)(param_1 + 0x8a));
+            SwapByte((u32)iVar1, (u8 *)(param_1 + 0x8a));
             func_0203e5e8(param_1, 0x304);
             return 1;
         case 1:
             if (param_2 != 0 && (iVar1 = func_0202daec(param_1), iVar1 == 0)) {
                 iVar1 = func_020276f8(param_2);
-                SwapByte((u32)iVar1, (vu8 *)(param_1 + 0x8a));
+                SwapByte((u32)iVar1, (u8 *)(param_1 + 0x8a));
                 func_0203e5e8(param_1, 0x305);
                 return 1;
             }
@@ -154,7 +154,7 @@ u32 func_02057d5c(u8 *param_1, s32 param_2, s32 param_3)
                 return 0;
             }
             iVar1 = func_020276f8(param_2);
-            SwapByte((u32)iVar1, (vu8 *)(param_1 + 0x8a));
+            SwapByte((u32)iVar1, (u8 *)(param_1 + 0x8a));
             func_0203e5e8(param_1, 0x306);
             return 1;
         case 3:
@@ -162,13 +162,13 @@ u32 func_02057d5c(u8 *param_1, s32 param_2, s32 param_3)
                 return 0;
             }
             iVar1 = func_020276f8(param_2);
-            SwapByte((u32)iVar1, (vu8 *)(param_1 + 0x8a));
+            SwapByte((u32)iVar1, (u8 *)(param_1 + 0x8a));
             func_0203e5e8(param_1, 0x307);
             return 1;
         case 4:
             if (param_2 != 0) {
                 iVar1 = func_020276f8(param_2);
-                SwapByte((u32)iVar1, (vu8 *)(param_1 + 0x8a));
+                SwapByte((u32)iVar1, (u8 *)(param_1 + 0x8a));
                 iVar1 = func_020382c4(param_1);
                 switch (iVar1) {
                 case 0:

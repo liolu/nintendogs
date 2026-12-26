@@ -2,6 +2,34 @@
 /* func_020ea29c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x94];
+    s16 unk_94;
+    u8 unk_96[0x16];
+    u32 unk_ac;
+    u8 unk_b0[0x48];
+    u32 unk_f8;
+    u32 unk_fc;
+    u32 unk_100;
+    u32 unk_104;
+    u32 unk_108;
+    u32 unk_10c;
+    u32 unk_110;
+    u32 unk_114;
+    u32 unk_118;
+    u32 unk_11c;
+    u8 unk_120[0x4];
+    u32 unk_124;
+    u32 unk_128;
+    u32 unk_12c;
+    u8 unk_130[0xc0];
+    void *unk_1f0;
+    void *unk_1f4;
+    void *unk_1f8;
+    u8 unk_1fc[0x18];
+    u8 *unk_214;
+} Obj;
+
 extern u32 data_0215a02c;
 extern void func_020a7924(u8 *p, u32 v);
 extern u8 *func_020038a8(u8 *p, u32 v);
@@ -10,7 +38,7 @@ extern void func_020fbe9c(void);
 extern void func_020fba98(void);
 extern void func_020fbf10(void);
 
-static inline void SwapByte(u32 v, u8 *p) { *(u8 *)(p) = (u8)(v); }
+static inline void SwapByte(u32 v, u8 *p) { *(u8 *) p = (u8) v; }
 
 void func_020fbfa0(u8 *param_1, u8 *param_2, s32 param_3)
 {
@@ -21,19 +49,19 @@ void func_020fbfa0(u8 *param_1, u8 *param_2, s32 param_3)
     s16 st;
 
     func_020a7924(param_1, (s16)param_3);
-    *(void **)(param_1 + 500) = (void *)func_020fbe9c;
-    *(void **)(param_1 + 0x1f8) = (void *)func_020fba98;
-    *(void **)(param_1 + 0x1f0) = (void *)func_020fbf10;
+    ((Obj *) param_1)->unk_1f4 = (void *)func_020fbe9c;
+    ((Obj *) param_1)->unk_1f8 = (void *)func_020fba98;
+    ((Obj *) param_1)->unk_1f0 = (void *)func_020fbf10;
     obj = func_020038a8(param_2, 8);
-    *(u8 **)(param_1 + 0x214) = obj;
-    puVar6 = *(u32 * volatile *)(param_1 + 0x214);
+    ((Obj *) param_1)->unk_214 = obj;
+    puVar6 = (u32 *) ((Obj *) param_1)->unk_214;
     if ((u32)puVar6 == 0) {
         goto after;
     }
     {
         iVar4 = 0;
         *puVar6 = 0;
-        st = *(s16 *)(param_1 + 0x94);
+        st = ((Obj *) param_1)->unk_94;
         if (st == 0x6b) {
             goto c1;
         }
@@ -61,19 +89,19 @@ c3:
     }
 after:
 end:
-    *(u32 *)(param_1 + 0x124) = 0x19a;
-    *(u32 *)(param_1 + 0xac) = 0xbb8;
-    *(u32 *)(param_1 + 0xf8) = 0xe6a;
-    *(u32 *)(param_1 + 0xfc) = 0xdc6;
-    *(u32 *)(param_1 + 0x100) = 0x1806;
-    *(u32 *)(param_1 + 0x104) = 0xdc6;
+    ((Obj *) param_1)->unk_124 = 0x19a;
+    ((Obj *) param_1)->unk_ac = 0xbb8;
+    ((Obj *) param_1)->unk_f8 = 0xe6a;
+    ((Obj *) param_1)->unk_fc = 0xdc6;
+    ((Obj *) param_1)->unk_100 = 0x1806;
+    ((Obj *) param_1)->unk_104 = 0xdc6;
     SwapByte(2, param_1 + 0x160);
-    *(u32 *)(param_1 + 0x128) = 0;
-    *(u32 *)(param_1 + 0x12c) = 0;
-    *(u32 *)(param_1 + 0x108) = 0x1806;
-    *(u32 *)(param_1 + 0x10c) = 0x1806;
-    *(u32 *)(param_1 + 0x110) = 0x29;
-    *(u32 *)(param_1 + 0x114) = 0x6e3;
-    *(u32 *)(param_1 + 0x118) = 0x300c;
-    *(u32 *)(param_1 + 0x11c) = 0x300c;
+    ((Obj *) param_1)->unk_128 = 0;
+    ((Obj *) param_1)->unk_12c = 0;
+    ((Obj *) param_1)->unk_108 = 0x1806;
+    ((Obj *) param_1)->unk_10c = 0x1806;
+    ((Obj *) param_1)->unk_110 = 0x29;
+    ((Obj *) param_1)->unk_114 = 0x6e3;
+    ((Obj *) param_1)->unk_118 = 0x300c;
+    ((Obj *) param_1)->unk_11c = 0x300c;
 }

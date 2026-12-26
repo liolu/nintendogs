@@ -1,21 +1,32 @@
 #include "m2c.h"
+
+typedef struct {
+    u32 unk_00;
+    u8 unk_04[0x8];
+    s16 unk_0c;
+    u16 unk_0e;
+    u8 unk_10[0x8];
+    u16 unk_18;
+    u16 unk_1a;
+    u32 unk_1c;
+} Obj;
 extern u8 data_02154350[];
 void func_02070e7c(u8 *, s32, s32);
 s32 func_0208de24(s32 arg0) {
     u8 *p    = data_02154350;
     s32 diff = 0x1E;
 
-    M2C_FIELD(p, u16 *, 0xE) = arg0;
-    if (M2C_FIELD(p, u32 *, 0) != 0) {
-        if (M2C_FIELD(p, u32 *, 0x1C) != 0) {
-            u16 a = M2C_FIELD(p, u16 *, 0x1A);
-            u16 b = M2C_FIELD(p, u16 *, 0x18);
+    ((Obj *) p)->unk_0e = arg0;
+    if (((Obj *) p)->unk_00 != 0) {
+        if (((Obj *) p)->unk_1c != 0) {
+            u16 a = ((Obj *) p)->unk_1a;
+            u16 b = ((Obj *) p)->unk_18;
 
-            M2C_FIELD(p, u16 *, 0x18) = 0;
-            M2C_FIELD(p, u32 *, 0x1C) = 0;
+            ((Obj *) p)->unk_18 = 0;
+            ((Obj *) p)->unk_1c = 0;
             diff                      = a - b;
         }
-        func_02070e7c(p, M2C_FIELD(p, s16 *, 0xC) * arg0 / 100, diff);
+        func_02070e7c(p, ((Obj *) p)->unk_0c * arg0 / 100, diff);
         return 1;
     }
     return 0;

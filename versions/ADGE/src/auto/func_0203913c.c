@@ -1,9 +1,22 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_0203945c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xea];
+    u16 unk_ea;
+    u8 unk_ec[0xa0];
+    s32 unk_18c;
+    u8 unk_190[0x4];
+    s32 unk_194;
+    u8 unk_198[0x108];
+    s32 unk_2a0;
+    u8 unk_2a4[0x4];
+    s32 unk_2a8;
+} Obj;
 
 extern u32 data_0214da84;
-extern u8 data_02139e0c[];
 
 u32 func_0203913c(u8 *param_1, s32 *param_2, u8 param_3)
 {
@@ -15,9 +28,9 @@ u32 func_0203913c(u8 *param_1, s32 *param_2, u8 param_3)
     s32 d0;
     s32 d1;
 
-    d0 = param_2[0] - *(s32 *)(param_1 + 0x2a0);
-    d1 = param_2[2] - *(s32 *)(param_1 + 0x2a8);
-    s = (s16)((s32)(((s64)d0 * *(s32 *)(param_1 + 0x18c) + 0x800) >> 12) + (s32)(((s64)d1 * *(s32 *)(param_1 + 0x194) + 0x800) >> 12) >= 0);
+    d0 = param_2[0] - ((Obj *) param_1)->unk_2a0;
+    d1 = param_2[2] - ((Obj *) param_1)->unk_2a8;
+    s = (s16)((s32)(((s64)d0 * ((Obj *) param_1)->unk_18c + 0x800) >> 12) + (s32)(((s64)d1 * ((Obj *) param_1)->unk_194 + 0x800) >> 12) >= 0);
     t = data_02139e0c[(s8)param_1[0x8d]];
     g = (u8 *)data_0214da84;
     v = *(u32 *)g * 0x10dcd;
@@ -26,15 +39,15 @@ u32 func_0203913c(u8 *param_1, s32 *param_2, u8 param_3)
     *(u32 *)g = v;
     switch (five - t) {
     case 0:
-        *(u16 *)(param_1 + 0xea) = 0x259;
+        ((Obj *) param_1)->unk_ea = 0x259;
         param_1[138] = param_3;
         return 1;
     case 1:
-        *(u16 *)(param_1 + 0xea) = s + 0x25a;
+        ((Obj *) param_1)->unk_ea = s + 0x25a;
         param_1[138] = param_3;
         return 1;
     default:
-        *(u16 *)(param_1 + 0xea) = s + 0x25c;
+        ((Obj *) param_1)->unk_ea = s + 0x25c;
         param_1[138] = param_3;
         return 1;
     }

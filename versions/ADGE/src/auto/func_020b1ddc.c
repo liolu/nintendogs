@@ -41,19 +41,19 @@ u32 func_020b1ddc(u8 *param_1, s32 *param_2, s32 param_3, s32 *param_4) {
     if (dz <= neg) {
         goto FAIL;
     }
-    sum = ((s32) (((s64) (dx) * (dx) + 0x800) >> 12)) + ((s32) (((s64) (dy) * (dy) + 0x800) >> 12)) +
-          ((s32) (((s64) (dz) * (dz) + 0x800) >> 12));
+    sum = ((s32) (((s64) dx * (dx) + 0x800) >> 12)) + ((s32) (((s64) dy * (dy) + 0x800) >> 12)) +
+          ((s32) (((s64) dz * (dz) + 0x800) >> 12));
     if (sum == 0) {
         goto FAIL;
     }
-    if (sum >= ((s32) (((s64) (iVar10) * (iVar10) + 0x800) >> 12))) {
+    if (sum >= ((s32) (((s64) iVar10 * (iVar10) + 0x800) >> 12))) {
         goto FAIL;
     }
     s          = func_02067c34(sum);
     k          = func_02067ca0(iVar10 - s, s);
-    param_4[0] = param_4[0] + ((s32) (((s64) (dx) * (k) + 0x800) >> 12));
-    param_4[1] = param_4[1] + ((s32) (((s64) (dy) * (k) + 0x800) >> 12));
-    param_4[2] = param_4[2] + ((s32) (((s64) (dz) * (k) + 0x800) >> 12));
+    param_4[0] = param_4[0] + ((s32) (((s64) dx * (k) + 0x800) >> 12));
+    param_4[1] = param_4[1] + ((s32) (((s64) dy * (k) + 0x800) >> 12));
+    param_4[2] = param_4[2] + ((s32) (((s64) dz * (k) + 0x800) >> 12));
     return 1;
 FAIL:
     return 0;

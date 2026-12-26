@@ -1,44 +1,69 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" */
 /* func_0208fb74 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x14];
+    u32 unk_14;
+    u32 unk_18;
+    u32 unk_1c;
+    u16 unk_20;
+    u8 unk_22[0x2];
+    u32 unk_24;
+    u32 unk_28;
+    u32 unk_2c;
+    u32 unk_30;
+    u32 unk_34;
+    u32 unk_38;
+    u8 unk_3c[0x30];
+    u16 unk_6c;
+    u16 unk_6e;
+    u16 unk_70;
+    u16 unk_72;
+    u32 unk_74;
+    u32 unk_78;
+    u32 unk_7c;
+    u32 unk_80;
+    u16 unk_84;
+    u16 unk_86;
+} Obj;
 extern void func_020ca530(u8 *p, u32 n);
 extern void func_02066f88(u32 *p);
 extern void func_01ffe160(void);
 extern void func_01ffdfe4(void);
-void func_020caae0(u8 *param_1)
+void func_020caae0(Obj *param_1)
 {
-    func_020ca530(param_1, 5);
-    *(u32 *)(param_1 + 0x14) = (u32)func_01ffe160;
-    *(u32 *)(param_1 + 0x18) = (u32)func_01ffdfe4;
-    *(u32 *)(param_1 + 0x1c) = 0;
-    *(u16 *)(param_1 + 0x20) = 0;
+    func_020ca530((u8 *) param_1, 5);
+    param_1->unk_14 = (u32)func_01ffe160;
+    param_1->unk_18 = (u32)func_01ffdfe4;
+    param_1->unk_1c = 0;
+    param_1->unk_20 = 0;
     {
         u8 *q;
         u32 zero = 0;
-        u32 tmp;
-        q = (__typeof__(q))((u32)(param_1) + (34));
-        *(u8 *)(q) = (u8)(zero);
+        q = (__typeof__(q))((u32) (u8 *) param_1 + (34));
+        *(u8 *) q = (u8) zero;
     }
     {
-        u8 *q = param_1 + 0x23;
+        u8 *q = (u8 *) param_1 + 0x23;
         u32 v = 31;
-        *(u8 *)(q) = (u8)(v);
+        *(u8 *) q = (u8) v;
     }
-    *(u32 *)(param_1 + 0x24) = 0x1000;
-    *(u32 *)(param_1 + 0x28) = 0x1000;
-    *(u32 *)(param_1 + 0x2c) = 0x1000;
-    *(u32 *)(param_1 + 0x30) = 0;
-    *(u32 *)(param_1 + 0x34) = 0;
-    *(u32 *)(param_1 + 0x38) = 0;
-    func_02066f88((u32 *)(param_1 + 0x3c));
-    *(u16 *)(param_1 + 0x6c) = 0;
-    *(u16 *)(param_1 + 0x6e) = 0;
-    *(u16 *)(param_1 + 0x70) = 0;
-    *(u16 *)(param_1 + 0x72) = 0;
-    *(u32 *)(param_1 + 0x74) = 0;
-    *(u32 *)(param_1 + 0x78) = 0;
-    *(u32 *)(param_1 + 0x7c) = 0;
-    *(u32 *)(param_1 + 0x80) = 0;
-    *(u16 *)(param_1 + 0x84) = 0;
-    *(u16 *)(param_1 + 0x86) = 0;
+    param_1->unk_24 = 0x1000;
+    param_1->unk_28 = 0x1000;
+    param_1->unk_2c = 0x1000;
+    param_1->unk_30 = 0;
+    param_1->unk_34 = 0;
+    param_1->unk_38 = 0;
+    func_02066f88((u32 *)((u8 *) param_1 + 0x3c));
+    param_1->unk_6c = 0;
+    param_1->unk_6e = 0;
+    param_1->unk_70 = 0;
+    param_1->unk_72 = 0;
+    param_1->unk_74 = 0;
+    param_1->unk_78 = 0;
+    param_1->unk_7c = 0;
+    param_1->unk_80 = 0;
+    param_1->unk_84 = 0;
+    param_1->unk_86 = 0;
 }

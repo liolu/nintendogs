@@ -3,7 +3,12 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad[0x52];
+    u8 unk_00[0x88];
+    s8 unk_88;
+} Obj;
+
+typedef struct {
+    u8 unk_00[0x52];
     s16 v;
 } Blk1;
 
@@ -17,17 +22,16 @@ extern void func_02081208(s32, s32, void *);
 extern void func_0208d438(s32, s32);
 extern void func_02023580(u8 *);
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
 void func_ov003_0215ca24(u8 *p)
 {
     s32 *q;
-    s32 val;
 
     ((Blk1 *)(p + 0x100))->v = 0x1e7;
     SwapByte(4, p + 151);
@@ -35,9 +39,9 @@ void func_ov003_0215ca24(u8 *p)
     func_02025594(p);
     func_0202d6e0(p, 7);
     q = data_0215a02c;
-    func_02081208(q != 0 ? *q : 0, 15, data_02138510[*(s8 *)(p + 0x88)]);
+    func_02081208(q != 0 ? *q : 0, 15, data_02138510[((Obj *) p)->unk_88]);
     q = data_0215a02c;
-    func_02081208(q != 0 ? *q : 0, 16, data_021384a4[*(s8 *)(p + 0x88)]);
+    func_02081208(q != 0 ? *q : 0, 16, data_021384a4[((Obj *) p)->unk_88]);
     func_0208d438(0x1e, 0x7f);
     func_02023580(p);
 }

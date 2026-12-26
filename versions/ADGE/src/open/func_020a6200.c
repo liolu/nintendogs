@@ -1,5 +1,21 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xe];
+    u16 unk_0e;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x22];
+    s16 unk_22;
+    u8 unk_24[0x4];
+    s32 unk_28;
+    s16 unk_2c;
+    u8 unk_2e[0x2];
+    s32 unk_30;
+    s32 unk_34;
+} Obj;
+
 typedef void (*Fn)(s32);
 
 extern void *data_021555f8;
@@ -12,18 +28,18 @@ extern void func_020c83a0(s32 arg0);
 
 s32 func_020a6200(s32 arg0, s32 arg1) {
     s16 val;
-    s32 p;
+    Unk1 *p;
     u16 code;
     s32 flag;
     s32 ok;
     s32 obj;
     Fn f;
 
-    if (M2C_FIELD(data_021555f8, s16 *, 0x2C) != 0) {
+    if (((Obj *) data_021555f8)->unk_2c != 0) {
         return 0;
     }
-    M2C_FIELD(data_021555f8, s16 *, 0x22) = arg1;
-    val                                   = M2C_FIELD(data_021555f8, s16 *, 0x22);
+    ((Obj *) data_021555f8)->unk_22 = arg1;
+    val                                   = ((Obj *) data_021555f8)->unk_22;
     switch (val) {
         case 0x35:
         case 0x36:
@@ -36,15 +52,15 @@ s32 func_020a6200(s32 arg0, s32 arg1) {
             func_020f7cf8();
             break;
         default:
-            M2C_FIELD(data_021555f8, s32 *, 0x30) = 0;
-            M2C_FIELD(data_021555f8, s32 *, 0x34) = 0;
+            ((Obj *) data_021555f8)->unk_30 = 0;
+            ((Obj *) data_021555f8)->unk_34 = 0;
             break;
     }
     f = M2C_FIELD(data_021555f8, Fn *, 0x30);
     if (f != NULL) {
-        f(M2C_FIELD(data_021555f8, s32 *, 0x28));
+        f(((Obj *) data_021555f8)->unk_28);
     } else {
-        val = M2C_FIELD(data_021555f8, s16 *, 0x22);
+        val = ((Obj *) data_021555f8)->unk_22;
         switch (val) {
             case 0x45:
                 flag = 7;
@@ -53,8 +69,8 @@ s32 func_020a6200(s32 arg0, s32 arg1) {
                 flag = 1;
                 break;
         }
-        p    = func_020e8384(0, val);
-        code = *(u16 *) (p + 0xE);
+        p    = (Unk1 *) func_020e8384(0, val);
+        code = p->unk_0e;
         switch (val) {
             case 0x4F:
             case 0x50:
@@ -85,18 +101,18 @@ s32 func_020a6200(s32 arg0, s32 arg1) {
                 break;
         }
         if (ok) {
-            obj = M2C_FIELD(data_021555f8, s32 *, 0x28);
+            obj = ((Obj *) data_021555f8)->unk_28;
             func_020c85b4(obj);
             func_020c83b8(obj, code, flag, 0x218);
             func_020c83b8(obj, 0x5E, flag, 0x88);
             func_020c83a0(obj);
         } else {
-            obj = M2C_FIELD(data_021555f8, s32 *, 0x28);
+            obj = ((Obj *) data_021555f8)->unk_28;
             func_020c85b4(obj);
             func_020c83b8(obj, code, flag, 0x218);
             func_020c83a0(obj);
         }
     }
-    M2C_FIELD(data_021555f8, s16 *, 0x2C) = 1;
+    ((Obj *) data_021555f8)->unk_2c = 1;
     return 1;
 }

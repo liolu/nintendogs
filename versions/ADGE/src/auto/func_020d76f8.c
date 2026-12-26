@@ -2,6 +2,48 @@
 /* func_020fdc24 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x15c];
+    u32 unk_15c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4864];
+    u32 unk_4864;
+    u32 unk_4868;
+    u32 unk_486c;
+    u8 unk_4870[0x44];
+    s16 unk_48b4;
+    s16 unk_48b6;
+    u32 unk_48b8;
+    u32 unk_48bc;
+    u32 unk_48c0;
+    u32 unk_48c4;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xa8];
+    s32 unk_a8;
+    u32 unk_ac;
+    u8 unk_b0[0x4];
+    s32 unk_b4;
+    s32 unk_b8;
+    u8 unk_bc[0x4];
+    u32 unk_c0;
+    u8 unk_c4[0x1d6c];
+    u32 unk_1e30;
+    u8 unk_1e34[0x2a08];
+    u32 unk_483c;
+    u8 unk_4840[0x4];
+    u32 unk_4844;
+    u8 unk_4848[0x10];
+    u32 unk_4858;
+    u8 unk_485c[0x14];
+    u32 unk_4870;
+    u8 unk_4874[0x8];
+    u32 unk_487c;
+} Obj;
+
 extern u8 *data_02159e70;
 extern u32 data_02145b6c[];
 extern void func_020eb49c(void);
@@ -15,47 +57,47 @@ extern void func_020ec3fc(s32 a);
 extern void func_020eb290(void);
 
 void func_020d76f8(s32 param_1) {
-    u8 *base;
+    Unk1 *base;
     u32 *iVar2;
 
     iVar2                             = (u32 *) data_02145b6c[param_1];
-    *(u32 *) (data_02159e70 + 0x483c) = 0;
-    *(u32 *) (data_02159e70 + 0x4844) = 0;
-    base                              = data_02159e70;
+    ((Obj *) data_02159e70)->unk_483c = 0;
+    ((Obj *) data_02159e70)->unk_4844 = 0;
+    base                              = (Unk1 *) data_02159e70;
     func_020eb49c();
-    *(s16 *) (base + 0x48b4) = -1;
-    *(s16 *) (base + 0x48b6) = -1;
-    *(u32 *) (base + 0x48b8) = 0;
-    *(u32 *) (base + 0x48bc) = 0;
-    *(u32 *) (base + 0x48c0) = 0;
-    *(u32 *) (base + 0x48c4) = 0;
-    *(u32 *) (base + 0x4864) = 0;
-    *(u32 *) (base + 0x4868) = 0;
-    *(u32 *) (base + 0x486c) = 0;
+    base->unk_48b4 = -1;
+    base->unk_48b6 = -1;
+    base->unk_48b8 = 0;
+    base->unk_48bc = 0;
+    base->unk_48c0 = 0;
+    base->unk_48c4 = 0;
+    base->unk_4864 = 0;
+    base->unk_4868 = 0;
+    base->unk_486c = 0;
     {
         volatile u16 z0 = 0;
         func_0206cbc4(z0, data_02159e70 + 0xc4, 0x1c18);
     }
     func_020e8140();
     func_020db5f0();
-    *(u32 *) (data_02159e70 + 0x4870) |= 0xffffffff;
-    *(s32 *) (data_02159e70 + 0xb4)   = -1;
-    *(s32 *) (data_02159e70 + 0xb8)   = param_1;
-    *(u32 *) (data_02159e70 + 0xc0)   = (u32) iVar2;
-    *(u32 *) (data_02159e70 + 0x4858) = 0;
+    ((Obj *) data_02159e70)->unk_4870 |= 0xffffffff;
+    ((Obj *) data_02159e70)->unk_b4   = -1;
+    ((Obj *) data_02159e70)->unk_b8   = param_1;
+    ((Obj *) data_02159e70)->unk_c0   = (u32) iVar2;
+    ((Obj *) data_02159e70)->unk_4858 = 0;
     {
-        u8 *p11                = data_02159e70 + 0x11000;
-        *(u32 *) (p11 + 0x15c) = 1;
-        func_020e7f9c(0x18, p11, &data_02159e70, 1);
+        Unk2 *p11                = (Unk2 *) (data_02159e70 + 0x11000);
+        p11->unk_15c = 1;
+        func_020e7f9c(0x18, (u8 *) p11, &data_02159e70, 1);
     }
-    if (*(s32 *) (data_02159e70 + 0xa8) != 1) {
+    if (((Obj *) data_02159e70)->unk_a8 != 1) {
         func_020eb128(0x18, data_02159e70);
         func_020dca88(data_02159e70 + 0x5028);
     }
     func_020ec3fc(2);
     func_020eb290();
-    *(u32 *) (data_02159e70 + 0x1e30) = 1;
+    ((Obj *) data_02159e70)->unk_1e30 = 1;
     ((void (*)(u8 *))(iVar2[3]))(data_02159e70 + 0xc4);
-    *(u32 *) (data_02159e70 + 0xac)   = 1;
-    *(u32 *) (data_02159e70 + 0x487c) = 1;
+    ((Obj *) data_02159e70)->unk_ac   = 1;
+    ((Obj *) data_02159e70)->unk_487c = 1;
 }

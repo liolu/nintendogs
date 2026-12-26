@@ -2,6 +2,32 @@
 /* func_ov005_0216047c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x54];
+    s32 unk_54;
+    u8 unk_58[0x8];
+    s32 unk_60;
+    u8 unk_64[0x8];
+    s32 unk_6c;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x96];
+    s16 unk_96;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x7a];
+    s16 unk_7a;
+    u8 unk_7c[0x8];
+    u16 unk_84;
+} Obj;
+
 extern u8 *data_0215a064;
 extern u8 *data_021555f8;
 extern u8 data_02150e58[];
@@ -17,71 +43,70 @@ u32 func_ov005_0215e51c(u8 *param_1, s32 param_2) {
     s32 aiStack_38[3];
     s32 aiStack_2c[3];
     s32 local_20[3];
-    u8 *g;
-    u8 *tbl;
+    Obj *g;
+    Unk1 *tbl;
     s32 iVar3;
     s32 iVar4;
     s32 iVar5;
-    s32 iVar6;
 
     s32 uVar6;
     s32 uVar7;
     s32 idx;
     s32 bVar2;
     s32 bVar3;
-    u8 *entry;
+    Unk2 *entry;
     u32 *pp;
     u32 x;
 
-    g   = data_0215a064;
-    idx = (s16) * (s16 *) (g + 0x7a);
+    g   = (Obj *) data_0215a064;
+    idx = (s16) g->unk_7a;
     if (idx < 0) {
         goto z1;
     }
-    tbl = data_021555f8;
-    if ((s16) * (s16 *) (tbl + 0x20) > idx) {
+    tbl = (Unk1 *) data_021555f8;
+    if ((s16) tbl->unk_20 > idx) {
         goto p1;
     }
 z1:
-    entry = 0;
+    entry = (Unk2 *) 0;
     goto c1;
 p1:
-    entry = *(u8 **) (tbl + idx * 4 + 4);
+    entry = (Unk2 *) (*(u8 **) ((u8 *) tbl + idx * 4 + 4));
 c1:
     bVar2 = 0;
-    if (entry != 0) {
-        if (*(s16 *) (entry + 0x96) == 8) {
+    if ((u8 *) entry != 0) {
+        if (entry->unk_96 == 8) {
             bVar2 = 1;
         }
     }
     if (bVar2 == 0) {
         goto no;
     }
-    if ((*(u16 *) (g + 0x84) & 1) == 0) {
+    if ((g->unk_84 & 1) == 0) {
         goto no;
     }
     if (idx < 0) {
         goto z2;
     }
-    tbl = data_021555f8;
-    if ((s16) * (s16 *) (tbl + 0x20) > idx) {
+    tbl = (Unk1 *) data_021555f8;
+    if ((s16) tbl->unk_20 > idx) {
         goto p2;
     }
 z2:
-    entry = 0;
+    entry = (Unk2 *) 0;
     goto c2;
 p2:
-    entry = *(u8 **) (tbl + idx * 4 + 4);
+    entry = (Unk2 *) (*(u8 **) ((u8 *) tbl + idx * 4 + 4));
 c2:
-    if (entry == 0) {
+    if ((u8 *) entry == 0) {
         goto no;
     }
-    if (func_ov005_02165308(entry, aiStack_38) == 0) {
+    if (func_ov005_02165308((u8 *) entry, aiStack_38) == 0) {
         goto no;
     }
-    local_20[0] = *(s32 *) (data_02150e58 + 0x54);
-    local_20[1] = *(s32 *) (data_02150e58 + 0x60);
-    local_20[2] = *(s32 *) (data_02150e58 + 0x6c);
+    local_20[0] = ((Unk3 *) data_02150e58)->unk_54;
+    local_20[1] = ((Unk3 *) data_02150e58)->unk_60;
+    local_20[2] = ((Unk3 *) data_02150e58)->unk_6c;
     func_02068270(aiStack_38, local_20, aiStack_2c);
     bVar3 = 1;
     goto chk;
@@ -95,8 +120,8 @@ chk:
         iVar3 = func_02028120(param_1);
         iVar5 = func_02028120(param_1);
         iVar4 = func_0200b890((s32 *) (param_1 + 756), aiStack_38, aiStack_2c);
-        uVar6 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
-        if (iVar4 < ((s32) (((s64) (uVar6) * (1230) + 0x800) >> 12))) {
+        uVar6 = ((s32) (((s64) iVar5 * (iVar3) + 0x800) >> 12));
+        if (iVar4 < ((s32) (((s64) uVar6 * (1230) + 0x800) >> 12))) {
             func_0203e5e8(param_1, 0x468);
             return 1;
         }
@@ -104,8 +129,8 @@ chk:
     iVar3 = func_02028120(param_1);
     iVar5 = func_02028120(param_1);
     iVar4 = func_0200b890((s32 *) (param_1 + 780), aiStack_38, aiStack_2c);
-    uVar6 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
-    if (iVar4 < ((s32) (((s64) (uVar6) * (820) + 0x800) >> 12))) {
+    uVar6 = ((s32) (((s64) iVar5 * (iVar3) + 0x800) >> 12));
+    if (iVar4 < ((s32) (((s64) uVar6 * (820) + 0x800) >> 12))) {
         switch (param_2) {
             case 1:
                 func_0203e5e8(param_1, 0x46a);
@@ -129,16 +154,16 @@ chk:
     iVar3 = func_02028120(param_1);
     iVar5 = func_02028120(param_1);
     iVar4 = func_0200b890((s32 *) (param_1 + 864), aiStack_38, aiStack_2c);
-    uVar6 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
-    if (iVar4 < ((s32) (((s64) (uVar6) * (2050) + 0x800) >> 12))) {
+    uVar6 = ((s32) (((s64) iVar5 * (iVar3) + 0x800) >> 12));
+    if (iVar4 < ((s32) (((s64) uVar6 * (2050) + 0x800) >> 12))) {
         func_0203e5e8(param_1, 0x469);
         return 1;
     }
     iVar3 = func_02028120(param_1);
     iVar5 = func_02028120(param_1);
     iVar4 = func_0200b890((s32 *) (param_1 + 840), aiStack_38, aiStack_2c);
-    uVar6 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
-    if (iVar4 < ((s32) (((s64) (uVar6) * (2050) + 0x800) >> 12))) {
+    uVar6 = ((s32) (((s64) iVar5 * (iVar3) + 0x800) >> 12));
+    if (iVar4 < ((s32) (((s64) uVar6 * (2050) + 0x800) >> 12))) {
         switch (param_2) {
             case 1:
                 func_0203e5e8(param_1, 0x467);
@@ -162,8 +187,8 @@ chk:
     iVar3 = func_02028120(param_1);
     iVar5 = func_02028120(param_1);
     iVar4 = func_0200b890((s32 *) (param_1 + 900), aiStack_38, aiStack_2c);
-    uVar6 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
-    if (iVar4 < ((s32) (((s64) (uVar6) * (2050) + 0x800) >> 12))) {
+    uVar6 = ((s32) (((s64) iVar5 * (iVar3) + 0x800) >> 12));
+    if (iVar4 < ((s32) (((s64) uVar6 * (2050) + 0x800) >> 12))) {
         switch (param_2) {
             case 1:
                 func_0203e5e8(param_1, 0x467);
@@ -187,8 +212,8 @@ chk:
     iVar3 = func_02028120(param_1);
     iVar5 = func_02028120(param_1);
     iVar4 = func_0200b890((s32 *) (param_1 + 732), aiStack_38, aiStack_2c);
-    uVar7 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
-    if (iVar4 < ((s32) (((s64) (uVar7) * (1640) + 0x800) >> 12))) {
+    uVar7 = ((s32) (((s64) iVar5 * (iVar3) + 0x800) >> 12));
+    if (iVar4 < ((s32) (((s64) uVar7 * (1640) + 0x800) >> 12))) {
         switch (param_2) {
             case 1:
                 func_0203e5e8(param_1, 0x466);

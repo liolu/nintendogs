@@ -34,10 +34,10 @@ void func_020985d0(u8 *param_1, s32 param_2, u32 param_3, s32 param_4, s16 param
         do {
             if (mode == 1) {
                 val = ((s16 *)(buf + start * 2))[i] << 12;
-                ((s16 *)(buf + start * 2))[i] = ((s32)(((s64)(val) * (cur) + 0x800) >> 12)) >> 12;
+                ((s16 *)(buf + start * 2))[i] = ((s32)(((s64) val * (cur) + 0x800) >> 12)) >> 12;
             } else {
                 val = *(s8 *)p << 12;
-                *p = ((s32)(((s64)(val) * (cur) + 0x800) >> 12)) >> 12;
+                *p = ((s32)(((s64) val * (cur) + 0x800) >> 12)) >> 12;
             }
             i++;
             cur += v;

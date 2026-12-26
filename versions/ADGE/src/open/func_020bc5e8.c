@@ -1,6 +1,14 @@
 #include "m2c.h"
 
 typedef struct {
+    s32 unk_00;
+    u8 unk_04[0x8];
+    s32 *unk_0c;
+    u8 unk_10[0x8];
+    s32 unk_18;
+} Obj;
+
+typedef struct {
     s32 x;
     s32 y;
     s32 z;
@@ -11,7 +19,7 @@ s32 func_02068038(const VecFx32 *);
 void func_0206823c(const VecFx32 *, const VecFx32 *, VecFx32 *);
 void func_02068270(const VecFx32 *, const VecFx32 *, VecFx32 *);
 
-#define FX_Mul(x, y) ((s32) (((s64) (x) * (y) + 0x800) >> 12))
+#define FX_Mul(x, y) ((s32) (((s64) x * (y) + 0x800) >> 12))
 
 void func_020bc5e8(s32 arg0) {
     VecFx32 diff;
@@ -25,11 +33,11 @@ void func_020bc5e8(s32 arg0) {
     VecFx32 *next;
 
     percent = 99;
-    for (i = M2C_FIELD(arg0, s32 *, 0) - 2; i >= 0; i--) {
-        if (M2C_FIELD(arg0, s32 **, 0xc)[i] == 1) {
+    for (i = ((Obj *) arg0)->unk_00 - 2; i >= 0; i--) {
+        if (((Obj *) arg0)->unk_0c[i] == 1) {
             continue;
         }
-        max  = M2C_FIELD(arg0, s32 *, 0x18);
+        max  = ((Obj *) arg0)->unk_18;
         min  = max * percent / 100;
         cur  = &M2C_FIELD(arg0, VecFx32 **, 4)[i];
         next = &M2C_FIELD(arg0, VecFx32 **, 4)[i + 1];

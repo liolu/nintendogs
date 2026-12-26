@@ -20,7 +20,7 @@ typedef struct {
 } Pos16;
 
 typedef struct {
-    u8 pad00[0x30];
+    u8 unk_00[0x30];
     VecFx32 pos;       /* 0x30 */
     u8 pad3c[0x30];
     s16 f6c;           /* 0x6c */
@@ -28,25 +28,25 @@ typedef struct {
 } Sub;
 
 typedef struct {
-    u8 pad00[0x1c];
+    u8 unk_00[0x1c];
     Sub *sub;          /* 0x1c */
     u32 flags;         /* 0x20 */
-    u8 pad24[2];
+    u8 unk_24[2];
     s16 state;         /* 0x26 */
-    u8 pad28[6];
+    u8 unk_28[6];
     s16 f2e;           /* 0x2e */
-    u8 pad30[4];
+    u8 unk_30[4];
     s32 f34;           /* 0x34 */
     u16 f38;           /* 0x38 */
     s16 f3a;           /* 0x3a */
     s32 f3c;           /* 0x3c */
     u16 f40;           /* 0x40 */
     s16 f42;           /* 0x42 */
-    u8 pad44[0xc];
+    u8 unk_44[0xc];
     u8 f50[0x20];      /* 0x50 */
     s32 f70;           /* 0x70 */
     s16 f74;           /* 0x74 */
-    u8 pad76[0xc];
+    u8 unk_76[0xc];
     TouchPos tp;       /* 0x82 */
     Pos16 cur;         /* 0x86 */
     Pos16 prev;        /* 0x8a */
@@ -78,15 +78,15 @@ typedef struct {
 } Obj;
 
 typedef struct {
-    u8 pad[0x4c];
+    u8 unk_00[0x4c];
     MtxFx33 mtx;
 } Camera;
 typedef struct {
-    u8 pad[0xc];
+    u8 unk_00[0xc];
     fx32 f0c;
 } Glb28;
 typedef struct {
-    u8 pad[0x84];
+    u8 unk_00[0x84];
     u16 f84;
 } Glb44;
 typedef struct {
@@ -94,7 +94,7 @@ typedef struct {
     u16 f2;
 } Pad;
 typedef struct {
-    u8 pad[0xc];
+    u8 unk_00[0xc];
     void *f0c;
 } Glb7c;
 
@@ -248,8 +248,8 @@ void func_02115a40(Obj *p) {
         p->fb8 = 120;
         p->fbc = 0;
         p->fc0 = 0;
-        p->f94 = ((u32) (((s64) (s32) ((s32) p->cur.x - (s32) p->prev2.x) * (s64) (s32) (k) + 0x800) >> 12));
-        p->f98 = ((u32) (((s64) (s32) ((s32) p->cur.y - (s32) p->prev2.y) * (s64) (s32) (k) + 0x800) >> 12));
+        p->f94 = ((u32) (((s64) (s32) ((s32) p->cur.x - (s32) p->prev2.x) * (s64) (s32) k + 0x800) >> 12));
+        p->f98 = ((u32) (((s64) (s32) ((s32) p->cur.y - (s32) p->prev2.y) * (s64) (s32) k + 0x800) >> 12));
     } else {
         if (p->fb8 != 0) {
             p->fb8 = p->fb8 - 1;
@@ -473,8 +473,8 @@ void func_02115a40(Obj *p) {
         p->prevPos = p->pos;
         t          = func_01ff8958(sub->f6c, sub->f6e);
         {
-            u32 uT = ((u32) (((s64) (s32) (0x6018) * (s64) (s32) (t) + 0x800) >> 12));
-            t      = ((u32) (((s64) (s32) (uT) * (s64) (s32) (0x2b) + 0x800) >> 12));
+            u32 uT = ((u32) (((s64) (s32) 0x6018 * (s64) (s32) t + 0x800) >> 12));
+            t      = ((u32) (((s64) (s32) uT * (s64) (s32) 0x2b + 0x800) >> 12));
         }
         func_01ff832c(-0x6018, &vC, &p->sub->pos, &p->pos);
         vE = p->pos;

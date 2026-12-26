@@ -1,6 +1,12 @@
 #include "m2c.h"
 
 typedef struct {
+    void *unk_00;
+    u8 unk_04[0xc];
+    s32 unk_10;
+} Obj;
+
+typedef struct {
     s32 p[3];
     s32 o[3];
 } Buf;
@@ -15,15 +21,15 @@ void func_021106d8(void) {
     s32 r;
     s32 v;
 
-    M2C_FIELD(M2C_FIELD(M2C_FIELD(data_0215a048, void **, 0), void **, 0x74), s32 *, 0x1C) = 0x1000;
+    M2C_FIELD(M2C_FIELD(((Obj *) data_0215a048)->unk_00, void **, 0x74), s32 *, 0x1C) = 0x1000;
     r                                                                                      = func_020a5fcc();
-    v     = (s32) M2C_FIELD(data_0215a048, s32 *, 0x10);
+    v     = (s32) ((Obj *) data_0215a048)->unk_10;
     in[0] = 0x5000;
     in[1] = 0x9000;
     in[2] = v;
     func_020c9bf0(r, in, out);
     func_0208fc74(0x31, 2, out);
-    v     = (s32) M2C_FIELD(data_0215a048, s32 *, 0x10);
+    v     = (s32) ((Obj *) data_0215a048)->unk_10;
     in[0] = -0x6000;
     in[1] = 0;
     in[2] = v;

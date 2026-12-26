@@ -1,9 +1,14 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x12e];
+    u16 unk_12e;
+} Obj;
+
 extern char data_0214da84[];
 void func_0203e5ac(void *, s32, s16);
 
-void func_02014188(void *arg0, s32 arg1) {
+void func_02014188(Obj *arg0, s32 arg1) {
     u32 *rng;
     u32 seed;
     u16 r;
@@ -28,20 +33,19 @@ void func_02014188(void *arg0, s32 arg1) {
                 func_0203e5ac(arg0, 1, 0x17);
                 return;
             case 7:
-                M2C_FIELD(arg0, u16 *, 0x12E) = 0;
+                arg0->unk_12e = 0;
                 return;
             case 8:
-                M2C_FIELD(arg0, u16 *, 0x12E) = 0x800;
+                arg0->unk_12e = 0x800;
                 return;
             case 9:
-                M2C_FIELD(arg0, u16 *, 0x12E) = 0xF800;
+                arg0->unk_12e = 0xF800;
                 return;
             default:
                 goto end;
         }
     }
     func_0203e5ac(arg0, 1, 0);
-    M2C_FIELD(arg0, u16 *, 0x12E) = 0;
+    arg0->unk_12e = 0;
 end:
-    return;
 }

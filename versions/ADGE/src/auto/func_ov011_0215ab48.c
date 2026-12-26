@@ -2,6 +2,19 @@
 /* func_ov011_0215caa8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x864];
+    u16 unk_864;
+    u16 unk_866;
+    s16 unk_868;
+    u16 unk_86a;
+    u16 unk_86c;
+    u16 unk_86e;
+    u8 unk_870[0x8];
+    u16 unk_878;
+    u16 unk_87a;
+} Obj;
+
 extern void func_ov011_0215ac2c(void);
 extern u32 func_020038a8(u8 *p, u32 v);
 extern u32 func_020c8068(u8 *p, u32 a, u32 b, u32 c);
@@ -24,17 +37,17 @@ u32 *func_ov011_0215ab48(u8 *p) {
     puVar2[4]                             = 0x1000;
     puVar2[5]                             = 0x1000;
     iVar1                                 = 0x87c;
-    *(u16 *) ((u8 *) puVar2 + 2048 + 100) = 0;
-    *(u16 *) ((u8 *) puVar2 + 2048 + 102) = 3;
-    *(s16 *) ((u8 *) puVar2 + 2048 + 104) = *(s16 *) ((u8 *) puVar2 + 2048 + 102);
-    *(u16 *) ((u8 *) puVar2 + 2048 + 106) = 0;
-    *(u16 *) ((u8 *) puVar2 + 2048 + 108) = *(u16 *) ((u8 *) puVar2 + 2048 + 106);
-    *(u16 *) ((u8 *) puVar2 + 2048 + 110) = 0;
+    ((Obj *) puVar2)->unk_864 = 0;
+    ((Obj *) puVar2)->unk_866 = 3;
+    ((Obj *) puVar2)->unk_868 = *(s16 *) ((u8 *) puVar2 + 2048 + 102);
+    ((Obj *) puVar2)->unk_86a = 0;
+    ((Obj *) puVar2)->unk_86c = ((Obj *) puVar2)->unk_86a;
+    ((Obj *) puVar2)->unk_86e = 0;
     puVar2[0x21c]                         = 0;
     puVar2[0x21d]                         = 1;
-    *(u16 *) ((u8 *) puVar2 + 2048 + 120) = 0;
-    *(u16 *) ((u8 *) puVar2 + 2048 + 122) = 0;
+    ((Obj *) puVar2)->unk_878 = 0;
+    ((Obj *) puVar2)->unk_87a = 0;
     func_0208a664((u32) ((u8 *) puVar2 + iVar1), 0, (u32) (puVar2 + 2));
-    func_02089640(*(u16 *) ((u8 *) puVar2 + 2048 + 106));
+    func_02089640(((Obj *) puVar2)->unk_86a);
     return puVar2;
 }

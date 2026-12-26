@@ -1,6 +1,11 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Obj;
 extern s32 *data_0214da84;
-s32 func_020315a8(s32 arg0, s32 arg1) {
+s32 func_020315a8(Obj *arg0, s32 arg1) {
     s32 temp;
     u16 r;
 
@@ -11,20 +16,20 @@ s32 func_020315a8(s32 arg0, s32 arg1) {
             r              = (u16) (((u32) (u16) temp * 6) >> 16);
             switch (r) {
                 case 0:
-                    M2C_FIELD(arg0, s16 *, 0xEA) = 0x5B;
+                    arg0->unk_ea = 0x5B;
                     return 1;
                 case 1:
-                    M2C_FIELD(arg0, s16 *, 0xEA) = 0xA1;
+                    arg0->unk_ea = 0xA1;
                     return 1;
                 case 2:
-                    M2C_FIELD(arg0, s16 *, 0xEA) = 0xA2;
+                    arg0->unk_ea = 0xA2;
                     return 1;
                 default:
-                    M2C_FIELD(arg0, s16 *, 0xEA) = 0x257;
+                    arg0->unk_ea = 0x257;
                     return 1;
             }
         case 1:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0xAC;
+            arg0->unk_ea = 0xAC;
             return 1;
         case 2:
             temp           = (*data_0214da84 * 0x10DCD) + 1;
@@ -32,13 +37,13 @@ s32 func_020315a8(s32 arg0, s32 arg1) {
             r              = (u16) (((u32) (u16) temp * 3) >> 16);
             switch (r) {
                 case 0:
-                    M2C_FIELD(arg0, s16 *, 0xEA) = 0x83;
+                    arg0->unk_ea = 0x83;
                     return 1;
                 case 1:
-                    M2C_FIELD(arg0, s16 *, 0xEA) = 0x85;
+                    arg0->unk_ea = 0x85;
                     return 1;
                 case 2:
-                    M2C_FIELD(arg0, s16 *, 0xEA) = 0xB2;
+                    arg0->unk_ea = 0xB2;
                     return 1;
                 default:
                     break;
@@ -50,50 +55,50 @@ s32 func_020315a8(s32 arg0, s32 arg1) {
             r              = (u16) (((u32) (u16) temp * 3) >> 16);
             switch (r) {
                 case 0:
-                    M2C_FIELD(arg0, s16 *, 0xEA) = 0x84;
+                    arg0->unk_ea = 0x84;
                     return 1;
                 case 1:
-                    M2C_FIELD(arg0, s16 *, 0xEA) = 0x86;
+                    arg0->unk_ea = 0x86;
                     return 1;
                 case 2:
-                    M2C_FIELD(arg0, s16 *, 0xEA) = 0xB3;
+                    arg0->unk_ea = 0xB3;
                     return 1;
                 default:
                     break;
             }
             break;
         case 4:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0xBA;
+            arg0->unk_ea = 0xBA;
             return 1;
         case 5:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0xC0;
+            arg0->unk_ea = 0xC0;
             return 1;
         case 6:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0xC1;
+            arg0->unk_ea = 0xC1;
             return 1;
         case 7:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0xCA;
+            arg0->unk_ea = 0xCA;
             return 1;
         case 8:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0xCB;
+            arg0->unk_ea = 0xCB;
             return 1;
         case 9:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0xDC;
+            arg0->unk_ea = 0xDC;
             return 1;
         case 10:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0xDD;
+            arg0->unk_ea = 0xDD;
             return 1;
         case 11:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0xE0;
+            arg0->unk_ea = 0xE0;
             return 1;
         case 12:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0xE1;
+            arg0->unk_ea = 0xE1;
             return 1;
         case 13:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0xE4;
+            arg0->unk_ea = 0xE4;
             return 1;
         case 14:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0xE5;
+            arg0->unk_ea = 0xE5;
             return 1;
         default:
             break;

@@ -6,16 +6,16 @@ extern void func_02026a9c(u8 *);
 extern u8 func_02025640(u8 *);
 
 typedef struct {
-    u8 pad[0x93];
+    u8 unk_00[0x93];
     u8 lock;
-    u8 pad2[0xbe];
+    u8 unk_94[0xbe];
     u16 state;
 } Obj;
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 

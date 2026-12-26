@@ -1,22 +1,32 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x7e];
+    s16 unk_7e;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x5034];
+    u32 unk_5034;
+} Obj;
 extern void *data_02159e70;
 extern void *data_0215a064;
 s32 func_020dd600(void) {
-    u8 *base;
+    Obj *base;
     u8 *t;
     u32 *u;
     s32 ret;
-    void *p;
+    Unk1 *p;
     s32 v;
     s32 r6;
 
-    base = data_02159e70;
-    t    = (u8 *) ((u32) base + 0x1DEC);
+    base = (Obj *) data_02159e70;
+    t    = (u8 *) ((u32) (u8 *) base + 0x1DEC);
     u    = (u32 *) ((u32) t + 0x294);
     ret  = 1;
-    if (*(u32 *) (base + 0x5034) == 0) {
-        p = data_0215a064;
-        v = *(s16 *) ((u8 *) p + 0x7E);
+    if (base->unk_5034 == 0) {
+        p = (Unk1 *) data_0215a064;
+        v = p->unk_7e;
         if (v >= 0) {
             if (*u != 0) {
                 ret = 0;

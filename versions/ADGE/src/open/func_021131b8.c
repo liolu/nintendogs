@@ -1,4 +1,17 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    u16 unk_06;
+    u8 unk_08[0x20];
+    s32 unk_28;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+} Obj;
 extern s32 data_02154228;
 extern u16 *data_02159e68;
 extern void *func_020d049c(s32 arg0);
@@ -13,7 +26,7 @@ extern u8 func_020cec44(void);
 extern void func_02096e4c(s32 arg0);
 extern s32 func_020ceb08(void);
 extern s32 func_020d01f8(void);
-void func_021131b8(u8 *arg0) {
+void func_021131b8(Unk1 *arg0) {
     s16 i;
     u8 a[0x10];
     u8 b[0x10];
@@ -45,12 +58,12 @@ void func_021131b8(u8 *arg0) {
     if (func_020ceb08() != 0) {
         p = data_02159e68;
         *p |= 1;
-        *(s32 *) ((u8 *) data_02159e68 + 8) = 0;
+        ((Obj *) data_02159e68)->unk_08 = 0;
     } else {
         p = data_02159e68;
         *p &= ~1;
     }
-    *(s32 *) (arg0 + 0x28) = func_020d01f8();
-    *(u16 *) (arg0 + 4)    = 0xD;
-    *(u16 *) (arg0 + 6)    = 0;
+    arg0->unk_28 = func_020d01f8();
+    arg0->unk_04    = 0xD;
+    arg0->unk_06    = 0;
 }

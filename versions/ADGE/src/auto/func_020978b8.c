@@ -2,9 +2,13 @@
  * "opt_propagation off" -pragma "scheduling off" */
 /* func_020dffa0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern s16 data_0212bd20[];
-extern s8 data_0212bd10[];
+typedef struct {
+    u8 unk_00[0x2];
+    s8 unk_02;
+} Obj;
+
 
 u32 func_020978b8(s16 *param_1, u8 *param_2, u32 param_3, s16 *param_4) {
     u32 uVar1;
@@ -21,7 +25,7 @@ u32 func_020978b8(s16 *param_1, u8 *param_2, u32 param_3, s16 *param_4) {
     s32 iVar2;
 
     uVar1  = param_3 >> 1;
-    iVar12 = (s8) ((s8 *) param_4)[2];
+    iVar12 = (s8) ((Obj *) param_4)->unk_02;
     iVar6  = param_4[0];
     sVar3  = data_0212bd20[iVar12];
     bVar4  = 0;

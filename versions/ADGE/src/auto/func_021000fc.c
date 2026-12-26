@@ -1,4 +1,5 @@
 #include "m2c.h"
+#include "globals.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_020038a8();
@@ -12,18 +13,7 @@ extern void func_02085ca0();
 extern void func_02085d14();
 extern void func_0208c660();
 extern void func_020d2c64();
-extern char data_02131704[];
 extern char data_02131708[];
-extern char data_02149e30[];
-extern char data_02149e40[];
-extern char data_02149e50[];
-extern char data_02149e68[];
-extern char data_02149e7c[];
-extern char data_02149e8c[];
-extern char data_02149ea0[];
-extern char data_02149eb0[];
-extern char data_02149ec0[];
-extern char data_02149ed4[];
 extern char data_02154350[];
 extern char func_020fe9f4[];
 extern char func_020fea08[];

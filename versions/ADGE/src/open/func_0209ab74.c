@@ -3,10 +3,10 @@
 typedef struct {
     u32 unk_0x00;       /* 0x00 */
     s16 id;             /* 0x04 */
-    u8 pad_0x06[0xE];
+    u8 unk_06[0xE];
     u16 mask;           /* 0x14 */
     s16 flag;           /* 0x16 */
-    u8 pad_0x18[0x8];
+    u8 unk_18[0x8];
 } Unk_0209ab74;
 
 extern Unk_0209ab74 data_02147e8c[];

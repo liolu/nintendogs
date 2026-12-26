@@ -7,7 +7,7 @@ extern void func_02025ba0(u8 *p);
 extern void func_0202bdcc(u8 *p);
 
 static inline void SwapByte(u32 v, u8 *p) {
-    *(u8 *) (p) = (u8) (v);
+    *(u8 *) p = (u8) v;
 }
 
 void func_020587b4(u8 *param_1) {

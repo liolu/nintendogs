@@ -1,28 +1,33 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    u8 unk_08[0x20];
+    s32 unk_28;
+} Obj;
 extern M2C_UNK func_02070064(void);
 extern M2C_UNK func_02070144(void);
 extern M2C_UNK _s32_div_f(M2C_UNK, M2C_UNK);
-extern M2C_UNK data_0213cae0;
-extern M2C_UNK data_0213cae4;
-extern M2C_UNK data_0213cae8;
 M2C_UNK func_0206ee38(M2C_UNK arg0, M2C_UNK arg1) {
     s32 i;
     M2C_UNK temp;
-    M2C_UNK *node;
+    Obj *node;
     s32 t;
 
-    node = (M2C_UNK *) func_02070064();
+    node = (Obj *) ((M2C_UNK *) func_02070064());
     if ((u32) arg0 < 0x3E8) {
         return arg1;
     }
-    while (node != 0) {
-        if (M2C_FIELD(node, s32 *, 0) == arg0) {
+    while ((M2C_UNK *) node != 0) {
+        if (node->unk_00 == arg0) {
             if (arg0 == data_0213cae4) {
                 i = 0;
                 while (arg1 == data_0213cae0 || arg1 == data_0213cae8) {
                     arg1++;
                     temp = func_02070144();
-                    t    = (s32) _s32_div_f(M2C_FIELD(node, s32 *, 4) + temp - 1, func_02070144()) - 1;
+                    t    = (s32) _s32_div_f(node->unk_04 + temp - 1, func_02070144()) - 1;
                     i++;
                     if (arg1 > t) {
                         arg1 = 0;
@@ -37,7 +42,7 @@ M2C_UNK func_0206ee38(M2C_UNK arg0, M2C_UNK arg1) {
             data_0213cae0 = arg1;
             return arg1;
         }
-        node = (M2C_UNK *) M2C_FIELD(node, s32 *, 0x28);
+        node = (Obj *) ((M2C_UNK *) node->unk_28);
     }
     return -1;
 }

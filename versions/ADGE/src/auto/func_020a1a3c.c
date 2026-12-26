@@ -2,6 +2,29 @@
 /* func_02122c90 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4860];
+    s32 unk_4860;
+    u8 unk_4864[0x54];
+    s32 unk_48b8;
+    s32 unk_48bc;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x6c];
+    s16 unk_6c;
+} Obj;
+
 extern u8 *data_02159e64;
 extern u8 *data_02159e70;
 extern u8 data_0214d624[];
@@ -44,7 +67,7 @@ void func_020a1a3c(s32 param_1) {
             break;
         case 3:
             bVar3 = 1;
-            if (*(s16 *) (data_02159e64 + 0x6c) != 1 && *(s16 *) (data_02159e64 + 0x6c) != 8) {
+            if (((Obj *) data_02159e64)->unk_6c != 1 && ((Obj *) data_02159e64)->unk_6c != 8) {
                 bVar3 = 0;
             }
             if (bVar3) {
@@ -52,17 +75,17 @@ void func_020a1a3c(s32 param_1) {
                 return;
             }
             func_020e23fc(1);
-            if (*(s32 *) (data_02159e70 + 0x48b8) == 1) {
+            if (((Unk1 *) data_02159e70)->unk_48b8 == 1) {
                 p->state = 6;
                 return;
             }
-            if (*(s32 *) (data_02159e70 + 0x4860) == 0) {
+            if (((Unk1 *) data_02159e70)->unk_4860 == 0) {
                 return;
             }
             bVar1 = data_0214d624[0];
             bVar2 = data_0214d624[1];
             iVar4 = func_020eb5a4(2, bVar1, bVar2);
-            if ((*(u16 *) (data_0214d624 + 2) & 2) != 0) {
+            if ((((Unk2 *) data_0214d624)->unk_02 & 2) != 0) {
                 switch (iVar4) {
                     case 0:
                         iVar4 = func_020cdf80();
@@ -150,8 +173,8 @@ void func_020a1a3c(s32 param_1) {
             func_020d2c38();
             return;
         case 6:
-            if (*(s32 *) (data_02159e70 + 0x48bc) == 1) {
-                *(s32 *) (*(s32 *) (data_0215a044 + 4) + 0x1c) = 1;
+            if (((Unk1 *) data_02159e70)->unk_48bc == 1) {
+                *(s32 *) (((Unk3 *) data_0215a044)->unk_04 + 0x1c) = 1;
             }
             break;
     }

@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020f6410 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     s32 x, y, z;
@@ -59,40 +60,26 @@ typedef struct {
 } Work;
 
 typedef struct {
-    u8 pad[0x30];
+    u8 unk_00[0x30];
     s32 x30;
 } Glb30;
 
 typedef struct {
-    u8 pad[0x88];
+    u8 unk_00[0x88];
     VecFx32 pos;
 } Obj88;
 
 typedef struct {
-    u8 pad[0xbc];
+    u8 unk_00[0xbc];
     s32 xbc;
     u8 pad2[0xc838 - 0xc0];
     s32 xc838;
     s32 xc83c;
 } Glbbe48;
 
-extern u8 data_0214b2e0[];
-extern u8 data_0214b2f0[];
-extern u8 data_0214b300[];
-extern u8 data_0214b31c[];
-extern u8 data_0214b32c[];
-extern u8 data_0214b260[];
-extern u8 data_0214b26c[];
-extern u8 data_0214b264[];
 extern Glb30 *data_02159e30;
 extern u8 data_021318ec[];
-extern u8 data_0214b274[];
 extern Glbbe48 *data_02159e70;
-extern u8 data_0214b38c[];
-extern u8 data_0214b344[];
-extern u8 data_0214b35c[];
-extern u8 data_0214b374[];
-extern u8 data_0214b3a0[];
 
 extern void func_020cf170(void *a);
 extern void func_020e7f9c(s32 a);

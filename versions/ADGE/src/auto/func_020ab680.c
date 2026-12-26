@@ -17,7 +17,7 @@ u32 func_020ab680(s32 *param_1, s32 *param_2) {
     sum   = ((s32) ((((s64) (param_1[0]) * (param_1[0])) + 0x800) >> 12)) +
           ((s32) ((((s64) (param_1[2]) * (param_1[2])) + 0x800) >> 12));
     iVar5 = iVar4 / 3;
-    if (sum > ((s32) ((((s64) (iVar5) * (iVar5)) + 0x800) >> 12))) {
+    if (sum > ((s32) ((((s64) iVar5 * (iVar5)) + 0x800) >> 12))) {
         r          = func_02067c34(sum);
         r          = func_02067ca0(iVar5 - r, r);
         param_2[0] = param_2[0] + ((s32) ((((s64) (param_1[0]) * (r)) + 0x800) >> 12));

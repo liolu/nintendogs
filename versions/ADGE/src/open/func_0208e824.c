@@ -1,4 +1,23 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    u8 unk_06[0x2];
+    s32 unk_08;
+    u8 unk_0c[0x10];
+    s32 unk_1c;
+    u16 unk_20;
+    u8 unk_22[0x2];
+    s32 unk_24;
+    s32 unk_28;
+    s32 unk_2c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x1c];
+    s32 unk_1c;
+} Obj;
 s32 func_020969e4(void);
 s32 func_02091bb8(void);
 s32 func_02073328(void *, s32, s32);
@@ -9,7 +28,7 @@ void func_02070d7c(void *, s32, s16);
 extern u8 data_0215422c[];
 extern u8 data_0215446c[];
 s32 func_0208e824(s32 arg0) {
-    u8 *base;
+    Unk1 *base;
     u8 *p;
     s16 pitch;
     s16 idx;
@@ -19,15 +38,15 @@ s32 func_0208e824(s32 arg0) {
     if (func_020969e4() == -0xB) {
         goto fail;
     }
-    if (*(s32 *) (data_0215422c + 0x1C) != 0) {
+    if (((Obj *) data_0215422c)->unk_1c != 0) {
         goto fail;
     }
-    base = data_0215446c;
+    base = (Unk1 *) data_0215446c;
     idx  = 0;
     for (;;) {
         u16 bit = (u16) (1 << idx);
-        if ((*(u16 *) (base + 4) & bit) == 0) {
-            *(u16 *) (base + 4) |= bit;
+        if ((base->unk_04 & bit) == 0) {
+            base->unk_04 |= bit;
             break;
         }
         idx = (s16) (idx + 1);
@@ -39,10 +58,10 @@ s32 func_0208e824(s32 arg0) {
     if (idx == -1) {
         goto fail;
     }
-    if (*(s32 *) (base + 8) == 0) {
+    if (base->unk_08 == 0) {
         goto fail;
     }
-    p = base + 0xC + idx * 4;
+    p = (u8 *) base + 0xC + idx * 4;
     h = func_02091bb8();
     func_02073328(p, h, arg0);
     if (arg0 >= 0x3C) {
@@ -53,9 +72,9 @@ s32 func_0208e824(s32 arg0) {
         case 1:
         case 0x28:
         case 0x29:
-            *(s32 *) (base + 0x1C) = 1;
-            *(u16 *) (base + 0x20) = 0;
-            *(s32 *) (base + 0x24) = (s32) p;
+            base->unk_1c = 1;
+            base->unk_20 = 0;
+            base->unk_24 = (s32) p;
             break;
         case 2:
         case 0x1E:
@@ -70,8 +89,8 @@ s32 func_0208e824(s32 arg0) {
         case 0x35:
         case 0x36:
         case 0x37:
-            *(s32 *) (base + 0x28) = 1;
-            *(s32 *) (base + 0x2C) = (s32) p;
+            base->unk_28 = 1;
+            base->unk_2c = (s32) p;
         default:
             rnd   = rnd * 0x10DCD + 1;
             pitch = (s16) (((u16) ((rnd << 16) >> 26)) + 0x40);

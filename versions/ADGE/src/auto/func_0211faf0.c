@@ -1,21 +1,23 @@
 /* compiler: 1.2/base */
 /* func_020b6638 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-typedef volatile s32 vs32;
+typedef struct {
+    u8 unk_00[0x2c];
+    u16 unk_2c;
+} Obj;
 
-extern s16 data_02134eb8[];
-extern s16 data_02134ed4[];
-extern s16 data_02134ee0[];
+typedef s32 s32;
+
 extern s32 func_02080978(u8 *p);
 
-void func_0211faf0(u8 *param_1, s32 param_2, s32 param_3) {
+void func_0211faf0(Obj *param_1, s32 param_2, s32 param_3) {
     s32 stk[16];
     s32 count;
     s16 *tab;
     s32 prev;
     s32 seed;
-    s32 val;
     s16 r10;
     s16 k;
     s16 i;
@@ -26,7 +28,7 @@ void func_0211faf0(u8 *param_1, s32 param_2, s32 param_3) {
     count = 0;
     tab   = 0;
     prev  = 0;
-    seed  = func_02080978(param_1);
+    seed  = func_02080978((u8 *) param_1);
     switch (param_3) {
         case 1:
             count = 3;
@@ -44,7 +46,7 @@ void func_0211faf0(u8 *param_1, s32 param_2, s32 param_3) {
             break;
     }
     r10                       = 0;
-    *(u16 *) (param_1 + 0x2c) = param_2;
+    param_1->unk_2c = param_2;
     if (param_2 <= 0) {
         return;
     }
@@ -67,11 +69,11 @@ void func_0211faf0(u8 *param_1, s32 param_2, s32 param_3) {
         if (k > 0) {
             seed                                      = seed * 0x10dcd + 1;
             idx                                       = (s16) (u16) (((u32) (u16) k * (u16) seed) >> 16);
-            *(s32 *) (param_1 + (u32) r10 * 4 + 0x30) = stk[idx];
-            prev                                      = (s16) * (vs32 *) &stk[idx];
+            *(s32 *) ((u8 *) param_1 + (u32) r10 * 4 + 0x30) = stk[idx];
+            prev                                      = (s16) * (s32 *) &stk[idx];
         } else {
-            *(s32 *) (param_1 + (u32) r10 * 4 + 0x30) = 4;
-            prev                                      = (s16) * (s32 *) (param_1 + (u32) r10 * 4 + 0x30);
+            *(s32 *) ((u8 *) param_1 + (u32) r10 * 4 + 0x30) = 4;
+            prev                                      = (s16) * (s32 *) ((u8 *) param_1 + (u32) r10 * 4 + 0x30);
         }
         r10 = r10 + 1;
     } while (r10 < param_2);

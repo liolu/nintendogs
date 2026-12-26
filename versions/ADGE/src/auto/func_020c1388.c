@@ -1,9 +1,26 @@
 /* compiler: 1.2/base */
 /* func_020d7820 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u8 unk_08[0x34];
+    void *unk_3c;
+    u32 unk_40;
+    u32 unk_44;
+    u8 unk_48[0xc2];
+    u16 unk_10a;
+    u32 unk_10c;
+    u32 unk_110;
+    u8 unk_114[0x4];
+    s32 unk_118;
+    s32 unk_11c;
+    u32 unk_120;
+} Obj;
 
 extern u8 *data_02156ec0;
-extern u8 data_02140b9c[];
 
 s32 func_020bef20(void);
 void func_0206f850(u32 a, u32 b, void *c);
@@ -44,23 +61,23 @@ LAB_sw:
                 return;
             }
             func_0206f850(0x200, 0x200, func_020c1028);
-            *(u16 *) (data_02156ec0 + 0x10a) = 2;
+            ((Obj *) data_02156ec0)->unk_10a = 2;
             i                                = 0;
-            *(u32 *) (data_02156ec0 + 0x10c) = i;
-            *(u32 *) (data_02156ec0 + 0x110) = i;
+            ((Obj *) data_02156ec0)->unk_10c = i;
+            ((Obj *) data_02156ec0)->unk_110 = i;
             z                                = i;
             do {
                 ((u32 *) (data_02156ec0 + 0x40))[i] = z;
                 i                                   = i + 1;
             } while (i < 16);
-            *(u32 *) (data_02156ec0 + 0x44) = *(u32 *) (data_02156ec0 + 0x120);
-            func_0206fe14(data_02156ec0 + 8, 0x438, data_02140b9c, *(s32 *) (data_02156ec0 + 0x118),
-                          *(s32 *) (data_02156ec0 + 0x11c), 0);
+            ((Obj *) data_02156ec0)->unk_44 = ((Obj *) data_02156ec0)->unk_120;
+            func_0206fe14(data_02156ec0 + 8, 0x438, data_02140b9c, ((Obj *) data_02156ec0)->unk_118,
+                          ((Obj *) data_02156ec0)->unk_11c, 0);
             if (*(u16 *) (param_1 + 4) != 7) {
                 return;
             }
-            uVar5 = (u16) func_0206f68c(*(void **) (data_02156ec0 + 0x3c), 0x200);
-            func_020bedd8(*(u32 *) (data_02156ec0 + 0x3c), (u32) uVar5);
+            uVar5 = (u16) func_0206f68c(((Obj *) data_02156ec0)->unk_3c, 0x200);
+            func_020bedd8((u32) ((Obj *) data_02156ec0)->unk_3c, (u32) uVar5);
             return;
         case 9:
         case 10:
@@ -68,18 +85,18 @@ LAB_sw:
             goto LAB_end;
         case 12:
             func_0206f788(func_020c1028);
-            *(u16 *) (data_02156ec0 + 0x10a) = 1;
+            ((Obj *) data_02156ec0)->unk_10a = 1;
             i                                = 0;
-            *(u32 *) (data_02156ec0 + 0x10c) = i;
-            *(u32 *) (data_02156ec0 + 0x110) = i;
+            ((Obj *) data_02156ec0)->unk_10c = i;
+            ((Obj *) data_02156ec0)->unk_110 = i;
             z                                = i;
             do {
                 ((u32 *) (data_02156ec0 + 0x40))[i] = z;
                 i                                   = i + 1;
             } while (i < 16);
-            *(u32 *) (data_02156ec0 + 0x40) = *(u32 *) (data_02156ec0 + 0x120);
-            func_0206fe14(data_02156ec0 + 8, 0x438, data_02140b9c, *(s32 *) (data_02156ec0 + 0x118),
-                          *(s32 *) (data_02156ec0 + 0x11c), 0);
+            ((Obj *) data_02156ec0)->unk_40 = ((Obj *) data_02156ec0)->unk_120;
+            func_0206fe14(data_02156ec0 + 8, 0x438, data_02140b9c, ((Obj *) data_02156ec0)->unk_118,
+                          ((Obj *) data_02156ec0)->unk_11c, 0);
             uVar5 = func_020bef14();
             func_02070008((u32) uVar5);
             return;
@@ -93,33 +110,32 @@ LAB_sw:
 LAB_1d4:
     func_0206fc80(0xffff);
     func_0206f6c4();
-    *(u32 *) (data_02156ec0 + 4) = 0;
+    ((Obj *) data_02156ec0)->unk_04 = 0;
 LAB_a10:
     if (*(u16 *) (param_1 + 2) != 10) {
         return;
     }
     if (iVar6 == 2) {
-        uVar5 = (u16) func_0206f68c(*(void **) (data_02156ec0 + 0x3c), 0x200);
-        func_020bedd8(*(u32 *) (data_02156ec0 + 0x3c), (u32) uVar5);
+        uVar5 = (u16) func_0206f68c(((Obj *) data_02156ec0)->unk_3c, 0x200);
+        func_020bedd8((u32) ((Obj *) data_02156ec0)->unk_3c, (u32) uVar5);
         return;
     }
     if (iVar6 != 3) {
         return;
     }
-    uVar7 = (u16) func_0206f5f4(*(void **) (data_02156ec0 + 0x3c), 0x200);
-    func_020bed38(*(u32 *) (data_02156ec0 + 0x3c), uVar7);
+    uVar7 = (u16) func_0206f5f4(((Obj *) data_02156ec0)->unk_3c, 0x200);
+    func_020bed38((u32) ((Obj *) data_02156ec0)->unk_3c, uVar7);
     return;
 LAB_f:
     if (iVar6 == 2) {
-        uVar5 = (u16) func_0206f68c(*(void **) (data_02156ec0 + 0x3c), 0x200);
-        func_020bedd8(*(u32 *) (data_02156ec0 + 0x3c), (u32) uVar5);
+        uVar5 = (u16) func_0206f68c(((Obj *) data_02156ec0)->unk_3c, 0x200);
+        func_020bedd8((u32) ((Obj *) data_02156ec0)->unk_3c, (u32) uVar5);
         return;
     }
     if (iVar6 != 3) {
         return;
     }
-    uVar7 = (u16) func_0206f5f4(*(void **) (data_02156ec0 + 0x3c), 0x200);
-    func_020bed38(*(u32 *) (data_02156ec0 + 0x3c), uVar7);
+    uVar7 = (u16) func_0206f5f4(((Obj *) data_02156ec0)->unk_3c, 0x200);
+    func_020bed38((u32) ((Obj *) data_02156ec0)->unk_3c, uVar7);
 LAB_end:
-    return;
 }

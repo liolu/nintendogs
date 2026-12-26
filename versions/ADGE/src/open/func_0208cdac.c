@@ -1,4 +1,17 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    u8 unk_08[0x24];
+    s32 unk_2c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x34];
+    u16 unk_34;
+    u16 unk_36;
+} Obj;
 extern s32 data_0213cf48[];
 extern u8 data_02154350[];
 extern s32 func_020969e4(void);
@@ -19,11 +32,11 @@ void func_0208cdac(s32 arg0, s32 arg1) {
     base                   = data_02154350;
     mode                   = *(s16 *) ((u8 *) data_0213cf48[arg0] + 2);
     i                      = 0;
-    *(u16 *) (base + 0x36) = 0;
-    *(u16 *) (base + 0x34) = (u16) arg1;
+    ((Obj *) base)->unk_36 = 0;
+    ((Obj *) base)->unk_34 = (u16) arg1;
     if (mode == 0x12) {
         if (func_020969e4() != -0xb) {
-            s32 busy = *(s32 *) (data_02154350 + 4) || *(s32 *) (data_02154350 + 0x2c);
+            s32 busy = ((Unk1 *) data_02154350)->unk_04 || ((Unk1 *) data_02154350)->unk_2c;
 
             if (busy) {
                 goto end;

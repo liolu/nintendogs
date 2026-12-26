@@ -1,13 +1,13 @@
 #include "m2c.h"
 
 typedef struct {
-    u8 pad[0x28];
+    u8 unk_00[0x28];
     s32 max;
 } Elem;
 
 typedef struct {
     s32 count;
-    u8 pad[0x1C];
+    u8 unk_04[0x1C];
 } List;
 
 typedef struct {

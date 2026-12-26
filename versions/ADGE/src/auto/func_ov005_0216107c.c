@@ -1,6 +1,18 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x8];
+    s16 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x44];
+    s32 unk_44;
+    u8 unk_48[0xc];
+    s32 unk_54;
+} Obj;
+
 extern s32 func_01ffdb08(s32);
 extern void func_ov005_02161dec(s32, s32, void *);
 extern void func_0202755c(s32, void *);
@@ -13,7 +25,7 @@ extern u8 *data_ov005_02165fa0;
 
 void func_ov005_0216107c(void *arg0) {
     s32 w[0x18];
-    u8 *r5 = (u8 *) arg0;
+    Obj *r5 = (Obj *) ((u8 *) arg0);
     s32 r4;
     s32 r6;
     s32 x;
@@ -32,10 +44,10 @@ void func_ov005_0216107c(void *arg0) {
     w[5] = w[5] + (s32) ((((s64) x << 11) + 0x800) >> 12);
     x    = func_02028120(r4);
     w[8] = w[8] + (s32) ((((s64) x << 11) + 0x800) >> 12);
-    func_02081b5c(r5, &w[3], &w[6]);
+    func_02081b5c((u8 *) r5, &w[3], &w[6]);
     r6                   = func_02028120(r4);
     r4                   = func_02028108(r4);
     r4                   = data_ov005_02165ce8[r4];
-    *(s32 *) (r5 + 0x44) = (s32) (((s64) r4 * (s64) r6 + 0x800) >> 12);
-    *(s32 *) (r5 + 0x54) = *(s16 *) (data_ov005_02165fa0 + 8);
+    r5->unk_44 = (s32) (((s64) r4 * (s64) r6 + 0x800) >> 12);
+    r5->unk_54 = ((Unk1 *) data_ov005_02165fa0)->unk_08;
 }

@@ -2,6 +2,18 @@
 /* func_02048680 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+    u8 unk_fe[0x386];
+    u32 unk_484;
+} Obj;
+
 extern s32 func_02036258(u8 *p);
 extern void func_020358c8(u8 *p);
 extern s32 func_02028714(u8 *p, u32 a, u32 b);
@@ -10,9 +22,9 @@ extern s32 func_020354a8(u8 *p, u32 b);
 extern void func_0203e5e8(u8 *p, u32 a);
 extern void func_02050044(u8 *p, s32 a, u32 b);
 
-static inline void SwapByte(u32 v, vu8 *p)
+static inline void SwapByte(u32 v, u8 *p)
 {
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 void func_02048360(u8 *param_1, u32 param_2, s32 param_3)
@@ -26,11 +38,11 @@ void func_02048360(u8 *param_1, u32 param_2, s32 param_3)
     s32 bb;
 
     iVar3 = func_02036258(param_1);
-    x0 = *(u16 *)(param_1 + 0xfc);
+    x0 = ((Obj *) param_1)->unk_fc;
     if (param_1 == 0) {
         goto Ldef;
     }
-    cVar1 = (s8)*(u32 *)(param_1 + 0x484);
+    cVar1 = (s8)((Obj *) param_1)->unk_484;
     if (cVar1 == 0) {
         goto Lz;
     }
@@ -51,7 +63,7 @@ Lz:
 Ldef:
     uVar5 = 1;
 Ljoin:
-    SwapByte(uVar5, (vu8 *)(param_1 + 0x97));
+    SwapByte(uVar5, (u8 *)(param_1 + 0x97));
     func_020358c8(param_1);
     iVar4 = func_02028714(param_1, 15, 0);
     if (iVar4 == 0) {
@@ -93,7 +105,7 @@ Lnon:
     if (iVar3 == 0) {
         goto Ls2;
     }
-    x = *(s16 *)(iVar3 + 0xea);
+    x = ((Unk1 *) iVar3)->unk_ea;
     if (x < 0x295) {
         goto zb;
     }
@@ -140,5 +152,4 @@ Lcall:
     }
     return;
 Lend:
-    return;
 }

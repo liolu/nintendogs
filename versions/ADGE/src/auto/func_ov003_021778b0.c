@@ -2,13 +2,20 @@
 /* func_ov003_02179810 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+    u8 unk_fe[0x58];
+    s16 unk_156;
+} Obj;
+
 static inline u32 FXM(s32 a, s32 b)
 {
     s64 r = (s64)a * (s64)b + 0x800;
     return (u32)(r >> 12);
 }
 
-static inline void SwapB(u32 v, vu8 *p)
+static inline void SwapB(u32 v, u8 *p)
 {
     *(u8 *)(p) = (u8)(v);
 }
@@ -49,14 +56,14 @@ void func_ov003_021778b0(u8 *param_1)
             goto LAB;
         }
     }
-    if (*(s16 *)(param_1 + 0x156) == 0x15) {
+    if (((Obj *) param_1)->unk_156 == 0x15) {
         if (func_02035264(param_1, 2) != 0) {
             func_0203e5ac(param_1, 2, 0x12);
         }
     }
 LAB:
     iVar3 = 0;
-    if (*(u16 *)(param_1 + 0xfc) > 40) {
+    if (((Obj *) param_1)->unk_fc > 40) {
         uVar7 = *(u32 *)data_0214da84 * 0x10dcd + 1;
         *(u32 *)data_0214da84 = uVar7;
         if ((u16)(((u32)iVar5 * (u16)uVar7) >> 16) == 0) {
@@ -64,9 +71,9 @@ LAB:
         }
     }
     func_ov003_02177c58(param_1, 0, 0x1f8, 1, 0, 1, iVar6, iVar3, 0x30, 0, 3, 0);
-    if (*(s16 *)(param_1 + 0x156) == 21) {
-        SwapB(1, (vu8 *)(param_1 + 185));
+    if (((Obj *) param_1)->unk_156 == 21) {
+        SwapB(1, (u8 *)(param_1 + 185));
     } else {
-        SwapB(0, (vu8 *)(param_1 + 185));
+        SwapB(0, (u8 *)(param_1 + 185));
     }
 }

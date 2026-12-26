@@ -1,24 +1,33 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" */
 /* func_020f2ff0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u32 data_0214afec[];
-extern u32 data_0214b000[];
-extern u32 data_0214b014[];
-extern u32 data_0214b030[];
-extern u32 data_0214b044[];
-extern u8 data_02131798[];
-extern u8 data_0213179c[];
+typedef struct {
+    u8 unk_00[0x68];
+    s8 unk_68;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x90];
+    u8 unk_90;
+    u8 unk_91;
+    s8 unk_92;
+    u8 unk_93;
+    s8 unk_94;
+    s8 unk_95;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x28];
+    u8 unk_28;
+    u8 unk_29;
+    u8 unk_2a;
+} Obj;
+
 extern u8 data_021317b8[];
-extern u8 data_021317a0[];
 extern u32 data_02159e30;
 extern u32 data_02159e70;
-extern u8 data_0214b060[];
-extern u8 data_0214b07c[];
-extern u8 data_0214b098[];
-extern u8 data_021317c4[];
-extern u8 data_021317a4[];
-extern u8 data_0214b0b4[];
 
 typedef struct { u32 w[4]; } T4;
 typedef struct { u32 w[21]; } T17;
@@ -52,8 +61,6 @@ void func_02104cc0(u32 *param_1, u32 param_2, u32 param_3, u32 param_4)
     u32 iVar7, iVar3;
     u8 *pbVar13;
     u8 *pbVar14;
-    u32 *puVar15;
-    u32 *puVar16;
     u32 uVar9;
     s32 i;
     s32 k;
@@ -65,7 +72,7 @@ void func_02104cc0(u32 *param_1, u32 param_2, u32 param_3, u32 param_4)
     u8 *base;
     u8 *tbl;
     u8 *cnt;
-    u8 *row;
+    Unk2 *row;
 
     param_1[2] = 0;
     param_1[0] = 0;
@@ -78,9 +85,9 @@ void func_02104cc0(u32 *param_1, u32 param_2, u32 param_3, u32 param_4)
     param_1[8] = 0;
     param_1[9] = 0x1b000;
     m2 = 0xfffffffe;
-    *(u8 *)((u8 *)param_1 + 40) = m2;
+    ((Obj *) param_1)->unk_28 = m2;
     m1 = 0xffffffff;
-    *(u8 *)((u8 *)param_1 + 42) = m1;
+    ((Obj *) param_1)->unk_2a = m1;
     param_1[0x725] = 0xfffffffe;
     func_020e7f9c(0x12, param_1 + 0x400, 0xfffffffe, param_4);
     iVar3 = func_020e7ec4(0x12, (u32)data_0214afec);
@@ -131,16 +138,16 @@ void func_02104cc0(u32 *param_1, u32 param_2, u32 param_3, u32 param_4)
     do {
         switch (k) {
         case 0:
-            *(u8 *)(base + k + 104) = (u8)(*(s8 *)(base + 0x95));
+            *(u8 *)(base + k + 104) = (u8)(((Unk1 *) base)->unk_95);
             break;
         case 3:
-            *(u8 *)(base + k + 104) = (u8)(*(s8 *)(base + 0x94));
+            *(u8 *)(base + k + 104) = (u8)(((Unk1 *) base)->unk_94);
             break;
         case 1:
-            *(u8 *)(base + k + 104) = (u8)((u32)(*(u8 *)(base + 0x90) - 1));
+            *(u8 *)(base + k + 104) = (u8)((u32)(((Unk1 *) base)->unk_90 - 1));
             break;
         case 2:
-            *(u8 *)(base + k + 104) = (u8)(*(s8 *)(base + 0x92));
+            *(u8 *)(base + k + 104) = (u8)(((Unk1 *) base)->unk_92);
             break;
         }
         k = k + 1;
@@ -154,9 +161,9 @@ void func_02104cc0(u32 *param_1, u32 param_2, u32 param_3, u32 param_4)
     do {
         iv = 0;
         if ((s32)*cnt > 0) {
-            row = base + outer;
+            row = (Unk2 *) (base + outer);
             do {
-                if (iv == *(s8 *)(row + 104)) {
+                if (iv == row->unk_68) {
                     func_020eb9fc(2, (u16)*(s8 *)(tbl + iv), 1);
                 } else {
                     func_020eb9fc(2, (u16)*(s8 *)(tbl + iv), 0);

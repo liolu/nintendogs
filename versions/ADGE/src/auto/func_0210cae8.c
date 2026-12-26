@@ -1,9 +1,20 @@
 /* compiler: 1.2/base */
 /* func_020fae9c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u8 unk_02;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
 
 typedef struct Obj {
-    u8 pad0[12];
+    u8 unk_00[12];
     s16 kind;
     u8 pad1[0x8c - 14];
     s32 slot[4];
@@ -11,12 +22,6 @@ typedef struct Obj {
     s32 link;
 } Obj;
 
-extern u8 data_021319e4[];
-extern u8 data_021319e8[];
-extern u8 data_021319ec[];
-extern u8 data_021319f0[];
-extern u8 data_021319f4[];
-extern u8 data_021319f8[];
 extern u8 *data_02159e30;
 
 extern s32 func_020e7e94(void);
@@ -84,9 +89,9 @@ void func_0210cae8(Obj *param_1) {
         func_020daae8(0, *pbVar8);
         func_020daae8(0, *local_140);
         if (*puVar4 == 0xffff) {
-            puVar4 = func_020cbbe8(*(s32 *) ((u8 *) data_02159e30 + 4), 0x586, 0);
+            puVar4 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_04, 0x586, 0);
             func_020da98c(0, param_1->link, *pbVar8, *local_13c, puVar4);
-            puVar4 = func_020cbbe8(*(s32 *) ((u8 *) data_02159e30 + 4), 0x587, 0);
+            puVar4 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_04, 0x587, 0);
             func_020da98c(0, param_1->link, *local_140, *local_138, puVar4);
             param_1->slot[local_148] = 0;
         } else {
@@ -94,16 +99,16 @@ void func_0210cae8(Obj *param_1) {
             func_020da98c(k, param_1->link, *pbVar8, *local_13c, puVar4 + 2);
             param_1->slot[local_148] = 1;
             piVar5                   = (s32 *) func_020e7e94();
-            func_020c6a7c(piVar5, puVar4[0], ((u8 *) puVar4)[2], info);
+            func_020c6a7c(piVar5, puVar4[0], ((Unk2 *) puVar4)->unk_02, info);
             func_020e83d0(2, *local_134, local_148 + 9, info[0], info[1], info[2], 0, 0);
             switch (param_1->kind) {
                 case 0:
                     if ((s16) puVar4[11] < 1) {
-                        psVar6 = func_020cbbe8(*(s32 *) ((u8 *) data_02159e30 + 4), 0x588, 0);
+                        psVar6 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_04, 0x588, 0);
                     } else if ((s16) puVar4[11] == 1) {
-                        psVar6 = func_020cbbe8(*(s32 *) ((u8 *) data_02159e30 + 4), 0x588, 1);
+                        psVar6 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_04, 0x588, 1);
                     } else {
-                        psVar6 = func_020cbbe8(*(s32 *) ((u8 *) data_02159e30 + 4), 0x588, 2);
+                        psVar6 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_04, 0x588, 2);
                     }
                     sVar2 = *psVar6;
                     iVar3 = local_100;
@@ -135,7 +140,7 @@ void func_0210cae8(Obj *param_1) {
                     }
                     break;
                 case 1:
-                    psVar6 = func_020cbbe8(*(s32 *) ((u8 *) data_02159e30 + 4), 0x589, 0);
+                    psVar6 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_04, 0x589, 0);
                     sVar2  = *psVar6;
                     iVar3  = local_f4;
                     while (sVar2 != 0) {
@@ -207,11 +212,11 @@ void func_0210cae8(Obj *param_1) {
                     break;
                 case 2:
                     if ((s16) puVar4[11] < 100) {
-                        psVar6 = func_020cbbe8(*(s32 *) ((u8 *) data_02159e30 + 4), 0x58a, 0);
+                        psVar6 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_04, 0x58a, 0);
                     } else if ((s16) puVar4[11] == 100) {
-                        psVar6 = func_020cbbe8(*(s32 *) ((u8 *) data_02159e30 + 4), 0x58a, 1);
+                        psVar6 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_04, 0x58a, 1);
                     } else {
-                        psVar6 = func_020cbbe8(*(s32 *) ((u8 *) data_02159e30 + 4), 0x58a, 2);
+                        psVar6 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_04, 0x58a, 2);
                     }
                     sVar2 = *psVar6;
                     iVar3 = local_e8;

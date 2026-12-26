@@ -1,5 +1,17 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    u8 unk_08[0x6];
+    s8 unk_0e;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x141c];
+    s32 unk_141c;
+} Obj;
+
 extern void *data_02159e38;
 
 s32 func_020ce510(s32 *arg0, u8 *arg1) {
@@ -8,12 +20,12 @@ s32 func_020ce510(s32 *arg0, u8 *arg1) {
     s32 found;
     s32 match;
     s16 j;
-    u8 *p = (u8 *) M2C_FIELD(data_02159e38, s32 *, 0x141C) + 0x568;
+    u8 *p = (u8 *) ((Obj *) data_02159e38)->unk_141c + 0x568;
 
     do {
         found = 0;
-        if (*(s8 *) (p + 0xE) != 0) {
-            if (!(arg0[0] == *(s32 *) p && arg0[1] == *(s32 *) (p + 4))) {
+        if (((Unk1 *) p)->unk_0e != 0) {
+            if (!(arg0[0] == *(s32 *) p && arg0[1] == ((Unk1 *) p)->unk_04)) {
                 match = 1;
                 j     = 0;
                 {

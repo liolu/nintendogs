@@ -19,7 +19,6 @@ BOOL func_0200aa64(VecFx32 *pos, VecFx32 *prev, fx32 r, VecFx32 *out, VecFx32 *c
     fx32 hw;
     fx32 hd;
     fx32 x7;
-    fx32 t;
     fx32 u;
     fx32 x8;
     fx32 z9;

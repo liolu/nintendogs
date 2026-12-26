@@ -1,7 +1,12 @@
 /* compiler: 1.2/base */
 #include "ctx.h"
+#include "globals.h"
 
-extern u8 data_0214c974[];
+typedef struct {
+    u8 unk_00[0x1c];
+    s16 unk_1c;
+} Obj;
+
 extern u8 *data_0215a04c;
 extern s32 func_01ffdb08(s32);
 extern s32 func_0202816c(s32);
@@ -35,7 +40,7 @@ caseA:
     if (p2c != 1) {
         goto ret;
     }
-    iVar6  = func_01ffdb08(*(s16 *) (data_0215a04c + 0x1c));
+    iVar6  = func_01ffdb08(((Obj *) data_0215a04c)->unk_1c);
     iVar6  = func_0202816c(iVar6);
     piVar3 = func_020cf098(iVar6);
     piVar3 = (s32 *) ((u8 *) piVar3 + 0xc);
@@ -62,7 +67,7 @@ loopB:
     goto bdef;
 elseB:
     if (*(u16 *) data_0215a04c == 0xb) {
-        iVar6 = *(s16 *) (data_0215a04c + 0x1c);
+        iVar6 = ((Obj *) data_0215a04c)->unk_1c;
     }
 bdef:
     iVar6  = func_01ffdb08(iVar6);

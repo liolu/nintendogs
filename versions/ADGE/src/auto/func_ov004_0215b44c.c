@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_ov004_0215d3ac from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     u32 f0;
@@ -11,14 +12,14 @@ typedef struct {
     s32 fc;
 } Blk;
 typedef struct {
-    u8 pad0[2];
+    u8 unk_00[2];
     s16 s2;
     s16 s4;
     u8 pad1[0x2305 - 6];
     u8 b2305;
 } YT;
 typedef struct {
-    u8 pad0[0xc];
+    u8 unk_00[0xc];
     s32 f0c;
     u8 pad1[0x33b0 - 0x10];
     u8 a[2][2][2];
@@ -30,12 +31,11 @@ typedef struct {
 } GT;
 
 typedef struct {
-    u8 pad[0x10];
+    u8 unk_00[0x10];
     u16 *x10;
 } G24;
 
-extern GT *volatile data_ov004_0216e3c0;
-extern s8 data_ov004_0216de0c[][2][2];
+extern GT *data_ov004_0216e3c0;
 extern Blk data_ov004_0216df8c;
 extern G24 *data_0215a044;
 extern void func_020e4bec(u32 a, u32 b, u16 *c, Blk *d, s32 e, s32 f);

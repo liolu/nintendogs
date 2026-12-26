@@ -2,7 +2,7 @@
 /* func_02057f38 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0205/func_02057f38.c (license: MIT), reused
  * by tools/donor_match.py */
 struct S57f38 {
-    char pad84[0x84];
+    char unk_00[0x84];
     unsigned char *base;
     int pad88[1];
     int idx;

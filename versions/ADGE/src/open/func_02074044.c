@@ -37,9 +37,9 @@ typedef struct {
     u8 flag;
 } UnkHeader;
 typedef struct {
-    u32 dummy_0x0[5];
+    u32 unk_00[5];
     u32 prmTexPltt;
-    u32 dummy_0x18[2];
+    u32 unk_18[2];
     u16 origW;
     u16 origH;
     fx32 magW;

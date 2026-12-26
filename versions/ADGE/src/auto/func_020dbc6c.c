@@ -3,6 +3,16 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x12];
+    u16 unk_12;
+    u8 unk_14[0x2];
+    u8 unk_16;
+    u8 unk_17;
+    u16 unk_18;
+    u16 unk_1a;
+} Obj;
+
+typedef struct {
     u16 a;
 } S2;
 
@@ -47,7 +57,7 @@ void func_020dbc6c(s32 *param_1, s32 *param_2, u16 param_3, u16 param_4, s32 par
     h    = func_02085ecc((s32) param_1, (s16 *) param_7, param_6);
     x    = func_020866b4(*(S2 *) &param_3, w);
     y    = func_0208666c(*(S2 *) &param_4, h);
-    yoff = ((*(u8 *) ((u8 *) param_1 + 0x16) - param_9) + 1) / 2;
+    yoff = ((((Obj *) param_1)->unk_16 - param_9) + 1) / 2;
     x0   = x;
     c    = *param_7;
     if (0 == c) {
@@ -56,12 +66,12 @@ void func_020dbc6c(s32 *param_1, s32 *param_2, u16 param_3, u16 param_4, s32 par
     adv = param_9 + param_5;
     do {
         if (c == 10) {
-            y = y + ((u32) * (u8 *) ((u8 *) param_1 + 0x17) + param_6);
+            y = y + ((u32) ((Obj *) param_1)->unk_17 + param_6);
             x = x0;
         } else if (c != 0xd) {
             base = 0;
             i    = 0;
-            if ((s32) * (u16 *) ((u8 *) param_1 + 0x1a) > 0) {
+            if ((s32) ((Obj *) param_1)->unk_1a > 0) {
                 ranges = param_1[2];
                 do {
                     first = *(u16 *) (ranges + (u32) 4 * i);
@@ -72,12 +82,12 @@ void func_020dbc6c(s32 *param_1, s32 *param_2, u16 param_3, u16 param_4, s32 par
                     off  = (u32) i * 4;
                     base = base + (((*(u16 *) (off + ranges + 2) - *(u16 *) (ranges + off))) + 1);
                     i    = i + 1;
-                } while (i < *(u16 *) ((u8 *) param_1 + 0x1a));
+                } while (i < ((Obj *) param_1)->unk_1a);
             }
             base  = (u16) base;
-            glyph = *(u16 *) ((u8 *) param_1 + 0x12);
+            glyph = ((Obj *) param_1)->unk_12;
             map   = param_1[1];
-            hi    = *(u16 *) ((u8 *) param_1 + 0x18) - 1;
+            hi    = ((Obj *) param_1)->unk_18 - 1;
             lo    = 0;
             if (hi >= 0) {
                 do {

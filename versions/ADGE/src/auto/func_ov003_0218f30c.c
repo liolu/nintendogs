@@ -3,6 +3,31 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x12e];
+    u16 unk_12e;
+    u8 unk_130[0x12c];
+    s32 unk_25c;
+    s32 unk_260;
+    s32 unk_264;
+    s32 unk_268;
+    u8 unk_26c[0x220];
+    s32 unk_48c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4c];
+    s32 unk_4c;
+    s32 unk_50;
+    s32 unk_54;
+    s32 unk_58;
+    s32 unk_5c;
+    s32 unk_60;
+    s32 unk_64;
+    s32 unk_68;
+    s32 unk_6c;
+} Obj;
+
+typedef struct {
     s32 a, b, c;
 } V3;
 
@@ -30,7 +55,7 @@ extern void func_02027e54(u8 *p, s32 a, s32 b);
 extern void func_0203e5e8(u8 *p, s32 a);
 extern s32 func_0203535c(u8 *p);
 
-void func_ov003_0218f30c(u8 *param_1, s32 param_2) {
+void func_ov003_0218f30c(Unk1 *param_1, s32 param_2) {
     s32 aiStack_a0[3];
     s32 res[9];
     s32 src[9];
@@ -45,19 +70,19 @@ void func_ov003_0218f30c(u8 *param_1, s32 param_2) {
 
     bVar1 = 0;
     bVar9 = 0;
-    func_0202f694(param_1);
-    *(V3 *) (param_1 + 0x3b4) = *(V3 *) (data_0215a064 + 0x9c);
-    func_0206823c((s32 *) (param_1 + 0x3b4), (s32 *) (param_1 + 0x2c4), aiStack_a0);
+    func_0202f694((u8 *) param_1);
+    *(V3 *) ((u8 *) param_1 + 0x3b4) = *(V3 *) (data_0215a064 + 0x9c);
+    func_0206823c((s32 *) ((u8 *) param_1 + 0x3b4), (s32 *) ((u8 *) param_1 + 0x2c4), aiStack_a0);
 
-    src[0] = *(s32 *) (data_02150e58 + 0x4c);
-    src[1] = *(s32 *) (data_02150e58 + 0x58);
-    src[2] = *(s32 *) (data_02150e58 + 0x64);
-    src[3] = *(s32 *) (data_02150e58 + 0x50);
-    src[4] = *(s32 *) (data_02150e58 + 0x5c);
-    src[5] = *(s32 *) (data_02150e58 + 0x68);
-    src[6] = *(s32 *) (data_02150e58 + 0x54);
-    src[7] = *(s32 *) (data_02150e58 + 0x60);
-    src[8] = *(s32 *) (data_02150e58 + 0x6c);
+    src[0] = ((Obj *) data_02150e58)->unk_4c;
+    src[1] = ((Obj *) data_02150e58)->unk_58;
+    src[2] = ((Obj *) data_02150e58)->unk_64;
+    src[3] = ((Obj *) data_02150e58)->unk_50;
+    src[4] = ((Obj *) data_02150e58)->unk_5c;
+    src[5] = ((Obj *) data_02150e58)->unk_68;
+    src[6] = ((Obj *) data_02150e58)->unk_54;
+    src[7] = ((Obj *) data_02150e58)->unk_60;
+    src[8] = ((Obj *) data_02150e58)->unk_6c;
 
     uVar6  = func_020681f8(&src[0], aiStack_a0);
     res[0] = ((s32) (((s64) (src[0]) * (uVar6) + 0x800) >> 12));
@@ -72,33 +97,33 @@ void func_ov003_0218f30c(u8 *param_1, s32 param_2) {
     res[7] = ((s32) (((s64) (src[7]) * (uVar6) + 0x800) >> 12));
     res[8] = ((s32) (((s64) (src[8]) * (uVar6) + 0x800) >> 12));
 
-    func_01ff832c(0x2008, &res[0], (s32 *) (param_1 + 0x2c4), (s32 *) (param_1 + 0x3b4));
-    func_01ff832c(0x300c, &res[3], (s32 *) (param_1 + 0x3b4), (s32 *) (param_1 + 0x3b4));
-    func_02068270(&res[6], (s32 *) (param_1 + 0x3b4), (s32 *) (param_1 + 0x3b4));
+    func_01ff832c(0x2008, &res[0], (s32 *) ((u8 *) param_1 + 0x2c4), (s32 *) ((u8 *) param_1 + 0x3b4));
+    func_01ff832c(0x300c, &res[3], (s32 *) ((u8 *) param_1 + 0x3b4), (s32 *) ((u8 *) param_1 + 0x3b4));
+    func_02068270(&res[6], (s32 *) ((u8 *) param_1 + 0x3b4), (s32 *) ((u8 *) param_1 + 0x3b4));
 
     if (param_2 != 0) {
-        if (func_0203547c(param_1, 7) != 0) {
-            uVar6                      = func_02028114(param_1);
-            *(s32 *) (param_1 + 0x25c) = (s32) ((((s64) (s32) uVar6 * -15) + 0x800) >> 12);
-            *(s32 *) (param_1 + 0x264) = *(s32 *) (param_1 + 0x25c) * -9;
+        if (func_0203547c((u8 *) param_1, 7) != 0) {
+            uVar6                      = func_02028114((u8 *) param_1);
+            param_1->unk_25c = (s32) ((((s64) (s32) uVar6 * -15) + 0x800) >> 12);
+            param_1->unk_264 = param_1->unk_25c * -9;
         }
-        if (func_02035450(param_1, 7) != 0 && func_02035424(param_1, 25) != 0) {
-            s4c[0] = *(s32 *) (data_02150e58 + 0x4c);
-            s4c[1] = *(s32 *) (data_02150e58 + 0x58);
-            s4c[2] = *(s32 *) (data_02150e58 + 0x64);
-            func_0206823c((s32 *) (param_1 + 0x3b4), (s32 *) (param_1 + 0x2e8), v40);
+        if (func_02035450((u8 *) param_1, 7) != 0 && func_02035424((u8 *) param_1, 25) != 0) {
+            s4c[0] = ((Obj *) data_02150e58)->unk_4c;
+            s4c[1] = ((Obj *) data_02150e58)->unk_58;
+            s4c[2] = ((Obj *) data_02150e58)->unk_64;
+            func_0206823c((s32 *) ((u8 *) param_1 + 0x3b4), (s32 *) ((u8 *) param_1 + 0x2e8), v40);
             uVar6                      = func_020681f8(s4c, v40);
             v40[0]                     = ((s32) (((s64) (s4c[0]) * (uVar6) + 0x800) >> 12));
             v40[1]                     = ((s32) (((s64) (s4c[1]) * (uVar6) + 0x800) >> 12));
             v40[2]                     = ((s32) (((s64) (s4c[2]) * (uVar6) + 0x800) >> 12));
-            *(s32 *) (param_1 + 0x260) = v40[0] >> 5;
-            *(s32 *) (param_1 + 0x268) = v40[2] >> 5;
+            param_1->unk_260 = v40[0] >> 5;
+            param_1->unk_268 = v40[2] >> 5;
         }
     } else {
-        l34[0] = *(s32 *) (data_02150e58 + 0x4c);
-        l34[1] = *(s32 *) (data_02150e58 + 0x58);
-        l34[2] = *(s32 *) (data_02150e58 + 0x64);
-        func_0206823c((s32 *) (param_1 + 0x3b4), (s32 *) (param_1 + 0x2a0), a28);
+        l34[0] = ((Obj *) data_02150e58)->unk_4c;
+        l34[1] = ((Obj *) data_02150e58)->unk_58;
+        l34[2] = ((Obj *) data_02150e58)->unk_64;
+        func_0206823c((s32 *) ((u8 *) param_1 + 0x3b4), (s32 *) ((u8 *) param_1 + 0x2a0), a28);
         uVar6 = func_020681f8(l34, a28);
         if (uVar6 > 0x2000) {
             bVar1 = 1;
@@ -117,44 +142,44 @@ void func_ov003_0218f30c(u8 *param_1, s32 param_2) {
         goto c1;
     }
     if (uVar6 == 2) {
-        *(u16 *) (param_1 + 0x12e) = 0xfc00;
+        param_1->unk_12e = 0xfc00;
     }
     goto join;
 c0:
-    *(u16 *) (param_1 + 0x12e) = 0;
+    param_1->unk_12e = 0;
     goto join;
 c1:
-    *(u16 *) (param_1 + 0x12e) = 0x400;
+    param_1->unk_12e = 0x400;
 join:
-    func_0208a418(param_1 + 0x95c, 39);
-    *(s32 *) (param_1 + 0x48c) = *(s32 *) (param_1 + 0x48c) - 1;
-    if (func_ov003_02195e78(param_1) != 0) {
+    func_0208a418((u8 *) param_1 + 0x95c, 39);
+    param_1->unk_48c = param_1->unk_48c - 1;
+    if (func_ov003_02195e78((u8 *) param_1) != 0) {
         return;
     }
     if (func_020a5d1c() == 0) {
-        func_02029248(param_1);
-        func_02033dd4(param_1);
-        func_0202fa5c(param_1);
-        func_02035fd8(param_1);
+        func_02029248((u8 *) param_1);
+        func_02033dd4((u8 *) param_1);
+        func_0202fa5c((u8 *) param_1);
+        func_02035fd8((u8 *) param_1);
         return;
     }
-    if (*(s32 *) (param_1 + 0x48c) <= 0) {
-        func_02027e54(param_1, 5, 25);
-        func_0203e5e8(param_1, 0x415);
+    if (param_1->unk_48c <= 0) {
+        func_02027e54((u8 *) param_1, 5, 25);
+        func_0203e5e8((u8 *) param_1, 0x415);
         return;
     }
     if (bVar1) {
-        func_0203e5e8(param_1, 0x417);
+        func_0203e5e8((u8 *) param_1, 0x417);
         return;
     }
     if (bVar9) {
-        func_0203e5e8(param_1, 0x418);
+        func_0203e5e8((u8 *) param_1, 0x418);
         return;
     }
     if (param_2 == 0) {
         return;
     }
-    if (func_0203535c(param_1) != 0) {
-        func_0203e5e8(param_1, 0x416);
+    if (func_0203535c((u8 *) param_1) != 0) {
+        func_0203e5e8((u8 *) param_1, 0x416);
     }
 }

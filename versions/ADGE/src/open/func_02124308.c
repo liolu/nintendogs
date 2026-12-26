@@ -6,6 +6,11 @@ typedef struct {
 } Msg;
 
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x11c];
+    s16 unk_11c;
+} Obj;
 extern void *data_0215a064;
 M2C_UNK func_01ffdb08();
 M2C_UNK func_0202816c();
@@ -15,7 +20,7 @@ void func_02124308(void) {
     u8 *p;
     s16 buf[2];
 
-    p      = (u8 *) func_0202816c(func_01ffdb08(M2C_FIELD(data_0215a064, s16 *, 0x11C)));
+    p      = (u8 *) func_0202816c(func_01ffdb08(((Obj *) data_0215a064)->unk_11c));
     buf[0] = 0;
     buf[1] = 0x64;
     func_020cf19c(buf, 1);

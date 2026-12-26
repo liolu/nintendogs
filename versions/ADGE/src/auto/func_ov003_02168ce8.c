@@ -20,7 +20,7 @@ void func_ov003_02168ce8(int param_1)
     q[41] = v;
     p = base + 0x97;
     four = 4;
-    *(u8 *)(p) = (u8)(four);
+    *(u8 *) p = (u8) four;
     func_020264e4(param_1);
     func_02025594(param_1);
     func_0202d804(param_1, 1);

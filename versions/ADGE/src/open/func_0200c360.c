@@ -7,7 +7,7 @@ void func_020ca4b0(void *, void *);
 void func_0200c0f4(void *);
 
 typedef struct {
-    u8 pad[0x1C];
+    u8 unk_00[0x1C];
     s16 mode;
     s32 x;
     s32 y;
@@ -23,7 +23,7 @@ S *func_0200c360(s32 arg0) {
     s32 r;
     s16 a;
 
-#define FX_Mul(x, y) ((s32) (((s64) (x) * (y) + 0x800) >> 12))
+#define FX_Mul(x, y) ((s32) (((s64) x * (y) + 0x800) >> 12))
 
     p = (S *) func_020038a8(arg0, 0x38);
     func_020ca530(p, 0xFF);

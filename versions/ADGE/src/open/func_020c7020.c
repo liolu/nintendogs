@@ -4,9 +4,6 @@ extern s32 func_02087fcc(FS_File *file, const char *path);
 extern void func_02087e70(FS_File *file, s32 dest, u32 size);
 extern s32 func_02087f84(FS_File *file);
 extern s32 func_020038a8(s32 *arg0, u32 size);
-extern void *func_02078714(void *arg0, u32 arg1);
-extern char data_02140e9c[];
-extern char data_02140eb0[];
 s32 func_020c7020(s32 *arg0, const char *arg1) {
     FS_File file;
     s32 result;

@@ -2,10 +2,16 @@
 /* func_ov003_0218381c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x11c];
+    u16 unk_11c;
+    u16 unk_11e;
+} Obj;
+
 
 extern u32 data_0214da80;
 
-static inline u8 SwapByte(u32 v, vu8 *p) { u8 old; *(u8 *)(p) = (u8)(v); return old; }
+static inline u8 SwapByte(u32 v, u8 *p) { u8 old; *(u8 *) p = (u8) v; return old; }
 
 extern s32 func_02024d30(u32, s32, s32, s32);
 extern s32 func_02028120(u32);
@@ -25,7 +31,6 @@ void func_ov003_021818bc(u32 param_1, u32 param_2, u32 param_3, s32 param_4, s16
 {
     s32 iVar2;
     s32 iVar3;
-    s32 uVar4;
 
     iVar2 = func_02024d30(param_1, param_4, (s32)param_5, param_6);
     if (iVar2 == 0) {
@@ -33,31 +38,31 @@ void func_ov003_021818bc(u32 param_1, u32 param_2, u32 param_3, s32 param_4, s16
     }
     iVar2 = func_02028120(param_1);
     iVar3 = func_02028120(param_1);
-    iVar2 = func_02114564(data_0214da80, (s32 *)(param_1 + 0x378), ((s32)(((s64)(((s32)(((s64)(iVar3) * (iVar2) + 0x800) >> 12))) * (0x1004) + 0x800) >> 12)));
+    iVar2 = func_02114564(data_0214da80, (s32 *)(param_1 + 0x378), ((s32)(((s64)(((s32)(((s64) iVar3 * (iVar2) + 0x800) >> 12))) * (0x1004) + 0x800) >> 12)));
     if (iVar2 == 0) {
         iVar2 = func_02028120(param_1);
         iVar3 = func_02028120(param_1);
-        iVar2 = func_02114564(data_0214da80, (s32 *)(param_1 + 900), ((s32)(((s64)(((s32)(((s64)(iVar3) * (iVar2) + 0x800) >> 12))) * (0x14d2) + 0x800) >> 12)));
+        iVar2 = func_02114564(data_0214da80, (s32 *)(param_1 + 900), ((s32)(((s64)(((s32)(((s64) iVar3 * (iVar2) + 0x800) >> 12))) * (0x14d2) + 0x800) >> 12)));
         if (iVar2 == 0) {
             iVar2 = func_02028120(param_1);
             iVar3 = func_02028120(param_1);
-            iVar2 = func_02114564(data_0214da80, (s32 *)(param_1 + 0x348), ((s32)(((s64)(((s32)(((s64)(iVar3) * (iVar2) + 0x800) >> 12))) * (0x14d2) + 0x800) >> 12)));
+            iVar2 = func_02114564(data_0214da80, (s32 *)(param_1 + 0x348), ((s32)(((s64)(((s32)(((s64) iVar3 * (iVar2) + 0x800) >> 12))) * (0x14d2) + 0x800) >> 12)));
             if (iVar2 == 0) {
                 goto succ;
             }
         }
     }
-    *(u16 *)((u8 *)param_1 + 0x11c) = 0;
-    *(u16 *)((u8 *)param_1 + 0x11e) = 1;
+    ((Obj *) param_1)->unk_11c = 0;
+    ((Obj *) param_1)->unk_11e = 1;
     goto done;
 succ:
-    *(u16 *)((u8 *)param_1 + 0x11c) = 1;
-    *(u16 *)((u8 *)param_1 + 0x11e) = 0;
+    ((Obj *) param_1)->unk_11c = 1;
+    ((Obj *) param_1)->unk_11e = 0;
 done:
-    if (*(u16 *)((u8 *)param_1 + 0x11c) == 0) {
-        SwapByte(1, (vu8 *)((u8 *)param_1 + 0xb9));
+    if (((Obj *) param_1)->unk_11c == 0) {
+        SwapByte(1, (u8 *)((u8 *)param_1 + 0xb9));
     } else {
-        SwapByte(0, (vu8 *)((u8 *)param_1 + 0xb9));
+        SwapByte(0, (u8 *)((u8 *)param_1 + 0xb9));
     }
     iVar2 = func_0202dabc(param_1);
     func_ov003_02189ca8(param_1, iVar2);

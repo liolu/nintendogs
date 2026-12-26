@@ -5,7 +5,7 @@
 typedef struct { s32 v[2]; } Pair;
 
 typedef struct {
-    u8 pad00[0x10];
+    u8 unk_00[0x10];
     u8 mode[2];          /* 0x10 */
     u8 pad12[0x36c4 - 0x12];
     u8 *vals;            /* 0x36c4 */

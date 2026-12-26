@@ -1,8 +1,16 @@
 #include "m2c.h"
-extern u8 data_02124d30[];
-extern volatile s32 data_0214cd14;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    u16 unk_06;
+    u16 unk_08;
+    u8 unk_0a[0x6];
+    s32 unk_10;
+} Obj;
 s32 _s32_div_f(s32);
-void func_02007344(u8 *arg0, s32 arg1, s32 arg2) {
+void func_02007344(Obj *arg0, s32 arg1, s32 arg2) {
     s32 step;
     s32 i;
     s32 pitch;
@@ -11,11 +19,11 @@ void func_02007344(u8 *arg0, s32 arg1, s32 arg2) {
     s32 data;
     void (*fn)();
 
-    step  = (*(u16 *) (arg0 + 8) == 0) ? 0x20 : 0x40;
+    step  = (arg0->unk_08 == 0) ? 0x20 : 0x40;
     pitch = step * (arg1 + arg2 * 0x20);
-    src   = *(s32 *) arg0;
-    count = *(u16 *) (arg0 + 6) >> 3;
-    data  = _u32_div_f(*(s32 *) (arg0 + 0x10), count);
+    src   = *(s32 *) (u8 *) arg0;
+    count = arg0->unk_06 >> 3;
+    data  = _u32_div_f(arg0->unk_10, count);
     i     = 0;
     if (count <= 0) {
         return;
@@ -23,8 +31,8 @@ void func_02007344(u8 *arg0, s32 arg1, s32 arg2) {
     fn = (void (*)())((u32 *) data_02124d30)[2];
     do {
         (*fn)(src, pitch, data);
-        src += (*(u16 *) (arg0 + 4) >> 3) * step;
+        src += (arg0->unk_04 >> 3) * step;
         pitch += step * 0x20;
         i++;
-    } while (i < (*(u16 *) (arg0 + 6) >> 3));
+    } while (i < (arg0->unk_06 >> 3));
 }

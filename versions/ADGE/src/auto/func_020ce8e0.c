@@ -1,15 +1,28 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
 /* func_02093a04 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xe];
+    s8 unk_0e;
+    u8 unk_0f;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x76];
+    s16 unk_76;
+    u8 unk_78[0x636];
+    u16 unk_6ae;
+} Obj;
 
 extern u8 data_02159e38[];
-extern s32 data_02131508[];
 extern s16 data_02131558[];
 extern void func_0206cbc4(u32 v, u8 *p, u32 n);
 extern void func_020cf19c(s16 *p, u32 n);
 
 void func_020ce8e0(s32 p1) {
-    u8 *iVar3;
+    Obj *iVar3;
     s32 *pc;
     s32 iVar4;
     vu16 z;
@@ -29,8 +42,8 @@ void func_020ce8e0(s32 p1) {
     u32 t1;
 
     iVar6 = 0x1869f;
-    iVar3 = *(u8 **) ((u8 *) *(u8 **) data_02159e38 + 4096 + 0x41c);
-    pc    = (s32 *) (iVar3 + 4);
+    iVar3 = (Obj *) (*(u8 **) ((u8 *) *(u8 **) data_02159e38 + 4096 + 0x41c));
+    pc    = (s32 *) ((u8 *) iVar3 + 4);
     iVar4 = pc[2];
     pc[2] = iVar4 + p1;
     if (pc[2] > iVar6) {
@@ -38,7 +51,7 @@ void func_020ce8e0(s32 p1) {
     } else if (pc[2] < 0) {
         pc[2] = 0;
     }
-    iVar6 = *(s16 *) (iVar3 + 0x76);
+    iVar6 = iVar3->unk_76;
     if (iVar6 < 20) {
         iVar8 = 0;
         j     = 0;
@@ -58,10 +71,10 @@ void func_020ce8e0(s32 p1) {
             iVar7 = (s16) (iVar6 + 1);
             if (iVar7 <= iVar8) {
                 psVar7 = data_02131558 + iVar7 * 2;
-                ent    = iVar3 + 0x568 + iVar7 * 16;
+                ent    = (u8 *) iVar3 + 0x568 + iVar7 * 16;
                 src    = 0;
                 do {
-                    if (iVar7 < 20 && psVar7[0] != -1 && *(s8 *) (ent + 14) == 0) {
+                    if (iVar7 < 20 && psVar7[0] != -1 && ((Unk1 *) ent)->unk_0e == 0) {
                         if (src) {
                             t0               = ((u32 *) src)[0];
                             t1               = ((u32 *) src)[1];
@@ -80,8 +93,8 @@ void func_020ce8e0(s32 p1) {
                             }
                             k = (s16) (k + 1);
                         } while (k < 6);
-                        *(u8 *) (ent + 14) = 2;
-                        *(u8 *) (ent + 15) = (u8) iVar7;
+                        ((Unk1 *) ent)->unk_0e = 2;
+                        ((Unk1 *) ent)->unk_0f = (u8) iVar7;
                         pv1                = psVar7[1];
                         loc[0]             = psVar7[0];
                         loc[1]             = pv1;
@@ -92,11 +105,11 @@ void func_020ce8e0(s32 p1) {
                     ent += 16;
                 } while (iVar7 <= iVar8);
             }
-            *(s16 *) (iVar3 + 0x76)  = iVar8;
-            *(u16 *) (iVar3 + 0x6ae) = *(u16 *) (iVar3 + 0x6ae) | 1;
+            iVar3->unk_76  = iVar8;
+            iVar3->unk_6ae = iVar3->unk_6ae | 1;
         }
     }
     if (iVar4 != pc[2]) {
-        *(u16 *) (iVar3 + 0x6ae) = *(u16 *) (iVar3 + 0x6ae) | 1;
+        iVar3->unk_6ae = iVar3->unk_6ae | 1;
     }
 }

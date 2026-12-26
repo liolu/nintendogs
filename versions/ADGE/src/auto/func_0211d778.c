@@ -2,6 +2,21 @@
 /* func_020b42c0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u8 unk_04[0x260c];
+    s16 unk_2610;
+    s16 unk_2612;
+    u8 unk_2614[0x4edc];
+    s16 unk_74f0;
+} Obj;
+
 extern u32 data_02154228;
 
 void func_0206cbc4(u32 a, u8 *b, u32 c);
@@ -15,7 +30,7 @@ void func_020cdee8(u8 *p, s32 a);
 void func_0206cbdc(u32 a, u8 *b, u32 c);
 void func_02080df4(u8 *p);
 
-void func_0211d778(u8 *param_1, s16 param_2, u8 *param_3) {
+void func_0211d778(u8 *param_1, s16 param_2, Unk1 *param_3) {
     vu16 s0;
     vu16 s2;
     vu16 s4;
@@ -28,17 +43,17 @@ void func_0211d778(u8 *param_1, s16 param_2, u8 *param_3) {
     s0 = 0;
     func_0206cbc4(s0, param_1, 0x74f8);
     *(u16 *) param_1       = 0;
-    *(u16 *) (param_1 + 2) = 0;
+    ((Obj *) param_1)->unk_02 = 0;
     func_020d054c(param_1 + 4);
     s2 = 0;
     func_0206cbc4(s2, 2144 + param_1, 0x18b0);
     s4 = 0;
     func_0206cbc4(s4, param_1 + 0x2110, 0x500);
-    *(s16 *) (param_1 + 0x2610) = -1;
-    *(s16 *) (param_1 + 0x2612) = -1;
+    ((Obj *) param_1)->unk_2610 = -1;
+    ((Obj *) param_1)->unk_2612 = -1;
     s6                          = 0;
     func_0206cbc4(s6, param_1 + 0x2614, 0xa4);
-    *(s16 *) (param_1 + 0x74f0) = -1;
+    ((Obj *) param_1)->unk_74f0 = -1;
     func_020d04c0(4 + param_1, param_2);
     i  = 0;
     q  = param_1 + 2144;
@@ -50,14 +65,14 @@ void func_0211d778(u8 *param_1, s16 param_2, u8 *param_3) {
         q += 316;
         r8 += 64;
     } while (20 > i);
-    if (param_3 != 0) {
-        t0                          = *(vu16 *) param_3;
-        t1                          = *(vu16 *) (param_3 + 2);
-        *(u16 *) (param_1 + 0x2610) = t0;
-        *(u16 *) (param_1 + 0x2612) = t1;
+    if ((u8 *) param_3 != 0) {
+        t0                          = *(vu16 *) (u8 *) param_3;
+        t1                          = param_3->unk_02;
+        ((Obj *) param_1)->unk_2610 = t0;
+        ((Obj *) param_1)->unk_2612 = t1;
     } else {
-        *(s16 *) (param_1 + 0x2610) = -1;
-        *(s16 *) (param_1 + 0x2612) = -1;
+        ((Obj *) param_1)->unk_2610 = -1;
+        ((Obj *) param_1)->unk_2612 = -1;
     }
     func_020cf170(param_1 + 0x2614);
     i = 0;

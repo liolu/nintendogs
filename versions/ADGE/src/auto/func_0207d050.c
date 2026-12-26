@@ -17,7 +17,7 @@ extern void func_0207d050(UnkFndList *list, void *obj);
 /* func_020f27c8 from projets/resident-evil-deadly-silence/src/donor/func_020f27c8.c (same code in another game of this
  * workspace), reused by tools/donor_match.py */
 void func_0207d050(UnkFndList *list, void *obj) {
-    UnkFndLink *link = ((UnkFndLink *) ((u32) (obj) + (list)->unk_0a));
+    UnkFndLink *link = ((UnkFndLink *) ((u32) obj + (list)->unk_0a));
 
     if (link->unk_00 == 0) {
         list->unk_00 = link->unk_04;

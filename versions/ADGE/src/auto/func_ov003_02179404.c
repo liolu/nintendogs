@@ -1,17 +1,22 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+} Obj;
+
 extern s32 *data_0214da84;
 void func_ov003_021794dc(void *, s32, s32, s32, s32, s32, s32, s32);
 
-void func_ov003_02179404(void *arg0) {
+void func_ov003_02179404(Obj *arg0) {
     s32 r2;
     s32 *lr;
     u32 n;
     u32 t;
 
     r2 = 0;
-    if (*(u16 *) ((u8 *) arg0 + 0xFC) >= 0x3C) {
+    if (arg0->unk_fc >= 0x3C) {
         lr  = data_0214da84;
         n   = ((u32) *lr * 0x10DCD) + 1;
         *lr = (s32) n;

@@ -1,5 +1,12 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0xd9];
+    s16 unk_162;
+} Obj;
+
 s32 func_02027f68(void *, s32);
 s32 func_0203547c(void *, s32);
 s32 func_02081208(s32, s32, void (*)(s32));
@@ -11,7 +18,7 @@ extern void (*data_02138504[])(s32);
 s32 func_02027f68(void *, M2C_UNK);                 /* extern */
 s32 func_0203547c(void *, M2C_UNK);                 /* extern */
 s32 func_02081208(M2C_UNK, M2C_UNK, void (*)(s32));
-void func_02012dc8(void *arg0) {
+void func_02012dc8(Obj *arg0) {
     s32 sel;
     s32 range;
     u32 *temp_r3;
@@ -22,7 +29,7 @@ void func_02012dc8(void *arg0) {
     if (sel >= 5) {
         return;
     }
-    switch (M2C_FIELD(arg0, s16 *, 0x162)) {
+    switch (arg0->unk_162) {
         case 0xD:
         case 0x3D:
         case 0x5E:
@@ -33,7 +40,7 @@ void func_02012dc8(void *arg0) {
                 temp_r0_5 = (u16) ((u16) temp_r2 * 100u >> 16);
                 *temp_r3  = temp_r2;
                 if (temp_r0_5 < 100 - range) {
-                    func_02081208(data_0215a02c ? *data_0215a02c : 0, 0x32, data_021384f8[M2C_FIELD(arg0, s8 *, 0x88)]);
+                    func_02081208(data_0215a02c ? *data_0215a02c : 0, 0x32, data_021384f8[arg0->unk_88]);
                 }
             }
             break;
@@ -47,7 +54,7 @@ void func_02012dc8(void *arg0) {
                 temp_r0_5 = (u16) ((u16) temp_r2 * 100u >> 16);
                 *temp_r3  = temp_r2;
                 if (temp_r0_5 < 100 - range) {
-                    func_02081208(data_0215a02c ? *data_0215a02c : 0, 0x32, data_02138504[M2C_FIELD(arg0, s8 *, 0x88)]);
+                    func_02081208(data_0215a02c ? *data_0215a02c : 0, 0x32, data_02138504[arg0->unk_88]);
                 }
             }
             break;

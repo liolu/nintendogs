@@ -1,4 +1,29 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u8 unk_02;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x13c];
+    s32 unk_13c;
+} Unk3;
+
+typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+} Unk2;
+
+typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x9e8];
+    s32 unk_9e8;
+} Obj;
 extern M2C_UNK data_02138ed4;
 extern u8 data_02134fa8[];
 
@@ -7,12 +32,12 @@ typedef struct {
     s32 unk4;
 } Key;
 
-s32 func_0202333c(void *arg0) {
-    M2C_UNK entry;
-    M2C_UNK elem;
+s32 func_0202333c(Obj *arg0) {
+    Unk1 *entry;
+    Unk2 *elem;
     u16 id;
     u16 count;
-    M2C_UNK item;
+    Unk4 *item;
     u8 *row;
     u8 v;
     s32 cat;
@@ -23,14 +48,14 @@ s32 func_0202333c(void *arg0) {
 
     for (i = 0; i < 0x14; i = (s16) (i + 1)) {
         if ((i < 0) || (i >= 0x14)) {
-            entry = 0;
+            entry = (Unk1 *) 0;
         } else {
-            entry = M2C_FIELD(arg0, s32 *, 0x9E8) + 0x90 + (i * 0x3C);
+            entry = (Unk1 *) (arg0->unk_9e8 + 0x90 + (i * 0x3C));
         }
-        if (entry == 0) {
+        if ((M2C_UNK) entry == 0) {
             continue;
         }
-        if (M2C_FIELD(entry, u16 *, 2) == 0 && M2C_FIELD(entry, u16 *, 0) == 0) {
+        if (entry->unk_02 == 0 && entry->unk_00 == 0) {
             return i;
         }
     }
@@ -38,28 +63,28 @@ s32 func_0202333c(void *arg0) {
     func_020d0668(&key);
     for (j = 0; j < 0x14; j = (s16) (j + 1)) {
         if ((j < 0) || (j >= 0x14)) {
-            elem = 0;
+            elem = (Unk2 *) 0;
         } else {
-            elem = M2C_FIELD(arg0, s32 *, 0x9E8) + 0x90 + (j * 0x3C);
+            elem = (Unk2 *) (arg0->unk_9e8 + 0x90 + (j * 0x3C));
         }
-        if (elem == 0) {
+        if ((M2C_UNK) elem == 0) {
             cat = 0;
         } else {
-            id = M2C_FIELD(elem, u16 *, 0);
+            id = elem->unk_00;
             if (id == 0) {
                 cat = 0;
             } else {
-                count = M2C_FIELD(elem, u16 *, 2);
+                count = elem->unk_02;
                 if (count == 0) {
                     cat = 0;
                 } else {
                     if ((id >= 0x4F) && (id < 0x63)) {
-                        item = M2C_FIELD(&data_02138ed4, s32 *, 0x13C);
+                        item = (Unk4 *) (((Unk3 *) &data_02138ed4)->unk_13c);
                     } else {
-                        item = *((M2C_UNK *) ((s8 *) &data_02138ed4 + (id * 4)));
+                        item = (Unk4 *) (*((M2C_UNK *) ((s8 *) &data_02138ed4 + (id * 4))));
                     }
-                    row = data_02134fa8 + ((M2C_FIELD(item, u8 *, 2) - 1) * 5);
-                    v   = row[M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x9E8), u8 *, 0x13) - 1];
+                    row = data_02134fa8 + ((item->unk_02 - 1) * 5);
+                    v   = row[M2C_FIELD(arg0->unk_9e8, u8 *, 0x13) - 1];
                     if (count < v) {
                         cat = 1;
                     } else {
@@ -71,11 +96,11 @@ s32 func_0202333c(void *arg0) {
         if (cat == 2) {
             continue;
         }
-        if ((key.unk0 != 0 || key.unk4 != 0) && func_020d058c((u8 *) elem + 8, (u8 *) &key) == 0) {
+        if ((key.unk0 != 0 || key.unk4 != 0) && func_020d058c((u8 *) (M2C_UNK) elem + 8, (u8 *) &key) == 0) {
             continue;
         }
         best = j;
-        key  = *(Key *) ((u8 *) elem + 8);
+        key  = *(Key *) ((u8 *) (M2C_UNK) elem + 8);
     }
     return best;
 }

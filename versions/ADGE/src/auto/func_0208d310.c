@@ -4,15 +4,15 @@
 
 typedef struct {
     u32 w0;
-    u8 pad4[8];
+    u8 unk_04[8];
     s16 s0c;
     s16 s0e;
-    u8 pad10[2];
+    u8 unk_10[2];
     s16 arr[3];
     u16 u18;
     u16 u1a;
     u32 w1c;
-    u8 pad20[6];
+    u8 unk_20[6];
     s16 s26;
     s16 s28;
     u32 w2c;
@@ -48,7 +48,7 @@ u32 func_0208d310(u32 param) {
     func_02070f88(pp, 0);
     goto RET0;
 INIT:
-    if (*(vu32 *) &b->w2c != 0) {
+    if (*(u32 *) &b->w2c != 0) {
         goto RET0;
     }
     i = 0;

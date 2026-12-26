@@ -7,7 +7,7 @@ s32 func_0209032c(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         u16 k0[4];
         u16 k1[4];
         u16 out[4];
-        u8 pad[0x10];
+        u8 unk_18[0x10];
         s32 fn[4];
     };
     struct S *s;

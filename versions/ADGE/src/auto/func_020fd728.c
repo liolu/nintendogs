@@ -1,14 +1,62 @@
 /* compiler: 1.2/base */
 /* func_020eba24 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2c];
+    u32 unk_2c;
+} Unk7;
+
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+    u8 unk_22[0x62];
+    u16 unk_84;
+    u16 unk_86;
+} Unk6;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u32 unk_08;
+} Unk5;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+    u8 unk_04[0x170];
+    s16 unk_174;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x8];
+    u32 unk_08;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    u32 unk_08;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x20];
+    u32 unk_20;
+    u32 unk_24;
+    u8 unk_28[0x1c];
+    u32 unk_44;
+    u32 unk_48;
+    u32 unk_4c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x174];
+    s16 unk_174;
+} Obj;
 
 extern u8 *data_0215a030;
 extern u32 data_02149df8[];
-extern u8 data_02149e04[];
-extern u8 data_02149e10[];
-extern u8 data_02149e1c[];
-extern u8 data_027c0bbc[];
-extern u8 data_02132470[];
 
 extern void func_020fd484(s32 a);
 extern void func_0205ece8();
@@ -45,7 +93,7 @@ void func_020fd728(void) {
     u8 buf2[64];
 
     g   = data_0215a030;
-    idx = *(s16 *) (g + 0x174);
+    idx = ((Obj *) g)->unk_174;
     if (idx < 0) {
         goto LOOP;
     }
@@ -66,11 +114,11 @@ P0:
     if (b2 != 0) {
         return;
     }
-    *(u32 *) (rec + 0x4c) = *(u32 *) (rec + 0x44);
-    func_0207e154(*(u32 *) (rec + 0x4c), data_02149df8[idx], *(u32 *) (rec + 0x44) + 96);
+    ((Unk1 *) rec)->unk_4c = ((Unk1 *) rec)->unk_44;
+    func_0207e154(((Unk1 *) rec)->unk_4c, data_02149df8[idx], ((Unk1 *) rec)->unk_44 + 96);
     func_02087f84(rec);
-    func_0208022c(*(u32 *) (rec + 0x4c), 10176);
-    func_0205ece8(buf0, 64, data_02149e04, data_02149df8[idx], *(u32 *) (rec + 0x48));
+    func_0208022c(((Unk1 *) rec)->unk_4c, 10176);
+    func_0205ece8(buf0, 64, data_02149e04, data_02149df8[idx], ((Unk1 *) rec)->unk_48);
     r = func_0207e0d0(buf0);
     if (r == 0) {
         return;
@@ -83,7 +131,7 @@ P0B: {
     u8 *p300;
     u8 *p336;
     u32 v5;
-    g2   = *(u8 *volatile *) &data_0215a030;
+    g2   = *(u8 **) &data_0215a030;
     p300 = g2 + 300;
     v5   = *(u32 *) (p300 + i12);
     p300 = p300 + i12;
@@ -91,10 +139,10 @@ P0B: {
     p336 = g2 + 336;
     p336 = p336 + i12;
     func_0205ece8(buf1, 64, data_02149e10, data_02149df8[idx], v5);
-    *(s32 *) (p300 + 4) = func_0207e0d0(buf1);
-    *(u32 *) (p300 + 8) = func_020ca23c(*(u32 *) (p336 + 8), *(u32 *) (p300 + 4));
-    func_020ca368(*(u32 *) (p300 + 8));
-    *(s16 *) (data_0215a030 + 2) = idx;
+    ((Unk2 *) p300)->unk_04 = func_0207e0d0(buf1);
+    ((Unk2 *) p300)->unk_08 = func_020ca23c(((Unk3 *) p336)->unk_08, (u32) ((Unk2 *) p300)->unk_04);
+    func_020ca368(((Unk2 *) p300)->unk_08);
+    ((Unk4 *) data_0215a030)->unk_02 = idx;
     *(s16 *) data_0215a030       = 1;
     return;
 }
@@ -102,26 +150,26 @@ P1: {
     s32 i12           = idx * 12;
     u8 *p336          = g + 336;
     u8 *rp            = p336 + i12;
-    *(u32 *) (rp + 4) = func_020caa6c(*(u32 *) (rp + 8), *(u32 *) (p336 + i12), *(u32 *) (g + i12 + 0x134));
-    if (*(u32 *) (rp + 4) != 0) {
+    ((Unk5 *) rp)->unk_04 = func_020caa6c(((Unk5 *) rp)->unk_08, *(u32 *) (p336 + i12), *(u32 *) (g + i12 + 0x134));
+    if (((Unk5 *) rp)->unk_04 != 0) {
         u32 c0 = data_027c0bbc[0];
         u32 c1 = data_027c0bbc[1];
         u32 c2 = data_027c0bbc[2];
-        func_020ca750(*(u32 *) (rp + 4), (u16) (c0 | (c1 << 5) | (c2 << 10)));
+        func_020ca750(((Unk5 *) rp)->unk_04, (u16) (c0 | (c1 << 5) | (c2 << 10)));
     }
-    func_020ca78c(*(u32 *) (rp + 4), 0x7fff);
-    func_020ca73c(*(u32 *) (rp + 4), 3);
-    o                   = *(u32 *) (rp + 4);
-    *(u16 *) (o + 0x20) = *(u16 *) (o + 0x20) | 8;
-    *(u16 *) (o + 0x84) = 0;
-    *(u16 *) (o + 0x86) = 0;
+    func_020ca78c(((Unk5 *) rp)->unk_04, 0x7fff);
+    func_020ca73c(((Unk5 *) rp)->unk_04, 3);
+    o                   = ((Unk5 *) rp)->unk_04;
+    ((Unk6 *) o)->unk_20 = ((Unk6 *) o)->unk_20 | 8;
+    ((Unk6 *) o)->unk_84 = 0;
+    ((Unk6 *) o)->unk_86 = 0;
     g1                  = data_0215a030;
-    if (*(u32 *) (g1 + 0x2c) != 0) {
-        ((void (*)(s32, s32, s32)) * (u32 *) (g1 + 0x2c))(0, idx, *(s16 *) (g1 + idx * 8 + 0x184));
+    if (((Unk7 *) g1)->unk_2c != 0) {
+        ((void (*)(s32, s32, s32)) ((Unk7 *) g1)->unk_2c)(0, idx, *(s16 *) (g1 + idx * 8 + 0x184));
     }
-    func_020ca4f4(data_0215a030 + 4, *(u32 *) (rp + 4));
+    func_020ca4f4(data_0215a030 + 4, ((Unk5 *) rp)->unk_04);
     *(u32 *) (data_0215a030 + idx * 4 + 0x178) = 0;
-    *(s16 *) (data_0215a030 + 0x174)           = -1;
+    ((Unk4 *) data_0215a030)->unk_174           = -1;
     return;
 }
 LOOP: {
@@ -140,15 +188,15 @@ LOOP: {
                 func_020fd484(i);
                 *(u32 *) (data_0215a030 + (u32) i * 4 + 0x178) = 1;
             }
-            *(s16 *) (data_0215a030 + 0x174) = i;
+            ((Unk4 *) data_0215a030)->unk_174 = i;
             *(s16 *) data_0215a030           = 0;
             gq1                              = data_0215a030;
             rec                              = gq1 + 0x30 + i * 84;
             base                             = data_02132470 + *(s16 *) (gq1 + i * 8 + 0x184) * 168;
-            *(u32 *) (rec + 0x48)            = *(u32 *) (base + *(u8 *) (gq1 + i * 8 + 0x187) * 4 + 0x90);
-            func_0205ece8(buf2, 64, data_02149e1c, *(u32 *) (rec + 0x48));
+            ((Unk1 *) rec)->unk_48            = *(u32 *) (base + *(u8 *) (gq1 + i * 8 + 0x187) * 4 + 0x90);
+            func_0205ece8(buf2, 64, data_02149e1c, ((Unk1 *) rec)->unk_48);
             if (func_02087fcc(rec, buf2) != 0) {
-                func_02087e80(rec, *(u32 *) (rec + 0x44) + 96, *(u32 *) (rec + 0x24) - *(u32 *) (rec + 0x20));
+                func_02087e80(rec, ((Unk1 *) rec)->unk_44 + 96, ((Unk1 *) rec)->unk_24 - ((Unk1 *) rec)->unk_20);
             }
             gq2                             = data_0215a030;
             t                               = *(u8 *) (gq2 + i * 8 + 0x187);

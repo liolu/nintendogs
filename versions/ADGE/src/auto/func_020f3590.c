@@ -1,6 +1,11 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Obj;
+
 s32 func_020cbbe8(s32, s32);                        /* extern */
 extern u32 data_02147530;
 extern void *data_02159e30;
@@ -9,7 +14,7 @@ s32 func_020f3590(void) {
     s32 temp_r0;
     s32 var_r2;
 
-    temp_r0 = M2C_FIELD(data_02159e30, s32 *, 4);
+    temp_r0 = ((Obj *) data_02159e30)->unk_04;
     var_r2  = 0;
     switch (data_02147530) {
         default:

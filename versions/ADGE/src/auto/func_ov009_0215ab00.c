@@ -1,41 +1,75 @@
 /* compiler: 1.2/b56 -O4,s */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xd0];
+    s32 unk_d0;
+    u8 unk_d4[0x8];
+    s32 unk_dc;
+} Unk1;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    u8 unk_1c[0xc];
+    s32 unk_28;
+    s32 unk_2c;
+    s32 unk_30;
+    u8 unk_34[0x3c];
+    s32 unk_70;
+    s16 unk_74;
+    s16 unk_76;
+    s16 unk_78;
+    u8 unk_7a[0x6e];
+    s32 unk_e8;
+    s32 unk_ec;
+    s16 unk_f0;
+    s16 unk_f2;
+    s32 unk_f4;
+    s32 unk_f8;
+    s32 unk_fc;
+} Obj;
+
 void *func_020038a8(void *, s32);
 void func_ov009_0215abc0(void *, s32, s32);
 
 void *func_ov009_0215ab00(void *arg0) {
-    u8 *o;
+    Obj *o;
     s32 i;
-    u8 *q;
+    Unk1 *q;
 
-    o                   = (u8 *) func_020038a8(arg0, 0x100);
-    *(s32 *) (o + 0x0)  = 0;
-    *(s32 *) (o + 0x4)  = 0;
-    *(s32 *) (o + 0x8)  = 0x800;
-    *(s32 *) (o + 0xC)  = 0xDDB;
-    *(s32 *) (o + 0x10) = 0x1555;
-    *(s32 *) (o + 0x14) = 0x1000;
-    *(s32 *) (o + 0x18) = 0x190000;
-    *(s32 *) (o + 0x28) = 0;
-    *(s32 *) (o + 0x2C) = 0x1000;
-    *(s32 *) (o + 0x30) = 0;
-    *(s16 *) (o + 0x74) = 0x1400;
-    *(s16 *) (o + 0x76) = 0;
-    *(s16 *) (o + 0x78) = 0;
-    *(s32 *) (o + 0x70) = 0x5000;
-    func_ov009_0215abc0(o + 8, 0x5000, 0);
+    o                   = (Obj *) ((u8 *) func_020038a8(arg0, 0x100));
+    o->unk_00  = 0;
+    o->unk_04  = 0;
+    o->unk_08  = 0x800;
+    o->unk_0c  = 0xDDB;
+    o->unk_10 = 0x1555;
+    o->unk_14 = 0x1000;
+    o->unk_18 = 0x190000;
+    o->unk_28 = 0;
+    o->unk_2c = 0x1000;
+    o->unk_30 = 0;
+    o->unk_74 = 0x1400;
+    o->unk_76 = 0;
+    o->unk_78 = 0;
+    o->unk_70 = 0x5000;
+    func_ov009_0215abc0((u8 *) o + 8, 0x5000, 0);
     for (i = 0; i < 3; i++) {
-        q                   = o + i * 4;
-        *(s32 *) (q + 0xD0) = 0;
-        *(s32 *) (q + 0xDC) = 0;
+        q                   = (Unk1 *) ((u8 *) o + i * 4);
+        q->unk_d0 = 0;
+        q->unk_dc = 0;
     }
-    *(s32 *) (o + 0xE8) = 0;
-    *(s32 *) (o + 0xEC) = 0;
-    *(s16 *) (o + 0xF0) = 0;
-    *(s16 *) (o + 0xF2) = 0;
-    *(s32 *) (o + 0xF4) = 0;
-    *(s32 *) (o + 0xF8) = 0;
-    *(s32 *) (o + 0xFC) = 0;
-    return o;
+    o->unk_e8 = 0;
+    o->unk_ec = 0;
+    o->unk_f0 = 0;
+    o->unk_f2 = 0;
+    o->unk_f4 = 0;
+    o->unk_f8 = 0;
+    o->unk_fc = 0;
+    return (u8 *) o;
 }

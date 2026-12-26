@@ -1,4 +1,5 @@
 #include "m2c.h"
+#include "globals.h"
 u16 func_02063f4c();                                /* extern */
 s32 func_02064b80(M2C_UNK);                         /* extern */
 s32 func_02064bc8(M2C_UNK);                         /* extern */
@@ -7,8 +8,6 @@ void func_020bf820(s32);
 void func_020bf854(s32);
 void func_020bf888(s32);
 extern u16 data_0215566c;
-extern s32 data_02155678;
-extern s32 data_0215567c;
 s32 func_020bf6c4(void) {
     if (data_02155678 != 0) {
         data_0215566c = 1;

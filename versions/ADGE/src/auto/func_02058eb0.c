@@ -11,7 +11,7 @@ static inline void SwapAt(u8 *base) {
     u32 v;
     q           = base + 151;
     v           = 1;
-    *(u8 *) (q) = (u8) (v);
+    *(u8 *) q = (u8) v;
 }
 void func_02058eb0(u8 *param_1) {
     *(u16 *) (param_1 + 0x152) = 0x32;

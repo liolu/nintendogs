@@ -2,12 +2,12 @@
 #include "m2c.h"
 
 typedef struct G {
-    u8 pad0[4];
+    u8 unk_00[4];
     s32 f4;
     s32 f8;
     s32 fC;
     s32 f10;
-    u8 pad14[4];
+    u8 unk_14[4];
     void (*f18)(void *);
     s32 (*f1C)(void *);
     u8 pad20[0xC];

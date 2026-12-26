@@ -1,7 +1,7 @@
 #include "m2c.h"
+#include "globals.h"
 #include "stdarg.h"
 extern s32 data_0214cf54;
-extern char data_0214cf60[];
 extern u8 data_0214cfe0[];
 s32 func_0205ed18(char *, u32, const char *, va_list);
 void func_02005e68(s32 arg0, s32 arg1, const char *fmt, ...) {

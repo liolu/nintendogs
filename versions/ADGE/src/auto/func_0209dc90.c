@@ -2,6 +2,25 @@
 /* func_0211eee4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x8];
+    u16 unk_08;
+    u16 unk_0a;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x93c];
+    u16 unk_93c;
+    u8 unk_93e[0x12da];
+    u16 unk_1c18;
+    u16 unk_1c1a;
+} Unk1;
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+} Obj;
+
 extern u32 data_02159e64;
 extern u32 data_02159e70;
 extern u8 data_0214d624[];
@@ -50,10 +69,10 @@ void func_0209dc90(u32 *param_1) {
             func_0209fea8(param_1);
             if (*(s32 *) ((*(u8 **) &data_02159e70) + 0x48b8) == 1) {
                 {
-                    u32 q1                             = *(vu8 *) (data_0214d624 + 1);
-                    u32 q0                             = *(vu8 *) data_0214d624;
-                    *(u16 *) ((u8 *) param_1 + 0x1c18) = q0;
-                    *(u16 *) ((u8 *) param_1 + 0x1c1a) = q1;
+                    u32 q1                             = ((Obj *) data_0214d624)->unk_01;
+                    u32 q0                             = *(u8 *) data_0214d624;
+                    ((Unk1 *) param_1)->unk_1c18 = q0;
+                    ((Unk1 *) param_1)->unk_1c1a = q1;
                 }
                 if (1 != piVar11[0]) {
                     param_1[0x24e] = 4;
@@ -100,15 +119,15 @@ void func_0209dc90(u32 *param_1) {
                 u32 uVar8 = func_020ec050(2, 0x19);
                 func_020ec028(2, iVar7 + 0x14, uVar8);
             }
-            func_020ebbdc(2, *(u16 *) ((u8 *) param_1 + 0x93c), 0, (s16) (48 * iVar9));
-            func_020eb9fc(2, *(u16 *) ((u8 *) param_1 + 0x93c), 1);
-            *(u16 *) ((u8 *) param_1 + 0x1c18) = bVar3;
-            *(u16 *) ((u8 *) param_1 + 0x1c1a) = bVar2;
+            func_020ebbdc(2, ((Unk1 *) param_1)->unk_93c, 0, (s16) (48 * iVar9));
+            func_020eb9fc(2, ((Unk1 *) param_1)->unk_93c, 1);
+            ((Unk1 *) param_1)->unk_1c18 = bVar3;
+            ((Unk1 *) param_1)->unk_1c1a = bVar2;
             func_020e23fc(0);
             h1                             = *(vu16 *) ((u8 *) param_1 + iVar6 * 32 + 0x68);
-            h2                             = *(vu16 *) ((u8 *) param_1 + iVar6 * 32 + 0x6a);
-            *(u16 *) ((u8 *) piVar11 + 8)  = h1;
-            *(u16 *) ((u8 *) piVar11 + 10) = h2;
+            h2                             = *(u16 *) ((u8 *) param_1 + iVar6 * 32 + 0x6a);
+            ((Unk2 *) piVar11)->unk_08  = h1;
+            ((Unk2 *) piVar11)->unk_0a = h2;
             piVar11[3]                     = param_1[0x12];
             param_1[0x24e]                 = 2;
             return;
@@ -117,7 +136,7 @@ void func_0209dc90(u32 *param_1) {
             if ((s32) param_1[0x24b] <= 10) {
                 return;
             }
-            func_020eb9fc(2, *(u16 *) ((u8 *) param_1 + 0x93c), 0);
+            func_020eb9fc(2, ((Unk1 *) param_1)->unk_93c, 0);
             param_1[0x24b] = 0;
             param_1[0x24e] = -1;
             switch (piVar11[0]) {
@@ -195,5 +214,4 @@ void func_0209dc90(u32 *param_1) {
             break;
     }
 done:
-    return;
 }

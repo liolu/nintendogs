@@ -19,12 +19,12 @@ typedef struct {
 } MtxFx43;
 
 typedef struct {
-    u8 pad0[8];
+    u8 unk_00[8];
     fx32 scale;
 } Sub;
 
 typedef struct {
-    u8 pad0[0x18c];
+    u8 unk_00[0x18c];
     VecFx32 v18c;
     u8 pad198[0x1a4 - 0x198];
     VecFx32 v1a4;

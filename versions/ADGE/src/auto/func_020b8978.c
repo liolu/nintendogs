@@ -1,14 +1,20 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+typedef struct {
+    u16 unk_00;
+    u8 unk_02[0x2a];
+    s32 unk_2c;
+} Obj;
+
 s32 func_020bac9c(void *);                          /* extern */
 
-s32 func_020b8978(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x2C) == 0) {
+s32 func_020b8978(Obj *arg0) {
+    if (arg0->unk_2c == 0) {
         return 0;
     }
-    if (M2C_FIELD(arg0, u16 *, 0) != 1) {
+    if (arg0->unk_00 != 1) {
         return 0;
     }
-    return func_020bac9c(arg0 + 0x2C);
+    return func_020bac9c((u8 *) arg0 + 0x2C);
 }

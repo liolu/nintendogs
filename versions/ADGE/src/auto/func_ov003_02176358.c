@@ -2,6 +2,31 @@
 /* func_ov003_021782b8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x84];
+    u16 unk_84;
+    u8 unk_86[0x2];
+    s16 unk_88;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x93];
+    s8 unk_93;
+    u8 unk_94[0xd];
+    s8 unk_a1;
+    u8 unk_a2[0x5a];
+    u16 unk_fc;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x54];
+    s32 unk_54;
+    u8 unk_58[0x8];
+    s32 unk_60;
+    u8 unk_64[0x8];
+    s32 unk_6c;
+} Obj;
+
 extern u8 data_02150e58[];
 extern s32 data_0214da80;
 extern u8 *data_0215a064;
@@ -20,15 +45,15 @@ extern void func_ov003_02177c58(u8 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f,
 typedef struct { s32 w[3]; } T3;
 
 
-static inline void SwapB(u32 v, vu8 *p)
+static inline void SwapB(u32 v, u8 *p)
 {
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
-static inline u32 SwapR(u32 v, vu8 *p)
+static inline u32 SwapR(u32 v, u8 *p)
 {
     u32 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
@@ -49,29 +74,29 @@ void func_ov003_02176358(u8 *p)
     u32 v;
     u32 r;
 
-    local_2c[0] = *(s32 *)(data_02150e58 + 0x54);
-    local_2c[1] = *(s32 *)(data_02150e58 + 0x60);
-    local_2c[2] = *(s32 *)(data_02150e58 + 0x6c);
+    local_2c[0] = ((Obj *) data_02150e58)->unk_54;
+    local_2c[1] = ((Obj *) data_02150e58)->unk_60;
+    local_2c[2] = ((Obj *) data_02150e58)->unk_6c;
     uVar9 = 0;
     iVar8 = 60;
     uVar5 = func_02028120(p);
-    func_01ff832c(((s32)(((s64)(uVar5) * (0x1338) + 0x800) >> 12)), local_2c, p + 0x2dc, local_2c);
+    func_01ff832c(((s32)(((s64) uVar5 * (0x1338) + 0x800) >> 12)), local_2c, p + 0x2dc, local_2c);
     func_02114658(data_0214da80, local_38, local_2c);
     uVar5 = func_02028120(p);
-    local_38[1] += ((s32)(((s64)(uVar5) * (0x802) + 0x800) >> 12));
+    local_38[1] += ((s32)(((s64) uVar5 * (0x802) + 0x800) >> 12));
     func_0206823c(p + 0x278, local_38, local_2c);
-    if (*(s8 *)(p + 0xa1) != 0) goto LAB_body;
+    if (((Unk1 *) p)->unk_a1 != 0) goto LAB_body;
     l0 = local_2c[0];
-    sqA = ((s32)(((s64)(l0) * (l0) + 0x800) >> 12));
+    sqA = ((s32)(((s64) l0 * (l0) + 0x800) >> 12));
     l2 = local_2c[2];
-    if (sqA + ((s32)(((s64)(l2) * (l2) + 0x800) >> 12)) <= ((s32)(((s64)(func_02028120(p)) * (0x1004) + 0x800) >> 12))) goto LAB_skip;
+    if (sqA + ((s32)(((s64) l2 * (l2) + 0x800) >> 12)) <= ((s32)(((s64)(func_02028120(p)) * (0x1004) + 0x800) >> 12))) goto LAB_skip;
 LAB_body:
     func_02039128(p);
     *(T3 *)(p + 0x278) = *(T3 *)local_38;
 LAB_skip:
     *(T3 *)(p + 0x3b4) = *(T3 *)local_38;
-    if ((*(u16 *)(data_0215a064 + 0x84) & 1) == 0) goto LAB_clear;
-    sVar1 = *(s16 *)(data_0215a064 + 0x88);
+    if ((((Unk2 *) data_0215a064)->unk_84 & 1) == 0) goto LAB_clear;
+    sVar1 = ((Unk2 *) data_0215a064)->unk_88;
     iVar8 = 300;
     if (sVar1 > 20) {
         func_0203e5ac(p, 0, 133);
@@ -97,17 +122,16 @@ LAB_clear:
 LAB_end:
     func_02037130(p, 0x300);
     flag = 0;
-    if (*(u16 *)(p + 0xfc) > 40) {
+    if (((Unk1 *) p)->unk_fc > 40) {
         u32 *pp = data_0214da84;
         v = *pp * 0x10dcd + 1;
         *pp = v;
         if ((u16)((u32)iVar8 * (u16)v >> 16) == 0) flag = 1;
     }
     func_ov003_02177c58(p, 0, 0x1f8, 1, 0, 1, uVar9, flag, 0, 0, 3, 0);
-    if (*(s8 *)(p + 0x93) == 16) {
+    if (((Unk1 *) p)->unk_93 == 16) {
         r = SwapR(1, p + 0xb9);
     } else {
         r = SwapR(0, p + 0xb9);
     }
-    return;
 }

@@ -1,7 +1,5 @@
 #include "m2c.h"
-extern s8 data_021452c0[];
-extern s8 data_021452cc[];
-extern s8 data_021452dc[];
+#include "globals.h"
 void func_0205ece8();
 s32 func_020e7ec4();
 s32 func_02006b68();

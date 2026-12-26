@@ -1,4 +1,14 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x94];
+    s16 unk_94;
+    u8 unk_96[0x4a];
+    s32 unk_e0;
+    s32 unk_e4;
+    s32 unk_e8;
+} Obj;
 
 typedef struct {
     s32 unk0;
@@ -6,16 +16,12 @@ typedef struct {
     s32 unk8;
 } Struct12;
 
-extern s32 data_0213eccc;
-extern s32 data_0213ecc8;
-extern s32 data_0213ecc4;
-extern s32 data_0213ecc0;
 s32 func_020f7e80(s32);
 void func_0206823c(void *, void *, void *);
 void func_02068270(s32, void *, s32);
 void func_01ff832c(s32, s32 *, s32 *, s32);
 
-void func_020b35b4(s32 arg0, s32 arg1) {
+void func_020b35b4(s32 arg0, Obj *arg1) {
     s32 mat[6];
     s32 x, y, z;
     Struct12 tmp;
@@ -23,23 +29,23 @@ void func_020b35b4(s32 arg0, s32 arg1) {
     s32 *dst;
 
     dst = (s32 *) arg0;
-    if (arg1 == 0) {
+    if ((s32) arg1 == 0) {
         return;
     }
-    switch (*(s16 *) (arg1 + 0x94)) {
+    switch (arg1->unk_94) {
         case 0x40:
         case 0x41:
         case 0x42:
-            if (func_020f7e80(arg1) != 0) {
-                tmp = *(Struct12 *) (arg1 + 0xBC);
+            if (func_020f7e80((s32) arg1) != 0) {
+                tmp = *(Struct12 *) ((s32) arg1 + 0xBC);
                 func_0206823c(&tmp, (s32 *) (dst + 3), (s32 *) &m);
                 func_02068270((s32) dst, &m, (s32) dst);
                 *(Struct12 *) (dst + 3) = tmp;
             } else {
-                tmp    = *(Struct12 *) (arg1 + 0xBC);
-                x      = *(s32 *) (arg1 + 0xE0);
-                z      = *(s32 *) (arg1 + 0xE8);
-                y      = *(s32 *) (arg1 + 0xE4);
+                tmp    = *(Struct12 *) ((s32) arg1 + 0xBC);
+                x      = arg1->unk_e0;
+                z      = arg1->unk_e8;
+                y      = arg1->unk_e4;
                 mat[0] = x;
                 mat[1] = y;
                 mat[2] = z;

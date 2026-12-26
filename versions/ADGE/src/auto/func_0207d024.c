@@ -17,5 +17,5 @@ void *func_0207d024(UnkFndList *list, void *obj) {
     if (obj == 0) {
         return list->unk_04;
     }
-    return ((UnkFndLink *) ((u32) (obj) + (list)->unk_0a))->unk_00;
+    return ((UnkFndLink *) ((u32) obj + (list)->unk_0a))->unk_00;
 }

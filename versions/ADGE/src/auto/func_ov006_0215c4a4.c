@@ -13,14 +13,14 @@ typedef struct {
 } RangeTbl;
 
 typedef struct {
-    u8 pad00[4];
+    u8 unk_00[4];
     u16 angle;       /* 0x04 */
-    u8 pad06[2];
+    u8 unk_06[2];
     VecFx32 pos;     /* 0x08 */
 } Obj;
 
 typedef struct {
-    u8 pad00[0x148];
+    u8 unk_00[0x148];
     s16 f148;        /* 0x148 */
     u8 pad14a[0x26c - 0x14a];
     VecFx32 f26c;    /* 0x26c */
@@ -29,13 +29,13 @@ typedef struct {
 } Dog;
 
 typedef struct {
-    u8 pad00[0x84];
+    u8 unk_00[0x84];
     u16 flags;       /* 0x84 */
 } Sys;
 
 typedef struct {
     u32 seed;        /* 0x00 */
-    u8 pad04[0x70];
+    u8 unk_04[0x70];
     VecFx32 f74;     /* 0x74 */
 } Game;
 

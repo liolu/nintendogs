@@ -3,25 +3,36 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    s8 unk_89;
+} Obj;
+
+typedef struct {
     u32 w[3];
 } Tri;
 
 extern u8 *data_0214da84;
 extern s32 func_02009bc0(u8 *a, Tri *b);
 
-void func_02036b54(u8 *param_1) {
+void func_02036b54(Obj *param_1) {
     Tri local;
-    u32 best;
+    Unk1 *best;
     s32 bestDist;
     s32 i;
     u32 cand;
     s32 d;
 
-    best     = 0;
+    best     = (Unk1 *) 0;
     i        = 0;
     bestDist = 0x10000000;
     do {
-        if (i != *(s8 *) (param_1 + 0x88)) {
+        if (i != param_1->unk_88) {
             if (i < 0 || i >= 3) {
                 cand = 0;
             } else {
@@ -29,18 +40,18 @@ void func_02036b54(u8 *param_1) {
             }
             if (cand != 0) {
                 local = *(Tri *) ((u8 *) cand + 0x2a0);
-                d     = func_02009bc0(param_1 + 0x2a0, &local);
+                d     = func_02009bc0((u8 *) param_1 + 0x2a0, &local);
                 if (d < bestDist) {
                     bestDist = d;
-                    best     = cand;
+                    best     = (Unk1 *) cand;
                 }
             }
         }
         i = (s16) (i + 1);
     } while (i < 3);
-    if (best != 0) {
-        *(s8 *) (param_1 + 137) = *(s8 *) ((u8 *) best + 0x88);
+    if ((u32) best != 0) {
+        param_1->unk_89 = best->unk_88;
     } else {
-        *(s8 *) (param_1 + 137) = -1;
+        param_1->unk_89 = -1;
     }
 }

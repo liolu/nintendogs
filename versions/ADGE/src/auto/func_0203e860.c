@@ -10,7 +10,7 @@ extern void func_0203eb70(u8 *p);
 static inline u32 SwapByte(u8 *p, u32 v)
 {
     u32 r;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return r;
 }
 

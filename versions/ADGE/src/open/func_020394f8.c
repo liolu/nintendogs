@@ -1,5 +1,10 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x8b];
+    s8 unk_8b;
+} Obj;
+
 void func_020396cc(void *arg0);
 void func_0203968c(void *arg0);
 void func_0203964c(void *arg0);
@@ -13,8 +18,8 @@ extern void func_02039600(void *arg0);
 extern void func_0203964c(void *arg0);
 extern void func_0203968c(void *arg0);
 extern void func_020396cc(void *arg0);
-void func_020394f8(void *arg0) {
-    switch (M2C_FIELD(arg0, s8 *, 0x8B)) {
+void func_020394f8(Obj *arg0) {
+    switch (arg0->unk_8b) {
         case 5:
             func_02039588(arg0);
             break;

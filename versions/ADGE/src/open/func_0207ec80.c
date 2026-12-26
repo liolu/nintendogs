@@ -1,4 +1,5 @@
 #include "m2c.h"
+#include "globals.h"
 
 typedef struct UnkIrqCallbackInfo {
     void (*func)(void *);
@@ -7,7 +8,6 @@ typedef struct UnkIrqCallbackInfo {
 } UnkIrqCallbackInfo;
 
 extern UnkIrqCallbackInfo data_02153e04[8];
-extern u16 data_0213ce24[];
 extern M2C_UNK data_027c0000;
 extern u32 func_0207ed54(u32 mask);
 

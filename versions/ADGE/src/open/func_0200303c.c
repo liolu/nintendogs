@@ -1,8 +1,17 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xc];
+    u8 *unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    char *unk_18;
+    u8 unk_1c[0x18];
+    s32 unk_34;
+} Obj;
 
 extern u8 data_0214cd5c;
-extern M2C_UNK data_0214cd74;
-extern char data_02134f20[12];
 extern char BuildInfo[];
 void func_0200313c(void);
 void func_02005928(void);
@@ -19,20 +28,20 @@ void func_0200303c(void) {
 
     func_0200313c();
     func_02005928();
-    M2C_FIELD(&data_0214cd5c, u8 **, 0xC)  = (u8 *) (BuildInfo - 0xb00);
-    M2C_FIELD(&data_0214cd5c, s32 *, 0x10) = func_0208050c(0);
+    ((Obj *) &data_0214cd5c)->unk_0c  = (u8 *) (BuildInfo - 0xb00);
+    ((Obj *) &data_0214cd5c)->unk_10 = func_0208050c(0);
     func_02003110();
     d                                      = func_0208050c(0);
     d                                      = func_02080520(0) - d;
-    M2C_FIELD(&data_0214cd5c, s32 *, 0x14) = func_02003960(func_0208050c(0), d);
+    ((Obj *) &data_0214cd5c)->unk_14 = func_02003960(func_0208050c(0), d);
     d                                      = func_0208050c(4);
     d                                      = func_02080520(4) - d;
     if (d == 0) {
-        M2C_FIELD(&data_0214cd5c, s32 *, 0x34) = 0;
+        ((Obj *) &data_0214cd5c)->unk_34 = 0;
     } else {
-        M2C_FIELD(&data_0214cd5c, s32 *, 0x34) = func_0207d6f4(func_0208050c(4), d, 1);
+        ((Obj *) &data_0214cd5c)->unk_34 = func_0207d6f4(func_0208050c(4), d, 1);
     }
     func_02002fc0(&data_0214cd74, 0);
-    M2C_FIELD(&data_0214cd5c, char **, 0x18) = data_02134f20;
+    ((Obj *) &data_0214cd5c)->unk_18 = data_02134f20;
     func_020063bc();
 }

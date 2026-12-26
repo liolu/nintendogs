@@ -1,6 +1,25 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0xa0];
+    u16 unk_a0;
+    u8 unk_a2[0x12];
+    s32 unk_b4;
+    u8 unk_b8[0x10];
+    s32 unk_c8;
+    s32 unk_cc;
+    s32 unk_d0;
+    s32 unk_d4;
+    s32 unk_d8;
+    s32 unk_dc;
+    s32 unk_e0;
+    s32 unk_e4;
+    s32 unk_e8;
+    u8 unk_ec[0xc];
+    s32 unk_f8;
+} Obj;
+
+typedef struct {
     s32 x;
     s32 y;
     s32 z;
@@ -17,24 +36,24 @@ extern void func_020fc35c(void);
 extern void func_020fc358(void);
 extern void func_020aff08(void *, s32, s32, s32, s32, void *, void *, s32, void *, void *);
 
-void func_020fc20c(void *arg0) {
+void func_020fc20c(Obj *arg0) {
     Vec3 vec_a;
     Vec3 vec_b;
     Vec3 vec_c;
     s32 x, y, z;
 
-    M2C_FIELD(arg0, s32 *, 0xB4) -= 0x52;
-    func_02068270((Vec3 *) ((s8 *) arg0 + 0xBC), (Vec3 *) ((s8 *) arg0 + 0xB0), (Vec3 *) ((s8 *) arg0 + 0xBC));
+    arg0->unk_b4 -= 0x52;
+    func_02068270((Vec3 *) ((s8 *) (u8 *) arg0 + 0xBC), (Vec3 *) ((s8 *) (u8 *) arg0 + 0xB0), (Vec3 *) ((s8 *) (u8 *) arg0 + 0xBC));
     func_020a7ea0(arg0, 0x11C2);
-    x       = M2C_FIELD(arg0, s32 *, 0xC8);
-    z       = M2C_FIELD(arg0, s32 *, 0xD0);
-    y       = M2C_FIELD(arg0, s32 *, 0xCC);
+    x       = arg0->unk_c8;
+    z       = arg0->unk_d0;
+    y       = arg0->unk_cc;
     vec_a.x = x;
     vec_a.y = y;
     vec_a.z = z;
-    x       = M2C_FIELD(arg0, s32 *, 0xD4);
-    z       = M2C_FIELD(arg0, s32 *, 0xDC);
-    y       = M2C_FIELD(arg0, s32 *, 0xD8);
+    x       = arg0->unk_d4;
+    z       = arg0->unk_dc;
+    y       = arg0->unk_d8;
     vec_b.x = x;
     vec_b.y = y;
     vec_b.z = z;
@@ -42,16 +61,16 @@ void func_020fc20c(void *arg0) {
     func_02006a20(&vec_a, &vec_a);
     func_02006a20(&vec_c, &vec_c);
     func_0206810c(&vec_c, &vec_a, &vec_b);
-    M2C_FIELD(arg0, s32 *, 0xC8) = vec_a.x;
-    M2C_FIELD(arg0, s32 *, 0xCC) = vec_a.y;
-    M2C_FIELD(arg0, s32 *, 0xD0) = vec_a.z;
-    M2C_FIELD(arg0, s32 *, 0xD4) = vec_b.x;
-    M2C_FIELD(arg0, s32 *, 0xD8) = vec_b.y;
-    M2C_FIELD(arg0, s32 *, 0xDC) = vec_b.z;
-    M2C_FIELD(arg0, s32 *, 0xE0) = vec_c.x;
-    M2C_FIELD(arg0, s32 *, 0xE4) = vec_c.y;
-    M2C_FIELD(arg0, s32 *, 0xE8) = vec_c.z;
-    func_020aff08(arg0, M2C_FIELD(arg0, s32 *, 0xF8), 0, 0,
-                  func_020b1d6c(M2C_FIELD(arg0, u16 *, 0xA0), M2C_FIELD(arg0, s32 *, 0xF8)), &func_020fc408, &func_020fc3a0, 0,
+    arg0->unk_c8 = vec_a.x;
+    arg0->unk_cc = vec_a.y;
+    arg0->unk_d0 = vec_a.z;
+    arg0->unk_d4 = vec_b.x;
+    arg0->unk_d8 = vec_b.y;
+    arg0->unk_dc = vec_b.z;
+    arg0->unk_e0 = vec_c.x;
+    arg0->unk_e4 = vec_c.y;
+    arg0->unk_e8 = vec_c.z;
+    func_020aff08(arg0, arg0->unk_f8, 0, 0,
+                  func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020fc408, &func_020fc3a0, 0,
                   &func_020fc35c, &func_020fc358);
 }

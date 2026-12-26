@@ -4,12 +4,12 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 struct Obj {
-    char pad[0x64];
+    char unk_00[0x64];
     u32 unk64;
 };
 typedef struct {
     u32 *f0;
-    char pad4[0x24];
+    char unk_04[0x24];
     void (*cb)(void *);
     void *cb_arg;
     char pad30[4];

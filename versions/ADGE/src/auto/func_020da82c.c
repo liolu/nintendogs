@@ -3,6 +3,13 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x4];
+    s8 unk_04;
+    s8 unk_05;
+    u16 unk_06;
+} Obj;
+
+typedef struct {
     u16 a;
 } Half;
 
@@ -39,7 +46,7 @@ void func_020da82c(u32 param_1, u32 param_2, u32 param_3, u32 param_4, u16 *para
     rec[1].a  = ((PH *) p)[1].a;
     rec[1].b  = ((PH *) p)[1].b;
     iVar6     = func_020dafcc(param_1, param_3);
-    func_020db03c(param_1, iVar6, (((u32) * (u16 *) (p + 6)) << 20) >> 28);
-    func_020db800(param_1, q, param_3, *(Half *) &rec[0], *(Half *) &rec[1], *(s8 *) (p + 4), *(s8 *) (p + 5), param_5,
+    func_020db03c(param_1, iVar6, (((u32) ((Obj *) p)->unk_06) << 20) >> 28);
+    func_020db800(param_1, q, param_3, *(Half *) &rec[0], *(Half *) &rec[1], ((Obj *) p)->unk_04, ((Obj *) p)->unk_05, param_5,
                   (u32) p[6], -1, param_6, 0);
 }

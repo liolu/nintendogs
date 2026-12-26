@@ -2,6 +2,11 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28;
+} Obj;
+
 void func_020037f4(M2C_UNK);
 
 extern void *data_02159e0c;
@@ -10,5 +15,5 @@ void func_020c8c80(void) {
     if (data_02159e0c == NULL) {
         return;
     }
-    func_020037f4(M2C_FIELD(data_02159e0c, s32 *, 0x28));
+    func_020037f4(((Obj *) data_02159e0c)->unk_28);
 }

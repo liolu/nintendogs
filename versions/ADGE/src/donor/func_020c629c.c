@@ -57,7 +57,7 @@ typedef struct SNDInstParam {
 } SNDInstParam;
 typedef struct SNDInstData {
     u8 type;
-    u8 padding_;
+    u8 unk_01;
     struct SNDInstParam param;
 } SNDInstData;
 typedef struct SNDKeySplit {

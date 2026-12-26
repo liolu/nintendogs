@@ -1,15 +1,21 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x54];
+    u32 unk_54;
+    u8 unk_58[0x8];
+    u32 unk_60;
+    u8 unk_64[0x8];
+    u32 unk_6c;
+} Obj;
 extern M2C_UNK data_02150e58;
-extern M2C_UNK data_0213b3e7;
-extern M2C_UNK data_02139dd0;
 s32 func_0202f024(s32, s32, s32);
 s32 func_0202eddc(s32, s32, s32);
-extern u16 data_02139a9c[];
 s32 func_0202a350(s32 arg0) {
     u32 local[3];
 
-    local[0] = M2C_FIELD(&data_02150e58, u32 *, 0x54);
-    local[1] = M2C_FIELD(&data_02150e58, u32 *, 0x60);
-    local[2] = M2C_FIELD(&data_02150e58, u32 *, 0x6C);
+    local[0] = ((Obj *) &data_02150e58)->unk_54;
+    local[1] = ((Obj *) &data_02150e58)->unk_60;
+    local[2] = ((Obj *) &data_02150e58)->unk_6c;
     return func_02009f28(local, (void *) (arg0 + 0x18C)) ? 1 : 2;
 }

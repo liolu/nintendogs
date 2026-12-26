@@ -1,15 +1,34 @@
 /* compiler: 1.2/base */
 /* func_020383b4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x6];
+    u16 unk_06;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8b];
+    s8 unk_8b;
+    u8 unk_8c[0xb2];
+    s16 unk_13e;
+    u8 unk_140[0x8a8];
+    u8 *unk_9e8;
+} Obj;
 
 extern u8 *data_021555f8;
 extern u8 *data_0215a048;
 extern u32 data_02139ffc[];
-extern u8 data_02135014[];
 
 extern s32 func_02038620(u8 *p, u32 n);
 
-u32 func_02038094(u8 *param_1) {
+u32 func_02038094(Obj *param_1) {
     u32 hv;
     s32 idx;
     u32 ent;
@@ -21,11 +40,11 @@ u32 func_02038094(u8 *param_1) {
     s32 res;
     s32 bound;
     u8 *row;
-    u8 *sp9;
-    u8 *gp;
+    Unk2 *sp9;
+    Unk1 *gp;
     s32 c;
 
-    idx = (s16) (*(s16 *) (param_1 + 0x13e) - 3);
+    idx = (s16) (param_1->unk_13e - 3);
     if (idx < 0) {
         goto zero;
     }
@@ -41,12 +60,12 @@ have:
     if (ent == 0) {
         goto ret0;
     }
-    iVar4 = func_02038620(param_1, ent);
+    iVar4 = func_02038620((u8 *) param_1, ent);
     bound = (iVar4 << 4) >> 16;
-    sp9   = *(u8 **) (param_1 + 0x9e8);
-    gp    = *(u8 **) &data_0215a048;
-    hv    = data_02139ffc[*(u16 *) (gp + 6)];
-    iVar6 = *(s32 *) (sp9 + 0xc);
+    sp9   = (Unk2 *) (param_1->unk_9e8);
+    gp    = (Unk1 *) (*(u8 **) &data_0215a048);
+    hv    = data_02139ffc[gp->unk_06];
+    iVar6 = sp9->unk_0c;
     if (iVar6 < 0xccd) {
         bucket = 0;
     } else if (iVar6 <= 0x119a) {
@@ -77,7 +96,7 @@ have:
             res = 3;
             break;
     }
-    c = *(s8 *) (param_1 + 139);
+    c = param_1->unk_8b;
     if (c == 1) {
         goto c1;
     }

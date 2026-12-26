@@ -1,5 +1,30 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+    s32 unk_10;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x58];
+    s16 unk_58;
+    u8 unk_5a[0x6];
+    s32 unk_60;
+    u8 unk_64[0x16];
+    s16 unk_7a;
+} Obj;
+
 extern void *data_0215a064;
 extern void *data_0215a048;
 extern void *data_021555f8;
@@ -13,32 +38,32 @@ typedef struct UnkStruct_02114a1c {
 s32 func_02114a1c(void) {
     s16 temp_r12;
     s32 var_r3;
-    void *var_r2;
+    Unk3 *var_r2;
     s32 ret;
     UnkStruct_02114a1c sp0;
 
-    if (M2C_FIELD(data_0215a064, s16 *, 0x58) == -2) {
-        temp_r12 = M2C_FIELD(data_0215a064, s16 *, 0x7A);
-        var_r3   = M2C_FIELD(data_0215a048, s32 *, 0xC);
+    if (((Obj *) data_0215a064)->unk_58 == -2) {
+        temp_r12 = ((Obj *) data_0215a064)->unk_7a;
+        var_r3   = ((Unk1 *) data_0215a048)->unk_0c;
         ret      = 0;
-        if (((s32) temp_r12 < 0) || ((s32) M2C_FIELD(data_021555f8, s16 *, 0x20) <= (s32) temp_r12)) {
-            var_r2 = NULL;
+        if (((s32) temp_r12 < 0) || ((s32) ((Unk2 *) data_021555f8)->unk_20 <= (s32) temp_r12)) {
+            var_r2 = (Unk3 *) NULL;
         } else {
-            var_r2 = M2C_FIELD((data_021555f8 + (temp_r12 * 4)), void **, 4);
+            var_r2 = (Unk3 *) (M2C_FIELD((data_021555f8 + (temp_r12 * 4)), void **, 4));
         }
         if (var_r2 == NULL) {
             goto end;
         }
-        if (M2C_FIELD(var_r2, s16 *, 0x90) == 3) {
+        if (var_r2->unk_90 == 3) {
             goto end;
         }
-        sp0 = *(UnkStruct_02114a1c *) ((s8 *) var_r2 + 0xBC);
-        ret = var_r3 + M2C_FIELD(data_0215a048, s32 *, 0x10) - sp0.unk_08;
+        sp0 = *(UnkStruct_02114a1c *) ((s8 *) (u8 *) var_r2 + 0xBC);
+        ret = var_r3 + ((Unk1 *) data_0215a048)->unk_10 - sp0.unk_08;
         if (ret < 0) {
             ret = 0;
         }
     end:
         return ret;
     }
-    return M2C_FIELD(data_0215a064, s32 *, 0x60);
+    return ((Obj *) data_0215a064)->unk_60;
 }

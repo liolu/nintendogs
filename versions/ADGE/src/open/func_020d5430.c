@@ -1,5 +1,10 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+} Obj;
+
 extern void *data_02159e6c;
 
 s32 func_02002330(void);
@@ -44,7 +49,7 @@ void func_020d5430(void) {
             }
         } else {
         do_else:
-            if (data_02159e6c != NULL && M2C_FIELD(data_02159e6c, s16 *, 4) != 0) {
+            if (data_02159e6c != NULL && ((Obj *) data_02159e6c)->unk_04 != 0) {
                 if (b == 0) {
                     mode = 2;
                     b    = 1;

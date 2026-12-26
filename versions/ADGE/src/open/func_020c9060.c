@@ -1,6 +1,12 @@
 #include "m2c.h"
 
 typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+    u16 unk_04;
+} Obj;
+
+typedef struct {
     u8 language;
     u8 favoriteColour;
     u8 month;
@@ -20,10 +26,10 @@ void func_020c9060(void) {
     volatile u16 pad = 0;
     OSOwnerInfo info;
 
-    M2C_FIELD(data_02159e10, u16 *, 0) = 0;
-    M2C_FIELD(data_02159e10, u16 *, 2) = 0;
-    M2C_FIELD(data_02159e10, u16 *, 4) = 1;
+    ((Obj *) data_02159e10)->unk_00 = 0;
+    ((Obj *) data_02159e10)->unk_02 = 0;
+    ((Obj *) data_02159e10)->unk_04 = 1;
     func_0206cbc4(pad, &data_02159e18, 8);
     func_02080d78(&info);
-    M2C_FIELD(data_02159e10, u16 *, 4) = 1;
+    ((Obj *) data_02159e10)->unk_04 = 1;
 }

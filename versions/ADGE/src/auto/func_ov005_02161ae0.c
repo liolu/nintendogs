@@ -1,11 +1,8 @@
 /* compiler: 1.2/base */
 /* func_ov005_02163a40 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern s32 data_ov005_02165ea8;
-extern s32 data_ov005_02165ea4;
-extern s32 data_ov005_02165ea0;
-extern s32 data_ov005_02165e8c;
 extern s32 func_02028120(u8 *p);
 extern void func_0202755c(u8 *p, s32 *q);
 extern void func_020275cc(u8 *p, s32 *q);
@@ -33,14 +30,14 @@ void func_ov005_02161ae0(u8 *param_1, s32 *param_2, s32 *param_3) {
     cp[7] = frame[7];
     cp[8] = frame[8];
     func_020275cc(param_1, aiStack_84);
-    func_01ff832c(((s32) ((u32) (((s64) (-data_ov005_02165ea8) * (s64) (iVar2) + 0x800) >> 12))), cp, aiStack_84, aiStack_84);
-    func_01ff832c(((s32) ((u32) (((s64) (data_ov005_02165ea4) * (s64) (iVar2) + 0x800) >> 12))), cp + 3, aiStack_84,
+    func_01ff832c(((s32) ((u32) (((s64) (-data_ov005_02165ea8) * (s64) iVar2 + 0x800) >> 12))), cp, aiStack_84, aiStack_84);
+    func_01ff832c(((s32) ((u32) (((s64) data_ov005_02165ea4 * (s64) iVar2 + 0x800) >> 12))), cp + 3, aiStack_84,
                   aiStack_84);
-    func_01ff832c(((s32) ((u32) (((s64) (data_ov005_02165ea0) * (s64) (iVar2) + 0x800) >> 12))), cp + 6, aiStack_84,
+    func_01ff832c(((s32) ((u32) (((s64) data_ov005_02165ea0 * (s64) iVar2 + 0x800) >> 12))), cp + 6, aiStack_84,
                   aiStack_84);
     func_02027590(param_1, aiStack_90);
     func_0206823c(aiStack_90, aiStack_84, aiStack_78);
     func_01ff832c(0x800, aiStack_78, aiStack_84, param_2);
     iVar2    = func_02028120(param_1);
-    *param_3 = ((s32) ((u32) (((s64) (data_ov005_02165e8c) * (s64) (iVar2) + 0x800) >> 12)));
+    *param_3 = ((s32) ((u32) (((s64) data_ov005_02165e8c * (s64) iVar2 + 0x800) >> 12)));
 }

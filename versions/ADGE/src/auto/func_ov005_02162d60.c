@@ -1,20 +1,20 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_ov005_02164cc0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-static inline u8 SwapByte(u32 v, vu8 *p)
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    u32 unk_08;
+} Obj;
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
 extern u8 data_ov005_02165fa4[];
-extern u8 data_ov005_02165ec4[];
-extern u8 data_ov005_02165ec8[];
-extern u8 data_ov005_02165ee0[];
-extern u8 data_ov005_02165ef4[];
-extern u8 data_ov005_02165ef8[];
-extern u8 data_ov005_02165f0c[];
 extern u8 *func_020038a8(u8 *p, u32 n);
 extern void func_020c9f18(u8 *p);
 extern void func_020ca4b0(u8 *p, u32 fn);
@@ -41,8 +41,6 @@ s32 func_ov005_02162d60(u8 *param_1)
   u8 *puVar4;
   u8 *puVar5;
   u8 *puVar7;
-  u8 *pa;
-  s32 iVar6;
   s32 iVar9;
   u8 acStack_50[64];
   if (*(u8 **)data_ov005_02165fa4 != 0) {
@@ -78,8 +76,8 @@ s32 func_ov005_02162d60(u8 *param_1)
   func_020ca944(*(u8 **)(*(u8 **)data_ov005_02165fa4 + 0x84), param_1, 1);
   puVar3 = *(u8 **)(*(u8 **)(*(u8 **)data_ov005_02165fa4 + 0x84) + 0x78);
   func_020c93d4(puVar3, (u32)*(u8 **)(*(u8 **)data_ov005_02165fa4 + 0x80));
-  SwapByte(0, (vu8 *)puVar3);
-  *(u32 *)(puVar3 + 8) = 0x1000;
+  SwapByte(0, (u8 *)puVar3);
+  ((Obj *) puVar3)->unk_08 = 0x1000;
   func_020066f0(0xb, (u32)func_ov005_02162308);
   return (s32)*(u8 **)data_ov005_02165fa4;
 }

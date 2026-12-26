@@ -1,11 +1,26 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 /* func_020b8edc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-typedef volatile s16 vs16;
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+    u16 unk_06;
+} Unk2;
 
-extern u8 data_0214cae0[];
-extern u8 data_0214cae4[];
+typedef struct {
+    u8 unk_00[0x10];
+    u32 unk_10;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x1c];
+    s16 unk_1c;
+} Obj;
+
+typedef s16 s16;
+
 extern u8 *data_0215a04c;
 extern u8 *data_0215a064;
 extern u8 *data_02159e30;
@@ -21,11 +36,11 @@ extern u8 *func_020cbbe8(s32 a, s32 b, s32 c);
 u8 *func_0212237c(u32 param_1, s32 param_2) {
     s32 iVar4;
     u8 *r4;
-    u8 *pq;
+    Unk2 *pq;
     s32 sv;
     s32 a0;
     s32 b1;
-    vs16 *q1;
+    s16 *q1;
 
     iVar4 = 0;
     r4    = data_0214cae0;
@@ -53,7 +68,7 @@ HI:
     }
     goto C15;
 A0:
-    func_01ffdb08(*(s16 *) (data_0215a04c + 28));
+    func_01ffdb08(((Obj *) data_0215a04c)->unk_1c);
     func_0202816c();
     r4 = func_020cf098() + 12;
     goto END;
@@ -65,7 +80,7 @@ A2:
     goto SH2;
 NZ2:
     if (param_2 == 1) {
-        iVar4 = *(s16 *) (data_0215a04c + 28);
+        iVar4 = ((Obj *) data_0215a04c)->unk_1c;
     }
 SH2:
     if (func_01ffdb08(iVar4) == 0) {
@@ -81,7 +96,7 @@ A5:
     goto SH5;
 NZ5:
     if (param_2 == 1) {
-        iVar4 = *(s16 *) (data_0215a04c + 28);
+        iVar4 = ((Obj *) data_0215a04c)->unk_1c;
     }
 SH5:
     if (func_01ffdb08(iVar4) == 0) {
@@ -90,46 +105,46 @@ SH5:
     r4 = func_020cabcc(func_020280f0(), param_2);
     goto END;
 A6:
-    q1 = (vs16 *) (data_0215a064 + 260);
+    q1 = (s16 *) (data_0215a064 + 260);
     a0 = ((s16 *) (data_0215a064 + 256))[2];
     b1 = q1[1];
-    pq = func_020e8384(a0, b1);
-    r4 = func_020cbbe8(*(u32 *) (data_02159e30 + 0x10), *(u16 *) (pq + 6), 0);
+    pq = (Unk2 *) func_020e8384(a0, b1);
+    r4 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_10, pq->unk_06, 0);
     goto END;
 C14:
-    q1 = (vs16 *) (data_0215a064 + 260);
+    q1 = (s16 *) (data_0215a064 + 260);
     a0 = ((s16 *) (data_0215a064 + 256))[2];
     b1 = q1[1];
-    pq = func_020e8384(a0, b1);
-    r4 = func_020cbbe8(*(u32 *) (data_02159e30 + 0x10), *(u16 *) (pq + 6), 1);
+    pq = (Unk2 *) func_020e8384(a0, b1);
+    r4 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_10, pq->unk_06, 1);
     goto END;
 C15:
-    q1 = (vs16 *) (data_0215a064 + 260);
+    q1 = (s16 *) (data_0215a064 + 260);
     a0 = ((s16 *) (data_0215a064 + 256))[2];
     b1 = q1[1];
-    pq = func_020e8384(a0, b1);
-    sv = *(s16 *) (pq + 4);
+    pq = (Unk2 *) func_020e8384(a0, b1);
+    sv = pq->unk_04;
     switch (sv) {
         case 0:
-            r4 = func_020cbbe8(*(u32 *) (data_02159e30 + 0x10), 4000, 1);
+            r4 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_10, 4000, 1);
             goto END;
         case 1:
-            r4 = func_020cbbe8(*(u32 *) (data_02159e30 + 0x10), 4000, 3);
+            r4 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_10, 4000, 3);
             goto END;
         case 2:
-            r4 = func_020cbbe8(*(u32 *) (data_02159e30 + 0x10), 4000, 4);
+            r4 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_10, 4000, 4);
             goto END;
         case 3:
-            r4 = func_020cbbe8(*(u32 *) (data_02159e30 + 0x10), 4000, 0);
+            r4 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_10, 4000, 0);
             goto END;
         case 4:
-            r4 = func_020cbbe8(*(u32 *) (data_02159e30 + 0x10), 4000, 2);
+            r4 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_10, 4000, 2);
             goto END;
         case 5:
-            r4 = func_020cbbe8(*(u32 *) (data_02159e30 + 0x10), 4000, 5);
+            r4 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_10, 4000, 5);
             goto END;
         case 6:
-            r4 = func_020cbbe8(*(u32 *) (data_02159e30 + 0x10), 4000, 6);
+            r4 = func_020cbbe8(((Unk1 *) data_02159e30)->unk_10, 4000, 6);
             goto END;
         default:
             r4 = data_0214cae4;

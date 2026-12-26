@@ -21,22 +21,22 @@ typedef struct {
 } Path;
 
 typedef struct {
-    u8 pad00[0x18];
+    u8 unk_00[0x18];
     Path *paths;            /* 0x18 */
     Cell *cells;            /* 0x1c */
 } Mgr;
 
 typedef struct {
-    u8 pad00[0x2c];
+    u8 unk_00[0x2c];
     s32 id;                 /* 0x2c */
     void *list;             /* 0x30 */
     s32 dir;                /* 0x34 */
 } Ctl;
 
 typedef struct {
-    u8 pad00[4];
+    u8 unk_00[4];
     u16 angle;              /* 0x04 */
-    u8 pad06[2];
+    u8 unk_06[2];
     VecFx32 pos;            /* 0x08 */
     u8 pad14[0x20 - 0x14];
     s32 path;               /* 0x20 */
@@ -52,19 +52,19 @@ typedef struct {
 } Rng;
 
 typedef struct {
-    u8 pad00[0x30];
+    u8 unk_00[0x30];
     VecFx32 pos;            /* 0x30 */
 } Ani;
 
 typedef struct {
-    u8 pad00[0x1c];
+    u8 unk_00[0x1c];
     Ani *ani;               /* 0x1c */
     u8 pad20[0x84 - 0x20];
     u16 flags;              /* 0x84 */
 } Flg;
 
 typedef struct {
-    u8 pad000[0x97];
+    u8 unk_00[0x97];
     u8 b97;                 /* 0x097 */
     u8 pad098[0xfc - 0x98];
     u16 ufc;                /* 0x0fc */

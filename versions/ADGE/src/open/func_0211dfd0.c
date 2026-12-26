@@ -1,6 +1,12 @@
 #include "m2c.h"
-void func_0211dfd0(void *arg0) {
-    switch (M2C_FIELD(arg0, s16 *, 0x2E)) {
+
+typedef struct {
+    u8 unk_00[0x2e];
+    s16 unk_2e;
+    s16 unk_30;
+} Obj;
+void func_0211dfd0(Obj *arg0) {
+    switch (arg0->unk_2e) {
         case 0:
             func_02116da0(arg0);
             return;
@@ -11,9 +17,9 @@ void func_0211dfd0(void *arg0) {
                 return;
             }
             if (func_ov004_0215ab08() == 0) {
-                M2C_FIELD(arg0, s16 *, 0x2E)      = 2;
-                M2C_FIELD(arg0, s16 *, 0x30)      = 0;
-                M2C_FIELD(arg0 + 0x100, s16 *, 0) = 7;
+                arg0->unk_2e      = 2;
+                arg0->unk_30      = 0;
+                M2C_FIELD((u8 *) arg0 + 0x100, s16 *, 0) = 7;
             }
             return;
         case 2:

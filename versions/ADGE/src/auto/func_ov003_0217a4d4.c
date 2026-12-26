@@ -2,6 +2,11 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x1c];
+    u8 *unk_1c;
+} Obj;
+
+typedef struct {
     s32 a;
     s32 b;
     s32 c;
@@ -18,7 +23,7 @@ void func_ov003_0217a4d4(void *arg0) {
     u8 *src;
 
     func_02039128(arg0);
-    src                   = *(u8 **) (data_0215a064 + 0x1C) + 0x30;
+    src                   = ((Obj *) data_0215a064)->unk_1c + 0x30;
     *(Vec3 *) (p + 0x278) = *(Vec3 *) src;
     *(Vec3 *) (p + 0x3B4) = *(Vec3 *) (p + 0x278);
     func_02037130(arg0, 0x300);

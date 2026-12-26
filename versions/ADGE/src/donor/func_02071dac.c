@@ -121,7 +121,7 @@ typedef struct SoundArcSeqInfo {
     u8 channelPrio;
     u8 playerPrio;
     u8 playerNo;
-    u16 pad_0a;
+    u16 unk_0a;
 } SoundArcSeqInfo;
 typedef struct SoundArcSeqInfoTable {
     u32 count;
@@ -156,7 +156,7 @@ typedef struct SoundArcFileTable {
     SoundArcFileEntry entries[1];
 } SoundArcFileTable;
 typedef struct SoundArc {
-    u8 pad_00[0x10];
+    u8 unk_00[0x10];
     u32 symbolOffset;
     u32 symbolSize;
     u32 infoOffset;

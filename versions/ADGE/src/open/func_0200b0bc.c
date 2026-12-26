@@ -7,7 +7,7 @@ typedef struct {
 } VecFx32;
 
 s32 func_0200b0bc(VecFx32 *p, s32 ax, s32 az, s32 bx, s32 bz, s32 x1, s32 z1, s32 x2, s32 z2) {
-#define FX_Mul(x, y) ((s32) (((s64) (x) * (y) + 0x800) >> 12))
+#define FX_Mul(x, y) ((s32) (((s64) x * (y) + 0x800) >> 12))
     s32 dx1 = x1 - p->x;
     s32 dz1 = z1 - p->z;
     s32 dx2 = x2 - p->x;

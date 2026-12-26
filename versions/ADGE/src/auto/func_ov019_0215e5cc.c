@@ -2,30 +2,43 @@
 /* func_ov019_0216052c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x1e];
+    u16 unk_1e;
+    u8 unk_20[0xc];
+    s16 unk_2c;
+    u8 unk_2e[0x2];
+    s32 unk_30;
+    s32 unk_34;
+    s32 unk_38;
+    u8 unk_3c[0x70];
+    u8 *unk_ac;
+} Obj;
+
 extern s32 func_ov019_0215ad48(s32 a);
 extern void func_ov019_0215ab28(s32 a, s32 *b);
 extern void func_0206823c(s32 *a, void *b, s32 *c);
 
-void func_ov019_0215e5cc(u8 *param_1) {
+void func_ov019_0215e5cc(Obj *param_1) {
     s32 iVar4;
     s32 aStack[3];
-    iVar4 = func_ov019_0215ad48((s16) * (s16 *) (param_1 + 0x2c));
+    iVar4 = func_ov019_0215ad48((s16) param_1->unk_2c);
     if (iVar4 == 0) {
         return;
     }
-    if (*(s32 *) (param_1 + 0x34) > 0) {
-        *(s32 *) (*(u8 **) (param_1 + 0xac) + 8) = 1;
+    if (param_1->unk_34 > 0) {
+        *(s32 *) (param_1->unk_ac + 8) = 1;
     }
-    if (*(s32 *) (*(u8 **) (param_1 + 0xac) + 8) != 0) {
+    if (*(s32 *) (param_1->unk_ac + 8) != 0) {
         func_ov019_0215ab28(iVar4, aStack);
-        func_0206823c(aStack, param_1 + 0x3c, aStack);
-        *(s32 *) (param_1 + 0x30) = (*(s32 *) (param_1 + 0x30) + aStack[0]) >> 2;
-        *(s32 *) (param_1 + 0x38) = (*(s32 *) (param_1 + 0x38) + aStack[2]) >> 2;
+        func_0206823c(aStack, (u8 *) param_1 + 0x3c, aStack);
+        param_1->unk_30 = (param_1->unk_30 + aStack[0]) >> 2;
+        param_1->unk_38 = (param_1->unk_38 + aStack[2]) >> 2;
         if (((s32) ((((s64) (aStack[2]) * (aStack[2])) + 0x800) >> 12)) +
                 (((s32) ((((s64) (aStack[0]) * (aStack[0])) + 0x800) >> 12)) +
                  ((s32) ((((s64) (aStack[1]) * (aStack[1])) + 0x800) >> 12))) <
             0x802) {
-            *(u16 *) (param_1 + 0x1e) = 3;
+            param_1->unk_1e = 3;
         }
         return;
     }

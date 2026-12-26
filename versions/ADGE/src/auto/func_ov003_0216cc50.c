@@ -3,9 +3,9 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad0[0x93];
+    u8 unk_00[0x93];
     u8 f93;
-    u8 pad1[3];
+    u8 unk_94[3];
     u8 f97;
     u8 f98;
     u8 pad2[0x152 - 0x99];

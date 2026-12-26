@@ -1,15 +1,39 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x7a];
+    s16 unk_7a;
+    u8 unk_7c[0xc];
+    s16 unk_88;
+    u8 unk_8a[0xe];
+    s32 unk_98;
+} Obj;
 extern void *data_021555f8;
 extern void *data_0215a064;
-extern M2C_UNK data_0213ef18;
 extern s32 func_020b28d8(void);
 extern s32 func_02044980(M2C_UNK);
 extern void func_020b95d0(s32, s32, s32, s32);
 typedef struct {
-    u8 pad0[0x90];
+    u8 unk_00[0x90];
     s16 f90;
     s16 f92;
-    s16 pad94[2];
+    s16 unk_94[2];
     s16 f98;
 } W;
 #pragma opt_if_convert off
@@ -22,27 +46,27 @@ void func_020bbd7c(s32 arg0, s32 arg1, s32 arg2) {
     s32 st;
     s32 flag;
 
-    idx = *(s16 *) ((u8 *) data_0215a064 + 0x7A);
+    idx = ((Obj *) data_0215a064)->unk_7a;
     if (idx >= 0) {
-        if (*(s16 *) ((u8 *) data_021555f8 + 0x20) > idx) {
+        if (((Unk1 *) data_021555f8)->unk_20 > idx) {
             goto load;
         }
     }
     obj = (W *) 0;
     goto join;
 load:
-    obj = (W *) *(volatile u32 *) ((u8 *) data_021555f8 + idx * 4 + 4);
+    obj = (W *) *(u32 *) ((u8 *) data_021555f8 + idx * 4 + 4);
 join:
     ret = func_020b28d8();
-    sw  = *(volatile s16 *) ((u8 *) obj + 0x90);
+    sw  = ((Unk2 *) obj)->unk_90;
     if ((u16) ((s16) (sw - 2)) <= 1) {
-        M2C_FIELD(&data_0213ef18, s32 *, 4) = 0;
+        ((Unk3 *) &data_0213ef18)->unk_04 = 0;
         func_020b95d0(arg0, 0x10, -1, 0);
         return;
     }
     if (sw == 6) {
         id = obj->f98;
-        if (M2C_FIELD(&data_0213ef18, s32 *, 4) != 0) {
+        if (((Unk3 *) &data_0213ef18)->unk_04 != 0) {
             func_020b95d0(arg0, 0x1A, id, 0);
             return;
         }
@@ -50,8 +74,8 @@ join:
         if (id != -1) {
             func_020b95d0(arg0, 0x19, id, 0);
         }
-        if (*(s32 *) ((u8 *) data_0215a064 + 0x98) > 8 && *(s16 *) ((u8 *) data_0215a064 + 0x88) > 0x50) {
-            M2C_FIELD(&data_0213ef18, s32 *, 4) = 1;
+        if (((Obj *) data_0215a064)->unk_98 > 8 && ((Obj *) data_0215a064)->unk_88 > 0x50) {
+            ((Unk3 *) &data_0213ef18)->unk_04 = 1;
         }
         return;
     }
@@ -76,19 +100,19 @@ test:
         goto notify;
     }
     if (st == 3 || st == 6 || st == 8) {
-        if (*(volatile s16 *) ((u8 *) obj + 0x90) == 4) {
+        if (*(s16 *) ((u8 *) obj + 0x90) == 4) {
             flag = 1;
             goto test2;
         }
     }
     if (st == 5) {
-        if (*(volatile s16 *) ((u8 *) obj + 0x90) == 7) {
+        if (*(s16 *) ((u8 *) obj + 0x90) == 7) {
             flag = 1;
             goto test2;
         }
     }
     if (st == 5) {
-        if (*(volatile s16 *) ((u8 *) obj + 0x90) == 1) {
+        if (*(s16 *) ((u8 *) obj + 0x90) == 1) {
             flag = 1;
             goto test2;
         }

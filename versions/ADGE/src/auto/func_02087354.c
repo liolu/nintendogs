@@ -2,6 +2,11 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x10];
+    s32 unk_10;
+} Obj;
+
 void func_0207f670(M2C_UNK);
 M2C_UNK func_02080c28(void);
 void func_02080c3c(M2C_UNK);
@@ -14,7 +19,7 @@ s32 func_02087354(s32 arg0) {
     s32 var_r6;
 
     temp_r5 = func_02080c28();
-    if (M2C_FIELD(arg0, volatile s32 *, 0x10) & 8) {
+    if (M2C_FIELD(arg0, s32 *, 0x10) & 8) {
         var_r0 = 1;
     } else {
         var_r0 = 0;
@@ -31,17 +36,17 @@ s32 func_02087354(s32 arg0) {
             var_r0_2 = 0;
         }
         if (var_r0_2 != 0) {
-            M2C_FIELD(arg0, volatile s32 *, 0x10) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x10) | 0x40);
+            ((Obj *) arg0)->unk_10 = (s32) (((Obj *) arg0)->unk_10 | 0x40);
             do {
                 func_0207f670(arg0 + 0xE);
-                if (M2C_FIELD(arg0, volatile s32 *, 0x10) & 0x40) {
+                if (M2C_FIELD(arg0, s32 *, 0x10) & 0x40) {
                     var_r0_3 = 1;
                 } else {
                     var_r0_3 = 0;
                 }
             } while (var_r0_3 != 0);
         } else {
-            M2C_FIELD(arg0, volatile s32 *, 0x10) = (s32) (M2C_FIELD(arg0, volatile s32 *, 0x10) | 8);
+            ((Obj *) arg0)->unk_10 = (s32) (((Obj *) arg0)->unk_10 | 8);
         }
     }
     func_02080c3c(temp_r5);

@@ -17,12 +17,12 @@ typedef struct {
 } Pt;
 
 typedef struct {
-    u8 pad00[0x22];
+    u8 unk_00[0x22];
     s16 num;
 } Cnt;
 
 typedef struct {
-    u8 pad00[0x18];
+    u8 unk_00[0x18];
     Ent *ents;
     Pt *pts;
     Cnt *cnt;
@@ -43,28 +43,28 @@ typedef struct {
 } Game;
 
 typedef struct {
-    u8 pad00[0x84];
+    u8 unk_00[0x84];
     u16 flags;
 } Sys;
 
 typedef struct {
-    u8 pad00[0x2c];
+    u8 unk_00[0x2c];
     s32 id;
     s32 f30;
     s32 dir;
 } Obj;
 
 typedef struct {
-    u8 pad00[4];
+    u8 unk_00[4];
     u16 ang;
-    u16 pad06;
+    u16 unk_06;
     VecFx32 pos;
     u8 pad14[0x20 - 0x14];
     s32 idx;
 } Ent2;
 
 typedef struct {
-    u8 pad00[0x14];
+    u8 unk_00[0x14];
     s32 f14;
     s32 f18;
     s32 f1c;
@@ -78,9 +78,9 @@ typedef struct {
 } Path;
 
 typedef struct {
-    u8 pad00[0x93];
+    u8 unk_00[0x93];
     u8 f93;
-    u8 pad94[3];
+    u8 unk_94[3];
     u8 f97;
     u8 f98;
     u8 pad99[0xb0 - 0x99];
@@ -330,7 +330,7 @@ void func_ov006_0215b438(Dog *p)
     switch (p->state) {
     case 0: {
         s32 lim = func_02028114(p);
-        inc = func_02036c18(p, 256, anim) < ((fx32)(((s64)(lim) * (0x4000) + 0x800) >> 12));
+        inc = func_02036c18(p, 256, anim) < ((fx32)(((s64) lim * (0x4000) + 0x800) >> 12));
         if (dist < 1000) {
             p->f93 = 5;
             p->f98 = 6;

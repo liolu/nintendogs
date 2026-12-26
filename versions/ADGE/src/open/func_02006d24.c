@@ -1,8 +1,4 @@
 #include "m2c.h"
-extern void func_0207d3c8();
-extern void func_02003970();
-extern volatile s32 data_0214cd14;
-extern void *data_0214d628;
 s32 func_02073a6c(s32, s32);
 s32 func_020739c8(s32);
 s32 _s32_div_f(s32);

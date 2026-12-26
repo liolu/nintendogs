@@ -3,6 +3,54 @@
 /* func_020219d8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xd];
+    u8 unk_0d;
+} Unk5;
+
+typedef struct {
+    u8 unk_00[0xaa];
+    u8 unk_aa;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x1c];
+    u8 unk_a5;
+    u8 unk_a6;
+    u8 unk_a7;
+    u8 unk_a8;
+    u8 unk_a9[0x47];
+    u16 unk_f0;
+    u8 unk_f2[0x2];
+    u16 unk_f4;
+    u16 unk_f6;
+    u8 unk_f8[0x1a];
+    u16 unk_112;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x5];
+    s8 unk_05;
+    u8 unk_06[0x7];
+    u8 unk_0d;
+    u8 unk_0e;
+    u8 unk_0f;
+    u8 unk_10[0x14];
+    u16 unk_24;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x9e8];
+    u8 *unk_9e8;
+} Obj;
+
 extern u8 *data_0214da84;
 extern u8 *data_02138ed4[];
 extern u8 data_02134fa8[];
@@ -16,7 +64,7 @@ static inline u8 *GetEnt(u8 *o, s16 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(u8 **) (o + 0x9e8) + 144 + i * 60;
+    return ((Obj *) o)->unk_9e8 + 144 + i * 60;
 }
 
 static inline s32 Sel(u8 *o, u8 *e) {
@@ -30,7 +78,7 @@ static inline s32 Sel(u8 *o, u8 *e) {
     if (a == 0) {
         return 0;
     }
-    b = *(u16 *) (e + 2);
+    b = ((Unk1 *) e)->unk_02;
     if (b == 0) {
         return 0;
     }
@@ -39,7 +87,7 @@ static inline s32 Sel(u8 *o, u8 *e) {
     } else {
         ent = data_02138ed4[a];
     }
-    return (s32) b < (data_02134fa8 + (ent[2] - 1) * 5)[(*(u8 **) (o + 0x9e8))[0x13] - 1] ? 1 : 2;
+    return (s32) b < (data_02134fa8 + (ent[2] - 1) * 5)[(((Obj *) o)->unk_9e8)[0x13] - 1] ? 1 : 2;
 }
 
 static inline s32 SelT(u8 *o, u8 *e, u8 *t79) {
@@ -53,7 +101,7 @@ static inline s32 SelT(u8 *o, u8 *e, u8 *t79) {
     if (a == 0) {
         return 0;
     }
-    b = *(u16 *) (e + 2);
+    b = ((Unk1 *) e)->unk_02;
     if (b == 0) {
         return 0;
     }
@@ -62,7 +110,7 @@ static inline s32 SelT(u8 *o, u8 *e, u8 *t79) {
     } else {
         ent = data_02138ed4[a];
     }
-    return (s32) b < (data_02134fa8 + (ent[2] - 1) * 5)[(*(u8 **) (o + 0x9e8))[0x13] - 1] ? 1 : 2;
+    return (s32) b < (data_02134fa8 + (ent[2] - 1) * 5)[(((Obj *) o)->unk_9e8)[0x13] - 1] ? 1 : 2;
 }
 
 s32 func_020219c8(u8 *p) {
@@ -119,7 +167,7 @@ F2:
     e1 = GetEnt(p, iVar7);
     e2 = GetEnt(p, iVar4);
     if (e2 != 0) {
-        *(vu8 *) (data_0214da84 + 0xd) = 1;
+        ((Unk2 *) data_0214da84)->unk_0d = 1;
         return 0;
     }
     res = Sel(p, e1);
@@ -169,23 +217,23 @@ F2:
             func_0209582c((s8) p[0x88], mask);
         } break;
         case 2:
-            *(vu8 *) (data_0214da84 + 0xd) = 1;
+            ((Unk2 *) data_0214da84)->unk_0d = 1;
             return 0;
     }
     {
         s8 v88;
-        v88                                  = *(s8 *) (p + 0x88);
-        *(volatile s8 *) (data_0214da84 + 5) = v88;
-        *(u16 *) (p + 0xf6)                  = iVar7;
-        *(u16 *) (p + 0xf4)                  = uVar3;
-        *(vu8 *) (p + 0xa7)                  = (u8) cls;
-        *(vu8 *) (p + 0xa8)                  = 1;
-        *(u16 *) (p + 256 + 18)              = 0;
-        *(u16 *) (p + 0xf0)                  = 4;
-        *(vu8 *) (p + 0xa5)                  = 0;
-        *(vu8 *) (data_0214da84 + 0xe)       = 0;
-        *(vu8 *) (data_0214da84 + 0xf)       = 1;
-        *(u16 *) (data_0214da84 + 0x24)      = 180;
+        v88                                  = ((Unk3 *) p)->unk_88;
+        ((Unk2 *) data_0214da84)->unk_05 = v88;
+        ((Unk3 *) p)->unk_f6                  = iVar7;
+        ((Unk3 *) p)->unk_f4                  = uVar3;
+        ((Unk3 *) p)->unk_a7                  = (u8) cls;
+        ((Unk3 *) p)->unk_a8                  = 1;
+        ((Unk3 *) p)->unk_112              = 0;
+        ((Unk3 *) p)->unk_f0                  = 4;
+        ((Unk3 *) p)->unk_a5                  = 0;
+        ((Unk2 *) data_0214da84)->unk_0e       = 0;
+        ((Unk2 *) data_0214da84)->unk_0f       = 1;
+        ((Unk2 *) data_0214da84)->unk_24      = 180;
         func_02022438(p);
         {
             s8 i;
@@ -199,7 +247,7 @@ F2:
                         ptr = *(u8 **) (data_0214da84 + 0x54 + i * 4);
                     }
                     if (ptr != 0) {
-                        *(vu8 *) (ptr + 0xaa) = 0;
+                        ((Unk4 *) ptr)->unk_aa = 0;
                     }
                 }
                 i = (s8) (i + 1);
@@ -207,15 +255,15 @@ F2:
         }
         func_02096b1c((s8) p[0x88]);
     }
-    *(vu8 *) (data_0214da84 + 0xd) = 2;
+    ((Unk2 *) data_0214da84)->unk_0d = 2;
     return 1;
 
 L574:
-    *(vu8 *) (data_0214da84 + 0xd) = 1;
+    ((Unk2 *) data_0214da84)->unk_0d = 1;
     return 0;
 
 L598:
-    *(vu8 *) (st + 0xd) = 1;
+    ((Unk5 *) st)->unk_0d = 1;
     return 0;
 
 Lret0:

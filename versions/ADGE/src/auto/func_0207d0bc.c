@@ -22,14 +22,14 @@ void func_0207d0bc(UnkFndList *list, void *target, void *obj) {
     } else if (target == list->unk_00) {
         func_0207d13c(list, obj);
     } else {
-        UnkFndLink *link     = ((UnkFndLink *) ((u32) (obj) + (list)->unk_0a));
-        void *prev           = ((UnkFndLink *) ((u32) (target) + (list)->unk_0a))->unk_00;
-        UnkFndLink *prevLink = ((UnkFndLink *) ((u32) (prev) + (list)->unk_0a));
+        UnkFndLink *link     = ((UnkFndLink *) ((u32) obj + (list)->unk_0a));
+        void *prev           = ((UnkFndLink *) ((u32) target + (list)->unk_0a))->unk_00;
+        UnkFndLink *prevLink = ((UnkFndLink *) ((u32) prev + (list)->unk_0a));
 
         link->unk_00                                               = prev;
         link->unk_04                                               = target;
         prevLink->unk_04                                           = obj;
-        ((UnkFndLink *) ((u32) (target) + (list)->unk_0a))->unk_00 = obj;
+        ((UnkFndLink *) ((u32) target + (list)->unk_0a))->unk_00 = obj;
         list->unk_08++;
     }
 }

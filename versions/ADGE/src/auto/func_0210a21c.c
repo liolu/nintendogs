@@ -2,15 +2,20 @@
  * -pragma "opt_common_subs off" */
 /* func_020f85d0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u8 data_02131964[];
-extern u8 data_0213195c[];
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+    u8 unk_10[0x4];
+    s32 unk_14;
+} Obj;
+
 extern void func_020eb9fc(int a, int b, int c);
 extern void func_020ebcb4(int a, int b, int c, int d);
 extern void func_020d5bb4(u8 *p, int a, int b, int c, int d, int e, int f, int g);
 
 void func_0210a21c(u8 *param_1) {
-    int iVar3;
     int iVar2;
     int local_40;
     u8 *pbVar1;
@@ -22,7 +27,7 @@ void func_0210a21c(u8 *param_1) {
     iVar2  = 0;
     do {
         func_020eb9fc(2, pbVar1[0], 1);
-        func_020ebcb4(2, pbVar1[0], 0, ((*(s32 *) (param_1 + 0xc)) << 4) >> 16);
+        func_020ebcb4(2, pbVar1[0], 0, ((((Obj *) param_1)->unk_0c) << 4) >> 16);
         iVar2  = iVar2 + 1;
         pbVar1 = pbVar1 + 1;
     } while (iVar2 < 12);
@@ -39,9 +44,9 @@ void func_0210a21c(u8 *param_1) {
                     func_020eb9fc(2, pp[0], 1);
                 }
                 if (jj == 0) {
-                    func_020ebcb4(2, pp[0], 0, (((*(s32 *) (param_1 + 0xc)) + (*(s32 *) (param_1 + 0x14))) * 0x10) >> 16);
+                    func_020ebcb4(2, pp[0], 0, (((((Obj *) param_1)->unk_0c) + (((Obj *) param_1)->unk_14)) * 0x10) >> 16);
                 } else {
-                    func_020ebcb4(2, pp[0], 0, (((*(s32 *) (param_1 + 0xc)) - (*(s32 *) (param_1 + 0x14))) * 0x10) >> 16);
+                    func_020ebcb4(2, pp[0], 0, (((((Obj *) param_1)->unk_0c) - (((Obj *) param_1)->unk_14)) * 0x10) >> 16);
                 }
                 pp = pp + 1;
                 kk = kk + 1;

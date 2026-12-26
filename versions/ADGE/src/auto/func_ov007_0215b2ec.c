@@ -1,6 +1,23 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x6];
+    s16 unk_06;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2c];
+    s32 unk_2c;
+    u16 unk_30;
+    s16 unk_32;
+    s32 unk_34;
+    u8 unk_38[0xc];
+    u16 unk_44;
+    s16 unk_46;
+    s32 unk_48;
+} Obj;
+
 M2C_UNK func_020bf9a8(u16);
 s32 func_020bfa64();
 M2C_UNK func_020bfa74(M2C_UNK *, u16, u16 *);
@@ -23,7 +40,7 @@ void func_ov007_0215b2ec(void *arg0) {
     s32 t;
     u16 v3;
     u16 v4;
-    u8 *r4;
+    Unk1 *r4;
 
     if (func_020bfe18() == 0) {
         return;
@@ -32,13 +49,13 @@ void func_ov007_0215b2ec(void *arg0) {
     if (cb != NULL) {
         cb(arg0);
     }
-    switch (*(s32 *) (data_ov007_0215e7e0 + 0x2C)) {
+    switch (((Obj *) data_ov007_0215e7e0)->unk_2c) {
         case 1:
             func_020c0448(&func_ov007_0215b548, (M2C_UNK *) &sp0);
             return;
         case 2:
-            *(u16 *) (data_ov007_0215e7e0 + 0x44) = 0;
-            *(s16 *) (data_ov007_0215e7e0 + 0x46) = 0x65;
+            ((Obj *) data_ov007_0215e7e0)->unk_44 = 0;
+            ((Obj *) data_ov007_0215e7e0)->unk_46 = 0x65;
             v4                                    = 1;
             t                                     = func_020bfa64();
             if (t == 0x8000) {
@@ -62,41 +79,41 @@ void func_ov007_0215b2ec(void *arg0) {
                 v3 = sp4;
             }
             if (v3 == 0x16) {
-                if (*(s32 *) (data_ov007_0215e7e0 + 0x34) == 1) {
+                if (((Obj *) data_ov007_0215e7e0)->unk_34 == 1) {
                     return;
                 }
-                *(s32 *) (data_ov007_0215e7e0 + 0x34) = 1;
-                *(u16 *) (data_ov007_0215e7e0 + 0x30) = v3;
-                *(s16 *) (data_ov007_0215e7e0 + 0x32) = 0x1E;
+                ((Obj *) data_ov007_0215e7e0)->unk_34 = 1;
+                ((Obj *) data_ov007_0215e7e0)->unk_30 = v3;
+                ((Obj *) data_ov007_0215e7e0)->unk_32 = 0x1E;
                 return;
             }
             if (v3 == 2) {
                 return;
             }
-            if (*(s32 *) (data_ov007_0215e7e0 + 0x34) == 1) {
+            if (((Obj *) data_ov007_0215e7e0)->unk_34 == 1) {
                 return;
             }
-            *(s32 *) (data_ov007_0215e7e0 + 0x34) = 1;
-            *(u16 *) (data_ov007_0215e7e0 + 0x30) = v3;
-            *(s16 *) (data_ov007_0215e7e0 + 0x32) = 0x1E;
+            ((Obj *) data_ov007_0215e7e0)->unk_34 = 1;
+            ((Obj *) data_ov007_0215e7e0)->unk_30 = v3;
+            ((Obj *) data_ov007_0215e7e0)->unk_32 = 0x1E;
             return;
         case 3:
-            *(u16 *) (data_ov007_0215e7e0 + 0x44) = func_020bfba4(*(u16 *) (data_ov007_0215e7e0 + 0x44));
-            func_020bf9a8(*(u16 *) (data_ov007_0215e7e0 + 0x44));
-            if (*(s32 *) (data_ov007_0215e7e0 + 0x48) == 1) {
-                r4                = func_020c0828();
-                *(s16 *) (r4 + 6) = func_020bfb34();
+            ((Obj *) data_ov007_0215e7e0)->unk_44 = func_020bfba4(((Obj *) data_ov007_0215e7e0)->unk_44);
+            func_020bf9a8(((Obj *) data_ov007_0215e7e0)->unk_44);
+            if (((Obj *) data_ov007_0215e7e0)->unk_48 == 1) {
+                r4                = (Unk1 *) func_020c0828();
+                r4->unk_06 = func_020bfb34();
             }
             if (func_020c0088(&func_ov007_0215a9cc, &sp2) != 0) {
                 return;
             }
             v3 = sp2;
-            if (*(s32 *) (data_ov007_0215e7e0 + 0x34) == 1) {
+            if (((Obj *) data_ov007_0215e7e0)->unk_34 == 1) {
                 return;
             }
-            *(s32 *) (data_ov007_0215e7e0 + 0x34) = 1;
-            *(u16 *) (data_ov007_0215e7e0 + 0x30) = v3;
-            *(s16 *) (data_ov007_0215e7e0 + 0x32) = 0xA;
+            ((Obj *) data_ov007_0215e7e0)->unk_34 = 1;
+            ((Obj *) data_ov007_0215e7e0)->unk_30 = v3;
+            ((Obj *) data_ov007_0215e7e0)->unk_32 = 0xA;
             return;
     }
 }

@@ -1,18 +1,11 @@
 #include "m2c.h"
+#include "globals.h"
 
-extern u8 data_0213e130[];
-extern u8 data_0213e148[];
-extern u8 data_0213e160[];
-extern u8 data_0213e178[];
-extern u8 data_0213e198[];
-extern u8 data_0213e1b4[];
-extern u8 data_0213e1d0[];
-extern u8 data_0213e1ec[];
-extern u8 data_0213e1f0[];
-extern u8 data_0213e20c[];
-extern u8 data_0213e224[];
-extern u8 data_0213e23c[];
-extern u8 data_0213e254[];
+typedef struct {
+    u8 unk_00[0x24];
+    s32 unk_24;
+} Obj;
+
 extern void *data_02159e70;
 extern void *data_02159e30;
 
@@ -64,7 +57,7 @@ void func_020a1e88(void) {
     func_020d6158(0x36, data_0213e20c, data_0213e224, data_0213e23c, data_0213e254);
     func_020d6384(2, 1, 8);
     func_020db55c();
-    handle = func_020cbbe8(M2C_FIELD(data_02159e30, s32 *, 0x24), 0x251D, 0);
+    handle = func_020cbbe8(((Obj *) data_02159e30)->unk_24, 0x251D, 0);
     func_020db0fc(0, h3, h1, 8, 0);
     func_020daae8(0, 8);
     func_020da98c(0, h2, 8, 0, handle);

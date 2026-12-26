@@ -1,5 +1,10 @@
 #include "m2c.h"
-extern u8 data_0214cad4[];
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xe];
+    s16 unk_0e;
+} Obj;
 extern u8 *data_0215a04c;
 extern s32 func_01ffdb08(s32 arg0);
 extern void *func_0202816c(void);
@@ -10,12 +15,12 @@ s32 func_0211e088(s32 arg0, s32 arg1) {
 
     switch (arg0) {
         case 0x30002:
-            if (arg1 == 0 && func_01ffdb08(*(s16 *) (data_0215a04c + 0xE)) != 0) {
+            if (arg1 == 0 && func_01ffdb08(((Obj *) data_0215a04c)->unk_0e) != 0) {
                 r = (s32) func_0202816c() + 0x78;
             }
             break;
         case 0x30005:
-            if (func_01ffdb08(*(s16 *) (data_0215a04c + 0xE)) != 0) {
+            if (func_01ffdb08(((Obj *) data_0215a04c)->unk_0e) != 0) {
                 r = func_020cabcc(func_020280f0(), arg1);
             }
             break;

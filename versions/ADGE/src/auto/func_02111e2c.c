@@ -37,7 +37,7 @@ typedef struct {
     u32 uStack_34;      /* 284 */
     s16 p288;
     s16 local_2e;       /* 290 */
-    s32 padEnd[2];
+    s32 unk_e0[2];
 } Frame;
 
 extern s32 func_02002e50(void);
@@ -66,7 +66,6 @@ void func_02111e2c(void) {
     s32 local_150;
     s32 iVar4;
     s32 uVar6;
-    void *piVar5;
 
     F.st[0] = -1;
     F.st[1] = -1;

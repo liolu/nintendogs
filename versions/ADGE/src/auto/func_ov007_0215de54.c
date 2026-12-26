@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" */
 /* func_ov007_0215fa6c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     s16 x;
@@ -56,17 +57,6 @@ typedef struct {
 } ScrnData;
 
 extern Work *data_ov007_0215e8d4;
-extern const char *data_ov007_0215e698;
-extern const char data_ov007_0215e6f0[];
-extern const char data_ov007_0215e700[];
-extern const char data_ov007_0215e714[];
-extern const char data_ov007_0215e730[];
-extern const char data_ov007_0215e748[];
-extern const char data_ov007_0215e75c[];
-extern const char data_ov007_0215e770[];
-extern const char data_ov007_0215e784[];
-extern const char data_ov007_0215e79c[];
-extern const char data_ov007_0215e7b4[];
 extern const Idx8 data_ov007_0215e6b0;
 extern const Idx8 data_ov007_0215e6d0;
 

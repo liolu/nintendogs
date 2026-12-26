@@ -1,9 +1,6 @@
 #include "m2c.h"
-extern s32 data_0215a03c;
-extern void *data_0215a04c;
 extern M2C_UNK (*data_02139cb4[])(M2C_UNK);
 void func_02111b88(void *p, s32 v);
-extern s8 data_0214ec20[];
 void func_0206373c(void *arg0);
 s32 func_02063750(void);
 M2C_UNK func_02080c28();

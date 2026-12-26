@@ -4,8 +4,8 @@
 
 extern void func_0206cbdc(u8 *src, u8 *dst, u32 n);
 
-static inline void SwapB(u32 v, vu8 *p) {
-    *(u8 *) (p) = (u8) (v);
+static inline void SwapB(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
 }
 
 void func_020cdee8(u16 *p0, u8 *p1) {
@@ -22,10 +22,10 @@ void func_020cdee8(u16 *p0, u8 *p1) {
     h          = p1[2];
     c          = (u32) b + 3;
     s          = (u32) p1 + 120;
-    SwapB(h, (vu8 *) a);
+    SwapB(h, (u8 *) a);
     n  = 16;
     a  = p1[3];
     p1 = b + 4;
-    SwapB(a, (vu8 *) c);
+    SwapB(a, (u8 *) c);
     func_0206cbdc((u8 *) s, p1, n);
 }

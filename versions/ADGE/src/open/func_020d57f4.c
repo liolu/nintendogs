@@ -1,4 +1,10 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+    s32 unk_10;
+} Obj;
 s32 func_02080c28(void);
 s32 func_020c1750(void);
 s32 func_020c1794(void);
@@ -38,7 +44,7 @@ test:
         case 1:
             if (func_020c1988() != 0) {
                 func_020c1b28(0);
-                func_020c1b0c(*(s32 *) ((u8 *) arg0 + 0xC), *(s32 *) ((u8 *) arg0 + 0x10));
+                func_020c1b0c(((Obj *) arg0)->unk_0c, ((Obj *) arg0)->unk_10);
                 arg0[3] = 2;
             }
             break;

@@ -3,6 +3,11 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x36cc];
+    u8 unk_36cc;
+} Obj;
+
+typedef struct {
     u8 p0[8];
     s32 cnt;
     u8 p1[6];
@@ -81,7 +86,7 @@ void func_ov004_0215d4b8(void)
         G->f12f0 = zero;
         *(u8 *)*(GS **)&data_ov004_0216e3c0 = 2;
         G = *(GS **)&data_ov004_0216e3c0;
-        *(u8 *)((u8 *)G + 0x3000 + 0x6cc) = (u8)zero;
+        ((Obj *) G)->unk_36cc = (u8)zero;
         return;
     }
     *(u8 *)G = 0;

@@ -10,12 +10,12 @@ extern u32 func_02080c28(void);
 extern void func_02080c3c(u32 e);
 extern void func_0207f670(Q *q);
 static inline void clr(u32 f) {
-    u32 v = *(vu32 *) ((u32) SDK_AUTOLOAD_DTCM_START + 0x3ff8);
+    u32 v = *(u32 *) ((u32) SDK_AUTOLOAD_DTCM_START + 0x3ff8);
     v &= ~f;
-    *(vu32 *) ((u32) SDK_AUTOLOAD_DTCM_START + 0x3ff8) = v;
+    *(u32 *) ((u32) SDK_AUTOLOAD_DTCM_START + 0x3ff8) = v;
 }
 static inline u32 get(void) {
-    return *(vu32 *) ((u32) SDK_AUTOLOAD_DTCM_START + 0x3ff8);
+    return *(u32 *) ((u32) SDK_AUTOLOAD_DTCM_START + 0x3ff8);
 }
 void func_0207eb80(s32 clear, u32 f) {
     u32 e = func_02080c28();

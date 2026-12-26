@@ -4,7 +4,7 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
-typedef volatile u32 vu32;
+typedef u32 u32;
 typedef volatile u16 vu16;
 typedef s32 BOOL;
 extern u32 func_0207ed9c(u32 mask);

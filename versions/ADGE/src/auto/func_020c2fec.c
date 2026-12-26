@@ -1,9 +1,15 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020d9484 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
-    u8 pad0[0x2c];
+    u8 unk_00[0x6];
+    u16 unk_06;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2c];
     u8 state;
     u8 pad2d[0x34 - 0x2d];
     s32 f34;
@@ -14,22 +20,6 @@ typedef struct {
 } Obj;
 
 extern u8 *data_0215a048;
-extern s32 data_02140c0c;
-extern s32 data_02140c08;
-extern s32 data_02140c04;
-extern s32 data_02140c00;
-extern s32 data_02140bfc;
-extern s32 data_02140bf0;
-extern s32 data_02140bf4;
-extern s32 data_02140bec;
-extern s32 data_02140be8;
-extern s32 data_02140be4;
-extern s32 data_02140be0;
-extern s32 data_02140bdc;
-extern s32 data_02140bd8;
-extern s32 data_02140bcc;
-extern s32 data_02140bd0;
-extern s32 data_02140c10;
 extern s32 func_02061d7c(void);
 
 static inline s32 FX_Mul(s32 v1, s32 v2)
@@ -47,7 +37,7 @@ static inline s32 RandLerp(s32 start, s32 end)
 void func_020c2fec(Obj *p, u8 state)
 {
     p->state = state;
-    if (*(u16 *)(data_0215a048 + 6) != 18) {
+    if (((Unk1 *) data_0215a048)->unk_06 != 18) {
         switch (p->state) {
         case 1:
             p->f34 = data_02140c0c;

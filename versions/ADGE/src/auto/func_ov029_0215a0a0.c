@@ -1,6 +1,18 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x18];
+    u8 *unk_18;
+    u8 *unk_1c;
+} Obj;
+
 void func_ov029_0215a2c4(void);
 void func_02003de8(s32);
 void func_0200412c(void);
@@ -32,7 +44,7 @@ s32 func_ov029_0215a0a0(void) {
     volatile s32 sp0;
     volatile s32 sp4;
     s32 var_r6;
-    u8 *r1;
+    Unk1 *r1;
     s32 c0;
     u16 var_r0;
 
@@ -42,14 +54,14 @@ s32 func_ov029_0215a0a0(void) {
     c0 = 0xc0;
     do {
         func_0200412c();
-        r1                = *(u8 **) (data_ov029_0215a540 + 0x18);
-        *(u16 *) (r1 + 2) = 0;
+        r1                = (Unk1 *) (((Obj *) data_ov029_0215a540)->unk_18);
+        r1->unk_02 = 0;
         sp0               = c0;
-        func_0206cbf8(sp0, *(s32 *) (r1 + 4), (*(u16 *) r1) * 8);
-        r1                = *(u8 **) (data_ov029_0215a540 + 0x1c);
-        *(u16 *) (r1 + 2) = 0;
+        func_0206cbf8(sp0, r1->unk_04, (*(u16 *) (u8 *) r1) * 8);
+        r1                = (Unk1 *) (((Obj *) data_ov029_0215a540)->unk_1c);
+        r1->unk_02 = 0;
         sp4               = c0;
-        func_0206cbf8(sp4, *(s32 *) (r1 + 4), (*(u16 *) r1) * 8);
+        func_0206cbf8(sp4, r1->unk_04, (*(u16 *) (u8 *) r1) * 8);
         func_020d6a50();
         var_r0 = func_02003a00();
         if (var_r0 != 0) {
@@ -59,10 +71,10 @@ s32 func_ov029_0215a0a0(void) {
             }
         }
         func_02003fa4(var_r0);
-        r1 = *(u8 **) (data_ov029_0215a540 + 0x18);
-        func_0206bb1c(*(s32 *) (r1 + 4), 0, (*(u16 *) r1) * 8);
-        r1 = *(u8 **) (data_ov029_0215a540 + 0x1c);
-        func_0206bab4(*(s32 *) (r1 + 4), 0, (*(u16 *) r1) * 8);
+        r1 = (Unk1 *) (((Obj *) data_ov029_0215a540)->unk_18);
+        func_0206bb1c(r1->unk_04, 0, (*(u16 *) (u8 *) r1) * 8);
+        r1 = (Unk1 *) (((Obj *) data_ov029_0215a540)->unk_1c);
+        func_0206bab4(r1->unk_04, 0, (*(u16 *) (u8 *) r1) * 8);
         func_020d6688();
         func_0207cb18();
         func_020d65a0();

@@ -1,16 +1,26 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_02093374 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u16 data_021314dc;
-extern u16 data_021314e8;
-extern u16 data_021314ec;
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u8 unk_08[0x6];
+    s8 unk_0e;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x141c];
+    u8 *unk_141c;
+} Obj;
+
 extern u8 *data_02159e38;
 extern s16 data_02131558[];
 extern void func_0206cbc4(u32 v, u8 *p, u32 n);
 extern void func_020cf19c(s16 *p, u32 n);
 
-static inline void SwapByte(u32 v, vu8 *p) {
+static inline void SwapByte(u32 v, u8 *p) {
     *p = v;
 }
 
@@ -46,17 +56,17 @@ u32 func_020ce250(u32 *p1, u8 *p2, s32 p3, u8 p4) {
     if (sel == 0xffff) {
         goto fin;
     }
-    base = *(u8 **) (data_02159e38 + 0x1000 + 0x41c) + 0x568;
+    base = ((Obj *) data_02159e38)->unk_141c + 0x568;
     tbl  = data_02131558;
     i    = 0;
     do {
-        if (tbl[0] == 3 && tbl[1] == (s16) sel && *(s8 *) (base + 14) == 0) {
+        if (tbl[0] == 3 && tbl[1] == (s16) sel && ((Unk1 *) base)->unk_0e == 0) {
             r5 = 1;
             if (p1 != 0) {
                 pa                  = ((vu32 *) p1)[0];
-                pb                  = ((vu32 *) p1)[1];
+                pb                  = ((u32 *) p1)[1];
                 *(u32 *) base       = pa;
-                *(u32 *) (base + 4) = pb;
+                ((Unk1 *) base)->unk_04 = pb;
             } else {
                 z = 0;
                 func_0206cbc4(z, base, 8);
@@ -64,14 +74,14 @@ u32 func_020ce250(u32 *p1, u8 *p2, s32 p3, u8 p4) {
             j = 0;
             do {
                 if (q2 != 0) {
-                    SwapByte(q2[j], (vu8 *) (base + j + 8));
+                    SwapByte(q2[j], (u8 *) (base + j + 8));
                 } else {
-                    SwapByte(0, (vu8 *) (base + j + 8));
+                    SwapByte(0, (u8 *) (base + j + 8));
                 }
                 j++;
             } while (j < 6);
-            SwapByte(q4, (vu8 *) (base + 14));
-            SwapByte((u8) i, (vu8 *) (base + 15));
+            SwapByte(q4, (u8 *) (base + 14));
+            SwapByte((u8) i, (u8 *) (base + 15));
             {
                 s16 t1 = tbl[1];
                 buf[0] = 3;

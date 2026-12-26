@@ -3,7 +3,7 @@
 #include "ctx.h"
 
 typedef struct {
-    vu16 v;
+    u16 v;
 } S2;
 
 extern u8 *data_02159e74;

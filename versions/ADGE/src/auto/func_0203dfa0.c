@@ -1,9 +1,10 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_0203e2c0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct Sub {
-    u8 pad0[0x10];
+    u8 unk_00[0x10];
     u8 cnt[0x40];
     s16 val[5];
     u8 pad5a[0x72 - 0x5a];
@@ -11,7 +12,7 @@ typedef struct Sub {
 } Sub;
 
 typedef struct Obj {
-    u8 pad0[0x8d];
+    u8 unk_00[0x8d];
     s8 sel;
     s8 best;
     u8 pad8f[0xd2 - 0x8f];
@@ -24,7 +25,6 @@ typedef struct Lim {
     s8 v[2];
 } Lim;
 
-extern s8 data_02139a3c[];
 
 void func_0203dfa0(Obj *p, s32 which) {
     Lim lim = *(Lim *) data_02139a3c;

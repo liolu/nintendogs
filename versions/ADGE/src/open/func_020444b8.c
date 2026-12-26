@@ -1,5 +1,5 @@
 #include "m2c.h"
-extern u8 data_0213aa1c[];
+#include "globals.h"
 void func_020444b8(s32 *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
     s32 *ent;
     s32 seed;

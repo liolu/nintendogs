@@ -3,6 +3,40 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x8];
+    u32 unk_08;
+} Unk5;
+
+typedef struct {
+    u8 unk_00[0x70];
+    s32 unk_70;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x70];
+    s32 unk_70;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x3c];
+    s16 unk_3c;
+    s16 unk_3e;
+    u8 unk_40[0x36];
+    u16 unk_76;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x7a];
+    s16 unk_7a;
+    s16 unk_7c;
+} Obj;
+
+typedef struct {
     s32 w[10];
 } W10;
 
@@ -65,8 +99,8 @@ extern void func_020ba364(s32 *a, s32 b);
 
 static inline s32 ScaleOf(void) {
     s32 i;
-    i = (s32) * (s16 *) ((u8 *) data_0215a064 + 0x7a);
-    if (i < 0 || *(s16 *) ((u8 *) data_021555f8 + 0x20) <= i) {
+    i = (s32) ((Obj *) data_0215a064)->unk_7a;
+    if (i < 0 || ((Unk1 *) data_021555f8)->unk_20 <= i) {
         i = 0;
     } else {
         i = *(s32 *) ((u8 *) data_021555f8 + i * 4 + 4);
@@ -168,8 +202,8 @@ void func_020b89fc(s32 *param_1, s32 param_2) {
     if (param_1[13] != param_1[12]) {
         param_1[14]                      = param_1[13];
         param_1[13]                      = param_1[12];
-        *(s16 *) (param_1 + 16)          = *(s16 *) ((u8 *) param_1 + 0x3e);
-        *(s16 *) ((u8 *) param_1 + 0x3e) = *(s16 *) ((u8 *) param_1 + 0x3c);
+        *(s16 *) (param_1 + 16)          = ((Unk2 *) param_1)->unk_3e;
+        ((Unk2 *) param_1)->unk_3e = ((Unk2 *) param_1)->unk_3c;
         param_1[18]                      = param_1[17];
         switch (param_1[13]) {
             case 0:
@@ -211,9 +245,9 @@ void func_020b89fc(s32 *param_1, s32 param_2) {
                 break;
         }
     }
-    if (param_1[13] == 4 && *(s16 *) ((u8 *) param_1 + 0x3c) != *(s16 *) ((u8 *) param_1 + 0x3e)) {
-        *(s16 *) (param_1 + 16)          = *(s16 *) ((u8 *) param_1 + 0x3e);
-        *(s16 *) ((u8 *) param_1 + 0x3e) = *(s16 *) ((u8 *) param_1 + 0x3c);
+    if (param_1[13] == 4 && ((Unk2 *) param_1)->unk_3c != ((Unk2 *) param_1)->unk_3e) {
+        *(s16 *) (param_1 + 16)          = ((Unk2 *) param_1)->unk_3e;
+        ((Unk2 *) param_1)->unk_3e = ((Unk2 *) param_1)->unk_3c;
         param_1[18]                      = param_1[17];
     }
     st148 = *(W10 *) param_1;
@@ -224,13 +258,13 @@ void func_020b89fc(s32 *param_1, s32 param_2) {
         case 2:
             func_020a7dc0(aiStack_120);
             iVar2 = func_020a5fcc();
-            func_020b70e0(st148.w, aiStack_120, *(s32 *) ((u8 *) iVar2 + 0x70));
+            func_020b70e0(st148.w, aiStack_120, ((Unk3 *) iVar2)->unk_70);
             break;
         case 3:
             iVar2 = ScaleOf();
             func_020a7dc0(aiStack_114);
             iVar4 = func_020a5fcc();
-            func_020b6a24(st148.w, aiStack_114, *(s32 *) ((u8 *) iVar4 + 0x70), iVar2);
+            func_020b6a24(st148.w, aiStack_114, ((Unk4 *) iVar4)->unk_70, iVar2);
             break;
         case 4:
             func_020a7dc0(aiStack_108);
@@ -299,12 +333,12 @@ void func_020b89fc(s32 *param_1, s32 param_2) {
         case 17:
             func_020a7dc0(aiStack_6c);
             iVar2 = func_020a5fcc();
-            func_020b450c(st148.w, aiStack_6c, *(s32 *) ((u8 *) iVar2 + 0x70));
+            func_020b450c(st148.w, aiStack_6c, ((Unk3 *) iVar2)->unk_70);
             break;
         case 18:
             func_020a7dc0(aiStack_60);
             iVar2 = func_020a5fcc();
-            uVar3 = *(s32 *) ((u8 *) iVar2 + 0x70);
+            uVar3 = ((Unk3 *) iVar2)->unk_70;
             iVar2 = func_020a5d54();
             func_020b43d0(st148.w, aiStack_60, uVar3, iVar2);
             break;
@@ -328,14 +362,14 @@ void func_020b89fc(s32 *param_1, s32 param_2) {
             s32 vv;
             s32 k;
             func_02044980(0);
-            k = (s32) * (s16 *) ((u8 *) data_0215a064 + 0x7a);
-            if (k < 0 || *(s16 *) ((u8 *) data_021555f8 + 0x20) <= k) {
+            k = (s32) ((Obj *) data_0215a064)->unk_7a;
+            if (k < 0 || ((Unk1 *) data_021555f8)->unk_20 <= k) {
                 sc = 0;
             } else {
                 sc = *(s32 *) ((u8 *) data_021555f8 + k * 4 + 4);
             }
             iVar4 = func_020a5fcc();
-            vv    = *(s32 *) ((u8 *) iVar4 + 0x70);
+            vv    = ((Unk4 *) iVar4)->unk_70;
             iVar4 = func_020a5d54();
             func_020b3cd8(st148.w, iVar4, sc, vv);
             break;
@@ -351,14 +385,14 @@ void func_020b89fc(s32 *param_1, s32 param_2) {
         case 25:
             func_020a7dc0(aiStack_30);
             iVar2 = func_020a5fcc();
-            uVar3 = *(s32 *) ((u8 *) iVar2 + 0x70);
+            uVar3 = ((Unk3 *) iVar2)->unk_70;
             iVar2 = func_020a5d54();
             func_020b3a08(st148.w, aiStack_30, uVar3, iVar2);
             break;
         case 26:
             func_020a7dc0(aiStack_24);
             iVar2 = func_020a5fcc();
-            uVar3 = *(s32 *) ((u8 *) iVar2 + 0x70);
+            uVar3 = ((Unk3 *) iVar2)->unk_70;
             iVar2 = func_020a5d54();
             func_020b382c(st148.w, aiStack_24, uVar3, iVar2);
             break;
@@ -377,7 +411,7 @@ void func_020b89fc(s32 *param_1, s32 param_2) {
     } else {
         iVar4      = 0x3c - *(s16 *) (param_1 + 20);
         iVar2      = iVar4 * 0x1000;
-        iVar2      = ((s32(*)(s32))(*(u32 *) (data_02134f84 + 8)))(iVar2 / 60);
+        iVar2      = ((s32(*)(s32))(((Unk5 *) data_02134f84)->unk_08))(iVar2 / 60);
         st148.w[3] = param_1[21] + (s32) ((((s64) iVar2 * (s64) (st148.w[3] - param_1[21])) + 0x800) >> 12);
         st148.w[4] = param_1[22] + (s32) ((((s64) iVar2 * (s64) (st148.w[4] - param_1[22])) + 0x800) >> 12);
         st148.w[5] = param_1[23] + (s32) ((((s64) iVar2 * (s64) (st148.w[5] - param_1[23])) + 0x800) >> 12);
@@ -413,5 +447,5 @@ void func_020b89fc(s32 *param_1, s32 param_2) {
     st170 = *(W10 *) param_1;
     func_020b9384(param_1, st170.w);
     func_020ba364(st170.w, param_2);
-    *(u16 *) ((u8 *) param_1 + 0x76) = *(s16 *) ((u8 *) data_0215a064 + 0x7c);
+    ((Unk2 *) param_1)->unk_76 = ((Obj *) data_0215a064)->unk_7c;
 }

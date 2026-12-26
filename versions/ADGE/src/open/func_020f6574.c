@@ -1,6 +1,26 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x24];
+    s32 unk_24;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s16 unk_88;
+} Obj;
+
+typedef struct {
     s32 x;
     s32 y;
     s32 z;
@@ -23,11 +43,11 @@ void func_020f6574(s32 arg0, s32 arg1) {
     s16 i;
     s16 end;
     s32 step;
-    s32 var_r5;
+    Unk3 *var_r5;
     s32 d;
 
-    idx = M2C_FIELD(arg0, s16 *, 0x88);
-    if ((idx & 3) == (M2C_FIELD(data_0214cd98, s32 *, 0x28) & 3)) {
+    idx = ((Obj *) arg0)->unk_88;
+    if ((idx & 3) == (((Unk1 *) data_0214cd98)->unk_28 & 3)) {
         i    = (s16) (idx + 1);
         end  = 7;
         step = 1;
@@ -37,14 +57,14 @@ void func_020f6574(s32 arg0, s32 arg1) {
         step = -1;
     }
     for (; i <= end; i = (s16) (i + step)) {
-        if (i < 0 || M2C_FIELD(data_021555f8, s16 *, 0x20) <= i) {
-            var_r5 = 0;
+        if (i < 0 || ((Unk2 *) data_021555f8)->unk_20 <= i) {
+            var_r5 = (Unk3 *) 0;
         } else {
-            var_r5 = ((Tbl *) data_021555f8)->items[i];
+            var_r5 = (Unk3 *) (((Tbl *) data_021555f8)->items[i]);
         }
-        if (var_r5 != 0) {
-            d = arg1 + (s32) (((s64) (*(s32 *) ((u8 *) var_r5 + 0x24)) * 0x166C + 0x800) >> 12);
-            func_0206823c(arg0 + 0xBC, (s32) ((u8 *) var_r5 + 0xBC), &v);
+        if ((s32) var_r5 != 0) {
+            d = arg1 + (s32) (((s64) (var_r5->unk_24) * 0x166C + 0x800) >> 12);
+            func_0206823c(arg0 + 0xBC, (s32) ((u8 *) (s32) var_r5 + 0xBC), &v);
             if (v.x < d && v.x > -d && v.y < d && v.y > -d && v.z < d && v.z > -d) {
                 if (v.x > 0) {
                     acc.x += d - v.x;

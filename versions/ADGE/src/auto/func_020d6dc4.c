@@ -2,6 +2,27 @@
 /* func_020fd2f0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u8 unk_08[0x8];
+    u32 unk_10;
+    u32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+    s32 unk_0c;
+} Obj;
+
 extern u8 data_02159e70[];
 extern u8 data_0214d624[];
 
@@ -33,9 +54,9 @@ void func_020d6dc4(void) {
             u16 *pu_ = *(u16 **) ((*(u8 **) data_02159e70) + 0x1de8);
             u8 *s_   = (u8 *) ((u32) t_ + (0x7bc));
             if (func_020e7eb0() != 0) {
-                if (*(s32 *) (s_ + 0xc) != 0) {
-                    if (*(s32 *) (s_ + 8) != 0) {
-                        func_020e4d2c(*(s32 *) (s_ + 0xc), *(s32 *) (s_ + 8), pu_,
+                if (((Obj *) s_)->unk_0c != 0) {
+                    if (((Obj *) s_)->unk_08 != 0) {
+                        func_020e4d2c(((Obj *) s_)->unk_0c, ((Obj *) s_)->unk_08, pu_,
                                       (u32) ((u32) ((*(u8 **) data_02159e70) + 0x283c) + (0x1800)),
                                       (*(u32 *) ((*(u8 **) data_02159e70) + (0x4848))) >> 7);
                     }
@@ -70,7 +91,7 @@ void func_020d6dc4(void) {
         return;
     }
     if (st == 10 || st == 41) {
-        if ((*(u16 *) (data_0214d624 + 2) & 1) == 0) {
+        if ((((Unk1 *) data_0214d624)->unk_02 & 1) == 0) {
             goto Lz1;
         }
         func_020eb080(data_0214d624[0], data_0214d624[1]);
@@ -85,9 +106,9 @@ void func_020d6dc4(void) {
             u16 *pu_ = *(u16 **) ((*(u8 **) data_02159e70) + 0x1de8);
             u8 *s_   = (u8 *) ((u32) t_ + (0x7bc));
             if (func_020e7eb0() != 0) {
-                if (*(s32 *) (s_ + 0xc) != 0) {
-                    if (*(s32 *) (s_ + 8) != 0) {
-                        func_020e4d2c(*(s32 *) (s_ + 0xc), *(s32 *) (s_ + 8), pu_,
+                if (((Obj *) s_)->unk_0c != 0) {
+                    if (((Obj *) s_)->unk_08 != 0) {
+                        func_020e4d2c(((Obj *) s_)->unk_0c, ((Obj *) s_)->unk_08, pu_,
                                       (u32) ((u32) ((*(u8 **) data_02159e70) + 0x283c) + (0x1800)),
                                       (*(u32 *) ((*(u8 **) data_02159e70) + (0x4848))) >> 7);
                     }
@@ -121,7 +142,7 @@ void func_020d6dc4(void) {
         } while (0);
         return;
     }
-    if ((*(u16 *) (data_0214d624 + 2) & 1) == 0) {
+    if ((((Unk1 *) data_0214d624)->unk_02 & 1) == 0) {
         goto Lz2;
     }
     func_020eb080(data_0214d624[0], data_0214d624[1]);
@@ -136,9 +157,9 @@ La2:
         u16 *pu_ = *(u16 **) ((*(u8 **) data_02159e70) + 0x1de8);
         u8 *s_   = (u8 *) ((u32) t_ + (0x7bc));
         if (func_020e7eb0() != 0) {
-            if (*(s32 *) (s_ + 0xc) != 0) {
-                if (*(s32 *) (s_ + 8) != 0) {
-                    func_020e4d2c(*(s32 *) (s_ + 0xc), *(s32 *) (s_ + 8), pu_,
+            if (((Obj *) s_)->unk_0c != 0) {
+                if (((Obj *) s_)->unk_08 != 0) {
+                    func_020e4d2c(((Obj *) s_)->unk_0c, ((Obj *) s_)->unk_08, pu_,
                                   (u32) ((u32) ((*(u8 **) data_02159e70) + 0x283c) + (0x1800)),
                                   (*(u32 *) ((*(u8 **) data_02159e70) + (0x4848))) >> 7);
                 }
@@ -150,9 +171,9 @@ La2:
         u16 *pu_ = *(u16 **) ((*(u8 **) data_02159e70) + 0x1de8);
         u8 *s_   = (u8 *) ((u32) t_ + (0x528));
         if (func_020e7eb0() != 0) {
-            if (*(s32 *) (s_ + 0xc) != 0) {
-                if (*(s32 *) (s_ + 8) != 0) {
-                    func_020e4d2c(*(s32 *) (s_ + 0xc), *(s32 *) (s_ + 8), pu_,
+            if (((Obj *) s_)->unk_0c != 0) {
+                if (((Obj *) s_)->unk_08 != 0) {
+                    func_020e4d2c(((Obj *) s_)->unk_0c, ((Obj *) s_)->unk_08, pu_,
                                   (u32) ((u32) ((*(u8 **) data_02159e70) + 0x283c) + (0x1000)),
                                   (*(u32 *) ((*(u8 **) data_02159e70) + (0x4844))) >> 7);
                 }
@@ -199,9 +220,9 @@ Lloop: {
             k35        = 35;
             k30        = 30;
             k32        = 32;
-            func_0207ca98(35, *(u32 *) (*pb + 0x4844) + ((u32) * (s32 *) (e + 0x18) << 7), *(u32 *) (e + 4),
-                          *(u32 *) (e + 0x14));
-            func_0207ca98(k30, (u32) * (s32 *) (e + 0x1c) << 5, *(u32 *) (e + 0x10), k32);
+            func_0207ca98(35, *(u32 *) (*pb + 0x4844) + ((u32) ((Unk2 *) e)->unk_18 << 7), ((Unk2 *) e)->unk_04,
+                          ((Unk2 *) e)->unk_14);
+            func_0207ca98(k30, (u32) ((Unk2 *) e)->unk_1c << 5, ((Unk2 *) e)->unk_10, k32);
         }
         e  = e + 32;
         i  = i + 1;

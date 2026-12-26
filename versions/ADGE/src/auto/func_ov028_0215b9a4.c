@@ -1,6 +1,18 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x1c];
+    s32 unk_1c;
+    s32 unk_20;
+    u16 unk_24;
+    u16 unk_26;
+    s32 unk_28;
+    u8 unk_2c[0xc];
+    u16 unk_38;
+    u16 unk_3a;
+} Obj;
+
 extern u8 *data_ov028_0215c030;
 void func_ov028_0215b650(void);
 void func_ov028_0215b32c(void);
@@ -16,15 +28,15 @@ void func_ov028_0215b9a4(void) {
     u16 buf;
     u32 t;
 
-    *(s32 *) (data_ov028_0215c030 + 0x20) = 2;
-    *(s32 *) (data_ov028_0215c030 + 0x1C) = 3;
+    ((Obj *) data_ov028_0215c030)->unk_20 = 2;
+    ((Obj *) data_ov028_0215c030)->unk_1c = 3;
     r0                                    = func_0206464c((s32) func_ov028_0215b650);
     if (r0 != 0) {
         r3 = (u16) r0;
-        if (*(s32 *) (data_ov028_0215c030 + 0x28) != 1) {
-            *(s32 *) (data_ov028_0215c030 + 0x28) = 1;
-            *(u16 *) (data_ov028_0215c030 + 0x24) = (u16) r3;
-            *(u16 *) (data_ov028_0215c030 + 0x26) = 0x80;
+        if (((Obj *) data_ov028_0215c030)->unk_28 != 1) {
+            ((Obj *) data_ov028_0215c030)->unk_28 = 1;
+            ((Obj *) data_ov028_0215c030)->unk_24 = (u16) r3;
+            ((Obj *) data_ov028_0215c030)->unk_26 = 0x80;
         }
         r0 = 0;
     } else {
@@ -33,8 +45,8 @@ void func_ov028_0215b9a4(void) {
     if (r0 == 0) {
         return;
     }
-    *(u16 *) (data_ov028_0215c030 + 0x38) = 0;
-    *(u16 *) (data_ov028_0215c030 + 0x3A) = 0x65;
+    ((Obj *) data_ov028_0215c030)->unk_38 = 0;
+    ((Obj *) data_ov028_0215c030)->unk_3a = 0x65;
     r4                                    = 1;
     r0                                    = func_020bfa64();
     if (r0 == 0x8000) {
@@ -61,21 +73,21 @@ void func_ov028_0215b9a4(void) {
     }
 tail:
     if (r3 == 0x16) {
-        if (*(s32 *) (data_ov028_0215c030 + 0x28) == 1) {
+        if (((Obj *) data_ov028_0215c030)->unk_28 == 1) {
             return;
         }
-        *(s32 *) (data_ov028_0215c030 + 0x28) = 1;
-        *(u16 *) (data_ov028_0215c030 + 0x24) = (u16) r3;
-        *(u16 *) (data_ov028_0215c030 + 0x26) = 0x1E;
+        ((Obj *) data_ov028_0215c030)->unk_28 = 1;
+        ((Obj *) data_ov028_0215c030)->unk_24 = (u16) r3;
+        ((Obj *) data_ov028_0215c030)->unk_26 = 0x1E;
         return;
     }
     if (r3 == 2) {
         return;
     }
-    if (*(s32 *) (data_ov028_0215c030 + 0x28) == 1) {
+    if (((Obj *) data_ov028_0215c030)->unk_28 == 1) {
         return;
     }
-    *(s32 *) (data_ov028_0215c030 + 0x28) = 1;
-    *(u16 *) (data_ov028_0215c030 + 0x24) = (u16) r3;
-    *(u16 *) (data_ov028_0215c030 + 0x26) = 0x1E;
+    ((Obj *) data_ov028_0215c030)->unk_28 = 1;
+    ((Obj *) data_ov028_0215c030)->unk_24 = (u16) r3;
+    ((Obj *) data_ov028_0215c030)->unk_26 = 0x1E;
 }

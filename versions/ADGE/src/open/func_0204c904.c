@@ -1,6 +1,18 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+    u8 unk_ec[0x2];
+    s16 unk_ee;
+} Obj;
+
+typedef struct {
     s32 x;
     s32 y;
     s32 z;
@@ -26,10 +38,10 @@ s32 func_0203278c(void *, s32);
 void func_02056404(void *, void *);
 void func_020554bc(void *, void *);
 
-void func_0204c904(void *arg0, s32 arg1) {
+void func_0204c904(Unk1 *arg0, s32 arg1) {
     s32 var_r9;
     s32 var_r8;
-    void *temp_r5;
+    Obj *temp_r5;
     s32 sp0[3];
     s32 temp_r4;
     s32 temp_q;
@@ -37,10 +49,10 @@ void func_0204c904(void *arg0, s32 arg1) {
 
     var_r9  = -1;
     var_r8  = var_r9;
-    temp_r5 = func_02036258(arg0);
+    temp_r5 = (Obj *) func_02036258(arg0);
     if (temp_r5 != NULL) {
-        func_02027644(temp_r5, (u8 *) arg0 + 0x26C);
-        *(Blk3 *) ((u8 *) arg0 + 0x3B4) = *(Blk3 *) ((u8 *) arg0 + 0x26C);
+        func_02027644(temp_r5, (u8 *) (u8 *) arg0 + 0x26C);
+        *(Blk3 *) ((u8 *) (u8 *) arg0 + 0x3B4) = *(Blk3 *) ((u8 *) (u8 *) arg0 + 0x26C);
         func_0203910c(arg0);
         temp_r4 = func_02037130(arg0, 0x302);
         var_r9  = func_0203260c(arg0);
@@ -72,8 +84,8 @@ void func_0204c904(void *arg0, s32 arg1) {
     if (func_0204e4c4(arg0, arg1) != 0) {
         return;
     }
-    if (M2C_FIELD(temp_r5, s16 *, 0xEA) >= 0x270) {
-        if (M2C_FIELD(temp_r5, s16 *, 0xEA) <= 0x273) {
+    if (temp_r5->unk_ea >= 0x270) {
+        if (temp_r5->unk_ea <= 0x273) {
             var_r0 = 1;
             goto L_a1;
         }
@@ -84,8 +96,8 @@ L_a1:
         var_r0 = 1;
         goto L_test1;
     }
-    if (M2C_FIELD(temp_r5, s16 *, 0xEA) >= 0x259) {
-        if (M2C_FIELD(temp_r5, s16 *, 0xEA) <= 0x25F) {
+    if (temp_r5->unk_ea >= 0x259) {
+        if (temp_r5->unk_ea <= 0x25F) {
             var_r0 = 1;
             goto L_b1;
         }
@@ -93,8 +105,8 @@ L_a1:
     var_r0 = 0;
 L_b1:
     if (var_r0 != 0) {
-        if (M2C_FIELD(temp_r5, s16 *, 0xEE) >= 0x270) {
-            if (M2C_FIELD(temp_r5, s16 *, 0xEE) <= 0x273) {
+        if (temp_r5->unk_ee >= 0x270) {
+            if (temp_r5->unk_ee <= 0x273) {
                 var_r0 = 1;
                 goto L_c1;
             }
@@ -109,7 +121,7 @@ L_b1:
     var_r0 = 0;
 L_test1:
     if (var_r0 != 0) {
-        if (M2C_FIELD(arg0, u16 *, 0xFC) > 0x12C) {
+        if (arg0->unk_fc > 0x12C) {
             if (temp_r4 < func_02028114(arg0)) {
                 goto L_tail;
             }
@@ -118,8 +130,8 @@ L_test1:
             }
         }
     }
-    if (M2C_FIELD(temp_r5, s16 *, 0xEA) >= 0x270) {
-        if (M2C_FIELD(temp_r5, s16 *, 0xEA) <= 0x273) {
+    if (temp_r5->unk_ea >= 0x270) {
+        if (temp_r5->unk_ea <= 0x273) {
             var_r0 = 1;
             goto L_a2;
         }
@@ -130,8 +142,8 @@ L_a2:
         var_r0 = 1;
         goto L_test2;
     }
-    if (M2C_FIELD(temp_r5, s16 *, 0xEA) >= 0x259) {
-        if (M2C_FIELD(temp_r5, s16 *, 0xEA) <= 0x25F) {
+    if (temp_r5->unk_ea >= 0x259) {
+        if (temp_r5->unk_ea <= 0x25F) {
             var_r0 = 1;
             goto L_b2;
         }
@@ -139,8 +151,8 @@ L_a2:
     var_r0 = 0;
 L_b2:
     if (var_r0 != 0) {
-        if (M2C_FIELD(temp_r5, s16 *, 0xEE) >= 0x270) {
-            if (M2C_FIELD(temp_r5, s16 *, 0xEE) <= 0x273) {
+        if (temp_r5->unk_ee >= 0x270) {
+            if (temp_r5->unk_ee <= 0x273) {
                 var_r0 = 1;
                 goto L_c2;
             }

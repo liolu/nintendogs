@@ -1,13 +1,23 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x6];
+    s16 unk_06;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Obj;
+
+typedef struct {
     u32 unk_0x00;       /* 0x00: two s16 halves */
     s16 id;             /* 0x04 */
-    u8 pad_0x06[0x6];
+    u8 unk_06[0x6];
     u16 unk_0x0C;       /* 0x0C */
-    u8 pad_0x0E[0x6];
+    u8 unk_0e[0x6];
     u16 unk_0x14;       /* 0x14 */
-    u8 pad_0x16[0xA];
+    u8 unk_16[0xA];
 } Unk_0209a64c;
 
 extern Unk_0209a64c data_02147e8c[];
@@ -19,7 +29,7 @@ s32 func_0209a64c(Unk_0209a64c *arg0, s32 arg1, s32 arg2) {
     s32 n;
     Unk_0209a64c *p;
     s32 matches;
-    void *obj;
+    Unk1 *obj;
     s16 j;
     s16 i;
     s32 count;
@@ -31,7 +41,7 @@ s32 func_0209a64c(Unk_0209a64c *arg0, s32 arg1, s32 arg2) {
         matches = 0;
         if (arg2 == 4) {
             for (n = 0; n < func_020d04f8(); n++) {
-                obj = NULL;
+                obj = (Unk1 *) NULL;
                 i   = -1;
                 j   = 0;
                 do {
@@ -44,16 +54,16 @@ s32 func_0209a64c(Unk_0209a64c *arg0, s32 arg1, s32 arg2) {
                     i = -1;
                 }
                 if (i >= 0) {
-                    obj = func_020d049c(i);
+                    obj = (Unk1 *) func_020d049c(i);
                 }
-                if (M2C_FIELD(p, s16 *, 2) == *(s16 *) ((u8 *) obj + 6)) {
+                if (((Obj *) p)->unk_02 == obj->unk_06) {
                     matches++;
                 }
             }
         }
         if (p->id == arg2 && p->unk_0x0C > matches) {
             if (arg2 == 1) {
-                s16 v = M2C_FIELD(p, s16 *, 2);
+                s16 v = ((Obj *) p)->unk_02;
 
                 if (v == 0x3E) {
                     goto next;
@@ -87,7 +97,7 @@ s32 func_0209a64c(Unk_0209a64c *arg0, s32 arg1, s32 arg2) {
                 }
             }
             if (arg2 == 5) {
-                s16 v = M2C_FIELD(p, s16 *, 2);
+                s16 v = ((Obj *) p)->unk_02;
 
                 if (v == 0) {
                     goto next;

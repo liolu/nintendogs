@@ -1,6 +1,36 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u16 unk_00;
+    s16 unk_02;
+    s32 unk_04;
+} Unk4;
+
+typedef struct {
+    s32 unk_00;
+    void *unk_04;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    s32 unk_08;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    s32 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x30];
+    s32 unk_30;
+    u8 unk_34[0x8];
+    s32 unk_3c;
+} Obj;
+
 s32 func_02002e48();
 M2C_UNK func_02002e50();
 s32 *func_020038a8(s32, M2C_UNK);
@@ -37,11 +67,11 @@ void func_ov007_0215d790(void) {
     s32 temp_r4;
     s32 temp_r4_2;
     s32 temp_r5;
-    void *temp_r0_3;
-    void *temp_r0_4;
+    Obj *temp_r0_3;
+    Unk1 *temp_r0_4;
     void *temp_r0_5;
-    void *temp_r1;
-    void *temp_r4_3;
+    Unk2 *temp_r1;
+    Unk4 *temp_r4_3;
 
     func_02002e50();
     temp_r0 = func_02002e48();
@@ -62,25 +92,25 @@ void func_ov007_0215d790(void) {
     func_020ca2ec();
     func_020c9154((void *) sp8);
     temp_r4_2                         = func_020c90bc(temp_r5, (void *) sp8);
-    temp_r0_3                         = func_020ca604();
-    temp_r0_4                         = temp_r0_3 + 0x3C;
-    M2C_FIELD(temp_r0_3, s32 *, 0x3C) = 0;
-    M2C_FIELD(temp_r0_4, s32 *, 4)    = 0x400;
-    M2C_FIELD(temp_r0_4, s32 *, 8)    = 0;
-    M2C_FIELD(temp_r0_3, s32 *, 0x30) = 0;
-    temp_r1                           = temp_r0_3 + 0x30;
-    M2C_FIELD(temp_r1, s32 *, 4)      = 0x3000;
-    M2C_FIELD(temp_r1, s32 *, 8)      = 0x7000;
-    func_0206823c(temp_r0_4, temp_r1, temp_r0_3 + 0x48);
-    temp_r0_5 = temp_r0_3 + 0x48;
+    temp_r0_3                         = (Obj *) func_020ca604();
+    temp_r0_4                         = (Unk1 *) ((u8 *) temp_r0_3 + 0x3C);
+    temp_r0_3->unk_3c = 0;
+    temp_r0_4->unk_04    = 0x400;
+    temp_r0_4->unk_08    = 0;
+    temp_r0_3->unk_30 = 0;
+    temp_r1                           = (Unk2 *) ((u8 *) temp_r0_3 + 0x30);
+    temp_r1->unk_04      = 0x3000;
+    temp_r1->unk_08      = 0x7000;
+    func_0206823c(temp_r0_4, temp_r1, (u8 *) temp_r0_3 + 0x48);
+    temp_r0_5 = (u8 *) temp_r0_3 + 0x48;
     func_02006a20(temp_r0_5, temp_r0_5);
-    M2C_FIELD(data_ov007_0215e8cc, s32 *, 0) = temp_r4_2;
+    ((Unk3 *) data_ov007_0215e8cc)->unk_00 = temp_r4_2;
     func_020d44f4();
-    M2C_FIELD(data_ov007_0215e8cc, void **, 4) = func_02006cb4(temp_r5, 0x80);
-    temp_r4_3                                  = M2C_FIELD(data_ov007_0215e8cc, void **, 4);
-    M2C_FIELD(temp_r4_3, s16 *, 2)             = 0;
+    ((Unk3 *) data_ov007_0215e8cc)->unk_04 = func_02006cb4(temp_r5, 0x80);
+    temp_r4_3                                  = (Unk4 *) (((Unk3 *) data_ov007_0215e8cc)->unk_04);
+    temp_r4_3->unk_02             = 0;
     sp4                                        = 0xC0;
-    func_0206cbf8(sp4, M2C_FIELD(temp_r4_3, s32 *, 4), M2C_FIELD(temp_r4_3, u16 *, 0) * 8);
+    func_0206cbf8(sp4, temp_r4_3->unk_04, temp_r4_3->unk_00 * 8);
     func_020075b8(temp_r5);
     func_ov007_0215de54(temp_r5);
     *(s32 *) 0x04000000 |= 0x200;

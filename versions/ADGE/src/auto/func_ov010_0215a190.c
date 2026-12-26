@@ -10,11 +10,11 @@ typedef struct {
 typedef struct {
     s32 x0;                 /* 0x0000 */
     s32 x4;                 /* 0x0004 */
-    u8 pad0008[4];
+    u8 unk_08[4];
     s32 color0;             /* 0x000c */
     s32 color1;             /* 0x0010 */
     u16 pal;                /* 0x0014 */
-    u8 pad0016[2];
+    u8 unk_16[2];
     u8 screen[0x6000];      /* 0x0018 */
     u8 pad6018[0x6638 - 0x6018];
     s32 playing;            /* 0x6638 */
@@ -40,7 +40,7 @@ typedef struct {
 } Pad;
 
 typedef struct {
-    u8 pad00[4];
+    u8 unk_00[4];
     s32 no;
 } Seq;
 

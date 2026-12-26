@@ -2,6 +2,19 @@
 /* func_020fe440 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x860];
+    s32 unk_860;
+    u8 unk_864[0x54];
+    s32 unk_8b8;
+} Obj;
+
 extern u8 *data_02159e70;
 extern u8 data_0214d624[];
 extern u8 data_0214444c[];
@@ -25,15 +38,15 @@ void func_020d7f00(int param_1) {
 
     base = data_02159e70;
     base += 0x4000;
-    if (*(s32 *) (base + 0x8b8) == 1) {
+    if (((Obj *) base)->unk_8b8 == 1) {
         func_020f0a50(param_1 + 4);
         func_020f0a50(param_1 + 0x40);
         func_020f0a50(param_1 + 0x7c);
         func_020f0a50(param_1 + 0xb8);
         func_020f0a50(param_1 + 0xf4);
-    } else if (*(s32 *) (base + 0x860) != 0 && (*(u16 *) (data_0214d624 + 2) & 2) != 0) {
+    } else if (((Obj *) base)->unk_860 != 0 && (((Unk1 *) data_0214d624)->unk_02 & 2) != 0) {
         uVar2 = (s16) (s32) * (u8 *) data_0214d624;
-        uVar3 = (s16) (s32) * (u8 *) (data_0214d624 + 1);
+        uVar3 = (s16) (s32) ((Unk1 *) data_0214d624)->unk_01;
         iVar1 = func_020eb5a4(2, uVar2, uVar3);
         switch (iVar1) {
             case 1:

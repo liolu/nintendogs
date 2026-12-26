@@ -2,7 +2,27 @@
 /* func_0201da4c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-static inline void SwapB(u32 v, vu8 *p) { *(u8 *)(p) = (u8)(v); }
+typedef struct {
+    u8 unk_00[0xa3];
+    u8 unk_a3;
+    u8 unk_a4[0x2];
+    u8 unk_a6;
+    u8 unk_a7[0x4b];
+    s16 unk_f2;
+    u8 unk_f4[0x5e];
+    u16 unk_152;
+    u8 unk_154[0x38];
+    s32 unk_18c;
+    u8 unk_190[0x4];
+    s32 unk_194;
+    u8 unk_198[0xc4];
+    u32 unk_25c;
+    s32 unk_260;
+    u32 unk_264;
+    s32 unk_268;
+} Obj;
+
+static inline void SwapB(u32 v, u8 *p) { *(u8 *)(p) = (u8)(v); }
 
 extern void func_02026bc0(u8 *p);
 extern void func_02025ba0(u8 *p);
@@ -14,29 +34,28 @@ extern s32 func_02022ddc(u8 *p, s32 a, u32 b);
 
 void func_0201da3c(u8 *param_1)
 {
-    s32 spare14;
     s32 iVar2;
     s64 t;
     u32 uVar3;
 
-    *(u16 *)(param_1 + 0x152) = 0x178;
-    SwapB(4, (vu8 *)(param_1 + 0x97));
+    ((Obj *) param_1)->unk_152 = 0x178;
+    SwapB(4, (u8 *)(param_1 + 0x97));
     func_02026bc0(param_1);
     func_02025ba0(param_1);
     iVar2 = func_02028120(param_1);
     uVar3 = func_01ff8930(iVar2);
     t = (s64)(s32)uVar3 * -192;
-    *(u32 *)(param_1 + 0x25c) = (u32)((t + 0x800) >> 12);
+    ((Obj *) param_1)->unk_25c = (u32)((t + 0x800) >> 12);
     func_0202bdcc(param_1);
     func_02023644(param_1, 0x26, 2);
-    if (*(u8 *)(param_1 + 0xa3) == 0) {
+    if (((Obj *) param_1)->unk_a3 == 0) {
         return;
     }
-    iVar2 = func_02022ddc(param_1, *(s16 *)(param_1 + 0xf2), *(u8 *)(param_1 + 0xa6));
+    iVar2 = func_02022ddc(param_1, ((Obj *) param_1)->unk_f2, ((Obj *) param_1)->unk_a6);
     if (iVar2 != 0) {
-        *(s32 *)(param_1 + 0x260) = -(*(s32 *)(param_1 + 0x18c) >> 3);
-        *(u32 *)(param_1 + 0x264) = 0x668;
-        *(s32 *)(param_1 + 0x268) = -(*(s32 *)(param_1 + 0x194) >> 3);
+        ((Obj *) param_1)->unk_260 = -(((Obj *) param_1)->unk_18c >> 3);
+        ((Obj *) param_1)->unk_264 = 0x668;
+        ((Obj *) param_1)->unk_268 = -(((Obj *) param_1)->unk_194 >> 3);
         return;
     }
 }

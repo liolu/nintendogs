@@ -2,12 +2,23 @@
 /* func_02023684 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xa6];
+    u8 unk_a6;
+    u8 unk_a7[0x47];
+    s16 unk_ee;
+    u8 unk_f0[0x2];
+    u16 unk_f2;
+    u8 unk_f4[0x22];
+    u16 unk_116;
+} Obj;
+
 extern u32 data_02138ed4[];
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
@@ -20,8 +31,8 @@ void func_02023674(u8 *param_1, u32 param_2, s32 param_3)
     u8 *iv2;
     u8 *iv3;
     s16 sv;
-    uVar4 = *(u16 *)(param_1 + 242);
-    a6 = *(u8 *)(param_1 + 0xa6);
+    uVar4 = ((Obj *) param_1)->unk_f2;
+    a6 = ((Obj *) param_1)->unk_a6;
     if (uVar4 < 79) {
         goto E1;
     }
@@ -48,7 +59,7 @@ E2:
     t3 = data_02138ed4[param_2];
     iv3 = (u8 *)(param_3 * 10 + t3);
 D2:
-    sv = *(s16 *)(param_1 + 238);
+    sv = ((Obj *) param_1)->unk_ee;
     if (sv >= 61 && sv <= 75) {
         return;
     }
@@ -58,8 +69,8 @@ D2:
     if (iv2[4] == iv3[4] && iv2[5] == iv3[5] && iv2[3] > iv3[3]) {
         return;
     }
-    SwapByte(1, (vu8 *)(param_1 + 164));
-    *(u16 *)(param_1 + 242) = (u16)param_2;
-    SwapByte((u32)param_3, (vu8 *)(param_1 + 166));
-    *(u16 *)(param_1 + 256 + 22) = 180;
+    SwapByte(1, (u8 *)(param_1 + 164));
+    ((Obj *) param_1)->unk_f2 = (u16)param_2;
+    SwapByte((u32)param_3, (u8 *)(param_1 + 166));
+    ((Obj *) param_1)->unk_116 = 180;
 }

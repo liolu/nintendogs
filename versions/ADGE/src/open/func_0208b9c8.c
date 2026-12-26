@@ -1,4 +1,12 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    u16 unk_08;
+    u8 unk_0a[0x1a];
+    u16 unk_24;
+    u16 unk_26;
+} Obj;
 s32 func_020969e4(void);
 s32 func_0208fe1c(void);
 s32 func_02089d60(void *arg0);
@@ -22,11 +30,11 @@ s32 func_0208b9c8(s32 arg0, s32 arg1) {
         if (idx != -1) {
             *(s16 *) (arg0 + idx * 2 + 0x12) = arg1;
             bit                              = 1 << idx;
-            *(u16 *) (arg0 + 8) |= bit;
+            ((Obj *) arg0)->unk_08 |= bit;
             *(s32 *) (arg0 + idx * 4 + 0x28) = 0;
-            *(u16 *) (arg0 + 0x26) &= ~bit;
+            ((Obj *) arg0)->unk_26 &= ~bit;
         }
-        if (*(u16 *) (arg0 + 0x24) == 0x64 && arg1 == 0xE && func_02088ecc() != 0) {
+        if (((Obj *) arg0)->unk_24 == 0x64 && arg1 == 0xE && func_02088ecc() != 0) {
             func_0208b9c8(arg0, 0xF);
         }
         return idx;

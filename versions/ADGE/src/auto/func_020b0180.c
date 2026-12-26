@@ -25,7 +25,7 @@ typedef struct {
 } MtxFx43;
 
 typedef struct {
-    u8 pad[0xbc];
+    u8 unk_00[0xbc];
     VecFx32 pos;
     MtxFx43 mtx;
 } Obj;

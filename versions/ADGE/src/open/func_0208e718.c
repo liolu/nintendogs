@@ -1,29 +1,41 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    u8 unk_08[0xe];
+    s16 unk_16;
+} Obj;
 s32 func_020721a0(s32);
 s32 func_02072278(s32);
 void func_02073034(s32, s32);
 void func_020733c0(void *, s32);
-extern s16 data_0212ba68[];
 extern u8 data_0215422c[];
 extern u8 data_0215433c[];
 void func_0208e718(s32 arg0) {
-    u8 *p;
-    u8 *q;
+    Obj *p;
+    Unk1 *q;
     s16 v;
     s32 h;
 
     v = data_0212ba68[arg0];
-    p = data_0215422c;
-    q = data_0215433c;
-    h = M2C_FIELD(p, s32 *, 4);
+    p = (Obj *) data_0215422c;
+    q = (Unk1 *) data_0215433c;
+    h = p->unk_04;
     if (v == -1) {
         return;
     }
-    if (M2C_FIELD(p, s16 *, 0x16) != -1) {
+    if (p->unk_16 != -1) {
         func_020721a0(h);
     }
-    M2C_FIELD(p, s16 *, 0x16) = func_02072278(h);
+    p->unk_16 = func_02072278(h);
     func_02073034(v, h);
-    func_020733c0(q, v);
-    M2C_FIELD(q, s32 *, 0xC) = 1;
+    func_020733c0((u8 *) q, v);
+    q->unk_0c = 1;
 }

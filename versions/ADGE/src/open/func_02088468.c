@@ -1,4 +1,5 @@
 #include "m2c.h"
+#include "globals.h"
 
 typedef struct {
     u32 offset;
@@ -6,7 +7,7 @@ typedef struct {
 } RomRegion;
 
 typedef struct {
-    u8 pad_00[0x40];
+    u8 unk_00[0x40];
     RomRegion arm9Overlays;
     RomRegion arm7Overlays;
 } RomHeader;
@@ -26,11 +27,9 @@ extern M2C_UNK func_020886a8;
 extern M2C_UNK func_020886b0;
 
 extern u32 data_021541c0;
-extern s32 data_021541bc;
 extern RomRegion data_021541c4;
 extern RomRegion data_021541cc;
 extern M2C_UNK data_021541d4;
-extern char data_0213ce54[];
 
 #pragma opt_propagation off
 void func_02088468(u32 dma_no) {

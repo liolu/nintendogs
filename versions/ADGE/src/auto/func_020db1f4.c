@@ -2,6 +2,11 @@
 /* func_0210198c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x7348];
+    u32 unk_7348;
+} Unk1;
+
 typedef struct ObjSize {
     u16 w;
     u16 h;
@@ -27,7 +32,7 @@ typedef struct Sub {
     u8 recs[16][16];
     s32 xs[16];
     s32 ys[16];
-    u8 pad194[4];
+    u8 unk_194[4];
     s32 base;
     s32 charBase;
 } Sub;
@@ -49,7 +54,7 @@ typedef struct TblEntry {
 } TblEntry;
 
 typedef struct Tbl {
-    u8 pad[8];
+    u8 unk_00[8];
     TblEntry e[1];
 } Tbl;
 
@@ -73,7 +78,7 @@ void func_020db1f4(Obj *obj, s32 p2, Tbl *tbl, s32 idx, u32 p5, s32 p6) {
     u16 cb;
     u32 vram;
     s32 id;
-    vram       = *(u32 *) (data_02159e74 + 0x7348);
+    vram       = ((Unk1 *) data_02159e74)->unk_7348;
     id         = tbl->e[idx].id;
     sub        = &obj->sub;
     count      = func_02085d64(p2, id);
@@ -106,8 +111,8 @@ void func_020db1f4(Obj *obj, s32 p2, Tbl *tbl, s32 idx, u32 p5, s32 p6) {
             sub->ys[i] = curY;
             tiles      = (w >> 3) * (h >> 3);
             if (tiles != 0 && tiles <= 64) {
-                func_02086528((u8 *) s + 20 + i * 16, *(u32 *) (data_02159e74 + 0x7348), w, h, 0, 0);
-                *(u32 *) (data_02159e74 + 0x7348) += tiles * 32;
+                func_02086528((u8 *) s + 20 + i * 16, ((Unk1 *) data_02159e74)->unk_7348, w, h, 0, 0);
+                ((Unk1 *) data_02159e74)->unk_7348 += tiles * 32;
             }
             curX += w;
             total += tiles;

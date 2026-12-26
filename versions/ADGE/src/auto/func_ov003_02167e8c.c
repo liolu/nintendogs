@@ -6,16 +6,16 @@ extern void func_020264c4(s32 p);
 extern void func_02025594(s32 p);
 extern void func_0202d804(s32 p, s32 a);
 
-static inline void SwapByte(u32 v, vu8 *p)
+static inline void SwapByte(u32 v, u8 *p)
 {
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 void func_ov003_02167e8c(s32 param_1)
 {
     *(u16 *)((u32)((u8 *)param_1 + 256) + 82) = 0x1b9;
-    SwapByte(13, (vu8 *)(param_1 + 147));
-    SwapByte(3, (vu8 *)(param_1 + 146));
+    SwapByte(13, (u8 *)(param_1 + 147));
+    SwapByte(3, (u8 *)(param_1 + 146));
     func_020264c4(param_1);
     func_02025594(param_1);
     func_0202d804(param_1, 3);

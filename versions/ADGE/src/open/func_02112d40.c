@@ -1,11 +1,16 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x10];
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+    s32 unk_24;
+} Obj;
 extern u8 *data_0215a054;
-extern u8 data_0214c910[];
-extern u8 data_0214c920[];
-extern u8 data_0214c930[];
-extern u8 data_0214c940[];
-extern u8 data_0214c950[];
-extern u8 data_0214c960[];
 s32 func_02002e50(void);
 s32 func_02002e48(s32);
 void func_020068b4(M2C_UNK, M2C_UNK);
@@ -56,22 +61,22 @@ void func_02112d40(s32 arg0) {
     a                               = func_020c7790(data_0214c910);
     b                               = func_020c7790(data_0214c920);
     c                               = func_020c7790(data_0214c930);
-    *(s32 *) (data_0215a054 + 0x10) = func_02006b9c(a);
-    *(s32 *) (data_0215a054 + 0x14) = func_02006b68(b);
+    ((Obj *) data_0215a054)->unk_10 = func_02006b9c(a);
+    ((Obj *) data_0215a054)->unk_14 = func_02006b68(b);
     func_02073a38(c, (s32) (data_0215a054 + 0x18));
     a                               = func_020c7790(data_0214c940);
     b                               = func_020c7790(data_0214c950);
     c                               = func_020c7790(data_0214c960);
-    *(s32 *) (data_0215a054 + 0x1C) = func_02006b9c(a);
-    *(s32 *) (data_0215a054 + 0x20) = func_02006b68(b);
+    ((Obj *) data_0215a054)->unk_1c = func_02006b9c(a);
+    ((Obj *) data_0215a054)->unk_20 = func_02006b68(b);
     func_02073a38(c, (s32) (data_0215a054 + 0x24));
     func_020042d8(r4);
-    func_0206b4ac(*(s32 *) (*(s32 *) (data_0215a054 + 0x10) + 0x14), 0, 0x8000);
-    func_0206b7ec(*(s32 *) (data_0215a054 + 0x18) + 0xC, 0, 0x800);
-    func_0206bcb0(*(s32 *) (*(s32 *) (data_0215a054 + 0x14) + 0xC), 0, 0x40);
-    func_0206b444(*(s32 *) (*(s32 *) (data_0215a054 + 0x1C) + 0x14), 0, 0x8000);
-    func_0206b784(*(s32 *) (data_0215a054 + 0x24) + 0xC, 0, 0x800);
-    func_0206bc48(*(s32 *) (*(s32 *) (data_0215a054 + 0x20) + 0xC), 0, 0x1C0);
+    func_0206b4ac(*(s32 *) (((Obj *) data_0215a054)->unk_10 + 0x14), 0, 0x8000);
+    func_0206b7ec(((Obj *) data_0215a054)->unk_18 + 0xC, 0, 0x800);
+    func_0206bcb0(*(s32 *) (((Obj *) data_0215a054)->unk_14 + 0xC), 0, 0x40);
+    func_0206b444(*(s32 *) (((Obj *) data_0215a054)->unk_1c + 0x14), 0, 0x8000);
+    func_0206b784(((Obj *) data_0215a054)->unk_24 + 0xC, 0, 0x800);
+    func_0206bc48(*(s32 *) (((Obj *) data_0215a054)->unk_20 + 0xC), 0, 0x1C0);
     func_020d44f4();
     func_020058f0();
 }

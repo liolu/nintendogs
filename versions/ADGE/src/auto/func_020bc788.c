@@ -34,15 +34,15 @@ void func_020bc788(s32 *param_1) {
                 iVar3 = func_02068038(uStk);
                 if (iVar3 > iVar8) {
                     iVar3   = func_02067ca0(iVar8, iVar3);
-                    uStk[0] = ((u32) ((((s64) (s32) (uStk[0]) * (s64) (s32) (iVar3)) + 0x800) >> 12));
-                    uStk[1] = ((u32) ((((s64) (s32) (uStk[1]) * (s64) (s32) (iVar3)) + 0x800) >> 12));
-                    uStk[2] = ((u32) ((((s64) (s32) (uStk[2]) * (s64) (s32) (iVar3)) + 0x800) >> 12));
+                    uStk[0] = ((u32) ((((s64) (s32) (uStk[0]) * (s64) (s32) iVar3) + 0x800) >> 12));
+                    uStk[1] = ((u32) ((((s64) (s32) (uStk[1]) * (s64) (s32) iVar3) + 0x800) >> 12));
+                    uStk[2] = ((u32) ((((s64) (s32) (uStk[2]) * (s64) (s32) iVar3) + 0x800) >> 12));
                     func_02068270(piVar5, uStk, piVar7);
                 } else if (iVar3 < iVar9) {
                     iVar3   = func_02067ca0(iVar9, iVar3);
-                    uStk[0] = ((u32) ((((s64) (s32) (uStk[0]) * (s64) (s32) (iVar3)) + 0x800) >> 12));
-                    uStk[1] = ((u32) ((((s64) (s32) (uStk[1]) * (s64) (s32) (iVar3)) + 0x800) >> 12));
-                    uStk[2] = ((u32) ((((s64) (s32) (uStk[2]) * (s64) (s32) (iVar3)) + 0x800) >> 12));
+                    uStk[0] = ((u32) ((((s64) (s32) (uStk[0]) * (s64) (s32) iVar3) + 0x800) >> 12));
+                    uStk[1] = ((u32) ((((s64) (s32) (uStk[1]) * (s64) (s32) iVar3) + 0x800) >> 12));
+                    uStk[2] = ((u32) ((((s64) (s32) (uStk[2]) * (s64) (s32) iVar3) + 0x800) >> 12));
                     func_02068270(piVar5, uStk, piVar7);
                 }
             }

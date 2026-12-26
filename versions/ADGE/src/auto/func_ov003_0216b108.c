@@ -8,7 +8,7 @@ extern void func_0202d804(u8 *p, s32 a);
 
 static inline void SwapByte(u32 v, u8 *p)
 {
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 void func_ov003_0216b108(u8 *param_1)

@@ -1,4 +1,20 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x2];
+    s8 unk_8b;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x2];
+    s8 unk_8b;
+    u8 unk_8c[0x70];
+    u16 unk_fc;
+} Obj;
 s32 func_02028714(void *, void *, void *);
 s32 func_02027700(void *, void *);
 void func_02027658(void *, void *);
@@ -18,17 +34,16 @@ s32 func_0204469c(void);
 void func_02035fcc(void *, s16);
 void func_0203e5e8(void *, s32);
 s32 func_0206823c(void *, void *, void *);
-extern u32 *data_0214da84;
-void func_0204bc5c(void *arg0) {
+void func_0204bc5c(Obj *arg0) {
     u8 local_c[12];
-    void *temp_r4;
+    Unk1 *temp_r4;
     s32 var_r0;
 
-    temp_r4 = func_02036258(arg0);
+    temp_r4 = (Unk1 *) func_02036258(arg0);
     if (temp_r4 != NULL) {
         func_02027658(temp_r4, local_c);
-        func_0206823c(arg0 + 0x2A0, local_c, arg0 + 0x26C);
-        func_02027644(temp_r4, arg0 + 0x3B4);
+        func_0206823c((u8 *) arg0 + 0x2A0, local_c, (u8 *) arg0 + 0x26C);
+        func_02027644(temp_r4, (u8 *) arg0 + 0x3B4);
         func_0203910c(arg0);
         func_02037130(arg0, (void *) 0x302);
     }
@@ -49,8 +64,8 @@ void func_0204bc5c(void *arg0) {
     if (var_r0 != 0) {
         return;
     }
-    temp_r4 = func_02036258(arg0);
-    if (M2C_FIELD(arg0, u16 *, 0xFC) > 0xC8) {
+    temp_r4 = (Unk1 *) func_02036258(arg0);
+    if (arg0->unk_fc > 0xC8) {
         func_02035fd8(arg0);
         func_0202fa5c(arg0);
         return;
@@ -81,14 +96,14 @@ void func_0204bc5c(void *arg0) {
         default:
             return;
     }
-    if ((u8) ((s8) (M2C_FIELD(arg0, s8 *, 0x8B) - 4)) <= 1) {
+    if ((u8) ((s8) (arg0->unk_8b - 4)) <= 1) {
         return;
     }
-    if ((u8) ((s8) (M2C_FIELD(temp_r4, s8 *, 0x8B) - 4)) <= 1) {
+    if ((u8) ((s8) (temp_r4->unk_8b - 4)) <= 1) {
         return;
     }
-    func_02035fcc(arg0, (s32) (s16) M2C_FIELD(temp_r4, s8 *, 0x88));
+    func_02035fcc(arg0, (s32) (s16) temp_r4->unk_88);
     func_0203e5e8(arg0, 0x273);
-    func_02035fcc(temp_r4, (s32) (s16) M2C_FIELD(arg0, s8 *, 0x88));
+    func_02035fcc(temp_r4, (s32) (s16) arg0->unk_88);
     func_0202706c(temp_r4, 0x16);
 }

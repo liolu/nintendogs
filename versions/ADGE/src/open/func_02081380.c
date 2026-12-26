@@ -40,26 +40,26 @@ typedef struct SPLManager SPLManager;
 
 typedef struct SPLSource {
     u32 unk00;
-    u8 pad04[0x2E];
+    u8 unk_04[0x2E];
     u16 unk32;
-    u8 pad34[4];
+    u8 unk_34[4];
     u16 unk38;
 } SPLSource;
 
 struct SPLEmitter {
     SPLEmitter *next;
-    u8 pad04[8];
+    u8 unk_04[8];
     u32 unk0C;
-    u8 pad10[4];
+    u8 unk_10[4];
     u32 unk14;
     SPLSource **unk18;
     u32 flags;
-    u8 pad20[0x18];
+    u8 unk_20[0x18];
     u16 unk38;
 };
 
 struct SPLManager {
-    u8 pad00[4];
+    u8 unk_00[4];
     SPLEmitter *first;
     u32 unk08;
     u32 unk0C;

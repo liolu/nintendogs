@@ -1,4 +1,13 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+} Unk1;
+
+typedef struct {
+    u32 unk_00;
+} Obj;
 s32 func_0207832c(s32);
 s32 func_020742dc(s32);
 s32 func_020742d0(s32);
@@ -13,8 +22,8 @@ extern s32 (*data_0213cd70)(s32, s32, s32);
 extern s32 (*data_0213cd78)(s32, s32, s32);
 extern void (*data_0213cd74)(s32);
 extern void (*data_0213cd7c)(s32);
-s32 func_02077ac8(u8 *arg0) {
-    s32 tex;
+s32 func_02077ac8(Obj *arg0) {
+    Unk1 *tex;
     s32 a;
     s32 b;
     s32 c;
@@ -23,17 +32,17 @@ s32 func_02077ac8(u8 *arg0) {
     s32 ok3;
     s32 mdlSet;
 
-    switch (M2C_FIELD(arg0, u32 *, 0)) {
+    switch (arg0->unk_00) {
         case 0x30444D42:
         case 0x30585442:
             ok1 = 1;
             ok2 = 1;
             ok3 = 1;
-            tex = func_0207832c((s32) arg0);
-            if (tex != 0) {
-                a = func_020742dc(tex);
-                b = func_020742d0(tex);
-                c = func_020741d4(tex);
+            tex = (Unk1 *) (func_0207832c((s32) (u8 *) arg0));
+            if ((s32) tex != 0) {
+                a = func_020742dc((s32) tex);
+                b = func_020742d0((s32) tex);
+                c = func_020741d4((s32) tex);
                 if (a != 0) {
                     a = data_0213cd70(a, 0, 0);
                     if (a == 0) {
@@ -51,7 +60,7 @@ s32 func_02077ac8(u8 *arg0) {
                     b = 0;
                 }
                 if (c != 0) {
-                    c = data_0213cd78(c, M2C_FIELD(tex, u16 *, 0x20) & 0x8000, 0);
+                    c = data_0213cd78(c, tex->unk_20 & 0x8000, 0);
                     if (c == 0) {
                         ok3 = 0;
                     }
@@ -64,15 +73,15 @@ s32 func_02077ac8(u8 *arg0) {
                     data_0213cd74(a);
                     return 0;
                 }
-                func_020742bc(tex, a, b);
-                func_020741cc(tex, c);
-                func_020741e0(tex, 1);
-                func_02074160(tex, 1);
+                func_020742bc((s32) tex, a, b);
+                func_020741cc((s32) tex, c);
+                func_020741e0((s32) tex, 1);
+                func_02074160((s32) tex, 1);
             }
-            if (M2C_FIELD(arg0, u32 *, 0) == 0x30444D42) {
-                mdlSet = func_0207836c((s32) arg0);
-                if (tex != 0) {
-                    func_02073dc4(mdlSet, tex);
+            if (arg0->unk_00 == 0x30444D42) {
+                mdlSet = func_0207836c((s32) (u8 *) arg0);
+                if ((s32) tex != 0) {
+                    func_02073dc4(mdlSet, (s32) tex);
                 }
             }
             return 1;

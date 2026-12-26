@@ -1,10 +1,8 @@
 /* compiler: 1.2/base -pragma "avoid_byte all" */
 /* func_02060dd0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-typedef volatile s32 vs32;
+typedef s32 s32;
 
-extern s64 func_0205dd48(s64 a, s64 b);
-extern s64 func_0205dd54(s64 a, s64 b);
 
 typedef struct {
     u8 f0;
@@ -13,7 +11,7 @@ typedef struct {
     u8 f3;
     u8 f4;
     u8 f5;
-    u8 pad[2];
+    u8 unk_06[2];
     s32 w;
     s32 p;
 } Spec;
@@ -33,7 +31,7 @@ u8 *func_020609e8(s64 v, u8 *end, Spec s) {
     prec    = s.p;
     flagc   = s.f3;
     conv    = s.f5;
-    width   = *(vs32 *) &s.w;
+    width   = *(s32 *) &s.w;
     mode    = s.f1;
     p       = end;
     *--p    = 0;

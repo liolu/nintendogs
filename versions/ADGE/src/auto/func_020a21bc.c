@@ -2,6 +2,24 @@
 /* func_02123410 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x24];
+    s32 unk_24;
+    s32 unk_28;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x24];
+    s32 unk_24;
+    s32 unk_28;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x24];
+    u32 unk_24;
+    s32 unk_28;
+} Obj;
+
 extern s32 func_020eaddc(u8 *p);
 extern void func_020eadc0(void);
 extern void func_020ebbdc(s32 a, u16 b, s16 c, s32 d);
@@ -23,12 +41,10 @@ void func_020a21bc(u8 *param_1) {
     s32 m128;
     s32 c128;
     s32 two;
-    u8 *pq;
+    Unk2 *pq;
     s32 t;
-    u8 *pb;
-    s32 uVar2;
-    u32 xv;
-    u8 *pqA;
+    Obj *pb;
+    Unk1 *pqA;
     s32 oneTmp;
 
     uVar6 = 1;
@@ -49,12 +65,12 @@ void func_020a21bc(u8 *param_1) {
     oneTmp = uVar6;
     one    = oneTmp;
     do {
-        pb = param_1 + (u32) i * 8;
-        if (*(s32 *) (pb + 0x28) == 0) {
-            t                     = *(vu32 *) (pb + 0x24);
-            *(vu32 *) (pb + 0x24) = t - 16;
+        pb = (Obj *) (param_1 + (u32) i * 8);
+        if (pb->unk_28 == 0) {
+            t                     = *(u32 *) ((u8 *) pb + 0x24);
+            pb->unk_24 = t - 16;
             if ((i % 2) == 0) {
-                c1 = -(s32) * (vu32 *) (pb + 0x24);
+                c1 = -(s32) pb->unk_24;
                 if (c1 < -128) {
                     c1 = m128;
                 } else if (c1 > 128) {
@@ -65,8 +81,8 @@ void func_020a21bc(u8 *param_1) {
                 func_020ebbdc(two, *(u16 *) (param_1 + (u32) iVar1 * 8 + 0x4e), (s16) c1, z1);
                 func_020ebbdc(two, *(u16 *) (param_1 + (u32) iVar1 * 8 + 0x50), (s16) c1, z2);
             }
-            pqA = param_1 + (u32) i * 8;
-            c2  = *(s32 *) (pqA + 0x24);
+            pqA = (Unk1 *) (param_1 + (u32) i * 8);
+            c2  = pqA->unk_24;
             if (c2 < -128) {
                 c2 = m128;
             } else if (c2 > 128) {
@@ -75,13 +91,13 @@ void func_020a21bc(u8 *param_1) {
             func_020ebbdc(two, *(u16 *) (param_1 + (u32) i * 8 + 0x64), (s16) c2, z3);
             func_020ebbdc(two, *(u16 *) (param_1 + (u32) i * 8 + 0x66), (s16) c2, z4);
             func_020ebbdc(two, *(u16 *) (param_1 + (u32) i * 8 + 0x68), (s16) c2, z5);
-            pq = param_1 + (u32) i * 8;
-            if (*(s32 *) (pq + 0x24) == 0) {
-                *(s32 *) (pq + 0x28) = one;
+            pq = (Unk2 *) (param_1 + (u32) i * 8);
+            if (pq->unk_24 == 0) {
+                pq->unk_28 = one;
             }
         }
-        pqA   = param_1 + (u32) i * 8;
-        t     = *(s32 *) (pqA + 0x28);
+        pqA   = (Unk1 *) (param_1 + (u32) i * 8);
+        t     = pqA->unk_28;
         i     = i + 1;
         uVar6 = uVar6 & t;
     } while (i < 5);

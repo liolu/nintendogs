@@ -1,26 +1,58 @@
 #include "engine.h"
 #include "m2c.h"
-extern void *data_0214cd98;
+
+typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+    u16 unk_04;
+    u16 unk_06;
+    u16 unk_08;
+    u16 unk_0a;
+    u16 unk_0c;
+    u8 unk_0e[0x2];
+    u16 unk_10;
+    u16 unk_12;
+    u16 unk_14;
+    u16 unk_16;
+    u16 unk_18;
+    u16 unk_1a;
+    u16 unk_1c;
+    u8 unk_1e[0x2];
+    u32 unk_20;
+    u16 unk_24;
+    u16 unk_26;
+    u16 unk_28;
+    u16 unk_2a;
+    u16 unk_2c;
+    u16 unk_2e;
+    u32 unk_30;
+    u16 unk_34;
+    u16 unk_36;
+    u16 unk_38;
+    u16 unk_3a;
+    u16 unk_3c;
+    u16 unk_3e;
+    u32 unk_40;
+    u32 unk_44;
+} Obj;
 extern void (*data_02134f5c)(void);
-extern u64 func_02080978(void);
-extern void func_0206a91c(void);
-void func_02005718(u8 *arg0, s32 sel) {
+void func_02005718(Obj *arg0, s32 sel) {
     u32 v;
 
-    *(u16 *) (arg0 + 0x00) = 0;
-    *(u16 *) (arg0 + 0x02) = 0;
-    *(u16 *) (arg0 + 0x04) = 0;
-    *(u16 *) (arg0 + 0x06) = 0;
-    *(u16 *) (arg0 + 0x08) = 0;
-    *(u16 *) (arg0 + 0x0A) = 0;
-    *(u16 *) (arg0 + 0x0C) = 0;
-    *(u16 *) (arg0 + 0x10) = 1;
-    *(u16 *) (arg0 + 0x14) = 0;
-    *(u16 *) (arg0 + 0x16) = 0;
-    *(u16 *) (arg0 + 0x12) = 0;
-    *(u16 *) (arg0 + 0x18) = 0;
-    *(u16 *) (arg0 + 0x1A) = 0;
-    *(u16 *) (arg0 + 0x1C) = 0;
+    arg0->unk_00 = 0;
+    arg0->unk_02 = 0;
+    arg0->unk_04 = 0;
+    arg0->unk_06 = 0;
+    arg0->unk_08 = 0;
+    arg0->unk_0a = 0;
+    arg0->unk_0c = 0;
+    arg0->unk_10 = 1;
+    arg0->unk_14 = 0;
+    arg0->unk_16 = 0;
+    arg0->unk_12 = 0;
+    arg0->unk_18 = 0;
+    arg0->unk_1a = 0;
+    arg0->unk_1c = 0;
     v                      = 6;
     switch (sel) {
         case 0:
@@ -38,30 +70,30 @@ void func_02005718(u8 *arg0, s32 sel) {
         case 6:
             break;
     }
-    *(u32 *) (arg0 + 0x20) = v;
+    arg0->unk_20 = v;
     switch (v) {
         case 1:
-            *(u16 *) (arg0 + 0x24) = 2;
-            *(u16 *) (arg0 + 0x28) = 0;
-            *(u16 *) (arg0 + 0x2A) = 0;
-            *(u16 *) (arg0 + 0x26) = 0;
-            *(u16 *) (arg0 + 0x2C) = 0;
-            *(u16 *) (arg0 + 0x2E) = 0;
+            arg0->unk_24 = 2;
+            arg0->unk_28 = 0;
+            arg0->unk_2a = 0;
+            arg0->unk_26 = 0;
+            arg0->unk_2c = 0;
+            arg0->unk_2e = 0;
             break;
         case 2:
-            *(u16 *) (arg0 + 0x24) = 2;
-            *(u16 *) (arg0 + 0x28) = 0;
-            *(u16 *) (arg0 + 0x26) = 0;
-            *(u16 *) (arg0 + 0x2A) = 0;
-            *(u16 *) (arg0 + 0x2C) = 0;
-            *(u16 *) (arg0 + 0x2E) = 0;
+            arg0->unk_24 = 2;
+            arg0->unk_28 = 0;
+            arg0->unk_26 = 0;
+            arg0->unk_2a = 0;
+            arg0->unk_2c = 0;
+            arg0->unk_2e = 0;
             break;
         case 3:
-            *(u16 *) (arg0 + 0x24) = 2;
-            *(u16 *) (arg0 + 0x26) = 0;
-            *(u16 *) (arg0 + 0x28) = 0;
-            *(u16 *) (arg0 + 0x2A) = 0;
-            *(u16 *) (arg0 + 0x2C) = 0;
+            arg0->unk_24 = 2;
+            arg0->unk_26 = 0;
+            arg0->unk_28 = 0;
+            arg0->unk_2a = 0;
+            arg0->unk_2c = 0;
             break;
     }
     v = 6;
@@ -81,32 +113,32 @@ void func_02005718(u8 *arg0, s32 sel) {
         case 6:
             break;
     }
-    *(u32 *) (arg0 + 0x30) = v;
+    arg0->unk_30 = v;
     switch (v) {
         case 1:
-            *(u16 *) (arg0 + 0x34) = 2;
-            *(u16 *) (arg0 + 0x38) = 0;
-            *(u16 *) (arg0 + 0x3A) = 0;
-            *(u16 *) (arg0 + 0x36) = 0;
-            *(u16 *) (arg0 + 0x3C) = 0;
-            *(u16 *) (arg0 + 0x3E) = 0;
+            arg0->unk_34 = 2;
+            arg0->unk_38 = 0;
+            arg0->unk_3a = 0;
+            arg0->unk_36 = 0;
+            arg0->unk_3c = 0;
+            arg0->unk_3e = 0;
             break;
         case 2:
-            *(u16 *) (arg0 + 0x34) = 2;
-            *(u16 *) (arg0 + 0x38) = 0;
-            *(u16 *) (arg0 + 0x36) = 0;
-            *(u16 *) (arg0 + 0x3A) = 0;
-            *(u16 *) (arg0 + 0x3C) = 0;
-            *(u16 *) (arg0 + 0x3E) = 0;
+            arg0->unk_34 = 2;
+            arg0->unk_38 = 0;
+            arg0->unk_36 = 0;
+            arg0->unk_3a = 0;
+            arg0->unk_3c = 0;
+            arg0->unk_3e = 0;
             break;
         case 3:
-            *(u16 *) (arg0 + 0x34) = 2;
-            *(u16 *) (arg0 + 0x36) = 0;
-            *(u16 *) (arg0 + 0x38) = 0;
-            *(u16 *) (arg0 + 0x3A) = 0;
-            *(u16 *) (arg0 + 0x3C) = 0;
+            arg0->unk_34 = 2;
+            arg0->unk_36 = 0;
+            arg0->unk_38 = 0;
+            arg0->unk_3a = 0;
+            arg0->unk_3c = 0;
             break;
     }
-    *(u32 *) (arg0 + 0x40) = 0;
-    *(u32 *) (arg0 + 0x44) = 0;
+    arg0->unk_40 = 0;
+    arg0->unk_44 = 0;
 }

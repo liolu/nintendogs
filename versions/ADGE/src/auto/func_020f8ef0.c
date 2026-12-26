@@ -17,14 +17,14 @@ typedef struct {
 } Work;
 
 typedef struct {
-    u8 pad0[0x24];
+    u8 unk_00[0x24];
     VecFx32 scale;  /* 0x24 */
 } Model;
 
 typedef struct {
-    u8 pad0[0x9c];
+    u8 unk_00[0x9c];
     s16 x9c;            /* 0x9c */
-    u16 pad9e;
+    u16 unk_9e;
     u16 xa0;            /* 0xa0 */
     u8 pada2[0xac - 0xa2];
     fx32 xac;           /* 0xac */

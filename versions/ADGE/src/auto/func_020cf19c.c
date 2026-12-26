@@ -9,14 +9,14 @@ typedef struct {
 } Rec;
 
 typedef struct {
-    u8 pad0[0x248];
+    u8 unk_00[0x248];
     Rec recs[200];
     u8 pad1[0x146];
     u16 flags;
 } Tbl;
 
 typedef struct {
-    u8 pad0[0x141c];
+    u8 unk_00[0x141c];
     Tbl *tbl;
 } Glob;
 
@@ -103,7 +103,7 @@ void func_020cf19c(s16 *param_1, s32 param_2) {
             v = (s16) (cnt0 + param_2);
         }
         if (v > 0) {
-            *(volatile s8 *) &rec->type = rec->type;
+            *(s8 *) &rec->type = rec->type;
             rec->count                  = v;
             Clamp(rec);
         } else {

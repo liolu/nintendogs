@@ -1,17 +1,5 @@
 #include "m2c.h"
-extern u8 data_0213dfe4[];
-extern u8 data_0213dff8[];
-extern u8 data_0213e00c[];
-extern u8 data_0213e020[];
-extern u8 data_0213e03c[];
-extern u8 data_0213e054[];
-extern u8 data_0213e06c[];
-extern u8 data_0213e084[];
-extern u8 data_0213e088[];
-extern u8 data_0213e09c[];
-extern u8 data_0213e0b4[];
-extern u8 data_0213e0cc[];
-extern u8 data_0213e0e4[];
+#include "globals.h"
 extern void *data_02159e70;
 void func_020e7f9c(s32);
 s32 func_020e7ec4(s32, void *);

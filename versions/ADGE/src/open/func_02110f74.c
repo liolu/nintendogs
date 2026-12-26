@@ -1,4 +1,8 @@
 #include "m2c.h"
+
+typedef struct {
+    u16 unk_00;
+} Obj;
 extern void *data_0215a04c;
 s32 func_02110f74(void) {
     s16 i;
@@ -7,7 +11,7 @@ s32 func_02110f74(void) {
 
     p = (s8 *) data_0215a04c + 0x20;
     for (i = 0; i < 3; i++) {
-        if (M2C_FIELD(p, u16 *, 0) & 4) {
+        if (((Obj *) p)->unk_00 & 4) {
             ret = i;
             break;
         }

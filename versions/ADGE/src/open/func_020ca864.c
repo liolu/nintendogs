@@ -1,4 +1,9 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x1c];
+    void *unk_1c;
+} Obj;
 void func_020ca864(s32 arg0, s32 arg1, s32 arg2) {
     u8 buf[0x80];
     s32 base;
@@ -9,10 +14,10 @@ void func_020ca864(s32 arg0, s32 arg1, s32 arg2) {
     u32 i;
 
     n     = func_02077d30(buf,
-                          (u8 *) M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 8) +
-                              M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 8), s32 *, 4),
+                          (u8 *) M2C_FIELD(((Obj *) arg0)->unk_1c, void **, 8) +
+                              M2C_FIELD(M2C_FIELD(((Obj *) arg0)->unk_1c, void **, 8), s32 *, 4),
                           arg1);
-    base  = (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x5C);
+    base  = (s32) M2C_FIELD(((Obj *) arg0)->unk_1c, void **, 0x5C);
     idx   = (s16) arg1 * 0xC;
     entry = (s32 *) (base + idx);
     p     = (void *) arg2;

@@ -1,15 +1,20 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
-    u8 pad0[8];
+    u8 unk_00[0x8];
+    u16 unk_08;
+    u8 unk_0a[0x2];
+    u32 unk_0c;
+} Obj;
+
+typedef struct {
+    u8 unk_00[8];
     u16 idx;
 } Glob;
 
-extern u32 data_02140d64[];
 extern u32 data_02140d40[];
-extern u8 data_02141000[];
-extern u8 data_02141010[];
 extern u8 *data_02158ac8;
 
 extern void func_0205ece8(void *buf, u32 size, void *p, u32 v, ...);
@@ -21,10 +26,8 @@ extern s32 func_0207e154(void *a, void *b, void *c);
 extern void func_02087f84(void *st);
 
 void func_020c77e0(int param_1, u32 idx) {
-    u32 pad;
     u32 buf[16];
     u32 st[17];
-    u32 r4z;
     u32 r4v;
     u32 r5v;
     u8 *p;
@@ -33,7 +36,7 @@ void func_020c77e0(int param_1, u32 idx) {
     s32 sz;
     s32 zz;
 
-    *(u16 *) (data_02158ac8 + 8) = idx;
+    ((Obj *) data_02158ac8)->unk_08 = idx;
     r4v                          = data_02140d64[idx];
     zz                           = 0;
     if (zz != 0) {
@@ -57,5 +60,5 @@ void func_020c77e0(int param_1, u32 idx) {
         }
         func_02087f84(st);
     }
-    *(u32 *) (data_02158ac8 + 0xc) = (u32) res;
+    ((Obj *) data_02158ac8)->unk_0c = (u32) res;
 }

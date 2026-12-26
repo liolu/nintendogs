@@ -2,6 +2,20 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0xfa];
+    s16 unk_fa;
+    u8 unk_fc[0x38c];
+    s32 unk_488;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x2];
+    s16 unk_94;
+} Obj;
+
+typedef struct {
     u32 w0;
     u32 w1;
     u32 w2;
@@ -24,10 +38,10 @@ s32 func_ov003_02198408(s32);
 void func_02024f08(s32, s32, s32);
 
 static inline s32 chk(u8 *p) {
-    if (*(s16 *) (p + 144) == 0 || *(s16 *) (p + 144) == 2) {
+    if (((Obj *) p)->unk_90 == 0 || ((Obj *) p)->unk_90 == 2) {
         return 1;
     }
-    if (*(s16 *) (p + 148) == 53) {
+    if (((Obj *) p)->unk_94 == 53) {
         if (func_020abb3c((s32) p) == 0) {
             return 1;
         }
@@ -63,10 +77,10 @@ s32 func_ov003_02190ba0(u8 *arg0) {
     if (t != 0) {
         return t;
     }
-    *(s32 *) (arg0 + 1160) += 1;
+    ((Unk1 *) arg0)->unk_488 += 1;
     if (*data_0215a04c == 0x8003) {
         r0 = 0;
-    } else if (*(s16 *) (arg0 + 250) == 35) {
+    } else if (((Unk1 *) arg0)->unk_fa == 35) {
         r0 = 0;
     } else {
         if (p == NULL || chk(p)) {

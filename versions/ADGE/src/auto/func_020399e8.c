@@ -2,6 +2,7 @@
  * "opt_loop_invariants off" */
 /* func_02039d08 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     u16 kind;
@@ -10,9 +11,9 @@ typedef struct {
 } Rec;
 
 typedef struct {
-    u8 pad00[0x13];
+    u8 unk_00[0x13];
     u8 f13;
-    u8 pad14[4];
+    u8 unk_14[4];
     s16 param[18];
     s16 base[10];
     s16 cur[10];
@@ -30,9 +31,9 @@ typedef struct {
 } Stats;
 
 typedef struct {
-    u8 pad00[0x88];
+    u8 unk_00[0x88];
     s8 slot;
-    u8 pad89[4];
+    u8 unk_89[4];
     u8 f8d;
     s8 f8e;
     u8 pad8f[0xd2 - 0x8f];
@@ -72,7 +73,7 @@ typedef struct {
 } Item;
 
 typedef struct {
-    u32 pad;
+    u32 unk_00;
     Item *items[7];
     s16 count;
 } ItemTab;
@@ -85,7 +86,6 @@ extern u16 *data_0215a04c;
 extern Clock *data_0214d750;
 extern T5 data_02139a78;
 extern ItemTab *data_021555f8;
-extern s8 data_0213fc58[][12];
 extern Game *data_0214da84;
 extern u8 *data_02138ed4[];
 extern u8 data_02134fa8[][5];

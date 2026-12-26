@@ -2,11 +2,40 @@
 /* func_ov003_02178648 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x84];
+    u16 unk_84;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x73];
+    u16 unk_fc;
+    u8 unk_fe[0x54];
+    s16 unk_152;
+    u8 unk_154[0x264];
+    s32 unk_3b8;
+    u8 unk_3bc[0x94];
+    s32 unk_450;
+    s32 unk_454;
+    u8 unk_458[0x34];
+    s32 unk_48c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x54];
+    s32 unk_54;
+    u8 unk_58[0x8];
+    s32 unk_60;
+    u8 unk_64[0x8];
+    s32 unk_6c;
+} Obj;
+
 extern s32 data_0214da80;
 extern u8 data_02150e58[];
 extern u8 *data_0215a064;
 extern s32 *data_0214da84;
-extern u8 *data_0214f460_unused;
 extern void func_02039128(u8 *p);
 extern s32 func_02114690(s32 a, u8 *b);
 extern void func_01ff832c(s32 a, s32 *b, u8 *c, s32 *d);
@@ -45,25 +74,25 @@ void func_ov003_021766e8(u8 *param_1)
     func_02039128(param_1);
     iVar3 = func_02114690((s32)data_0214da80, param_1 + 0x278);
     if (iVar3 == 0) goto CP;
-        local_28[0] = *(s32 *)(data_02150e58 + 0x54);
-        local_28[1] = *(s32 *)(data_02150e58 + 0x60);
-        local_28[2] = *(s32 *)(data_02150e58 + 0x6c);
+        local_28[0] = ((Obj *) data_02150e58)->unk_54;
+        local_28[1] = ((Obj *) data_02150e58)->unk_60;
+        local_28[2] = ((Obj *) data_02150e58)->unk_6c;
         uVar4 = func_02028120(param_1);
         func_01ff832c(((s32)(u32)((((s64)(0x19a) * (s64)(uVar4)) + 0x800) >> 12)), local_28, param_1 + 0x2e8, local_28);
         func_02114658((s32)data_0214da80, param_1 + 0x3b4, local_28);
         uVar4 = func_02028120(param_1);
-        *(s32 *)(param_1 + 0x3b8) = *(s32 *)(param_1 + 0x3b8) + ((s32)(u32)((((s64)(0x802) * (s64)(uVar4)) + 0x800) >> 12));
-        if ((*(u16 *)(data_0215a064 + 0x84) & 2) != 0) {
-            *(s32 *)(param_1 + 0x450) = 0;
-            *(s32 *)(param_1 + 0x454) = 0;
+        ((Unk1 *) param_1)->unk_3b8 = ((Unk1 *) param_1)->unk_3b8 + ((s32)(u32)((((s64)(0x802) * (s64)(uVar4)) + 0x800) >> 12));
+        if ((((Unk2 *) data_0215a064)->unk_84 & 2) != 0) {
+            ((Unk1 *) param_1)->unk_450 = 0;
+            ((Unk1 *) param_1)->unk_454 = 0;
         }
     goto AFTER;
 CP:
     *(T12 *)(param_1 + 0x3b4) = *(T12 *)(param_1 + 0x278);
 AFTER:
     func_02037130(param_1, 0x300);
-    if (*(s16 *)(param_1 + 0x152) == 0x0111) {
-        if (*(u16 *)(param_1 + 0xfc) > 0x78 && (((s32)(*(vu16 *)0x04000304 & 0x8000)) >> 15) == 0) {
+    if (((Unk1 *) param_1)->unk_152 == 0x0111) {
+        if (((Unk1 *) param_1)->unk_fc > 0x78 && (((s32)(*(vu16 *)0x04000304 & 0x8000)) >> 15) == 0) {
             iVar3 = func_02028120(param_1);
             iVar5 = func_02028120(param_1);
             uVar7 = ((s32)(u32)((((s64)(0x802) * (s64)(((s32)(u32)((((s64)(iVar5) * (s64)(iVar3)) + 0x800) >> 12)))) + 0x800) >> 12));
@@ -77,7 +106,7 @@ AFTER:
         }
     } else {
         iVar3 = func_020a5d54();
-        if (((*(s8 *)(param_1 + 0x88) == iVar3) && (iVar3 = func_0204496c(), *(s8 *)(param_1 + 0x88) == iVar3)) &&
+        if (((((Unk1 *) param_1)->unk_88 == iVar3) && (iVar3 = func_0204496c(), ((Unk1 *) param_1)->unk_88 == iVar3)) &&
             (iVar3 = func_0203547c(param_1, 0x1b), iVar3 != 0)) {
             iVar3 = func_02028120(param_1);
             iVar5 = func_02028120(param_1);
@@ -86,10 +115,10 @@ AFTER:
             if (iVar3 != 0) {
                 iVar3 = func_020399a4(param_1);
                 if (iVar3 != 0) {
-                    func_020a5a1c(4, *(s8 *)(param_1 + 0x88));
+                    func_020a5a1c(4, ((Unk1 *) param_1)->unk_88);
                     func_02039948(param_1);
                 }
-                *(s32 *)(param_1 + 0x48c) = 0;
+                ((Unk1 *) param_1)->unk_48c = 0;
                 func_0203e5e8(param_1, 0x3a8);
                 iVar6 = 0;
                 goto LAB_end;
@@ -106,7 +135,7 @@ AFTER:
     }
 LAB_end:
     iVar3 = 0;
-    if (*(u16 *)(param_1 + 0xfc) > 100) {
+    if (((Unk1 *) param_1)->unk_fc > 100) {
         uVar4 = *(s32 *)data_0214da84 * 0x10dcd + 1;
         *(s32 *)data_0214da84 = uVar4;
         if ((u16)(((u32)(u16)uVar4 * 60) >> 16) == 0) {

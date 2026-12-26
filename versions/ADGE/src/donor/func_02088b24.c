@@ -14,7 +14,7 @@ typedef struct RomRegion {
     u32 length;
 } RomRegion;
 typedef struct RomHeader {
-    u8 pad_00[0x20];
+    u8 unk_00[0x20];
     u32 arm9RomOffset;
     u32 arm9EntryAddress;
     u32 arm9RamAddress;

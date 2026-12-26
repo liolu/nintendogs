@@ -3,6 +3,57 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+} Unk5;
+
+typedef struct {
+    u8 unk_00[0x10];
+    void *unk_10;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+    u8 unk_10[0x10];
+    s32 unk_20;
+    u8 unk_24[0x3370];
+    s32 unk_3394;
+    s32 unk_3398;
+    u8 unk_339c[0x38];
+    s32 unk_33d4;
+    s32 unk_33d8;
+    u8 unk_33dc[0x2e8];
+    u8 *unk_36c4;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0xa];
+    u8 unk_0a;
+    u8 unk_0b;
+    u8 unk_0c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x2264];
+    s32 unk_2264;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u8 unk_08[0x12ec];
+    s32 unk_12f4;
+    u8 unk_12f8[0x20a4];
+    s32 unk_339c;
+    u8 unk_33a0[0x34];
+    s32 unk_33d4;
+    s32 unk_33d8;
+    u8 unk_33dc[0x2e8];
+    u8 *unk_36c4;
+} Obj;
+
+typedef struct {
     s32 w0;
     u16 h4;
     s16 h6;
@@ -16,9 +67,9 @@ extern Blk data_ov004_0216dfac;
 extern Blk data_ov004_0216dfbc;
 extern u8 *data_0215a044;
 
-static inline void SwapByte(u32 v, vu8 *p)
+static inline void SwapByte(u32 v, u8 *p)
 {
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 extern void func_020e4bec(s32 a, s32 b, void *c, void *d, s32 e, s32 f);
@@ -45,14 +96,14 @@ void func_ov004_0215b5a4(void)
     pc = data_ov004_0216e3c0;
     if (*(s8 *)pc == 4) {
         iVar5 = 0x20;
-        if (*(s32 *)(pc + 0x339c) >= 0x19a && *(s32 *)(pc + 0x339c) < 0x1000) {
-            iVar8 = *(u8 **)(pc + 0x36c4);
+        if (((Obj *) pc)->unk_339c >= 0x19a && ((Obj *) pc)->unk_339c < 0x1000) {
+            iVar8 = ((Obj *) pc)->unk_36c4;
             bVar1 = pc[0x1c];
-            cnt = *(s32 *)(iVar8 + 0x2264);
+            cnt = ((Unk1 *) iVar8)->unk_2264;
             iVar6 = (s32)(iVar8 + cnt * 2);
-            bVar2 = *(u8 *)(iVar6 + 0xc);
+            bVar2 = ((Unk2 *) iVar6)->unk_0c;
             if (0 < cnt) {
-                bVar1 = *(u8 *)(iVar6 + 10);
+                bVar1 = ((Unk2 *) iVar6)->unk_0a;
             }
             if (bVar2 <= bVar1) {
                 goto SW1;
@@ -69,34 +120,34 @@ void func_ov004_0215b5a4(void)
             ;
         }
         G = data_ov004_0216e3c0;
-        if (*(s32 *)(G + 0xc) != 0) {
-            if (*(u8 *)(*(u8 **)(G + 0x36c4) + 0x2317) == 0) {
+        if (((Unk3 *) G)->unk_0c != 0) {
+            if (*(u8 *)(((Unk3 *) G)->unk_36c4 + 0x2317) == 0) {
                 iVar5 = 0x22;
             }
         } else {
-            if (*(u8 *)(*(u8 **)(G + 0x36c4) + 0x2317) != 0) {
+            if (*(u8 *)(((Unk3 *) G)->unk_36c4 + 0x2317) != 0) {
                 iVar5 = 0x21;
             } else {
                 iVar5 = 0x23;
             }
         }
         G = data_ov004_0216e3c0;
-        A.h6 = *(s32 *)(G + 0x3394) + 4;
-        A.h8 = *(s32 *)(G + 0x3398) + 4;
-        func_020e4bec(*(s32 *)(G + 0x33d8), *(s32 *)(G + 0x33d4), *(void **)(data_0215a044 + 0x10), &A, 0, iVar5);
+        A.h6 = ((Unk3 *) G)->unk_3394 + 4;
+        A.h8 = ((Unk3 *) G)->unk_3398 + 4;
+        func_020e4bec(((Unk3 *) G)->unk_33d8, ((Unk3 *) G)->unk_33d4, ((Unk4 *) data_0215a044)->unk_10, &A, 0, iVar5);
         return;
     }
-    if (*(s32 *)(pc + 0x12f4) != 0) {
-        A.h6 = (u16)(*(u8 **)(pc + 0x36c4))[0] * 8 - *(s16 *)(*(u8 **)(pc + 0x36c4) + 2) + 4;
-        A.h8 = (u16)(*(u8 **)(pc + 0x36c4))[1] * 8 - *(s16 *)(*(u8 **)(pc + 0x36c4) + 4) + 4;
-        func_020e4bec(*(s32 *)(pc + 0x33d8), *(s32 *)(pc + 0x33d4), *(void **)(data_0215a044 + 0x10), &A, 0, 0xe);
+    if (((Obj *) pc)->unk_12f4 != 0) {
+        A.h6 = (u16)(((Obj *) pc)->unk_36c4)[0] * 8 - *(s16 *)(((Obj *) pc)->unk_36c4 + 2) + 4;
+        A.h8 = (u16)(((Obj *) pc)->unk_36c4)[1] * 8 - *(s16 *)(((Obj *) pc)->unk_36c4 + 4) + 4;
+        func_020e4bec(((Obj *) pc)->unk_33d8, ((Obj *) pc)->unk_33d4, ((Unk4 *) data_0215a044)->unk_10, &A, 0, 0xe);
         return;
     }
-    A.h6 = (u16)(*(u8 **)(pc + 0x36c4))[0] * 8 - *(s16 *)(*(u8 **)(pc + 0x36c4) + 2) + 14;
-    A.h8 = (u16)(*(u8 **)(pc + 0x36c4))[1] * 8 - *(s16 *)(*(u8 **)(pc + 0x36c4) + 4) - 3;
-    if (*(s32 *)(*(u8 **)(pc + 0x36c4) + 8) == 0) {
+    A.h6 = (u16)(((Obj *) pc)->unk_36c4)[0] * 8 - *(s16 *)(((Obj *) pc)->unk_36c4 + 2) + 14;
+    A.h8 = (u16)(((Obj *) pc)->unk_36c4)[1] * 8 - *(s16 *)(((Obj *) pc)->unk_36c4 + 4) - 3;
+    if (*(s32 *)(((Obj *) pc)->unk_36c4 + 8) == 0) {
         B = data_ov004_0216dfbc;
-        pv = *(u32 *)(pc + 4);
+        pv = ((Obj *) pc)->unk_04;
         uq = pv / 60u;
         ux = pv % 60u;
         uVar9 = (ux * 4u) / 30u;
@@ -106,18 +157,18 @@ void func_ov004_0215b5a4(void)
         B.h6 = A.h6 - 18;
         G = data_ov004_0216e3c0;
         B.h8 = A.h8 - 12 + uVar9;
-        func_020e4bec(*(s32 *)(G + 0x33d8), *(s32 *)(G + 0x33d4), *(void **)(data_0215a044 + 0x10), &B, 0, 0xd);
+        func_020e4bec(((Unk3 *) G)->unk_33d8, ((Unk3 *) G)->unk_33d4, ((Unk4 *) data_0215a044)->unk_10, &B, 0, 0xd);
     }
-    iVar6 = (*(s32 *)(data_ov004_0216e3c0 + 0xc) != 0) ? 11 : 12;
+    iVar6 = (((Unk5 *) data_ov004_0216e3c0)->unk_0c != 0) ? 11 : 12;
     G = data_ov004_0216e3c0;
-    func_020e4bec(*(s32 *)(G + 0x33d8), *(s32 *)(G + 0x33d4), *(void **)(data_0215a044 + 0x10), &A, 0, iVar6);
+    func_020e4bec(((Unk3 *) G)->unk_33d8, ((Unk3 *) G)->unk_33d4, ((Unk4 *) data_0215a044)->unk_10, &A, 0, iVar6);
     G = data_ov004_0216e3c0;
-    if (*(s32 *)(G + 0x20) == 0) {
+    if (((Unk3 *) G)->unk_20 == 0) {
         return;
     }
-    A.h6 = (u16)(*(u8 **)(G + 0x36c4))[0] * 8 - *(s16 *)(*(u8 **)(G + 0x36c4) + 2) + 4;
-    A.h8 = (u16)(*(u8 **)(G + 0x36c4))[1] * 8 - *(s16 *)(*(u8 **)(G + 0x36c4) + 4) + 4;
-    iVar6 = (*(s32 *)(G + 0xc) != 0) ? 9 : 10;
+    A.h6 = (u16)(((Unk3 *) G)->unk_36c4)[0] * 8 - *(s16 *)(((Unk3 *) G)->unk_36c4 + 2) + 4;
+    A.h8 = (u16)(((Unk3 *) G)->unk_36c4)[1] * 8 - *(s16 *)(((Unk3 *) G)->unk_36c4 + 4) + 4;
+    iVar6 = (((Unk3 *) G)->unk_0c != 0) ? 9 : 10;
     G = data_ov004_0216e3c0;
-    func_020e4bec(*(s32 *)(G + 0x33d8), *(s32 *)(G + 0x33d4), *(void **)(data_0215a044 + 0x10), &A, 0, iVar6);
+    func_020e4bec(((Unk3 *) G)->unk_33d8, ((Unk3 *) G)->unk_33d4, ((Unk4 *) data_0215a044)->unk_10, &A, 0, iVar6);
 }

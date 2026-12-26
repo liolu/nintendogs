@@ -1,12 +1,24 @@
 /* compiler: 1.2/base */
 /* func_ov001_0215c8fc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x48b8];
+    s32 unk_48b8;
+    s32 unk_48bc;
+} Obj;
 
 typedef struct {
     s16 idx;
     s16 state;
     s16 next;
-    s16 pad6;
+    s16 unk_06;
     s32 f8;
     s32 count;
     s32 f10;
@@ -31,8 +43,6 @@ typedef struct {
 extern OvState *data_ov001_0215c540;
 extern u8 *data_02159e70;
 extern u8 data_0214d624[];
-extern u8 data_ov001_0215c1dc[];
-extern u8 data_ov001_0215c244[];
 extern s32 func_020039c8(void);
 extern void func_020e23fc(s32 a);
 extern s32 func_02085d7c(s32 a, s32 b, s32 c);
@@ -58,13 +68,13 @@ void func_ov001_0215a99c(void) {
             break;
         case 1:
             func_020e23fc(1);
-            if (*(s32 *) (data_02159e70 + 0x48b8) == 1) {
+            if (((Obj *) data_02159e70)->unk_48b8 == 1) {
                 data_ov001_0215c540->next = 5;
                 return;
             }
             iVar3 = -1;
             {
-                u16 w = *(u16 *) (data_0214d624 + 2);
+                u16 w = ((Unk1 *) data_0214d624)->unk_02;
                 u8 d0 = data_0214d624[0];
                 u8 d1 = data_0214d624[1];
                 if ((w & 2) != 0) {
@@ -173,7 +183,7 @@ void func_ov001_0215a99c(void) {
             }
             break;
         case 5:
-            if (*(s32 *) (data_02159e70 + 0x48bc) == 1) {
+            if (((Obj *) data_02159e70)->unk_48bc == 1) {
                 func_02003c90(0x1e);
                 func_0208df98(0x1e);
             }

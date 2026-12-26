@@ -1,11 +1,5 @@
 #include "m2c.h"
-extern u32 data_0213ec48;
-extern u32 data_0213edfc;
-extern u32 data_0213ec7c;
-extern u32 data_0213ec78;
-extern u32 data_0213ec74;
-extern u32 data_02155628;
-extern u32 data_0213ec70;
+#include "globals.h"
 void func_020b313c(u32 *arg0) {
     u32 a;
     u32 b;

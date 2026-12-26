@@ -1,9 +1,27 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x6];
+    u16 unk_06;
+} Unk1;
+
+typedef struct {
+    u8 *unk_00;
+    u8 unk_04[0xd0];
+    u8 *unk_d4;
+} Obj;
 extern void *data_021510bc;
-extern const u8 data_0212924c[][4];
-extern const u8 data_0212924d[][4];
-extern const u8 data_0212924e[][4];
-extern const u8 data_0212924f[][4];
 void func_0206cef0(void *arg0);
 typedef struct {
     u32 unk00;
@@ -11,11 +29,11 @@ typedef struct {
     s32 unk28[9];
 } UnkAnmObj;
 void func_02079b0c(UnkAnmObj *arg0) {
-    u8 *rs;
-    u8 *info;
+    Obj *rs;
+    Unk1 *info;
     u8 *c;
     u16 *entry;
-    u8 *node;
+    Unk2 *node;
     u32 off;
     u8 *p;
     u16 w;
@@ -24,14 +42,14 @@ void func_02079b0c(UnkAnmObj *arg0) {
     s32 B;
     s32 idx;
 
-    rs    = data_021510bc;
-    info  = *(u8 **) (rs + 0xD4);
-    c     = *(u8 **) (rs + 0);
-    entry = (u16 *) (info + *(u16 *) (info + 6));
-    node  = (u8 *) entry + *entry * c[1];
-    off   = *(u32 *) (node + 4);
-    w     = *(u16 *) (info + off);
-    p     = info + off;
+    rs    = (Obj *) data_021510bc;
+    info  = (Unk1 *) (rs->unk_d4);
+    c     = rs->unk_00;
+    entry = (u16 *) ((u8 *) info + info->unk_06);
+    node  = (Unk2 *) ((u8 *) entry + *entry * c[1]);
+    off   = node->unk_04;
+    w     = *(u16 *) ((u8 *) info + off);
+    p     = (u8 *) info + off;
     half  = (s16 *) (p + 4);
     if (!(w & 1)) {
         half += 6;
@@ -54,7 +72,7 @@ void func_02079b0c(UnkAnmObj *arg0) {
             }
             arg0->unk28[data_0212924f[idx][0]] = A;
         } else {
-            arg0->unk28[0] = *(s16 *) (p + 2);
+            arg0->unk28[0] = ((Unk3 *) p)->unk_02;
             arg0->unk28[1] = half[0];
             arg0->unk28[2] = half[1];
             arg0->unk28[3] = half[2];

@@ -39,12 +39,12 @@ static inline u16 SetIme(u16 value) {
 void func_0200245c(u32 trigger, u16 logic, u16 keyPattern) {
     u16 savedIme;
     BOOL cardEjected;
-    volatile int savedInterrupts;
+    int savedInterrupts;
     u32 savedDispcnt;
     u32 savedSubDispcnt;
     u32 now;
-    vu32 savedIrqMask;
-    volatile BOOL lcdWasOn;
+    u32 savedIrqMask;
+    BOOL lcdWasOn;
     int topBackLight;
     u16 command;
     int bottomBackLight;

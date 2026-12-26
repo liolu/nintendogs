@@ -1,10 +1,30 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_ov004_0215c324 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2c4];
+    s8 unk_2c4;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x22c4];
+    s8 unk_22c4;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x36c4];
+    u8 *unk_36c4;
+} Obj;
 
 extern u8 *data_ov004_0216e3c0;
 extern u8 *data_0215a078;
-extern s8 data_ov004_0216ddc4[];
 extern void func_ov004_0215ebac(void);
 extern s32 func_01ffdb08(s32 a);
 extern u8 *func_020280d4(s32 a, s32 b);
@@ -26,8 +46,6 @@ void func_ov004_0215a3c4(s32 param_1)
     s32 iVar8;
     u8 *base;
     u8 *X;
-    s32 iVar6;
-    s32 iVar12;
     u8 *p6;
     s32 cVar4;
     u8 *p8;
@@ -37,8 +55,8 @@ void func_ov004_0215a3c4(s32 param_1)
     if (param_1 == 0) {
         goto nullc;
     }
-    X = *(u8 **)(data_ov004_0216e3c0 + 0x36c4);
-    base = (u8 *)((u32)X + *(u32 *)(X + *(s8 *)(X + 0x22c4) * 4 + 0x22a8) * 2);
+    X = ((Obj *) data_ov004_0216e3c0)->unk_36c4;
+    base = (u8 *)((u32)X + *(u32 *)(X + ((Unk1 *) X)->unk_22c4 * 4 + 0x22a8) * 2);
     bVar1 = base[0xc];
     uVar10 = bVar1;
     bVar2 = base[0xd];
@@ -54,7 +72,7 @@ void func_ov004_0215a3c4(s32 param_1)
     } else {
         off = ((uVar10 - 0x20) + (uVar9 - 0x20) * 0x20) * 2 + 0x1800;
     }
-    iVar5 = func_01ffdb08(*(s16 *)(data_0215a078 + 2));
+    iVar5 = func_01ffdb08(((Unk2 *) data_0215a078)->unk_02);
     iVar8 = -1;
     iVar11 = 0;
     lim = 0x40;
@@ -92,17 +110,17 @@ void func_ov004_0215a3c4(s32 param_1)
     *(u16 *)(data_ov004_0216e3c0 + h * 2 + 0x1394) = *(u16 *)(data_ov004_0216e3c0 + cVar4 * 2 + 0x1384);
     func_0207ca98(0x1b, off, data_ov004_0216e3c0 + 0x1394 + h * 2, 2);
     func_02028174(iVar5);
-    X = *(u8 **)(data_ov004_0216e3c0 + 0x36c4);
+    X = ((Obj *) data_ov004_0216e3c0)->unk_36c4;
     X = X + 0x2000;
     X[0x2a5] = X[0x2a5] + 1;
     goto join;
 nullc:
     func_ov004_0215ebac();
 join:
-    X = *(u8 **)(data_ov004_0216e3c0 + 0x36c4);
+    X = ((Obj *) data_ov004_0216e3c0)->unk_36c4;
     base = X + 0x2000;
-    *(s8 *)(base + 0x2c4) = -1;
-    X = *(u8 **)(data_ov004_0216e3c0 + 0x36c4);
+    ((Unk3 *) base)->unk_2c4 = -1;
+    X = ((Obj *) data_ov004_0216e3c0)->unk_36c4;
     base = X + 0x2000;
     base[0x315] = 0;
     func_02105824();

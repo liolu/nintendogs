@@ -1,23 +1,33 @@
 #include "m2c.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+} Obj;
 s32 func_02070154(void);
 s64 _s32_div_f(s32, s32);
 s32 func_0206ff7c(s32);
 void func_0206cd2c(s32, s32, s32);
-void func_0206ed14(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_0206ed14(Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 h;
     s32 hi;
     s32 lo;
 
     h                            = func_02070154();
-    M2C_FIELD(arg0, s32 *, 0)    = arg1;
-    M2C_FIELD(arg0, s32 *, 8)    = 0;
-    M2C_FIELD(arg0, s32 *, 0xC)  = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    arg0->unk_00    = arg1;
+    arg0->unk_08    = 0;
+    arg0->unk_0c  = 0;
+    arg0->unk_10 = 0;
     hi                           = (s32) (_s32_div_f(arg1, h) >> 32) != 0;
     lo                           = (s32) _s32_div_f(arg1, h);
     lo += hi;
-    M2C_FIELD(arg0, s32 *, 4)    = lo;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg3;
+    arg0->unk_04    = lo;
+    arg0->unk_14 = arg2;
+    arg0->unk_18 = arg3;
     func_0206cd2c(arg2, 0, func_0206ff7c(arg1));
 }

@@ -2,6 +2,25 @@
 /* func_ov006_02165790 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x2c];
+    u32 unk_2c;
+    u32 unk_30;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x152];
+    u16 unk_152;
+    u8 unk_154[0x118];
+    s32 unk_26c;
+    u8 unk_270[0x4];
+    s32 unk_274;
+    u8 unk_278[0x28];
+    s32 unk_2a0;
+    u8 unk_2a4[0x4];
+    s32 unk_2a8;
+} Obj;
+
 typedef struct { u32 w[3]; } T3;
 
 extern u32 func_02037f28(void);
@@ -11,25 +30,25 @@ extern u8 *func_0200c488(u32 a, s32 b);
 
 void func_ov006_02163830(u8 *p)
 {
-    u8 *obj;
+    Unk1 *obj;
     u8 *q;
     s32 v;
     s32 w;
 
-    *(u16 *)(p + 0x152) = (u16)func_02037f28();
+    ((Obj *) p)->unk_152 = (u16)func_02037f28();
     p[171] = 1;
     func_02025ba0(p);
-    obj = func_02036188(p);
-    if (obj != 0) {
-        q = func_0200c488(*(u32 *)(obj + 0x30), (s16)*(u32 *)(obj + 0x2c));
+    obj = (Unk1 *) func_02036188(p);
+    if ((u8 *) obj != 0) {
+        q = func_0200c488(obj->unk_30, (s16)obj->unk_2c);
         if (q != 0) {
             *(T3 *)(p + 0x26c) = *(T3 *)(q + 8);
-            v = *(s32 *)(p + 0x26c);
-            w = *(s32 *)(p + 0x2a0);
-            *(s32 *)(p + 0x26c) = v + (v - w) * 10;
-            v = *(s32 *)(p + 0x274);
-            w = *(s32 *)(p + 0x2a8);
-            *(s32 *)(p + 0x274) = v + (v - w) * 10;
+            v = ((Obj *) p)->unk_26c;
+            w = ((Obj *) p)->unk_2a0;
+            ((Obj *) p)->unk_26c = v + (v - w) * 10;
+            v = ((Obj *) p)->unk_274;
+            w = ((Obj *) p)->unk_2a8;
+            ((Obj *) p)->unk_274 = v + (v - w) * 10;
         }
     }
     p[0xb0] &= ~4;

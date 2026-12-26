@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_ov004_021632e0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     u8 x;
@@ -13,7 +14,7 @@ typedef struct {
 } Map;
 
 typedef struct {
-    u8 pad0[0xcaa];
+    u8 unk_00[0xcaa];
     u16 fillTile;           /* 0x0caa */
     u8 pad1[0x112a - 0xcac];
     u16 emptyTile;          /* 0x112a */
@@ -27,13 +28,12 @@ typedef struct {
 } Work;
 
 typedef struct {
-    u8 pad[2];
+    u8 unk_00[2];
     s16 id;
 } Save;
 
 extern Work *data_ov004_0216e3c0;
 extern Pos data_ov004_0216ddcc[4];
-extern s8 data_ov004_0216ddc4[];
 extern Save *data_0215a078;
 extern u32 func_01ffdb08(s32 a);
 extern u8 *func_020280d4(u32 a, s16 b);

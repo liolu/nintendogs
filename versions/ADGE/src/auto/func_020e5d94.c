@@ -1,13 +1,21 @@
 /* compiler: 1.2/base */
 /* func_0210c838 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u16 data_0214642c[];
-extern u16 data_021464b0[];
+typedef struct {
+    u8 unk_00[0xc];
+    u16 unk_0c;
+    u8 unk_0e[0x22];
+    u16 unk_30;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Obj;
+
 extern u16 data_02144f68[];
-extern u8 data_02146820[];
-extern u8 data_021466c0[];
-extern u8 data_02146768[];
 
 extern s32 func_020eb5a4(s32 a, s32 b, s32 c);
 extern s32 func_020eb6cc(s32 a, s32 b, s32 c, s32 d);
@@ -32,9 +40,9 @@ static inline void SlotAdd(u32 *p) {
     q = p + 14;
     i = 0;
     do {
-        if (*(s16 *) ((u8 *) q + 2) == 0) {
+        if (((Obj *) q)->unk_02 == 0) {
             *(s16 *) q              = (s16) v;
-            *(s16 *) ((u8 *) q + 2) = 5;
+            ((Obj *) q)->unk_02 = 5;
             break;
         }
         i = i + 1;
@@ -64,13 +72,13 @@ void func_020e5d94(u32 *param_1, s32 param_2, s32 param_3) {
     }
     goto LB;
 LA:
-    *(u16 *) ((u8 *) param_1 + 12) = data_0214642c[iVar1];
+    ((Unk1 *) param_1)->unk_0c = data_0214642c[iVar1];
     goto LD;
 LB:
-    *(u16 *) ((u8 *) param_1 + 12) = data_021464b0[iVar1];
+    ((Unk1 *) param_1)->unk_0c = data_021464b0[iVar1];
     goto LD;
 LDEF:
-    *(u16 *) ((u8 *) param_1 + 12) = data_0214642c[iVar1];
+    ((Unk1 *) param_1)->unk_0c = data_0214642c[iVar1];
 LD:
     param_1[2] = iVar1;
 
@@ -114,14 +122,14 @@ LD:
             func_020e62b0(param_1, data_02146768);
             break;
         case 7:
-            if (*(u16 *) ((u8 *) param_1 + 48) == 0) {
+            if (((Unk1 *) param_1)->unk_30 == 0) {
                 goto C7z;
             }
             func_020e64cc(param_1, param_1[2], 1);
             SlotAdd(param_1);
             func_020ddc48();
-            *(u16 *) ((u8 *) param_1 + 48)                = *(u16 *) ((u8 *) param_1 + 48) - 1;
-            data_02144f68[*(u16 *) ((u8 *) param_1 + 48)] = 0;
+            ((Unk1 *) param_1)->unk_30                = ((Unk1 *) param_1)->unk_30 - 1;
+            data_02144f68[((Unk1 *) param_1)->unk_30] = 0;
             func_020e65dc(param_1);
             break;
         C7z:

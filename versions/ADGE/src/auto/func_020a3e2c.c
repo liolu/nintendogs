@@ -2,6 +2,36 @@
 /* func_02125080 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x4860];
+    s32 unk_4860;
+    u8 unk_4864[0x54];
+    s32 unk_48b8;
+    s32 unk_48bc;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x9a];
+    s16 unk_9a;
+    u8 unk_9c[0x8];
+    s32 unk_a4;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s32 unk_88;
+    s32 unk_8c;
+    s32 unk_90;
+    s32 unk_94;
+    u8 unk_98[0x1c78];
+    s32 unk_1d10;
+} Obj;
+
 extern u8 *data_02159e64;
 extern u8 *data_02159e70;
 extern u8 data_0214d624[];
@@ -30,7 +60,7 @@ void func_020a3e2c(u8 *param_1) {
     s32 r2;
 
     p  = param_1;
-    st = *(s32 *) (p + 0x94);
+    st = ((Obj *) p)->unk_94;
     pr = p + 0x1d10;
     switch (st) {
         case 0:
@@ -52,23 +82,23 @@ void func_020a3e2c(u8 *param_1) {
     }
 S0:
     func_0209fea8(p);
-    if (*(s32 *) (data_02159e64 + 0xa4) == 0) {
+    if (((Unk1 *) data_02159e64)->unk_a4 == 0) {
         goto L74;
     }
     func_020d2c64(2, 0xf6f, 0, (u32) func_020a4704, 1);
 L74:
-    if (*(s32 *) (data_02159e70 + 0x48b8) == 1) {
-        *(s32 *) (p + 0x94) = 3;
+    if (((Unk2 *) data_02159e70)->unk_48b8 == 1) {
+        ((Obj *) p)->unk_94 = 3;
         return;
     }
-    if (*(s32 *) (data_02159e70 + 0x4860) == 0) {
+    if (((Unk2 *) data_02159e70)->unk_4860 == 0) {
         return;
     }
     r = func_020eb5a4(2, data_0214d624[0], data_0214d624[1]);
-    if ((*(u16 *) (data_0214d624 + 2) & 2) == 0) {
+    if ((((Unk3 *) data_0214d624)->unk_02 & 2) == 0) {
         return;
     }
-    *(s32 *) (p + 0x8c) = -1;
+    ((Obj *) p)->unk_8c = -1;
     switch (r) {
         case 0:
             goto C138;
@@ -88,63 +118,63 @@ L74:
             goto C138;
     }
 C3:
-    *(s32 *) (p + 0x8c) = 0;
+    ((Obj *) p)->unk_8c = 0;
     goto C138;
 C4:
-    *(s32 *) (p + 0x8c) = 1;
+    ((Obj *) p)->unk_8c = 1;
     goto C138;
 C5:
-    *(s32 *) (p + 0x8c) = 2;
+    ((Obj *) p)->unk_8c = 2;
     goto C138;
 C6:
-    *(s32 *) (p + 0x8c) = 3;
+    ((Obj *) p)->unk_8c = 3;
 C138:
-    if (*(s32 *) (p + 0x8c) < 0) {
+    if (((Obj *) p)->unk_8c < 0) {
         goto C1d8;
     }
-    if (func_0209fe74(p, *(s32 *) (p + 0x8c)) < 0) {
+    if (func_0209fe74(p, ((Obj *) p)->unk_8c) < 0) {
         goto C1d8;
     }
-    idx = func_0209fe48(p, *(s32 *) (p + 0x8c));
+    idx = func_0209fe48(p, ((Obj *) p)->unk_8c);
     func_020ebb0c(2, (u16) (idx + 15), 2);
     func_020ebbdc(2, (u16) (idx + 22), 2, 2);
     func_020ebbdc(2, (u16) (idx + 15), 2, 2);
     func_0208ff8c(2);
     func_020e23fc(0);
-    *(s32 *) (p + 0x94) = 1;
+    ((Obj *) p)->unk_94 = 1;
     return;
 C1d8:
-    *(s32 *) (p + 0x8c) = -1;
+    ((Obj *) p)->unk_8c = -1;
     return;
 S1:
-    *(s32 *) (p + 0x90) = *(s32 *) (p + 0x90) + 1;
-    if (*(s32 *) (p + 0x90) <= 10) {
+    ((Obj *) p)->unk_90 = ((Obj *) p)->unk_90 + 1;
+    if (((Obj *) p)->unk_90 <= 10) {
         return;
     }
-    idx = func_0209fe48(p, *(s32 *) (p + 0x8c));
+    idx = func_0209fe48(p, ((Obj *) p)->unk_8c);
     func_020ebb0c(2, (u16) (idx + 15), 1);
     func_020ebbdc(2, (u16) (idx + 22), 0, 0);
     func_020ebbdc(2, (u16) (idx + 15), 0, 0);
-    *(s32 *) (p + 0x90) = 0;
-    *(s32 *) (p + 0x94) = 2;
+    ((Obj *) p)->unk_90 = 0;
+    ((Obj *) p)->unk_94 = 2;
     return;
 S2:
-    *(s32 *) (p + 0x90) = *(s32 *) (p + 0x90) + 1;
-    if (*(s32 *) (p + 0x90) <= 10) {
+    ((Obj *) p)->unk_90 = ((Obj *) p)->unk_90 + 1;
+    if (((Obj *) p)->unk_90 <= 10) {
         return;
     }
     func_020d2c64(2, 3952, 0, (u32) func_020a4704, 0);
-    *(s32 *) (p + 0x90) = 0;
-    *(s32 *) (p + 0x94) = 4;
+    ((Obj *) p)->unk_90 = 0;
+    ((Obj *) p)->unk_94 = 4;
     return;
 S3:
-    if (*(s32 *) (data_02159e70 + 0x48bc) != 1) {
+    if (((Unk2 *) data_02159e70)->unk_48bc != 1) {
         return;
     }
     func_020e1674(*(u32 *) pr);
     return;
 S4:
-    r = *(s16 *) (data_02159e64 + 154);
+    r = ((Unk1 *) data_02159e64)->unk_9a;
     if (r == 0) {
         goto S4a;
     }
@@ -154,20 +184,20 @@ S4:
     return;
 S4a:
     func_020d2c64(2, 0xf71, 0, (u32) func_020a4704, 0);
-    *(s32 *) (p + 0x94) = 5;
+    ((Obj *) p)->unk_94 = 5;
     return;
 S4b:
     func_020e23fc(1);
-    *(s32 *) (p + 0x94) = 0;
+    ((Obj *) p)->unk_94 = 0;
     return;
 S5:
-    if (*(s32 *) (data_02159e64 + 0xa4) == 0) {
+    if (((Unk1 *) data_02159e64)->unk_a4 == 0) {
         return;
     }
     func_020e23fc(1);
-    idx = func_0209fe74(p, *(s32 *) (p + 0x8c));
-    func_020240d0(func_01ffdb08((s16) * (s32 *) (p + 0x1d10)), *(s16 *) (p + idx * 2 + 104));
-    n = *(s32 *) (p + 0x88) - 1;
+    idx = func_0209fe74(p, ((Obj *) p)->unk_8c);
+    func_020240d0(func_01ffdb08((s16) ((Obj *) p)->unk_1d10), *(s16 *) (p + idx * 2 + 104));
+    n = ((Obj *) p)->unk_88 - 1;
     if (idx >= n) {
         goto L408;
     }
@@ -175,21 +205,20 @@ L3e0:
     r2                           = idx + 1;
     *(s16 *) (p + idx * 2 + 104) = *(s16 *) (p + r2 * 2 + 104);
     idx                          = r2;
-    if (r2 < *(s32 *) (p + 0x88) - 1) {
+    if (r2 < ((Obj *) p)->unk_88 - 1) {
         goto L3e0;
     }
 L408:
     *(s16 *) (p + idx * 2 + 104) = -1;
-    *(s32 *) (p + 0x88)          = *(s32 *) (p + 0x88) - 1;
-    func_0209fc40(p, *(s32 *) (p + 0x88));
-    *(s32 *) (p + 0x94) = 0;
+    ((Obj *) p)->unk_88          = ((Obj *) p)->unk_88 - 1;
+    func_0209fc40(p, ((Obj *) p)->unk_88);
+    ((Obj *) p)->unk_94 = 0;
     return;
 S6:
     func_0209fea8(p);
-    if (*(s32 *) (data_02159e70 + 0x48bc) != 1) {
+    if (((Unk2 *) data_02159e70)->unk_48bc != 1) {
         return;
     }
     func_020e1674(*(u32 *) pr);
 EPI:
-    return;
 }

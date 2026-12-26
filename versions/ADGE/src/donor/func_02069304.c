@@ -3,8 +3,8 @@
  * tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short int u16;
-typedef volatile u8 vu8;
-typedef vu8 REGType8v;
+typedef u8 u8;
+typedef u8 REGType8v;
 typedef enum {
     GX_VRAM_A   = 0x0001,
     GX_VRAM_B   = 0x0002,

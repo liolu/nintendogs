@@ -1,4 +1,11 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    u16 unk_08;
+} Obj;
 M2C_UNK func_020e7f9c(M2C_UNK);                      /* extern */
 s32 func_020e7ec4(M2C_UNK, M2C_UNK *);               /* extern */
 M2C_UNK func_020ec2f4(M2C_UNK, s32);                 /* extern */
@@ -17,13 +24,6 @@ void func_020eb3f0(M2C_UNK, M2C_UNK);                /* extern */
 void func_020e13f4(void);                            /* extern */
 M2C_UNK func_020eb9a8(M2C_UNK, M2C_UNK *, M2C_UNK);  /* extern */
 void func_020f0ca4(s32, s32, s32, s32, u16, u16, s32, s16, s16, s16, s16); /* extern */
-extern M2C_UNK data_02144518;
-extern M2C_UNK data_02144528;
-extern M2C_UNK data_02144538;
-extern M2C_UNK data_02144548;
-extern M2C_UNK data_02144560;
-extern M2C_UNK data_0214449c;
-extern M2C_UNK data_0214445c;
 void func_020d82e4(s32 arg0) {
     s32 h0;
     s32 h1;
@@ -64,12 +64,12 @@ void func_020d82e4(s32 arg0) {
 
     e = (s8 *) &data_0214449c;
     for (i = 0; i < 5; i++, e += 0xc) {
-        h = func_020db0fc(z0, h3, h1, M2C_FIELD(e, s32 *, 0), z0);
-        r = func_020d640c(2, z1, M2C_FIELD(e, u16 *, 8), z1);
+        h = func_020db0fc(z0, h3, h1, ((Obj *) e)->unk_00, z0);
+        r = func_020d640c(2, z1, ((Obj *) e)->unk_08, z1);
         func_020db44c(h, z2);
         func_020db03c(z3, h, z4);
         if (r != 0) {
-            func_020da98c(z5, h2, M2C_FIELD(e, s32 *, 0), M2C_FIELD(e, s32 *, 4), r);
+            func_020da98c(z5, h2, ((Obj *) e)->unk_00, ((Obj *) e)->unk_04, r);
         }
     }
 

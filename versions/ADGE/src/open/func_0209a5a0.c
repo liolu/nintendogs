@@ -3,11 +3,11 @@
 typedef struct {
     u32 unk_0x00;       /* 0x00: two s16 halves */
     s16 id;             /* 0x04 */
-    u8 pad_0x06[0x6];
+    u8 unk_06[0x6];
     u16 unk_0x0C;       /* 0x0C */
-    u8 pad_0x0E[0x6];
+    u8 unk_0e[0x6];
     u16 unk_0x14;       /* 0x14 */
-    u8 pad_0x16[0xA];
+    u8 unk_16[0xA];
 } Unk_0209a5a0;
 
 extern Unk_0209a5a0 data_02147e8c[];

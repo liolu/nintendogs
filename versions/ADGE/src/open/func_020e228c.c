@@ -1,16 +1,27 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xa8];
+    s32 unk_a8;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+    s32 unk_0c;
+} Obj;
 extern void *data_02159e70;
 extern void func_020e77a4(s32);
 extern void func_020e778c(s32);
 extern void func_020d7880(s32);
 void func_020e228c(s32 arg0, s32 arg1, s32 arg2) {
-    u8 *wk;
+    Obj *wk;
     s32 type;
     s32 v;
 
-    wk                        = (u8 *) data_02159e70 + 0x1D20;
-    M2C_FIELD(wk, s32 *, 0xC) = arg2;
-    M2C_FIELD(wk, s32 *, 8)   = arg1;
+    wk                        = (Obj *) ((u8 *) data_02159e70 + 0x1D20);
+    wk->unk_0c = arg2;
+    wk->unk_08   = arg1;
     type                      = 2;
     if (arg0 <= 8) {
         type = 0;
@@ -18,7 +29,7 @@ void func_020e228c(s32 arg0, s32 arg1, s32 arg2) {
         type = 1;
     }
     func_020e77a4(type);
-    v = M2C_FIELD(data_02159e70, s32 *, 0xA8);
+    v = ((Unk1 *) data_02159e70)->unk_a8;
     if (v <= 10) {
         if (v >= 9) {
             if (v != 9 && v != 10) {

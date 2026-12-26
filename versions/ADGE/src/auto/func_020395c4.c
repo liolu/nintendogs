@@ -4,9 +4,9 @@
 
 extern void func_02039708(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 
-static inline u8 SwapByte(u32 v, vu8 *p) {
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
-    *(u8 *) (p) = (u8) (v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
@@ -15,6 +15,6 @@ void func_020395c4(u8 *p) {
     u8 *q;
     two = 2;
     q   = p + 151;
-    SwapByte(two, (vu8 *) q);
+    SwapByte(two, (u8 *) q);
     func_02039708((u32) p, two, 0x12, 0x14, 3, 200);
 }

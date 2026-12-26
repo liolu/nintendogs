@@ -1,5 +1,10 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Obj;
+
 typedef struct Unk211f440 {
     u8 unk00[0x20];
     s16 unk20;
@@ -32,7 +37,7 @@ void func_0211f440(Unk211f440 *o, s32 arg1) {
                 }
                 break;
             case 1:
-                d = (s16) (arg1 - *(s16 *) ((s8 *) o + 2) - v);
+                d = (s16) (arg1 - ((Obj *) o)->unk_02 - v);
                 if (0 > d) {
                     d = 0;
                 }

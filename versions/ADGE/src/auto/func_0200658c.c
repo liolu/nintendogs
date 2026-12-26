@@ -2,6 +2,11 @@
 /* func_0200659c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Obj;
+
 extern u8 data_0214d624[];
 extern void func_02006fd8(u8 *p, s32 v);
 
@@ -14,7 +19,7 @@ typedef struct {
     u16 s10;
     u16 s12;
     u16 s14;
-    u32 pad;
+    u32 unk_10;
 } Frame;
 
 void func_0200658c(void) {
@@ -31,9 +36,9 @@ void func_0200658c(void) {
         u16 t;
 
         o0                           = *(u16 *) data_0214d624;
-        t                            = *(u16 *) (data_0214d624 + 2);
+        t                            = ((Obj *) data_0214d624)->unk_02;
         a                            = f.a;
-        *(u16 *) (data_0214d624 + 2) = 0;
+        ((Obj *) data_0214d624)->unk_02 = 0;
         b                            = f.b;
         f.s10                        = t;
         data_0214d624[0]             = (u8) a;
@@ -41,7 +46,7 @@ void func_0200658c(void) {
         data_0214d624[1]             = (u8) b;
         f.s8                         = o0;
         if (s & 1) {
-            *(u16 *) (data_0214d624 + 2) = *(u16 *) (data_0214d624 + 2) | 4;
+            ((Obj *) data_0214d624)->unk_02 = ((Obj *) data_0214d624)->unk_02 | 4;
         }
         return;
     }
@@ -55,19 +60,19 @@ void func_0200658c(void) {
         u16 b;
 
         o0                           = *(u16 *) data_0214d624;
-        t                            = *(u16 *) (data_0214d624 + 2);
+        t                            = ((Obj *) data_0214d624)->unk_02;
         a                            = f.a;
-        *(u16 *) (data_0214d624 + 2) = 0x8000;
+        ((Obj *) data_0214d624)->unk_02 = 0x8000;
         b                            = f.b;
         data_0214d624[0]             = (u8) a;
         data_0214d624[1]             = (u8) b;
         f.s14                        = t;
         f.s12                        = o0;
         if (c == 1) {
-            *(u16 *) (data_0214d624 + 2) = *(u16 *) (data_0214d624 + 2) | 1;
+            ((Obj *) data_0214d624)->unk_02 = ((Obj *) data_0214d624)->unk_02 | 1;
         }
         if (!(f.s14 & 1)) {
-            *(u16 *) (data_0214d624 + 2) = *(u16 *) (data_0214d624 + 2) | 2;
+            ((Obj *) data_0214d624)->unk_02 = ((Obj *) data_0214d624)->unk_02 | 2;
         }
     }
 }

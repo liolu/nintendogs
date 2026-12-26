@@ -1,4 +1,11 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x2e];
+    s16 unk_2e;
+    u8 unk_30[0xe8];
+    s16 unk_118;
+} Obj;
 s32 func_02116da0(s32);
 void func_02116f14(s32);
 s32 func_02116cb4(s32);
@@ -6,14 +13,14 @@ void func_02114c5c(s32);
 void func_021231f4(s32);
 s32 func_0212472c(u32, s32);
 void func_020d2c64(s32, s32, s32, s32, s32);
-void func_0212308c(s32 arg0) {
-    switch (M2C_FIELD(arg0, s16 *, 0x2E)) {
+void func_0212308c(Obj *arg0) {
+    switch (arg0->unk_2e) {
         case 0:
-            if (func_02116da0(arg0) == 0) {
+            if (func_02116da0((s32) arg0) == 0) {
                 return;
             }
-            func_02114c5c(arg0);
-            switch (M2C_FIELD(arg0, s16 *, 0x118)) {
+            func_02114c5c((s32) arg0);
+            switch (arg0->unk_118) {
                 case 0x13:
                     func_020d2c64(2, 0xC4F, 0, (s32) func_0212472c, 0);
                     break;
@@ -41,16 +48,16 @@ void func_0212308c(s32 arg0) {
             }
             break;
         case 1:
-            func_021231f4(arg0);
+            func_021231f4((s32) arg0);
             return;
         case 2:
         case 3:
             break;
         case 4:
-            if (func_02116cb4(arg0) == 0) {
+            if (func_02116cb4((s32) arg0) == 0) {
                 return;
             }
-            func_02116f14(arg0);
+            func_02116f14((s32) arg0);
             return;
     }
 }

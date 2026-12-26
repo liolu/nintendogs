@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "opt_common_subs off" */
 /* func_ov015_0215c0a4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef s32 fx32;
 typedef struct {
@@ -9,7 +10,7 @@ typedef struct {
     fx32 z;
 } VecFx32;
 typedef struct {
-    u8 pad[0x30];
+    u8 unk_00[0x30];
     VecFx32 pos;
     VecFx32 target;
     VecFx32 dir;
@@ -39,9 +40,6 @@ extern V3 data_ov015_0215ab5c;
 extern u16 data_0214d5fc[];
 extern s16 data_02124e68[];
 extern s32 *data_0215a02c;
-extern s32 data_ov015_0215ab80;
-extern s16 data_ov015_0215ab40[];
-extern s16 data_ov015_0215ab48[];
 
 void func_020ca618(s32 a);
 s32 func_020ca604(s32 a);

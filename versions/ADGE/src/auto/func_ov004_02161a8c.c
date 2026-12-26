@@ -1,6 +1,12 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_loop_invariants off" */
 /* func_ov004_021639ec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2c];
+    u32 unk_2c;
+} Obj;
 
 typedef struct {
     const char *name[4][4];
@@ -8,7 +14,7 @@ typedef struct {
 
 typedef struct {
     u16 id;
-    u16 pad;
+    u16 unk_02;
     u32 val;
 } PickEnt;
 
@@ -23,12 +29,12 @@ typedef struct {
 } Pick;
 
 typedef struct {
-    u8 pad00[0xc];
+    u8 unk_00[0xc];
     u16 rows[1][32];
 } Res;
 
 typedef struct {
-    u8 pad00[0xc];
+    u8 unk_00[0xc];
     void *fc;
     u32 f10;
     void *f14;
@@ -75,7 +81,7 @@ typedef struct {
 
 typedef struct {
     u8 mode;
-    u8 pad01[3];
+    u8 unk_01[3];
     s32 f4;
     s32 f8;
     s32 fc;
@@ -137,24 +143,15 @@ typedef struct {
 typedef struct {
     s16 flag;
     s16 id;
-    u8 pad04[4];
+    u8 unk_04[4];
     Save save;
 } SaveHdr;
 
 extern SaveHdr *data_0215a078;
 extern Game *data_ov004_0216e3c0;
 extern const NameTbl data_ov004_0216e06c;
-extern char data_ov004_0216e1d8[];
-extern char data_ov004_0216e1fc[];
-extern char data_ov004_0216e220[];
-extern char data_ov004_0216e248[];
 extern Pick data_02131358[];
-extern char data_ov004_0216e26c[];
-extern char data_ov004_0216e28c[];
-extern char data_ov004_0216e2b0[];
-extern char data_ov004_0216e2d0[];
 extern u8 data_ov004_0216dde8[];
-extern u8 data_ov004_0216ddd4[];
 extern u8 *data_0214d750;
 
 extern s32 func_01ffdb08(s32 a);
@@ -328,7 +325,7 @@ void func_ov004_02161a8c(void *heap)
     }
     }
     if (data_0215a078->flag != 0) {
-        data_ov004_0216e3c0->save->f2305 = *(u32 *)(data_0214d750 + 0x2c) >> 2;
+        data_ov004_0216e3c0->save->f2305 = ((Obj *) data_0214d750)->unk_2c >> 2;
         if (data_ov004_0216e3c0->save->f2305 >= 6) {
             data_ov004_0216e3c0->save->f2305 = 5;
         }

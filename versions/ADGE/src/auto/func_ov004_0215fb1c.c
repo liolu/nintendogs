@@ -2,6 +2,33 @@
 /* func_ov004_02161a7c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x12da];
+    s8 unk_12da;
+    s8 unk_12db;
+    s8 unk_12dc;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x36c4];
+    u8 *unk_36c4;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x36c4];
+    u8 *unk_36c4;
+} Obj;
+
 extern u8 *data_ov004_0216e3c0;
 extern s8 data_ov004_0216dddc[5][2];
 u8 *func_0206a1a0(void);
@@ -17,20 +44,20 @@ void func_ov004_0215fb1c(void)
     u32 ux;
     u32 uy;
     s32 local_2c;
-    u8 *G;
-    u8 *T;
+    Obj *G;
+    Unk1 *T;
 
     cVar11 = -1;
-    G = data_ov004_0216e3c0;
-    T = *(u8 **)(G + 0x36c4);
-    idx = *(s32 *)(T + 8);
-    a = *(u8 *)(T + idx * 2 + 10);
-    b = *(u8 *)(T + idx * 2 + 11);
-    *(s32 *)(T + 8) = idx - 1;
+    G = (Obj *) data_ov004_0216e3c0;
+    T = (Unk1 *) (G->unk_36c4);
+    idx = T->unk_08;
+    a = *(u8 *)((u8 *) T + idx * 2 + 10);
+    b = *(u8 *)((u8 *) T + idx * 2 + 11);
+    T->unk_08 = idx - 1;
     {
         s32 i = 0;
-        u8 *G2;
-        u8 *T2;
+        Unk2 *G2;
+        Unk3 *T2;
         s32 w;
         s32 hi;
         s32 q;
@@ -54,11 +81,11 @@ void func_ov004_0215fb1c(void)
                         q = ((ux - 32) + (uy - 32) * 32) * 2 + 0x1800;
                     }
                 }
-                G2 = data_ov004_0216e3c0;
-                T2 = *(u8 **)(G2 + 0x36c4);
-                w = *(s32 *)(T2 + 8);
+                G2 = (Unk2 *) data_ov004_0216e3c0;
+                T2 = (Unk3 *) (G2->unk_36c4);
+                w = T2->unk_08;
                 hi = (u32)(q >> 1);
-                *(u16 *)(T2 + hi * 2 + 0x264) = *(u16 *)(G2 + w * 10 + i * 2 + 0x28);
+                *(u16 *)((u8 *) T2 + hi * 2 + 0x264) = *(u16 *)((u8 *) G2 + w * 10 + i * 2 + 0x28);
             }
             i++;
         } while (i < 5);
@@ -116,12 +143,12 @@ void func_ov004_0215fb1c(void)
     {
         s32 i = 0;
         u8 *G4;
-        u8 *P3;
+        Unk4 *P3;
         do {
             G4 = data_ov004_0216e3c0;
-            P3 = G4 + i * 3;
-            if (cVar11 == *(s8 *)(P3 + 0x12dc) && a == *(s8 *)(P3 + 0x12da) && b == *(s8 *)(P3 + 0x12db)) {
-                *(s8 *)(P3 + 0x12dc) = -1;
+            P3 = (Unk4 *) (G4 + i * 3);
+            if (cVar11 == P3->unk_12dc && a == P3->unk_12da && b == P3->unk_12db) {
+                P3->unk_12dc = -1;
                 i = 5;
             }
             i++;

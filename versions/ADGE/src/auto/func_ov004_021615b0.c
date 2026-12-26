@@ -6,12 +6,12 @@ typedef struct { s32 a; s32 b; } Rec;
 typedef struct { u8 a; u8 b; } Pair;
 
 typedef struct {
-    u8 pad0[12];
+    u8 unk_00[12];
     u16 tiles[24 * 32];
 } Layer;
 
 typedef struct {
-    u8 pad0[0x2268];
+    u8 unk_00[0x2268];
     Pair main[4];
     u8 mainFlag[4];
     u8 pad2274;
@@ -26,7 +26,7 @@ typedef struct {
 } Res;
 
 typedef struct {
-    u8 pad0[0xcaa];
+    u8 unk_00[0xcaa];
     u16 blank;
     u8 padcac[0x100a - 0xcac];
     u16 vals[8];
@@ -38,7 +38,7 @@ typedef struct {
 } Game;
 
 typedef struct {
-    u8 pad0[7];
+    u8 unk_00[7];
     u8 n;
 } Cfg;
 

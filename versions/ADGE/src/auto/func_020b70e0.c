@@ -1,14 +1,12 @@
 /* compiler: 1.2/base */
 /* func_020cd4d8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     s32 w[3];
 } T3;
 
-extern s32 data_0213eeb8;
-extern s32 data_0213ed3c;
-extern s32 data_0213eeb4;
 
 extern s32 func_020b2c40(void *a);
 extern void func_02006a20(void *a, void *b);

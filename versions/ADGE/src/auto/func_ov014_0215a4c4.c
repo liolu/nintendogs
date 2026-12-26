@@ -1,5 +1,19 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    s32 unk_08;
+    u8 unk_0c[0x38c];
+    s32 unk_398;
+} Obj;
 
 s32 func_02002e48();
 M2C_UNK func_02002e50();
@@ -23,8 +37,6 @@ M2C_UNK func_020cbc38(void *, s32);
 M2C_UNK func_020ccd00(void *, void *, s32, M2C_UNK);
 M2C_UNK func_020cce14(void *);
 s32 func_ov014_0215a71c(s32);
-extern M2C_UNK data_ov014_0215a800;
-extern M2C_UNK data_ov014_0215a820;
 extern u8 *data_ov014_0215a840;
 extern M2C_UNK func_02006724;
 extern M2C_UNK func_020067c8;
@@ -37,7 +49,7 @@ void func_ov014_0215a4c4(void) {
     s32 h;
     s32 w;
     s32 b;
-    u8 *o;
+    Obj *o;
     s32 j;
     s32 i;
     s32 k;
@@ -65,17 +77,17 @@ void func_ov014_0215a4c4(void) {
     w         = func_0200562c(h, (M2C_UNK *) sp14);
     func_020055fc(w + 0x2c, 2, 0, 0, 1, 5, 1, 0);
     func_020055a4(w + 0x2c, 1, 0, 0, 0, 0x18, 1);
-    o                = func_020038a8(h, 0x99c);
-    *(s16 *) o       = -1;
-    *(s32 *) (o + 4) = 0;
-    *(s32 *) (o + 8) = func_020c7790(&data_ov014_0215a820);
-    func_020cbc38(o + 0xc, *(s32 *) (o + 8));
-    func_020cce14(o + 0x38);
-    func_020ccd00(o + 0x38, o + 0xc, 0x13f5, 1);
-    *(s32 *) (o + 0x398) = func_020073e4(h, 0x20, 0x18, 0);
-    data_ov014_0215a840  = o;
+    o                = (Obj *) func_020038a8(h, 0x99c);
+    *(s16 *) (u8 *) o       = -1;
+    o->unk_04 = 0;
+    o->unk_08 = func_020c7790(&data_ov014_0215a820);
+    func_020cbc38((u8 *) o + 0xc, o->unk_08);
+    func_020cce14((u8 *) o + 0x38);
+    func_020ccd00((u8 *) o + 0x38, (u8 *) o + 0xc, 0x13f5, 1);
+    o->unk_398 = func_020073e4(h, 0x20, 0x18, 0);
+    data_ov014_0215a840  = (u8 *) o;
     func_020042d8(w);
-    *(s32 *) (data_ov014_0215a840 + 4) = func_ov014_0215a71c(h);
+    ((Unk1 *) data_ov014_0215a840)->unk_04 = func_ov014_0215a71c(h);
     func_0206bcb0(&data_ov014_0215a800, 0, 0x20);
     i = 0;
     k = 0;

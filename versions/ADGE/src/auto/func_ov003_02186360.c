@@ -1,6 +1,14 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_ov003_021882c0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+    u8 unk_fe[0x1e];
+    u16 unk_11c;
+    u16 unk_11e;
+} Obj;
 extern u8 data_0214da84[];
 extern void func_02022b6c(u8 *p);
 extern s32 func_02026e58(u8 *p);
@@ -22,7 +30,7 @@ void func_ov003_02186360(u8 *param_1)
     s32 c0;
 
     bVar5 = 0;
-    if (*(u16 *)(param_1 + 0xfc) > 60) {
+    if (((Obj *) param_1)->unk_fc > 60) {
         pc = *(u32 **)data_0214da84;
         uVar4 = *pc * 0x10dcd + 1;
         *pc = uVar4;
@@ -35,8 +43,8 @@ void func_ov003_02186360(u8 *param_1)
     func_ov003_0218a0f0(param_1, iVar2);
     c1 = 1;
     c0 = 0;
-    *(u16 *)(param_1 + 0x11c) = (u16)c1;
-    *(u16 *)(param_1 + 0x11e) = (u16)c0;
+    ((Obj *) param_1)->unk_11c = (u16)c1;
+    ((Obj *) param_1)->unk_11e = (u16)c0;
     if (iVar2 != 0) {
         SwapB(c1, param_1 + 0xb9);
     } else {

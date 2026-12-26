@@ -15,9 +15,6 @@ void func_0202507c(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_02035450(void *, s32);
 void func_0202f9a0(s32);
 
-extern s32 *data_0214da84;
-extern s16 data_02139b88[];
-extern u8 data_0213aa1c[];
 void func_02045354(s32 arg0) {
     s32 temp;
     s32 d;

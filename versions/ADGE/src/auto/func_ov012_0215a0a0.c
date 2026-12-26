@@ -3,6 +3,22 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+    u32 unk_10;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xc];
+    u32 unk_0c;
+    u8 unk_10[0x4];
+    u32 unk_14;
+    u8 unk_18[0x4];
+    u16 *unk_1c;
+    u16 *unk_20;
+} Obj;
+
+typedef struct {
     u8 x;
     u8 y;
     u16 flags;
@@ -38,15 +54,9 @@ extern void func_ov012_0215a208(void);
 s32 func_ov012_0215a0a0(void) {
     u8 *pa;
     s32 bVar2;
-    u16 zero;
-    u32 c192;
-    s32 one;
-    u32 *piVar4;
-    u8 *pbVar3;
-    u16 *puVar5;
     u16 *puVar8;
     u32 uVar7;
-    u8 *puVar9;
+    Unk1 *puVar9;
     s32 iVar6;
     u8 auStack_38[8];
     volatile u32 local_30;
@@ -60,11 +70,11 @@ s32 func_ov012_0215a0a0(void) {
     do {
         func_0200412c();
         func_020ca618(*(s32 *) data_ov012_0215a7c0);
-        puVar8    = *(u16 **) ((u8 *) data_ov012_0215a7c0 + 0x1c);
+        puVar8    = ((Obj *) data_ov012_0215a7c0)->unk_1c;
         puVar8[1] = 0;
         local_30  = 192;
         func_0206cbf8(local_30, *(void **) (puVar8 + 2), (u32) *puVar8 << 3);
-        puVar8    = *(u16 **) ((u8 *) data_ov012_0215a7c0 + 0x20);
+        puVar8    = ((Obj *) data_ov012_0215a7c0)->unk_20;
         puVar8[1] = 0;
         local_2c  = 192;
         func_0206cbf8(local_2c, *(void **) (puVar8 + 2), (u32) *puVar8 << 3);
@@ -74,12 +84,12 @@ s32 func_ov012_0215a0a0(void) {
         } else {
             uVar7 = 0;
         }
-        *(u32 *) ((u8 *) data_ov012_0215a7c0 + 0xc) = uVar7;
-        puVar9                                      = (u8 *) data_ov012_0215a7c0;
-        if (*(s32 *) (puVar9 + 0xc) != 0) {
+        ((Obj *) data_ov012_0215a7c0)->unk_0c = uVar7;
+        puVar9                                      = (Unk1 *) ((u8 *) data_ov012_0215a7c0);
+        if (puVar9->unk_0c != 0) {
             s32 tb1                                      = data_0214d624.y;
-            *(u32 *) (puVar9 + 0x10)                     = data_0214d624.x;
-            *(u32 *) ((u8 *) data_ov012_0215a7c0 + 0x14) = tb1;
+            puVar9->unk_10                     = data_0214d624.x;
+            ((Obj *) data_ov012_0215a7c0)->unk_14 = tb1;
         }
         func_02080df4(pa);
         iVar6 = func_02003a00();

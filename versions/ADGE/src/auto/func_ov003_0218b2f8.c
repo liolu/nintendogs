@@ -1,16 +1,32 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x8e];
+    s8 unk_8e;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2c8];
+    s32 unk_2c8;
+    u8 unk_2cc[0x14];
+    s32 unk_2e0;
+    u8 unk_2e4[0xa4];
+    s32 unk_388;
+    u8 unk_38c[0x2c];
+    s32 unk_3b8;
+} Obj;
+
 void func_0203e5e8(void *, s32);
 
 static inline s32 st(u8 *p) {
     s32 r = 0;
-    s32 a = *(s32 *) (p + 0x2E0);
-    s32 b = *(s32 *) (p + 0x3B8);
+    s32 a = ((Obj *) p)->unk_2e0;
+    s32 b = ((Obj *) p)->unk_3b8;
     if (b <= (s32) (((s64) a * 0x2008 + 0x800) >> 12)) {
-        if (b > *(s32 *) (p + 0x388) + a) {
+        if (b > ((Obj *) p)->unk_388 + a) {
             r = 4;
-        } else if (b > *(s32 *) (p + 0x2C8)) {
+        } else if (b > ((Obj *) p)->unk_2c8) {
             r = 5;
         } else {
             r = 6;
@@ -20,7 +36,7 @@ static inline s32 st(u8 *p) {
 }
 
 s32 func_ov003_0218b2f8(u8 *arg0) {
-    switch (*(s8 *) (arg0 + 0x8E)) {
+    switch (((Unk1 *) arg0)->unk_8e) {
         case 2:
             switch (st(arg0)) {
                 case 0:

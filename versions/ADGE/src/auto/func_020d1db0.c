@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_02096e0c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct { u32 year, month, day, week; } RTCDate;
 typedef struct { u32 hour, minute, second; } RTCTime;
@@ -32,7 +33,7 @@ typedef struct {
     u8 f29;
     u8 f2a;
     u8 f2b;
-    u8 pad2c[0x28];
+    u8 unk_2c[0x28];
 } Header;               /* 0x54 */
 
 typedef struct { s16 a; u16 b; u32 c; } E8;
@@ -44,7 +45,7 @@ typedef struct { s8 a[4]; E8 e[8]; } SubB4;
 typedef struct {
     u32 f0;
     u16 f4;
-    u8 pad6[0x5a];
+    u8 unk_06[0x5a];
     Header hdr;         /* 0x060 */
     SubB4 sb4;          /* 0x0b4 */
     E28 ff8[3][4];      /* 0x0f8 */
@@ -54,9 +55,9 @@ typedef struct {
 
 typedef struct {
     u16 type;
-    u16 pad2;
+    u16 unk_02;
     u32 blockSize;      /* 0x04 */
-    u8 pad8[8];
+    u8 unk_08[8];
     u8 *blocks;         /* 0x10 */
 } SaveMgr;
 
@@ -64,11 +65,6 @@ typedef struct { u32 magic; u16 sum; u16 flags; } Footer;
 typedef struct { s16 type; s16 value; } Req;
 
 extern const u32 data_021314f0;
-extern const u16 data_021314e4;
-extern const s16 data_021314e0;
-extern const u16 data_021314f4[];
-extern const s16 data_021314d8;
-extern const u16 data_021314fc[];
 
 extern void func_0206cbc4(u16 data, void *dest, u32 size);
 extern void func_0200718c(RTCDate *date, RTCTime *time);

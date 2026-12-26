@@ -19,7 +19,7 @@ typedef struct G {
     s32 f0;
     s32 f4;
     s32 f8;
-    s16 pad_c[2];
+    s16 unk_0c[2];
     P a;
     P b;
     P c;

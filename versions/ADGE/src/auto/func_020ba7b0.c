@@ -22,7 +22,7 @@ typedef struct {
 
 typedef struct {
     s32 count;
-    u8 pad[0x1c];
+    u8 unk_04[0x1c];
     Key keys[1];
 } Path;
 

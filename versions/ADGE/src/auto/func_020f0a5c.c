@@ -2,34 +2,46 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    s32 unk_00;
+    u16 unk_04;
+    u8 unk_06[0x2];
+    s32 unk_08;
+    u16 unk_0c;
+    u8 unk_0e[0x2];
+    s32 unk_10;
+    u8 unk_14[0x8];
+    s32 unk_1c;
+} Obj;
+
 void func_020ebb0c(M2C_UNK, M2C_UNK, M2C_UNK);
 void func_020ebbdc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
-void func_020f0a5c(s32 arg0) {
+void func_020f0a5c(Obj *arg0) {
     M2C_UNK (*temp_r1_2)(s32);
     s32 temp_r0;
     u16 temp_r1;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    temp_r0 = arg0->unk_1c;
     switch (temp_r0) {                              /* irregular */
         case 4:
-            M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+            arg0->unk_1c = 0;
             return;
         case 1:
-            temp_r1 = M2C_FIELD(arg0, u16 *, 4);
+            temp_r1 = arg0->unk_04;
             if (temp_r1 != 0xFFFF) {
-                if (M2C_FIELD(arg0, s32 *, 8) != 0) {
-                    func_020ebb0c(M2C_FIELD(arg0, s32 *, 0), (s32) temp_r1, (s32) M2C_FIELD(arg0, u16 *, 0xC));
+                if (arg0->unk_08 != 0) {
+                    func_020ebb0c(arg0->unk_00, (s32) temp_r1, (s32) arg0->unk_0c);
                 }
-                if (M2C_FIELD(arg0, s32 *, 0x10) != 0) {
-                    func_020ebbdc(M2C_FIELD(arg0, s32 *, 0), (s32) M2C_FIELD(arg0, u16 *, 4), 0, 0);
+                if (arg0->unk_10 != 0) {
+                    func_020ebbdc(arg0->unk_00, (s32) arg0->unk_04, 0, 0);
                 }
             }
-            temp_r1_2 = M2C_FIELD(arg0, M2C_UNK(**)(s32), 0x2C);
+            temp_r1_2 = M2C_FIELD((s32) arg0, M2C_UNK(**)(s32), 0x2C);
             if (temp_r1_2 != NULL) {
-                temp_r1_2(arg0);
+                temp_r1_2((s32) arg0);
             }
-            M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+            arg0->unk_1c = 0;
             return;
     }
 }

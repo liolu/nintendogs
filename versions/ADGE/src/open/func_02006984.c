@@ -1,4 +1,5 @@
 #include "m2c.h"
+#include "globals.h"
 
 typedef struct {
     void *p;
@@ -17,11 +18,8 @@ typedef struct {
     s32 h;
 } T2;
 
-extern s32 data_0214d62c;
 extern T1 data_0214d630[];
-extern s32 data_02134f6c[];
 extern T2 data_0214d670[];
-extern s32 data_02134f78[];
 
 void func_02006984(s32 arg0) {
     int i;

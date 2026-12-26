@@ -10,10 +10,10 @@ typedef struct {
 } UnkVec32;
 
 typedef struct {
-    u8 pad00[0x24];
+    u8 unk_00[0x24];
     u16 unk24;
     u16 unk26;
-    u8 pad28[4];
+    u8 unk_28[4];
     s16 unk2c;
     s16 unk2e;
     UnkVec32 unk30;
@@ -29,11 +29,11 @@ typedef struct {
 } Obj020c9c4c;
 
 typedef struct {
-    u8 pad00[0x1c];
+    u8 unk_00[0x1c];
     s32 unk1c;
-    u8 pad20[12];
+    u8 unk_20[12];
     s32 unk2c;
-    u8 pad30[0xCC];
+    u8 unk_30[0xCC];
     u32 unkfc;
 } Glob02150e58;
 

@@ -1,21 +1,24 @@
 /* compiler: 1.2/b56 */
 /* func_0208a374 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x7e8];
+    u32 unk_7e8;
+} Obj;
 
 typedef struct E { struct E *next; u8 pad[20]; } E;
 extern E data_02157260[];
 extern u32 data_02156f98;
-extern u32 data_02158260;
 extern u32 data_02156fa0;
 extern u32 data_02156fa4;
 extern u32 data_02156fb4;
 extern u32 data_02156fac;
 extern u32 data_02156fb0;
 extern u32 data_02156f9c;
-extern u32 data_02158a48;
 extern u32 data_02156fa8;
 extern u32 data_02156fb8;
-extern u32 data_02156fe0;
 extern u32 data_02158ac0;
 extern void func_020c53a8(void);
 extern void func_020c5c68(u32 a);
@@ -34,7 +37,7 @@ void func_020c5a70(void)
         data_02157260[i].next = &data_02157260[i + 1];
         i++;
     } while (i < 255);
-    *(u32 *)((u8 *)&data_02158260 + 0x7e8) = 0;
+    ((Obj *) &data_02158260)->unk_7e8 = 0;
     data_02156fa8 = (u32)&data_02158a48;
     data_02156fa0 = 0;
     data_02156fa4 = 0;

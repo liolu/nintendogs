@@ -1,11 +1,9 @@
 #include "m2c.h"
+#include "globals.h"
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_01ffd8f8();
 extern void func_0208aa80();
 extern void func_020c95fc();
-extern char data_02139a84[];
-extern char data_02139c70[];
-extern char data_02139d94[];
 extern char data_0214da84[];
 // clang-format off
 asm void func_01ffd8f8(void) {

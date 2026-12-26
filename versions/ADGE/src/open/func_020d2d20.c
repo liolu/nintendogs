@@ -2,7 +2,7 @@
 
 extern void *data_02159e60;
 typedef struct {
-    u8 pad[0x8C];
+    u8 unk_00[0x8C];
     void (*fn)(void *);
 } Unk_020d2d20;
 

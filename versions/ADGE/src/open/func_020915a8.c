@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 typedef struct {
-    u8 pad[2];
+    u8 unk_00[2];
     s16 val;
 } Slot;
 

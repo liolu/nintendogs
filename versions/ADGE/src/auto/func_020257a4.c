@@ -1,7 +1,7 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" */
 /* func_020257b4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 typedef unsigned char u8;
-typedef volatile unsigned char vu8;
+typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 typedef signed long long s64;
@@ -9,8 +9,8 @@ static inline u8 SwapAt(u8 *base, u32 v)
 {
     u8 *p;
     u8 old;
-    p = (__typeof__(p))((u32)(base) + (175));
-    *(u8 *)(p) = (u8)(v);
+    p = (__typeof__(p))((u32) base + (175));
+    *(u8 *) p = (u8) v;
     return old;
 }
 void func_020257a4(u8 *param_1)

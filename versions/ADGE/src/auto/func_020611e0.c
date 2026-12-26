@@ -26,19 +26,19 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
     u32 t;
 
     do {
-        *(u8 *) ((u8 *) &fr + (0)) = (u8) (1);
+        *(u8 *) ((u8 *) &fr + (0)) = (u8) 1;
     } while (0);
     do {
-        *(u8 *) ((u8 *) &fr + (1)) = (u8) (0);
+        *(u8 *) ((u8 *) &fr + (1)) = (u8) 0;
     } while (0);
     do {
-        *(u8 *) ((u8 *) &fr + (2)) = (u8) (0);
+        *(u8 *) ((u8 *) &fr + (2)) = (u8) 0;
     } while (0);
     do {
-        *(u8 *) ((u8 *) &fr + (3)) = (u8) (0);
+        *(u8 *) ((u8 *) &fr + (3)) = (u8) 0;
     } while (0);
     do {
-        *(u8 *) ((u8 *) &fr + (4)) = (u8) (0);
+        *(u8 *) ((u8 *) &fr + (4)) = (u8) 0;
     } while (0);
     fr.w[2] = 0;
     fr.w[3] = 0;
@@ -46,7 +46,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
     c       = *q;
     if (c == 37) {
         do {
-            *(u8 *) ((u8 *) &fr + (5)) = (u8) (c);
+            *(u8 *) ((u8 *) &fr + (5)) = (u8) c;
         } while (0);
         *(T16 *) param_3 = fr;
         return (s32) q + 1;
@@ -58,30 +58,30 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
         switch (c) {
             case 45:
                 do {
-                    *(u8 *) ((u8 *) &fr + (0)) = (u8) (0);
+                    *(u8 *) ((u8 *) &fr + (0)) = (u8) 0;
                 } while (0);
                 break;
             case 43:
                 do {
-                    *(u8 *) ((u8 *) &fr + (1)) = (u8) (1);
+                    *(u8 *) ((u8 *) &fr + (1)) = (u8) 1;
                 } while (0);
                 break;
             case 32:
                 if ((*(u32 *) ((u8 *) &fr + (1)) & 0xff) != 1) {
                     do {
-                        *(u8 *) ((u8 *) &fr + (1)) = (u8) (2);
+                        *(u8 *) ((u8 *) &fr + (1)) = (u8) 2;
                     } while (0);
                 }
                 break;
             case 35:
                 do {
-                    *(u8 *) ((u8 *) &fr + (3)) = (u8) (1);
+                    *(u8 *) ((u8 *) &fr + (3)) = (u8) 1;
                 } while (0);
                 break;
             case 48:
                 if ((*(u32 *) ((u8 *) &fr + (0)) & 0xff) != 0) {
                     do {
-                        *(u8 *) ((u8 *) &fr + (0)) = (u8) (2);
+                        *(u8 *) ((u8 *) &fr + (0)) = (u8) 2;
                     } while (0);
                 }
                 break;
@@ -101,7 +101,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
         fr.w[2]  = *(u32 *) (*param_2 - 4);
         if ((s32) fr.w[2] < 0) {
             do {
-                *(u8 *) ((u8 *) &fr + (0)) = (u8) (0);
+                *(u8 *) ((u8 *) &fr + (0)) = (u8) 0;
             } while (0);
             fr.w[2] = (u32) (0 - (s32) fr.w[2]);
         }
@@ -114,7 +114,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
     }
     if ((s32) fr.w[2] > 0x1fd) {
         do {
-            *(u8 *) ((u8 *) &fr + (5)) = (u8) (255);
+            *(u8 *) ((u8 *) &fr + (5)) = (u8) 255;
         } while (0);
         *(T16 *) param_3 = fr;
         return (s32) q + 1;
@@ -123,7 +123,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
     /* precision */
     if (c == 46) {
         do {
-            *(u8 *) ((u8 *) &fr + (2)) = (u8) (1);
+            *(u8 *) ((u8 *) &fr + (2)) = (u8) 1;
         } while (0);
         c = *++q;
         if (c == 42) {
@@ -131,7 +131,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
             fr.w[3]  = *(u32 *) (*param_2 - 4);
             if ((s32) fr.w[3] < 0) {
                 do {
-                    *(u8 *) ((u8 *) &fr + (2)) = (u8) (0);
+                    *(u8 *) ((u8 *) &fr + (2)) = (u8) 0;
                 } while (0);
             }
             c = *++q;
@@ -148,44 +148,44 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
     switch (c) {
         case 104:   /* h */
             do {
-                *(u8 *) ((u8 *) &fr + (4)) = (u8) (2);
+                *(u8 *) ((u8 *) &fr + (4)) = (u8) 2;
             } while (0);
             if (q[1] == 104) {
                 do {
-                    *(u8 *) ((u8 *) &fr + (4)) = (u8) (1);
+                    *(u8 *) ((u8 *) &fr + (4)) = (u8) 1;
                 } while (0);
                 c = *++q;
             }
             break;
         case 108:   /* l */
             do {
-                *(u8 *) ((u8 *) &fr + (4)) = (u8) (3);
+                *(u8 *) ((u8 *) &fr + (4)) = (u8) 3;
             } while (0);
             if (q[1] == 108) {
                 do {
-                    *(u8 *) ((u8 *) &fr + (4)) = (u8) (7);
+                    *(u8 *) ((u8 *) &fr + (4)) = (u8) 7;
                 } while (0);
                 c = *++q;
             }
             break;
         case 76:    /* L */
             do {
-                *(u8 *) ((u8 *) &fr + (4)) = (u8) (8);
+                *(u8 *) ((u8 *) &fr + (4)) = (u8) 8;
             } while (0);
             break;
         case 106:   /* j */
             do {
-                *(u8 *) ((u8 *) &fr + (4)) = (u8) (4);
+                *(u8 *) ((u8 *) &fr + (4)) = (u8) 4;
             } while (0);
             break;
         case 122:   /* z */
             do {
-                *(u8 *) ((u8 *) &fr + (4)) = (u8) (5);
+                *(u8 *) ((u8 *) &fr + (4)) = (u8) 5;
             } while (0);
             break;
         case 116:   /* t */
             do {
-                *(u8 *) ((u8 *) &fr + (4)) = (u8) (6);
+                *(u8 *) ((u8 *) &fr + (4)) = (u8) 6;
             } while (0);
             break;
         default:
@@ -198,7 +198,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
 
     /* conversion */
     do {
-        *(u8 *) ((u8 *) &fr + (5)) = (u8) (c);
+        *(u8 *) ((u8 *) &fr + (5)) = (u8) c;
     } while (0);
     switch (c) {
         case 'd':
@@ -209,7 +209,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
         case 'X':
             if ((*(u32 *) ((u8 *) &fr + (4)) & 0xff) == 8) {
                 do {
-                    *(u8 *) ((u8 *) &fr + (5)) = (u8) (255);
+                    *(u8 *) ((u8 *) &fr + (5)) = (u8) 255;
                 } while (0);
                 break;
             }
@@ -219,7 +219,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
             }
             if ((*(u32 *) ((u8 *) &fr + (0)) & 0xff) == 2) {
                 do {
-                    *(u8 *) ((u8 *) &fr + (0)) = (u8) (1);
+                    *(u8 *) ((u8 *) &fr + (0)) = (u8) 1;
                 } while (0);
             }
             break;
@@ -232,7 +232,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
                 }
             }
             do {
-                *(u8 *) ((u8 *) &fr + (5)) = (u8) (255);
+                *(u8 *) ((u8 *) &fr + (5)) = (u8) 255;
             } while (0);
             break;
         Lf874:
@@ -248,7 +248,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
             t = (*(u32 *) ((u8 *) &fr + (4)) & 0xff);
             if (t == 2 || t == 4 || t == 5 || t == 6 || t == 7 || t == 1) {
                 do {
-                    *(u8 *) ((u8 *) &fr + (5)) = (u8) (255);
+                    *(u8 *) ((u8 *) &fr + (5)) = (u8) 255;
                 } while (0);
             }
             break;
@@ -263,7 +263,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
             t = (*(u32 *) ((u8 *) &fr + (4)) & 0xff);
             if (t == 2 || t == 4 || t == 5 || t == 6 || t == 7 || t == 1) {
                 do {
-                    *(u8 *) ((u8 *) &fr + (5)) = (u8) (255);
+                    *(u8 *) ((u8 *) &fr + (5)) = (u8) 255;
                 } while (0);
                 break;
             }
@@ -273,13 +273,13 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
             break;
         case 'p':
             do {
-                *(u8 *) ((u8 *) &fr + (5)) = (u8) (120);
+                *(u8 *) ((u8 *) &fr + (5)) = (u8) 120;
             } while (0);
             do {
-                *(u8 *) ((u8 *) &fr + (3)) = (u8) (1);
+                *(u8 *) ((u8 *) &fr + (3)) = (u8) 1;
             } while (0);
             do {
-                *(u8 *) ((u8 *) &fr + (4)) = (u8) (3);
+                *(u8 *) ((u8 *) &fr + (4)) = (u8) 3;
             } while (0);
             fr.w[3] = 8;
             break;
@@ -287,7 +287,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
             t = *(u8 *) ((u8 *) &fr + (4));
             if (t == 3) {
                 do {
-                    *(u8 *) ((u8 *) &fr + (4)) = (u8) (9);
+                    *(u8 *) ((u8 *) &fr + (4)) = (u8) 9;
                 } while (0);
                 break;
             }
@@ -299,14 +299,14 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
             }
         Lc6c:
             do {
-                *(u8 *) ((u8 *) &fr + (5)) = (u8) (255);
+                *(u8 *) ((u8 *) &fr + (5)) = (u8) 255;
             } while (0);
             break;
         case 's':
             t = (*(u32 *) ((u8 *) &fr + (4)) & 0xff);
             if (t == 3) {
                 do {
-                    *(u8 *) ((u8 *) &fr + (4)) = (u8) (9);
+                    *(u8 *) ((u8 *) &fr + (4)) = (u8) 9;
                 } while (0);
                 break;
             }
@@ -314,7 +314,7 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
                 break;
             }
             do {
-                *(u8 *) ((u8 *) &fr + (5)) = (u8) (255);
+                *(u8 *) ((u8 *) &fr + (5)) = (u8) 255;
             } while (0);
             break;
         case 'n':
@@ -323,12 +323,12 @@ s32 func_020611e0(s32 param_1, s32 *param_2, u32 *param_3) {
                 break;
             }
             do {
-                *(u8 *) ((u8 *) &fr + (5)) = (u8) (255);
+                *(u8 *) ((u8 *) &fr + (5)) = (u8) 255;
             } while (0);
             break;
         default:
             do {
-                *(u8 *) ((u8 *) &fr + (5)) = (u8) (255);
+                *(u8 *) ((u8 *) &fr + (5)) = (u8) 255;
             } while (0);
             break;
     }

@@ -6,27 +6,27 @@ typedef s32 fx32;
 typedef struct { fx32 x, y, z; } VecFx32;
 
 typedef struct {
-    u8 pad00[0x48];
+    u8 unk_00[0x48];
     VecFx32 dir;            /* 0x48 */
 } Cam;
 
 typedef struct {
-    u8 pad00[0x1c];
+    u8 unk_00[0x1c];
     Cam *cam;               /* 0x1c */
-    u8 pad20[0x74];
+    u8 unk_20[0x74];
     fx32 f94;               /* 0x94 */
     fx32 f98;               /* 0x98 */
 } Game;
 
 typedef struct {
-    u8 pad000[0xb9];
+    u8 unk_00[0xb9];
     u8 fb9;                 /* 0x0b9 */
-    u8 pad0ba[0x42];
+    u8 unk_ba[0x42];
     u16 ffc;                /* 0x0fc */
-    u8 pad0fe[0x1e];
+    u8 unk_fe[0x1e];
     u16 f11c;               /* 0x11c */
     u16 f11e;               /* 0x11e */
-    u8 pad120[0x180];
+    u8 unk_120[0x180];
     VecFx32 f2a0;           /* 0x2a0 */
     u8 pad2ac[0x30];
     VecFx32 f2dc;           /* 0x2dc */
@@ -96,7 +96,7 @@ void func_ov003_02186e50(Dog *dog, s32 mode, s32 idx)
     func_0206823c((VecFx32 *)((u8 *)dog + 0x3c0 + off), &dog->f2dc, &d);
     len2 = ((fx32)(((s64)(d.z) * (d.z) + 0x800) >> 12)) + (((fx32)(((s64)(d.x) * (d.x) + 0x800) >> 12)) + ((fx32)(((s64)(d.y) * (d.y) + 0x800) >> 12)));
     r = ((fx32)(((s64)(func_02028120(dog)) * (0x19a0) + 0x800) >> 12));
-    if (len2 < ((fx32)(((s64)(r) * (r) + 0x800) >> 12))) {
+    if (len2 < ((fx32)(((s64) r * (r) + 0x800) >> 12))) {
         func_01ff832c(func_02067ca0(r, func_02067c34(len2)), &d, &dog->f2dc, pos);
     }
     func_01ff832c(((fx32)(((s64)(func_02028120(dog)) * (-10250) + 0x800) >> 12)), &dir, &dog->f2a0, &d);
@@ -104,8 +104,8 @@ void func_ov003_02186e50(Dog *dog, s32 mode, s32 idx)
     if ((*(vu16 *)0x04000304 & 0x8000) >> 15 == 0) {
         fx32 a = func_02028120(dog);
         fx32 b = func_02028120(dog);
-        fx32 s = ((fx32)(((s64)(b) * (a) + 0x800) >> 12));
-        if (func_02114564(data_0214da80, Q.p, ((fx32)(((s64)(s) * (0x334) + 0x800) >> 12)))) {
+        fx32 s = ((fx32)(((s64) b * (a) + 0x800) >> 12));
+        if (func_02114564(data_0214da80, Q.p, ((fx32)(((s64) s * (0x334) + 0x800) >> 12)))) {
             goto THEN;
         }
     }

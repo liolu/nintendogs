@@ -1,10 +1,29 @@
 #include "m2c.h"
-void func_0207abec(s32 arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0)    = M2C_FIELD(arg1, s32 *, 0x18);
-    M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(arg1, s32 *, 0x1C);
-    M2C_FIELD(arg0, s32 *, 4)    = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) =
-        (s32) (M2C_FIELD(arg1, u16 *, 0x2E) * ((0 - M2C_FIELD(arg1, s32 *, 0x1C) * 2) + (u32) 0x2000) * 8);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+
+typedef struct {
+    u8 unk_00[0x18];
+    s32 unk_18;
+    s32 unk_1c;
+    u8 unk_20[0xe];
+    u16 unk_2e;
+} Unk1;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    u8 unk_08[0x8];
+    s32 unk_10;
+    s32 unk_14;
+    u8 unk_18[0x18];
+    s32 unk_30;
+    s32 unk_34;
+} Obj;
+void func_0207abec(Obj *arg0, Unk1 *arg1) {
+    arg0->unk_00    = arg1->unk_18;
+    arg0->unk_14 = arg1->unk_1c;
+    arg0->unk_04    = 0;
+    arg0->unk_30 = 0;
+    arg0->unk_34 =
+        (s32) (arg1->unk_2e * ((0 - arg1->unk_1c * 2) + (u32) 0x2000) * 8);
+    arg0->unk_10 = 0;
 }

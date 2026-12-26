@@ -1,17 +1,33 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2e];
+    u16 unk_2e;
+    u16 unk_30;
+    u8 unk_32[0xce];
+    u16 unk_100;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x486c];
+    s32 unk_486c;
+    u8 unk_4870[0x44];
+    s16 unk_48b4;
+    s16 unk_48b6;
+} Obj;
 extern u8 *data_02159e70;
-extern s16 data_0215a060;
 void func_02116dec(void *, s32);
 void func_02116d20(void *, s32);
 void func_020e2810(void);
 void func_020cf588(s32, s32);
 void func_02118168(void *, s32);
 void func_020ceb58(s32);
-void func_02118028(void *arg0) {
-    u8 *base  = data_02159e70;
-    s16 state = *(s32 *) (base + 0x486C);
-    s16 r6    = *(s16 *) (base + 0x48B4);
-    s16 r5    = *(s16 *) (base + 0x48B6);
+void func_02118028(Unk1 *arg0) {
+    Obj *base  = (Obj *) (data_02159e70);
+    s16 state = base->unk_486c;
+    s16 r6    = base->unk_48b4;
+    s16 r5    = base->unk_48b6;
 
     switch (state) {
         case 0:
@@ -47,9 +63,9 @@ void func_02118028(void *arg0) {
                         case 6:
                         case 7:
                             func_020ceb58(r5);
-                            *(u16 *) ((s8 *) arg0 + 0x2E)  = 2;
-                            *(u16 *) ((s8 *) arg0 + 0x30)  = 0;
-                            *(u16 *) ((s8 *) arg0 + 0x100) = 7;
+                            arg0->unk_2e  = 2;
+                            arg0->unk_30  = 0;
+                            arg0->unk_100 = 7;
                             break;
                     }
                     break;

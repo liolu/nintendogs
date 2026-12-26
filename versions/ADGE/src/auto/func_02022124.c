@@ -1,17 +1,34 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" */
 /* func_02022134 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x6e];
+    s16 unk_6e;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x6c];
+    s16 unk_6c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xc];
+    s8 unk_0c;
+    u8 unk_0d[0x13];
+    u16 unk_20;
+    u8 unk_22[0x8];
+    u16 unk_2a;
+} Obj;
 
 extern s32 *data_0214da84;
 extern s32 *data_0215a02c;
-extern u32 data_02138498[];
-extern u32 data_02138474[];
-extern u32 data_0213848c[];
-extern u32 data_02138468[];
-extern u32 data_02138480[];
-extern u32 data_0213845c[];
-extern u8 data_02139a44[];
-extern u16 data_02139a54[];
 
 extern void func_02022a80(void);
 extern void func_02081208(s32 a, u32 b, u32 c);
@@ -21,7 +38,7 @@ extern s32 *func_0208129c(s32 a, s32 b, s32 *c);
 extern s32 *func_020a5fcc(void);
 extern s32 func_02067ca0(s32 a, s32 b);
 
-void func_02022124(u8 *param_1, u32 param_2, u32 param_3, u32 param_4, u32 param_5)
+void func_02022124(Unk1 *param_1, u32 param_2, u32 param_3, u32 param_4, u32 param_5)
 {
     s32 *piVar2;
     s32 iVar3, iVar5, iVar6;
@@ -34,28 +51,28 @@ void func_02022124(u8 *param_1, u32 param_2, u32 param_3, u32 param_4, u32 param
     u8 abStack_42[6];
     s32 aiStack_3c[6];
 
-    if (*(s8 *)((u8 *)data_0214da84 + 12) == 2) {
+    if (((Obj *) data_0214da84)->unk_0c == 2) {
         return;
     }
     func_02022a80();
     switch (param_3) {
     case 0:
         iVar5 = data_0215a02c != 0 ? *data_0215a02c : 0;
-        func_02081208(iVar5, 108, data_02138498[*(s8 *)(param_1 + 136)]);
+        func_02081208(iVar5, 108, data_02138498[param_1->unk_88]);
         iVar5 = data_0215a02c != 0 ? *data_0215a02c : 0;
-        func_02081208(iVar5, 109, data_02138474[*(s8 *)(param_1 + 136)]);
+        func_02081208(iVar5, 109, data_02138474[param_1->unk_88]);
         break;
     case 1:
         iVar5 = data_0215a02c != 0 ? *data_0215a02c : 0;
-        func_02081208(iVar5, 108, data_0213848c[*(s8 *)(param_1 + 136)]);
+        func_02081208(iVar5, 108, data_0213848c[param_1->unk_88]);
         iVar5 = data_0215a02c != 0 ? *data_0215a02c : 0;
-        func_02081208(iVar5, 109, data_02138468[*(s8 *)(param_1 + 136)]);
+        func_02081208(iVar5, 109, data_02138468[param_1->unk_88]);
         break;
     case 2:
         iVar5 = data_0215a02c != 0 ? *data_0215a02c : 0;
-        func_02081208(iVar5, 108, data_02138480[*(s8 *)(param_1 + 136)]);
+        func_02081208(iVar5, 108, data_02138480[param_1->unk_88]);
         iVar5 = data_0215a02c != 0 ? *data_0215a02c : 0;
-        func_02081208(iVar5, 109, data_0213845c[*(s8 *)(param_1 + 136)]);
+        func_02081208(iVar5, 109, data_0213845c[param_1->unk_88]);
         break;
     }
     func_0208ff8c(0x42);
@@ -74,7 +91,7 @@ void func_02022124(u8 *param_1, u32 param_2, u32 param_3, u32 param_4, u32 param
     asStack_48[0] = h0;
     asStack_48[1] = h1;
     asStack_48[2] = h2;
-    func_0202285c(param_1, aiStack_3c, aiStack_3c + 3);
+    func_0202285c((u8 *) param_1, aiStack_3c, aiStack_3c + 3);
     pbVar4 = abStack_42;
     i = 0;
     do {
@@ -85,14 +102,14 @@ void func_02022124(u8 *param_1, u32 param_2, u32 param_3, u32 param_4, u32 param
         if (*(s32 *)((u8 *)data_0214da84 + i * 4 + 0x73e0) != 0) {
             iVar3 = (s32)func_020a5fcc();
             iVar6 = (s32)func_020a5fcc();
-            iVar3 = func_02067ca0(*(s16 *)(iVar3 + 0x6c), *(s16 *)(iVar6 + 0x6e));
+            iVar3 = func_02067ca0(((Unk2 *) iVar3)->unk_6c, ((Unk3 *) iVar6)->unk_6e);
             *(s32 *)(*(s32 *)((u8 *)data_0214da84 + i * 4 + 0x73e0) + 0x54) = (s16)(s32)(((s64)iVar3 * 0x1c00 + 0x800) >> 12);
         }
         i = (s16)(i + 1);
         pbVar4 = pbVar4 + 1;
     } while (i < 3);
     *((u8 *)data_0214da84 + 12) = 2;
-    *(u16 *)((u8 *)data_0214da84 + 0x2a) = 200;
+    ((Obj *) data_0214da84)->unk_2a = 200;
     *((u8 *)data_0214da84 + 10) = (u8)param_2;
-    *(u16 *)((u8 *)data_0214da84 + 0x20) = param_4;
+    ((Obj *) data_0214da84)->unk_20 = param_4;
 }

@@ -1,41 +1,29 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020de098 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     u32 w[34];
 } B136;
 
 extern u32 data_02154638;
-extern u32 data_02154620;
 extern B136 data_0215483c[];
 extern B136 data_021546a4[];
-extern u32 data_0213d170;
 extern s32 data_0213d178;
 extern u32 data_02154634;
 extern u32 data_02154624;
 extern s32 data_0215465c;
 extern u8 data_021545e8;
 extern u16 data_02154600;
-extern u32 data_0215464c;
 extern s32 data_02154604;
 extern u32 data_02154660;
 extern u32 data_0215460c;
-extern u32 data_02154640;
-extern u32 data_02154644;
-extern u32 data_02154614;
 extern u32 data_02154650;
-extern u32 data_02154648;
-extern s32 data_02154654;
 extern s16 data_021545f4;
 extern s32 data_0215461c;
 extern s16 data_021545f0;
 extern s8 data_021545e4;
-extern s16 data_021545f8;
-extern s16 data_021545fc;
-extern s8 data_021545ec;
-extern u32 data_0215463c;
-extern u32 data_02154618;
 extern s32 data_02154658;
 extern u32 data_02154608;
 
@@ -150,7 +138,7 @@ void func_020959b8(void) {
 
     L208: {
         s32 vv = data_0215465c;
-        (*(vu8 *) (&data_021545e8) = (u8) (2));
+        (*(u8 *) (&data_021545e8) = (u8) 2);
         data_02154600 = 0;
         data_02154604 = vv;
         data_0215464c = 0;
@@ -203,7 +191,7 @@ Jb4:
         if (data_0215464c == 0) {
             data_02154640 = 0;
         }
-        s4            = *(vu32 *) &data_0215464c + 1;
+        s4            = *(u32 *) &data_0215464c + 1;
         data_02154640 = data_02154640 + data_02154644;
         data_0215464c = s4;
         if (s4 != 5) {
@@ -269,7 +257,7 @@ Jb4:
     switch (c) {
         case 0:
             if (r5 == 1) {
-                (*(vu8 *) (&data_021545e8) = (u8) (1));
+                (*(u8 *) (&data_021545e8) = (u8) 1);
                 break;
             }
             data_02154604 = data_0215465c;
@@ -295,9 +283,9 @@ Jb4:
                 data_021545ec = 0;
                 data_021545f8 = sv;
                 if (c == 2) {
-                    (*(vu8 *) (&data_021545e8) = (u8) (4));
+                    (*(u8 *) (&data_021545e8) = (u8) 4);
                 } else {
-                    (*(vu8 *) (&data_021545e8) = (u8) (6));
+                    (*(u8 *) (&data_021545e8) = (u8) 6);
                 }
                 data_0215463c = data_02154640;
                 break;
@@ -310,7 +298,7 @@ Jb4:
         case 6:
             r8v = data_0215465c;
             r1v = (r8v != 0) ? r8v + 48000 : 0;
-            r7  = *(vu32 *) &data_02154604;
+            r7  = *(u32 *) &data_02154604;
             if (r7 == r1v) {
                 if (func_02096518() == 0) {
                     return;
@@ -318,7 +306,7 @@ Jb4:
                 break;
             }
             v = (s8) data_021545e4 + 1;
-            (*(vu8 *) (&data_021545e4) = (u8) (v));
+            (*(u8 *) (&data_021545e4) = (u8) v);
             if (r5 != 0) {
                 goto L9e0;
             }
@@ -336,11 +324,11 @@ Jb4:
             }
             s5  = (s16) psVar15[0];
             ret = _s32_div_f(14, s5 / 130);
-            (*(vu8 *) (&data_021545ec) = (u8) (ret));
+            (*(u8 *) (&data_021545ec) = (u8) ret);
             goto L728;
         L714:
             if ((s8) data_021545ec != 0) {
-                (*(vu8 *) (&data_021545ec) = (u8) (0));
+                (*(u8 *) (&data_021545ec) = (u8) 0);
             }
         L728:
             r0v = data_0215461c;
@@ -357,13 +345,13 @@ Jb4:
             }
         }
             if ((s8) data_021545ec != 0) {
-                (*(vu8 *) (&data_021545ec) = (u8) ((s8) data_021545ec - 1));
+                (*(u8 *) (&data_021545ec) = (u8) ((s8) data_021545ec - 1));
                 if ((s8) data_021545ec == 0) {
                     data_02154604 = r8v;
                     if (c == 6) {
-                        (*(vu8 *) (&data_021545e8) = (u8) (5));
+                        (*(u8 *) (&data_021545e8) = (u8) 5);
                     } else {
-                        (*(vu8 *) (&data_021545e8) = (u8) (2));
+                        (*(u8 *) (&data_021545e8) = (u8) 2);
                     }
                     data_02154600 = 0;
                     data_0215464c = 0;
@@ -425,7 +413,7 @@ Jb4:
                 }
                 {
                     s32 vw = data_0215465c;
-                    (*(vu8 *) (&data_021545e8) = (u8) (2));
+                    (*(u8 *) (&data_021545e8) = (u8) 2);
                     data_02154604 = vw;
                     data_02154600 = 0;
                     data_0215464c = 0;
@@ -463,5 +451,4 @@ Jb4:
 
 a18:
     data_02154658 = (data_02154604 - data_0215465c) / 2;
-    return;
 }

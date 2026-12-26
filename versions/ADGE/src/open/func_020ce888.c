@@ -1,5 +1,5 @@
 #include "m2c.h"
-extern s32 data_02130e18[];
+#include "globals.h"
 s32 func_020ce888(s32 arg0) {
     s16 best;
     s16 i;

@@ -1,6 +1,6 @@
 #include "m2c.h"
 typedef struct {
-    u8 pad[0x68];
+    u8 unk_00[0x68];
     u32 unk68;
     u32 unk6c;
 } Unk_02080d64;

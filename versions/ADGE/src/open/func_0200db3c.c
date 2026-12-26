@@ -1,6 +1,13 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0xa0];
+    s8 unk_a0;
+    u8 unk_a1[0x5b];
+    u16 unk_fc;
+} Obj;
+
+typedef struct {
     s32 a;
     s32 b;
     s32 c;
@@ -61,11 +68,11 @@ void func_0200db3c(s32 p) {
         func_0202fa5c(p);
         return;
     }
-    if (*(s8 *) (p + 0xA0) == 0) {
+    if (((Obj *) p)->unk_a0 == 0) {
         func_0202f6e8(p);
         return;
     }
-    if (*(u16 *) (p + 0xFC) <= 0x190) {
+    if (((Obj *) p)->unk_fc <= 0x190) {
         return;
     }
     if (func_02022e04(p, 0x28) != 0 || func_02022e04(p, 0x29) != 0) {

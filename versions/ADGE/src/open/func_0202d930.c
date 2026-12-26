@@ -1,6 +1,22 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x6];
+    s16 unk_06;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xa4];
+    u8 unk_a4;
+    u8 unk_a5;
+    u8 unk_a6;
+    u8 unk_a7[0x43];
+    s16 unk_ea;
+    u8 unk_ec[0x6];
+    u16 unk_f2;
+} Obj;
+
+typedef struct {
     s16 v[15];
 } Row15;
 
@@ -14,13 +30,13 @@ extern Row9 data_0213a100[];
 extern Row15 data_0213a25c[];
 extern Row9 data_0213a36c[];
 
-s32 func_0202d930(u8 *arg0, s32 arg1, s32 arg2, u32 arg3, u8 arg4, s32 arg5) {
+s32 func_0202d930(Obj *arg0, s32 arg1, s32 arg2, u32 arg3, u8 arg4, s32 arg5) {
     u8 *entry;
     s16 b5;
     s32 ok;
     s16 v;
 
-    if (*(u8 *) (arg0 + 0xA4) != 0 && *(u16 *) (arg0 + 0xF2) == arg3 && *(u8 *) (arg0 + 0xA6) == arg4) {
+    if (arg0->unk_a4 != 0 && arg0->unk_f2 == arg3 && arg0->unk_a6 == arg4) {
         return 0;
     }
     if (arg5 != 0) {
@@ -35,7 +51,7 @@ s32 func_0202d930(u8 *arg0, s32 arg1, s32 arg2, u32 arg3, u8 arg4, s32 arg5) {
                 if (arg1 == 0) {
                     v = data_0213a60c[b5].v[arg2];
                     if (v != -1) {
-                        *(s16 *) (arg0 + 0xEA) = v;
+                        arg0->unk_ea = v;
                         ok                     = 1;
                     } else {
                         ok = 0;
@@ -43,7 +59,7 @@ s32 func_0202d930(u8 *arg0, s32 arg1, s32 arg2, u32 arg3, u8 arg4, s32 arg5) {
                 } else {
                     v = data_0213a100[b5].v[arg2];
                     if (v != -1) {
-                        *(s16 *) (arg0 + 0xEA) = v;
+                        arg0->unk_ea = v;
                         ok                     = 1;
                     } else {
                         ok = 0;
@@ -51,17 +67,17 @@ s32 func_0202d930(u8 *arg0, s32 arg1, s32 arg2, u32 arg3, u8 arg4, s32 arg5) {
                 }
             } else {
                 if (arg1 == 0) {
-                    *(s16 *) (arg0 + 0xEA) = data_0213a25c[b5].v[arg2];
+                    arg0->unk_ea = data_0213a25c[b5].v[arg2];
                     ok                     = 1;
                 } else {
-                    *(s16 *) (arg0 + 0xEA) = data_0213a36c[b5].v[arg2];
+                    arg0->unk_ea = data_0213a36c[b5].v[arg2];
                     ok                     = 1;
                 }
             }
             if (ok == 0) {
-                v = *(s16 *) (entry + 6);
+                v = ((Unk1 *) entry)->unk_06;
                 if (v != -1) {
-                    *(s16 *) (arg0 + 0xEA) = v;
+                    arg0->unk_ea = v;
                 }
             }
         }

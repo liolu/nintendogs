@@ -1,6 +1,13 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x6];
+    s16 unk_98;
+} Obj;
+
+typedef struct {
     s32 x;
     s32 y;
     s32 z;
@@ -11,7 +18,7 @@ extern u8 *data_0214da84;
 void func_01ff832c(s32, void *, void *, void *);
 void func_02009bc0(void *, void *);
 
-void func_02036768(u8 *arg0, u8 *arg1, void *arg2, void *arg3, s16 *arg4) {
+void func_02036768(u8 *arg0, Obj *arg1, void *arg2, void *arg3, s16 *arg4) {
     s16 kind;
     s32 sel;
     Vec3 buf1;
@@ -19,7 +26,7 @@ void func_02036768(u8 *arg0, u8 *arg1, void *arg2, void *arg3, s16 *arg4) {
     s32 idx;
     void *obj;
 
-    kind = *(s16 *) (arg1 + 0x90);
+    kind = arg1->unk_90;
     if (kind == 1) {
         sel = 1;
     } else if (kind == 4) {
@@ -32,11 +39,11 @@ void func_02036768(u8 *arg0, u8 *arg1, void *arg2, void *arg3, s16 *arg4) {
     *arg4 = (s16) sel;
     switch (*arg4) {
         case 1:
-            buf1 = *(Vec3 *) (arg1 + 0xB0);
+            buf1 = *(Vec3 *) ((u8 *) arg1 + 0xB0);
             func_01ff832c(0xFE00, &buf1, arg2, arg3);
             break;
         case 2:
-            idx = *(s16 *) (arg1 + 0x98);
+            idx = arg1->unk_98;
             if (idx < 0 || idx >= 3) {
                 obj = 0;
             } else {

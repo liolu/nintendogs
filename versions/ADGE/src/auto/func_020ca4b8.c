@@ -1,17 +1,28 @@
 #include "m2c.h"
 
-void func_020ca4b8(void *arg0, void *arg1) {
+typedef struct {
+    u8 unk_00[0x10];
+    void *unk_10;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    void *unk_08;
+    void *unk_0c;
+} Obj;
+
+void func_020ca4b8(Unk1 *arg0, Obj *arg1) {
     void *temp_r2;
 
-    M2C_FIELD(M2C_FIELD(arg1, void **, 8), void **, 0xC) = (void *) M2C_FIELD(arg1, void **, 0xC);
-    M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 8) = (void *) M2C_FIELD(arg1, void **, 8);
-    if (arg1 != M2C_FIELD(arg0, void **, 0x10)) {
+    M2C_FIELD(arg1->unk_08, void **, 0xC) = (void *) arg1->unk_0c;
+    M2C_FIELD(arg1->unk_0c, void **, 8) = (void *) arg1->unk_08;
+    if (arg1 != arg0->unk_10) {
         return;
     }
-    temp_r2 = M2C_FIELD(arg1, void **, 0xC);
+    temp_r2 = arg1->unk_0c;
     if (temp_r2 == arg1) {
-        M2C_FIELD(arg0, void **, 0x10) = NULL;
+        arg0->unk_10 = NULL;
         return;
     }
-    M2C_FIELD(arg0, void **, 0x10) = temp_r2;
+    arg0->unk_10 = temp_r2;
 }

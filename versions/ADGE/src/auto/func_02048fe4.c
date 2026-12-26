@@ -16,24 +16,24 @@ typedef struct {
     u32 seed;
 } RandState;
 typedef struct {
-    u8 pad0[0x91];
+    u8 unk_00[0x91];
     u8 f91[2]; /* 0x91 */
     u8 f93; /* 0x93 */
-    u8 pad94[0x3];
+    u8 unk_94[0x3];
     u8 f97; /* 0x97 */
-    u8 pad98[0x17];
+    u8 unk_98[0x17];
     u8 faf; /* 0xaf */
-    u8 padb0[0x4c];
+    u8 unk_b0[0x4c];
     u16 ffc; /* 0xfc */
-    u8 padfe[0x30];
+    u8 unk_fe[0x30];
     u16 f12e; /* 0x12e */
-    u8 pad130[0x24];
+    u8 unk_130[0x24];
     s16 f154; /* 0x154 */
-    u8 pad156[0x10a];
+    u8 unk_156[0x10a];
     s32 f260; /* 0x260 */
-    u8 pad264[0x4];
+    u8 unk_264[0x4];
     s32 f268; /* 0x268 */
-    u8 pad26c[0xc];
+    u8 unk_26c[0xc];
     VecFx32 v278; /* 0x278 */
     u8 pad284[0x1c];
     VecFx32 v2a0; /* 0x2a0 */
@@ -48,7 +48,7 @@ typedef struct {
     Anim a3f0[2]; /* 0x3f0 */
 } Dog;
 typedef struct {
-    u8 pad[0xea];
+    u8 unk_00[0xea];
     s16 fea;
     u8 pad2[0x484 - 0xec];
     s32 f484;
@@ -240,10 +240,10 @@ BOOL func_02048fe4(Dog *p1, u32 *p2, s32 p3, s16 p4, s16 p5, s32 next) {
             dx -= ((s32) (((s64) (vb.x) * (s) + 0x800) >> 12));
             a1_w5 -= ((s32) (((s64) (vb.z) * (s) + 0x800) >> 12));
         }
-        p1->f260 += ((s32) (((s64) (dx) * (0xcd) + 0x800) >> 12));
-        p1->f268 += ((s32) (((s64) (a1_w5) * (0xcd) + 0x800) >> 12));
+        p1->f260 += ((s32) (((s64) dx * (0xcd) + 0x800) >> 12));
+        p1->f268 += ((s32) (((s64) a1_w5 * (0xcd) + 0x800) >> 12));
         if (p3 == 0) {
-            dist = ((s32) (((s64) (dx) * (dx) + 0x800) >> 12)) + ((s32) (((s64) (a1_w5) * (a1_w5) + 0x800) >> 12));
+            dist = ((s32) (((s64) dx * (dx) + 0x800) >> 12)) + ((s32) (((s64) a1_w5 * (a1_w5) + 0x800) >> 12));
         }
         func_02039128(p1);
         func_02037130(p1, 0x300);

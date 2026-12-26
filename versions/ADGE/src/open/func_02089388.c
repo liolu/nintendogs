@@ -1,5 +1,16 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x38];
+    s32 unk_38;
+    u16 unk_3c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x1a];
+    u16 unk_1a;
+} Obj;
+
 extern M2C_UNK data_0215422c;
 
 typedef struct {
@@ -22,15 +33,15 @@ void func_02089388(void) {
     func_02090ac0();
     func_02091f0c();
     q                         = p;
-    M2C_FIELD(q, u16 *, 0x1A) = M2C_FIELD(q, u16 *, 0x1A) + 1;
-    if (M2C_FIELD(q, u16 *, 0x1A) >= 3) {
-        M2C_FIELD(q, u16 *, 0x1A) = 0;
+    ((Obj *) q)->unk_1a = ((Obj *) q)->unk_1a + 1;
+    if (((Obj *) q)->unk_1a >= 3) {
+        ((Obj *) q)->unk_1a = 0;
     }
-    if (M2C_FIELD(p, s32 *, 0x38) != 0) {
-        M2C_FIELD(p, u16 *, 0x3C) = M2C_FIELD(p, u16 *, 0x3C) + 1;
-        if (M2C_FIELD(p, u16 *, 0x3C) > 0xE10) {
-            M2C_FIELD(p, u16 *, 0x3C) = 0;
-            M2C_FIELD(p, s32 *, 0x38) = 0;
+    if (((Unk1 *) p)->unk_38 != 0) {
+        ((Unk1 *) p)->unk_3c = ((Unk1 *) p)->unk_3c + 1;
+        if (((Unk1 *) p)->unk_3c > 0xE10) {
+            ((Unk1 *) p)->unk_3c = 0;
+            ((Unk1 *) p)->unk_38 = 0;
         }
     }
     func_020701f8();

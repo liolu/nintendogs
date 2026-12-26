@@ -1,4 +1,20 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0xe];
+    u16 unk_a0;
+    u8 unk_a2[0x6];
+    s32 unk_a8;
+    u8 unk_ac[0x8];
+    s32 unk_b4;
+    u8 unk_b8[0x40];
+    s32 unk_f8;
+    u8 unk_fc[0x118];
+    void *unk_214;
+} Obj;
 
 typedef struct {
     u32 unk_00;
@@ -28,19 +44,18 @@ extern M2C_UNK func_020ac82c;
 extern M2C_UNK func_020ac8bc;
 extern M2C_UNK func_020ac96c;
 extern u16 *data_0215a04c;
-extern s32 data_0213ea2c;
 extern UnkStruct_020abcfc data_0213eaa8;
 void func_020abf28(void *);
 
-void func_020abcfc(void *arg0) {
+void func_020abcfc(Obj *arg0) {
     UnkStruct_020abcfc local;
 
-    switch (M2C_FIELD(arg0, s16 *, 0x90)) {
+    switch (arg0->unk_90) {
         case 1:
-            if (M2C_FIELD(arg0, s32 *, 0xB4) > 0x1000) {
-                M2C_FIELD(arg0, s32 *, 0xB4) = 0x1000;
+            if (arg0->unk_b4 > 0x1000) {
+                arg0->unk_b4 = 0x1000;
             }
-            switch (M2C_FIELD(M2C_FIELD(arg0, void **, 0x214), s16 *, 8)) {
+            switch (M2C_FIELD(arg0->unk_214, s16 *, 8)) {
                 case 0:
                     func_020acf4c(arg0);
                     break;
@@ -53,16 +68,16 @@ void func_020abcfc(void *arg0) {
             }
             func_020c2b8c(-1);
             if ((func_01ffdb08() != 0) && (func_02033ee8() != 0)) {
-                func_020afc84(arg0, M2C_FIELD(arg0, s32 *, 0xF8), arg0 + 0xFC, arg0 + 0x108,
-                              func_020b1d6c(M2C_FIELD(arg0, u16 *, 0xA0), M2C_FIELD(arg0, s32 *, 0xF8)), &func_020ac96c, 0,
+                func_020afc84(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108,
+                              func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020ac96c, 0,
                               &func_020ac8bc, &func_020ac82c, &func_020ac754);
             } else {
-                func_020aff08(arg0, M2C_FIELD(arg0, s32 *, 0xF8), arg0 + 0xFC, arg0 + 0x108,
-                              func_020b1d6c(M2C_FIELD(arg0, u16 *, 0xA0), M2C_FIELD(arg0, s32 *, 0xF8)), &func_020ac96c, 0,
+                func_020aff08(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108,
+                              func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020ac96c, 0,
                               &func_020ac8bc, &func_020ac82c, &func_020ac754);
             }
             if (*data_0215a04c == 1) {
-                M2C_FIELD(arg0, s32 *, 0xA8) += data_0213ea2c;
+                arg0->unk_a8 += data_0213ea2c;
             }
             break;
         case 2:

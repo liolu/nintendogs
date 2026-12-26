@@ -1,45 +1,64 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x18];
+    s32 unk_18;
+    u8 unk_1c[0x10];
+    u8 unk_2c;
+    u8 unk_2d[0x3];
+    s32 unk_30;
+    s32 unk_34;
+    u16 unk_38;
+    u8 unk_3a[0x2];
+    s32 unk_3c;
+    s16 unk_40;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x6];
+    u16 unk_06;
+} Obj;
 extern void *data_0215a048;
 void func_020b2d2c(void *, s32, s32, s32);
 void func_020c2fec(void *, s32);
-void func_020c2ea8(s32 arg0) {
+void func_020c2ea8(Unk1 *arg0) {
     s32 newMode;
     s32 step;
 
-    step = (M2C_FIELD(data_0215a048, u16 *, 6) != 0x12) ? 0x19A : 0xCD;
-    switch (M2C_FIELD(arg0, u8 *, 0x2C)) {
+    step = (((Obj *) data_0215a048)->unk_06 != 0x12) ? 0x19A : 0xCD;
+    switch (arg0->unk_2c) {
         case 1:
-            M2C_FIELD(arg0, u16 *, 0x38) = M2C_FIELD(arg0, u16 *, 0x38) + 8;
-            func_020b2d2c((void *) (arg0 + 4), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, u16 *, 0x38),
-                          M2C_FIELD(arg0, s32 *, 0x3C));
+            arg0->unk_38 = arg0->unk_38 + 8;
+            func_020b2d2c((void *) ((s32) arg0 + 4), arg0->unk_34, arg0->unk_38,
+                          arg0->unk_3c);
             break;
         case 0:
-            M2C_FIELD(arg0, u16 *, 0x38) = M2C_FIELD(arg0, u16 *, 0x38) - 8;
-            func_020b2d2c((void *) (arg0 + 4), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, u16 *, 0x38),
-                          M2C_FIELD(arg0, s32 *, 0x3C));
+            arg0->unk_38 = arg0->unk_38 - 8;
+            func_020b2d2c((void *) ((s32) arg0 + 4), arg0->unk_34, arg0->unk_38,
+                          arg0->unk_3c);
             break;
         case 2:
-            M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34) + step;
-            func_020b2d2c((void *) (arg0 + 4), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, u16 *, 0x38),
-                          M2C_FIELD(arg0, s32 *, 0x3C));
-            M2C_FIELD(arg0, s32 *, 0x18) = M2C_FIELD(arg0, s32 *, 0x18) + 0x14000;
+            arg0->unk_34 = arg0->unk_34 + step;
+            func_020b2d2c((void *) ((s32) arg0 + 4), arg0->unk_34, arg0->unk_38,
+                          arg0->unk_3c);
+            arg0->unk_18 = arg0->unk_18 + 0x14000;
             break;
     }
-    M2C_FIELD(arg0, s16 *, 0x40) = M2C_FIELD(arg0, s16 *, 0x40) - 1;
-    if (M2C_FIELD(arg0, s16 *, 0x40) < 0) {
-        switch (M2C_FIELD(arg0, u8 *, 0x2C)) {
+    arg0->unk_40 = arg0->unk_40 - 1;
+    if (arg0->unk_40 < 0) {
+        switch (arg0->unk_2c) {
             case 2:
-                newMode = M2C_FIELD(arg0, s32 *, 0x30) != 0;
+                newMode = arg0->unk_30 != 0;
                 break;
             case 1:
-                M2C_FIELD(arg0, s32 *, 0x30) = 0;
+                arg0->unk_30 = 0;
                 newMode                      = 2;
                 break;
             case 0:
-                M2C_FIELD(arg0, s32 *, 0x30) = 1;
+                arg0->unk_30 = 1;
                 newMode                      = 2;
                 break;
         }
-        func_020c2fec((void *) arg0, newMode);
+        func_020c2fec((void *) (s32) arg0, newMode);
     }
 }

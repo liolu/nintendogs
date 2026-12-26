@@ -1,8 +1,49 @@
 /* compiler: 1.2/base */
 /* func_ov004_0216e18c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-extern u8 data_02132470[];
-extern u8 data_021321bc[];
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+    s16 unk_04;
+} Unk2;
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+    u8 unk_22[0x2];
+    u32 unk_24;
+    u32 unk_28;
+    u32 unk_2c;
+    u32 unk_30;
+    u32 unk_34;
+    u32 unk_38;
+    u32 unk_3c;
+    u32 unk_40;
+    u32 unk_44;
+    u32 unk_48;
+    u32 unk_4c;
+    u32 unk_50;
+    u32 unk_54;
+    u32 unk_58;
+    u32 unk_5c;
+    u8 unk_60[0x28];
+    s16 unk_88;
+} Obj;
 extern s32 func_ov004_0216c5a8(s32 a);
 extern s32 func_020fe140(s32 a);
 extern u16 func_02028108(s32 a);
@@ -32,7 +73,7 @@ void func_ov004_0216c22c(u8 *param_1) {
     u8 *r;
     s32 t;
 
-    e = func_ov004_0216c5a8(*(s16 *) (param_1 + 0x88));
+    e = func_ov004_0216c5a8(((Obj *) param_1)->unk_88);
     if (e == 0) {
         goto fail;
     }
@@ -40,7 +81,7 @@ void func_ov004_0216c22c(u8 *param_1) {
         goto fail;
     }
     T     = data_02132470;
-    kind  = *(u16 *) (T + 2);
+    kind  = ((Unk1 *) T)->unk_02;
     uVar3 = func_02028108(e);
     iVar5 = func_02028120(e);
     if (kind == 11) {
@@ -54,58 +95,58 @@ void func_ov004_0216c22c(u8 *param_1) {
         u32 c0;
         u32 c1;
         u32 c2;
-        c2    = *(u32 *) (param_1 + 0x44);
-        c1    = *(u32 *) (param_1 + 0x40);
-        c0    = *(u32 *) (param_1 + 0x3c);
+        c2    = ((Obj *) param_1)->unk_44;
+        c1    = ((Obj *) param_1)->unk_40;
+        c0    = ((Obj *) param_1)->unk_3c;
         A[3]  = c0;
         A[4]  = c1;
         A[5]  = c2;
-        c2    = *(u32 *) (param_1 + 0x50);
-        c1    = *(u32 *) (param_1 + 0x4c);
-        c0    = *(u32 *) (param_1 + 0x48);
+        c2    = ((Obj *) param_1)->unk_50;
+        c1    = ((Obj *) param_1)->unk_4c;
+        c0    = ((Obj *) param_1)->unk_48;
         A[6]  = c0;
         A[7]  = c1;
         A[8]  = c2;
-        c2    = *(u32 *) (param_1 + 0x5c);
-        c1    = *(u32 *) (param_1 + 0x58);
-        c0    = *(u32 *) (param_1 + 0x54);
+        c2    = ((Obj *) param_1)->unk_5c;
+        c1    = ((Obj *) param_1)->unk_58;
+        c0    = ((Obj *) param_1)->unk_54;
         A[9]  = c0;
         A[10] = c1;
         A[11] = c2;
     }
-    uVar9 = *(u8 *) (T + 1);
+    uVar9 = ((Unk1 *) T)->unk_01;
     if (uVar9 == 0) {
-        *(u32 *) (param_1 + 0x24) = iVar5;
-        *(u32 *) (param_1 + 0x28) = iVar5;
-        *(u32 *) (param_1 + 0x2c) = iVar5;
+        ((Obj *) param_1)->unk_24 = iVar5;
+        ((Obj *) param_1)->unk_28 = iVar5;
+        ((Obj *) param_1)->unk_2c = iVar5;
     } else {
         q                         = data_021321bc + uVar9 * 138 + uVar3 * 6;
-        *(u32 *) (param_1 + 0x24) = FXm(*(s16 *) q, iVar5);
-        *(u32 *) (param_1 + 0x28) = FXm(*(s16 *) (q + 2), iVar5);
-        *(u32 *) (param_1 + 0x2c) = FXm(*(s16 *) (q + 4), iVar5);
+        ((Obj *) param_1)->unk_24 = FXm(*(s16 *) q, iVar5);
+        ((Obj *) param_1)->unk_28 = FXm(((Unk2 *) q)->unk_02, iVar5);
+        ((Obj *) param_1)->unk_2c = FXm(((Unk2 *) q)->unk_04, iVar5);
     }
     r                         = T + uVar3 * 6;
-    m1                        = *(s16 *) (r + 4);
+    m1                        = ((Unk3 *) r)->unk_04;
     A[3]                      = FXm(A[3], m1);
     A[4]                      = FXm(A[4], m1);
     A[5]                      = FXm(A[5], m1);
-    m2                        = *(s16 *) (r + 6);
+    m2                        = ((Unk3 *) r)->unk_06;
     A[6]                      = FXm(A[6], m2);
     A[7]                      = FXm(A[7], m2);
     A[8]                      = FXm(A[8], m2);
-    m3                        = *(s16 *) (r + 8);
+    m3                        = ((Unk3 *) r)->unk_08;
     A[9]                      = FXm(A[9], m3);
     A[10]                     = FXm(A[10], m3);
     A[11]                     = FXm(A[11], m3);
     t                         = (s32) (A[3] + A[6] + A[9]);
-    *(u32 *) (param_1 + 0x30) = A[0] + FXm(iVar5, t);
+    ((Obj *) param_1)->unk_30 = A[0] + FXm(iVar5, t);
     t                         = (s32) (A[4] + A[7] + A[10]);
-    *(u32 *) (param_1 + 0x34) = A[1] + FXm(iVar5, t);
+    ((Obj *) param_1)->unk_34 = A[1] + FXm(iVar5, t);
     t                         = (s32) (A[5] + A[8] + A[11]);
-    *(u32 *) (param_1 + 0x38) = A[2] + FXm(iVar5, t);
+    ((Obj *) param_1)->unk_38 = A[2] + FXm(iVar5, t);
     goto done;
 fail:
-    *(u16 *) (param_1 + 0x20) = (u16) (*(u16 *) (param_1 + 0x20) | 1);
+    ((Obj *) param_1)->unk_20 = (u16) (((Obj *) param_1)->unk_20 | 1);
 done:
     func_01ffe160(param_1);
 }

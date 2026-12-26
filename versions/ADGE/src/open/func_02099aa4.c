@@ -1,7 +1,12 @@
 #include "m2c.h"
-extern s32 data_02154f04;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x80];
+    s32 unk_80;
+    s32 unk_84;
+} Obj;
 extern void *data_021545d8;
-extern s16 data_021545fc;
 extern s32 data_02154658;
 extern s32 data_0215465c;
 extern char data_02154f40[];
@@ -62,8 +67,8 @@ void func_02099aa4(void) {
         if (res != -1 && res != 0) {
             p = data_0215483c;
             for (k = 0; (u32) k < 3; k++) {
-                *(s32 *) (p + 0x80) = 0;
-                *(s32 *) (p + 0x84) = res;
+                ((Obj *) p)->unk_80 = 0;
+                ((Obj *) p)->unk_84 = res;
                 p += 0x88;
             }
         }

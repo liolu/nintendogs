@@ -10,7 +10,6 @@ extern void func_020c02ac(u32 a, u8 *b);
 
 void func_ov028_0215bc84(void) {
     u32 uVar2;
-    s32 iVar3;
     u8 auStack_8[4];
 
     if (*(u32 *) (*(u8 **) &data_ov028_0215c030 + (0x28)) != 0) {

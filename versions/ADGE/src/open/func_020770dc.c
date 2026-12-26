@@ -1,55 +1,75 @@
 #include "m2c.h"
-void func_020770dc(void *arg0) {
-    void *vt;
+
+typedef struct {
+    u8 unk_00[0x18];
+    void *unk_18;
+    void *unk_1c;
+} Unk1;
+
+typedef struct {
+    u8 *unk_00;
+    void *unk_04;
+    s32 unk_08;
+    u8 unk_0c[0x8];
+    void *unk_14;
+    u8 unk_18[0x76];
+    u8 unk_8e;
+    u8 unk_8f[0x1d];
+    u8 unk_ac;
+    u8 unk_ad[0xb];
+    void *unk_b8;
+} Obj;
+void func_020770dc(Obj *arg0) {
+    Unk1 *vt;
     u32 cmd;
     s32 mode;
     s32 handled;
 
-    if ((M2C_FIELD(arg0, s32 *, 8) & 0x200) == 0) {
-        M2C_FIELD(arg0, u8 *, 0xAC) = M2C_FIELD(arg0, u8 **, 0)[1];
-        cmd                         = M2C_FIELD(arg0, u8 *, 0xAC);
-        M2C_FIELD(arg0, s32 *, 8) |= 4;
-        M2C_FIELD(arg0, void **, 0xB8) = (void *) ((s8 *) arg0 + 0x184);
-        mode                           = M2C_FIELD(arg0, void **, 0x14) != 0 ? M2C_FIELD(arg0, u8 *, 0x8E) : 0;
+    if ((arg0->unk_08 & 0x200) == 0) {
+        arg0->unk_ac = arg0->unk_00[1];
+        cmd                         = arg0->unk_ac;
+        arg0->unk_08 |= 4;
+        arg0->unk_b8 = (void *) ((s8 *) (u8 *) arg0 + 0x184);
+        mode                           = arg0->unk_14 != 0 ? arg0->unk_8e : 0;
 
         if (mode == 1) {
-            M2C_FIELD(arg0, s32 *, 8) &= ~0x40;
-            ((void (*)(void *)) M2C_FIELD(arg0, void **, 0x14))(arg0);
-            mode    = M2C_FIELD(arg0, void **, 0x14) != 0 ? M2C_FIELD(arg0, u8 *, 0x8E) : 0;
-            handled = M2C_FIELD(arg0, s32 *, 8) & 0x40;
+            arg0->unk_08 &= ~0x40;
+            ((void (*)(void *)) arg0->unk_14)(arg0);
+            mode    = arg0->unk_14 != 0 ? arg0->unk_8e : 0;
+            handled = arg0->unk_08 & 0x40;
         } else {
             handled = 0;
         }
         if (handled == 0) {
-            vt = M2C_FIELD(arg0, void **, 4);
-            if (M2C_FIELD(vt, void **, 0x18) != 0 &&
-                (M2C_FIELD((s8 *) vt + ((cmd >> 5) * 4), u32 *, 0x4C) & (1 << (cmd & 0x1F))) != 0 &&
-                ((s32(*)(void *, void *, s32)) M2C_FIELD(vt, void **, 0x1C))(M2C_FIELD(arg0, void **, 0xB8),
-                                                                             M2C_FIELD(vt, void **, 0x18), cmd) != 0) {
+            vt = (Unk1 *) (arg0->unk_04);
+            if (vt->unk_18 != 0 &&
+                (M2C_FIELD((s8 *) (u8 *) vt + ((cmd >> 5) * 4), u32 *, 0x4C) & (1 << (cmd & 0x1F))) != 0 &&
+                ((s32(*)(void *, void *, s32)) vt->unk_1c)(arg0->unk_b8,
+                                                                             vt->unk_18, cmd) != 0) {
                 /* command consumed by the handler */
             } else {
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0xB8), s32 *, 0) = M2C_FIELD(arg0, u8 **, 0)[2] & 1;
+                M2C_FIELD(arg0->unk_b8, s32 *, 0) = arg0->unk_00[2] & 1;
             }
         }
         if (mode == 2) {
-            M2C_FIELD(arg0, s32 *, 8) &= ~0x40;
-            ((void (*)(void *)) M2C_FIELD(arg0, void **, 0x14))(arg0);
-            mode    = M2C_FIELD(arg0, void **, 0x14) != 0 ? M2C_FIELD(arg0, u8 *, 0x8E) : 0;
-            handled = M2C_FIELD(arg0, s32 *, 8) & 0x40;
+            arg0->unk_08 &= ~0x40;
+            ((void (*)(void *)) arg0->unk_14)(arg0);
+            mode    = arg0->unk_14 != 0 ? arg0->unk_8e : 0;
+            handled = arg0->unk_08 & 0x40;
         } else {
             handled = 0;
         }
         if (handled == 0) {
-            if (M2C_FIELD(M2C_FIELD(arg0, void **, 0xB8), s32 *, 0) != 0) {
-                M2C_FIELD(arg0, s32 *, 8) |= 1;
+            if (M2C_FIELD(arg0->unk_b8, s32 *, 0) != 0) {
+                arg0->unk_08 |= 1;
             } else {
-                M2C_FIELD(arg0, s32 *, 8) &= ~1;
+                arg0->unk_08 &= ~1;
             }
         }
         if (mode == 3) {
-            M2C_FIELD(arg0, s32 *, 8) &= ~0x40;
-            ((void (*)(void *)) M2C_FIELD(arg0, void **, 0x14))(arg0);
+            arg0->unk_08 &= ~0x40;
+            ((void (*)(void *)) arg0->unk_14)(arg0);
         }
     }
-    M2C_FIELD(arg0, u8 **, 0) = M2C_FIELD(arg0, u8 **, 0) + 3;
+    arg0->unk_00 = arg0->unk_00 + 3;
 }

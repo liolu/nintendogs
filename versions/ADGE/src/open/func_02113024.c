@@ -4,7 +4,6 @@ void func_020d4660(void *);
 s32 func_0200562c(s32, void *);
 void func_020055a4(s32, s32, s32, s32, s32, s32, s32);
 void func_020d45fc(s32);
-extern s32 *data_0215a050;
 s32 *func_020038a8(s32 arg0, s32 arg1);
 s32 func_02113024(s32 arg0) {
     s16 local[22];

@@ -1,20 +1,20 @@
 /* compiler: 1.2/base */
 /* func_02111434 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u8 data_02145504[];
-extern u8 data_0214551c[];
-extern u8 data_02145534[];
-extern u8 data_0214554c[];
-extern u8 data_0214556c[];
+typedef struct {
+    u8 unk_00[0xc838];
+    u32 unk_c838;
+    u32 unk_c83c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+} Obj;
+
 extern u8 *data_02159e70;
-extern u8 data_021455c4[];
-extern u8 data_02145588[];
-extern u8 data_021455a4[];
-extern u8 data_021455c0[];
-extern u8 data_021454c0[];
-extern u8 data_021454b8[];
-extern u8 data_021454c8[];
 
 extern void func_020e7f9c(s32 a, s32 b, u8 *c, u32 d);
 extern s32 func_020e7ec4(s32 a, u8 *b);
@@ -36,9 +36,8 @@ void func_020ea6b8(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     s32 iVar5;
     s32 iVar6;
     s32 iVar7;
-    s32 iVar8;
     s32 i;
-    u32 *puVar9;
+    Obj *puVar9;
     u32 off;
     s16 sA;
     s16 sB;
@@ -48,11 +47,11 @@ void func_020ea6b8(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     s16 sF;
 
     off                          = 0x1c84;
-    puVar9                       = (u32 *) ((u8 *) param_1 + off);
+    puVar9                       = (Obj *) ((u32 *) ((u8 *) param_1 + off));
     *param_1                     = 0;
     param_1[0x721]               = 1;
-    *(s16 *) ((u8 *) puVar9 + 4) = -1;
-    func_020e7f9c(15, -1, (u8 *) puVar9, param_4);
+    puVar9->unk_04 = -1;
+    func_020e7f9c(15, -1, (u8 *) (u32 *) puVar9, param_4);
     iVar3 = func_020e7ec4(15, data_02145504);
     iVar4 = func_020e7ec4(15, data_0214551c);
     iVar5 = func_020e7ec4(15, data_02145534);
@@ -63,15 +62,15 @@ void func_020ea6b8(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     func_020ec2c0(2, iVar5);
     func_020ec134(2, iVar6);
     func_020ec0d8(2, iVar7);
-    *(u32 *) (data_02159e70 + 0xc838) = 3;
-    *(u32 *) (data_02159e70 + 0xc83c) = 0;
+    ((Unk1 *) data_02159e70)->unk_c838 = 3;
+    ((Unk1 *) data_02159e70)->unk_c83c = 0;
     func_020d6240(15, data_02145588, data_021455a4, data_021455c0, data_021455c4);
     i      = 0;
-    puVar9 = param_1 + 1;
+    puVar9 = (Obj *) (param_1 + 1);
     do {
-        func_020f0ca4(puVar9, 2, (u16) i, 1, 0, 1, 0, 0, 0, 10, 10);
+        func_020f0ca4((u32 *) puVar9, 2, (u16) i, 1, 0, 1, 0, 0, 0, 10, 10);
         i      = i + 1;
-        puVar9 = puVar9 + 0xf;
+        puVar9 = (Obj *) ((u32 *) puVar9 + 0xf);
     } while (i < 3);
     sA = (s16) (func_020ebe54(2, 3) + 0x80);
     sB = (s16) (func_020ebe54(2, 4) - 0x80);

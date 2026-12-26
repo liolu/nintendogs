@@ -1,15 +1,16 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020e0db0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     u8 type;        /* 0 */
-    u8 pad1;
+    u8 unk_01;
     u16 addrLo;     /* 2 */
     u16 addrHi;     /* 4 */
     u8 seq;         /* 6 */
-    u8 pad7;
-    u32 pad8;
+    u8 unk_07;
+    u32 unk_08;
 } PacketHdr;
 
 typedef struct {
@@ -17,7 +18,6 @@ typedef struct {
     s8 data[1];     /* 0x0c */
 } Packet;
 
-extern u32 data_0213d1ac;
 extern void func_0206cdc0(const void *src, void *dst, u32 size);          /* MI_CpuCopy8 */
 extern void func_020977a0(const u8 *src, s16 *out, u32 n, u16 *state);
 extern void func_02097a2c(Packet *buf, u32 a, u32 b, u32 rate, u32 c, u32 size);

@@ -1,4 +1,12 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xe0];
+    s32 unk_e0;
+    s32 unk_e4;
+    s32 unk_e8;
+} Obj;
 
 typedef struct {
     s32 unk0;
@@ -7,14 +15,10 @@ typedef struct {
 } Struct12;
 
 extern s64 data_02124d28;
-extern s32 data_0213ecdc;
-extern s32 data_0213ecd8;
-extern s32 data_0213ecd4;
-extern s32 data_0213ecd0;
 void func_02006a20(void *, void *, ...);
 void func_01ff832c(s32, s32 *, s32 *, s32);
 
-void func_020b3708(s32 arg0, s32 arg1) {
+void func_020b3708(s32 arg0, Obj *arg1) {
     s32 mat[6];
     Struct12 tmp;
     s32 e4;
@@ -25,13 +29,13 @@ void func_020b3708(s32 arg0, s32 arg1) {
     s32 *dst;
 
     dst = (s32 *) arg0;
-    if (arg1 == 0) {
+    if ((s32) arg1 == 0) {
         return;
     }
-    tmp    = *(Struct12 *) (arg1 + 0xBC);
-    e4     = *(s32 *) (arg1 + 0xE4);
-    e8     = *(s32 *) (arg1 + 0xE8);
-    e0     = *(s32 *) (arg1 + 0xE0);
+    tmp    = *(Struct12 *) ((s32) arg1 + 0xBC);
+    e4     = arg1->unk_e4;
+    e8     = arg1->unk_e8;
+    e0     = arg1->unk_e0;
     mat[0] = e0;
     mat[1] = e4;
     mat[2] = e8;

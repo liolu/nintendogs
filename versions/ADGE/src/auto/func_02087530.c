@@ -16,7 +16,7 @@ u32 func_02087530(s32 *param_1, u32 param_2, u32 param_3, s32 param_4) {
     u32 s;
 
     s     = func_02080c28();
-    bVar2 = ((*(volatile s32 *) &param_1[4]) & 2) != 0;
+    bVar2 = ((*(s32 *) &param_1[4]) & 2) != 0;
     if (bVar2 != 0) {
         *(vu32 *) &param_1[4];
         bVar2      = func_02087354(param_1);

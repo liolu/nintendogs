@@ -2,6 +2,19 @@
 /* func_ov003_0218bd70 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x11e];
+    u16 unk_11e;
+    u8 unk_120[0x36];
+    s16 unk_156;
+    u8 unk_158[0x1a0];
+    s32 unk_2f8;
+    u8 unk_2fc[0x8];
+    s32 unk_304;
+    u8 unk_308[0x6e0];
+    u16 *unk_9e8;
+} Obj;
+
 extern s8 data_0213aa2d[];
 extern u32 *data_0214da84;
 extern void func_0203e5ac(u8 *p, s32 a, s32 b);
@@ -17,10 +30,10 @@ u32 func_ov003_02189e10(u8 *param_1, u32 param_2, u32 param_3, u32 param_4, u16 
     u32 uVar4;
 
     uVar4 = 0;
-    if (*(u16 *)(param_1 + 0x11e) > 60) {
-        func_0203e5ac(param_1, 3, (s16)(data_0213aa2d[**(u16 **)(param_1 + 0x9e8) * 100] + 2));
+    if (((Obj *) param_1)->unk_11e > 60) {
+        func_0203e5ac(param_1, 3, (s16)(data_0213aa2d[*((Obj *) param_1)->unk_9e8 * 100] + 2));
         param_1[0x97] = 4;
-        sVar1 = *(s16 *)(param_1 + 0x156);
+        sVar1 = ((Obj *) param_1)->unk_156;
         if (sVar1 > 18) goto a4;
         if (sVar1 >= 18) goto be30;
         if (sVar1 > 4) goto done1;
@@ -66,18 +79,18 @@ u32 func_ov003_02189e10(u8 *param_1, u32 param_2, u32 param_3, u32 param_4, u16 
         uVar4 = 1;
         goto common;
     } else {
-        if (*(u16 *)(param_1 + 0x11e) > 20) {
+        if (((Obj *) param_1)->unk_11e > 20) {
             func_0203e5ac(param_1, 2, 4);
             param_1[0x97] = 4;
             uVar4 = 1;
         }
     }
 common:
-    if (data_0213aa2d[**(u16 **)(param_1 + 0x9e8) * 100] == 3) {
+    if (data_0213aa2d[*((Obj *) param_1)->unk_9e8 * 100] == 3) {
         switch (param_2) {
         case 5:
         case 7:
-            if (*(s32 *)(param_1 + 0x2f8) < 0) {
+            if (((Obj *) param_1)->unk_2f8 < 0) {
                 func_0203e5ac(param_1, 3, 6);
             } else {
                 func_0203e5ac(param_1, 3, 0);
@@ -85,7 +98,7 @@ common:
             break;
         case 6:
         case 8:
-            if (*(s32 *)(param_1 + 0x304) < 0) {
+            if (((Obj *) param_1)->unk_304 < 0) {
                 func_0203e5ac(param_1, 3, 7);
             } else {
                 func_0203e5ac(param_1, 3, 0);

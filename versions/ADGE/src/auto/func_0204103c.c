@@ -3,18 +3,18 @@
 #include "ctx.h"
 
 typedef struct Sub {
-    u8 pad0[0x18];
+    u8 unk_00[0x18];
     s16 f18;
     u16 f1a;
     u16 f1c;
-    u8 pad1[4];
+    u8 unk_1e[4];
     u16 f22;
     u16 f24;
 } Sub;
 
 typedef struct Obj {
-    u8 pad0[0xd2];
-    vu8 lock;
+    u8 unk_00[0xd2];
+    u8 lock;
     u8 pad1[0x488 - 0xd3];
     s32 counter;
     u8 pad2[0x9e8 - 0x48c];

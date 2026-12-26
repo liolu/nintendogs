@@ -2,19 +2,30 @@
 /* func_0202f0fc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+    u8 unk_ec[0x4];
+    s16 unk_f0;
+    u8 unk_f2[0x20];
+    s16 unk_112;
+    u8 unk_114[0x8d4];
+    u8 *unk_9e8;
+} Obj;
+
 extern u8 data_0215a04c[];
 extern u32 data_0214da84;
 
-static inline void SwapB(s32 v, vu8 *p)
+static inline void SwapB(s32 v, u8 *p)
 {
     u32 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
-static inline void SwapH(s16 v, vu8 *p)
+static inline void SwapH(s16 v, u8 *p)
 {
     u32 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 u32 func_0202eddc(u8 *param_1, u32 param_2)
@@ -25,7 +36,7 @@ u32 func_0202eddc(u8 *param_1, u32 param_2)
     s32 iVar4;
     u32 bit;
 
-    if (*(u16 *)(*(u8 **)&data_0215a04c) == 0x11 && *(u8 *)(*(u8 **)(param_1 + 0x9e8) + 0x72) == 4) {
+    if (*(u16 *)(*(u8 **)&data_0215a04c) == 0x11 && *(u8 *)(((Obj *) param_1)->unk_9e8 + 0x72) == 4) {
         return 0;
     }
     switch (param_2) {
@@ -41,8 +52,8 @@ u32 func_0202eddc(u8 *param_1, u32 param_2)
     default: goto Cdef;
     }
 C0:
-    *(s16 *)(param_1 + 0xea) = 0x224;
-    s1 = *(s16 *)(param_1 + 0xf0);
+    ((Obj *) param_1)->unk_ea = 0x224;
+    s1 = ((Obj *) param_1)->unk_f0;
     if (s1 < 4) {
         goto L78;
     }
@@ -55,7 +66,7 @@ L78:
         f = 1;
         goto Lb8;
     }
-    i3 = *(s16 *)(param_1 + 0xea);
+    i3 = ((Obj *) param_1)->unk_ea;
     if (i3 < 15) {
         goto L9c;
     }
@@ -78,7 +89,7 @@ Lb8:
         f = 0;
         goto L118;
     }
-    i3 = *(s16 *)(param_1 + 0xea);
+    i3 = ((Obj *) param_1)->unk_ea;
     if (i3 < 1144) {
         goto Le4;
     }
@@ -110,21 +121,21 @@ L118:
     }
     {
         s16 zz = 0;
-        SwapH(zz, (vu8 *)(param_1 + 0xa8));
-        *(s16 *)(param_1 + 0x112) = zz;
+        SwapH(zz, (u8 *)(param_1 + 0xa8));
+        ((Obj *) param_1)->unk_112 = zz;
     }
-    *(s16 *)(param_1 + 0xf0) = 11;
-    SwapB(4, (vu8 *)(param_1 + 0xa5));
+    ((Obj *) param_1)->unk_f0 = 11;
+    SwapB(4, (u8 *)(param_1 + 0xa5));
 ret1:
     return 1;
 C1:
-    *(s16 *)(param_1 + 0xea) = 0x22f;
+    ((Obj *) param_1)->unk_ea = 0x22f;
     return 1;
 C2:
-    *(s16 *)(param_1 + 0xea) = 0x233;
+    ((Obj *) param_1)->unk_ea = 0x233;
     return 1;
 C3:
-    *(s16 *)(param_1 + 0xea) = 0x236;
+    ((Obj *) param_1)->unk_ea = 0x236;
     return 1;
 C4:
     iVar4 = *(s32 *)(*(u8 **)&data_0214da84) * 0x10dcd + 1;
@@ -138,20 +149,20 @@ C4:
     }
     goto c4b;
 c4a:
-    *(s16 *)(param_1 + 0xea) = 0x23b;
+    ((Obj *) param_1)->unk_ea = 0x23b;
     return 1;
 c4b:
-    *(s16 *)(param_1 + 0xea) = 0x23c;
+    ((Obj *) param_1)->unk_ea = 0x23c;
     return 1;
 C5:
     return 0;
 C6:
     return 0;
 C7:
-    *(s16 *)(param_1 + 0xea) = 0x247;
+    ((Obj *) param_1)->unk_ea = 0x247;
     return 1;
 C8:
-    *(s16 *)(param_1 + 0xea) = 0x248;
+    ((Obj *) param_1)->unk_ea = 0x248;
     return 1;
 Cdef:
     return 0;

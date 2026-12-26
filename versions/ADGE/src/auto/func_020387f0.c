@@ -2,6 +2,16 @@
 /* func_02038b10 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x20];
+    u8 *unk_20;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2a8];
+    s32 unk_2a8;
+} Obj;
+
 extern u8 *data_0215a048;
 extern u8 data_02124e68[];
 extern u8 *data_0214da84;
@@ -28,8 +38,8 @@ void func_020387f0(u8 *param_1, u32 *param_2, u32 *param_3, u32 *param_4, s32 pa
     if ((1 & (s32) param_8) != 0) {
         u32 s1 = ((u32) ((((s64) (s32) (*(s32 *) (0x2a0 + param_1))) * (s32) (*(s32 *) (0x2a0 + param_1)) + 0x800) >> 12));
         s32 a  = *(s32 *) (0xc + data_0215a048) - 0x3000;
-        s32 s = s1 + ((u32) ((((s64) (s32) (*(s32 *) (param_1 + 0x2a8))) * (s32) (*(s32 *) (param_1 + 0x2a8)) + 0x800) >> 12));
-        if (s > (s32) ((u32) ((((s64) (s32) (a)) * (s32) (a) + 0x800) >> 12))) {
+        s32 s = s1 + ((u32) ((((s64) (s32) (((Obj *) param_1)->unk_2a8)) * (s32) (((Obj *) param_1)->unk_2a8) + 0x800) >> 12));
+        if (s > (s32) ((u32) ((((s64) (s32) a) * (s32) a + 0x800) >> 12))) {
             loc[0] = 0;
             loc[1] = 0;
             loc[2] = 0;
@@ -98,57 +108,56 @@ void func_020387f0(u8 *param_1, u32 *param_2, u32 *param_3, u32 *param_4, s32 pa
             {
                 s32 i = 0;
                 u8 *q;
-                if (*(s16 *) (*(u8 **) (data_0214da7c + 0x20) + 0x2a) > 0) {
+                if (*(s16 *) (((Unk1 *) data_0214da7c)->unk_20 + 0x2a) > 0) {
                     do {
                         q = func_0200c488(10, i);
                         func_02039294(loc, (s32 *) (param_1 + 0x2a0), (s32 *) (q + 8), t1, t2, iv6, param_7, 8);
                         i = (s16) (i + 1);
-                    } while (i < *(s16 *) (*(u8 **) (data_0214da7c + 0x20) + 0x2a));
+                    } while (i < *(s16 *) (((Unk1 *) data_0214da7c)->unk_20 + 0x2a));
                 }
             };
         } else if ((32 & param_8) != 0) {
             {
                 s32 i = 0;
                 u8 *q;
-                if (*(s16 *) (*(u8 **) (data_0214da7c + 0x20) + 0x2a) > 0) {
+                if (*(s16 *) (((Unk1 *) data_0214da7c)->unk_20 + 0x2a) > 0) {
                     do {
                         q = func_0200c488(10, i);
                         func_02039294(loc, (s32 *) (param_1 + 0x2a0), (s32 *) (q + 8), t1, t2, iv6, param_7, 3);
                         i = (s16) (i + 1);
-                    } while (i < *(s16 *) (*(u8 **) (data_0214da7c + 0x20) + 0x2a));
+                    } while (i < *(s16 *) (((Unk1 *) data_0214da7c)->unk_20 + 0x2a));
                 }
             };
         } else if ((64 & param_8) != 0) {
             {
                 s32 i = 0;
                 u8 *q;
-                if (*(s16 *) (*(u8 **) (data_0214da7c + 0x20) + 0x2a) > 0) {
+                if (*(s16 *) (((Unk1 *) data_0214da7c)->unk_20 + 0x2a) > 0) {
                     do {
                         q = func_0200c488(10, i);
                         func_02039294(loc, (s32 *) (param_1 + 0x2a0), (s32 *) (q + 8), t1, t2, iv6, param_7, 2);
                         i = (s16) (i + 1);
-                    } while (i < *(s16 *) (*(u8 **) (data_0214da7c + 0x20) + 0x2a));
+                    } while (i < *(s16 *) (((Unk1 *) data_0214da7c)->unk_20 + 0x2a));
                 }
             };
         }
     }
     if ((0x200 & param_8) != 0) {
         s16 k2;
-        s32 t0;
         u32 kx;
         s32 sv;
         s32 t2;
         s16 k1;
         s32 x  = *(s32 *) (*(u8 **) (0x9e8 + param_1) + 8);
-        u32 a  = *(s32 *) (0xc + data_0215a048) - ((s32) (u32) ((((s64) (s32) (x)) * (s32) (0x14cc) + 0x800) >> 12));
+        u32 a  = *(s32 *) (0xc + data_0215a048) - ((s32) (u32) ((((s64) (s32) x) * (s32) 0x14cc + 0x800) >> 12));
         int a2 = a;
         if ((s32) (((u32) ((((s64) (s32) (loc[0])) * (s32) (loc[0]) + 0x800) >> 12)) +
                    ((u32) ((((s64) (s32) (loc[2])) * (s32) (loc[2]) + 0x800) >> 12))) >
-            (s32) ((u32) ((((s64) (s32) (a)) * (s32) (a) + 0x800) >> 12))) {
+            (s32) ((u32) ((((s64) (s32) a) * (s32) a + 0x800) >> 12))) {
             sv     = func_02068480(loc[0], loc[2]);
             kx     = (sv >> 4) * 2;
             k1     = *(s16 *) (data_02124e68 + kx * 2);
-            loc[0] = ((s32) (u32) ((((s64) (s32) ((s32) a)) * (s32) (k1) + 0x800) >> 12));
+            loc[0] = ((s32) (u32) ((((s64) (s32) ((s32) a)) * (s32) k1 + 0x800) >> 12));
             k2     = *(s16 *) (data_02124e68 + (kx + 1) * 2);
             loc[2] = (s32) ((((s64) a2) * k2 + 0x800) >> 12);
         }

@@ -1,6 +1,13 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x24];
+    s32 unk_24;
+    s32 unk_28;
+    s32 unk_2c;
+} Obj;
+
+typedef struct {
     u8 unk_0x0[0x214];
     u8 *unk_0x214;
 } UnkMain;
@@ -42,7 +49,7 @@ void func_02067010(Mtx43 *m, s32 x, s32 y, s32 z);
 void func_0206ccdc(const Mtx43 *src, Mtx43 *dest);
 void func_01ff810c(const Mtx43 *a, const Mtx43 *b, Mtx43 *ab);
 
-void func_020aadf8(s32 arg0, u8 *arg1) {
+void func_020aadf8(s32 arg0, Obj *arg1) {
     s32 buf[12];
     Vec v0;
     Vec v1;
@@ -61,12 +68,12 @@ void func_020aadf8(s32 arg0, u8 *arg1) {
     w = (s32) (((s64) 0xb33 * m + 0x800) >> 12);
     v = func_02067cbc(&v1, &v0);
     func_02067010((Mtx43 *) buf, w, w, (s32) (((s64) v * m + 0x800) >> 12));
-    func_0206ccdc((const Mtx43 *) (sub + 0x20), (Mtx43 *) arg1);
-    func_01ff810c((const Mtx43 *) buf, (const Mtx43 *) arg1, (Mtx43 *) arg1);
+    func_0206ccdc((const Mtx43 *) (sub + 0x20), (Mtx43 *) (u8 *) arg1);
+    func_01ff810c((const Mtx43 *) buf, (const Mtx43 *) (u8 *) arg1, (Mtx43 *) (u8 *) arg1);
     x                      = v0.x;
     z                      = v0.z;
     y                      = v0.y;
-    *(s32 *) (arg1 + 0x24) = x;
-    *(s32 *) (arg1 + 0x28) = y;
-    *(s32 *) (arg1 + 0x2C) = z;
+    arg1->unk_24 = x;
+    arg1->unk_28 = y;
+    arg1->unk_2c = z;
 }

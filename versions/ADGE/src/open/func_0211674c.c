@@ -1,10 +1,15 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x7c];
+    s16 unk_7c;
+} Obj;
+
 s32 func_02042618();
 void func_02096c3c();
 void func_02096cf8();
 
-s32 func_0211674c(void *arg0) {
+s32 func_0211674c(Obj *arg0) {
     s32 var = 1;
     s32 mode;
 
@@ -14,7 +19,7 @@ s32 func_0211674c(void *arg0) {
         }
     }
     mode = 1;
-    switch (M2C_FIELD(arg0, s16 *, 0x7C)) {
+    switch (arg0->unk_7c) {
         case 0x30:
         case 0x32:
         case 0x33:

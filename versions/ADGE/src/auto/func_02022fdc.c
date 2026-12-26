@@ -2,6 +2,26 @@
 /* func_02022fec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x9e8];
+    u8 *unk_9e8;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x9e8];
+    u8 *unk_9e8;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u8 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Obj;
+
 extern u32 data_02138ed4[];
 extern u8 data_02134fa8[];
 
@@ -18,7 +38,7 @@ static inline s32 Chk(u8 *param_1, u8 *e) {
     if (h1 == 0) {
         return 0;
     }
-    h2 = *(u16 *) (e + 2);
+    h2 = ((Obj *) e)->unk_02;
     if (h2 == 0) {
         return 0;
     }
@@ -27,9 +47,9 @@ static inline s32 Chk(u8 *param_1, u8 *e) {
     } else {
         iv = data_02138ed4[h1];
     }
-    dd = data_02134fa8 + (*(u8 *) (iv + 2) - 1) * 5;
-    ix = *(u8 *) (*(u8 **) (param_1 + 0x9e8) + 0x13) - 1;
-    if (*(u16 *) (e + 2) < *(u8 *) ((u32) dd + ix)) {
+    dd = data_02134fa8 + (((Unk1 *) iv)->unk_02 - 1) * 5;
+    ix = *(u8 *) (((Unk2 *) param_1)->unk_9e8 + 0x13) - 1;
+    if (((Obj *) e)->unk_02 < *(u8 *) ((u32) dd + ix)) {
         return 1;
     }
     return 2;
@@ -39,7 +59,7 @@ static inline u8 *GetE(u8 *p, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(u8 **) (p + 0x9e8) + 144 + (s16) i * 60;
+    return ((Unk3 *) p)->unk_9e8 + 144 + (s16) i * 60;
 }
 
 u32 func_02022fdc(u8 *param_1) {

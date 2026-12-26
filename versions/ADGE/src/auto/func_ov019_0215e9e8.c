@@ -3,11 +3,11 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef volatile unsigned char vu8;
-static inline u8 SwapByte(u32 v, vu8 *p)
+typedef unsigned char u8;
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 extern u8 *func_ov019_0215ad78(u32 p);

@@ -8,12 +8,12 @@ typedef struct { fx32 x, y, z; } VecFx32;
 
 
 typedef struct {
-    u8 pad00[8];
+    u8 unk_00[8];
     fx32 mass;
 } Param;
 
 typedef struct {
-    u8 pad00[0x9e];
+    u8 unk_00[0x9e];
     u8 f9e;
     u8 pad9f[0xaf - 0x9f];
     s8 group;
@@ -42,35 +42,35 @@ typedef struct {
 } Dog;
 
 typedef struct {
-    u8 pad00[0x54];
+    u8 unk_00[0x54];
     Dog *dogs[3];
-    u8 pad60[4];
+    u8 unk_60[4];
     s32 f64;
 } Game;
 
 typedef struct {
-    u8 pad00[0x1a];
+    u8 unk_00[0x1a];
     s16 n6;
-    u8 pad1c[2];
+    u8 unk_1c[2];
     s16 n7;
-    u8 pad20[2];
+    u8 unk_20[2];
     s16 n8;
 } Counts;
 
 typedef struct {
-    u8 pad00[0x20];
+    u8 unk_00[0x20];
     Counts *counts;
 } Course;
 
 typedef struct {
-    u8 pad00[0xc];
+    u8 unk_00[0xc];
     fx32 ground;
 } Env;
 
 typedef struct {
-    u8 pad00[4];
+    u8 unk_00[4];
     u16 ang;
-    u16 pad06;
+    u16 unk_06;
     VecFx32 pos;
     fx32 f14;
     fx32 f18;
@@ -79,7 +79,7 @@ typedef struct {
 } Obj;
 
 typedef struct {
-    u8 pad00[8];
+    u8 unk_00[8];
     VecFx32 pos;
     fx32 radius;
 } Ball;

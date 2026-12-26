@@ -1,8 +1,20 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" */
 /* func_020b6b70 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u8 data_02134f10;
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u32 unk_04;
+    u32 unk_08;
+} Obj;
+
 extern u8 *data_0215a07c;
 extern void func_02006890(void);
 extern void func_020067c8(void);
@@ -26,10 +38,10 @@ extern void func_020d2c64(int a, int b, int c, int d, int e);
 extern u32 func_0208ff8c(u32 a);
 extern void func_020058f0(void);
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
@@ -60,11 +72,11 @@ void func_02120028(void)
     func_020075b8(pp);
     p5 = func_020038a8(pp, 16);
     *(u16 *)p5 = 0;
-    *(u16 *)(p5 + 2) = 0;
-    *(u32 *)(p5 + 4) = 0;
-    *(u32 *)(p5 + 8) = 0;
+    ((Obj *) p5)->unk_02 = 0;
+    ((Obj *) p5)->unk_04 = 0;
+    ((Obj *) p5)->unk_08 = 0;
     pslot = &data_0215a07c;
-    (void)SwapByte(data_02134f10, (vu8 *)(p5 + 12));
+    (void)SwapByte(data_02134f10, (u8 *)(p5 + 12));
     *pslot = p5;
     func_020042d8(p4);
     func_020d44f4();
@@ -73,7 +85,7 @@ void func_02120028(void)
         func_0208ff8c(0x43);
     } else {
         *(u16 *)data_0215a07c = 1;
-        *(u16 *)(data_0215a07c + 2) = 0;
+        ((Unk1 *) data_0215a07c)->unk_02 = 0;
         func_020d2c64(1, 0x838, 0, 0, 0);
     }
     func_020058f0();

@@ -2,7 +2,18 @@
 /* func_ov003_0215fb04 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-static inline void SwapByte(u32 v, vu8 *p) { *(u8 *)(p) = (u8)(v); }
+typedef struct {
+    u8 unk_00[0xc];
+    u32 unk_0c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x152];
+    u16 unk_152;
+    u16 unk_154;
+} Obj;
+
+static inline void SwapByte(u32 v, u8 *p) { *(u8 *) p = (u8) v; }
 
 extern u32 *data_0214da84;
 extern u32 data_02139dd0;
@@ -20,14 +31,14 @@ void func_ov003_0215dba4(u8 *p)
 {
     u32 v;
 
-    *(u16 *)(p + 0x152) = 41;
+    ((Obj *) p)->unk_152 = 41;
     v = *data_0214da84 * 0x10dcd + 1;
     *data_0214da84 = v;
-    *(u16 *)(p + 0x154) = 77 + (u16)(((u32)v << 16) >> 31);
-    SwapByte(4, (vu8 *)(p + 151));
+    ((Obj *) p)->unk_154 = 77 + (u16)(((u32)v << 16) >> 31);
+    SwapByte(4, (u8 *)(p + 151));
     func_02026c14(p);
     func_02025a74(p);
-    func_0202d6e0(p, *(u32 *)((u8 *)&data_02139dd0 + 0xc));
+    func_0202d6e0(p, ((Unk1 *) &data_02139dd0)->unk_0c);
     func_02081208(data_0215a02c != 0 ? *data_0215a02c : 0, 0x73, data_021384e0[(s8)p[136]]);
     func_02081208(data_0215a02c != 0 ? *data_0215a02c : 0, 0x72, data_021384e0[(s8)p[136]]);
     func_02081208(data_0215a02c != 0 ? *data_0215a02c : 0, 0x74, data_021384e0[(s8)p[136]]);

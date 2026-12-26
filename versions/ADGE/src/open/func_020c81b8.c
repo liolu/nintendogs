@@ -1,5 +1,11 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x5044];
+    u16 unk_5044;
+    s16 unk_5046;
+} Obj;
+
 extern void *data_02158acc;
 void *func_020038a8(s32, s32);                      /* extern */
 void func_0206cc3c(M2C_UNK, void *, s32);           /* extern */
@@ -11,7 +17,7 @@ void func_020c81b8(s32 arg0, s32 arg1) {
     s16 *p;
     s8 *arr;
     s16 i;
-    s8 *entry;
+    Obj *entry;
     s32 off;
     s32 n;
     volatile u32 fill;
@@ -25,12 +31,12 @@ void func_020c81b8(s32 arg0, s32 arg1) {
         off = 0;
         do {
             arr   = (s8 *) *(s32 *) (p + 2);
-            entry = arr + off;
+            entry = (Obj *) (arr + off);
             fill  = 0;
-            func_0206cc3c(fill, entry, 0x5000);
-            func_0208831c(entry + 0x5000);
-            *(u16 *) (entry + 0x5044) = 0xFFFF;
-            *(s16 *) (entry + 0x5046) = 0;
+            func_0206cc3c(fill, (s8 *) entry, 0x5000);
+            func_0208831c((s8 *) entry + 0x5000);
+            entry->unk_5044 = 0xFFFF;
+            entry->unk_5046 = 0;
             i                         = (s16) (i + 1);
             off += 0x5048;
         } while (i < *p);

@@ -6,7 +6,7 @@ typedef struct { s8 v[3][3]; } Tbl33;
 typedef struct { s32 v[8]; } Map8;
 
 typedef struct {
-    u8 pad0[0x22a2];
+    u8 unk_00[0x22a2];
     s8 f22a2;
     u8 pad1[0x2305 - 0x22a3];
     u8 f2305;
@@ -15,7 +15,7 @@ typedef struct {
 } Work;
 
 typedef struct {
-    u8 pad[0x36c4];
+    u8 unk_00[0x36c4];
     Work *work;
 } Mgr;
 

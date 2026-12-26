@@ -2,6 +2,20 @@
 /* func_ov003_0218ba7c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x1c];
+    u8 *unk_1c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8b];
+    s8 unk_8b;
+    u8 unk_8c[0x92];
+    u16 unk_11e;
+    u8 unk_120[0x8c8];
+    u8 *unk_9e8;
+} Obj;
+
 typedef struct { u32 w0; u32 w1; u32 w2; } T3;
 
 extern u8 *data_0215a064;
@@ -16,7 +30,7 @@ void func_ov003_02189b1c(u8 *p)
 {
     u8 *q;
 
-    switch (*(s8 *)(p + 0x8b)) {
+    switch (((Obj *) p)->unk_8b) {
     case 5:
         *(T3 *)(p + 0x3b4) = *(T3 *)(p + 0x278);
         p[152] = 9;
@@ -37,25 +51,25 @@ void func_ov003_02189b1c(u8 *p)
         goto done;
     }
 L2:
-    q = *(u8 **)(data_0215a064 + 0x1c);
+    q = ((Unk1 *) data_0215a064)->unk_1c;
     *(T3 *)(p + 0x3b4) = *(T3 *)(q + 0x30);
     func_0203e5ac(p, 2, 0x10);
     p[152] = 9;
     p[151] = 1;
     return;
 Ltail:
-    if (*(u16 *)(p + 0x11e) != 0) {
+    if (((Obj *) p)->unk_11e != 0) {
         u32 two = 2;
         p[151] = 2;
         *(T3 *)(p + 0x3b4) = *(T3 *)(p + 0x278);
         func_0203e5ac(p, two, 4);
-        func_0203e5ac(p, 3, ((data_0213aa2d[*(u16 *)(*(u8 **)(p + 0x9e8)) * 100] + 2) << 16) >> 16);
+        func_0203e5ac(p, 3, ((data_0213aa2d[*(u16 *)(((Obj *) p)->unk_9e8) * 100] + 2) << 16) >> 16);
         return;
     }
     {
         u32 zz = 0;
         p[151] = 0;
-        q = *(u8 **)(data_0215a064 + 0x1c);
+        q = ((Unk1 *) data_0215a064)->unk_1c;
         *(T3 *)(p + 0x3b4) = *(T3 *)(q + 0x30);
         func_0203e5ac(p, 2, zz);
     }

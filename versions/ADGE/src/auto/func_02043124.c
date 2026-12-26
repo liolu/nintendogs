@@ -2,12 +2,30 @@
 /* func_02043444 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+    u8 unk_ec[0x4];
+    s16 unk_f0;
+    u8 unk_f2[0x20];
+    u16 unk_112;
+    u8 unk_114[0x8d4];
+    u8 *unk_9e8;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+    u8 unk_ec[0x4];
+    s16 unk_f0;
+} Obj;
+
 extern u8 data_0215a04c[];
 extern u8 data_0214da84[];
 
-static inline void SwapByte(u32 v, vu8 *p)
+static inline void SwapByte(u32 v, u8 *p)
 {
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 void func_02043124(void)
@@ -40,7 +58,6 @@ void func_02043124(void)
     s32 zs3;
     s32 zs2;
     s32 zs1;
-    s32 c119;
 
     if (*(u16 *)*(u8 **)data_0215a04c != 0) {
         goto END;
@@ -71,7 +88,7 @@ P1c:
     if (obj == 0) {
         goto P1next;
     }
-    sv = *(s16 *)(obj + 0xf0);
+    sv = ((Obj *) obj)->unk_f0;
     if (sv < 4) {
         goto P1a;
     }
@@ -84,7 +101,7 @@ P1a:
         a = one;
         goto P1c8;
     }
-    x = *(s16 *)(obj + 0xea);
+    x = ((Obj *) obj)->unk_ea;
     if (x < 15) {
         goto P1b;
     }
@@ -107,7 +124,7 @@ P1c8:
         x2 = zs5;
         goto P1sel;
     }
-    x2 = *(s16 *)(obj + 0xea);
+    x2 = ((Obj *) obj)->unk_ea;
     if (x2 < 0x478) {
         goto P1f4;
     }
@@ -175,10 +192,10 @@ P2c:
     if (pobj == 0) {
         goto P2next;
     }
-    SwapByte(1, (vu8 *)(pobj + 0xaa));
-    SwapByte(1, (vu8 *)(pobj + 0xd2));
-    *(u16 *)(*(u8 **)(pobj + 0x9e8) + 0x24) = 0x2710;
-    psv = *(s16 *)(pobj + 0xf0);
+    SwapByte(1, (u8 *)(pobj + 0xaa));
+    SwapByte(1, (u8 *)(pobj + 0xd2));
+    *(u16 *)(((Unk1 *) pobj)->unk_9e8 + 0x24) = 0x2710;
+    psv = ((Unk1 *) pobj)->unk_f0;
     if (psv < 4) {
         goto P2a;
     }
@@ -191,7 +208,7 @@ P2a:
         pa = pone;
         goto P2c8;
     }
-    px = *(s16 *)(pobj + 0xea);
+    px = ((Unk1 *) pobj)->unk_ea;
     if (px < 15) {
         goto P2b;
     }
@@ -214,7 +231,7 @@ P2c8:
         psel = pz5;
         goto P2sel;
     }
-    psel = *(s16 *)(pobj + 0xea);
+    psel = ((Unk1 *) pobj)->unk_ea;
     if (psel < 0x478) {
         goto P2f4;
     }
@@ -244,10 +261,10 @@ P2sel:
     if (psel == 0) {
         goto P2next;
     }
-    SwapByte(1, (vu8 *)(pobj + 0xa8));
-    *(u16 *)(pobj + 0x112) = 0;
-    *(u16 *)(pobj + 0xf0) = 1;
-    SwapByte(0, (vu8 *)(pobj + 0xa5));
+    SwapByte(1, (u8 *)(pobj + 0xa8));
+    ((Unk1 *) pobj)->unk_112 = 0;
+    ((Unk1 *) pobj)->unk_f0 = 1;
+    SwapByte(0, (u8 *)(pobj + 0xa5));
 P2next:
     pi = (s8)(pi + 1);
     if (pi < 3) {

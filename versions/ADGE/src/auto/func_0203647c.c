@@ -2,9 +2,17 @@
 /* func_0203679c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-static inline u8 SwapByte(u32 v, vu8 *p) {
+typedef struct {
+    u8 unk_00[0x93];
+    s8 unk_93;
+    u8 unk_94;
+    s8 unk_95;
+    s8 unk_96;
+} Obj;
+
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
-    *(u8 *) (p) = (u8) (v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
@@ -29,89 +37,89 @@ void func_0203647c(u8 *p) {
     v2[0] = v1[0];
     v2[1] = v1[1];
     v2[2] = v1[2];
-    if (*(s8 *) (p + 0x93) >= 10) {
-        SwapByte(0, (vu8 *) (p + 0x96));
+    if (((Obj *) p)->unk_93 >= 10) {
+        SwapByte(0, (u8 *) (p + 0x96));
     } else {
         r = func_02009dec(a3, (s32 *) (p + 0x1a4), (s32 *) (p + 0x18c));
-        SwapByte(r, (vu8 *) (p + 0x96));
+        SwapByte(r, (u8 *) (p + 0x96));
     }
-    x = *(s8 *) (p + 0x96);
+    x = ((Obj *) p)->unk_96;
     switch (x) {
         case 0:
-            y = *(s8 *) (p + 0x95);
+            y = ((Obj *) p)->unk_95;
             switch (y) {
                 case 1:
-                    SwapByte(5, (vu8 *) (p + 0x95));
+                    SwapByte(5, (u8 *) (p + 0x95));
                     return;
                 case 2:
-                    SwapByte(6, (vu8 *) (p + 0x95));
+                    SwapByte(6, (u8 *) (p + 0x95));
                     return;
                 case 4:
                     r = func_02009d24(v2, (s32 *) (p + 0x1a4), (s32 *) (p + 0x18c));
                     if (r == 0) {
-                        r = SwapByte(0, (vu8 *) (p + 0x95));
+                        r = SwapByte(0, (u8 *) (p + 0x95));
                     }
                     return;
                 case 5:
                 case 6:
                     r = func_020681f8(v2, (s32 *) (p + 0x1a4));
                     if (r > 0) {
-                        r = SwapByte(4, (vu8 *) (p + 0x95));
+                        r = SwapByte(4, (u8 *) (p + 0x95));
                     }
                     return;
                 default:
                     goto fin;
             }
         case 1:
-            y = *(s8 *) (p + 0x95);
+            y = ((Obj *) p)->unk_95;
             switch (y) {
                 case 0:
-                    SwapByte(4, (vu8 *) (p + 0x95));
+                    SwapByte(4, (u8 *) (p + 0x95));
                     return;
                 case 2:
-                    SwapByte(6, (vu8 *) (p + 0x95));
+                    SwapByte(6, (u8 *) (p + 0x95));
                     return;
                 case 4:
                     r = func_020681f8(v2, (s32 *) (p + 0x18c));
                     if (r > 0) {
-                        r = SwapByte(1, (vu8 *) (p + 0x95));
+                        r = SwapByte(1, (u8 *) (p + 0x95));
                     }
                     return;
                 case 5:
-                    SwapByte(1, (vu8 *) (p + 0x95));
+                    SwapByte(1, (u8 *) (p + 0x95));
                     return;
                 case 6:
                     r = func_02009d24(v2, (s32 *) (p + 0x1a4), (s32 *) (p + 0x18c));
                     if (r == 0) {
-                        r = SwapByte(4, (vu8 *) (p + 0x95));
+                        r = SwapByte(4, (u8 *) (p + 0x95));
                     }
                     return;
                 default:
                     goto fin;
             }
         case 2:
-            y = *(s8 *) (p + 0x95);
+            y = ((Obj *) p)->unk_95;
             switch (y) {
                 case 0:
-                    SwapByte(4, (vu8 *) (p + 0x95));
+                    SwapByte(4, (u8 *) (p + 0x95));
                     return;
                 case 1:
-                    SwapByte(5, (vu8 *) (p + 0x95));
+                    SwapByte(5, (u8 *) (p + 0x95));
                     return;
                 case 4:
                     r = func_020681f8(v2, (s32 *) (p + 0x18c));
                     if (r < 0) {
-                        r = SwapByte(2, (vu8 *) (p + 0x95));
+                        r = SwapByte(2, (u8 *) (p + 0x95));
                     }
                     return;
                 case 5:
                     r = func_02009d24(v2, (s32 *) (p + 0x1a4), (s32 *) (p + 0x18c));
                     if (r == 0) {
-                        r = SwapByte(4, (vu8 *) (p + 0x95));
+                        r = SwapByte(4, (u8 *) (p + 0x95));
                     }
                     return;
                 case 6:
-                    SwapByte(2, (vu8 *) (p + 0x95));
+                    SwapByte(2, (u8 *) (p + 0x95));
                     return;
                 default:
                     goto fin;
@@ -120,5 +128,4 @@ void func_0203647c(u8 *p) {
             return;
     }
 fin:
-    return;
 }

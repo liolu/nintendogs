@@ -1,11 +1,32 @@
 /* compiler: 1.2/base */
 /* func_020365c8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x8e];
+    s8 unk_8e;
+    u8 unk_8f[0x959];
+    u8 *unk_9e8;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x94];
+    s16 unk_94;
+    u8 unk_96[0x2];
+    s16 unk_98;
+    u8 unk_9a[0xc];
+    s16 unk_a6;
+} Obj;
 
 extern u8 *data_0214da84;
-extern s8 data_0213f5ec[];
 
-s16 func_020362a8(u8 *p1, u8 *p2) {
+s16 func_020362a8(Unk2 *p1, Obj *p2) {
     s16 idx;
     s16 sv;
     s32 sum;
@@ -16,16 +37,16 @@ s16 func_020362a8(u8 *p1, u8 *p2) {
     s32 v;
     s16 row;
 
-    idx = *(s16 *) (p2 + 0x98);
-    sv  = *(s16 *) (p2 + 0xa6);
+    idx = p2->unk_98;
+    sv  = p2->unk_a6;
     sum = 0;
     if (idx < 0 || idx >= 3) {
         e = 0;
     } else {
         e = *(u8 **) (data_0214da84 + idx * 4 + 0x54);
     }
-    if (e != 0 && e != p1 && *(s16 *) (e + 0xea) == 0x3d5) {
-        switch (*(s8 *) (p1 + 0x8e)) {
+    if (e != 0 && e != (u8 *) p1 && ((Unk1 *) e)->unk_ea == 0x3d5) {
+        switch (p1->unk_8e) {
             case 0:
                 sv = 2;
                 break;
@@ -50,19 +71,19 @@ s16 func_020362a8(u8 *p1, u8 *p2) {
     if (sv == 2) {
         return 2;
     }
-    t   = *(s8 *) (p1 + 0x8e);
-    row = *(s16 *) (p2 + 0x94);
+    t   = p1->unk_8e;
+    row = p2->unk_94;
     tab = data_0213f5ec + row * 12;
     v   = tab[t];
     if (v != 0) {
-        sum = v * 41 * *(s16 *) (*(u8 **) (p1 + 0x9e8) + ((t << 16) >> 15) + 0x50) + sum;
+        sum = v * 41 * *(s16 *) (p1->unk_9e8 + ((t << 16) >> 15) + 0x50) + sum;
     }
-    tab = data_0213f5ec + *(volatile s16 *) (p2 + 0x94) * 12;
+    tab = data_0213f5ec + *(s16 *) ((u8 *) p2 + 0x94) * 12;
     i   = 5;
     do {
         v = tab[i];
         if (v != 0) {
-            sum = v * 41 * *(s16 *) (*(u8 **) (p1 + 0x9e8) + ((((s16) (i - 5) + 5) << 16) >> 15) + 0x50) + sum;
+            sum = v * 41 * *(s16 *) (p1->unk_9e8 + ((((s16) (i - 5) + 5) << 16) >> 15) + 0x50) + sum;
         }
         i = (s16) (i + 1);
     } while (i < 12);

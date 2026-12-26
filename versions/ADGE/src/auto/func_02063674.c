@@ -27,7 +27,7 @@ B34:
         return n;
     }
     do {
-        *pp = (u8) (*(vu8 *) pp >> 1);
+        *pp = (u8) (*(u8 *) pp >> 1);
         n   = n + 1;
     } while ((*pp & 1) != 0);
     return n;

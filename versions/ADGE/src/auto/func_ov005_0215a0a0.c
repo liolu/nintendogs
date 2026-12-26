@@ -1,6 +1,35 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x4];
+    s16 unk_96;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x8b];
+    s8 unk_8b;
+    u8 unk_8c[0x70];
+    u16 unk_fc;
+    u8 unk_fe[0x1c];
+    u16 unk_11a;
+    u16 unk_11c;
+    u16 unk_11e;
+    u8 unk_120[0x32];
+    s16 unk_152;
+    u8 unk_154[0x320];
+    s32 unk_474;
+    s32 unk_478;
+    s32 unk_47c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Obj;
+
 typedef struct V {
     s32 x;
     s32 y;
@@ -38,7 +67,7 @@ extern A *data_0215a064;
 extern u8 *data_021555f8;
 
 static inline u8 *getobj(s32 i) {
-    if (i < 0 || *(s16 *) (data_021555f8 + 0x20) <= i) {
+    if (i < 0 || ((Obj *) data_021555f8)->unk_20 <= i) {
         return 0;
     }
     return *(u8 **) (data_021555f8 + i * 4 + 4);
@@ -57,7 +86,7 @@ void func_ov005_0215a0a0(u8 *arg0) {
 
     func_02114658(data_0214da80, arg0 + 0x420, arg0 + 0x360);
     *(V *) (arg0 + 0x3b4) = *(V *) (data_0215a064->f1c + 0x30);
-    if (*(s16 *) (arg0 + 0x152) == 0x15C && func_0203535c(arg0) != 0) {
+    if (((Unk1 *) arg0)->unk_152 == 0x15C && func_0203535c(arg0) != 0) {
         func_0203e5ac(arg0, 0, 0x15D);
     }
     a = func_02028120(arg0);
@@ -65,28 +94,28 @@ void func_ov005_0215a0a0(u8 *arg0) {
     x = (s32) ((((s64) b * a) + 0x800) >> 12);
     y = (s32) ((((s64) x * 0x802) + 0x800) >> 12);
     if (func_02114564(data_0214da80, arg0 + 0x360, y) != 0) {
-        *(s32 *) (arg0 + 0x474) = 0;
-        *(s32 *) (arg0 + 0x478) = *(s32 *) (arg0 + 0x478) + 1;
+        ((Unk1 *) arg0)->unk_474 = 0;
+        ((Unk1 *) arg0)->unk_478 = ((Unk1 *) arg0)->unk_478 + 1;
         v0                      = data_0215a064->f94;
         if (v0 <= 0) {
             v0 = -v0;
         }
-        *(s32 *) (arg0 + 0x47C) = *(s32 *) (arg0 + 0x47C) + v0;
+        ((Unk1 *) arg0)->unk_47c = ((Unk1 *) arg0)->unk_47c + v0;
         v1                      = data_0215a064->f98;
         if (v1 <= 0) {
             v1 = -v1;
         }
-        *(s32 *) (arg0 + 0x47C) = *(s32 *) (arg0 + 0x47C) + v1;
+        ((Unk1 *) arg0)->unk_47c = ((Unk1 *) arg0)->unk_47c + v1;
     } else {
-        *(s32 *) (arg0 + 0x474) = *(s32 *) (arg0 + 0x474) + 1;
+        ((Unk1 *) arg0)->unk_474 = ((Unk1 *) arg0)->unk_474 + 1;
     }
     func_02027ed0(arg0, 5, 10);
     if ((data_0215a064->f84 & 1) == 0) {
-        *(u16 *) (arg0 + 0x11A) = *(u16 *) (arg0 + 0x11A) + 1;
+        ((Unk1 *) arg0)->unk_11a = ((Unk1 *) arg0)->unk_11a + 1;
     } else {
-        *(u16 *) (arg0 + 0x11A) = 0;
+        ((Unk1 *) arg0)->unk_11a = 0;
     }
-    *(u16 *) (arg0 + 0x11C) = 0;
+    ((Unk1 *) arg0)->unk_11c = 0;
     v1                      = data_0215a064->f98;
     v0                      = data_0215a064->f94;
     if (v1 <= 0) {
@@ -96,28 +125,28 @@ void func_ov005_0215a0a0(u8 *arg0) {
         v0 = -v0;
     }
     if (v0 + v1 > 2) {
-        *(u16 *) (arg0 + 0x11E) = 12;
-    } else if (*(u16 *) (arg0 + 0x11E) != 0) {
-        *(u16 *) (arg0 + 0x11E) = *(u16 *) (arg0 + 0x11E) - 1;
+        ((Unk1 *) arg0)->unk_11e = 12;
+    } else if (((Unk1 *) arg0)->unk_11e != 0) {
+        ((Unk1 *) arg0)->unk_11e = ((Unk1 *) arg0)->unk_11e - 1;
     }
-    if (*(s32 *) (arg0 + 0x474) > 5) {
+    if (((Unk1 *) arg0)->unk_474 > 5) {
         func_0203e5e8(arg0, 0x43D);
         return;
     }
-    if (*(u16 *) (arg0 + 0xFC) > 0x3C) {
+    if (((Unk1 *) arg0)->unk_fc > 0x3C) {
         func_0203e5e8(arg0, 0x44D);
         return;
     }
     idx = data_0215a064->f7a;
     e   = getobj(idx);
-    if (e != 0 && *(s16 *) (e + 0x96) == 9 && *(s16 *) (e + 0x90) == 3) {
+    if (e != 0 && ((Unk2 *) e)->unk_96 == 9 && ((Unk2 *) e)->unk_90 == 3) {
         ok = 1;
     } else {
         ok = 0;
     }
     if (ok == 0) {
         e = getobj(idx);
-        if (e != 0 && *(s16 *) (e + 0x96) == 10) {
+        if (e != 0 && ((Unk2 *) e)->unk_96 == 10) {
             ok = 1;
         } else {
             ok = 0;
@@ -126,7 +155,7 @@ void func_ov005_0215a0a0(u8 *arg0) {
             return;
         }
     }
-    if (*(s8 *) (arg0 + 0x8B) != 2) {
+    if (((Unk1 *) arg0)->unk_8b != 2) {
         return;
     }
     if (func_02027f68(arg0, 5) > func_02041be4(arg0)) {

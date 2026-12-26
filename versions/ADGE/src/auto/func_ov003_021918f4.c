@@ -1,6 +1,22 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xfa];
+    s16 unk_fa;
+    u8 unk_fc[0x38c];
+    s32 unk_488;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x2];
+    s16 unk_94;
+    u8 unk_96[0x62];
+    s32 unk_f8;
+} Obj;
+
 typedef struct V3 {
     s32 x, y, z;
 } V3;
@@ -20,11 +36,11 @@ void func_ov003_02198408(void *);
 extern u16 *data_0215a04c;
 
 static inline s32 chk(u8 *p) {
-    s16 k = *(s16 *) (p + 0x90);
+    s16 k = ((Obj *) p)->unk_90;
     if (k == 0 || k == 2) {
         return 1;
     }
-    if (*(s16 *) (p + 0x94) == 0x35 && func_020abb3c(p) == 0) {
+    if (((Obj *) p)->unk_94 == 0x35 && func_020abb3c(p) == 0) {
         return 1;
     }
     return 0;
@@ -47,7 +63,7 @@ void func_ov003_021918f4(u8 *arg0) {
         func_02037130(arg0, 0x392);
         r4                     = func_02036874(arg0, arg0 + 0x26C);
         *(V3 *) (arg0 + 0x3B4) = *(V3 *) (arg0 + 0x26C);
-        r5                     = *(s32 *) (p + 0xF8);
+        r5                     = ((Obj *) p)->unk_f8;
     }
     if (func_02028714(arg0, 0, 1) != 0) {
         return;
@@ -55,10 +71,10 @@ void func_ov003_021918f4(u8 *arg0) {
     if (func_0203560c(arg0, p) != 0) {
         return;
     }
-    *(s32 *) (arg0 + 0x488) += 1;
+    ((Unk1 *) arg0)->unk_488 += 1;
     if (*data_0215a04c == 0x8003) {
         r0 = 0;
-    } else if (*(s16 *) (arg0 + 0xFA) == 0x23) {
+    } else if (((Unk1 *) arg0)->unk_fa == 0x23) {
         r0 = 0;
     } else if (p == NULL || chk(p)) {
         func_0203e5e8(arg0, 0x5D);

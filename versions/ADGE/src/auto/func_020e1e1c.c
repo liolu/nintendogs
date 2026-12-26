@@ -2,12 +2,17 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xa8];
+    s32 unk_a8;
+} Obj;
+
 void func_020e3e2c(M2C_UNK);
 
 extern void *data_02159e70;
 
 void func_020e1e1c(void) {
-    if (M2C_FIELD(data_02159e70, s32 *, 0xA8) != 6) {
+    if (((Obj *) data_02159e70)->unk_a8 != 6) {
         return;
     }
     func_020e3e2c(1);

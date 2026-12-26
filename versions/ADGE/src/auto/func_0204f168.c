@@ -2,6 +2,18 @@
 /* func_0204f488 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x3fb];
+    s32 unk_484;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Obj;
+
 extern u32 data_0214da84;
 
 extern s32 func_02027700(u8 *p, u8 *q);
@@ -15,7 +27,7 @@ extern void func_02035fcc(u8 *p, s32 a);
 extern void func_0202706c(u8 *p, s32 a);
 extern s32 func_02027884(u8 *p, s32 a);
 
-static inline u8 SwapB(u32 v, vu8 *p)
+static inline u8 SwapB(u32 v, u8 *p)
 {
     u8 old;
     *(u8 *)(p) = (u8)(v);
@@ -37,10 +49,9 @@ s32 func_0204f168(u8 *param_1, u8 *param_2)
     s32 r4;
     u32 fl;
     u32 n;
-    u32 t;
     s32 t136;
 
-    sel = *(s16 *)(param_2 + 0xea);
+    sel = ((Obj *) param_2)->unk_ea;
     if (sel == 0x2fe) goto R0a;
     if (sel == 0x2ff) {
         goto L2ff;
@@ -55,7 +66,7 @@ s32 func_0204f168(u8 *param_1, u8 *param_2)
         return 0;
     }
     v = func_020276f8(param_2);
-    SwapB((u32)v, (vu8 *)(param_1 + 0x8a));
+    SwapB((u32)v, (u8 *)(param_1 + 0x8a));
     func_0203e5e8(param_1, 0x302);
     return 1;
 
@@ -131,7 +142,7 @@ L2ff:
         if (r4 == 0) {
             return 0;
         }
-        *(s32 *)(param_1 + 0x484) = func_02027884(param_1, r4);
+        ((Unk1 *) param_1)->unk_484 = func_02027884(param_1, r4);
         func_0203e5e8(param_1, 0x295);
         return 1;
     case 5:
@@ -160,32 +171,32 @@ L430:
     n = Tick();
     switch ((u16)((((u32)(u16)n) * 6u) >> 16)) {
     case 0:
-        t136 = *(s8 *)(param_1 + 136);
+        t136 = ((Unk1 *) param_1)->unk_88;
         func_02035fcc(param_2, (s16)t136);
         func_0202706c(param_2, 7);
         return 1;
     case 1:
-        t136 = *(s8 *)(param_1 + 136);
+        t136 = ((Unk1 *) param_1)->unk_88;
         func_02035fcc(param_2, (s16)t136);
         func_0202706c(param_2, 9);
         return 1;
     case 2:
-        t136 = *(s8 *)(param_1 + 136);
+        t136 = ((Unk1 *) param_1)->unk_88;
         func_02035fcc(param_2, (s16)t136);
         func_0202706c(param_2, 11);
         return 1;
     case 3:
-        t136 = *(s8 *)(param_1 + 136);
+        t136 = ((Unk1 *) param_1)->unk_88;
         func_02035fcc(param_2, (s16)t136);
         func_0202706c(param_2, 13);
         return 1;
     case 4:
-        t136 = *(s8 *)(param_1 + 136);
+        t136 = ((Unk1 *) param_1)->unk_88;
         func_02035fcc(param_2, (s16)t136);
         func_0202706c(param_2, 15);
         return 1;
     case 5:
-        t136 = *(s8 *)(param_1 + 136);
+        t136 = ((Unk1 *) param_1)->unk_88;
         func_02035fcc(param_2, (s16)t136);
         func_0202706c(param_2, 17);
         return 1;

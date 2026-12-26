@@ -21,7 +21,7 @@ void func_0207d1a0(UnkFndList *list, void *obj) {
     if (list->unk_00 == 0) {
         func_0207d208(list, obj);
     } else {
-        UnkFndLink *link = ((UnkFndLink *) ((u32) (obj) + (list)->unk_0a));
+        UnkFndLink *link = ((UnkFndLink *) ((u32) obj + (list)->unk_0a));
 
         link->unk_00                                                     = list->unk_04;
         link->unk_04                                                     = 0;

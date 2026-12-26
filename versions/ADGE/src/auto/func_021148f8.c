@@ -3,6 +3,22 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+    s32 unk_10;
+} Obj;
+
+typedef struct {
     u32 w[3];
 } T3;
 
@@ -26,13 +42,13 @@ s32 func_021148f8(s32 param_1, s32 *param_2, s32 *param_3) {
     T3 t;
 
     b2  = *(u8 **) data_0215a048;
-    lrv = *(s32 *) (b2 + 12);
+    lrv = ((Obj *) b2)->unk_0c;
     iv2 = *(s16 *) (*(u8 **) data_0215a064 + 122);
     if (iv2 < 0) {
         goto zero;
     }
     tb = *(u8 **) data_021555f8;
-    if (*(s16 *) (tb + 32) > iv2) {
+    if (((Unk1 *) tb)->unk_20 > iv2) {
         goto valid;
     }
 zero:
@@ -41,9 +57,9 @@ zero:
 valid:
     iv2 = *(s32 *) (tb + iv2 * 4 + 4);
 join:
-    if (iv2 != 0 && *(s16 *) (iv2 + 144) != 3) {
+    if (iv2 != 0 && ((Unk2 *) iv2)->unk_90 != 3) {
         t   = *(T3 *) (iv2 + 188);
-        iv1 = (lrv + *(s32 *) (b2 + 16)) - t.w[2];
+        iv1 = (lrv + ((Obj *) b2)->unk_10) - t.w[2];
         if (iv1 < 0) {
             iv1 = 0;
         }

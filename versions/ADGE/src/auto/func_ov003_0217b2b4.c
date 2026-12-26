@@ -1,6 +1,11 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x1c];
+    u8 *unk_1c;
+} Obj;
+
 struct Blk3 {
     u32 a;
     u32 b;
@@ -19,7 +24,7 @@ void func_ov003_0217b2b4(void *arg0) {
     u8 *p;
     s32 r4;
 
-    p                                      = *(u8 **) (data_0215a064 + 0x1C);
+    p                                      = ((Obj *) data_0215a064)->unk_1c;
     *(struct Blk3 *) ((u8 *) arg0 + 0x3B4) = *(struct Blk3 *) (p + 0x30);
     if (func_0200f8d0(arg0) != 0) {
         return;

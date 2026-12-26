@@ -1,10 +1,15 @@
 #include "m2c.h"
-extern u8 data_021319fc[4][3];
-extern u8 data_021319e4[];
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+    u8 unk_04[0x8];
+    s16 unk_0c;
+} Obj;
 void func_020eb9fc(M2C_UNK, u8, M2C_UNK);
 u8 *func_020cd92c(s16, u8);
 
-void func_0210d6e8(u8 *arg0) {
+void func_0210d6e8(Obj *arg0) {
     s32 i;
     s32 j;
     s32 v;
@@ -17,13 +22,13 @@ void func_0210d6e8(u8 *arg0) {
             func_020eb9fc(2, row[j], 0);
         }
     }
-    if ((u32) (*(s32 *) (arg0 + 0x0) - 6) > 2) {
+    if ((u32) (arg0->unk_00 - 6) > 2) {
         return;
     }
     idx = data_021319e4;
     row = &data_021319fc[0][0];
     for (i = 0; i < 4; i++, idx++, row += 3) {
-        v = *(s16 *) (func_020cd92c(*(s16 *) (arg0 + 0xC), *idx) + 0x14);
+        v = *(s16 *) (func_020cd92c(arg0->unk_0c, *idx) + 0x14);
         if (v >= 1 && v <= 3) {
             v -= 1;
             func_020eb9fc(2, row[(u32) v], 1);

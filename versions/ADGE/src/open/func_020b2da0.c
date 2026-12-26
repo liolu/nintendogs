@@ -1,5 +1,19 @@
 #include "engine.h"
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    u8 unk_08[0x4];
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+    s32 unk_24;
+} Obj;
 
 typedef struct {
     s32 unk0;
@@ -8,22 +22,21 @@ typedef struct {
 } Buf;
 
 extern s32 *data_0215a048;
-extern s32 data_0213ec44;
 void func_020b780c(void *, void *, s32, s32, s32);
 
-void func_020b2da0(s32 arg0, s32 arg1) {
+void func_020b2da0(Obj *arg0, s32 arg1) {
     Buf buf;
 
     buf.unk0 = 0;
     buf.unk4 = 0;
     buf.unk8 = 0;
-    func_020b780c((void *) arg0, &buf, data_0215a048[3], 0, arg1);
-    *(s32 *) (arg0 + 4)    = 0x1E000;
-    *(s32 *) (arg0 + 0xC)  = 0;
-    *(s32 *) (arg0 + 0x10) = 0;
-    *(s32 *) (arg0 + 0x14) = 0;
-    *(s32 *) (arg0 + 0x18) = 0;
-    *(s32 *) (arg0 + 0x1C) = 0x1000;
-    *(s32 *) (arg0 + 0x20) = 0;
-    *(s32 *) (arg0 + 0x24) = data_0213ec44;
+    func_020b780c((void *) (s32) arg0, &buf, data_0215a048[3], 0, arg1);
+    arg0->unk_04    = 0x1E000;
+    arg0->unk_0c  = 0;
+    arg0->unk_10 = 0;
+    arg0->unk_14 = 0;
+    arg0->unk_18 = 0;
+    arg0->unk_1c = 0x1000;
+    arg0->unk_20 = 0;
+    arg0->unk_24 = data_0213ec44;
 }

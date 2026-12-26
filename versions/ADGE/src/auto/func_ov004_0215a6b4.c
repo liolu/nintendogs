@@ -2,27 +2,44 @@
 /* func_ov004_0215c614 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x295];
+    s8 unk_295;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x2295];
+    s8 unk_2295;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x33ac];
+    s32 unk_33ac;
+    u8 unk_33b0[0x314];
+    u8 *unk_36c4;
+} Obj;
+
 extern u8 *data_ov004_0216e3c0;
 extern void func_02105824(void);
 
 void func_ov004_0215a6b4(void)
 {
     s32 i3;
-    u8 *q;
-    u8 *a;
+    Unk1 *q;
+    Unk2 *a;
 
-    q = *(u8 **)(data_ov004_0216e3c0 + 0x36c4);
-    i3 = *(s8 *)(q + 0x2295);
+    q = (Unk1 *) (((Obj *) data_ov004_0216e3c0)->unk_36c4);
+    i3 = q->unk_2295;
     if (i3 >= 0) {
-        a = q + i3 + 0x2000;
-        *(a + 0x285) = 0;
-        q = *(u8 **)(data_ov004_0216e3c0 + 0x36c4);
-        a = q + 0x2000;
-        *(s8 *)(a + 0x295) = -1;
-        *(s32 *)(data_ov004_0216e3c0 + 0x33ac) = -1;
+        a = (Unk2 *) ((u8 *) q + i3 + 0x2000);
+        *((u8 *) a + 0x285) = 0;
+        q = (Unk1 *) (((Obj *) data_ov004_0216e3c0)->unk_36c4);
+        a = (Unk2 *) ((u8 *) q + 0x2000);
+        a->unk_295 = -1;
+        ((Obj *) data_ov004_0216e3c0)->unk_33ac = -1;
     }
-    q = *(u8 **)(data_ov004_0216e3c0 + 0x36c4);
-    a = q + 0x2000;
-    *(a + 0x315) = 0;
+    q = (Unk1 *) (((Obj *) data_ov004_0216e3c0)->unk_36c4);
+    a = (Unk2 *) ((u8 *) q + 0x2000);
+    *((u8 *) a + 0x315) = 0;
     func_02105824();
 }

@@ -1,6 +1,7 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte all" -pragma "unsigned_char on" */
 /* func_0205f19c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 /* MSL printf.c __pformatter */
 
@@ -56,7 +57,6 @@ extern char *func_0206033c(long double num, char *buff, print_format format);   
 extern int func_0205ea7c(char *s, const wchar_t *pwcs, size_t n);                   /* wcstombs */
 extern void *func_0205ec24(const void *s, int c, size_t n);                         /* memchr */
 extern const wchar_t data_0213c9c0[];
-extern const char data_0213c9c4[];
 
 int func_0205ee34(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg, const char *format_str, va_list arg) {
     int num_chars, chars_written, field_width;

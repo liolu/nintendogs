@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_02020904 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef s32 fx32;
 typedef struct {
@@ -19,14 +20,14 @@ typedef struct {
 } Item;
 
 typedef struct {
-    u8 pad00[0x13];
+    u8 unk_00[0x13];
     u8 level;               /* 0x13 */
     u8 pad14[0x90 - 0x14];
     Item items[20];         /* 0x90 */
 } Inv;
 
 typedef struct {
-    u8 pad000[0x88];
+    u8 unk_00[0x88];
     s8 b88;                 /* 0x088 */
     u8 pad089[0x8b - 0x89];
     s8 b8b;                 /* 0x08b */
@@ -56,12 +57,12 @@ typedef struct {
 } Pet;
 
 typedef struct {
-    u8 pad00[4];
+    u8 unk_00[4];
     VecFx32 ofs;            /* 0x04 */
 } Res;
 
 typedef struct {
-    u8 pad00[0x18];
+    u8 unk_00[0x18];
     Res **res;              /* 0x18 */
     u32 flags;              /* 0x1c */
     VecFx32 pos;            /* 0x20 */
@@ -70,11 +71,11 @@ typedef struct {
 } Obj;
 
 typedef struct {
-    u8 pad00[5];
+    u8 unk_00[5];
     s8 cur;                 /* 0x05 */
-    u8 pad06;
+    u8 unk_06;
     s8 cur2;                /* 0x07 */
-    u8 pad08[2];
+    u8 unk_08[2];
     s8 b0a;                 /* 0x0a */
     s8 b0b;                 /* 0x0b */
     s8 mode2;               /* 0x0c */
@@ -96,17 +97,17 @@ typedef struct {
 } Game;
 
 typedef struct {
-    u8 pad00[2];
+    u8 unk_00[2];
     u8 kind;                /* 0x02 */
 } ItemInfo;
 
 typedef struct {
-    u8 pad00[0x4c];
+    u8 unk_00[0x4c];
     MtxFx33 rot;            /* 0x4c */
 } Cam;
 
 typedef struct {
-    u8 pad00[0x84];
+    u8 unk_00[0x84];
     u16 flags;              /* 0x84 */
     s16 tx;                 /* 0x86 */
     s16 ty;                 /* 0x88 */
@@ -117,7 +118,6 @@ extern u8 *data_02138ed4[];
 extern const u8 data_02134fa8[][5];
 extern Cam data_02150e58;
 extern Pad *data_0215a064;
-extern const u8 data_02139a40[3];
 
 extern s32 func_020a5d54(void);
 extern void func_0209582c(s32 a, u32 b);

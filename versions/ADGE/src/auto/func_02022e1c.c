@@ -5,18 +5,18 @@
 typedef struct Slot {
     u16 id;         /* 0x00 */
     u16 count;      /* 0x02 */
-    u8 pad[56];
+    u8 unk_04[56];
 } Slot;
 
 typedef struct DogData {
-    u8 pad00[0x13];
+    u8 unk_00[0x13];
     u8 level;       /* 0x13 */
     u8 pad14[0x90 - 0x14];
     Slot slots[20]; /* 0x90 */
 } DogData;
 
 typedef struct Dog {
-    u8 pad00[0x88];
+    u8 unk_00[0x88];
     s8 s88;         /* 0x88 */
     u8 pad89[0xf2 - 0x89];
     u16 f2;         /* 0xf2 */

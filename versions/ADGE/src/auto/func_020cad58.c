@@ -16,7 +16,7 @@ typedef struct {
 } TextRect;
 
 typedef struct {
-    u8 pad[0x17];
+    u8 unk_00[0x17];
     u8 lineFeed;
 } Font;
 

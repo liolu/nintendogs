@@ -1,10 +1,11 @@
 /* compiler: 1.2/base */
 /* func_020995d4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     u16 *buf;           /* 0x00 */
-    u8 pad[0xc];
+    u8 unk_04[0xc];
     u32 size;           /* 0x10 */
 } Plane;
 
@@ -53,15 +54,6 @@ typedef struct {
     s32 wac;
 } Scene;
 
-extern u32 data_02143cd4;
-extern u32 data_02143cd8;
-extern char data_02143d84[];
-extern char data_02143da0[];
-extern char data_02143da8[];
-extern char data_02143dc0[];
-extern char data_02143dc8[];
-extern char *data_02143cf0[];
-extern u8 data_02130f98[];
 extern Scene *data_02159e64;
 
 extern void *func_020038a8(void *heap, u32 size);

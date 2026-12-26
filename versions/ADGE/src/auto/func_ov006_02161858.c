@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_ov006_021637b8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef s32 fx32;
 typedef struct {
@@ -16,7 +17,7 @@ typedef struct {
 } MtxFx43;
 
 typedef struct {
-    u8 pad0[0x24];
+    u8 unk_00[0x24];
     VecFx32 scale;
     VecFx32 trans;
     MtxFx43 rot;
@@ -37,7 +38,7 @@ typedef struct {
 } Obj;
 
 typedef struct {
-    u8 pad0[0x1c];
+    u8 unk_00[0x1c];
     s32 state;
     void *prm;
     u32 unk24;
@@ -48,14 +49,11 @@ typedef struct {
 typedef struct {
     u32 unk0;
     u16 ang;
-    u16 pad6;
+    u16 unk_06;
     VecFx32 pos;
     VecFx32 scale;
 } Prm;
 
-extern const char *data_ov006_02163f20;
-extern const char data_ov006_02163f24[];
-extern const char data_ov006_02163f3c[];
 extern u8 *data_ov006_02164260;
 extern s16 data_02124e68[];
 

@@ -1,11 +1,18 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x154];
+    s16 unk_154;
+    u8 unk_156[0x30e];
+    s32 unk_464;
+} Obj;
+
 extern char data_0214da84[];
 
 s32 func_02035264(void *, s32);
 void func_0203e5ac(void *, s32, s32);
 
-void func_02010464(void *arg0, s32 arg1) {
+void func_02010464(Obj *arg0, s32 arg1) {
     s32 v;
     s32 mode;
     s32 msg;
@@ -13,7 +20,7 @@ void func_02010464(void *arg0, s32 arg1) {
     u32 temp_r2;
     u16 temp_r0_5;
 
-    v = M2C_FIELD(arg0, s16 *, 0x154);
+    v = arg0->unk_154;
     switch (v) {
         case 1:
         case 5:
@@ -28,7 +35,7 @@ void func_02010464(void *arg0, s32 arg1) {
             func_0203e5ac(arg0, 1, 0);
             return;
     }
-    mode = M2C_FIELD(arg0, s32 *, 0x464);
+    mode = arg0->unk_464;
     msg  = 0;
     switch (mode) {
         case 0:

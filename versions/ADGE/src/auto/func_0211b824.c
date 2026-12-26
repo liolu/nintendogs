@@ -2,6 +2,39 @@
 /* func_020b2320 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x6a];
+    s16 unk_6a;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0xe];
+    s16 unk_0e;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x20];
+    u32 unk_20;
+    u8 unk_24[0x40];
+    s16 unk_64;
+    u8 unk_66[0x2];
+    s16 unk_68;
+    s16 unk_6a;
+    u8 unk_6c[0x94];
+    s16 unk_100;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+    u8 unk_0a[0x2];
+    u32 unk_0c;
+    u8 unk_10[0xc];
+    s32 unk_1c;
+} Unk1;
+
 extern u8 *data_0215a044;
 extern u8 *data_0215a064;
 extern u8 *data_0215a04c;
@@ -26,25 +59,25 @@ void func_020e1f38(void);
 s16 func_ov006_021600ec(void);
 
 typedef struct {
-    u8 pad[6];
+    u8 unk_00[6];
     s16 v;
-    u8 pad2[2];
+    u8 unk_08[2];
 } Ent;
 typedef struct {
-    u8 pad[0x18];
+    u8 unk_00[0x18];
     Ent ent[4];
 } Obj;
 
-void func_0211b824(u8 *param_1) {
-    s32 iVar3;
+void func_0211b824(Unk1 *param_1) {
+    Unk4 *iVar3;
     s32 iVar4;
 
-    switch (*(u16 *) (param_1 + 4)) {
+    switch ((u16) param_1->unk_04) {
         case 0:
-            *(s16 *) (param_1 + 4) = 0x700;
-            *(s16 *) (param_1 + 6) = 0;
+            param_1->unk_04 = 0x700;
+            param_1->unk_06 = 0;
             {
-                Obj *o = *(Obj **) (param_1 + 0x1c);
+                Obj *o = (Obj *) param_1->unk_1c;
                 s16 i;
                 s16 t;
                 Ent *e;
@@ -67,58 +100,58 @@ void func_0211b824(u8 *param_1) {
                 return;
             }
             if (*(s16 *) data_0215a044 == 0) {
-                *(s16 *) (param_1 + 4) = 0x706;
+                param_1->unk_04 = 0x706;
                 func_020e1fb8();
             } else {
-                *(s16 *) (param_1 + 4) = 0x701;
+                param_1->unk_04 = 0x701;
             }
-            *(s16 *) (param_1 + 6) = 0;
+            param_1->unk_06 = 0;
             return;
         case 0x701:
             iVar4 = func_020e2050();
             if (iVar4 == 0) {
                 return;
             }
-            *(s16 *) (param_1 + 4) = 0x702;
-            *(s16 *) (param_1 + 6) = 0;
+            param_1->unk_04 = 0x702;
+            param_1->unk_06 = 0;
             func_020e1ffc();
             func_0208df98(120);
             func_0208f1fc(0, 0x28, 0x78);
             return;
         case 0x702:
-            *(s16 *) (param_1 + 8) = *(s16 *) (param_1 + 8) - 1;
-            if (*(s16 *) (param_1 + 8) > 0) {
+            param_1->unk_08 = param_1->unk_08 - 1;
+            if (param_1->unk_08 > 0) {
                 return;
             }
-            *(s16 *) (param_1 + 4) = 0x703;
-            *(s16 *) (param_1 + 6) = 0;
+            param_1->unk_04 = 0x703;
+            param_1->unk_06 = 0;
             func_0208f350(5);
-            *(u32 *) (data_0215a064 + 0x20) = *(u32 *) (data_0215a064 + 0x20) | 1;
-            *(u32 *) (data_0215a064 + 0x20) = *(u32 *) (data_0215a064 + 0x20) | 2;
+            ((Unk2 *) data_0215a064)->unk_20 = ((Unk2 *) data_0215a064)->unk_20 | 1;
+            ((Unk2 *) data_0215a064)->unk_20 = ((Unk2 *) data_0215a064)->unk_20 | 2;
             func_0211e4f0();
             return;
         case 0x703:
-            if (*(s16 *) (data_0215a064 + 0x6a) == 0) {
+            if (((Unk2 *) data_0215a064)->unk_6a == 0) {
                 return;
             }
-            *(s16 *) (param_1 + 4) = 0x704;
-            *(s16 *) (param_1 + 6) = 0;
+            param_1->unk_04 = 0x704;
+            param_1->unk_06 = 0;
             func_0208df98(60);
-            *(u32 *) (data_0215a064 + 0x20) = *(u32 *) (data_0215a064 + 0x20) & 0xfffffffe;
-            *(u32 *) (data_0215a064 + 0x20) = *(u32 *) (data_0215a064 + 0x20) & 0xfffffffd;
+            ((Unk2 *) data_0215a064)->unk_20 = ((Unk2 *) data_0215a064)->unk_20 & 0xfffffffe;
+            ((Unk2 *) data_0215a064)->unk_20 = ((Unk2 *) data_0215a064)->unk_20 & 0xfffffffd;
             return;
         case 0x706:
-            if (*(s16 *) (data_0215a064 + 0x100) == 0) {
+            if (((Unk2 *) data_0215a064)->unk_100 == 0) {
                 return;
             }
-            iVar4 = func_01ffdb08(*(s16 *) (data_0215a04c + 0xe));
-            iVar3 = func_0202816c(iVar4);
-            if (*(s16 *) (iVar3 + 0x6a) == 0) {
-                func_020d00dc(iVar3, 1, 1);
+            iVar4 = func_01ffdb08(((Unk3 *) data_0215a04c)->unk_0e);
+            iVar3 = (Unk4 *) func_0202816c(iVar4);
+            if (iVar3->unk_6a == 0) {
+                func_020d00dc((s32) iVar3, 1, 1);
                 func_02028174(iVar4);
             }
-            *(s16 *) (param_1 + 4)   = 1;
-            *(u32 *) (param_1 + 0xc) = 1;
+            param_1->unk_04   = 1;
+            param_1->unk_0c = 1;
             return;
         case 0x705:
             goto L705;
@@ -127,15 +160,15 @@ void func_0211b824(u8 *param_1) {
         default:
             goto FIN;
     }
-    *(s16 *) (param_1 + 6) = *(s16 *) (param_1 + 6) + 1;
-    if (*(s16 *) (param_1 + 6) < 0x3c) {
+    param_1->unk_06 = param_1->unk_06 + 1;
+    if (param_1->unk_06 < 0x3c) {
         return;
     }
-    func_0211bb98(*(s32 *) (param_1 + 0x1c), *(s16 *) (data_0215a064 + 100), *(s16 *) (data_0215a064 + 0x68));
-    func_02119aa8(param_1, *(s32 *) (param_1 + 0x1c));
-    *(s16 *) (param_1 + 4) = 0x705;
-    *(s16 *) (param_1 + 6) = 0;
-    if (*(s16 *) (data_0215a064 + 0x6a) == 1) {
+    func_0211bb98(param_1->unk_1c, ((Unk2 *) data_0215a064)->unk_64, ((Unk2 *) data_0215a064)->unk_68);
+    func_02119aa8((u8 *) param_1, param_1->unk_1c);
+    param_1->unk_04 = 0x705;
+    param_1->unk_06 = 0;
+    if (((Unk2 *) data_0215a064)->unk_6a == 1) {
         func_020e1ee0();
         return;
     }
@@ -144,9 +177,8 @@ void func_0211b824(u8 *param_1) {
 L705:
     iVar4 = func_020e18d0();
     if (iVar4 != 0) {
-        *(s16 *) (param_1 + 4)   = 1;
-        *(u32 *) (param_1 + 0xc) = 1;
+        param_1->unk_04   = 1;
+        param_1->unk_0c = 1;
     }
 FIN:
-    return;
 }

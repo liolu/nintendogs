@@ -1,11 +1,14 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
 /* func_0208c3f4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xa];
+    u16 unk_0a;
+} Obj;
 
 extern s32 *data_02158ac8;
-extern u8 data_02140fbc[];
-extern u8 data_02140fd0[];
-extern u8 data_02140fe8[];
 extern s32 *func_020038a8(s32 *a, s32 b);
 extern s32 func_020883f4(s32 a, s32 b);
 extern void func_0208831c(s32 *a);
@@ -32,7 +35,7 @@ void func_020c75d0(s32 *param_1, s32 param_2, s32 param_3, s32 param_4)
     piVar1[0] = iVar2;
     piVar1[1] = iVar3;
     *(u16 *)(piVar1 + 2) = 0xffff;
-    *(u16 *)((u8 *)piVar1 + 10) = 0;
+    ((Obj *) piVar1)->unk_0a = 0;
     piVar1[3] = 0;
     piVar1[4] = 0;
     piVar1[5] = 0;

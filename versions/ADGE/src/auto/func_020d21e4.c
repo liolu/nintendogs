@@ -2,6 +2,30 @@
 /* func_02097240 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x58];
+    u16 unk_58;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u32 unk_08;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u32 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x1c];
+    u32 unk_1c;
+    u8 unk_20[0xc];
+    u32 unk_2c;
+} Obj;
+
 extern u8 *data_0214d750;
 
 extern void func_02080d78(u8 *a);
@@ -17,9 +41,9 @@ typedef struct {
 
 void func_020d21e4(u8 *p) {
     Loc L;
-    u8 *obj;
-    u8 *o1;
-    u8 *o2;
+    Obj *obj;
+    Unk1 *o1;
+    Unk2 *o2;
     s32 i;
     s32 j;
     u32 mk;
@@ -28,16 +52,16 @@ void func_020d21e4(u8 *p) {
 
     func_02080d78(L.hdr);
     func_02080df4(L.bytes);
-    obj         = data_0214d750;
-    o1          = obj + 0x1c;
-    L.bytes[13] = (u8) * (u32 *) (obj + 0x1c);
-    L.bytes[12] = (u8) * (u32 *) (o1 + 4);
-    L.bytes[11] = (u8) * (u32 *) (o1 + 8);
-    o2          = obj + 0x2c;
-    L.bytes[10] = (u8) * (u32 *) (obj + 0x2c);
+    obj         = (Obj *) data_0214d750;
+    o1          = (Unk1 *) ((u8 *) obj + 0x1c);
+    L.bytes[13] = (u8) obj->unk_1c;
+    L.bytes[12] = (u8) o1->unk_04;
+    L.bytes[11] = (u8) o1->unk_08;
+    o2          = (Unk2 *) ((u8 *) obj + 0x2c);
+    L.bytes[10] = (u8) obj->unk_2c;
     i           = 0;
-    L.bytes[9]  = (u8) * (u32 *) (o2 + 4);
-    L.bytes[8]  = (u8) * (u32 *) (o2 + 8);
+    L.bytes[9]  = (u8) o2->unk_04;
+    L.bytes[8]  = (u8) o2->unk_08;
     L.bytes[14] = i;
     L.bytes[15] = i;
     mk          = 0x10dcd;
@@ -73,7 +97,7 @@ void func_020d21e4(u8 *p) {
             j = (s16) (j + 1);
         } while (j < L.cnt2);
     }
-    *(u16 *) (p + 0x58) = 0;
+    ((Unk3 *) p)->unk_58 = 0;
     p[90]               = L.hdr[2];
     p[91]               = L.hdr[3];
 }

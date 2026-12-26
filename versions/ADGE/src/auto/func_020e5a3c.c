@@ -2,6 +2,18 @@
 /* func_0210c4e0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xc];
+    u16 unk_0c;
+    u8 unk_0e[0x22];
+    u16 unk_30;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Obj;
+
 extern u8 data_02146534[];
 extern u8 data_021465b8[];
 extern u8 data_0214663c[];
@@ -18,7 +30,6 @@ extern void func_020e6dbc(u32 *p, s32 a, s32 b);
 extern void func_020ddc68(void);
 extern void func_020ddc78(void);
 extern void func_020ebbdc(s32 a, s32 b, s32 c, s32 d);
-extern void func_020e62b0(u32 *p, void *q);
 
 static inline void SlotAdd(u32 *p) {
     u32 v;
@@ -29,9 +40,9 @@ static inline void SlotAdd(u32 *p) {
     q = p + 14;
     i = 0;
     do {
-        if (*(s16 *) ((u8 *) q + 2) == 0) {
+        if (((Obj *) q)->unk_02 == 0) {
             *(s16 *) q              = (s16) v;
-            *(s16 *) ((u8 *) q + 2) = 5;
+            ((Obj *) q)->unk_02 = 5;
             break;
         }
         i = i + 1;
@@ -55,16 +66,16 @@ void func_020e5a3c(u32 *param_1, s32 param_2, s32 param_3) {
     iVar2 = *piVar4;
     switch (iVar2) {
         case 5:
-            *(u16 *) ((u8 *) param_1 + 12) = *(u16 *) (data_02146534 + iVar1 * 2);
+            ((Unk1 *) param_1)->unk_0c = *(u16 *) (data_02146534 + iVar1 * 2);
             break;
         case 6:
-            *(u16 *) ((u8 *) param_1 + 12) = *(u16 *) (data_021465b8 + iVar1 * 2);
+            ((Unk1 *) param_1)->unk_0c = *(u16 *) (data_021465b8 + iVar1 * 2);
             break;
         case 7:
-            *(u16 *) ((u8 *) param_1 + 12) = *(u16 *) (data_0214663c + iVar1 * 2);
+            ((Unk1 *) param_1)->unk_0c = *(u16 *) (data_0214663c + iVar1 * 2);
             break;
         default:
-            *(u16 *) ((u8 *) param_1 + 12) = *(u16 *) (data_02146534 + iVar1 * 2);
+            ((Unk1 *) param_1)->unk_0c = *(u16 *) (data_02146534 + iVar1 * 2);
             break;
     }
     param_1[2] = iVar1;
@@ -115,14 +126,14 @@ Lfc:
             goto TAIL;
     }
 L120:
-    if (*(u16 *) ((u8 *) param_1 + 48) == 0) {
+    if (((Unk1 *) param_1)->unk_30 == 0) {
         goto Z0;
     }
     func_020e64cc(param_1, param_1[2], 1);
     SlotAdd(param_1);
     func_020ddc48();
-    *(u16 *) ((u8 *) param_1 + 48)                = *(u16 *) ((u8 *) param_1 + 48) - 1;
-    data_02144f68[*(u16 *) ((u8 *) param_1 + 48)] = 0;
+    ((Unk1 *) param_1)->unk_30                = ((Unk1 *) param_1)->unk_30 - 1;
+    data_02144f68[((Unk1 *) param_1)->unk_30] = 0;
     func_020e65dc(param_1);
     goto TAIL;
 Z0:

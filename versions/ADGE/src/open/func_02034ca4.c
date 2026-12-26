@@ -1,6 +1,11 @@
 #include "m2c.h"
-s32 func_02034ca4(s32 arg0) {
-    switch (M2C_FIELD(arg0, s16 *, 0xEA)) {
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Obj;
+s32 func_02034ca4(Obj *arg0) {
+    switch (arg0->unk_ea) {
         case 0x3D6:
             return 0;
         case 0x3D7:

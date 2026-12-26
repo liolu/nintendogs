@@ -10,8 +10,6 @@ typedef union {
     s16 s;
 } U;
 
-extern u8 data_0213aa32[];
-extern M2C_UNK data_02153e78[];
 s32 func_02085c58(U arg0, s32 arg1) {
     switch (arg0.b.mode) {
         case 1:

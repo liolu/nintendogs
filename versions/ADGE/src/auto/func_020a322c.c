@@ -1,19 +1,17 @@
 /* compiler: 1.2/base */
 /* func_02124480 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x1e30];
+    s32 unk_1e30;
+    u8 unk_1e34[0xaa04];
+    s32 unk_c838;
+    s32 unk_c83c;
+} Unk1;
 
 extern u8 *data_02159e70;
-extern u8 data_0213e3a0[];
-extern u8 data_0213e3bc[];
-extern u8 data_0213e3d8[];
-extern u8 data_0213e3f4[];
-extern u8 data_0213e418[];
-extern u8 data_0213e47c[];
-extern u8 data_0213e458[];
-extern u8 data_0213e438[];
-extern u8 data_0213e478[];
-extern u8 data_0213e49c[];
-extern u8 data_0213e4bc[];
 extern u8 data_02159e30[];
 
 extern u64 func_020e7f9c(s32 a, u8 *b);
@@ -106,8 +104,8 @@ void func_020a322c(Obj *p) {
     func_020ec134(2, iVar8);
     func_020ec0d8(2, iVar9);
     func_020d6240(0x2e, data_0213e438, data_0213e458, data_0213e478, data_0213e47c);
-    *(s32 *) ((u8 *) data_02159e70 + 0xc838) = 5;
-    *(s32 *) ((u8 *) data_02159e70 + 0xc83c) = 1;
+    ((Unk1 *) data_02159e70)->unk_c838 = 5;
+    ((Unk1 *) data_02159e70)->unk_c83c = 1;
     p->n4                                    = func_020d04f8();
     p->n8                                    = func_020cdf80();
     p->n10                                   = -1;
@@ -211,7 +209,7 @@ void func_020a322c(Obj *p) {
     func_020e28d4();
     func_020e23fc(0);
 
-    *(s32 *) ((u8 *) data_02159e70 + 0x1e30) = 3;
+    ((Unk1 *) data_02159e70)->unk_1e30 = 3;
     rec                                      = (u8 *) &p->sa[0];
     for (i = 0; i < 3; i++) {
         id = func_0209a238(i);

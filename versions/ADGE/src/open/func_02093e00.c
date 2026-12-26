@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-#define FX_Mul(x, y) ((s32) (((s64) (x) * (y) + 0x800) >> 12))
+#define FX_Mul(x, y) ((s32) (((s64) x * (y) + 0x800) >> 12))
 
 s32 func_02067ca0(s32, s32);
 s32 func_02093e00(s16 *buf, u32 count, s32 thresh, s32 limit) {

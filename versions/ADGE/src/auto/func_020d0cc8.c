@@ -2,18 +2,26 @@
 /* func_02095dc8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u32 unk_04;
+    u32 unk_08;
+    u32 unk_0c;
+} Obj;
+
 extern u32 data_02159e38;
 extern u32 data_02159e3c;
 
 /* base + c + o, left to right: the target adds the constant to the base first, then the running offset */
 static inline void ResetSlotAt(u32 c, u32 o) {
     u8 *p = (u8 *) data_02159e38 + c + o;
-    if (*(u32 *) (p + 0xc) != data_02159e3c) {
+    if (((Obj *) p)->unk_0c != data_02159e3c) {
         *(u16 *) p         = 0xffff;
-        *(u16 *) (p + 2)   = 0;
-        *(u32 *) (p + 4)   = 0;
-        *(u32 *) (p + 8)   = 0;
-        *(u32 *) (p + 0xc) = 0;
+        ((Obj *) p)->unk_02   = 0;
+        ((Obj *) p)->unk_04   = 0;
+        ((Obj *) p)->unk_08   = 0;
+        ((Obj *) p)->unk_0c = 0;
         {
             s16 k = 0;
             do {

@@ -7,7 +7,7 @@ extern void func_02080ca4(void);
 extern void func_0207f670(void *p);
 typedef struct {
     int *f0;
-    char pad4[4];
+    char unk_04[4];
     int f8;
     int fc;
     int f10;

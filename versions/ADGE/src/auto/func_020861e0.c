@@ -9,13 +9,13 @@ typedef struct {
 
 typedef struct {
     u16 *data;      /* 0x00 */
-    u8 pad[0x10];   /* 0x04 */
+    u8 unk_04[0x10];   /* 0x04 */
     s16 stride;     /* 0x14 */
     GlyphSize size; /* 0x16 */
 } Font;
 
 typedef struct {
-    u32 pad0;       /* 0x00 */
+    u32 unk_00;       /* 0x00 */
     u16 width;      /* 0x04 */
     u16 height;     /* 0x06 */
 } Canvas;

@@ -1,12 +1,16 @@
 /* compiler: 1.2/base */
 /* func_0211a79c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Obj;
 
 extern u32 data_02159ff0;
 extern u32 data_02159fec;
-extern s32 data_02147534;
 extern s32 data_02147530;
-extern s32 data_0214752c;
 
 s32 func_ov004_0215a270(u8 *p);
 void func_ov004_0215a248(s32 a);
@@ -19,7 +23,7 @@ void func_020f3854(u16 *p);
 void func_020f364c(u16 *p);
 s32 func_02028120(s32 a);
 
-void func_020f39ec(u8 *param_1, s32 param_2, s32 param_3) {
+void func_020f39ec(Obj *param_1, s32 param_2, s32 param_3) {
     struct {
         u16 a;
         u16 b;
@@ -49,7 +53,7 @@ void func_020f39ec(u8 *param_1, s32 param_2, s32 param_3) {
     data_02147530 = -1;
     data_0214752c = -1;
     pa            = &S.a;
-    rr            = func_ov004_0215a270(param_1);
+    rr            = func_ov004_0215a270((u8 *) param_1);
     if (rr != 0) {
         func_ov004_0215a248(rr);
         goto END;
@@ -161,9 +165,8 @@ LB50:
     goto END;
 END: {
     u16 ea                 = *(vu16 *) &S.a;
-    u16 eb                 = *(vu16 *) &S.b;
-    *(u16 *) param_1       = ea;
-    *(u16 *) (param_1 + 2) = eb;
+    u16 eb                 = *(u16 *) &S.b;
+    *(u16 *) (u8 *) param_1       = ea;
+    param_1->unk_02 = eb;
 }
-    return;
 }

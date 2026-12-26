@@ -1,10 +1,25 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_ov004_021606b0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2c5];
+    u8 unk_2c5;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x36c4];
+    u8 *unk_36c4;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Obj;
 
 extern u32 data_0215a078;
 extern u8 *data_ov004_0216e3c0;
-extern u8 data_ov004_0216ddbc[];
 extern s32 func_01ffdb08(s32 a);
 extern u8 *func_020280d4(s32 a, s32 b);
 
@@ -20,16 +35,16 @@ s32 func_ov004_0215e750(s32 param_1, s32 param_2)
     s32 iVar1;
     u8 uVar8;
     u8 *tab;
-    u8 *t;
+    Unk2 *t;
 
-    iVar4 = func_01ffdb08((s16)*(s16 *)((u8 *)data_0215a078 + 2));
+    iVar4 = func_01ffdb08((s16)((Obj *) data_0215a078)->unk_02);
     iVar10 = 0;
     i = 0;
     j = 0;
     do {
-        t = *(u8 **)(data_ov004_0216e3c0 + 0x36c4) + i;
-        t = t + 0x2000;
-        *(vu8 *)(t + 0x2c5) = j;
+        t = (Unk2 *) (((Unk1 *) data_ov004_0216e3c0)->unk_36c4 + i);
+        t = (Unk2 *) ((u8 *) t + 0x2000);
+        t->unk_2c5 = j;
         i = i + 1;
     } while (i < 64);
     j = 0;
@@ -50,9 +65,9 @@ s32 func_ov004_0215e750(s32 param_1, s32 param_2)
                 }
                 if (d2 <= iVar1) {
                     iVar10 = iVar10 + 1;
-                    t = *(u8 **)(data_ov004_0216e3c0 + 0x36c4) + j;
-                    t = t + 0x2000;
-                    *(vu8 *)(t + 0x2c5) = 1;
+                    t = (Unk2 *) (((Unk1 *) data_ov004_0216e3c0)->unk_36c4 + j);
+                    t = (Unk2 *) ((u8 *) t + 0x2000);
+                    t->unk_2c5 = 1;
                 }
             }
         }

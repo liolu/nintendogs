@@ -4,7 +4,6 @@ void func_02080df4();
 s32 func_020ce5fc();
 void func_020ce618();
 void func_020ce1a0();
-extern s8 data_0213aa2d[];
 void func_02110630(void) {
     s8 local[8];
     s64 v;

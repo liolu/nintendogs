@@ -1,4 +1,9 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Obj;
 s32 func_02028714(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK func_0202f9a0(M2C_UNK);                     /* extern */
 s32 func_020354a8(M2C_UNK, M2C_UNK);                /* extern */
@@ -16,10 +21,10 @@ M2C_UNK func_02035fd8(M2C_UNK);
 void *func_02036258();
 M2C_UNK func_0204cd9c(M2C_UNK, void *);
 void func_02049fc0(M2C_UNK arg0) {
-    void *temp_r0;
+    Obj *temp_r0;
     s32 var;
 
-    temp_r0 = func_02036258();
+    temp_r0 = (Obj *) func_02036258();
     func_0204cd9c(arg0, temp_r0);
     func_020358c8(arg0);
     if (func_02028714(arg0, 0, 1) != 0) {
@@ -32,7 +37,7 @@ void func_02049fc0(M2C_UNK arg0) {
         return;
     }
     if (temp_r0 != NULL) {
-        if ((M2C_FIELD(temp_r0, s16 *, 0xEA) >= 0x28F) && (M2C_FIELD(temp_r0, s16 *, 0xEA) <= 0x290)) {
+        if ((temp_r0->unk_ea >= 0x28F) && (temp_r0->unk_ea <= 0x290)) {
             var = 1;
         } else {
             var = 0;

@@ -1,10 +1,14 @@
 #include "m2c.h"
+
+typedef struct {
+    s16 unk_00;
+} Obj;
 extern void *data_0215a044;
 M2C_UNK func_020449ac(s32);
 s32 func_0210e4a0(void) {
     s32 result = -1;
 
-    switch (M2C_FIELD(data_0215a044, s16 *, 0)) {
+    switch (((Obj *) data_0215a044)->unk_00) {
         case 0:
             break;
         case 1:

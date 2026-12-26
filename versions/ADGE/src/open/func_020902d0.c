@@ -1,10 +1,6 @@
 #include "m2c.h"
 extern s32 data_0215449c[];
 void func_02070e7c(void *arg0, s32 arg1, s32 arg2);
-extern u8 data_02154578[];
-extern u8 data_02154580[];
-extern s32 *data_0215467c[];
-extern volatile s32 data_02154670[];
 void func_02070f88(void *arg0, s32 arg1);
 void func_02070efc(u8 *, s32);
 void func_020902d0(s32 arg0) {

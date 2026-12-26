@@ -11,9 +11,9 @@ extern s32 func_020382c4(u8 *p);
 extern s32 func_0202daec(u8 *p);
 extern s32 func_0203913c(u8 *p, u32 *a, u32 v);
 
-static inline void SwapB(register u32 v, register vu8 *p)
+static inline void SwapB(register u32 v, register u8 *p)
 {
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 s32 func_02057764(u8 *param_1, u8 *param_2, u32 param_3)

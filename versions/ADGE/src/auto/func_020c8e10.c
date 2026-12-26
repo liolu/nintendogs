@@ -1,15 +1,9 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_0208de80 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u8 data_02142a0c[];
 extern u16 data_02159e10;
-extern u8 data_02142a18[];
-extern u8 data_02142a24[];
-extern u8 data_02142a30[];
-extern u8 data_02142a3c[];
-extern u8 data_02142a48[];
-extern u8 data_02142a54[];
 
 extern s32 func_02061f3c(u8 *a, u8 *b);
 
@@ -24,7 +18,7 @@ void func_020c8e10(u8 *p) {
     c     = *p;
     if (c != 0) {
         do {
-            c = *(vu8 *) p;
+            c = *(u8 *) p;
             if (c == 9 || (s32) c == 0x2020) {
                 if (inTok != 0) {
                     *p = 0;

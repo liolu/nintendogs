@@ -1,6 +1,11 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x152];
+    s16 unk_152;
+} Obj;
+
 extern u16 *data_0215a04c;
 void func_020390b8(void *, s32);
 s32 func_0203535c(void *);
@@ -11,7 +16,7 @@ s32 func_0202c0c0(void *, s32);
 void func_0203e5e8(void *, s32);
 s32 func_020382c4(void *);
 
-void func_ov003_0218349c(void *arg0) {
+void func_ov003_0218349c(Obj *arg0) {
     s32 r5;
     s32 v;
     s32 r;
@@ -19,7 +24,7 @@ void func_ov003_0218349c(void *arg0) {
 
     func_020390b8(arg0, 0x1A9);
     r5 = 0;
-    v  = *(s16 *) ((u8 *) arg0 + 0x152);
+    v  = arg0->unk_152;
     if (v == 0x191) {
         goto call_a;
     }

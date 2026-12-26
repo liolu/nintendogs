@@ -13,12 +13,12 @@ typedef struct {
 } Table;
 
 typedef struct {
-    u8 pad00[0xc];
+    u8 unk_00[0xc];
     u32 offs;
 } Res;
 
 typedef struct {
-    u8 pad00[10];
+    u8 unk_00[10];
     u16 len;
 } Frame;
 
@@ -29,12 +29,12 @@ typedef struct {
 } Seq;
 
 typedef struct {
-    u8 pad00[8];
+    u8 unk_00[8];
     u16 f8;
 } Info;
 
 typedef struct {
-    u8 pad00[0xc];
+    u8 unk_00[0xc];
     u32 fc;
 } Pal;
 
@@ -50,7 +50,7 @@ typedef struct {
 } Slot;
 
 typedef struct {
-    u8 pad00[8];
+    u8 unk_00[8];
     Table *tbl;
     Res *res;
     u8 pad10[0x48 - 0x10];
@@ -59,7 +59,7 @@ typedef struct {
 } Unit;
 
 typedef struct {
-    u8 pad00[0x1dec];
+    u8 unk_00[0x1dec];
     Unit units[1];
 } Mgr;
 

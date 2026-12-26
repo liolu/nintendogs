@@ -1,4 +1,9 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xa8];
+    s32 unk_a8;
+} Obj;
 extern void *data_02159e70;
 extern void func_020ddd58(s32 arg0, s32 arg1);
 extern void func_020df48c(void *arg0);
@@ -10,7 +15,7 @@ void func_020e2c78(s32 arg0) {
         M2C_FIELD((u8 *) arg0 + 0x1C48, s32 *, 8) = 0;
     }
     func_020df48c((void *) (arg0 + 0xC));
-    switch (M2C_FIELD(data_02159e70, s32 *, 0xA8)) {
+    switch (((Obj *) data_02159e70)->unk_a8) {
         case 0:
         case 1:
         case 2:

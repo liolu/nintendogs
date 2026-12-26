@@ -2,18 +2,30 @@
 /* func_02108ed0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x1ec];
+    int unk_1ec;
+    u8 unk_1f0[0x1c];
+    int unk_20c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x5028];
+    int unk_5028;
+} Obj;
+
 extern u8 *data_02159e70;
 extern void func_020f0fd8(int *p);
 
 void func_020e24a8(void) {
-    u8 *iVar1;
+    Unk1 *iVar1;
     int v;
 
-    iVar1 = data_02159e70 + 0x5028;
-    if (*(int *) (data_02159e70 + 0x5028) == 0) {
+    iVar1 = (Unk1 *) (data_02159e70 + 0x5028);
+    if (((Obj *) data_02159e70)->unk_5028 == 0) {
         return;
     }
-    v = *(int *) (iVar1 + 0x1ec);
+    v = iVar1->unk_1ec;
     if (v == 2) {
         goto call1;
     }
@@ -21,9 +33,9 @@ void func_020e24a8(void) {
         goto skip1;
     }
 call1:
-    func_020f0fd8((int *) (iVar1 + 0x1d8));
+    func_020f0fd8((int *) ((u8 *) iVar1 + 0x1d8));
 skip1:
-    v = *(int *) (iVar1 + 0x20c);
+    v = iVar1->unk_20c;
     if (v == 2) {
         goto call2;
     }
@@ -31,5 +43,5 @@ skip1:
         return;
     }
 call2:
-    func_020f0fd8((int *) (iVar1 + 0x1f8));
+    func_020f0fd8((int *) ((u8 *) iVar1 + 0x1f8));
 }

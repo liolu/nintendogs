@@ -3,7 +3,7 @@
 extern void func_0206cc3c(s32 v, void *dst, s32 size);
 
 typedef struct Ent {
-    u8 pad0[0xc];
+    u8 unk_00[0xc];
     void (*cb)(void *out, struct Ent *node, s32 flags);
     struct Ent *next;
 } Ent;

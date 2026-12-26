@@ -1,33 +1,51 @@
 #include "m2c.h"
-void func_0208573c(void *arg0, void *arg1) {
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+    u8 unk_10[0x8];
+    s32 unk_18;
+    u8 unk_1c[0x8];
+    s32 unk_24;
+    u8 unk_28[0x4];
+    u16 unk_2c;
+    u16 unk_2e;
+} Unk1;
+
+typedef struct {
+    s32 unk_00;
+    s16 unk_04;
+    u16 unk_06;
+} Obj;
+void func_0208573c(Obj *arg0, Unk1 *arg1) {
     s32 y;
     s32 x;
 
-    switch ((u32) (M2C_FIELD(arg0, u16 *, 0x6) << 30) >> 30) {
+    switch ((u32) (arg0->unk_06 << 30) >> 30) {
         case 0:
-            x = M2C_FIELD(arg0, s32 *, 0x0);
-            y = M2C_FIELD(arg1, s32 *, 0xC);
-            if (y < x && y + M2C_FIELD(arg1, s32 *, 0x18) > x) {
-                M2C_FIELD(arg1, u16 *, 0x2E) = M2C_FIELD(arg1, u16 *, 0x2C);
+            x = arg0->unk_00;
+            y = arg1->unk_0c;
+            if (y < x && y + arg1->unk_18 > x) {
+                arg1->unk_2e = arg1->unk_2c;
                 return;
             }
-            if (y >= x && y + M2C_FIELD(arg1, s32 *, 0x18) < x) {
-                M2C_FIELD(arg1, u16 *, 0x2E) = M2C_FIELD(arg1, u16 *, 0x2C);
+            if (y >= x && y + arg1->unk_18 < x) {
+                arg1->unk_2e = arg1->unk_2c;
             }
             break;
         case 1:
-            x = M2C_FIELD(arg0, s32 *, 0x0);
-            y = M2C_FIELD(arg1, s32 *, 0xC);
-            if (M2C_FIELD(arg1, s32 *, 0xC) < x && M2C_FIELD(arg1, s32 *, 0xC) + M2C_FIELD(arg1, s32 *, 0x18) > x) {
-                M2C_FIELD(arg1, s32 *, 0x18) = x - M2C_FIELD(arg1, s32 *, 0xC);
-                M2C_FIELD(arg1, s32 *, 0x24) =
-                    -(s32) (((s64) M2C_FIELD(arg1, s32 *, 0x24) * M2C_FIELD(arg0, s16 *, 0x4) + 0x800) >> 12);
+            x = arg0->unk_00;
+            y = arg1->unk_0c;
+            if (arg1->unk_0c < x && arg1->unk_0c + arg1->unk_18 > x) {
+                arg1->unk_18 = x - arg1->unk_0c;
+                arg1->unk_24 =
+                    -(s32) (((s64) arg1->unk_24 * arg0->unk_04 + 0x800) >> 12);
                 return;
             }
-            if (M2C_FIELD(arg1, s32 *, 0xC) >= x && M2C_FIELD(arg1, s32 *, 0xC) + M2C_FIELD(arg1, s32 *, 0x18) < x) {
-                M2C_FIELD(arg1, s32 *, 0x18) = x - M2C_FIELD(arg1, s32 *, 0xC);
-                M2C_FIELD(arg1, s32 *, 0x24) =
-                    -(s32) (((s64) M2C_FIELD(arg1, s32 *, 0x24) * M2C_FIELD(arg0, s16 *, 0x4) + 0x800) >> 12);
+            if (arg1->unk_0c >= x && arg1->unk_0c + arg1->unk_18 < x) {
+                arg1->unk_18 = x - arg1->unk_0c;
+                arg1->unk_24 =
+                    -(s32) (((s64) arg1->unk_24 * arg0->unk_04 + 0x800) >> 12);
             }
             break;
     }

@@ -2,6 +2,40 @@
 /* func_020289d0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x6c];
+    s32 unk_6c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x7];
+    s8 unk_07;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x2];
+    s8 unk_8b;
+    u8 unk_8c[0x2];
+    s8 unk_8e;
+    u8 unk_8f[0x19];
+    u8 unk_a8;
+    u8 unk_a9[0x47];
+    s16 unk_f0;
+    u16 unk_f2;
+    u8 unk_f4[0x1e];
+    u16 unk_112;
+    u8 unk_114[0x2a];
+    s16 unk_13e;
+    s16 unk_140;
+    s16 unk_142;
+    s16 unk_144;
+    s16 unk_146;
+    u8 unk_148[0x8a0];
+    u8 *unk_9e8;
+} Obj;
+
 extern u8 *data_0214da84;
 extern u8 *data_0215a04c;
 extern s16 data_02139a90[];
@@ -19,24 +53,24 @@ s32 func_02028714(u8 *param_1, s32 param_2, s32 p3) {
     s32 cV;
     u32 v;
     u32 t;
-    u32 q;
+    Unk2 *q;
     u8 *p1;
     s32 p2;
 
     p1 = param_1;
-    r6 = *(vu16 *) (p1 + 0x112);
+    r6 = *(u16 *) (p1 + 0x112);
     p2 = param_2;
     if (r6 != 0) {
         return 0;
     }
-    if (*(u8 *) (p1 + 0xa8) == 0) {
+    if (((Obj *) p1)->unk_a8 == 0) {
         goto L3a0;
     }
     if (p2 == 15) {
         return 1;
     }
-    if (*(s8 *) (p1 + 0x8b) == 5 && *(s16 *) (p1 + 0xf0) == -1) {
-        cV = *(s8 *) (p1 + 0x8e);
+    if (((Obj *) p1)->unk_8b == 5 && ((Obj *) p1)->unk_f0 == -1) {
+        cV = ((Obj *) p1)->unk_8e;
         if (cV == 1) {
             goto C1;
         }
@@ -59,8 +93,8 @@ s32 func_02028714(u8 *param_1, s32 param_2, s32 p3) {
         {
             p1[0xb4]              = 1;
             p1[0xa8]              = 0;
-            *(u16 *) (p1 + 0x112) = 0;
-            *(s16 *) (p1 + 0xf0)  = 111;
+            ((Obj *) p1)->unk_112 = 0;
+            ((Obj *) p1)->unk_f0  = 111;
             p1[0xa5]              = 0;
             p1[0xa3]              = 0;
             return 0;
@@ -75,8 +109,8 @@ s32 func_02028714(u8 *param_1, s32 param_2, s32 p3) {
         {
             p1[0xb4]              = 1;
             p1[0xa8]              = 0;
-            *(u16 *) (p1 + 0x112) = 0;
-            *(s16 *) (p1 + 0xf0)  = 111;
+            ((Obj *) p1)->unk_112 = 0;
+            ((Obj *) p1)->unk_f0  = 111;
             p1[0xa5]              = 0;
             p1[0xa3]              = 0;
             return 0;
@@ -93,8 +127,8 @@ s32 func_02028714(u8 *param_1, s32 param_2, s32 p3) {
         {
             p1[0xb4]              = 1;
             p1[0xa8]              = 0;
-            *(u16 *) (p1 + 0x112) = 0;
-            *(s16 *) (p1 + 0xf0)  = 111;
+            ((Obj *) p1)->unk_112 = 0;
+            ((Obj *) p1)->unk_f0  = 111;
             p1[0xa5]              = 0;
             p1[0xa3]              = 0;
             return 0;
@@ -104,27 +138,27 @@ L1f4:
     if (*(u16 *) data_0215a04c == 12) {
         goto L264;
     }
-    *(s16 *) (p1 + 0x142) = *(s16 *) (p1 + 0x140);
-    *(s16 *) (p1 + 0x146) = *(s16 *) (p1 + 0x144);
-    *(s16 *) (p1 + 0x140) = *(s16 *) (p1 + 0x13e);
+    ((Obj *) p1)->unk_142 = ((Obj *) p1)->unk_140;
+    ((Obj *) p1)->unk_146 = ((Obj *) p1)->unk_144;
+    ((Obj *) p1)->unk_140 = ((Obj *) p1)->unk_13e;
     if (*(u16 *) data_0215a04c == 3) {
-        *(s16 *) (p1 + 0x144) = 20;
+        ((Obj *) p1)->unk_144 = 20;
     } else {
-        *(s16 *) (p1 + 0x144) = data_02139a90[*(u8 *) (*(u8 **) (p1 + 0x9e8) + 0x12) - 1];
+        ((Obj *) p1)->unk_144 = data_02139a90[*(u8 *) (((Obj *) p1)->unk_9e8 + 0x12) - 1];
     }
-    *(s16 *) (p1 + 0x13e) = -1;
+    ((Obj *) p1)->unk_13e = -1;
 L264:
-    *(s16 *) (p1 + 0x13e) = 10;
+    ((Obj *) p1)->unk_13e = 10;
     func_ov003_0218a5a4(p1, p2);
 
-    if (*(s16 *) (p1 + 0xf0) != 4) {
+    if (((Obj *) p1)->unk_f0 != 4) {
         goto L384;
     }
-    r6 = *(s8 *) (p1 + 0x88);
+    r6 = ((Obj *) p1)->unk_88;
     r4 = (s32) data_02139dd0[p2];
     r7 = 1;
     if (r6 != func_020a5d54()) {
-        if (r6 != *(s8 *) (data_0214da84 + 7)) {
+        if (r6 != ((Unk1 *) data_0214da84)->unk_07) {
             r7 = 0;
         }
     }
@@ -138,7 +172,7 @@ L264:
             func_020a5a1c(5, r6);
             goto L348;
         case 1:
-            if (*(u16 *) (p1 + 0xf2) == 28) {
+            if (((Obj *) p1)->unk_f2 == 28) {
                 func_020a5a1c(11, r6);
             } else {
                 func_020a5a1c(7, r6);
@@ -156,12 +190,12 @@ L264:
             goto L348;
     }
 L348:
-    if (*(s8 *) (p1 + 0x88) == *(s8 *) (data_0214da84 + 7)) {
-        q                   = (u32) func_020a5fcc() + 136;
-        *(s32 *) (q + 0x6c) = 1;
+    if (((Obj *) p1)->unk_88 == ((Unk1 *) data_0214da84)->unk_07) {
+        q                   = (Unk2 *) ((u32) func_020a5fcc() + 136);
+        q->unk_6c = 1;
     } else {
-        q                   = (u32) func_020a5fcc() + 136;
-        *(s32 *) (q + 0x6c) = 0;
+        q                   = (Unk2 *) ((u32) func_020a5fcc() + 136);
+        q->unk_6c = 0;
     }
 L384:
     p1[0xa8] = 0;

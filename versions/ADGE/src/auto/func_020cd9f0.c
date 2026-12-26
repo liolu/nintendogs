@@ -9,7 +9,7 @@ typedef struct {
     u32 hour, minute, second;
 } RTCTime;
 typedef struct {
-    u8 pad[0x1c];
+    u8 unk_00[0x1c];
     RTCDate date;
     RTCTime time;
 } Clock;
@@ -41,7 +41,7 @@ typedef struct {
 } Table;
 
 typedef struct {
-    u8 pad[0x1434];
+    u8 unk_00[0x1434];
     Table *tab;
 } Mgr;
 

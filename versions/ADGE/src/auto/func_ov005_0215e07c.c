@@ -2,15 +2,24 @@
 /* func_ov005_0215ffdc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x11e];
+    u16 unk_11e;
+    u8 unk_120[0x36];
+    s16 unk_156;
+    u8 unk_158[0x890];
+    u16 *unk_9e8;
+} Obj;
+
 extern u8 data_0213aa2d[];
 extern u32 *data_0214da84;
 extern s32 func_020352ec(int a, int b, int c);
 extern void func_0203e5ac(int a, int b, int c);
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
@@ -24,12 +33,12 @@ u32 func_ov005_0215e07c(int param_1, u32 param_2, u32 param_3, int param_4)
     u32 *pv;
 
     ret = 0;
-    x = *(u16 *)((u8 *)param_1 + 256 + 30);
+    x = ((Obj *) param_1)->unk_11e;
     if (x <= 0x3c) goto Lsmall;
     func_0203e5ac(param_1, 3,
-                  (s16)((*(s8 *)(data_0213aa2d + (u32)**(u16 **)((u8 *)param_1 + 0x9e8) * 100) + 2)));
-    SwapByte(4, (vu8 *)(param_1 + 151));
-    sVar1 = *(s16 *)((u8 *)param_1 + 256 + 86);
+                  (s16)((*(s8 *)(data_0213aa2d + (u32)*((Obj *) param_1)->unk_9e8 * 100) + 2)));
+    SwapByte(4, (u8 *)(param_1 + 151));
+    sVar1 = ((Obj *) param_1)->unk_156;
     if (sVar1 > 18) goto Lhi;
     if (sVar1 >= 18) goto Lb;
     if (sVar1 > 4) goto done1;
@@ -77,7 +86,7 @@ done1:
 Lsmall:
     if (x <= 20) goto done;
     func_0203e5ac(param_1, 2, 4);
-    SwapByte(4, (vu8 *)(param_1 + 151));
+    SwapByte(4, (u8 *)(param_1 + 151));
     ret = 1;
 done:
     return ret;

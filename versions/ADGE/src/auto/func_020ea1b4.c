@@ -1,23 +1,41 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_020ea1b4(s32 arg0, s32 arg1) {
+typedef struct {
+    s16 unk_00;
+    u16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+    s16 unk_0a;
+    s16 unk_0c;
+    s16 unk_0e;
+    s16 unk_10;
+    s16 unk_12;
+    s16 unk_14;
+    s16 unk_16;
+    s16 unk_18;
+    s16 unk_1a;
+    u16 unk_1c;
+} Obj;
+
+void func_020ea1b4(Obj *arg0, s32 arg1) {
     u16 temp_r2;
 
-    M2C_FIELD(arg0, s16 *, 0)    = (s16) (arg1 + 7);
+    arg0->unk_00    = (s16) (arg1 + 7);
     temp_r2                      = (u16) arg1;
-    M2C_FIELD(arg0, u16 *, 2)    = temp_r2;
-    M2C_FIELD(arg0, s16 *, 4)    = (s16) (arg1 + 0x13);
-    M2C_FIELD(arg0, s16 *, 6)    = (s16) (arg1 + 0xC);
-    M2C_FIELD(arg0, s16 *, 8)    = (s16) (arg1 + 0x23);
-    M2C_FIELD(arg0, s16 *, 0xA)  = (s16) (arg1 + 0x1E);
-    M2C_FIELD(arg0, s16 *, 0xC)  = (s16) (arg1 + 0x19);
-    M2C_FIELD(arg0, s16 *, 0xE)  = (s16) (arg1 + 0x35);
-    M2C_FIELD(arg0, s16 *, 0x10) = (s16) (arg1 + 0x30);
-    M2C_FIELD(arg0, s16 *, 0x12) = (s16) (arg1 + 0x2B);
-    M2C_FIELD(arg0, s16 *, 0x14) = (s16) (arg1 + 0x44);
-    M2C_FIELD(arg0, s16 *, 0x16) = (s16) (arg1 + 0x3F);
-    M2C_FIELD(arg0, s16 *, 0x18) = (s16) (arg1 + 0x3A);
-    M2C_FIELD(arg0, s16 *, 0x1A) = (s16) (arg1 + 5);
-    M2C_FIELD(arg0, u16 *, 0x1C) = temp_r2;
+    arg0->unk_02    = temp_r2;
+    arg0->unk_04    = (s16) (arg1 + 0x13);
+    arg0->unk_06    = (s16) (arg1 + 0xC);
+    arg0->unk_08    = (s16) (arg1 + 0x23);
+    arg0->unk_0a  = (s16) (arg1 + 0x1E);
+    arg0->unk_0c  = (s16) (arg1 + 0x19);
+    arg0->unk_0e  = (s16) (arg1 + 0x35);
+    arg0->unk_10 = (s16) (arg1 + 0x30);
+    arg0->unk_12 = (s16) (arg1 + 0x2B);
+    arg0->unk_14 = (s16) (arg1 + 0x44);
+    arg0->unk_16 = (s16) (arg1 + 0x3F);
+    arg0->unk_18 = (s16) (arg1 + 0x3A);
+    arg0->unk_1a = (s16) (arg1 + 5);
+    arg0->unk_1c = temp_r2;
 }

@@ -1,11 +1,16 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Obj;
+
+typedef struct {
     s32 x, y, z;
 } Vec3;
 
 typedef struct {
-    u8 pad0[0xC];
+    u8 unk_00[0xC];
     Vec3 vec;
     u16 f18;
     u16 f1a;
@@ -52,42 +57,42 @@ void func_020b9d20(M2C_UNK arg0, u8 *arg1) {
             d2 = 0x400;
             break;
     }
-    if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x100)) {
-        if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x40)) {
+    if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x100)) {
+        if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x40)) {
             func_01ff832c(0x400, &v0, o, o);
         }
-        if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x80)) {
+        if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x80)) {
             func_01ff832c(-0x400, &v0, o, o);
         }
-        if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x20)) {
+        if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x20)) {
             func_01ff832c(0x400, &v1, o, o);
         }
-        if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x10)) {
+        if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x10)) {
             func_01ff832c(-0x400, &v1, o, o);
         }
-        if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x400)) {
+        if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x400)) {
             func_01ff832c(0x400, &v2, o, o);
         }
-        if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x800)) {
+        if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x800)) {
             func_01ff832c(-0x400, &v2, o, o);
         }
     } else {
-        if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x20)) {
+        if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x20)) {
             o->f1a -= d1;
         }
-        if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x10)) {
+        if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x10)) {
             o->f1a += d1;
         }
-        if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x80)) {
+        if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x80)) {
             o->f18 -= d1;
         }
-        if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x40)) {
+        if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x40)) {
             o->f18 += d1;
         }
-        if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x400)) {
+        if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x400)) {
             o->f1c -= d2;
         }
-        if ((u16) (*(u16 *) (data_0214d5fc + 2) & 0x800)) {
+        if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x800)) {
             o->f1c += d2;
         }
         if (o->f1c <= 0x1000) {

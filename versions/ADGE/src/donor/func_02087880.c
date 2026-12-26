@@ -130,7 +130,7 @@ static inline BOOL Archive_IsPaused(FSArchive *arc) {
     return (arc->flags & 0x8) ? 1 : 0;
 }
 static inline BOOL Archive_IsBusy(FSArchive *arc) {
-    return (*(volatile u32 *) &arc->flags & 0x10) ? 1 : 0;
+    return (*(u32 *) &arc->flags & 0x10) ? 1 : 0;
 }
 BOOL func_02087880(FSFile *file, u32 command) {
     FSArchive *arc = file->arc;

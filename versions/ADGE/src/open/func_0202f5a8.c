@@ -1,6 +1,25 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0x1c];
+    u8 *unk_1c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x64];
+    s32 unk_64;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4c];
+    u32 unk_4c;
+    u8 unk_50[0x8];
+    u32 unk_58;
+    u8 unk_5c[0x8];
+    u32 unk_64;
+} Obj;
+
+typedef struct {
     u32 unk_00;
     u32 unk_04;
     u32 unk_08;
@@ -19,12 +38,12 @@ void func_0202f5a8(u8 *arg0) {
     Unk12 m;
     u8 *src;
 
-    pos.unk_00 = M2C_FIELD(data_02150e58, u32 *, 0x4C);
-    pos.unk_04 = M2C_FIELD(data_02150e58, u32 *, 0x58);
-    pos.unk_08 = M2C_FIELD(data_02150e58, u32 *, 0x64);
-    if (M2C_FIELD(data_0214da84, s32 *, 0x64) == 0) {
-        M2C_FIELD(data_0214da84, s32 *, 0x64) = data_0214da80[0];
-        src                                   = (u8 *) M2C_FIELD(data_0215a064, u8 **, 0x1C) + 0x48;
+    pos.unk_00 = ((Obj *) data_02150e58)->unk_4c;
+    pos.unk_04 = ((Obj *) data_02150e58)->unk_58;
+    pos.unk_08 = ((Obj *) data_02150e58)->unk_64;
+    if (((Unk1 *) data_0214da84)->unk_64 == 0) {
+        ((Unk1 *) data_0214da84)->unk_64 = data_0214da80[0];
+        src                                   = (u8 *) ((Unk2 *) data_0215a064)->unk_1c + 0x48;
         *(Unk12 *) (data_0214da84 + 0x68)     = *(Unk12 *) src;
         func_01ff8980((s32) (data_0214da84 + 0x68));
     }

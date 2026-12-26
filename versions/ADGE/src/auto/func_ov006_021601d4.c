@@ -1,7 +1,12 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x32];
+    s16 unk_32;
+} Obj;
+
 extern void *data_0214da84;
 
 s16 func_ov006_021601d4(void) {
-    return M2C_FIELD(data_0214da84, s16 *, 0x32);
+    return ((Obj *) data_0214da84)->unk_32;
 }

@@ -2,12 +2,27 @@
 /* func_02093cbc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 *volatile data_02159e38;
+typedef struct {
+    u8 unk_00[0x6ae];
+    u16 unk_6ae;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x25];
+    s8 unk_25;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x141c];
+    u8 *unk_141c;
+} Obj;
+
+extern u8 *data_02159e38;
 
 s32 func_020ceb98(void)
 {
-    u8 *b;
-    u8 *w;
+    Unk2 *b;
+    Unk1 *w;
     s32 res;
     s32 wb;
     s32 cnt;
@@ -15,12 +30,12 @@ s32 func_020ceb98(void)
     u8 *e;
 
     res = 0;
-    b = *(u8 **)(data_02159e38 + 0x1000 + 0x41c);
-    w = b + 96;
-    wb = *(s8 *)(w + 37);
+    b = (Unk2 *) (((Obj *) data_02159e38)->unk_141c);
+    w = (Unk1 *) ((u8 *) b + 96);
+    wb = w->unk_25;
     cnt = 0;
     off = 0;
-    e = b + 584;
+    e = (u8 *) b + 584;
     do {
         s32 c;
         s32 k;
@@ -36,8 +51,8 @@ s32 func_020ceb98(void)
         off = off + 4;
     } while (cnt < 200);
     if (res <= 0) {
-        *(u8 *)(w + 37) = 0;
-        *(u16 *)(b + 1536 + 174) = *(u16 *)(b + 1536 + 174) | 1;
+        w->unk_25 = 0;
+        b->unk_6ae = b->unk_6ae | 1;
     }
-    return *(s8 *)(w + 37);
+    return w->unk_25;
 }

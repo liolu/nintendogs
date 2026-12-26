@@ -7,7 +7,7 @@ typedef struct {
     u8 d1;
     s16 h2;
     s16 h4;
-    u8 pad6[2];
+    u8 unk_06[2];
     s32 w8;
     u8 pad0c[0x264 - 0x0c];
     u8 buf[16];
@@ -15,9 +15,9 @@ typedef struct {
 
 typedef struct {
     u8 b00;
-    u8 pad01[7];
+    u8 unk_01[7];
     s32 w08;
-    u8 pad0c[4];
+    u8 unk_0c[4];
     u8 b10;
     u8 b11;
     u16 h12;
@@ -28,9 +28,9 @@ typedef struct {
     u8 b1b;
     u8 b1c;
     u8 b1d;
-    u8 pad1e[2];
+    u8 unk_1e[2];
     s32 w20;
-    u8 pad24[4];
+    u8 unk_24[4];
     u16 rec[300][5];
     u16 val;
     u8 pad_be2[0x12dc - 0xbe2];

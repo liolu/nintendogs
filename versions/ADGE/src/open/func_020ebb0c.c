@@ -1,5 +1,11 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+    s32 unk_0c;
+} Obj;
+
 extern void *data_02159e70;
 extern s32 func_02085d64(s32, s32);
 extern s32 func_02085d3c(s32, s32);
@@ -13,15 +19,15 @@ typedef struct {
 } UnkElem;
 
 void func_020ebb0c(s32 arg0, s32 arg1, s32 arg2) {
-    u8 *elem;
+    Obj *elem;
     s32 idx;
     s32 count;
     u8 *p;
     s32 i;
 
-    elem  = (u8 *) data_02159e70 + 0x1DEC + arg0 * 0x294;
-    idx   = M2C_FIELD(M2C_FIELD(elem, s32 *, 8) + arg1 * 8, s32 *, 0xC);
-    count = func_02085d64(M2C_FIELD(elem, s32 *, 0xC), idx);
+    elem  = (Obj *) ((u8 *) data_02159e70 + 0x1DEC + arg0 * 0x294);
+    idx   = M2C_FIELD(elem->unk_08 + arg1 * 8, s32 *, 0xC);
+    count = func_02085d64(elem->unk_0c, idx);
     p     = (u8 *) func_02085d3c(M2C_FIELD((u8 *) data_02159e70 + arg0 * 0x294 + 0x1000, s32 *, 0xDF8), idx);
 
     for (i = 0; i < count; i++) {

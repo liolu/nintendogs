@@ -22,7 +22,7 @@ typedef struct {
     u8 y;                   /* 0x0001 */
     s16 sx;                 /* 0x0002 */
     s16 sy;                 /* 0x0004 */
-    u8 pad0006[2];
+    u8 unk_06[2];
     s32 n;                  /* 0x0008 */
     Pos path[0x112c];       /* 0x000c */
     s32 cur;                /* 0x2264 */
@@ -53,7 +53,7 @@ typedef struct {
 } Sub;
 
 typedef struct {
-    u8 pad0000[4];
+    u8 unk_00[4];
     u32 frame;              /* 0x0004 */
     s32 step;               /* 0x0008 */
     u8 pad000c[0x12 - 0x0c];
@@ -84,12 +84,12 @@ typedef struct {
 } Game;
 
 typedef struct {
-    u8 pad00[2];
+    u8 unk_00[2];
     s16 id;                 /* 0x02 */
 } Save;
 
 typedef struct {
-    u8 pad00[0x76];
+    u8 unk_00[0x76];
     u16 x76;                /* 0x76 */
 } Stat;
 

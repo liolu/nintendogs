@@ -5,16 +5,16 @@
 typedef struct { s32 x, y, z; } VecFx32;
 
 typedef struct {
-    u8 pad0[4];
+    u8 unk_00[4];
     s32 mode;
     u8 count;
-    u8 pad9[3];
+    u8 unk_09[3];
     s32 timer;
 } State;
 
 typedef struct Obj Obj;
 struct Obj {
-    u8 pad0[0x24];
+    u8 unk_00[0x24];
     VecFx32 scale;
     u8 pad30[0x60];
     s16 f90;
@@ -29,7 +29,7 @@ struct Obj {
 };
 
 typedef struct {
-    u8 pad[0xc4];
+    u8 unk_00[0xc4];
     u16 flags;
 } Sys;
 
@@ -72,7 +72,7 @@ void func_020f5f64(Obj *p)
         } else if (p->scale.x < 0x1806) {
             s32 r = func_02067ca0(p->scale.x, 0x1806);
             s32 d = 0x10f6 - r;
-            d = ((s32)(((s64)(d) * (164) + 0x800) >> 12)) + (((s32)(((s64)((s16)RandM(0xfff)) * (0x1000) + 0x800) >> 12)) >> 10);
+            d = ((s32)(((s64) d * (164) + 0x800) >> 12)) + (((s32)(((s64)((s16)RandM(0xfff)) * (0x1000) + 0x800) >> 12)) >> 10);
             p->scale.x += d;
             p->scale.y += d;
             p->scale.z += d;

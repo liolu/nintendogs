@@ -174,7 +174,7 @@ typedef struct SoundStreamFlags {
 typedef struct AdpcmState {
     s16 sample;
     u8 stepIndex;
-    u8 pad_03;
+    u8 unk_03;
 } AdpcmState;
 typedef struct SoundNextStreamParam {
     u32 slotNo;

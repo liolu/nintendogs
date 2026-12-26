@@ -1,9 +1,20 @@
 /* compiler: 1.2/base */
 /* func_020ec16c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u8 data_02132470[];
-extern u8 data_021321bc[];
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+} Obj;
+
 extern s32 func_02028108(u8 *p);
 extern s32 func_02028120(u8 *p);
 extern void func_0202761c(u8 *p, s32 *a);
@@ -42,12 +53,12 @@ void func_020fde70(s32 *out, u8 *p1, s32 p2) {
     s32 Q3;
     s32 p6;
     s32 t4;
-    u8 *rec;
-    u8 *q;
+    Obj *rec;
+    Unk1 *q;
 
     a   = func_02028108(p1);
     b   = func_02028120(p1);
-    rec = data_02132470 + p2 * 168;
+    rec = (Obj *) (data_02132470 + p2 * 168);
     func_0202761c(p1, la);
     func_02027168(p1, buf, 11);
     F[0] = buf[0];
@@ -63,21 +74,21 @@ void func_020fde70(s32 *out, u8 *p1, s32 p2) {
     F[7] = buf[7];
     F[8] = buf[8];
 
-    c1 = *(u8 *) (rec + 1);
+    c1 = rec->unk_01;
     if (c1 != 0) {
         v   = *(s16 *) (data_021321bc + c1 * 138 + a * 6 + 2);
-        t10 = ((s32) (((s64) (v) * (b) + 0x800) >> 12));
+        t10 = ((s32) (((s64) v * (b) + 0x800) >> 12));
     } else {
         t10 = b;
     }
 
-    q    = rec + a * 6;
-    w    = *(s16 *) (q + 4);
+    q    = (Unk1 *) ((u8 *) rec + a * 6);
+    w    = q->unk_04;
     F[0] = ((s32) (((s64) (F[0]) * (w) + 0x800) >> 12));
     F[1] = ((s32) (((s64) (F[1]) * (w) + 0x800) >> 12));
     F[2] = ((s32) (((s64) (F[2]) * (w) + 0x800) >> 12));
 
-    w2   = *(s16 *) (q + 6);
+    w2   = q->unk_06;
     F[3] = ((s32) (((s64) (F[3]) * (w2) + 0x800) >> 12));
     X1   = F[0] + F[3];
     F[4] = ((s32) (((s64) (F[4]) * (w2) + 0x800) >> 12));
@@ -85,7 +96,7 @@ void func_020fde70(s32 *out, u8 *p1, s32 p2) {
     F[5] = ((s32) (((s64) (F[5]) * (w2) + 0x800) >> 12));
     Z    = F[2] + F[5];
 
-    w3 = *(s16 *) (q + 8);
+    w3 = q->unk_08;
 
     F[3] = v3;
     F[4] = v4;
@@ -98,14 +109,14 @@ void func_020fde70(s32 *out, u8 *p1, s32 p2) {
     T    = F[7] + Y;
     U    = F[8] + Z;
 
-    Q1   = ((s32) (((s64) (b) * (S) + 0x800) >> 12));
+    Q1   = ((s32) (((s64) b * (S) + 0x800) >> 12));
     o[0] = la[0] + Q1;
-    Q2   = ((s32) (((s64) (b) * (T) + 0x800) >> 12));
+    Q2   = ((s32) (((s64) b * (T) + 0x800) >> 12));
     o[1] = la[1] + Q2;
-    Q3   = ((s32) (((s64) (b) * (U) + 0x800) >> 12));
+    Q3   = ((s32) (((s64) b * (U) + 0x800) >> 12));
     o[2] = la[2] + Q3;
 
-    R = ((s32) (((s64) (t10) * (0x800) + 0x800) >> 12));
+    R = ((s32) (((s64) t10 * (0x800) + 0x800) >> 12));
     func_01ff832c(R, &F[3], o, out3);
 
     *(T3 *) out = *(T3 *) out3;

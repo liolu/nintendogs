@@ -22,7 +22,7 @@ typedef struct {
 } Rope;
 
 typedef struct {
-    u8 pad00[0x3c];
+    u8 unk_00[0x3c];
     VecFx32 pos;      /* 0x3c */
     MtxFx43 mtx;      /* 0x48 */
 } Seg;
@@ -33,7 +33,7 @@ typedef struct {
 } SegTbl;
 
 typedef struct {
-    u8 pad00[0x1c];
+    u8 unk_00[0x1c];
     s16 base;         /* 0x1c */
     u8 pad1e[0x2c - 0x1e];
     s16 id;           /* 0x2c */

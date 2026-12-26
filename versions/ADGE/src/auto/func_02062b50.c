@@ -1,34 +1,14 @@
 /* compiler: 1.2/base */
 /* func_02062f38 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u8 data_0213ca04[];
-extern u8 data_0213ca34[];
-extern u8 data_0213ca5c[];
-extern u8 data_0213ca74[];
-extern u8 data_0213ca84[];
-extern u8 data_0213ca8c[];
-extern u8 data_0213ca94[];
-extern u8 data_0213ca9c[];
-extern u8 data_0213caa4[];
-extern u8 data_0213caa8[];
-extern u8 data_0213caac[];
-extern u8 data_0213cab0[];
-extern u8 data_0213cab4[];
-extern u8 data_0213cab8[];
-extern u8 data_0213cabc[];
-extern u8 data_0213cac0[];
-extern u8 data_0213cac4[];
-extern u8 data_0213cac8[];
-extern u8 data_0213cacc[];
-extern u8 data_0213cad0[];
-extern u8 data_0213cad4[];
 extern void func_02062f30(u32 *a, void *b, s32 c);
 extern void func_0206306c(u32 *a, void *b, void *c);
 
 typedef struct {
     u32 a[9];
-    u16 pad;
+    u16 unk_24;
     u16 b[19];
 } Frame58;
 typedef struct {

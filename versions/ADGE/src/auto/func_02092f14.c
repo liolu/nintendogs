@@ -6,13 +6,13 @@ typedef s32 fx32;
 typedef s64 fx64;
 
 typedef struct {
-    u8 pad[0xc0];
+    u8 unk_00[0xc0];
     u8 sm[4];
     u8 lv[31][4];
 } Obj;
 
 typedef struct {
-    u8 pad[0xc0];
+    u8 unk_00[0xc0];
     u8 lv[32][4];
 } ObjS;
 
@@ -38,7 +38,6 @@ void func_02092f14(Obj *p, u32 c0, u32 n) {
     s32 k;
     s32 mx;
     s32 m;
-    s32 v;
     s32 mxa;
     s32 dv;
     u8 bv;

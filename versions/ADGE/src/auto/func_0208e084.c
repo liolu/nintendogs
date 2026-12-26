@@ -2,6 +2,18 @@
 /* func_0209fb38 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xe];
+    s16 unk_0e;
+    u8 unk_10[0xa];
+    u16 unk_1a;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x1a];
+    s16 unk_1a;
+} Obj;
+
 extern s32 data_02154350[];
 extern s32 data_02154330[];
 extern s32 data_0215422c[];
@@ -22,7 +34,6 @@ s32 func_0208e084(u32 param_1, s32 param_2, s32 param_3) {
     s32 *puVar5;
     s32 *piVar3;
     s32 *piVar4;
-    u32 uVar6;
     u32 uVar7;
     s32 iVar8;
     s32 iVar9;
@@ -57,10 +68,10 @@ s32 func_0208e084(u32 param_1, s32 param_2, s32 param_3) {
         piVar3                         = data_02154350;
         iVar9                          = 0;
         iVar8                          = *piVar3;
-        *(s16 *) ((u8 *) piVar3 + 0xe) = 0;
+        ((Unk1 *) piVar3)->unk_0e = 0;
         if (iVar8 != 0) {
             if (piVar3[7] != 0) {
-                u16 uVar0             = *(u16 *) ((u8 *) piVar3 + 0x1a);
+                u16 uVar0             = ((Unk1 *) piVar3)->unk_1a;
                 uVar1                 = *(u16 *) (piVar3 + 6);
                 *(s16 *) (piVar3 + 6) = 0;
                 piVar3[7]             = 0;
@@ -73,15 +84,15 @@ s32 func_0208e084(u32 param_1, s32 param_2, s32 param_3) {
         if (param_3 > 10) {
             piVar2[7]                       = 1;
             *(s16 *) (piVar2 + 6)           = 0;
-            *(s16 *) ((u8 *) piVar2 + 0x1a) = (s16) param_3;
+            ((Obj *) piVar2)->unk_1a = (s16) param_3;
         }
         if (piVar2[0x43] != 0) {
             piVar3                         = data_02154350;
-            *(s16 *) ((u8 *) piVar3 + 0xe) = 60;
+            ((Unk1 *) piVar3)->unk_0e = 60;
             *(s16 *) (piVar3 + 4)          = 60;
         } else {
             piVar3                         = data_02154350;
-            *(s16 *) ((u8 *) piVar3 + 0xe) = 100;
+            ((Unk1 *) piVar3)->unk_0e = 100;
             *(s16 *) (piVar3 + 4)          = 100;
         }
     }

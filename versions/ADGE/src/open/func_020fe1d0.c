@@ -1,9 +1,6 @@
 #include "m2c.h"
 extern void *data_0215a034;
 #pragma opt_strength_reduction off
-extern u8 *data_02159e70;
-extern void *data_0215a04c;
-extern u8 *data_0214da84;
 s32 func_020ec050(s32, u16);
 void func_020eb9fc(s32, u16, s32);
 void func_020d5a60(s32, s32);

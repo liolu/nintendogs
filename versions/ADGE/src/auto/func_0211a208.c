@@ -2,16 +2,22 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    s16 unk_06;
+} Obj;
+
 void func_0211a25c(void);
 
-void func_0211a208(s32 arg0) {
+void func_0211a208(Obj *arg0) {
     u16 temp_r1;
 
-    temp_r1 = M2C_FIELD(arg0, u16 *, 4);
+    temp_r1 = arg0->unk_04;
     switch (temp_r1) {                              /* irregular */
         case 0x0:
-            M2C_FIELD(arg0, u16 *, 4) = 0x400U;
-            M2C_FIELD(arg0, s16 *, 6) = 0;
+            arg0->unk_04 = 0x400U;
+            arg0->unk_06 = 0;
             return;
         case 0x400:
             func_0211a25c();

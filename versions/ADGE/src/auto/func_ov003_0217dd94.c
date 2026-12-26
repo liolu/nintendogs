@@ -1,6 +1,15 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x4c];
+    s32 unk_4c;
+    u8 unk_50[0x8];
+    s32 unk_58;
+    u8 unk_5c[0x8];
+    s32 unk_64;
+} Obj;
+
 void func_020447ac(void *, s32, s32, s32);
 void func_01ff832c(s32, s32 *, void *, void *);
 void func_02039128(void *);
@@ -17,9 +26,9 @@ void func_ov003_0217dd94(void *arg0) {
     s32 w58;
     s32 w64;
 
-    w4c    = *(s32 *) ((u8 *) &data_02150e58 + 0x4C);
-    w58    = *(s32 *) ((u8 *) &data_02150e58 + 0x58);
-    w64    = *(s32 *) ((u8 *) &data_02150e58 + 0x64);
+    w4c    = ((Obj *) &data_02150e58)->unk_4c;
+    w58    = ((Obj *) &data_02150e58)->unk_58;
+    w64    = ((Obj *) &data_02150e58)->unk_64;
     blk[0] = w4c;
     blk[1] = w58;
     blk[2] = w64;

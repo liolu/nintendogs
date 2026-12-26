@@ -10,7 +10,7 @@ typedef struct {
 } SubB;
 
 typedef struct {
-    u8 pad0[6];
+    u8 unk_00[6];
     s16 f6;
     u8 pad8[0x85c - 8];
     SubA a;          /* 0x85c */
@@ -18,7 +18,7 @@ typedef struct {
 } Obj;
 
 typedef struct {
-    u8 pad[0x30];
+    u8 unk_00[0x30];
     Obj *obj;
 } Mgr;
 

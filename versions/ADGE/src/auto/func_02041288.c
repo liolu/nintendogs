@@ -2,10 +2,15 @@
 /* func_020415a8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+typedef struct {
+    u8 unk_00[0x9e8];
+    u8 *unk_9e8;
+} Obj;
+
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
@@ -18,16 +23,16 @@ void func_02041288(u8 *param_1)
 
     one = 1;
     q = param_1 + 210;
-    SwapByte(one, (vu8 *)q);
+    SwapByte(one, (u8 *)q);
     big = 0x2710;
     zero = 0;
-    *(u16 *)(*(u8 **)(param_1 + 0x9e8) + 24) = big;
-    SwapByte(one, (vu8 *)q);
-    *(u16 *)(*(u8 **)(param_1 + 0x9e8) + 28) = zero;
-    SwapByte(one, (vu8 *)q);
-    *(u16 *)(*(u8 **)(param_1 + 0x9e8) + 26) = big;
-    SwapByte(one, (vu8 *)q);
-    *(u16 *)(*(u8 **)(param_1 + 0x9e8) + 34) = zero;
-    SwapByte(one, (vu8 *)q);
-    *(u16 *)(*(u8 **)(param_1 + 0x9e8) + 36) = zero;
+    *(u16 *)(((Obj *) param_1)->unk_9e8 + 24) = big;
+    SwapByte(one, (u8 *)q);
+    *(u16 *)(((Obj *) param_1)->unk_9e8 + 28) = zero;
+    SwapByte(one, (u8 *)q);
+    *(u16 *)(((Obj *) param_1)->unk_9e8 + 26) = big;
+    SwapByte(one, (u8 *)q);
+    *(u16 *)(((Obj *) param_1)->unk_9e8 + 34) = zero;
+    SwapByte(one, (u8 *)q);
+    *(u16 *)(((Obj *) param_1)->unk_9e8 + 36) = zero;
 }

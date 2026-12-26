@@ -1,6 +1,12 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_0200c574 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x91];
+    s8 unk_91;
+    s8 unk_92;
+} Obj;
 extern u8 *data_0214da84;
 typedef struct {
     u32 w[3];
@@ -22,24 +28,24 @@ void func_0200c564(u8 *param_1, u32 *param_2) {
     idx          = (u16) idx;
     switch (idx) {
         case 0:
-            if (*(s8 *) (param_1 + 0x91) == 0 && *(s8 *) (param_1 + 0x92) == 0) {
+            if (((Obj *) param_1)->unk_91 == 0 && ((Obj *) param_1)->unk_92 == 0) {
                 SwapByte(2, param_1 + 0x91);
             }
             break;
         case 1:
-            if (*(s8 *) (param_1 + 0x91) == 0 && *(s8 *) (param_1 + 0x92) == 0) {
+            if (((Obj *) param_1)->unk_91 == 0 && ((Obj *) param_1)->unk_92 == 0) {
                 SwapByte(2, param_1 + 0x92);
             }
             break;
         case 2:
         case 3:
-            if (*(s8 *) (param_1 + 0x91) != 0) {
+            if (((Obj *) param_1)->unk_91 != 0) {
                 SwapByte(0, param_1 + 0x91);
             }
             break;
         case 4:
         case 5:
-            if (*(s8 *) (param_1 + 0x92) != 0) {
+            if (((Obj *) param_1)->unk_92 != 0) {
                 SwapByte(0, param_1 + 0x92);
             }
             break;

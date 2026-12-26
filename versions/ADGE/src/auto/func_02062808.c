@@ -3,6 +3,11 @@
 #include "ctx.h"
 
 typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Obj;
+
+typedef struct {
     u32 lo;
     u32 hi;
 } D2;
@@ -10,7 +15,7 @@ typedef struct {
 extern s32 lbl_0205c4d0(s32 a, s32 b, u32 c, u32 d);
 extern u64 func_0205b5a0(s32 a, s32 b, u32 c, u32 d);
 extern u64 func_02062318(u32 lo, u32 hi, s32 *e);
-extern s32 func_02063674(u32 a, volatile u64 *b);
+extern s32 func_02063674(u32 a, u64 *b);
 extern void func_02062b50(u8 *a, s32 b);
 extern u64 func_020623d8(u32 lo, u32 hi, s32 b);
 extern u64 func_0205ad2c(u32 lo, u32 hi);
@@ -47,7 +52,7 @@ void func_02062808(u32 *param_1, D2 x) {
     volatile D2 c1;
     D2 c2;
     D2 w;
-    volatile D2 *pw;
+    D2 *pw;
     u8 arrA[38];
     u8 arrB[38];
     s32 n;
@@ -63,10 +68,10 @@ void func_02062808(u32 *param_1, D2 x) {
 
     sign = (x.hi & 0x80000000) != 0;
     lo   = x.lo;
-    hi   = *(vu32 *) &x.hi;
+    hi   = *(u32 *) &x.hi;
     if (lbl_0205c4d0(0, 0, lo, hi)) {
         PutB((u8 *) param_1, sign);
-        *(u16 *) ((u8 *) param_1 + 2) = 0;
+        ((Obj *) param_1)->unk_02 = 0;
         PutB((u8 *) param_1 + 4, 1);
         PutB((u8 *) param_1 + 5, 0);
         return;
@@ -76,7 +81,7 @@ void func_02062808(u32 *param_1, D2 x) {
     cls   = Cls(lo, hi);
     if (cls <= 2) {
         PutB((u8 *) param_1, sign);
-        *(u16 *) ((u8 *) param_1 + 2) = 0;
+        ((Obj *) param_1)->unk_02 = 0;
         PutB((u8 *) param_1 + 4, 1);
         c2 = x;
         PutB((u8 *) param_1 + 5, (Cls(c2.lo, c2.hi) == 1) ? 0x4e : 0x49);
@@ -90,14 +95,14 @@ void func_02062808(u32 *param_1, D2 x) {
     m    = func_02062318(x.lo, x.hi, &e);
     mh   = (u32) (m >> 32);
     ml   = (u32) m;
-    pw   = (volatile D2 *) &w;
+    pw   = (D2 *) &w;
     w.lo = ml;
     w.hi = mh;
     wl   = pw->lo;
     if (wl != 0) {
-        n = func_02063674(wl, (volatile u64 *) pw);
+        n = func_02063674(wl, (u64 *) pw);
     } else {
-        n = func_02063674(pw->hi | 0x100000, (volatile u64 *) pw) + 32;
+        n = func_02063674(pw->hi | 0x100000, (u64 *) pw) + 32;
     }
     t = 53 - n;
     func_02062b50(arrB, e - t);

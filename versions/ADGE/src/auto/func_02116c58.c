@@ -1,6 +1,11 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x48b8];
+    s32 unk_48b8;
+} Obj;
+
 s32 func_020ee348();                                /* extern */
 extern void *data_02159e70;
 
@@ -12,7 +17,7 @@ s32 func_02116c58(void) {
         if (func_020ee348() == 1) {
             var_r4 = 1;
         }
-    } else if (M2C_FIELD(data_02159e70, s32 *, 0x48B8) == 5) {
+    } else if (((Obj *) data_02159e70)->unk_48b8 == 5) {
         var_r4 = 0;
     }
     return var_r4;

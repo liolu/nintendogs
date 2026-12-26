@@ -1,6 +1,7 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte all" */
 /* func_0206070c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     unsigned char justification_options;
@@ -36,7 +37,6 @@ extern int lbl_0205c4d0(double a, double b);
 extern char *func_02062130(char *d, const char *s);
 extern char *func_02060e2c(long num, char *buff, print_format format);
 
-extern const char data_0213c9f8[];
 extern const char data_0213c9c8[];
 extern const char data_0213c9d0[];
 extern const char data_0213c9d8[];

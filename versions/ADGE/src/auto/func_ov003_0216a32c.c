@@ -3,16 +3,16 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef volatile u8 vu8;
+typedef u8 u8;
 
 extern void func_020264e4(u8 *p);
 extern void func_02025594(u8 *p);
 extern void func_02023644(u8 *p, u32 a, u32 b);
 extern void func_0202d804(u8 *p, u32 a);
 
-static inline void SwapByte(u32 v, vu8 *p)
+static inline void SwapByte(u32 v, u8 *p)
 {
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 void func_ov003_0216a32c(u8 *param_1)

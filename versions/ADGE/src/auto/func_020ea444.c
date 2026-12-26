@@ -2,6 +2,21 @@
 /* func_021111c0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x860];
+    u32 unk_860;
+} Obj;
+
 extern u8 *data_02159e70;
 extern u8 data_0214d624[];
 
@@ -12,23 +27,23 @@ extern void func_020e23fc(s32 a);
 extern void func_020ddbc8(void);
 
 void func_020ea444(u8 *p) {
-    u8 *r4;
+    Unk1 *r4;
     u8 *base;
     s32 a, b, r;
 
     base = data_02159e70;
     base += 0x4000;
-    r4 = p + 0x1c84;
-    if (*(u32 *) (base + 0x860) == 0) {
+    r4 = (Unk1 *) (p + 0x1c84);
+    if (((Obj *) base)->unk_860 == 0) {
         return;
     }
-    if (*(s16 *) (r4 + 4) != -1) {
+    if (r4->unk_04 != -1) {
         return;
     }
-    if (*(u32 *) r4 == 0) {
+    if (*(u32 *) (u8 *) r4 == 0) {
         return;
     }
-    if ((*(u16 *) (data_0214d624 + 2) & 2) == 0) {
+    if ((((Unk2 *) data_0214d624)->unk_02 & 2) == 0) {
         return;
     }
     a = (s16) (s32) * (u8 *) data_0214d624;
@@ -43,7 +58,7 @@ void func_020ea444(u8 *p) {
                 return;
             }
             func_020e23fc(0);
-            *(u32 *) r4 = 0;
+            *(u32 *) (u8 *) r4 = 0;
             func_020ddbc8();
             return;
         case 1:
@@ -54,7 +69,7 @@ void func_020ea444(u8 *p) {
                 return;
             }
             func_020e23fc(0);
-            *(u32 *) r4 = 0;
+            *(u32 *) (u8 *) r4 = 0;
             func_020ddbc8();
             return;
         case 2:
@@ -65,11 +80,11 @@ void func_020ea444(u8 *p) {
                 return;
             }
             func_020e23fc(0);
-            *(u32 *) r4 = 0;
+            *(u32 *) (u8 *) r4 = 0;
             func_020ddbc8();
             return;
         default:
-            *(s16 *) (r4 + 4) = -1;
+            r4->unk_04 = -1;
             return;
     }
 }

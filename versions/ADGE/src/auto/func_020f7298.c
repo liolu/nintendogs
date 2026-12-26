@@ -8,25 +8,25 @@ typedef struct {
 } VecFx32;
 
 typedef struct {
-    u8 pad00[0x54];
+    u8 unk_00[0x54];
     s32 f54;            /* 0x54 */
 } Eff;
 
 typedef struct {
-    u8 pad00[0xc];
+    u8 unk_00[0xc];
     fx32 fc;            /* 0x0c */
-    u8 pad10[0xc];
+    u8 unk_10[0xc];
     Eff *eff;           /* 0x1c */
 } Work;
 
 typedef struct Dog {
-    u8 pad00[0x88];
+    u8 unk_00[0x88];
     s16 f88;            /* 0x88 */
-    u8 pad8a[0x12];
+    u8 unk_8a[0x12];
     s16 f9c;            /* 0x9c */
-    u8 pad9e[0xa];
+    u8 unk_9e[0xa];
     s32 fa8;            /* 0xa8 */
-    u8 padac[4];
+    u8 unk_ac[4];
     VecFx32 fb0;        /* 0xb0 */
     VecFx32 pos;        /* 0xbc */
     u8 padc8[0x190 - 0xc8];
@@ -37,26 +37,26 @@ typedef struct Dog {
 typedef struct {
     u32 seed;           /* 0x00 */
     Dog *dog;           /* 0x04 */
-    u8 pad08[0x18];
+    u8 unk_08[0x18];
     s16 count;          /* 0x20 */
 } Game;
 
 typedef struct {
-    u8 pad00[0x30];
+    u8 unk_00[0x30];
     VecFx32 v30;        /* 0x30 */
     u8 pad3c[0xc];
     VecFx32 v48;        /* 0x48 */
 } Cam;
 
 typedef struct {
-    u8 pad00[0x1c];
+    u8 unk_00[0x1c];
     Cam *cam;           /* 0x1c */
-    u8 pad20[0x64];
+    u8 unk_20[0x64];
     u16 flags;          /* 0x84 */
 } Sys;
 
 typedef struct {
-    u8 pad00[0x4c];
+    u8 unk_00[0x4c];
     fx32 m[3][3];       /* 0x4c */
 } CamMtx;
 
@@ -159,7 +159,7 @@ s32 func_020f7298(Dog *p) {
     dir0.y = d.y;
     func_0206810c(&dir0, &d, &cr);
     a -= cr.y >> 4;
-    k        = ((s32) (((s64) (r2) * (0x333) + 0x800) >> 12)) + 0x333;
+    k        = ((s32) (((s64) r2 * (0x333) + 0x800) >> 12)) + 0x333;
     p->fb0.x = ((s32) (((s64) (dir.x) * (k) + 0x800) >> 12));
     p->fb0.y = ((s32) (((s64) (dir.y) * (k) + 0x800) >> 12));
     p->fb0.z = ((s32) (((s64) (dir.z) * (k) + 0x800) >> 12));

@@ -20,10 +20,10 @@ void func_0201f37c(int param_1) {
     q[41]       = v;
     p           = base + 0x93;
     ten         = 10;
-    *(u8 *) (p) = (u8) (ten);
+    *(u8 *) p = (u8) ten;
     p           = base + 0x97;
     two         = 2;
-    *(u8 *) (p) = (u8) (two);
+    *(u8 *) p = (u8) two;
     func_02026c14(param_1);
     func_02025a74(param_1);
     func_0201f49c(param_1);

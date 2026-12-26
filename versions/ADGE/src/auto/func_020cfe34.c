@@ -1,11 +1,16 @@
 #include "engine.h"
 #include "m2c.h"
 
-s32 func_020cfe34(s32 arg0) {
+typedef struct {
+    u8 unk_00[0x72];
+    u8 unk_72;
+} Obj;
+
+s32 func_020cfe34(Obj *arg0) {
     s32 var_r0;
 
     var_r0 = 0;
-    if ((u32) M2C_FIELD(arg0, u8 *, 0x72) >= 5U) {
+    if ((u32) arg0->unk_72 >= 5U) {
         var_r0 = 1;
     }
     return var_r0;

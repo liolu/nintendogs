@@ -1,8 +1,13 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x12e];
+    u16 unk_12e;
+} Obj;
+
 void func_ov003_021877e0(void *, s32);
 
-void func_ov003_0218773c(void *arg0) {
-    *(u16 *) ((u8 *) arg0 + 0x12E) = 0xA000;
+void func_ov003_0218773c(Obj *arg0) {
+    arg0->unk_12e = 0xA000;
     func_ov003_021877e0(arg0, 7);
 }

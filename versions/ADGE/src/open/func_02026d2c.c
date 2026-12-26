@@ -1,15 +1,20 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x8d];
+    s8 unk_8d;
+    u8 unk_8e[0x3fa];
+    s32 unk_488;
+} Obj;
 extern u16 *data_0215a04c;
-extern u16 data_ov003_02198808[];
 s32 func_02027884(M2C_UNK, M2C_UNK);                /* extern */
-extern M2C_UNK data_021390a8;
-extern s8 data_0213aa2d[];
 s64 func_02080d64();
 void func_02080df4();
 s32 func_020ce5fc();
 void func_020ce618();
 void func_020ce1a0();
-s32 func_02026d2c(s32 arg0) {
+s32 func_02026d2c(Obj *arg0) {
     u16 v = *data_0215a04c;
 
     if (v == 1) {
@@ -27,5 +32,5 @@ s32 func_02026d2c(s32 arg0) {
     if (v == 0x11) {
         return 0;
     }
-    return *(s32 *) (arg0 + 0x488) > data_ov003_02198808[*(s8 *) (arg0 + 0x8D)];
+    return arg0->unk_488 > data_ov003_02198808[arg0->unk_8d];
 }

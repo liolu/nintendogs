@@ -2,6 +2,21 @@
 /* func_02063454 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Obj;
+
 extern void func_02063520(u32 a, u32 b);
 
 void func_0206306c(u8 *param_1, u8 *param_2, u8 *param_3) {
@@ -52,11 +67,11 @@ void func_0206306c(u8 *param_1, u8 *param_2, u8 *param_3) {
             iVar1   = iVar1 - 1;
         } while (iVar1 > 0);
     }
-    *(s16 *) (param_1 + 2) = *(s16 *) (param_2 + 2) + *(s16 *) (param_3 + 2);
+    ((Obj *) param_1)->unk_02 = ((Unk1 *) param_2)->unk_02 + ((Unk2 *) param_3)->unk_02;
     if (uVar8 != 0) {
         puVar7                 = puVar7 - 1;
         *puVar7                = (u8) uVar8;
-        *(s16 *) (param_1 + 2) = *(s16 *) (param_1 + 2) + 1;
+        ((Obj *) param_1)->unk_02 = ((Obj *) param_1)->unk_02 + 1;
     }
     uVar8 = 0;
     for (; ((s32) uVar8 < 0x20 && (puVar7 < puVar6)); puVar7 = puVar7 + 1) {

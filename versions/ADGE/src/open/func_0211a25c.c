@@ -1,40 +1,68 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x68];
+    s16 unk_68;
+    s16 unk_6a;
+    s16 unk_6c;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    u8 unk_06[0x6];
+    s32 unk_0c;
+    u8 unk_10[0xc];
+    u8 *unk_1c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x6c];
+    s16 unk_6c;
+} Obj;
 extern void *data_0215a064;
 extern s32 func_01ffdb08(s32);
 extern s32 func_0202816c(s32);
-void func_0211a25c(u8 *arg0) {
-    s32 obj;
-    u8 *temp_r4;
+void func_0211a25c(Unk1 *arg0) {
+    Unk3 *obj;
+    Unk2 *temp_r4;
 
-    if (M2C_FIELD(data_0215a064, s16 *, 0x6C) == -1) {
+    if (((Obj *) data_0215a064)->unk_6c == -1) {
         return;
     }
-    M2C_FIELD(arg0, u16 *, 0x4) = 1;
-    M2C_FIELD(arg0, s32 *, 0xC) = 1;
-    temp_r4                     = M2C_FIELD(arg0, u8 **, 0x1C);
-    if (temp_r4 == NULL) {
+    arg0->unk_04 = 1;
+    arg0->unk_0c = 1;
+    temp_r4                     = (Unk2 *) (arg0->unk_1c);
+    if ((u8 *) temp_r4 == NULL) {
         return;
     }
-    M2C_FIELD(temp_r4, s16 *, 0x6) = M2C_FIELD(data_0215a064, s16 *, 0x6C);
-    if (M2C_FIELD(data_0215a064, s16 *, 0x6C) < 0) {
+    temp_r4->unk_06 = ((Obj *) data_0215a064)->unk_6c;
+    if (((Obj *) data_0215a064)->unk_6c < 0) {
         goto neg;
     }
-    obj = func_0202816c(func_01ffdb08(M2C_FIELD(data_0215a064, s16 *, 0x6C)));
-    switch (M2C_FIELD(temp_r4, s16 *, 0x4)) {
+    obj = (Unk3 *) (func_0202816c(func_01ffdb08(((Obj *) data_0215a064)->unk_6c)));
+    switch (temp_r4->unk_04) {
         case 1:
-            M2C_FIELD(temp_r4, s16 *, 0x8) = M2C_FIELD(obj, s16 *, 0x68);
+            temp_r4->unk_08 = obj->unk_68;
             return;
         case 2:
         case 6:
-            M2C_FIELD(temp_r4, s16 *, 0x8) = M2C_FIELD(obj, s16 *, 0x6A);
+            temp_r4->unk_08 = obj->unk_6a;
             return;
         case 3:
-            M2C_FIELD(temp_r4, s16 *, 0x8) = M2C_FIELD(obj, s16 *, 0x6C);
+            temp_r4->unk_08 = obj->unk_6c;
             return;
         default:
-            M2C_FIELD(temp_r4, s16 *, 0x8) = -1;
+            temp_r4->unk_08 = -1;
             return;
     }
 neg:
-    M2C_FIELD(temp_r4, s16 *, 0x8) = -1;
+    temp_r4->unk_08 = -1;
 }

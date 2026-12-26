@@ -2,12 +2,17 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x214];
+    s32 *unk_214;
+} Obj;
+
 void func_ov004_0215a1d0(void);
 
-void func_0210d7b4(s32 arg0) {
+void func_0210d7b4(Obj *arg0) {
     s32 *temp_r1;
 
-    temp_r1 = M2C_FIELD(arg0, s32 **, 0x214);
+    temp_r1 = arg0->unk_214;
     if (*temp_r1 != 0) {
         return;
     }

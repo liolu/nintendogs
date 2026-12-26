@@ -1,21 +1,34 @@
 #include "m2c.h"
-void func_02022b6c(u8 *arg0) {
+
+typedef struct {
+    u8 unk_00[0xa3];
+    u8 unk_a3;
+    u8 unk_a4;
+    u8 unk_a5;
+    u8 unk_a6;
+    u8 unk_a7[0x49];
+    s16 unk_f0;
+    s16 unk_f2;
+    u8 unk_f4[0x2e];
+    u16 unk_122;
+} Obj;
+void func_02022b6c(Obj *arg0) {
     s32 a;
     s16 b;
     u8 c;
     u8 d;
 
-    if (M2C_FIELD(arg0, u8 *, 0xA3) == 0) {
+    if (arg0->unk_a3 == 0) {
         return;
     }
-    a = M2C_FIELD(arg0, s16 *, 0xF2) + 0xC;
-    c = M2C_FIELD(arg0, u8 *, 0xA6);
-    b = M2C_FIELD(arg0, s16 *, 0xF0);
+    a = arg0->unk_f2 + 0xC;
+    c = arg0->unk_a6;
+    b = arg0->unk_f0;
     if (b != a) {
         return;
     }
-    d = M2C_FIELD(arg0, u8 *, 0xA5);
+    d = arg0->unk_a5;
     if (d == c) {
-        M2C_FIELD(arg0, u16 *, 0x122) += 1;
+        arg0->unk_122 += 1;
     }
 }

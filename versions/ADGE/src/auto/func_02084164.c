@@ -47,7 +47,7 @@ typedef struct Desc {
 typedef struct TexAnim {
     u16 a;
     u16 b;
-    u16 pad[2];
+    u16 unk_04[2];
     u16 flag0 : 1;
     u16 flags1 : 15;
 } TexAnim;
@@ -62,17 +62,17 @@ typedef struct ColAnim {
 
 typedef struct Rec {
     Desc *desc;
-    u32 pad04;
+    u32 unk_04;
     TexAnim *p8;
-    u32 pad0c;
+    u32 unk_0c;
     ColAnim *q10;
 } Rec;
 
 typedef struct Obj {
-    u8 pad00[8];
+    u8 unk_00[8];
     u32 list[4];
     Rec *rec;
-    u32 pad1c;
+    u32 unk_1c;
     VecFx32 pos;
     u8 pad2c[14];
     s16 t3a;
@@ -92,7 +92,7 @@ typedef struct Obj {
 } Obj;
 
 typedef struct Ent {
-    u32 pad00[2];
+    u32 unk_00[2];
     VecFx32 pos;
     VecFx32 v;
     VecFx32 w;

@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_0207e4e8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct SHA1Context {
     u32 Intermediate_Hash[5];
@@ -10,7 +11,6 @@ typedef struct SHA1Context {
     u8 Message_Block[64];
 } SHA1Context;
 
-extern int data_02153e00;
 typedef struct {
     u32 k[4];
 } SHA1K;

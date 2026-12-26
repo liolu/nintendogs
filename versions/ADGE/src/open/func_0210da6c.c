@@ -1,25 +1,41 @@
 #include "m2c.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xac];
+    s32 unk_ac;
+    u8 unk_b0[0x48];
+    s32 unk_f8;
+    u8 unk_fc[0x24];
+    s32 unk_120;
+    u8 unk_124[0x4];
+    s32 unk_128;
+    s32 unk_12c;
+    u8 unk_130[0xc0];
+    M2C_UNK *unk_1f0;
+    u8 unk_1f4[0x20];
+    s32 unk_214;
+} Obj;
 s32 func_020038a8(s32 *, M2C_UNK);
 void func_0210d7ec(s32);
 void func_0210d850(s32);
 M2C_UNK func_020a7924();                    /* extern */
 extern M2C_UNK func_0210d948;
-extern s32 data_02131a28[];
-void func_0210da6c(s32 arg0, s32 arg1) {
+void func_0210da6c(Obj *arg0, s32 arg1) {
     s32 temp_r1;
 
-    func_020a7924(arg0, 0x72);
-    M2C_FIELD(arg0, void (**)(s32), 0x1F4) = func_0210d850;
-    M2C_FIELD(arg0, void (**)(s32), 0x1F8) = func_0210d7ec;
-    M2C_FIELD(arg0, M2C_UNK **, 0x1F0)     = &func_0210d948;
-    M2C_FIELD(arg0, s32 *, 0x214)          = func_020038a8((s32 *) arg1, 4);
-    temp_r1                                = M2C_FIELD(arg0, s32 *, 0x214);
+    func_020a7924((s32) arg0, 0x72);
+    M2C_FIELD((s32) arg0, void (**)(s32), 0x1F4) = func_0210d850;
+    M2C_FIELD((s32) arg0, void (**)(s32), 0x1F8) = func_0210d7ec;
+    arg0->unk_1f0     = &func_0210d948;
+    arg0->unk_214          = func_020038a8((s32 *) arg1, 4);
+    temp_r1                                = arg0->unk_214;
     if (temp_r1 != 0) {
         *(M2C_UNK *) temp_r1 = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0xAC)  = 0x4B0;
-    M2C_FIELD(arg0, s32 *, 0xF8)  = data_02131a28[0];
-    M2C_FIELD(arg0, s32 *, 0x120) = data_02131a28[0];
-    M2C_FIELD(arg0, s32 *, 0x128) = data_02131a28[0];
-    M2C_FIELD(arg0, s32 *, 0x12C) = 1;
+    arg0->unk_ac  = 0x4B0;
+    arg0->unk_f8  = data_02131a28[0];
+    arg0->unk_120 = data_02131a28[0];
+    arg0->unk_128 = data_02131a28[0];
+    arg0->unk_12c = 1;
 }

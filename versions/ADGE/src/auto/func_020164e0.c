@@ -1,6 +1,18 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x8b];
+    s8 unk_8b;
+    u8 unk_8c[0x8bc];
+    s32 unk_948;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+} Obj;
+
 M2C_UNK func_0201d1e0(void *);                      /* extern */
 s32 func_02026fd0();                                /* extern */
 void *func_020350fc(void *);                        /* extern */
@@ -11,35 +23,35 @@ M2C_UNK func_0203e5e8(void *, M2C_UNK);             /* extern */
 s32 func_ov003_02196338(void *);                    /* extern */
 extern M2C_UNK data_02139a24;
 
-void func_020164e0(void *arg0) {
+void func_020164e0(Unk1 *arg0) {
     s16 temp_r0_2;
     s32 var_r0;
     s8 temp_r0_3;
     s8 temp_r0_4;
-    void *temp_r0;
+    Obj *temp_r0;
 
     if (func_02026fd0() != 0) {
         M2C_FIELD(&data_02139a24, M2C_UNK(**)(void *), 4)(arg0);
     }
     func_0201d1e0(arg0);
     func_02035978(arg0, 1);
-    temp_r0 = func_020350fc(arg0);
+    temp_r0 = (Obj *) func_020350fc(arg0);
     if (temp_r0 != NULL) {
         func_0203e5ac(arg0, 2, 1);
-        temp_r0_2 = M2C_FIELD(temp_r0, s16 *, 0x90);
+        temp_r0_2 = temp_r0->unk_90;
         switch (temp_r0_2) {                        /* irregular */
             case 4:
-                temp_r0_3 = M2C_FIELD(arg0, s8 *, 0x8B);
+                temp_r0_3 = arg0->unk_8b;
                 if (temp_r0_3 != 5) {
                     if (temp_r0_3 != 4) {
-                        M2C_FIELD(arg0, s32 *, 0x948) = 1;
+                        arg0->unk_948 = 1;
                     }
                 }
                 break;
             case 7:
-                temp_r0_4 = M2C_FIELD(arg0, s8 *, 0x8B);
+                temp_r0_4 = arg0->unk_8b;
                 if ((temp_r0_4 != 5) && (temp_r0_4 != 4)) {
-                    M2C_FIELD(arg0, s32 *, 0x948) = 8;
+                    arg0->unk_948 = 8;
                 }
                 break;
         }

@@ -28,7 +28,7 @@ typedef struct OSThreadInfo {
     u16 isNeedRescheduling;
     u16 maxEntry;
     u16 inIrq;
-    u16 pad_6;
+    u16 unk_06;
     OSThread *current;
     OSThread *list;
     ThreadSwapHook switchCallback;
@@ -87,8 +87,8 @@ typedef void (*GameCardTaskStep)(CARDiCommon *common);
 struct CARDiCommon {
     CARDiCommandArg *cmd;
     u32 unk_04;
-    volatile int lockOwner;
-    volatile int lockCount;
+    int lockOwner;
+    int lockCount;
     OSThreadQueue lockQueue;
     u32 lockTarget;
     u32 src;

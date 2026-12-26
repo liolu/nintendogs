@@ -1,12 +1,7 @@
 #include "engine.h"
 #include "m2c.h"
+#include "globals.h"
 
-extern M2C_UNK data_0214c8dc;
-extern M2C_UNK data_0214c8e4;
-extern M2C_UNK data_0214c8ec;
-extern M2C_UNK data_0214c8f4;
-extern M2C_UNK data_0214c8fc;
-extern M2C_UNK data_0214c904;
 
 s32 func_0211000c(s32 arg0) {
     M2C_UNK *var_r1;

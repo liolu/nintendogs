@@ -1,9 +1,15 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    u16 unk_06;
+    u16 unk_08;
+    u16 unk_0a;
+    u16 unk_0c;
+} Obj;
 extern u8 *data_02159e70;
 #pragma opt_strength_reduction off
-extern void *data_0215a034;
-extern void *data_0215a04c;
-extern u8 *data_0214da84;
 s32 func_020ec050(s32, u16);
 void func_020eb9fc(s32, u16, s32);
 void func_020d5a60(s32, s32);
@@ -22,11 +28,11 @@ void func_020eb4ec(void) {
         p = data_02159e70 + 0x283C + (j << 11);
         for (i = 0; i < 0x80; i++) {
             *(u32 *) p         = 0;
-            *(u16 *) (p + 6)   = 0;
-            *(u16 *) (p + 8)   = 0;
-            *(u16 *) (p + 0xA) = 0;
-            *(u16 *) (p + 0xC) = 0;
-            *(u16 *) (p + 4)   = 0;
+            ((Obj *) p)->unk_06   = 0;
+            ((Obj *) p)->unk_08   = 0;
+            ((Obj *) p)->unk_0a = 0;
+            ((Obj *) p)->unk_0c = 0;
+            ((Obj *) p)->unk_04   = 0;
             p += 0x10;
         }
     }

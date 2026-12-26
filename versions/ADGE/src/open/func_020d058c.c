@@ -1,5 +1,15 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Obj;
+
 s32 func_020d058c(u8 *a, u8 *b) {
     s32 result = 0;
     s32 ka;
@@ -7,10 +17,10 @@ s32 func_020d058c(u8 *a, u8 *b) {
     s32 ta;
     s32 tb;
 
-    if (*(s32 *) a == 0 && *(s32 *) (a + 4) == 0) {
+    if (*(s32 *) a == 0 && ((Obj *) a)->unk_04 == 0) {
         goto end;
     }
-    if (*(s32 *) b == 0 && *(s32 *) (b + 4) == 0) {
+    if (*(s32 *) b == 0 && ((Unk1 *) b)->unk_04 == 0) {
         goto end;
     }
     ka = a[5] * 0x180 + (a[4] - 1) * 0x20 + (a[3] - 1);

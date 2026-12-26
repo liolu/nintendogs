@@ -1,6 +1,11 @@
 /* compiler: 1.2/base */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x808];
+    u32 unk_808;
+} Obj;
+
 extern s16 data_02124e68[];
 extern void func_02066d64(void *out, void *in, s32 a, s32 b);
 extern void func_020668d0(void *a, void *b, void *c);
@@ -9,7 +14,7 @@ typedef struct {
     s32 v[6];
 } Blk6;
 
-void func_01ff9184(u8 *param_1, u32 *param_2, s32 param_3) {
+void func_01ff9184(Obj *param_1, u32 *param_2, s32 param_3) {
     u32 buf[25];
     u32 *s = param_2;
     s32 q;
@@ -32,8 +37,8 @@ void func_01ff9184(u8 *param_1, u32 *param_2, s32 param_3) {
         buf[5] = a;
     }
 
-    q = (u16) * (u32 *) (param_1 + 0x808);
-    w = *(u32 *) (param_1 + param_3 * 4 + 0x80c);
+    q = (u16) param_1->unk_808;
+    w = *(u32 *) ((u8 *) param_1 + param_3 * 4 + 0x80c);
     if (param_3 == 0) {
         q = (u32) ((s32) ((u32) q << 16) >> 1) >> 16;
     }

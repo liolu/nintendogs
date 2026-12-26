@@ -11,7 +11,7 @@ typedef struct {
 
 typedef struct {
     u8 count;            /* 0x000 */
-    u8 pad0[41];
+    u8 unk_01[41];
     s16 cnt[20];         /* 0x02a */
     s8 t2[20];           /* 0x052 */
     s8 m[20][2];         /* 0x066 */
@@ -28,17 +28,17 @@ typedef struct {
 } Work;
 
 typedef struct {
-    u8 pad[0x66];
+    u8 unk_00[0x66];
     s16 r;
-    u8 pad68[2];
+    u8 unk_68[2];
     s16 flag;
 } ObjB;
 typedef struct {
-    u8 pad[0xc];
+    u8 unk_00[0xc];
     s32 v;
 } ObjX;
 typedef struct {
-    u8 pad[0x1de8];
+    u8 unk_00[0x1de8];
     u32 v;
 } ObjG;
 

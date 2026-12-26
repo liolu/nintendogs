@@ -1,14 +1,19 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x86];
+    s16 unk_86;
+} Obj;
 extern void *data_0215a064;
 void func_021143d8(s8 *arg0, s32 arg1) {
     struct {
-        u8 pad[0xC6];
+        u8 unk_00[0xC6];
         s16 arr[4];
     } *o     = (void *) arg0;
     s16 *arr = (s16 *) arg0;
     s16 i;
 
-    if (M2C_FIELD(data_0215a064, s16 *, 0x86) > 0) {
+    if (((Obj *) data_0215a064)->unk_86 > 0) {
         if (arr[arg1 + 0x63] != -1) {
             return;
         }

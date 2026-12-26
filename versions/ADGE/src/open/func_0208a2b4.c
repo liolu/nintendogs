@@ -1,11 +1,17 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x28];
+    u16 unk_28;
+    u16 unk_2a;
+} Obj;
 s32 func_0208a56c(void *arg0, s32 arg1);
-s32 func_0208a2b4(void *arg0, s32 arg1, s32 arg2) {
+s32 func_0208a2b4(Obj *arg0, s32 arg1, s32 arg2) {
     s32 newId;
     s32 flag = 0;
     s32 idx;
 
-    *(u16 *) ((char *) arg0 + 0x28) = arg1;
+    arg0->unk_28 = arg1;
     switch (arg1) {
         case -2:
             newId = 0x30;
@@ -43,8 +49,8 @@ s32 func_0208a2b4(void *arg0, s32 arg1, s32 arg2) {
         if (idx == -1) {
             return idx;
         }
-        *(s32 *) ((char *) arg0 + idx * 4 + 0x2C) = arg2;
-        *(u16 *) ((char *) arg0 + 0x2A) |= 1 << idx;
+        *(s32 *) ((char *) (u8 *) arg0 + idx * 4 + 0x2C) = arg2;
+        arg0->unk_2a |= 1 << idx;
         return idx;
     }
     return func_0208a56c(arg0, newId);

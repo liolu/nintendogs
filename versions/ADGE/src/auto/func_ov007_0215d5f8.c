@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" */
 /* func_ov007_02160794 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct SaveData {
     u8 body[0x74f2];
@@ -8,9 +9,6 @@ typedef struct SaveData {
 } SaveData;
 
 extern SaveData *data_ov007_0215e8d0;
-extern void *data_ov007_0215e8c8;
-extern s16 data_ov007_0215e8b8;
-extern char data_ov007_0215e688[];
 
 extern void *func_020038a8(void *heap, u32 size);
 extern void func_ov007_0215cf8c(void *heap, void *buf, u32 size);

@@ -1,16 +1,24 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" */
 /* func_020e19c4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
-extern u32 data_0213d1ac;
+typedef struct {
+    u8 unk_00[0x2];
+    s8 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s8 unk_02;
+} Obj;
+
 extern u32 data_02154e3c;
-extern u32 data_02154e4c;
 extern u32 data_02154e48;
 extern s8 *data_02154e28;
 extern s16 data_02154e24[];
 extern u8 data_02154e50[];
 extern u32 data_02154e44;
-extern u8 *data_02154e20;
 extern u32 data_0213d1a8;
 
 void func_02097550(void);
@@ -35,7 +43,6 @@ void func_020992dc(u8 *param_1, u8 *param_2, u32 param_3, u32 param_4)
     u32 idx;
     u64 q;
     u32 x;
-    u32 hi;
     s32 t;
     s16 sStack[2];
 
@@ -61,10 +68,10 @@ void func_020992dc(u8 *param_1, u8 *param_2, u32 param_3, u32 param_4)
         func_02097b58((u32)param_2, (u32)param_1, 0, data_0213d1ac, 0);
     }
     data_02154e24[0] = *(s16 *)pbVar11;
-    *((u8 *)data_02154e24 + 2) = (*(s8 *)(pbVar11 + 2));
+    *((u8 *)data_02154e24 + 2) = (((Obj *) pbVar11)->unk_02);
     func_020976e8(data_02154e24, (u32)*(s8 *)pcVar12);
     *(s16 *)pbVar11 = data_02154e24[0];
-    pbVar11[2] = *(s8 *)((u8 *)data_02154e24 + 2);
+    pbVar11[2] = ((Unk1 *) data_02154e24)->unk_02;
     pbVar11 = pbVar11 + 4;
     m0 = data_0213d1ac / 40u;
     idx = (u32)_u32_div_f(uVar9, m0);
@@ -79,7 +86,7 @@ void func_020992dc(u8 *param_1, u8 *param_2, u32 param_3, u32 param_4)
             if ((u32)(q >> 32) == 0) {
                 idx = (u32)_u32_div_f(uVar13, m);
                 if (!(data_02154e24[0] == *(s16 *)(data_02154e50 + idx * 4) &&
-                      *(s8 *)((u8 *)data_02154e24 + 2) == *(s8 *)(data_02154e50 + idx * 4 + 2))) {
+                      ((Unk1 *) data_02154e24)->unk_02 == *(s8 *)(data_02154e50 + idx * 4 + 2))) {
                     ((Ent *)data_02154e50)[idx] = *(Ent *)data_02154e24;
                 }
             }

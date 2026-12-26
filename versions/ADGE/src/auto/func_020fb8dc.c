@@ -2,6 +2,12 @@
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x2c];
+    u32 unk_2c;
+    u32 unk_30;
+} Obj;
+
 extern void *data_0214d750;
 
 s32 func_020fb8dc(s32 arg0) {
@@ -9,8 +15,8 @@ s32 func_020fb8dc(s32 arg0) {
     u32 temp_r1;
     u32 temp_r2;
 
-    temp_r2 = M2C_FIELD(data_0214d750, u32 *, 0x2C);
-    temp_r1 = M2C_FIELD(data_0214d750, u32 *, 0x30);
+    temp_r2 = ((Obj *) data_0214d750)->unk_2c;
+    temp_r1 = ((Obj *) data_0214d750)->unk_30;
     switch (arg0) {                                 /* irregular */
         case 0:
             if (temp_r2 < 6U) {

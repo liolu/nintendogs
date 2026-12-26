@@ -1,4 +1,10 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x464];
+    s32 unk_464;
+    s32 unk_468;
+} Obj;
 void func_02039128(void *);
 void func_02027644(void *, void *);
 s32 func_02037130(void *, M2C_UNK);
@@ -13,7 +19,7 @@ typedef struct {
     s32 z;
 } Blk3;
 
-void func_0204cd9c(void *arg0, void *arg1) {
+void func_0204cd9c(Obj *arg0, void *arg1) {
     s32 state;
     u32 *temp_r3;
     u32 temp_r2;
@@ -22,12 +28,12 @@ void func_0204cd9c(void *arg0, void *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    state = M2C_FIELD(arg0, s32 *, 0x464);
+    state = arg0->unk_464;
     switch (state) {
         default:
             func_02039128(arg0);
-            func_02027644(arg1, (u8 *) arg0 + 0x278);
-            *(Blk3 *) ((u8 *) arg0 + 0x3B4) = *(Blk3 *) ((u8 *) arg0 + 0x278);
+            func_02027644(arg1, (u8 *) (u8 *) arg0 + 0x278);
+            *(Blk3 *) ((u8 *) (u8 *) arg0 + 0x3B4) = *(Blk3 *) ((u8 *) (u8 *) arg0 + 0x278);
             func_02037130(arg0, 0x300);
             temp_r3  = *(u32 **) data_0214da84;
             temp_r2  = *temp_r3 * 0x10DCD + 1;
@@ -36,19 +42,19 @@ void func_0204cd9c(void *arg0, void *arg1) {
             switch (temp_r0) {
                 case 0:
                     func_0203e5ac(arg0, 0, 0xA7);
-                    M2C_FIELD(arg0, s32 *, 0x464) = 1;
+                    arg0->unk_464 = 1;
                     return;
                 case 1:
                     func_0203e5ac(arg0, 0, 0xA8);
-                    M2C_FIELD(arg0, s32 *, 0x464) = 2;
+                    arg0->unk_464 = 2;
                     return;
                 default:
                     return;
             }
         case 1:
             func_02039128(arg0);
-            func_02027644(arg1, (u8 *) arg0 + 0x278);
-            *(Blk3 *) ((u8 *) arg0 + 0x3B4) = *(Blk3 *) ((u8 *) arg0 + 0x278);
+            func_02027644(arg1, (u8 *) (u8 *) arg0 + 0x278);
+            *(Blk3 *) ((u8 *) (u8 *) arg0 + 0x3B4) = *(Blk3 *) ((u8 *) (u8 *) arg0 + 0x278);
             if (func_02035424(arg0, 0x1A) != 0) {
                 func_02037130(arg0, 0x300);
             }
@@ -56,13 +62,13 @@ void func_0204cd9c(void *arg0, void *arg1) {
                 return;
             }
             func_0203e5ac(arg0, 0, 8);
-            M2C_FIELD(arg0, s32 *, 0x464) = 0;
-            M2C_FIELD(arg0, s32 *, 0x468) = M2C_FIELD(arg0, s32 *, 0x468) + 1;
+            arg0->unk_464 = 0;
+            arg0->unk_468 = arg0->unk_468 + 1;
             return;
         case 2:
             func_02039128(arg0);
-            func_02027644(arg1, (u8 *) arg0 + 0x278);
-            *(Blk3 *) ((u8 *) arg0 + 0x3B4) = *(Blk3 *) ((u8 *) arg0 + 0x278);
+            func_02027644(arg1, (u8 *) (u8 *) arg0 + 0x278);
+            *(Blk3 *) ((u8 *) (u8 *) arg0 + 0x3B4) = *(Blk3 *) ((u8 *) (u8 *) arg0 + 0x278);
             if (func_02035424(arg0, 0x12) != 0) {
                 func_02037130(arg0, 0x300);
             }
@@ -70,8 +76,8 @@ void func_0204cd9c(void *arg0, void *arg1) {
                 return;
             }
             func_0203e5ac(arg0, 0, 8);
-            M2C_FIELD(arg0, s32 *, 0x464) = 0;
-            M2C_FIELD(arg0, s32 *, 0x468) = M2C_FIELD(arg0, s32 *, 0x468) + 1;
+            arg0->unk_464 = 0;
+            arg0->unk_468 = arg0->unk_468 + 1;
             return;
     }
 }

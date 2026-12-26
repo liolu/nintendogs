@@ -1,4 +1,10 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+    s16 unk_06;
+} Obj;
 s32 func_020c046c(void);
 void func_020bf9a8(u16 arg0);
 u16 func_020bfba4(u16 arg0);
@@ -11,7 +17,7 @@ void func_020c0ba4(s32 arg0);
 void func_020c0cdc(void);
 void func_020c0d08(void) {
     u16 sp[2];
-    s32 temp;
+    Obj *temp;
     s32 ret;
 
     if (func_020c046c() == 0) {
@@ -19,10 +25,10 @@ void func_020c0d08(void) {
     }
     func_020bf9a8(data_02156ea4);
     data_02156ea4             = func_020bfba4(data_02156ea4);
-    temp                      = func_020c0828();
-    M2C_FIELD(temp, s16 *, 4) = data_02156ea4;
-    temp                      = func_020c0828();
-    M2C_FIELD(temp, s16 *, 6) = func_020bfafc();
+    temp                      = (Obj *) func_020c0828();
+    temp->unk_04 = data_02156ea4;
+    temp                      = (Obj *) func_020c0828();
+    temp->unk_06 = func_020bfafc();
     ret                       = (func_020c0088((s32) func_020c0ba4, (s32) &sp[0]) != 0);
     if (ret != 0) {
         return;

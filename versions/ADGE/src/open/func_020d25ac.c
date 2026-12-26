@@ -17,9 +17,9 @@ typedef struct {
 } SeqPlayer;
 
 typedef struct {
-    u8 pad[4];
+    u8 unk_00[4];
     s32 f04;
-    u8 pad2[8];
+    u8 unk_08[8];
     s32 f10;
     s32 f14;
 } SeqBuf;

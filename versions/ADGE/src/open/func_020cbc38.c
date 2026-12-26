@@ -1,6 +1,16 @@
 #define M2C_SELF_func_020cbc38
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xc];
+    u32 unk_0c;
+} Obj;
+
 typedef struct SeqObj {
     /* 0x00 */ u8 *inf1;
     /* 0x04 */ u8 *inf1Data;
@@ -15,7 +25,7 @@ typedef struct SeqObj {
     /* 0x28 */ u8 *fli1Data;
 } SeqObj;
 
-void func_020cbc38(void *obj, void *file) {
+void func_020cbc38(void *obj, Obj *file) {
     SeqObj *p = (SeqObj *) obj;
     u32 i     = 0;
     u8 *block = (u8 *) file;
@@ -33,7 +43,7 @@ void func_020cbc38(void *obj, void *file) {
     p->fli1Data = NULL;
 
     block += 0x20;
-    while (i < *(u32 *) ((u8 *) file + 0xC)) {
+    while (i < file->unk_0c) {
         switch (*(u32 *) block) {
             case 0x31464E49: /* "INF1" */
                 p->inf1     = block;
@@ -56,7 +66,7 @@ void func_020cbc38(void *obj, void *file) {
                 p->fli1Data = block + 0x10;
                 break;
         }
-        block += *(u32 *) (block + 4);
+        block += ((Unk1 *) block)->unk_04;
         i++;
     }
 }

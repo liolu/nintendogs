@@ -12,7 +12,7 @@ extern s32 func_020382c4(u8 *p);
 extern void func_02027658(s32 a, u32 *b);
 extern s32 func_0203913c(u8 *p, u32 *b, s32 c);
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
     *(u8 *)(p) = (u8)(v);

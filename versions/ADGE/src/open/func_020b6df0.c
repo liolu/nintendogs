@@ -1,6 +1,11 @@
 #include "m2c.h"
 
 typedef struct {
+    u8 unk_00[0xf8];
+    s32 unk_f8;
+} Obj;
+
+typedef struct {
     s32 f0;
     s32 f4;
     s32 f8;
@@ -37,7 +42,7 @@ void func_020b6df0(Struct12 *arg0, Struct12 *arg1, Struct12 *arg2, Struct12 *arg
     M2C_UNK p;
 
     if (arg5 != 0) {
-        v = M2C_FIELD(arg5, s32 *, 0xF8) + 0x1000;
+        v = ((Obj *) arg5)->unk_f8 + 0x1000;
         func_01ff832c(-v, arg4, (Struct12 *) (arg5 + 0xBC), arg0);
         func_01ff832c(v, arg4, (Struct12 *) (arg5 + 0xBC), arg1);
         d = func_020681f8((Struct12 *) (arg5 + 0xB0), arg4);

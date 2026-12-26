@@ -1,10 +1,15 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xac];
+    s32 unk_ac;
+} Unk1;
 s32 func_0209fe30(s32 arg0);
 extern void *data_02159e70;
 typedef struct {
     s32 unk0;
     s32 unk4;
-    u8 pad[0x930];
+    u8 unk_08[0x930];
     s32 unk938;
     s32 unk93C;
     s32 unk940;
@@ -17,7 +22,7 @@ void func_020d9230(s32 arg0) {
     s32 x  = func_0209fe30(arg0 + 4);
     s32 r  = -0x20 - x % 0x48;
 
-    if (M2C_FIELD(data_02159e70, s32 *, 0xAC) == 3) {
+    if (((Unk1 *) data_02159e70)->unk_ac == 3) {
         r = 0;
     }
     M2C_FIELD(0x4001018, s32 *, 0) = 0x1FF0000 & (r << 16);

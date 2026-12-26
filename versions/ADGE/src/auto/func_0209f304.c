@@ -1,19 +1,28 @@
 /* compiler: 1.2/base */
 /* func_02120558 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x88];
+    s32 unk_88;
+    s32 unk_8c;
+    s32 unk_90;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0xc838];
+    u32 unk_c838;
+    u32 unk_c83c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s16 unk_08;
+    s16 unk_0a;
+} Obj;
 
 extern u8 *data_02159e70;
-extern u16 data_0213de60[];
-extern u16 data_0213de70[];
-extern u8 data_0213deac[];
-extern u8 data_0213decc[];
-extern u8 data_0213deec[];
-extern u8 data_0213df08[];
-extern u8 data_0213df20[];
-extern u8 data_0213df40[];
-extern u8 data_0213df64[];
-extern u8 data_0213df88[];
-extern u8 data_0213df8c[];
 extern s32 func_020e8384(s32 a, s32 b);
 extern void func_020e7f9c(s32 a);
 extern s32 func_020e7ec4(s32 a, u32 b);
@@ -48,16 +57,15 @@ void func_0209f304(u8 *param_1) {
     s32 iVar9, iVar8, iVar6, iVar7, iVar5;
     u16 local_34[3];
     u16 local_3a[3];
-    s32 iVar3;
     u32 uVar13, uVar12, uVar11;
     s8 cVar3;
     u16 uVar1;
     u32 *u32p;
     u32 xx;
-    u8 *pp;
+    Obj *pp;
 
-    pp     = param_1 + 0x1cc0;
-    psVar4 = (u16 *) func_020e8384(*(s16 *) (pp + 8), *(s16 *) (pp + 10));
+    pp     = (Obj *) (param_1 + 0x1cc0);
+    psVar4 = (u16 *) func_020e8384(pp->unk_08, pp->unk_0a);
     func_020e7f9c(0x2a);
     iVar5 = func_020e7ec4(0x2a, (u32) data_0213deac);
     iVar6 = func_020e7ec4(0x2a, (u32) data_0213decc);
@@ -70,8 +78,8 @@ void func_0209f304(u8 *param_1) {
     func_020ec0d8(2, iVar8);
     func_020ec2c0(2, iVar9);
     func_020d6240(0x2a, (u32) data_0213df40, (u32) data_0213df64, (u32) data_0213df88, (u32) data_0213df8c);
-    *(u32 *) (data_02159e70 + 0xc838) = 1;
-    *(u32 *) (data_02159e70 + 0xc83c) = 1;
+    ((Unk1 *) data_02159e70)->unk_c838 = 1;
+    ((Unk1 *) data_02159e70)->unk_c83c = 1;
     func_020d6384(2, 1, 8);
     local_34[0] = data_0213de60[0];
     local_34[1] = data_0213de60[1];
@@ -103,7 +111,7 @@ void func_0209f304(u8 *param_1) {
             iVar7  = func_020449ac(iVar7);
             uVar1  = local_3a[iVar5];
             uVar11 = func_020ebab8(2, uVar1);
-            func_020e83d0(2, uVar1, uVar11, *(s32 *) (iVar7 + 0x88), *(s32 *) (iVar7 + 0x8c), *(s32 *) (iVar7 + 0x90), 1, 1);
+            func_020e83d0(2, uVar1, uVar11, ((Unk2 *) iVar7)->unk_88, ((Unk2 *) iVar7)->unk_8c, ((Unk2 *) iVar7)->unk_90, 1, 1);
             cVar3 = func_020280f0(iVar6);
             xx    = (cVar3 == 0) ? 1 : 0;
             func_020eb9fc(2, (u16) uVar13, xx);

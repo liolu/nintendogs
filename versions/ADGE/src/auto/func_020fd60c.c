@@ -9,7 +9,7 @@ typedef struct NNSG3dResTex NNSG3dResTex;
 typedef struct NNSG3dResMdlSet NNSG3dResMdlSet;
 
 typedef struct {
-    u8 pad[8];
+    u8 unk_00[8];
     NNSG3dResFileHeader *resFile;
 } Res;
 
@@ -22,7 +22,7 @@ typedef struct {
 typedef struct {
     u16 f0;
     s16 cur;                    /* 0x002 */
-    u8 pad4[0x130];
+    u8 unk_04[0x130];
     Slot slots[3];              /* 0x134 */
     u8 pad158[0x44];
     NNSGfdTexKey texKey[3];     /* 0x19c */

@@ -1,4 +1,15 @@
 #include "m2c.h"
+
+typedef struct {
+    u32 unk_00;
+    u8 unk_04[0xfc];
+    u32 unk_100;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+} Obj;
 extern u8 data_02154350[];
 extern u8 data_02154330[];
 s32 func_0208c9ac(void);
@@ -8,10 +19,10 @@ s32 func_0208df98(s32 arg0) {
     s32 r;
 
     r                                  = func_0208c9ac();
-    M2C_FIELD(data_02154330, s32 *, 8) = -1;
-    if (M2C_FIELD(p, u32 *, 0) != 0 && r == 0) {
+    ((Obj *) data_02154330)->unk_08 = -1;
+    if (((Unk1 *) p)->unk_00 != 0 && r == 0) {
         func_02070f88(p, arg0);
-        M2C_FIELD(p, u32 *, 0x100) = 0;
+        ((Unk1 *) p)->unk_100 = 0;
         return 1;
     }
     return 0;

@@ -19,7 +19,7 @@ void func_0201fa74(int param_1) {
     q[41]       = v;
     p           = base + 0x97;
     two         = 2;
-    *(u8 *) (p) = (u8) (two);
+    *(u8 *) p = (u8) two;
     func_02026c14(param_1);
     func_02025538(param_1);
     func_02023644(param_1, 0x2f, 1);

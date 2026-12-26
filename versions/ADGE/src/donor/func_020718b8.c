@@ -14,7 +14,7 @@ typedef struct SoundFader {
 typedef struct Unk_022a8a10 {
     int running;
     int unk_04;
-    u8 pad_08[4];
+    u8 unk_08[4];
     void *bufferL;
     void *bufferR;
     u32 bufferSize;
@@ -23,7 +23,7 @@ typedef struct Unk_022a8a10 {
     int unk_20;
     int unk_24;
     int alarm;
-    u8 pad_2c[0xc];
+    u8 unk_2c[0xc];
     SoundFader fader;
     int closeWhenFaded;
     int appliedVolume;

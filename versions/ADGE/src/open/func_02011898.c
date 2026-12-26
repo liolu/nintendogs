@@ -1,4 +1,24 @@
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8b];
+    s8 unk_8b;
+    u8 unk_8c[0x18];
+    u8 unk_a4;
+    u8 unk_a5;
+    u8 unk_a6;
+    u8 unk_a7[0x4b];
+    s16 unk_f2;
+    u8 unk_f4[0x8];
+    u16 unk_fc;
+    u8 unk_fe[0x84a];
+    s32 unk_948;
+} Obj;
 void func_02022b6c(M2C_UNK);                        /* extern */
 s32 func_02022ddc(void *, s16, u8);                 /* extern */
 s32 func_02028714(void *, M2C_UNK, M2C_UNK);        /* extern */
@@ -16,48 +36,48 @@ void *func_020350fc(void *p);
 s32 func_0203e5ac(void *p, s32 a, s32 b);
 s32 func_0203e5e8(void *p, s32 a);
 s32 func_ov003_02196338(void *p);
-void func_02011898(void *arg0) {
+void func_02011898(Obj *arg0) {
     s16 temp_r0_2;
     s32 var_r0;
     s32 var_r0_2;
     s32 var_r4;
     s8 temp_r0_3;
     s8 temp_r0_4;
-    void *temp_r0;
+    Unk1 *temp_r0;
     u32 *temp_r3;
     u32 temp_r2;
     u16 temp_r0_5;
 
     func_02022b6c((s32) arg0);
-    if (M2C_FIELD(arg0, u8 *, 0xA4) != 0) {
+    if (arg0->unk_a4 != 0) {
         var_r4 = 1;
     } else {
         var_r4 = 0;
     }
     if (var_r4 != 0) {
-        if (func_02022ddc(arg0, M2C_FIELD(arg0, s16 *, 0xF2), M2C_FIELD(arg0, u8 *, 0xA6)) != 0) {
+        if (func_02022ddc(arg0, arg0->unk_f2, arg0->unk_a6) != 0) {
             var_r4 = 1;
         } else {
             var_r4 = 0;
         }
     }
-    temp_r0 = func_020350fc(arg0);
+    temp_r0 = (Unk1 *) func_020350fc(arg0);
     if (temp_r0 != NULL) {
         func_0203e5ac(arg0, 2, 1);
-        temp_r0_2 = M2C_FIELD(temp_r0, s16 *, 0x90);
+        temp_r0_2 = temp_r0->unk_90;
         switch (temp_r0_2) {
             case 4:
-                temp_r0_3 = M2C_FIELD(arg0, s8 *, 0x8B);
+                temp_r0_3 = arg0->unk_8b;
                 if (temp_r0_3 != 5) {
                     if (temp_r0_3 != 4) {
-                        M2C_FIELD(arg0, s32 *, 0x948) = 1;
+                        arg0->unk_948 = 1;
                     }
                 }
                 break;
             case 7:
-                temp_r0_4 = M2C_FIELD(arg0, s8 *, 0x8B);
+                temp_r0_4 = arg0->unk_8b;
                 if ((temp_r0_4 != 5) && (temp_r0_4 != 4)) {
-                    M2C_FIELD(arg0, s32 *, 0x948) = 8;
+                    arg0->unk_948 = 8;
                 }
                 break;
         }
@@ -77,7 +97,7 @@ void func_02011898(void *arg0) {
     if (var_r0_2 != 0) {
         return;
     }
-    if (M2C_FIELD(arg0, u16 *, 0xFC) > 0x64) {
+    if (arg0->unk_fc > 0x64) {
         temp_r3   = *(u32 **) data_0214da84;
         temp_r2   = *temp_r3 * 0x10DCD + 1;
         temp_r0_5 = (u16) ((u16) temp_r2 * 100u >> 16);

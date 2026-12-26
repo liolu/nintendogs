@@ -30,7 +30,7 @@ void func_02045da4(u8 *param_1, s32 param_2, s32 param_3, s32 *param_4, s32 para
             func_0206823c((s32 *) (iVar5 + 0x928), param_4, L);
             sum = ((s32) (((s64) (L[2]) * (L[2]) + 0x800) >> 12)) +
                   (((s32) (((s64) (L[0]) * (L[0]) + 0x800) >> 12)) + ((s32) (((s64) (L[1]) * (L[1]) + 0x800) >> 12)));
-            if (sum < ((s32) (((s64) (fx) * (fx) + 0x800) >> 12))) {
+            if (sum < ((s32) (((s64) fx * (fx) + 0x800) >> 12))) {
                 func_02027658(iVar5, L + 3);
                 func_0206823c(L + 3, (s32 *) (param_1 + 0x2a0), L + 3);
                 L[3]                     = ((s32) (((s64) (L[3]) * (0x400) + 0x800) >> 12));
@@ -45,9 +45,6 @@ void func_02045da4(u8 *param_1, s32 param_2, s32 param_3, s32 *param_4, s32 para
     if (iVar5 == 0) {
         if (param_5 != 0) {
             func_0203e5e8(param_1, param_6);
-            return;
         }
-        return;
     }
-    return;
 }

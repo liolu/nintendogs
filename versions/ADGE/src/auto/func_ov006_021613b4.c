@@ -2,6 +2,16 @@
 /* func_ov006_02163314 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x3c];
+    u32 unk_3c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2c];
+    u32 *unk_2c;
+} Obj;
+
 extern s32 func_01ffdb08(s32 a);
 extern void func_02027658(s32 a, s32 *b);
 extern s32 func_02028120(s32 a);
@@ -25,9 +35,9 @@ typedef struct {
     s32 u44, u40, u3c, u38, u34, u30, u2c, u28, u24;
 } Frame;
 
-void func_ov006_021613b4(u8 *param_1) {
+void func_ov006_021613b4(Obj *param_1) {
     Frame F;
-    u32 uVar5;
+    Unk1 *uVar5;
     u32 ta, tb, tc;
     u32 *puVar7;
     u32 *puVar6;
@@ -40,14 +50,14 @@ void func_ov006_021613b4(u8 *param_1) {
     s32 iVar11;
     s32 fxa, fxb;
 
-    puVar7    = *(u32 **) (param_1 + 0x2c);
+    puVar7    = param_1->unk_2c;
     iVar8     = 0;
-    uVar5     = puVar7[0x17];
+    uVar5     = (Unk1 *) (puVar7[0x17]);
     puVar7[0] = puVar7[0] + 1;
-    puVar6    = (u32 *) (uVar5 + 0x3c);
+    puVar6    = (u32 *) ((u32) uVar5 + 0x3c);
     tc        = puVar6[2];
     tb        = puVar6[1];
-    ta        = *(u32 *) (uVar5 + 0x3c);
+    ta        = uVar5->unk_3c;
     F.l98     = ta;
     F.l94     = tb;
     F.l90     = tc;
@@ -84,9 +94,9 @@ void func_ov006_021613b4(u8 *param_1) {
                 func_0206823c(F.a74, F.a5c, F.a50);
                 uVar4 = func_020681f8(F.a50, &F.l80);
                 func_01ff832c(uVar4, &F.l80, F.a5c, F.a68);
-                fxa       = ((s32) ((((s64) (s32) (iVar9)) * (s64) (s32) (iVar9) + 0x800) >> 12));
-                fxb       = ((s32) ((((s64) (s32) (uVar4)) * (s64) (s32) (12) + 0x800) >> 12));
-                uVar10    = ((s32) ((((s64) (s32) (fxa)) * (s64) (s32) (fxb) + 0x800) >> 12));
+                fxa       = ((s32) ((((s64) (s32) iVar9) * (s64) (s32) iVar9 + 0x800) >> 12));
+                fxb       = ((s32) ((((s64) (s32) uVar4) * (s64) (s32) 12 + 0x800) >> 12));
+                uVar10    = ((s32) ((((s64) (s32) fxa) * (s64) (s32) fxb + 0x800) >> 12));
                 iVar9     = func_02067ca0(uVar10, 0xf000);
                 iVar9     = -iVar9;
                 puVar7[7] = puVar7[7] + iVar9;
@@ -101,7 +111,7 @@ void func_ov006_021613b4(u8 *param_1) {
     }
     iVar11 = func_02067c34(((s32) ((((s64) (s32) (puVar7[7])) * (s64) (s32) (puVar7[7]) + 0x800) >> 12)));
     uVar4  = F.l7c + puVar7[7];
-    uVar10 = ((s32) ((((s64) (s32) (uVar4)) * (s64) (s32) (0xf000) + 0x800) >> 12));
+    uVar10 = ((s32) ((((s64) (s32) uVar4) * (s64) (s32) 0xf000 + 0x800) >> 12));
     sq0    = 0x1000 - ((s32) ((((s64) (s32) (F.l7c)) * (s64) (s32) (F.l7c) + 0x800) >> 12));
     F.l7c  = uVar4;
     if ((s32) uVar10 > 0x3000) {
@@ -136,8 +146,8 @@ void func_ov006_021613b4(u8 *param_1) {
     }
     iVar9 = func_02067ca0(0x1000 - ((s32) ((((s64) (s32) (F.l7c)) * (s64) (s32) (F.l7c) + 0x800) >> 12)), sq0);
     iVar9 = func_02067c34(iVar9);
-    F.l80 = ((s32) ((((s64) (s32) (F.l80)) * (s64) (s32) (iVar9) + 0x800) >> 12));
-    F.l78 = ((s32) ((((s64) (s32) (F.l78)) * (s64) (s32) (iVar9) + 0x800) >> 12));
+    F.l80 = ((s32) ((((s64) (s32) (F.l80)) * (s64) (s32) iVar9 + 0x800) >> 12));
+    F.l78 = ((s32) ((((s64) (s32) (F.l78)) * (s64) (s32) iVar9 + 0x800) >> 12));
     func_0206810c(&F.l80, &F.l98, &F.l8c);
     *puVar6   = F.l98;
     puVar6[1] = F.l94;

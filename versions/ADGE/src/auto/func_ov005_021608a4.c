@@ -2,6 +2,25 @@
 /* func_ov005_02162804 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x18];
+    u8 *unk_18;
+    u8 unk_1c[0x4];
+    s32 unk_20;
+    s32 unk_24;
+    s32 unk_28;
+    u8 unk_2c[0x18];
+    s32 unk_44;
+    u8 unk_48[0xc];
+    s32 unk_54;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    s16 unk_08;
+} Obj;
+
 extern u8 *data_ov005_02165fa0;
 extern s32 func_01ffdb08(s32 a);
 extern void func_020271a8(s32 a, s32 *b, s32 c);
@@ -13,15 +32,15 @@ void func_ov005_021608a4(u8 *param_1) {
     s32 local_24;
     s32 local_20;
     s32 local_1c;
-    u8 *pp;
+    Unk1 *pp;
     u8 **G;
     s32 uVar4;
     s32 uVar5;
 
     G     = &data_ov005_02165fa0;
-    pp    = param_1;
+    pp    = (Unk1 *) param_1;
     iVar3 = func_01ffdb08(*(s16 *) (*G));
-    if (*(s32 *) (data_ov005_02165fa0 + 4) != 0) {
+    if (((Obj *) data_ov005_02165fa0)->unk_04 != 0) {
         func_020271a8(iVar3, aiStack_48, 4);
     } else {
         func_020271a8(iVar3, aiStack_48, 8);
@@ -34,13 +53,13 @@ void func_ov005_021608a4(u8 *param_1) {
         s32 t28 = (s32) (((s64) uVar4 * 0x4cd + 0x800) >> 12);
         s32 sm;
         s32 x12;
-        *(s32 *) (pp + 0x20) = local_24 + *(s32 *) (*(u8 **) (*(u8 **) (pp + 0x18)) + 4);
-        *(s32 *) (pp + 0x24) = local_20 + *(s32 *) (*(u8 **) (*(u8 **) (pp + 0x18)) + 8);
+        pp->unk_20 = local_24 + *(s32 *) (*(u8 **) (pp->unk_18) + 4);
+        pp->unk_24 = local_20 + *(s32 *) (*(u8 **) (pp->unk_18) + 8);
         sm                   = local_1c + t28;
-        x12                  = *(s32 *) (*(u8 **) (*(u8 **) (pp + 0x18)) + 0xc);
-        *(s32 *) (pp + 0x28) = sm + x12;
+        x12                  = *(s32 *) (*(u8 **) (pp->unk_18) + 0xc);
+        pp->unk_28 = sm + x12;
     }
     uVar5                = func_02028120(iVar3);
-    *(s32 *) (pp + 0x44) = (s32) (((s64) uVar5 * 0x4cd + 0x800) >> 12);
-    *(s32 *) (pp + 0x54) = *(s16 *) (data_ov005_02165fa0 + 8);
+    pp->unk_44 = (s32) (((s64) uVar5 * 0x4cd + 0x800) >> 12);
+    pp->unk_54 = ((Obj *) data_ov005_02165fa0)->unk_08;
 }

@@ -1,6 +1,7 @@
 /* compiler: 1.2/b56 */
 /* func_0203b794 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef void (*StateFn)(u8 *p);
 
@@ -27,8 +28,6 @@ extern u8 data_0214da84[];
 extern s8 data_0213b3e7[];
 extern s32 data_02139dd0[];
 extern StateFn data_02135cc4[];
-extern s8 data_021357d4[];
-extern u8 data_02135278[];
 
 void func_0203b474(u8 *p) {
     s32 i;

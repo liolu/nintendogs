@@ -2,19 +2,27 @@
 /* func_020e0114 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u16 unk_04;
+    u16 unk_06;
+    u32 unk_08;
+} Obj;
+
 extern u32 _s32_div_f(u32 a, u32 b);
 extern void func_0208022c(void *p, u32 size);
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
-static inline void SwapR0(u32 v, vu8 *p)
+static inline void SwapR0(u32 v, u8 *p)
 {
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
 }
 
 void func_02097a2c(u8 *param_1, s32 param_2, u8 param_3, u32 param_4, u32 param_5, u32 param_6)
@@ -40,13 +48,13 @@ void func_02097a2c(u8 *param_1, s32 param_2, u8 param_3, u32 param_4, u32 param_
         uVar2 = param_5;
         break;
     }
-    SwapByte((u32)param_2, (vu8 *)param_1);
-    SwapR0(param_3, (vu8 *)(param_1 + 1));
+    SwapByte((u32)param_2, (u8 *)param_1);
+    SwapR0(param_3, (u8 *)(param_1 + 1));
     kk = (__typeof__(kk))(0x00ffb0ff);
-    *(u16 *)(param_1 + 2) = (u16)param_4;
+    ((Obj *) param_1)->unk_02 = (u16)param_4;
     r = _s32_div_f(kk, param_4);
-    *(u16 *)(param_1 + 4) = (u16)r;
-    *(u16 *)(param_1 + 6) = (u16)uVar2;
-    *(u32 *)(param_1 + 8) = param_6;
+    ((Obj *) param_1)->unk_04 = (u16)r;
+    ((Obj *) param_1)->unk_06 = (u16)uVar2;
+    ((Obj *) param_1)->unk_08 = param_6;
     func_0208022c(param_1, param_6 * 4 + 0xc);
 }

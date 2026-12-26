@@ -1,17 +1,12 @@
 /* compiler: 1.2/base */
 /* func_ov005_02163d4c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
 
 typedef struct {
     u32 w[3];
 } V3;
 
-extern s32 data_ov005_02165eb4;
-extern s32 data_ov005_02165eb0;
-extern s32 data_ov005_02165ea8;
-extern s32 data_ov005_02165ea4;
-extern s32 data_ov005_02165ea0;
-extern s32 data_ov005_02165eac;
 extern V3 data_ov005_02165d40[];
 extern s32 func_02028120(u8 *p);
 extern void func_020271a8(u8 *p, u32 *b, s32 c);
@@ -44,7 +39,7 @@ void func_ov005_02161dec(u8 *param_1, s32 param_2, u32 *param_3) {
             st[12] = st[0];
             st[13] = st[1];
             st[14] = st[2];
-            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02165eb4) * (s32) (iVar3)) + 0x800) >> 12)), &st[12], param_3,
+            func_01ff832c(((u32) ((((s64) (s32) data_ov005_02165eb4 * (s32) iVar3) + 0x800) >> 12)), &st[12], param_3,
                           param_3);
             return;
         case 1:
@@ -54,7 +49,7 @@ void func_ov005_02161dec(u8 *param_1, s32 param_2, u32 *param_3) {
             st[27] = st[15];
             st[28] = st[16];
             st[29] = st[17];
-            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02165eb0) * (s32) (iVar3)) + 0x800) >> 12)), &st[27], param_3,
+            func_01ff832c(((u32) ((((s64) (s32) data_ov005_02165eb0 * (s32) iVar3) + 0x800) >> 12)), &st[27], param_3,
                           param_3);
             return;
         case 2:
@@ -70,11 +65,11 @@ void func_ov005_02161dec(u8 *param_1, s32 param_2, u32 *param_3) {
             st[94] = st[82];
             st[95] = st[83];
             func_020275cc(param_1, param_3);
-            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02165ea8) * (s32) (iVar3)) + 0x800) >> 12)), &st[87], param_3,
+            func_01ff832c(((u32) ((((s64) (s32) data_ov005_02165ea8 * (s32) iVar3) + 0x800) >> 12)), &st[87], param_3,
                           param_3);
-            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02165ea4) * (s32) (iVar3)) + 0x800) >> 12)), &st[90], param_3,
+            func_01ff832c(((u32) ((((s64) (s32) data_ov005_02165ea4 * (s32) iVar3) + 0x800) >> 12)), &st[90], param_3,
                           param_3);
-            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02165ea0) * (s32) (iVar3)) + 0x800) >> 12)), &st[93], param_3,
+            func_01ff832c(((u32) ((((s64) (s32) data_ov005_02165ea0 * (s32) iVar3) + 0x800) >> 12)), &st[93], param_3,
                           param_3);
             return;
         case 3:
@@ -90,11 +85,11 @@ void func_ov005_02161dec(u8 *param_1, s32 param_2, u32 *param_3) {
             st[115] = st[103];
             st[116] = st[104];
             func_020275cc(param_1, param_3);
-            func_01ff832c(((u32) ((((s64) (s32) (-data_ov005_02165ea8) * (s32) (iVar3)) + 0x800) >> 12)), &st[108], param_3,
+            func_01ff832c(((u32) ((((s64) (s32) (-data_ov005_02165ea8) * (s32) iVar3) + 0x800) >> 12)), &st[108], param_3,
                           param_3);
-            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02165ea4) * (s32) (iVar3)) + 0x800) >> 12)), &st[111], param_3,
+            func_01ff832c(((u32) ((((s64) (s32) data_ov005_02165ea4 * (s32) iVar3) + 0x800) >> 12)), &st[111], param_3,
                           param_3);
-            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02165ea0) * (s32) (iVar3)) + 0x800) >> 12)), &st[114], param_3,
+            func_01ff832c(((u32) ((((s64) (s32) data_ov005_02165ea0 * (s32) iVar3) + 0x800) >> 12)), &st[114], param_3,
                           param_3);
             return;
         case 4:
@@ -104,7 +99,7 @@ void func_ov005_02161dec(u8 *param_1, s32 param_2, u32 *param_3) {
             st[43] = st[34];
             st[44] = st[35];
             func_020275a4(param_1, param_3);
-            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02165eac) * (s32) (iVar3)) + 0x800) >> 12)), &st[42], param_3,
+            func_01ff832c(((u32) ((((s64) (s32) data_ov005_02165eac * (s32) iVar3) + 0x800) >> 12)), &st[42], param_3,
                           param_3);
             return;
         case 5:
@@ -114,7 +109,7 @@ void func_ov005_02161dec(u8 *param_1, s32 param_2, u32 *param_3) {
             st[58] = st[49];
             st[59] = st[50];
             func_02027590(param_1, param_3);
-            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02165eac) * (s32) (iVar3)) + 0x800) >> 12)), &st[57], param_3,
+            func_01ff832c(((u32) ((((s64) (s32) data_ov005_02165eac * (s32) iVar3) + 0x800) >> 12)), &st[57], param_3,
                           param_3);
             return;
         case 6:
@@ -127,9 +122,9 @@ void func_ov005_02161dec(u8 *param_1, s32 param_2, u32 *param_3) {
             idx             = func_02028108(param_1);
             tb              = &data_ov005_02165d40[idx];
             *(V3 *) &st[72] = *tb;
-            st[72]          = ((u32) ((((s64) (s32) (st[72]) * (s32) (iVar3)) + 0x800) >> 12));
-            st[73]          = ((u32) ((((s64) (s32) (st[73]) * (s32) (iVar3)) + 0x800) >> 12));
-            st[74]          = ((u32) ((((s64) (s32) (st[74]) * (s32) (iVar3)) + 0x800) >> 12));
+            st[72]          = ((u32) ((((s64) (s32) (st[72]) * (s32) iVar3) + 0x800) >> 12));
+            st[73]          = ((u32) ((((s64) (s32) (st[73]) * (s32) iVar3) + 0x800) >> 12));
+            st[74]          = ((u32) ((((s64) (s32) (st[74]) * (s32) iVar3) + 0x800) >> 12));
             func_01ff8058(&st[72], &st[60], param_3);
             return;
     }

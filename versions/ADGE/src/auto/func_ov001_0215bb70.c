@@ -1,6 +1,12 @@
 /* compiler: 1.2/b56 */
 /* func_ov001_0215d808 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2c];
+    u32 unk_2c;
+} Obj;
 
 typedef struct {
     s16 v : 12;
@@ -18,9 +24,9 @@ typedef struct {
 
 typedef struct {
     s16 f0;
-    u8 pad2[10];
+    u8 unk_02[10];
     s32 fc;
-    u8 pad10[0x24];
+    u8 unk_10[0x24];
     u8 buf[0xc168 - 0x34];
     u32 layout;
 } Work;
@@ -41,7 +47,6 @@ extern Work *data_ov001_0215c540;
 extern TextCtx data_ov001_0215c2d8;
 extern void *data_02159e5c;
 extern u8 *data_02159e30;
-extern u8 data_ov001_0215c1dc[];
 
 extern void func_0206cbc4(u16 data, void *dest, u32 size);
 extern LItem *func_02085ce8(u32 layout, s32 idx);
@@ -86,7 +91,7 @@ void func_ov001_0215bb70(void) {
     y.b  = item->y.b;
     font = data_02159e5c;
     str =
-        func_020cbbe8(*(u32 *) (data_02159e30 + 0x2c), data_ov001_0215c540->f0 * 100 + 11000 + data_ov001_0215c540->fc * 5, 0);
+        func_020cbbe8(((Obj *) data_02159e30)->unk_2c, data_ov001_0215c540->f0 * 100 + 11000 + data_ov001_0215c540->fc * 5, 0);
     func_020cacf0(&cv, font, &tc, x, y, item->c4, item->c5, str, item->c6, 0);
     func_020d5de4(data_ov001_0215c1dc[data_ov001_0215c540->f0], nums);
     func_020d5de4(data_ov001_0215c540->fc + 1, nums + 3);
@@ -119,7 +124,7 @@ void func_ov001_0215bb70(void) {
     y.a  = 0;
     y.b  = 0;
     str =
-        func_020cbbe8(*(u32 *) (data_02159e30 + 0x2c), data_ov001_0215c540->f0 * 100 + 11000 + data_ov001_0215c540->fc * 5, 1);
+        func_020cbbe8(((Obj *) data_02159e30)->unk_2c, data_ov001_0215c540->f0 * 100 + 11000 + data_ov001_0215c540->fc * 5, 1);
     w = func_020cb514(data_02159e5c, str, item->c5);
     y.v -= w / 2;
     func_020cacf0(&cv, data_02159e5c, &tc, x, y, item->c4, item->c5, str, 1, 0);

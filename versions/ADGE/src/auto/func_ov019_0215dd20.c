@@ -2,9 +2,36 @@
 /* func_ov019_0215fc80 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0x3c];
+    u32 unk_3c;
+    u32 unk_40;
+    u32 unk_44;
+    u32 unk_48;
+    u32 unk_4c;
+    u32 unk_50;
+    u32 unk_54;
+    u32 unk_58;
+    u32 unk_5c;
+    u32 unk_60;
+    u32 unk_64;
+    u32 unk_68;
+} Unk1;
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u8 unk_02[0x1e];
+    u16 unk_20;
+    u8 unk_22[0x2];
+    u32 unk_24;
+    u32 unk_28;
+    u32 unk_2c;
+} Obj;
+
 extern u8 *func_ov019_0215ad78(u8 *p);
 
-static inline void SwapByte(u32 v, u8 *p) { *(u8 *)(p) = (u8)(v); }
+static inline void SwapByte(u32 v, u8 *p) { *(u8 *) p = (u8) v; }
 
 void func_ov019_0215dd20(u8 *param_1)
 {
@@ -12,25 +39,25 @@ void func_ov019_0215dd20(u8 *param_1)
 
     iVar2 = func_ov019_0215ad78(param_1);
     if (iVar2 != NULL) {
-        *(u32 *)(iVar2 + 0x24) = 0xe07;
-        *(u32 *)(iVar2 + 0x28) = 41;
-        *(u32 *)(iVar2 + 0x2c) = 0xe07;
+        ((Obj *) iVar2)->unk_24 = 0xe07;
+        ((Obj *) iVar2)->unk_28 = 41;
+        ((Obj *) iVar2)->unk_2c = 0xe07;
     }
     iVar2 = func_ov019_0215ad78(param_1);
     if (iVar2 != NULL) {
-        *(u16 *)(iVar2 + 0x20) = *(u16 *)(iVar2 + 0x20) & ~1;
-        SwapByte(*(u8 *)(iVar2 + 1) & ~1, iVar2 + 1);
+        ((Obj *) iVar2)->unk_20 = ((Obj *) iVar2)->unk_20 & ~1;
+        SwapByte(((Obj *) iVar2)->unk_01 & ~1, iVar2 + 1);
     }
-    *(u32 *)(param_1 + 0x3c) = 0;
-    *(u32 *)(param_1 + 0x40) = 0x6e07;
-    *(u32 *)(param_1 + 0x44) = 0xfffe0000;
-    *(u32 *)(param_1 + 0x48) = 0x1000;
-    *(u32 *)(param_1 + 0x4c) = 0;
-    *(u32 *)(param_1 + 0x50) = 0;
-    *(u32 *)(param_1 + 0x54) = 0;
-    *(u32 *)(param_1 + 0x58) = 0;
-    *(u32 *)(param_1 + 0x5c) = 0x1000;
-    *(u32 *)(param_1 + 0x60) = 0;
-    *(u32 *)(param_1 + 0x64) = 0xfffff000;
-    *(u32 *)(param_1 + 0x68) = 0;
+    ((Unk1 *) param_1)->unk_3c = 0;
+    ((Unk1 *) param_1)->unk_40 = 0x6e07;
+    ((Unk1 *) param_1)->unk_44 = 0xfffe0000;
+    ((Unk1 *) param_1)->unk_48 = 0x1000;
+    ((Unk1 *) param_1)->unk_4c = 0;
+    ((Unk1 *) param_1)->unk_50 = 0;
+    ((Unk1 *) param_1)->unk_54 = 0;
+    ((Unk1 *) param_1)->unk_58 = 0;
+    ((Unk1 *) param_1)->unk_5c = 0x1000;
+    ((Unk1 *) param_1)->unk_60 = 0;
+    ((Unk1 *) param_1)->unk_64 = 0xfffff000;
+    ((Unk1 *) param_1)->unk_68 = 0;
 }

@@ -1,6 +1,17 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+    u8 unk_fe[0x54];
+    s16 unk_152;
+    u8 unk_154[0x334];
+    s32 unk_488;
+    u8 unk_48c[0x4bc];
+    s32 unk_948;
+} Obj;
+
 typedef struct V3 {
     s32 x, y, z;
 } V3;
@@ -39,7 +50,7 @@ u16 func_ov003_02194424(u8 *arg0) {
     q  = func_02036224(arg0);
     if (q != 0) {
         func_02027644(q, arg0 + 0x3B4);
-        switch (*(s16 *) (arg0 + 0x152)) {
+        switch (((Obj *) arg0)->unk_152) {
             case 0x17E:
                 func_02039128(arg0);
                 *(V3 *) (arg0 + 0x278) = *(V3 *) (arg0 + 0x3B4);
@@ -69,7 +80,7 @@ u16 func_ov003_02194424(u8 *arg0) {
                 break;
         }
     }
-    *(s32 *) (arg0 + 0x488) += 1;
+    ((Obj *) arg0)->unk_488 += 1;
     v = func_02028714(arg0, 0, 1);
     if (v != 0) {
         return v;
@@ -82,17 +93,17 @@ u16 func_ov003_02194424(u8 *arg0) {
     if (v != 0) {
         return v;
     }
-    if (*(u16 *) (arg0 + 0xFC) > 0xC8) {
+    if (((Obj *) arg0)->unk_fc > 0xC8) {
         if (rnd(0xC8) == 0) {
             return func_0203e5e8(arg0, (s16) (func_020383b0(arg0) + 0x3D1));
         }
     }
-    if (*(u16 *) (arg0 + 0xFC) > 0xC8) {
+    if (((Obj *) arg0)->unk_fc > 0xC8) {
         if (rnd(0xC8) == 0) {
             return func_ov003_0219687c(arg0, r4);
         }
     }
-    v = *(u16 *) (arg0 + 0xFC);
+    v = ((Obj *) arg0)->unk_fc;
     if (v <= 0xC8) {
         return v;
     }
@@ -100,6 +111,6 @@ u16 func_ov003_02194424(u8 *arg0) {
     if (v != 0) {
         return v;
     }
-    *(s32 *) (arg0 + 0x948) = 0;
+    ((Obj *) arg0)->unk_948 = 0;
     return func_0203e5e8(arg0, 0x3DA);
 }

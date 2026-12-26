@@ -2,6 +2,16 @@
 /* func_ov003_021881b4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u8 unk_00[0xb9];
+    u8 unk_b9;
+    u8 unk_ba[0x42];
+    u16 unk_fc;
+    u8 unk_fe[0x1e];
+    u16 unk_11c;
+    u16 unk_11e;
+} Obj;
+
 extern u32 *data_0214da84;
 
 void func_02022b6c(u8 *p);
@@ -19,7 +29,7 @@ void func_ov003_02186254(u8 *param_1)
     u32 t;
 
     bVar5 = 0;
-    if (*(u16 *)(param_1 + 0xfc) > 60) {
+    if (((Obj *) param_1)->unk_fc > 60) {
         t = *data_0214da84 * 0x10dcd + 1;
         *data_0214da84 = t;
         if ((u16)(((u32)(u16)t * 30) >> 16) == 0) {
@@ -29,12 +39,12 @@ void func_ov003_02186254(u8 *param_1)
     func_02022b6c(param_1);
     iVar2 = func_02026e58(param_1);
     func_ov003_0218a0f0(param_1, iVar2);
-    *(u16 *)(param_1 + 256 + 28) = 1;
-    *(u16 *)(param_1 + 256 + 30) = 0;
+    ((Obj *) param_1)->unk_11c = 1;
+    ((Obj *) param_1)->unk_11e = 0;
     if (iVar2 != 0) {
-        *(u8 *)(param_1 + 185) = 1;
+        ((Obj *) param_1)->unk_b9 = 1;
     } else {
-        *(u8 *)(param_1 + 185) = 0;
+        ((Obj *) param_1)->unk_b9 = 0;
     }
     iVar2 = func_0202c2b8(param_1, 4);
     if (iVar2 != 0) {

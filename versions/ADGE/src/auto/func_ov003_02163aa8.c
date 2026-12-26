@@ -7,9 +7,9 @@ extern void func_02025850(u8 *p);
 extern void func_02033e78(u8 *p);
 
 typedef struct {
-    u8 pad0[0x93];
+    u8 unk_00[0x93];
     u8 b93;
-    u8 pad1[0x3];
+    u8 unk_94[0x3];
     u8 b97;
     u8 pad2[0xbe - 0x4];
     s16 h152;
@@ -17,10 +17,10 @@ typedef struct {
     s16 h156;
 } Obj;
 
-static inline u8 SwapByte(u32 v, vu8 *p)
+static inline u8 SwapByte(u32 v, u8 *p)
 {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) p = (u8) v;
     return old;
 }
 
@@ -29,8 +29,8 @@ void func_ov003_02163aa8(u8 *p)
     Obj *o = (Obj *)p;
     o->h152 = 145;
     o->h156 = 18;
-    SwapByte(19, (vu8 *)&o->b93);
-    SwapByte(2, (vu8 *)&o->b97);
+    SwapByte(19, (u8 *)&o->b93);
+    SwapByte(2, (u8 *)&o->b97);
     func_02026484(p);
     func_02025850(p);
     func_02033e78(p);

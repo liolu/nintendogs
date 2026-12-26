@@ -1,6 +1,22 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_0203efa0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+    u8 unk_0c[0x10];
+    s32 unk_1c;
+    s32 unk_20;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x74];
+    u8 *unk_74;
+    u8 unk_78[0x4];
+    u8 *unk_7c;
+} Unk1;
 
 typedef s32 fx32;
 typedef s64 fx64;
@@ -50,8 +66,8 @@ typedef struct {
 
 typedef struct {
     u16 breed;
-    u16 pad02;
-    u16 pad04;
+    u16 unk_02;
+    u16 unk_04;
     s16 f6;
     fx32 scale;
     u8 pad0c[0x18 - 0xc];
@@ -115,7 +131,7 @@ typedef struct {
 } RTCTime;
 
 typedef struct {
-    u8 pad00[0x1c];
+    u8 unk_00[0x1c];
     RTCDate date;
     RTCTime time;
 } Clock;
@@ -136,33 +152,33 @@ typedef struct {
 } Pair16;
 
 typedef struct {
-    u8 pad0[0x8f];
+    u8 unk_00[0x8f];
     u8 f8f[2];
     u8 f91[2];
-    u8 pad93[0x27];
+    u8 unk_93[0x27];
     u8 fba[4];
     u8 fbe[4];
     u8 fc2[4];
     u8 fc6[4];
     u8 fca[4];
     u8 fce[4];
-    u8 padd2[0x1];
+    u8 unk_d2[0x1];
     u8 fd3[20];
-    u8 pade7[0x4b];
+    u8 unk_e7[0x4b];
     u16 f132[3];
     u16 f138[3];
-    u8 pad13e[0x2];
+    u8 unk_13e[0x2];
     s16 f140[2];
     u16 f144[2];
-    u8 pad148[0xa];
+    u8 unk_148[0xa];
     s16 f152[4];
     s16 f15a[4];
     s16 f162[4];
     u16 f16a[4];
     u16 f172[4];
-    u8 pad17a[0x2];
+    u8 unk_17a[0x2];
     s32 f17c[4];
-    u8 pad18c[0x168];
+    u8 unk_18c[0x168];
     VecFx32 v2f4[2];
     VecFx32 v30c[2];
     VecFx32 v324[2];
@@ -190,7 +206,7 @@ typedef struct {
 } Dog;
 
 typedef struct {
-    u8 pad00[0x6c];
+    u8 unk_00[0x6c];
     void *f6c;
     u8 pad70[0x78 - 0x70];
     s16 idx;
@@ -201,7 +217,7 @@ typedef struct {
 
 typedef struct {
     u16 flags;
-    u8 pad[18];
+    u8 unk_02[18];
 } ModeEnt;
 
 typedef struct {
@@ -217,7 +233,7 @@ extern BreedInfo data_0213aa2c[];
 extern Clock *data_0214d750;
 extern Mode *data_0215a04c;
 extern struct {
-    u8 pad[0xc];
+    u8 unk_00[0xc];
     fx32 fc;
 } *data_0215a048;
 extern s16 data_02124e68[];
@@ -225,8 +241,6 @@ extern void *data_0214da80;
 extern s32 data_02139a48;
 extern void (*data_02135cc4[])(Dog *d);
 extern Pair16 data_0213a47c[];
-extern s16 data_02139ab4[];
-extern s32 data_02139ce4;
 
 extern void func_01ffb34c(void);
 extern void func_01ffb034(void);
@@ -1024,26 +1038,26 @@ void func_0203ec80(Actor *a, s32 msg) {
         func_020caa40(d, a->f6c);
         (*(s32 *) ((u8 *) d + (0x17c))) = func_020c7a3c(a, 0);
         {
-            u8 *p = *(u8 **) ((u8 *) d + 0x74);
+            u8 *p = ((Unk1 *) d)->unk_74;
             func_020c95fc(p, (*(s32 *) ((u8 *) d + (0x17c))));
             func_020c7ab8(a, 0);
             (*(u8 *) ((u8 *) d + (0xba))) = 1;
             p[0x14]                       = 0;
         }
         for (i = 1; i < 5; i++) {
-            u8 *p = *(u8 **) ((u8 *) d + 0x74) + i * 36;
+            u8 *p = ((Unk1 *) d)->unk_74 + i * 36;
             func_020ca7f0(d, i, data_02139ab4[i]);
             func_020c95fc(p, (*(s32 *) ((u8 *) d + (0x17c))));
-            *(s32 *) (p + 0x20) = 0;
-            *(s32 *) (p + 0x1c) = 0x1000;
+            ((Unk2 *) p)->unk_20 = 0;
+            ((Unk2 *) p)->unk_1c = 0x1000;
             p[0x14]             = 0;
         }
         func_020ca970(d, a->f6c, 1);
         {
-            u8 *p = *(u8 **) ((u8 *) d + 0x7c);
+            u8 *p = ((Unk1 *) d)->unk_7c;
             func_020c93d4(p, func_020c6ea0(data_02139ce4));
             p[0]             = 2;
-            *(s32 *) (p + 8) = 0x1000;
+            ((Unk2 *) p)->unk_08 = 0x1000;
         }
         func_02041a2c(d);
         {

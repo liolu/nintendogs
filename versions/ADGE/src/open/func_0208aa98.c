@@ -1,6 +1,6 @@
 #include "m2c.h"
+#include "globals.h"
 extern u32 data_0215422c[];
-extern u8 data_02129418[];
 extern u16 data_02154300[];
 s32 func_02088ecc(void);
 void func_02089248(void);
