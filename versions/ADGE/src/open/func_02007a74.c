@@ -1,5 +1,5 @@
 #include "m2c.h"
-s32 func_0205df50(s32 dividend, s32 divisor);
+s32 _s32_div_f(s32 dividend, s32 divisor);
 s32 func_02067c34(s32 value);
 s32 func_0207ca98(u32 type, u32 dstAddr, const void *pSrc, u32 szByte);
 extern void *data_0214d628;
@@ -18,7 +18,7 @@ void func_02007a74(u8 *arg0) {
     }
     M2C_FIELD(arg0, s16 *, 6) = M2C_FIELD(arg0, s16 *, 6) + 1;
     if (M2C_FIELD(arg0, s16 *, 6) <= M2C_FIELD(arg0, s16 *, 8)) {
-        q = func_0205df50(M2C_FIELD(arg0, s32 *, 0x18) * M2C_FIELD(arg0, s16 *, 6), M2C_FIELD(arg0, s16 *, 8));
+        q = _s32_div_f(M2C_FIELD(arg0, s32 *, 0x18) * M2C_FIELD(arg0, s16 *, 6), M2C_FIELD(arg0, s16 *, 8));
         x = (s32) (((s64) q * q + 0x800) >> 12);
 
         v = M2C_FIELD(arg0, s16 *, 0x1E) - (q >> 12);

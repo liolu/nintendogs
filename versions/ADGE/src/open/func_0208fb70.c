@@ -6,7 +6,7 @@ extern u16 data_0213ceb0;
 s32 func_02073328(void *, s32, s32);
 void func_020907d0(s32, s32);
 s32 func_02089c5c(s32);
-s32 func_0205df50(s32, s32);
+s32 _s32_div_f(s32, s32);
 void func_02070f88(s32 *, s32);
 void func_02070ed4(s32 *, s32);
 void func_02070d7c(void *, s32, s32);
@@ -28,7 +28,7 @@ s32 func_0208fb70(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if ((u32) temp_r0 <= (u32) temp_r5) {
             var_r1 = 0x7F;
         } else if ((u32) temp_r0 < (u32) temp_r4) {
-            var_r1 = func_0205df50((temp_r4 - temp_r0) * 0x7F, temp_r4 - temp_r5);
+            var_r1 = _s32_div_f((temp_r4 - temp_r0) * 0x7F, temp_r4 - temp_r5);
         } else {
             func_02070f88((s32 *) arg0, 0);
             return -1;

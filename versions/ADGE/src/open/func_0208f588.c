@@ -8,7 +8,7 @@ extern u16 data_0213ceb0;
 s32 func_02090578(u8, s32, s32, s32);
 s32 func_02089c5c(void *);
 s32 func_02089c24(void *);
-s32 func_0205df50(s32, s32);
+s32 _s32_div_f(s32, s32);
 void func_02070f88(s32 *, s32);
 void func_02070ed4(s32 *, s32);
 void func_02070d7c(s32 *, u16, s32);
@@ -35,7 +35,7 @@ s32 func_0208f588(u8 arg0, s32 arg1, void *arg2) {
             if (v <= a) {
                 level = 0x7f;
             } else if (v < b) {
-                level = func_0205df50((b - v) * 0x7f, b - a);
+                level = _s32_div_f((b - v) * 0x7f, b - a);
             } else {
                 func_02070f88(p, 0);
                 mask = (u16) (1 << idx);

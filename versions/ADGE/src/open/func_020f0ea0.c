@@ -1,5 +1,5 @@
 #include "m2c.h"
-extern s32 func_0205df50(s32 dividend, s32 divisor);
+extern s32 _s32_div_f(s32 dividend, s32 divisor);
 extern void func_020f0df0(void *arg0, s16 arg1, s16 arg2);
 
 extern s32 func_020ce6b4(void);
@@ -35,7 +35,7 @@ void func_020f0ea0(void *arg0) {
     var_r5    = var_r8 - temp_r4;
     temp_r0   = M2C_FIELD(arg0, s16 *, 0xA) * var_r5 + temp_r6 * temp_r4;
     temp_r7   = M2C_FIELD(arg0, s16 *, 0x1A);
-    temp_r4_2 = func_0205df50(temp_r0, var_r8);
-    var_r0    = func_0205df50(M2C_FIELD(arg0, s16 *, 0xC) * var_r5 + temp_r7 * temp_r4, var_r8);
+    temp_r4_2 = _s32_div_f(temp_r0, var_r8);
+    var_r0    = _s32_div_f(M2C_FIELD(arg0, s16 *, 0xC) * var_r5 + temp_r7 * temp_r4, var_r8);
     func_020f0df0(arg0, (s16) (temp_r4_2 - temp_r6), (s16) (var_r0 - temp_r7));
 }

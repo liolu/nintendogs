@@ -1,5 +1,5 @@
 #include "m2c.h"
-s32 func_0205df50(s32 dividend, s32 divisor); /* extern */
+s32 _s32_div_f(s32 dividend, s32 divisor); /* extern */
 s32 func_020a147c(void *arg0, s32 arg1) {
     s32 temp_r11;
     s32 temp_r9;
@@ -25,8 +25,8 @@ s32 func_020a147c(void *arg0, s32 arg1) {
         temp_r6 = temp_r9;
         temp_r5 = temp_r9;
         do {
-            temp_r11 = temp_r4 + func_0205df50(temp_r6 + temp_r7, temp_r8);
-            temp_r0  = temp_r4 + func_0205df50(temp_r5, temp_r8);
+            temp_r11 = temp_r4 + _s32_div_f(temp_r6 + temp_r7, temp_r8);
+            temp_r0  = temp_r4 + _s32_div_f(temp_r5, temp_r8);
             if (temp_r0 <= arg1 && arg1 < temp_r11) {
                 var_r0 = temp_r9;
                 break;

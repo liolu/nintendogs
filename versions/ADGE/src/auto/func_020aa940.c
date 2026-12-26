@@ -1,0 +1,58 @@
+/* compiler: 1.2/base */
+/* func_020c0d38 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u32 w[3];
+} T12;
+
+extern s32 func_01ffdb08(s32 a);
+extern void func_020a7460(u8 *p);
+extern void func_020a7470(u8 *p);
+extern void func_020a80bc(u8 *p, u32 *a, u32 b);
+extern void func_020bd080(u8 *a, u32 *b);
+extern void func_02028188(s32 a);
+
+void func_020aa940(u8 *param_1) {
+    u8 *piVar1;
+    u32 aiStack_18[3];
+    switch (*(s16 *) (param_1 + 0x90)) {
+        case 0:
+            func_020a7460(param_1);
+            return;
+        case 1:
+            break;
+        case 2:
+            piVar1 = *(u8 **) (param_1 + 0x214);
+            func_020a7470(param_1);
+            *(u16 *) (param_1 + 0x20) = *(u16 *) (param_1 + 0x20) | 0x10;
+            func_020a80bc(param_1, aiStack_18, 0x8000);
+            func_020bd080(piVar1, aiStack_18);
+            *(u32 *) (piVar1 + 0x1c) = 0;
+            return;
+        case 3:
+            *(u32 *) (*(u8 **) (param_1 + 0x214) + 0x1c) = 0;
+            *(u32 *) (param_1 + 0xa8)                    = 0;
+            return;
+        case 4: {
+            s32 rv = func_01ffdb08(*(s16 *) (param_1 + 0x98));
+            if (*(u32 *) (param_1 + 0x188) == 0) {
+                func_02028188(rv);
+                *(u32 *) (param_1 + 0x188) = 1;
+            }
+        }
+            *(T12 *) (param_1 + 380) = *(T12 *) (param_1 + 188);
+            return;
+        case 5:
+            func_01ffdb08(*(s16 *) (param_1 + 0x98));
+            return;
+        case 6:
+            func_01ffdb08(*(s16 *) (param_1 + 0x98));
+            return;
+        case 7:
+            func_01ffdb08(*(s16 *) (param_1 + 0x98));
+            return;
+        case 8:
+            func_01ffdb08(*(s16 *) (param_1 + 0x98));
+    }
+}

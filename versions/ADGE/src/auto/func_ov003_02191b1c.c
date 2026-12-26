@@ -1,0 +1,40 @@
+/* compiler: 1.2/base */
+/* func_ov003_02193a7c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct Tri {
+    u32 a;
+    u32 b;
+    u32 c;
+} Tri;
+
+extern u8 *func_020361ac(s32 *p);
+extern s32 func_020abb3c(u8 *p);
+extern void func_02037130(s32 *p, s32 v);
+extern s32 func_0203535c(s32 *p);
+extern void func_ov003_02196034(s32 *p, s32 v);
+
+void func_ov003_02191b1c(s32 *param_1) {
+    s32 bVar1;
+    u8 *iVar2;
+    s32 iVar3;
+
+    iVar2 = func_020361ac(param_1);
+    if (iVar2 != NULL) {
+        if (*(s16 *) (iVar2 + 0x90) == 0 || *(s16 *) (iVar2 + 0x90) == 2) {
+            bVar1 = 1;
+        } else if (*(s16 *) (iVar2 + 0x94) == 0x35 && (iVar3 = func_020abb3c(iVar2), iVar3 == 0)) {
+            bVar1 = 1;
+        } else {
+            bVar1 = 0;
+        }
+        if (bVar1 == 0) {
+            *(Tri *) ((u8 *) param_1 + 0x26c) = *(Tri *) (iVar2 + 0xbc);
+            *(Tri *) ((u8 *) param_1 + 0x278) = *(Tri *) ((u8 *) param_1 + 0x26c);
+            *(Tri *) ((u8 *) param_1 + 0x3b4) = *(Tri *) ((u8 *) param_1 + 0x26c);
+            func_02037130(param_1, 0x100);
+        }
+    }
+    iVar2 = (u8 *) (s32) func_0203535c(param_1);
+    func_ov003_02196034(param_1, (s32) iVar2);
+}

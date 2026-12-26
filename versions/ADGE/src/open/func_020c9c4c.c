@@ -37,7 +37,7 @@ typedef struct {
     u32 unkfc;
 } Glob02150e58;
 
-extern s32 func_0205df50(s32, s32);
+extern s32 _s32_div_f(s32, s32);
 extern s32 func_02067ca0(s32, s32);
 extern void func_0206ac98(s16, s16, s32, s32, s32, s32, s32, void *);
 extern void func_0206ab00(const UnkVec32 *, const UnkVec32 *, const UnkVec32 *, s32, void *);
@@ -56,7 +56,7 @@ void func_020c9c4c(Obj020c9c4c *o) {
     UnkVec32 *src;
 
     if (o->unk24 == 1) {
-        o->unk70 = func_02067ca0(func_0205df50(o->unk2c << 12, o->unk2e), data_02142bec + 0x2000);
+        o->unk70 = func_02067ca0(_s32_div_f(o->unk2c << 12, o->unk2e), data_02142bec + 0x2000);
     }
     func_0206ac98(o->unk6c, o->unk6e, o->unk70, o->unk74, o->unk78, 0x1000, 0, data_02150e60);
     data_02150e58.unkfc &= ~0x50;

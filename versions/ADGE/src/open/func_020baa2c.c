@@ -36,7 +36,7 @@ typedef struct {
 } Ctx;
 
 extern s64 data_02124d28;
-s32 func_0205df50(s32, s32);
+s32 _s32_div_f(s32, s32);
 void func_02006a20(const Vec *, Vec *);
 
 void func_020baa2c(Ctx *ctx) {
@@ -53,7 +53,7 @@ void func_020baa2c(Ctx *ctx) {
     idx   = ctx->f8;
     elems = list->elems;
 
-    t = func_0205df50(ctx->f4 << 12, elems[idx].f28);
+    t = _s32_div_f(ctx->f4 << 12, elems[idx].f28);
 
     if (idx >= list->count - 1) {
         ctx->out = *(Out *) &elems[idx];

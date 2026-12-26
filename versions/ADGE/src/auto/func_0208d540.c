@@ -1,0 +1,144 @@
+/* compiler: 1.2/base */
+/* func_0209eff4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    s32 h0;
+    s32 h1;
+    s32 pad08;
+    s16 vol0;
+    u16 fade0;
+    u8 pad10[8];
+    u16 cnt;
+    u16 max;
+    s32 active;
+    u8 pad20[2];
+    s16 vol1;
+    u16 fade1;
+    u8 pad26[0x5c - 0x26];
+    s32 cur[16];
+    s32 step[16];
+    s16 target[16];
+    u16 mask;
+    u8 padfe[0x108 - 0xfe];
+    s32 flag;
+} Bgm;
+
+typedef struct {
+    s32 busy;
+    s32 pad04;
+    s32 frames;
+    s32 pending;
+} BgmReq;
+
+extern BgmReq data_0215433c;
+extern Bgm data_02154350;
+extern void func_02070e7c(void *handle, s32 volume, s32 frames);
+extern void func_02070ddc(void *handle, u32 mask, s32 volume);
+extern s32 func_020969e4(void);
+extern void func_0208c6f8(void);
+
+void func_0208d540(void) {
+    BgmReq *req = &data_0215433c;
+    Bgm *b      = &data_02154350;
+    s32 iVar7;
+    s32 iVar8;
+    s16 i;
+    u16 uVar3;
+
+    if (req->pending != 0 && req->busy == 0) {
+        if (b->h0 != 0) {
+            func_02070e7c(&b->h0, b->vol0, req->frames);
+        }
+        req->pending = 0;
+    }
+    if (b->mask != 0) {
+        i = 0;
+        do {
+            u32 uVar1, uVar2;
+            s32 tgt, step;
+            uVar2 = 1u << i;
+            uVar1 = (u16) uVar2;
+            if ((b->mask & uVar1) != 0) {
+                step = b->step[i];
+                tgt  = b->target[i];
+                b->cur[i] += step;
+                iVar8 = b->cur[i] >> 12;
+                uVar3 = (u16) uVar2;
+                if (((step <= 0) || (iVar8 < tgt)) && ((step >= 0 || (iVar8 > tgt)))) {
+                    goto thenb;
+                }
+                b->cur[i] = tgt << 12;
+                b->mask &= ~uVar3;
+                iVar8 = tgt;
+                goto join;
+            thenb:
+                if (step == 0) {
+                    b->mask &= ~uVar3;
+                }
+            join:
+                func_02070ddc(b, uVar1, iVar8);
+            }
+            i = i + 1;
+        } while (i < 16);
+    }
+    if (b->active != 0) {
+        b->cnt++;
+        if (b->cnt > b->max) {
+            b->cnt    = 0;
+            b->max    = 0;
+            b->active = 0;
+        }
+    }
+    iVar8 = func_020969e4();
+    if (iVar8 == -11) {
+        if (b->flag == 0) {
+            Bgm *s   = &data_02154350;
+            s->fade0 = 30;
+            iVar7    = 20;
+            if (s->h0 != 0) {
+                if (s->active != 0) {
+                    iVar7     = s->max;
+                    uVar3     = s->cnt;
+                    s->cnt    = 0;
+                    s->active = 0;
+                    iVar7     = iVar7 - uVar3;
+                }
+                func_02070e7c(&s->h0, (s->vol0 * 30) / 100, iVar7);
+            }
+            {
+                s32 *h1  = &data_02154350.h1;
+                s        = &data_02154350;
+                s->fade1 = 30;
+                if (*h1 != 0) {
+                    func_02070e7c(h1, (s->vol1 * 30) / 100, 20);
+                }
+            }
+            b->flag = 1;
+        }
+    } else if (b->flag != 0) {
+        Bgm *s   = &data_02154350;
+        s->fade0 = 100;
+        iVar7    = 60;
+        if (s->h0 != 0) {
+            if (s->active != 0) {
+                iVar7     = s->max;
+                uVar3     = s->cnt;
+                s->cnt    = 0;
+                s->active = 0;
+                iVar7     = iVar7 - uVar3;
+            }
+            func_02070e7c(&s->h0, (s->vol0 * 100) / 100, iVar7);
+        }
+        {
+            s32 *h1  = &data_02154350.h1;
+            s        = &data_02154350;
+            s->fade1 = 100;
+            if (*h1 != 0) {
+                func_02070e7c(h1, (s->vol1 * 100) / 100, 60);
+            }
+        }
+        b->flag = 0;
+    }
+    func_0208c6f8();
+}

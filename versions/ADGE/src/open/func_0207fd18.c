@@ -13,7 +13,7 @@ extern s32 func_02080c28(void);
 extern void func_02080c3c(s32 state);
 extern void func_0207f670(u16 *queue);
 extern void func_0207f5fc(void *queue);
-extern s64 func_0205df50(s32 dividend, s32 divisor);
+extern s64 _s32_div_f(s32 dividend, s32 divisor);
 
 s32 func_0207fd18(OSMessageQueue *mq, void *msg, u32 flags) {
     s32 enabled;

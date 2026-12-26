@@ -8,13 +8,13 @@ typedef struct {
 } S;
 
 extern u32 data_021541a4;
-extern s64 func_0205df50(s32, s32);
+extern s64 _s32_div_f(s32, s32);
 
 void func_0208599c(S *arg0, void *arg1, s32 *arg2) {
     u32 rnd;
     s32 h;
 
-    if ((s32) (func_0205df50(M2C_FIELD(arg1, u16 *, 0x2E), M2C_FIELD(arg0, u16 *, 6)) >> 32) != 0) {
+    if ((s32) (_s32_div_f(M2C_FIELD(arg1, u16 *, 0x2E), M2C_FIELD(arg0, u16 *, 6)) >> 32) != 0) {
         return;
     }
 

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0205e15c();
+extern void _u32_div_f();
 extern void func_02071ae4();
 extern void func_02071ce4();
 extern void func_02097a2c();
@@ -43,7 +43,7 @@ asm void func_02098c60(void) {
     bic r0, r7, #0x1
     mov r1, r5
     str r0, [sp, #0x8]
-    bl func_0205e15c
+    bl _u32_div_f
     mov r6, r0
     add r0, r6, #0x2
     mul r3, r0, r5

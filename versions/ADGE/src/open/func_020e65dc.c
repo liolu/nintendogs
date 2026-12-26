@@ -8,7 +8,7 @@ typedef struct {
 extern u16 data_02144f68[];
 void func_020dab90(s32 a0, s32 a1, s32 a2);
 void func_020dae20(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-DivMod func_0205df50(s32 a0, s32 a1);
+DivMod _s32_div_f(s32 a0, s32 a1);
 void func_020ebc18(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_020ebbdc(s32 a0, s32 a1, s32 a2, s32 a3);
 

@@ -2,7 +2,7 @@
 
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_020038a8();
-extern void func_0205df50();
+extern void _s32_div_f();
 extern void func_0205ece8();
 extern void func_02073978();
 extern void func_020739e8();
@@ -295,7 +295,7 @@ L_0210034c:
     mul r0, r2, r0
     str r1, [r4, #0x18]
     ldr r1, [r4, #0x8]
-    bl func_0205df50
+    bl _s32_div_f
     ldr r1, =0xeef
     ldr r2, =0x20b6
     add r0, r0, r1

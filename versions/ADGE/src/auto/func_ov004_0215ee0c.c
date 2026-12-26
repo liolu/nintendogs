@@ -1,6 +1,6 @@
 #include "m2c.h"
 /* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0205df50();
+extern void _s32_div_f();
 extern void func_0206a1a0();
 extern void func_0208efe4();
 extern void func_ov004_0215f9ec();
@@ -57,14 +57,14 @@ L_0215eeb4:
     cmp r1, r0
     ble L_0215eed4
     mov r0, r0, lsl #0xc
-    bl func_0205df50
+    bl _s32_div_f
     str r0, [sp, #0x14]
     b L_0215eee8
 L_0215eed4:
     mov r1, r0
     ldr r0, [sp, #0x8]
     mov r0, r0, lsl #0xc
-    bl func_0205df50
+    bl _s32_div_f
     str r0, [sp, #0x14]
 L_0215eee8:
     ldr r0, =data_ov004_0216dde8

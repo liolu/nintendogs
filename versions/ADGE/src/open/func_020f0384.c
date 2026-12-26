@@ -12,7 +12,7 @@ extern void func_020f1098(s32 arg0);
 extern void func_020f094c(s32 arg0, s32 arg1);
 extern void func_020e24a8(void);
 extern void func_020e251c(void);
-extern s32 func_0205df50(s32 dividend, s32 divisor);
+extern s32 _s32_div_f(s32 dividend, s32 divisor);
 extern void func_020f0df0(void *arg0, s16 arg1, s16 arg2);
 void func_020f0384(s32 arg0) {
     s32 *tab;

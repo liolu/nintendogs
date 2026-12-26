@@ -10,7 +10,7 @@ void func_02073034(s32 a, s32 b);
 s32 func_0208927c(s32 a);
 s32 func_02089348(s32 a);
 void func_020733c0(void *p, s32 a);
-s32 func_0205df50(s32 a, s32 b);
+s32 _s32_div_f(s32 a, s32 b);
 s32 func_0208d438(s32 arg0, s32 arg1) {
     u8 *q = data_02154350;
     u8 *p = data_0215433c;
@@ -44,7 +44,7 @@ s32 func_0208d438(s32 arg0, s32 arg1) {
     func_02070e7c(p, arg1, 0);
     M2C_FIELD(p, s32 *, 0xC) = 1;
     if (M2C_FIELD(q, s32 *, 0) != 0) {
-        func_02070e7c(q, func_0205df50(M2C_FIELD(q, s16 *, 0xC), M2C_FIELD(p, s32 *, 4)), 0);
+        func_02070e7c(q, _s32_div_f(M2C_FIELD(q, s16 *, 0xC), M2C_FIELD(p, s32 *, 4)), 0);
     }
     return 1;
 }

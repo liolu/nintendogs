@@ -25,3 +25,11 @@ src/auto/func_ov029_0215a248.c:
 src/auto/func_ov029_0215a388.c:
     complete
     .text       start:0x0215a388 end:0x0215a444
+
+src/auto/func_ov029_0215a2c4.c:
+    complete
+    .text       start:0x0215a2c4 end:0x0215a388
+
+src/auto/func_ov029_0215a444.c:
+    complete
+    .text       start:0x0215a444 end:0x0215a534

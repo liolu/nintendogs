@@ -23,7 +23,7 @@ typedef struct {
 s32 func_020eb9fc(s32, u16, s32);
 s32 func_020ebcb4(s32, u16, s32, s32);
 s32 func_020ebe24(s32, u16);
-s32 func_0205df50(s32, s32);
+s32 _s32_div_f(s32, s32);
 
 void func_020a0378(A0378 *arg0) {
     s32 n;
@@ -54,8 +54,8 @@ void func_020a0378(A0378 *arg0) {
     a    = arg0->unkC * (n - t48);
     base = arg0->unk4;
     idx  = base + 7;
-    b    = func_0205df50(a, n);
-    c    = func_0205df50(arg0->unk10 * t48, n);
+    b    = _s32_div_f(a, n);
+    c    = _s32_div_f(arg0->unk10 * t48, n);
     m    = b + c;
     m    = m - func_020ebe24(2, idx);
     func_020ebcb4(2, idx, 0, m);

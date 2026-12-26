@@ -9,7 +9,7 @@ extern void func_020280d4();
 extern void func_0202816c();
 extern void func_02028174();
 extern void func_02028fd4();
-extern void func_0205df50();
+extern void _s32_div_f();
 extern void func_02067ca0();
 extern void func_0206a1a0();
 extern void func_0207ca98();
@@ -362,7 +362,7 @@ L_0215bed8:
     ldr r2, [r0, #0x264]
     ldr r0, =0x2710
     mul r0, r2, r0
-    bl func_0205df50
+    bl _s32_div_f
     rsb r0, r0, #0x0
     mov r0, r0, lsl #0x10
     mov r2, r0, asr #0x10

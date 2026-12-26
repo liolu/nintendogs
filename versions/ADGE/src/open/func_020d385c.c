@@ -2,7 +2,7 @@
 
 extern void *data_02159e64;
 
-s32 func_0205df50(s32 dividend, s32 divisor);
+s32 _s32_div_f(s32 dividend, s32 divisor);
 void func_0207ca98(u32 type, u32 dstAddr, const void *pSrc, u32 szByte);
 
 void func_020d385c(s32 arg0, s32 arg1) {
@@ -48,13 +48,13 @@ void func_020d385c(s32 arg0, s32 arg1) {
             colorB = *(u16 *) (p + 2 * i + 0x12);
             a0     = colorA & 0x1F;
             b0     = colorB & 0x1F;
-            c0     = func_0205df50(arg0 * (a0 - b0), arg1) + b0;
+            c0     = _s32_div_f(arg0 * (a0 - b0), arg1) + b0;
             a1     = (colorA & 0x3E0) >> 5;
             b1     = (colorB & 0x3E0) >> 5;
-            c1     = func_0205df50(arg0 * (a1 - b1), arg1) + b1;
+            c1     = _s32_div_f(arg0 * (a1 - b1), arg1) + b1;
             a2     = (colorA & 0x7C00) >> 10;
             b2     = (colorB & 0x7C00) >> 10;
-            c2     = func_0205df50(arg0 * (a2 - b2), arg1) + b2;
+            c2     = _s32_div_f(arg0 * (a2 - b2), arg1) + b2;
         }
         p                   = (u8 *) obj + (i + 9) * 2;
         *(u16 *) (p + 0x1C) = c0 | (c1 << 5) | (c2 << 10);

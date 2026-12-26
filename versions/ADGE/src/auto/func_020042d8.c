@@ -1,0 +1,222 @@
+/* compiler: 1.2/base */
+/* func_020042e8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u8 *data_0214cd98;
+
+extern void func_020692e4(u32 a);
+extern void func_0206cc3c(u32 a, u32 b, u32 c);
+extern void func_02068db8(void);
+extern void func_02005fc0(void);
+extern void func_02069b2c(u32 a);
+extern void func_020699c0(u32 a);
+extern void func_020698ac(u32 a);
+extern void func_020697f4(u32 a);
+extern void func_020695f0(u32 a);
+extern void func_020694fc(u32 a);
+extern void func_020693bc(u32 a);
+extern void func_02069238(u32 a);
+extern void func_020691bc(u32 a);
+extern void func_02069130(u32 a);
+extern void func_020690a4(u32 a);
+extern void func_02069304(u32 a);
+extern void func_0206878c(u32 a, u32 b, u32 c);
+extern void func_02068770(u32 a);
+extern void func_02077e44(void);
+extern void func_0206a6b4(u16 a, u8 b, s16 c, u32 d, u32 e);
+extern void func_0206a594(u32 a);
+extern void func_02004f00(void *p, u32 a);
+extern void func_0200493c(void *p, u32 a);
+
+typedef enum {
+    GX_OBJVRAMMODE_CHAR_2D      = 0,
+    GX_OBJVRAMMODE_CHAR_1D_32K  = 0x00000010,
+    GX_OBJVRAMMODE_CHAR_1D_64K  = 0x00100010,
+    GX_OBJVRAMMODE_CHAR_1D_128K = 0x00200010,
+    GX_OBJVRAMMODE_CHAR_1D_256K = 0x00300010
+} GXOBJVRamModeChar;
+typedef enum {
+    GX_OBJVRAMMODE_BMP_2D_W128 = 0,
+    GX_OBJVRAMMODE_BMP_2D_W256 = 0x00000020,
+    GX_OBJVRAMMODE_BMP_1D_128K = 0x00000040,
+    GX_OBJVRAMMODE_BMP_1D_256K = 0x00400040
+} GXOBJVRamModeBmp;
+static inline void GX_SetOBJVRamModeChar(GXOBJVRamModeChar mode) {
+    (*(vu32 *) 0x04000000) = (u32) ((*(vu32 *) 0x04000000) & ~(0x00300010) | mode);
+}
+static inline void GX_SetOBJVRamModeBmp(GXOBJVRamModeBmp mode) {
+    (*(vu32 *) 0x04000000) = (u32) ((*(vu32 *) 0x04000000) & ~(0x00400060) | mode);
+}
+static inline void GXS_SetOBJVRamModeChar(GXOBJVRamModeChar mode) {
+    (*(vu32 *) 0x04001000) = (u32) ((*(vu32 *) 0x04001000) & ~(0x00300010) | mode);
+}
+static inline void GXS_SetOBJVRamModeBmp(GXOBJVRamModeBmp mode) {
+    (*(vu32 *) 0x04001000) = (u32) ((*(vu32 *) 0x04001000) & ~(0x00000060) | mode);
+}
+
+void func_020042d8(u8 *param_1) {
+    u32 rv;
+    u32 rv2;
+    vu32 z4;
+    vu32 z8;
+    vu32 zC;
+    vu32 z10;
+    vu32 z14;
+    u32 uVar6;
+
+    data_0214cd98 = param_1;
+    func_020692e4(0x1ff);
+    zC = 0;
+    func_0206cc3c(zC, 0x6800000, 0xa4000);
+    func_02068db8();
+    z4 = 0xc0;
+    func_0206cc3c(z4, 0x7000000, 0x400);
+    z8 = 0xc0;
+    func_0206cc3c(z8, 0x7000400, 0x400);
+    z10 = 0;
+    func_0206cc3c(z10, 0x5000000, 0x400);
+    z14 = 0;
+    func_0206cc3c(z14, 0x5000400, 0x400);
+    func_02005fc0();
+    if (*(u16 *) (data_0214cd98 + 14) != 0) {
+        func_02069b2c(*(u16 *) (data_0214cd98 + 14));
+    }
+    if (*(u16 *) (data_0214cd98 + 16) != 0) {
+        func_020699c0(*(u16 *) (data_0214cd98 + 16));
+    }
+    if (*(u16 *) (data_0214cd98 + 18) != 0) {
+        func_020698ac(*(u16 *) (data_0214cd98 + 18));
+    }
+    if (*(u16 *) (data_0214cd98 + 20) != 0) {
+        func_020697f4(*(u16 *) (data_0214cd98 + 20));
+    }
+    if (*(u16 *) (data_0214cd98 + 22) != 0) {
+        func_020695f0(*(u16 *) (data_0214cd98 + 22));
+    }
+    if (*(u16 *) (data_0214cd98 + 24) != 0) {
+        func_020694fc(*(u16 *) (data_0214cd98 + 24));
+    }
+    if (*(u16 *) (data_0214cd98 + 26) != 0) {
+        func_020693bc(*(u16 *) (data_0214cd98 + 26));
+    }
+    if (*(u16 *) (data_0214cd98 + 28) != 0) {
+        func_02069238(*(u16 *) (data_0214cd98 + 28));
+    }
+    if (*(u16 *) (data_0214cd98 + 30) != 0) {
+        func_020691bc(*(u16 *) (data_0214cd98 + 30));
+    }
+    if (*(u16 *) (data_0214cd98 + 32) != 0) {
+        func_02069130(*(u16 *) (data_0214cd98 + 32));
+    }
+    if (*(u16 *) (data_0214cd98 + 34) != 0) {
+        func_020690a4(*(u16 *) (data_0214cd98 + 34));
+    }
+    if (*(u16 *) (data_0214cd98 + 36) != 0) {
+        func_02069304(*(u16 *) (data_0214cd98 + 36));
+    }
+    if (*(u16 *) (data_0214cd98 + 38) != 0) {
+        func_020692e4(*(u16 *) (data_0214cd98 + 38));
+    }
+    func_0206878c(*(u16 *) (param_1 + 6), *(u16 *) (param_1 + 8), *(u16 *) (param_1 + 10));
+    (*(vu32 *) (0x04000000)) = ((*(vu32 *) (0x04000000)) & 0xffffe0ff) | ((u32) * (u16 *) (param_1 + 2) << 8);
+    func_02068770(*(u16 *) (param_1 + 12));
+    (*(vu32 *) (0x04001000)) = ((*(vu32 *) (0x04001000)) & 0xffffe0ff) | ((u32) * (u16 *) (param_1 + 4) << 8);
+    if (*(u16 *) (param_1 + 10) == 1) {
+        func_02077e44();
+        (*(vu16 *) (0x04000060)) = (*(vu16 *) (0x04000060)) & 0xffffcffd;
+        (*(vu16 *) (0x04000060)) = ((*(vu16 *) (0x04000060)) & 0xffffcfff) | 0x10;
+        uVar6                    = 0x7fff;
+        (*(vu16 *) (0x04000060)) = ((*(vu16 *) (0x04000060)) & 0xffffcfff) | 4;
+        (*(vu16 *) (0x04000340)) = 0;
+        (*(vu16 *) (0x04000060)) = ((*(vu16 *) (0x04000060)) & 0xffffcfff) | 8;
+        (*(vu16 *) (0x04000050)) = 0;
+        (*(vu32 *) (0x04000540)) =
+            ((u32) * (u8 *) (*(u8 **) (param_1 + 0x74) + 3) << 1) | (u32) * (u8 *) (*(u8 **) (param_1 + 0x74) + 2);
+        func_0206a6b4(**(u16 **) (param_1 + 0x74) & uVar6, (**(u16 **) (param_1 + 0x74) & 0x8000) >> 15, uVar6, 0x3f, 0);
+    }
+    if ((*(u16 *) (param_1 + 2) & 1) != 0) {
+        u16 *pf                  = (u16 *) (param_1 + 44);
+        (*(vu16 *) (0x04000008)) = ((*(vu16 *) (0x04000008)) & 0xfffffffc) | pf[0];
+        if (pf[1] != 0) {
+            (*(vu16 *) (0x04000008)) = (*(vu16 *) (0x04000008)) | 0x40;
+        } else {
+            (*(vu16 *) (0x04000008)) = (*(vu16 *) (0x04000008)) & 0xffffffbf;
+        }
+        if (*(u16 *) (param_1 + 10) == 1) {
+            func_0206a594(0);
+        } else {
+            (*(vu32 *) (0x04000010)) = 0;
+            (*(vu16 *) (0x04000008)) = (((u32) pf[2] << 14) | ((*(vu16 *) (0x04000008)) & 0x43)) | ((u32) pf[3] << 7) |
+                                       ((u32) pf[4] << 8) | ((u32) pf[5] << 2) | ((u32) pf[6] << 13);
+        }
+    }
+    if ((*(u16 *) (param_1 + 4) & 1) != 0) {
+        u16 *pf = (u16 *) (param_1 + 120);
+        vu16 *puVar3;
+        vu16 *puVar7;
+        (*(vu32 *) (0x04001010)) = 0;
+        puVar3                   = (vu16 *) 0x04001008;
+        *puVar3                  = (*puVar3 & 0xfffffffc) | pf[0];
+        puVar7                   = (vu16 *) 0x04001008;
+        if (pf[1] != 0) {
+            *puVar3 = *puVar3 | 0x40;
+        } else {
+            *puVar3 = *puVar3 & 0xffffffbf;
+        }
+        *puVar7 = (((u32) pf[2] << 14) | (*puVar7 & 0x43)) | ((u32) pf[3] << 7) | ((u32) pf[4] << 8) | ((u32) pf[5] << 2) |
+                  ((u32) pf[6] << 13);
+    }
+    if ((*(u16 *) (param_1 + 2) & 2) != 0) {
+        u16 *pf = (u16 *) (param_1 + 60);
+        vu16 *puVar3;
+        vu16 *puVar7;
+        (*(vu32 *) (0x04000014)) = 0;
+        puVar3                   = (vu16 *) 0x0400000a;
+        *puVar3                  = (*puVar3 & 0xfffffffc) | pf[0];
+        puVar7                   = (vu16 *) 0x0400000a;
+        if (pf[1] != 0) {
+            *puVar3 = *puVar3 | 0x40;
+        } else {
+            *puVar3 = *puVar3 & 0xffffffbf;
+        }
+        *puVar7 = (((u32) pf[2] << 14) | (*puVar7 & 0x43)) | ((u32) pf[3] << 7) | ((u32) pf[4] << 8) | ((u32) pf[5] << 2) |
+                  ((u32) pf[6] << 13);
+    }
+    if ((*(u16 *) (param_1 + 4) & 2) != 0) {
+        u16 *pf = (u16 *) (param_1 + 136);
+        vu16 *puVar3;
+        vu16 *puVar7;
+        (*(vu32 *) (0x04001014)) = 0;
+        puVar3                   = (vu16 *) 0x0400100a;
+        *puVar3                  = (*puVar3 & 0xfffffffc) | pf[0];
+        puVar7                   = (vu16 *) 0x0400100a;
+        if (pf[1] != 0) {
+            *puVar3 = *puVar3 | 0x40;
+        } else {
+            *puVar3 = *puVar3 & 0xffffffbf;
+        }
+        *puVar7 = (((u32) pf[2] << 14) | (*puVar7 & 0x43)) | ((u32) pf[3] << 7) | ((u32) pf[4] << 8) | ((u32) pf[5] << 2) |
+                  ((u32) pf[6] << 13);
+    }
+    if ((*(u16 *) (param_1 + 2) & 4) != 0) {
+        func_02004f00(param_1 + 76, 1);
+    }
+    if ((*(u16 *) (param_1 + 4) & 4) != 0) {
+        func_02004f00(param_1 + 152, 0);
+    }
+    if ((*(u16 *) (param_1 + 2) & 8) != 0) {
+        func_0200493c(param_1 + 92, 1);
+    }
+    if ((*(u16 *) (param_1 + 4) & 8) != 0) {
+        func_0200493c(param_1 + 168, 0);
+    }
+    if ((*(u16 *) (param_1 + 2) & 0x10) != 0) {
+        GX_SetOBJVRamModeChar(*(GXOBJVRamModeChar *) (param_1 + 0x6c));
+        GX_SetOBJVRamModeBmp(*(GXOBJVRamModeBmp *) (param_1 + 0x70));
+    }
+    if ((*(u16 *) (param_1 + 4) & 0x10) != 0) {
+        GXS_SetOBJVRamModeChar(*(GXOBJVRamModeChar *) (param_1 + 0xb8));
+        GXS_SetOBJVRamModeBmp(*(GXOBJVRamModeBmp *) (param_1 + 0xbc));
+    }
+    (*(vu16 *) (0x04000304)) = (*(vu16 *) (0x04000304)) | 0x8000;
+}

@@ -6,7 +6,7 @@ typedef struct {
 } UnkStruct_02118dcc;
 
 extern void func_020cf19c();
-M2C_UNK func_0205e15c(M2C_UNK, M2C_UNK);
+M2C_UNK _u32_div_f(M2C_UNK, M2C_UNK);
 void func_02118dcc(M2C_UNK arg0, M2C_UNK arg1) {
     u8 sp0[4];
 

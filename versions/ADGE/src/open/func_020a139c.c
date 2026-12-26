@@ -19,7 +19,7 @@ typedef struct {
     s32 unk5C;
 } A139C;
 
-s32 func_0205df50(s32, s32);
+s32 _s32_div_f(s32, s32);
 s32 func_020ebcb4(s32, u16, s32, s32);
 
 s32 func_020a139c(A139C *arg0) {
@@ -29,7 +29,7 @@ s32 func_020a139c(A139C *arg0) {
 
     flag = 0;
     arg0->unk58++;
-    arg0->unk5C = func_0205df50(arg0->unk58 * arg0->unk40, arg0->unk54);
+    arg0->unk5C = _s32_div_f(arg0->unk58 * arg0->unk40, arg0->unk54);
     if (arg0->unk58 == arg0->unk54) {
         arg0->unk5C = 0;
         flag        = 1;

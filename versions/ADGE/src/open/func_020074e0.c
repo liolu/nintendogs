@@ -1,6 +1,6 @@
 #include "m2c.h"
 extern void func_0207ca98(s32 arg0, u32 arg1, void *arg2, u32 arg3);
-s32 func_0205df50(s32);
+s32 _s32_div_f(s32);
 s32 func_020074e0(u8 *arg0) {
     u32 size;
     u32 size4;

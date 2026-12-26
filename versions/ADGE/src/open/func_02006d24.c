@@ -5,7 +5,7 @@ extern volatile s32 data_0214cd14;
 extern void *data_0214d628;
 s32 func_02073a6c(s32, s32);
 s32 func_020739c8(s32);
-s32 func_0205df50(s32);
+s32 _s32_div_f(s32);
 s32 func_02006d24(s32 arg0) {
     s32 t;
     s32 a;

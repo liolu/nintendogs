@@ -4,7 +4,7 @@ typedef struct {
     s32 remainder;
 } DivMod;
 
-extern DivMod func_0205df50(s32 dividend, s32 divisor);
+extern DivMod _s32_div_f(s32 dividend, s32 divisor);
 extern s32 func_02070154();
 extern void func_0206cdc0();
 s32 func_0206eb90(s32 arg0, s32 arg1, s32 arg2) {

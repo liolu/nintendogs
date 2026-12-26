@@ -1,0 +1,18 @@
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0201fb50 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+extern void func_02026c14(u8 *p);
+extern u8 func_02025a74(u8 *p);
+extern void func_02023644(u8 *p, u32 a, u32 b);
+
+static inline void SwapB(register u32 v, register vu8 *p) {
+    *(u8 *) (p) = (u8) (v);
+}
+
+void func_0201fb40(u8 *param_1) {
+    *(u16 *) (param_1 + 256 + 82) = 0x3d;
+    SwapB(2, (vu8 *) (param_1 + 151));
+    func_02026c14(param_1);
+    func_02025a74(param_1);
+    func_02023644(param_1, 45, 2);
+}

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0205df50();
+extern void _s32_div_f();
 extern void func_02067ca0();
 // clang-format off
 asm void func_020985d0(void) {
@@ -25,7 +25,7 @@ asm void func_020985d0(void) {
     mov r7, r0
     mov r0, r10
     mov r1, r9
-    bl func_0205df50
+    bl _s32_div_f
     cmp r8, #0x0
     addls sp, sp, #0x4
     mov r1, r0, lsl #0xc

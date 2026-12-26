@@ -1,0 +1,85 @@
+/* compiler: 1.2/base */
+/* func_020eb908 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef u32 NNSGfdTexKey;
+typedef u32 NNSGfdPlttKey;
+typedef struct NNSG3dResFileHeader NNSG3dResFileHeader;
+typedef struct NNSG3dResTex NNSG3dResTex;
+typedef struct NNSG3dResMdlSet NNSG3dResMdlSet;
+
+typedef struct {
+    u8 pad[8];
+    NNSG3dResFileHeader *resFile;
+} Res;
+
+typedef struct {
+    Res *res;
+    u32 f4;
+    u32 f8;
+} Slot;
+
+typedef struct {
+    u16 f0;
+    s16 cur;                    /* 0x002 */
+    u8 pad4[0x130];
+    Slot slots[3];              /* 0x134 */
+    u8 pad158[0x44];
+    NNSGfdTexKey texKey[3];     /* 0x19c */
+    NNSGfdPlttKey plttKey[3];   /* 0x1a8 */
+} Mgr;
+
+extern Mgr *data_0215a030;
+extern NNSG3dResTex *func_0207832c(NNSG3dResFileHeader *resFile);
+extern u32 func_020742dc(const NNSG3dResTex *tex);
+extern u32 func_020741d4(const NNSG3dResTex *tex);
+extern void func_020742bc(NNSG3dResTex *tex, NNSGfdTexKey key, NNSGfdTexKey key4x4);
+extern void func_020741cc(NNSG3dResTex *tex, NNSGfdPlttKey key);
+extern void func_020741e0(NNSG3dResTex *tex, BOOL exec);
+extern void func_02074160(NNSG3dResTex *tex, BOOL exec);
+extern NNSG3dResMdlSet *func_0207836c(NNSG3dResFileHeader *resFile);
+extern BOOL func_02073dc4(NNSG3dResMdlSet *mdlSet, NNSG3dResTex *tex);
+
+static inline u32 NNS_GfdGetTexKeyAddr(NNSGfdTexKey memKey) {
+    return (u32) ((0x0000FFFF & memKey) << 3);
+}
+
+static inline NNSGfdPlttKey NNS_GfdMakePlttKey(u32 addr, u32 size) {
+    return ((size >> 3) << 16) | (0x0000FFFF & (addr >> 3));
+}
+
+static inline u32 NNS_GfdGetPlttKeyAddr(NNSGfdPlttKey plttKey) {
+    return (u32) ((0x0000FFFF & plttKey) << 3);
+}
+
+void func_020fd60c(void) {
+    s16 idx;
+    Res *res;
+    NNSG3dResFileHeader *resFile;
+    NNSG3dResTex *tex;
+
+    idx = data_0215a030->cur;
+    if (idx < 0) {
+        return;
+    }
+    res = data_0215a030->slots[idx].res;
+    if (res != NULL) {
+        resFile = res->resFile;
+        tex     = func_0207832c(resFile);
+        if (tex != NULL) {
+            u32 texSize                 = func_020742dc(tex);
+            u32 plttSize                = func_020741d4(tex);
+            u32 texSizeKey              = texSize >> 4;
+            u32 texAddr                 = NNS_GfdGetTexKeyAddr(data_0215a030->texKey[idx]);
+            u32 plttAddr                = NNS_GfdGetPlttKeyAddr(data_0215a030->plttKey[idx]);
+            data_0215a030->texKey[idx]  = (texSizeKey << 16) | (0x0000FFFF & (texAddr >> 3));
+            data_0215a030->plttKey[idx] = NNS_GfdMakePlttKey(plttAddr, plttSize);
+            func_020742bc(tex, data_0215a030->texKey[idx], 0);
+            func_020741cc(tex, data_0215a030->plttKey[idx]);
+            func_020741e0(tex, TRUE);
+            func_02074160(tex, TRUE);
+            func_02073dc4(func_0207836c(resFile), tex);
+        }
+    }
+    data_0215a030->cur = -1;
+}

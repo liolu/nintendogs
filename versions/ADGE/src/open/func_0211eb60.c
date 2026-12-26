@@ -1,7 +1,7 @@
 #include "m2c.h"
 s16 func_01ffdb08(s16);
 s32 func_02027f68(s32, s32);
-s32 func_0205df50(s32, s32);
+s32 _s32_div_f(s32, s32);
 s16 func_0211edd0(u8 *);
 s32 func_0211ed04(s32, s16, s16, s16, s16);
 void func_02119aa8(s32, s32);
@@ -21,7 +21,7 @@ void func_0211eb60(u8 *arg0) {
         if (i >= 2) {
             div = 250;
         }
-        v = func_0205df50(scale, div);
+        v = _s32_div_f(scale, div);
         if (v < 0) {
             v = 0;
         }

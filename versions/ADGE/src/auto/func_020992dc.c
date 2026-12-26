@@ -1,7 +1,7 @@
 #include "m2c.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0205e15c();
+extern void _u32_div_f();
 extern void func_02097550();
 extern void func_020975ac();
 extern void func_02097624();
@@ -97,7 +97,7 @@ L_020993b0:
     umull r1, r4, r2, r3
     mov r4, r4, lsr #0x5
     mov r1, r4
-    bl func_0205e15c
+    bl _u32_div_f
     mul r10, r0, r4
     ldr r5, =data_02154e50
     mov r1, r0, lsl #0x2
@@ -119,12 +119,12 @@ L_02099440:
     umull r1, r6, r2, r1
     mov r6, r6, lsr #0x5
     mov r1, r6
-    bl func_0205e15c
+    bl _u32_div_f
     cmp r1, #0x0
     bne L_020994b4
     mov r0, r10
     mov r1, r6
-    bl func_0205e15c
+    bl _u32_div_f
     mov r2, r0, lsl #0x2
     ldrsh r3, [r4, #0x0]
     ldrsh r1, [r5, r2]
