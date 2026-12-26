@@ -5515,3 +5515,40 @@ src/auto/func_02089640.c 1.2/base
 src/auto/func_020eea0c.c 1.2/base
 src/auto/func_020d50a4.c 1.2/base
 src/auto/func_020f4e00.c 1.2/base
+src/auto/func_01ff8a30.c 1.2/base -pragma "opt_propagation off"
+src/auto/func_01ff8aa0.c 1.2/base
+src/auto/func_01ff8894.c 1.2/base
+src/auto/func_01ff9184.c 1.2/base
+src/auto/func_01ffac04.c 1.2/base -pragma "opt_propagation off"
+src/auto/func_01ffdb38.c 1.2/base
+src/auto/func_01ffa10c.c 1.2/base
+src/auto/func_020c83b8.c 1.2/base
+src/auto/func_020d1164.c 1.2/b56 -pragma "opt_lifetimes off" -pragma "opt_propagation off"
+src/auto/func_020e2d3c.c 1.2/b56 -pragma "opt_lifetimes off" -pragma "opt_propagation off"
+src/auto/func_020d29f4.c 1.2/base
+src/auto/func_0207eb80.c 1.2/sp2p3
+src/auto/func_ov028_0215a528.c 1.2/base
+src/auto/func_0202a9cc.c 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" -pragma "opt_common_subs off"
+src/auto/func_02114d0c.c 1.2/base
+src/auto/func_01ff8020.c 1.2/base -thumb
+src/auto/func_01ff8000.c 1.2/base -thumb
+src/auto/func_01ff803c.c 1.2/base -thumb
+src/auto/func_01ffa590.c 1.2/base
+src/auto/func_01ffe32c.c 1.2/base
+src/auto/func_0206670c.c 1.2/base -thumb
+src/auto/func_02066818.c 1.2/base -thumb
+src/auto/func_02067010.c 1.2/base -thumb
+src/auto/func_0206cef0.c 1.2/base -thumb
+src/auto/func_02066834.c 1.2/base -thumb
+src/auto/func_02073acc.c 1.2/base
+src/auto/func_01ffdcec.c 1.2/base
+src/auto/func_02102fe4.c 1.2/base -pragma "opt_strength_reduction off" -pragma "opt_common_subs off"
+src/auto/func_ov007_0215de54.c 1.2/base -pragma "opt_strength_reduction off"
+src/auto/func_020c77e0.c 1.2/base -pragma "opt_propagation off"
+src/auto/func_ov007_0215d368.c 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off"
+src/auto/func_020ef23c.c 1.2/base
+src/auto/func_020d2d84.c 1.2/b56
+src/auto/func_02116f14.c 1.2/base
+src/auto/func_01ffdfe4.c 1.2/base
+src/auto/func_ov002_0215a5ac.c 1.2/b56 -pragma "opt_lifetimes off"
+src/auto/func_01ff9428.c 1.2/base -pragma "opt_propagation off"

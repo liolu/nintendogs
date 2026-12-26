@@ -78,3 +78,7 @@ src/auto/func_ov002_0215a38c.c:
 src/auto/func_ov002_0215a0f4.c:
     complete
     .text       start:0x0215a0f4 end:0x0215a300
+
+src/auto/func_ov002_0215a5ac.c:
+    complete
+    .text       start:0x0215a5ac end:0x0215a7f4

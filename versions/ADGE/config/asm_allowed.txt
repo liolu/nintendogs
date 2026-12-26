@@ -1,0 +1,10 @@
+# NAME  reason. Functions written in assembly by their author; the proof is on the line.
+func_01ff8000  NitroSDK MTX_RotX43_ (`asm void` in fx_mtx43.c, same instructions one by one; mwcc never emits stm with writeback for single stores)
+func_01ff8020  NitroSDK MTX_RotY43_ (`asm void` in fx_mtx43.c, same instructions one by one)
+func_01ff803c  NitroSDK MTX_RotZ43_ (`asm void` in fx_mtx43.c, same instructions one by one)
+func_0206670c  NitroSDK MTX_Scale22_ (`asm void` in fx_mtx22.c, same instructions one by one)
+func_02066818  NitroSDK MTX_RotY33_ (`asm void` in fx_mtx33.c, same instructions one by one)
+func_02066834  NitroSDK MTX_RotZ33_ (`asm void` in fx_mtx33.c, same instructions one by one)
+func_02067010  NitroSDK MTX_Scale43_ (`asm void` in fx_mtx43.c, same instructions one by one)
+func_0206cef0  NitroSDK MI_Zero36B (`asm void` in mi, same instructions one by one)
+func_01ffdcec  NitroSDK OS_IrqHandler_ThreadSwitch (saves and restores the CPU mode with msr/mrs and ldm^)
