@@ -26,7 +26,7 @@ void func_020710a4(Obj *arg0) {
         func_02002210((s32) arg0 + 8);
         func_020021f8((s32) arg0 + 0x14);
         arg0->unk_24 = (s32) (arg0->unk_24 & ~2);
-        temp_r5                      = func_020c5538();
+        temp_r5      = func_020c5538();
         func_020c5698(1);
         func_020c5608(temp_r5);
     }

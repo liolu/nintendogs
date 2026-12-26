@@ -70,19 +70,19 @@ void func_020c4938(Obj *arg0) {
             break;
         case 2:
             func_020a7470(arg0);
-            p7C                         = (Unk2 *) ((s32 *) arg0->unk_7c);
-            p74                         = (Unk1 *) ((s32 *) arg0->unk_74);
+            p7C         = (Unk2 *) ((s32 *) arg0->unk_7c);
+            p74         = (Unk1 *) ((s32 *) arg0->unk_74);
             p74->unk_20 = 0;
-            p7C->unk_0c  = 0;
+            p7C->unk_0c = 0;
             break;
         case 3:
-            p214                         = (Unk3 *) ((s32 *) arg0->unk_214);
+            p214         = (Unk3 *) ((s32 *) arg0->unk_214);
             arg0->unk_a8 = 0;
-            p7C                          = (Unk2 *) ((s32 *) arg0->unk_7c);
-            p74                          = (Unk1 *) ((s32 *) arg0->unk_74);
+            p7C          = (Unk2 *) ((s32 *) arg0->unk_7c);
+            p74          = (Unk1 *) ((s32 *) arg0->unk_74);
             p74->unk_20  = 0x1000;
-            p7C->unk_0c   = 0x1000;
-            p214->unk_04    = 0;
+            p7C->unk_0c  = 0x1000;
+            p214->unk_04 = 0;
             func_0208b39c((u8 *) (u8 *) arg0 + 0x190);
             break;
         case 1:

@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -29,7 +30,7 @@ extern void func_ov022_0215a670(void);
 void *func_ov022_0215a608(void) {
     Obj *p;
 
-    p                   = (Obj *) ((u8 *) func_020c9990());
+    p         = (Obj *) ((u8 *) func_020c9990());
     p->unk_6c = ((Unk1 *) data_02125168)->unk_8c;
     p->unk_6e = ((Unk1 *) data_02125168)->unk_8e;
     p->unk_74 = 0x1000;

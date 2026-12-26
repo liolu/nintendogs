@@ -9,7 +9,7 @@ typedef struct {
 } Obj;
 
 void func_020f3f90(Obj *arg0) {
-    arg0->unk_00   = 0;
-    arg0->unk_08   = 0x1FA4;
+    arg0->unk_00 = 0;
+    arg0->unk_08 = 0x1FA4;
     arg0->unk_0a = 0;
 }

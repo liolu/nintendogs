@@ -66,8 +66,8 @@ void func_02003fa4(void) {
         q                  = p->unk_74;
         *(u32 *) 0x4000540 = (q[3] << 1) | q[2];
     }
-    p                         = (Obj *) data_0214cd98;
-    now                       = func_02080978();
+    p         = (Obj *) data_0214cd98;
+    now       = func_02080978();
     p->unk_d4 = _ll_udiv((now - M2C_FIELD((u8 *) p, u64 *, 0xC4)) * 0xFA00, 0x82EA);
     for (i = 0; i < ((Unk1 *) data_0214cd98)->unk_00; i++) {
         func_0207eb80(1, 1);
@@ -75,8 +75,8 @@ void func_02003fa4(void) {
     if (((FnTableC *) &data_0214d758)->fnC != NULL) {
         ((FnTableC *) &data_0214d758)->fnC(&data_0214d758);
     }
-    now                 = func_02080978();
-    p                   = (Obj *) data_0214cd98;
+    now                        = func_02080978();
+    p                          = (Obj *) data_0214cd98;
     *(u64 *) ((u8 *) p + 0xCC) = now;
     if (old0 != ((Callbacks *) &data_0214ce78)->v18) {
         func_02068744(0x0400006C, ((Callbacks *) &data_0214ce78)->v18);

@@ -28,28 +28,26 @@ typedef struct {
     u8 ab[80];
 } Loc;
 
-static inline void SwapB(u32 v, u8 *p)
-{
+static inline void SwapB(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
-void func_020cedd4(u32 param_1)
-{
+void func_020cedd4(u32 param_1) {
     u8 *iVar1;
     u8 *r4;
     u8 *q58, *q59, *q60, *q61, *q62, *q63;
     Loc L;
     u64 uVar2;
 
-    iVar1 = *(u8 **)(*(u8 **)data_02159e38 + 0x141c);
-    r4 = iVar1 + 0x60;
+    iVar1 = *(u8 **) (*(u8 **) data_02159e38 + 0x141c);
+    r4    = iVar1 + 0x60;
     if (((Obj *) r4)->unk_20 != param_1) {
-        ((Obj *) r4)->unk_20 = (s16)param_1;
+        ((Obj *) r4)->unk_20 = (s16) param_1;
         func_0200718c(&L.w0, &L.w4);
         uVar2 = func_02080d64();
         func_02080d78(L.ab);
-        ((Obj *) r4)->unk_2c = (u32)(uVar2 & 0xffffffffULL);
-        ((Obj *) r4)->unk_30 = (u32)((uVar2 >> 32) & 0xffffffffULL);
+        ((Obj *) r4)->unk_2c = (u32) (uVar2 & 0xffffffffULL);
+        ((Obj *) r4)->unk_30 = (u32) ((uVar2 >> 32) & 0xffffffffULL);
         func_02080df4(r4 + 0x34);
         q58 = r4 + 0x3a;
         SwapB(L.w6, q58);
@@ -60,7 +58,7 @@ void func_020cedd4(u32 param_1)
         q62 = r4 + 0x3e;
         SwapB(L.w4, q60);
         q63 = r4 + 0x3f;
-        r4 = iVar1 + 0x600;
+        r4  = iVar1 + 0x600;
         SwapB(L.w2, q61);
         SwapB(L.w1, q62);
         SwapB(L.w0, q63);

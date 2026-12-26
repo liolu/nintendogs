@@ -2,6 +2,8 @@
 /* func_02049304 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -54,8 +56,6 @@ typedef struct {
     s32 f484;
 } Obj;
 
-extern RandState *data_0214da84;
-
 Obj *func_02036258(Dog *p);
 void func_02027680(Obj *o, VecFx32 *v);
 void func_0202766c(Obj *o, VecFx32 *v);
@@ -77,7 +77,7 @@ s32 func_02050aa4(Dog *p, Obj *o, s32 v);
 s32 func_02027700(Dog *p, Obj *o);
 
 static inline u16 Rand(void) {
-    RandState *r = data_0214da84;
+    RandState *r = ((RandState *) data_0214da84);
     u32 v        = r->seed * 0x10dcd + 1;
     r->seed      = v;
     return (u16) v;

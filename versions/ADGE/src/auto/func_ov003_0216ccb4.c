@@ -15,20 +15,24 @@ typedef struct {
 extern void func_02026b9c(u8 *p);
 extern void func_02025480(u8 *p);
 
-typedef struct { u8 pad[0x152]; u16 s0; u16 s1; u16 s2; } Obj;
+typedef struct {
+    u8 pad[0x152];
+    u16 s0;
+    u16 s1;
+    u16 s2;
+} Obj;
 
-void func_ov003_0216ccb4(Unk1 *p)
-{
-    Obj *o = (Obj *)(u8 *) p;
+void func_ov003_0216ccb4(Unk1 *p) {
+    Obj *o = (Obj *) (u8 *) p;
     u32 v;
-    o->s0 = 164;
-    o->s1 = 21;
-    o->s2 = 1;
+    o->s0     = 164;
+    o->s1     = 21;
+    o->s2     = 1;
     p->unk_93 = 8;
     p->unk_97 = 1;
     p->unk_98 = 6;
     func_02026b9c((u8 *) p);
     func_02025480((u8 *) p);
-    v = p->unk_948;
+    v          = p->unk_948;
     p->unk_948 = v | 0x10;
 }

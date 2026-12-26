@@ -54,10 +54,10 @@ void func_020f577c(Obj *p1) {
 
     iv6p = (Unk1 *) (p1->unk_214);
     func_02044980((*(s16 *) ((u8 *) p1 + (0x9c))));
-    iv5                    = 0x19a;
+    iv5          = 0x19a;
     iv6p->unk_10 = iv6p->unk_10 + 1;
-    iv6                    = 8;
-    bV4                    = func_020f5b48((s32 *) ((u8 *) p1 + 0xb0), iv5);
+    iv6          = 8;
+    bV4          = func_020f5b48((s32 *) ((u8 *) p1 + 0xb0), iv5);
     if (bV4 != 0) {
         iv6 = 4;
     } else {
@@ -79,7 +79,7 @@ void func_020f577c(Obj *p1) {
         (*(s32 *) ((u8 *) p1 + (0xfc)))  = uv7;
         (*(s32 *) ((u8 *) p1 + (0x100))) = uv7;
         (*(s32 *) ((u8 *) p1 + (0x104))) = uv7;
-        iv5                       = func_020b1d6c(p1->unk_a0, (*(s32 *) ((u8 *) p1 + (0xf8))));
+        iv5                              = func_020b1d6c(p1->unk_a0, (*(s32 *) ((u8 *) p1 + (0xf8))));
         func_020aff08((u8 *) p1, (*(s32 *) ((u8 *) p1 + (0xf8))), 0, 0, iv5, (s32) func_020f6474, (s32) func_020f63c8, 0,
                       (s32) func_020f6308, (s32) func_020f61c8);
     }
@@ -146,18 +146,18 @@ LT:
     if (((*(s16 *) ((u8 *) p1 + (0x88))) & 31) != ((((Unk2 *) data_0214cd98)->unk_28 + 1) & 31)) {
         return;
     }
-    pseed                    = data_021555f8;
-    seed                     = (s32) *pseed;
-    v                        = (s16) (u16) ((0x10dcd * seed + 1) & 0xfff);
-    r8v                      = (s32) ((((s64) v * 0x6000) + 0x800) >> 12);
-    *(u32 *) pseed           = (u32) (0x10dcd * seed + 1);
+    pseed                           = data_021555f8;
+    seed                            = (s32) *pseed;
+    v                               = (s16) (u16) ((0x10dcd * seed + 1) & 0xfff);
+    r8v                             = (s32) ((((s64) v * 0x6000) + 0x800) >> 12);
+    *(u32 *) pseed                  = (u32) (0x10dcd * seed + 1);
     (*(s32 *) ((u8 *) p1 + (0xb0))) = (r8v - 0x3000) >> 7;
     {
-        u32 *pb2                 = data_021555f8;
-        s32 sb                   = (s32) *pb2;
-        s32 vb                   = (s16) (u16) ((0x10dcd * sb + 1) & 0xfff);
-        s32 r3b                  = (s32) ((((s64) vb * 0x6000) + 0x800) >> 12);
-        *pb2                     = (u32) (0x10dcd * sb + 1);
+        u32 *pb2                        = data_021555f8;
+        s32 sb                          = (s32) *pb2;
+        s32 vb                          = (s16) (u16) ((0x10dcd * sb + 1) & 0xfff);
+        s32 r3b                         = (s32) ((((s64) vb * 0x6000) + 0x800) >> 12);
+        *pb2                            = (u32) (0x10dcd * sb + 1);
         (*(s32 *) ((u8 *) p1 + (0xb8))) = (r3b - 0x3000) >> 7;
     }
     (void) k;

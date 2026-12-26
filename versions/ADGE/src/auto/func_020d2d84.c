@@ -1,7 +1,8 @@
 /* compiler: 1.2/b56 */
 /* func_02097cb4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u16 data_02130f9c;
 
 typedef s16 s16;
 

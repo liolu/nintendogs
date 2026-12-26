@@ -19,8 +19,8 @@ extern s32 func_02025ba0(u8 *p);
 s32 func_0201e0e4(Obj *param_1) {
     param_1->unk_152 = 17;
     param_1->unk_156 = 18;
-    param_1->unk_93              = 2;
-    param_1->unk_97              = 2;
+    param_1->unk_93  = 2;
+    param_1->unk_97  = 2;
     func_020266e8((u8 *) param_1);
     return func_02025ba0((u8 *) param_1);
 }

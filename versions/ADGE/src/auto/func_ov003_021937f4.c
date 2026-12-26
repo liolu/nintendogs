@@ -1,7 +1,8 @@
 /* compiler: 1.2/base */
 /* func_ov003_02195754 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_02139e1e[];
 
 typedef struct {
     u8 unk_00[0x948];

@@ -2,9 +2,9 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_02097550(void);
+#include "globals.h"
 
-extern s32 data_02154624;
+void func_02097550(void);
 
 void func_02096a2c(void) {
     if (data_02154624 != 1) {

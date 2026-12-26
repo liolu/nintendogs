@@ -18,7 +18,7 @@ void *func_0211d620(M2C_UNK arg0) {
 
     temp_r4 = (Obj *) func_020038a8(arg0, 0x20);
     func_02114124();
-    temp_r4->unk_00         = 0xB;
+    temp_r4->unk_00 = 0xB;
     temp_r4->unk_14 = &func_0211d6b4;
     temp_r4->unk_10 = &func_0211d660;
     return temp_r4;

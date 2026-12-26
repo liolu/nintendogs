@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x18];
     s16 unk_18;
@@ -24,7 +26,6 @@ typedef struct {
     u16 unk_08;
     u16 unk_0a;
 } Obj;
-extern void *data_02155660;
 void func_020bfa14(s32, s32);
 s32 func_020bfa64(void);
 s32 func_020bfa74(M2C_UNK, M2C_UNK, u16 *);
@@ -80,7 +81,7 @@ check:
     if (t == 0x16) {
         func_020bfa14(((Unk1 *) data_02155660)->unk_3c, ((Unk1 *) data_02155660)->unk_00);
         if (((Unk1 *) data_02155660)->unk_40 == 1) {
-            o                         = (Unk2 *) func_020c0834();
+            o         = (Unk2 *) func_020c0834();
             o->unk_18 = func_020bfb6c();
         }
         func_020bfc20((s32) func_020be4cc, &w);

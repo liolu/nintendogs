@@ -17,10 +17,10 @@ extern u8 func_02025ba0(u8 *p);
 
 u8 func_0205a470(Obj *param_1) {
     u16 t;
-    t                             = func_02037fb8((u8 *) param_1);
+    t                = func_02037fb8((u8 *) param_1);
     param_1->unk_152 = t;
-    param_1->unk_93       = 5;
-    param_1->unk_98       = 9;
+    param_1->unk_93  = 5;
+    param_1->unk_98  = 9;
     func_02026984((u8 *) param_1);
     return func_02025ba0((u8 *) param_1);
 }

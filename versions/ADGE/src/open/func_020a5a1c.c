@@ -1,12 +1,13 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x7c];
     s32 unk_7c;
     u8 unk_80[0x3c];
     s32 unk_bc;
 } Obj;
-extern u8 *data_021555f4;
 extern void func_020b95d0(void *, s32, s32, s32);
 extern void func_020a7c84(void);
 extern void func_020b95c4(void *);
@@ -17,8 +18,7 @@ void func_020a5a1c(s32 arg0, s32 arg1) {
     s32 r;
 
     a2 = arg1;
-    if (((Obj *) data_021555f4)->unk_7c == 0 || ((Obj *) data_021555f4)->unk_7c == 3 ||
-        ((Obj *) data_021555f4)->unk_7c == 4) {
+    if (((Obj *) data_021555f4)->unk_7c == 0 || ((Obj *) data_021555f4)->unk_7c == 3 || ((Obj *) data_021555f4)->unk_7c == 4) {
         switch (arg0) {
             case 0:
                 code = 0x11;

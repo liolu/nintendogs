@@ -64,7 +64,7 @@ u8 func_020449dc(Obj *param_1) {
         if (func_020399a4((u8 *) param_1) != 0) {
             func_020a5a1c(1, -1);
             {
-                Unk1 *q               = (Unk1 *) ((u32) func_020a5fcc() + 136);
+                Unk1 *q   = (Unk1 *) ((u32) func_020a5fcc() + 136);
                 q->unk_6c = 0;
             }
         }
@@ -127,7 +127,7 @@ u8 func_020449dc(Obj *param_1) {
             if ((uVar4 & 0x10) == 0) {
                 func_0202fa5c((u8 *) param_1);
             } else if ((s32) iVar2 != 0) {
-                iVar2                      = (Unk2 *) ((s32) func_02027884((u8 *) param_1, (u32) (s32) iVar2));
+                iVar2            = (Unk2 *) ((s32) func_02027884((u8 *) param_1, (u32) (s32) iVar2));
                 param_1->unk_484 = (s32) iVar2;
                 func_0203e5e8((u8 *) param_1, 0x295);
             }

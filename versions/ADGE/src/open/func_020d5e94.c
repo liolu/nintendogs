@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 void *func_020d5e94(s32 arg0) {
     void *p;

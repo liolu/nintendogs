@@ -51,8 +51,7 @@ void func_020fc62c(Obj *arg0) {
             temp_r4 = func_02085d28(temp->unk_14);
             func_0207ca98(0x23, 0, func_02085d30(temp->unk_14), temp_r4);
             func_0207ca98(0x19, 0, temp->unk_34 + 0xC, M2C_FIELD(temp->unk_34, s32 *, 0x8));
-            func_0207ca98(0x15, 0, M2C_FIELD(temp->unk_2c, s32 *, 0x14),
-                          M2C_FIELD(temp->unk_2c, s32 *, 0x10));
+            func_0207ca98(0x15, 0, M2C_FIELD(temp->unk_2c, s32 *, 0x14), M2C_FIELD(temp->unk_2c, s32 *, 0x10));
             func_0207ca98(0x1E, 0, M2C_FIELD(temp->unk_28, s32 *, 0xC), 0x1C0);
             func_0207ca98(0x1F, 0, M2C_FIELD(temp->unk_30, s32 *, 0xC), 0x1C0);
             temp->unk_2b8 = 1;

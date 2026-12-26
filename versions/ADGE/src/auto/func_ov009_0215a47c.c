@@ -1,7 +1,12 @@
 /* compiler: 1.2/base -pragma "opt_common_subs off" -pragma "opt_propagation off" -pragma "opt_strength_reduction off" */
 /* func_ov009_0215c3dc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_ov009_0215ad2c[];
+extern u8 data_ov009_0215ad3c[];
+extern u8 data_ov009_0215ad4c[];
+extern u8 data_ov009_0215ad60[];
+extern u8 data_ov009_0215ad70[];
 
 typedef struct {
     u8 unk_00[0xe8];
@@ -111,8 +116,8 @@ void func_ov009_0215a47c(void) {
     u8 F[80];
     u64 uVar14;
 
-    iVar2            = func_02002e50();
-    piVar3           = func_02002e48(iVar2);
+    iVar2               = func_02002e50();
+    piVar3              = func_02002e48(iVar2);
     ((Obj *) F)->unk_00 = 0xff;
     ((Obj *) F)->unk_02 = 0;
     func_020068b4(piVar3, (s32) (F + 0));
@@ -133,7 +138,7 @@ void func_ov009_0215a47c(void) {
     ((Obj *) F)->unk_3a = 7;
     ((Obj *) F)->unk_3c = 16;
     ((Obj *) F)->unk_34 = 64;
-    puVar4            = func_0200562c(piVar3, (s32) (F + 36));
+    puVar4              = func_0200562c(piVar3, (s32) (F + 36));
     func_020055fc(puVar4 + 44, 1, 0, 0, 1, 5, 1, 0);
     func_020055a4(puVar4 + 44, 1, 0, 0, 0, 5, 1);
     func_020054f8(puVar4, 0xfc00);
@@ -195,7 +200,7 @@ void func_ov009_0215a47c(void) {
                         case 16:
                         case 17:
                             if (i != 2) {
-                                ep                   = (Unk4 *) ((u8 *) rec + iVar8 * 2);
+                                ep         = (Unk4 *) ((u8 *) rec + iVar8 * 2);
                                 ep->unk_1a = ep->unk_1a & ~0x100;
                             }
                             goto next;
@@ -216,13 +221,13 @@ void func_ov009_0215a47c(void) {
                             goto dflt;
                     }
                     if (i != 1) {
-                        ep                   = (Unk4 *) ((u8 *) rec + iVar8 * 2);
+                        ep         = (Unk4 *) ((u8 *) rec + iVar8 * 2);
                         ep->unk_1a = ep->unk_1a & ~0x100;
                     }
                     goto next;
                 dflt:
                     if (i != 0) {
-                        ep                   = (Unk4 *) ((u8 *) rec + iVar8 * 2);
+                        ep         = (Unk4 *) ((u8 *) rec + iVar8 * 2);
                         ep->unk_1a = ep->unk_1a & ~0x100;
                     }
                 next:

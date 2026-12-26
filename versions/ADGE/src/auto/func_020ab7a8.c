@@ -24,7 +24,7 @@ void func_020ab7a8(Obj *arg0) {
     temp_r1 = arg0->unk_90;
     switch (temp_r1) {
         case 0:
-            temp_r2                         = (Unk1 *) (*arg0->unk_214);
+            temp_r2         = (Unk1 *) (*arg0->unk_214);
             temp_r2->unk_20 = (u16) (temp_r2->unk_20 | 1);
             func_020a7460((s32) arg0);
             return;

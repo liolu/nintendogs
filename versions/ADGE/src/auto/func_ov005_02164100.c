@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_ov005_02166060 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -62,12 +63,6 @@ typedef struct {
     s32 w[3];
 } V3;
 
-extern u8 *data_0215a064;
-extern s32 data_ov005_02165f3c;
-extern s32 data_ov005_02165f48;
-extern s32 data_ov005_02165e48;
-extern s32 data_ov005_02165e58;
-
 extern s32 func_02044980(s32 a);
 extern s32 func_01ffdb08(s32 a);
 extern s32 func_02028120(s32 a);
@@ -115,18 +110,17 @@ void func_ov005_02164100(Obj *p) {
     }
     c0 = p->unk_c0;
     if (c0 < v0) {
-        p->unk_c0 =
-            (s32) (((s64) data_ov005_02165f3c * func_02028120(func_01ffdb08(*(s16 *) p->unk_214)) + 0x800) >> 12);
+        p->unk_c0 = (s32) (((s64) data_ov005_02165f3c * func_02028120(func_01ffdb08(*(s16 *) p->unk_214)) + 0x800) >> 12);
     }
     if (((Unk1 *) data_0215a064)->unk_84 & 2) {
         func_0208b9c8((u8 *) p + 400, 5);
     }
     {
         Unk2 *g = (Unk2 *) (data_0215a064);
-        s32 a = g->unk_86;
-        s32 b = g->unk_88 + 96;
-        X     = (a << 12) / 127;
-        Y     = (b << 12) / 192;
+        s32 a   = g->unk_86;
+        s32 b   = g->unk_88 + 96;
+        X       = (a << 12) / 127;
+        Y       = (b << 12) / 192;
     }
     func_020a7fdc((u8 *) p, (u8 *) p + 200);
     stk[(15) - 1] = 0;
@@ -209,7 +203,7 @@ void func_ov005_02164100(Obj *p) {
         func_0200b634(&stk[(23) - 1], pA, pB, &stk[(26) - 1], &stk[(29) - 1]);
         *(s32 *) (r9->unk_20 + 0x1c) &= ~2;
         {
-            Unk5 *obj               = (Unk5 *) (r9->unk_20);
+            Unk5 *obj   = (Unk5 *) (r9->unk_20);
             obj->unk_20 = stk[(23) - 1] + *(s32 *) (*(u8 **) (obj->unk_18) + 4);
             obj->unk_24 = stk[(24) - 1] + *(s32 *) (*(u8 **) (obj->unk_18) + 8);
             obj->unk_28 = stk[(25) - 1] + *(s32 *) (*(u8 **) (obj->unk_18) + 12);

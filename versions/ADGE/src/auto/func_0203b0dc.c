@@ -1,7 +1,14 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_0203b3fc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u8 data_02139bd0[];
+extern u8 data_02135274[];
+extern s8 data_021357d4[];
+extern u8 data_02135276[];
+extern u32 data_02138444[];
 
 typedef struct {
     u8 unk_00[0x140];
@@ -43,7 +50,6 @@ typedef struct {
 } Obj;
 
 extern s32 *data_0215a02c;
-extern u32 *data_0214da84;
 typedef struct {
     u16 h[9];
 } H9;
@@ -79,7 +85,7 @@ L_88:
         goto L_c4;
     }
 L_90:
-    iVar6                    = (s16) (iVar6 + ((Unk1 *) obj)->unk_18);
+    iVar6                     = (s16) (iVar6 + ((Unk1 *) obj)->unk_18);
     ((Obj *) param_1)->unk_d2 = 1;
     if (iVar6 < 0) {
         iVar6 = 0;
@@ -89,8 +95,8 @@ L_90:
     }
     *(s16 *) (((Obj *) param_1)->unk_9e8 + 0x18) = (s16) iVar6;
 L_c4:
-    iVar6                    = *(s16 *) (data_02135276 + data_021357d4[((Obj *) param_1)->unk_ea] * 8);
-    iVar6                    = (s16) (iVar6 + *(s16 *) (((Obj *) param_1)->unk_9e8 + 0x1a));
+    iVar6                     = *(s16 *) (data_02135276 + data_021357d4[((Obj *) param_1)->unk_ea] * 8);
+    iVar6                     = (s16) (iVar6 + *(s16 *) (((Obj *) param_1)->unk_9e8 + 0x1a));
     ((Obj *) param_1)->unk_d2 = 1;
     if (iVar6 < 0) {
         iVar6 = 0;
@@ -101,7 +107,7 @@ L_c4:
     *(s16 *) (((Obj *) param_1)->unk_9e8 + 0x1a) = (s16) iVar6;
     iVar6                                        = asStack_20[((Obj *) param_1)->unk_8d];
     iVar6                                        = (s16) (iVar6 + *(s16 *) (((Obj *) param_1)->unk_9e8 + 0x22));
-    ((Obj *) param_1)->unk_d2                     = 1;
+    ((Obj *) param_1)->unk_d2                    = 1;
     if (iVar6 < 0) {
         iVar6 = 0;
     }

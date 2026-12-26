@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x18];
     s16 unk_18;
@@ -18,7 +20,6 @@ typedef struct {
 
 void func_020a7924(void *a, s16 b);
 u8 *func_020038a8(s32 a, s32 b);
-extern u8 *data_ov005_02165fac;
 extern void func_ov005_02164b18(void);
 extern void func_ov005_02164c20(void);
 extern void func_ov005_02165080(void);
@@ -29,15 +30,15 @@ void func_ov005_021654d0(Obj *arg0, s32 arg1, s32 arg2) {
     Unk1 *temp_r3;
 
     func_020a7924((u8 *) arg0, (s16) arg2);
-    arg0->unk_1f4 = (void *) func_ov005_02165080;
-    arg0->unk_1f8 = (void *) func_ov005_02164c20;
-    arg0->unk_1fc = (void *) func_ov005_02164b18;
-    arg0->unk_1f0 = (void *) func_ov005_02165430;
-    arg0->unk_214   = func_020038a8(arg1, 0x1C);
-    temp_r3                   = (Unk1 *) (arg0->unk_214);
-    *(s16 *) (u8 *) temp_r3          = -1;
-    temp_r3->unk_18 = 0;
-    i                         = 0;
+    arg0->unk_1f4           = (void *) func_ov005_02165080;
+    arg0->unk_1f8           = (void *) func_ov005_02164c20;
+    arg0->unk_1fc           = (void *) func_ov005_02164b18;
+    arg0->unk_1f0           = (void *) func_ov005_02165430;
+    arg0->unk_214           = func_020038a8(arg1, 0x1C);
+    temp_r3                 = (Unk1 *) (arg0->unk_214);
+    *(s16 *) (u8 *) temp_r3 = -1;
+    temp_r3->unk_18         = 0;
+    i                       = 0;
     do {
         ((s32 *) ((u8 *) temp_r3 + 8))[i] = 0;
         i++;

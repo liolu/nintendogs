@@ -1,5 +1,6 @@
 #include "engine.h"
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -9,7 +10,6 @@ typedef struct {
     u8 unk_28[0x1C];
 } FS_FileL;
 
-extern u8 data_02130fb4[];
 void func_0205ece8(void *dst, s32 size, const void *fmt, s32 value);
 void func_0208831c(void *file);
 s32 func_02087fcc(void *file, const void *name);

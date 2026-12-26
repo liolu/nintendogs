@@ -23,17 +23,24 @@ typedef struct {
     s32 unk_2a8;
 } Obj;
 
-typedef struct { u32 w[3]; } Tri;
+typedef struct {
+    u32 w[3];
+} Tri;
 
 extern void func_02025ba0(u8 *p);
 extern u8 *func_02036188(u8 *p);
 extern u8 *func_0200c488(u32 a, s32 b);
 
-static inline void SwapByte(u32 v, u8 *p) { *(u8 *) p = (u8) v; }
-static inline u8 SwapRet(u32 v, u8 *p) { u8 old; *(u8 *) p = (u8) v; return old; }
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
+}
+static inline u8 SwapRet(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
+}
 
-void func_ov006_02163980(u8 *param_1)
-{
+void func_ov006_02163980(u8 *param_1) {
     u8 *iVar2;
     s32 v;
 
@@ -42,14 +49,15 @@ void func_ov006_02163980(u8 *param_1)
     func_02025ba0(param_1);
     iVar2 = func_02036188(param_1);
     if (iVar2 != NULL) {
-        iVar2 = func_0200c488(((Unk1 *) iVar2)->unk_30, (s16)((Unk1 *) iVar2)->unk_2c);
+        iVar2 = func_0200c488(((Unk1 *) iVar2)->unk_30, (s16) ((Unk1 *) iVar2)->unk_2c);
         if (iVar2 != NULL) {
-            *(Tri *)(param_1 + 0x26c) = *(Tri *)(iVar2 + 8);
-            v = ((Obj *) param_1)->unk_26c;
+            *(Tri *) (param_1 + 0x26c) = *(Tri *) (iVar2 + 8);
+            v                          = ((Obj *) param_1)->unk_26c;
             ((Obj *) param_1)->unk_26c = (v - ((Obj *) param_1)->unk_2a0) * 10 + v;
-            v = ((Obj *) param_1)->unk_274;
+            v                          = ((Obj *) param_1)->unk_274;
             ((Obj *) param_1)->unk_274 = (v - ((Obj *) param_1)->unk_2a8) * 10 + v;
         }
     }
-    SwapRet(((Obj *) param_1)->unk_b0 & ~4, param_1 + 0xb0); return;
+    SwapRet(((Obj *) param_1)->unk_b0 & ~4, param_1 + 0xb0);
+    return;
 }

@@ -11,7 +11,7 @@ void func_02070cd0(void **arg0, s16 arg1) {
 
     temp_r3 = (Obj *) (*arg0);
     if (temp_r3 != NULL) {
-        temp_r3->unk_34 = 1;
-        M2C_FIELD(*arg0, s16 *, 0x38)   = arg1;
+        temp_r3->unk_34               = 1;
+        M2C_FIELD(*arg0, s16 *, 0x38) = arg1;
     }
 }

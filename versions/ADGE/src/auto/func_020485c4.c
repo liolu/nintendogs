@@ -23,13 +23,11 @@ extern void func_0203e5e8(u8 *p, u32 a);
 extern s32 func_0203535c(u8 *p);
 extern void func_02050044(u8 *p, s32 a, u32 b);
 
-static inline void SwapByte(u32 v, u8 *p)
-{
+static inline void SwapByte(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
-void func_020485c4(u8 *param_1, u32 param_2)
-{
+void func_020485c4(u8 *param_1, u32 param_2) {
     s32 iVar3;
     s32 iVar4;
     u32 uVar5;
@@ -39,11 +37,11 @@ void func_020485c4(u8 *param_1, u32 param_2)
     s32 bv;
 
     iVar3 = func_02036258(param_1);
-    x0 = ((Obj *) param_1)->unk_fc;
+    x0    = ((Obj *) param_1)->unk_fc;
     if (param_1 == 0) {
         goto Ldef;
     }
-    cVar1 = (s8)((Obj *) param_1)->unk_484;
+    cVar1 = (s8) ((Obj *) param_1)->unk_484;
     if (cVar1 == 0) {
         goto Lz;
     }
@@ -64,25 +62,29 @@ Lz:
 Ldef:
     uVar5 = 1;
 Ljoin:
-    SwapByte(uVar5, (u8 *)(param_1 + 0x97));
+    SwapByte(uVar5, (u8 *) (param_1 + 0x97));
     func_020358c8(param_1);
     iVar4 = func_02028714(param_1, 15, 0);
     if (iVar4 == 0) {
         goto Lnon;
     }
     switch (param_2) {
-    case 0: case 1: case 2: case 3:
-        goto L2b5;
-    case 4:
-        goto L4;
-    case 5: case 6:
-        goto Lend;
-    case 7:
-        goto L7;
-    case 8:
-        goto L8;
-    default:
-        goto Lend;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            goto L2b5;
+        case 4:
+            goto L4;
+        case 5:
+        case 6:
+            goto Lend;
+        case 7:
+            goto L7;
+        case 8:
+            goto L8;
+        default:
+            goto Lend;
     }
 L2b5:
     func_0203e5e8(param_1, 0x2b5);
@@ -122,18 +124,22 @@ Lt:
     }
 Lsw:
     switch (param_2) {
-    case 0: case 1: case 2: case 3:
-        goto M2b5;
-    case 4:
-        goto M4;
-    case 5: case 6:
-        goto Lend;
-    case 7:
-        goto M7;
-    case 8:
-        goto M8;
-    default:
-        goto Lend;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            goto M2b5;
+        case 4:
+            goto M4;
+        case 5:
+        case 6:
+            goto Lend;
+        case 7:
+            goto M7;
+        case 8:
+            goto M8;
+        default:
+            goto Lend;
     }
 M2b5:
     func_0203e5e8(param_1, 0x2b5);

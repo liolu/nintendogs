@@ -35,9 +35,9 @@ void func_020f6308(Obj *arg0, Unk1 *arg1) {
     func_02068270((s32) arg0 + 0xbc, (s32) arg1, (s32) arg0 + 0xbc);
     arg0->unk_b0 = arg0->unk_b0 + arg1->unk_00;
     arg0->unk_b8 = arg0->unk_b8 + arg1->unk_08;
-    b8                           = arg0->unk_b8;
-    f24                          = arg0->unk_24;
-    b0                           = arg0->unk_b0;
+    b8           = arg0->unk_b8;
+    f24          = arg0->unk_24;
+    b0           = arg0->unk_b0;
     if (b8 <= 0) {
         b8 = -b8;
     }

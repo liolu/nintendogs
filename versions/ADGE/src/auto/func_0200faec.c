@@ -73,8 +73,8 @@ void func_0200faec(s32 param_1, s32 param_2) {
                 *(T3 *) (param_1 + 0x26c) = *(T3 *) (iVar5 + 8);
             }
         } else {
-            iVar12                     = ((Unk1 *) data_0215a048)->unk_0c * 3;
-            iVar6                      = iVar12 >> 2;
+            iVar12                      = ((Unk1 *) data_0215a048)->unk_0c * 3;
+            iVar6                       = iVar12 >> 2;
             ((Unk2 *) param_1)->unk_26c = Rnd((s32 *) data_0214da84, iVar5, iVar6);
             ((Unk2 *) param_1)->unk_274 = Rnd((s32 *) data_0214da84, iVar5, iVar6);
         }
@@ -85,8 +85,8 @@ void func_0200faec(s32 param_1, s32 param_2) {
     if (iVar6 != 0) {
         return;
     }
-    if (((*(u16 *) data_0215a04c == 0) && (bVar4 = func_0202dfe4(param_1), bVar4 == 0)) && (((Unk2 *) param_1)->unk_10c == 0) &&
-        (iVar6 = func_020428cc((s32) ((Unk2 *) param_1)->unk_88), iVar6 != 0)) {
+    if (((*(u16 *) data_0215a04c == 0) && (bVar4 = func_0202dfe4(param_1), bVar4 == 0)) &&
+        (((Unk2 *) param_1)->unk_10c == 0) && (iVar6 = func_020428cc((s32) ((Unk2 *) param_1)->unk_88), iVar6 != 0)) {
         return;
     }
     bVar4 = func_0203560c(param_1, 0);

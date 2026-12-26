@@ -116,8 +116,6 @@ typedef struct {
     s32 f36cc;
 } Game;
 
-
-
 extern Game *data_ov004_0216e3c0;
 extern u8 data_ov004_0216dde8;
 
@@ -126,24 +124,27 @@ extern void func_0208efe4(s32 a);
 extern BOOL func_ov004_021609c0(u8 x, u8 y);
 extern void func_ov004_0215f9ec(u8 x, u8 y);
 
-
-static inline u32 ScrOffset(u8 x, u8 y)
-{
+static inline u32 ScrOffset(u8 x, u8 y) {
     u32 off;
     if (x < 32) {
-        if (y < 32) off = (x + y * 32) * 2;
-        else off = (x + (y - 32) * 32) * 2 + 0x1000;
+        if (y < 32) {
+            off = (x + y * 32) * 2;
+        } else {
+            off = (x + (y - 32) * 32) * 2 + 0x1000;
+        }
     } else {
-        if (y < 32) off = ((x - 32) + y * 32) * 2 + 0x800;
-        else off = ((x - 32) + (y - 32) * 32) * 2 + 0x1800;
+        if (y < 32) {
+            off = ((x - 32) + y * 32) * 2 + 0x800;
+        } else {
+            off = ((x - 32) + (y - 32) * 32) * 2 + 0x1800;
+        }
     }
     return off;
 }
 
-static inline BOOL TileFree(u8 x, u8 y, s32 cnt)
-{
+static inline BOOL TileFree(u8 x, u8 y, s32 cnt) {
     s32 i;
-    u16 tile = *(u16 *)((u8 *)func_0206a1a0() + ScrOffset(x, y));
+    u16 tile = *(u16 *) ((u8 *) func_0206a1a0() + ScrOffset(x, y));
     for (i = 0; i < cnt; i++) {
         if ((tile & 0x3ff) == (data_ov004_0216e3c0->tbl10[0][i] & 0x3ff)) {
             return FALSE;
@@ -152,8 +153,7 @@ static inline BOOL TileFree(u8 x, u8 y, s32 cnt)
     return TRUE;
 }
 
-void func_ov004_0215ee0c(u8 *px, u8 *py, u8 tx, u8 ty)
-{
+void func_ov004_0215ee0c(u8 *px, u8 *py, u8 tx, u8 ty) {
     s32 dx;
     s32 dy;
     s32 sx;
@@ -164,10 +164,10 @@ void func_ov004_0215ee0c(u8 *px, u8 *py, u8 tx, u8 ty)
     u8 ox;
     u8 oy;
 
-    dx = tx - *px;
-    sx = 0;
-    dy = ty - *py;
-    sy = 0;
+    dx  = tx - *px;
+    sx  = 0;
+    dy  = ty - *py;
+    sy  = 0;
     err = 0;
     if (dx > 0) {
         sx = 1;

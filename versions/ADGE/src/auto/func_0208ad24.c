@@ -1,7 +1,10 @@
 /* compiler: 1.2/base */
 /* func_0209c83c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_0212942c[];
+extern u8 data_0212942d[];
+extern u8 data_0213ce94[];
 
 typedef struct {
     u8 unk_00;
@@ -111,10 +114,9 @@ void func_0208ad24(Obj *param_1, u32 *param_2) {
                 uVar15 = (u32) (((s16 *) ((u8 *) (u32 *) param_1 + 18))[uVar14]);
                 uVar7  = 1u << uVar14;
                 uVar1  = (u16) uVar7;
-                if ((param_1->unk_04) != 0 && ((param_1->unk_04) & uVar1) != 0 &&
-                    ((param_1->unk_06) & uVar1) == 0) {
+                if ((param_1->unk_04) != 0 && ((param_1->unk_04) & uVar1) != 0 && ((param_1->unk_06) & uVar1) == 0) {
                     func_02070f88(piVar13, 0);
-                    (param_1->unk_04)  = (param_1->unk_04) & ~uVar1;
+                    (param_1->unk_04) = (param_1->unk_04) & ~uVar1;
                     (param_1->unk_26) = (param_1->unk_26) & ~uVar1;
                     if ((param_1->unk_24) >= 0x40 && (param_1->unk_24) <= 0x42) {
                         if (uVar15 == 4) {
@@ -122,7 +124,7 @@ void func_0208ad24(Obj *param_1, u32 *param_2) {
                             uVar7  = func_0208b9c8((u32 *) param_1, 6);
                             if (uVar7 != 0xffffffff) {
                                 (*(u32 *) ((u8 *) (u32 *) param_1 + uVar7 * 4 + 40)) = (s32) iVar12;
-                                (param_1->unk_26) = (param_1->unk_26) | (1u << uVar7);
+                                (param_1->unk_26)                                    = (param_1->unk_26) | (1u << uVar7);
                             } else {
                                 uVar1 = (u16) (1u << uVar14);
                             }
@@ -131,7 +133,7 @@ void func_0208ad24(Obj *param_1, u32 *param_2) {
                             uVar7   = func_0208b9c8((u32 *) param_1, 7);
                             if (uVar7 != 0xffffffff) {
                                 (*(u32 *) ((u8 *) (u32 *) param_1 + uVar7 * 4 + 40)) = iVar12b;
-                                (param_1->unk_26) = (param_1->unk_26) | (1u << uVar7);
+                                (param_1->unk_26)                                    = (param_1->unk_26) | (1u << uVar7);
                             }
                         }
                         if (((Unk3 *) data_02154350)->unk_22 != 0xf0) {
@@ -162,11 +164,11 @@ void func_0208ad24(Obj *param_1, u32 *param_2) {
                         if (((param_1->unk_26) & uVar1) != 0) {
                             iVar12 =
                                 (Unk5 *) (func_0208c298((param_1->unk_24), (((s16 *) ((u8 *) (u32 *) param_1 + 18))[uVar14]),
-                                              *(s32 *) ((int) (u32 *) param_1 + uVar14 * 4 + 40)));
+                                                        *(s32 *) ((int) (u32 *) param_1 + uVar14 * 4 + 40)));
                             (*(u32 *) ((u8 *) (u32 *) param_1 + uVar14 * 4 + 64)) = (s32) iVar12;
                             iVar12 = (Unk5 *) ((s32) data_0213cf48[(param_1->unk_24)] + 8 +
-                                     (((s16 *) ((u8 *) (u32 *) param_1 + 18))[uVar14]) * 8);
-                            iVar8 = iVar12->unk_04 +
+                                               (((s16 *) ((u8 *) (u32 *) param_1 + 18))[uVar14]) * 8);
+                            iVar8  = iVar12->unk_04 +
                                     ((s32) (*(u32 *) ((u8 *) (u32 *) param_1 + uVar14 * 4 + 40)) >> iVar12->unk_01);
                             if (iVar8 > 0x7fff) {
                                 iVar8 = 0x7fff;
@@ -191,8 +193,7 @@ void func_0208ad24(Obj *param_1, u32 *param_2) {
                         if (((param_1->unk_26) & uVar1) != 0) {
                             if ((param_1->unk_04) != 0 && ((param_1->unk_04) & uVar1) != 0 &&
                                 ((param_1->unk_06) & uVar1) != 0) {
-                                uVar4 = func_0208c298((param_1->unk_24),
-                                                      (((s16 *) ((u8 *) (u32 *) param_1 + 18))[uVar14]),
+                                uVar4 = func_0208c298((param_1->unk_24), (((s16 *) ((u8 *) (u32 *) param_1 + 18))[uVar14]),
                                                       (*(u32 *) ((u8 *) (u32 *) param_1 + uVar14 * 4 + 40)));
                             } else {
                                 uVar4 = (*(u32 *) ((u8 *) (u32 *) param_1 + uVar14 * 4 + 64));
@@ -205,8 +206,8 @@ void func_0208ad24(Obj *param_1, u32 *param_2) {
                             if ((param_1->unk_04) != 0 && ((param_1->unk_04) & uVar1) != 0 &&
                                 ((param_1->unk_06) & uVar1) != 0) {
                                 iVar12 = (Unk5 *) (func_0208c298((param_1->unk_24),
-                                                       (((s16 *) ((u8 *) (u32 *) param_1 + 18))[uVar14]),
-                                                       (*(u32 *) ((u8 *) (u32 *) param_1 + uVar14 * 4 + 40))));
+                                                                 (((s16 *) ((u8 *) (u32 *) param_1 + 18))[uVar14]),
+                                                                 (*(u32 *) ((u8 *) (u32 *) param_1 + uVar14 * 4 + 40))));
                             } else {
                                 iVar12 = (Unk5 *) ((*(u32 *) ((u8 *) (u32 *) param_1 + uVar14 * 4 + 64)));
                             }
@@ -227,11 +228,10 @@ void func_0208ad24(Obj *param_1, u32 *param_2) {
                         func_02070d7c(piVar13, *(u16 *) data_0213ce94, (s32) iVar12);
                     }
                     if (((param_1->unk_26) & uVar1) != 0) {
-                        if ((param_1->unk_04) != 0 && ((param_1->unk_04) & uVar1) != 0 &&
-                            ((param_1->unk_06) & uVar1) != 0) {
+                        if ((param_1->unk_04) != 0 && ((param_1->unk_04) & uVar1) != 0 && ((param_1->unk_06) & uVar1) != 0) {
                             iVar12 = (Unk5 *) ((s32) data_0213cf48[(param_1->unk_24)] + 8 +
-                                     (((s16 *) ((u8 *) (u32 *) param_1 + 18))[uVar14]) * 8);
-                            iVar8 = iVar12->unk_04 +
+                                               (((s16 *) ((u8 *) (u32 *) param_1 + 18))[uVar14]) * 8);
+                            iVar8  = iVar12->unk_04 +
                                     ((s32) (*(u32 *) ((u8 *) (u32 *) param_1 + uVar14 * 4 + 40)) >> iVar12->unk_01);
                             if (iVar8 > 0x7fff) {
                                 iVar8 = 0x7fff;

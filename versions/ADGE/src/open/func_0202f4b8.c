@@ -42,9 +42,9 @@ void func_0202f4b8(u8 *arg0) {
     pos.unk_04 = ((Obj *) data_02150e58)->unk_58;
     pos.unk_08 = ((Obj *) data_02150e58)->unk_64;
     if (((Unk1 *) data_0214da84)->unk_64 == 0) {
-        ((Unk1 *) data_0214da84)->unk_64 = data_0214da80[0];
-        src                                   = (u8 *) ((Unk2 *) data_0215a064)->unk_1c + 0x48;
-        *(Unk12 *) (data_0214da84 + 0x68)     = *(Unk12 *) src;
+        ((Unk1 *) data_0214da84)->unk_64  = data_0214da80[0];
+        src                               = (u8 *) ((Unk2 *) data_0215a064)->unk_1c + 0x48;
+        *(Unk12 *) (data_0214da84 + 0x68) = *(Unk12 *) src;
         func_01ff8980((s32) (data_0214da84 + 0x68));
     }
     m = *(Unk12 *) (data_0214da84 + 0x68);

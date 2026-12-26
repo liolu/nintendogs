@@ -45,25 +45,25 @@ void func_020f8c7c(Obj *arg0, s32 arg1, s32 arg2) {
     Unk1 *temp_r0;
 
     func_020a7924((s32) arg0, (s16) arg2);
-    arg0->unk_214          = func_020038a8((s32 *) arg1, 0x3C);
+    arg0->unk_214                                = func_020038a8((s32 *) arg1, 0x3C);
     M2C_FIELD((s32) arg0, void (**)(s32), 0x1F4) = func_020f8bf4;
     M2C_FIELD((s32) arg0, void (**)(s32), 0x1F8) = func_020f7e98;
-    temp_r0                                = (Unk1 *) (arg0->unk_214);
-    temp_r0->unk_00           = 0;
-    temp_r0->unk_04           = 0;
-    arg0->unk_b0           = 0;
-    arg0->unk_b4           = 0;
-    arg0->unk_b8           = 0;
-    temp_r0->unk_08           = 0;
-    temp_r0->unk_24        = 0;
-    temp_r0->unk_34        = 0;
-    temp_r1                                = arg0->unk_94;
+    temp_r0                                      = (Unk1 *) (arg0->unk_214);
+    temp_r0->unk_00                              = 0;
+    temp_r0->unk_04                              = 0;
+    arg0->unk_b0                                 = 0;
+    arg0->unk_b4                                 = 0;
+    arg0->unk_b8                                 = 0;
+    temp_r0->unk_08                              = 0;
+    temp_r0->unk_24                              = 0;
+    temp_r0->unk_34                              = 0;
+    temp_r1                                      = arg0->unk_94;
     switch (temp_r1) {
         case 0x40:
             arg0->unk_f8    = 0x333;
             arg0->unk_a6    = 1;
             arg0->unk_ac    = 0x5DC;
-            temp_r0->unk_0c  = 0x600;
+            temp_r0->unk_0c = 0x600;
             temp_r0->unk_14 = 0x10;
             temp_r0->unk_1c = 0x1D0;
             temp_r0->unk_20 = 0xD0;
@@ -72,7 +72,7 @@ void func_020f8c7c(Obj *arg0, s32 arg1, s32 arg2) {
             arg0->unk_f8    = 0x333;
             arg0->unk_a6    = 0;
             arg0->unk_ac    = 0x708;
-            temp_r0->unk_0c  = 0x800;
+            temp_r0->unk_0c = 0x800;
             temp_r0->unk_14 = 8;
             temp_r0->unk_1c = 0x1D0;
             temp_r0->unk_20 = 0xD0;
@@ -81,7 +81,7 @@ void func_020f8c7c(Obj *arg0, s32 arg1, s32 arg2) {
             arg0->unk_f8    = 0x333;
             arg0->unk_a6    = 2;
             arg0->unk_ac    = 0x5DC;
-            temp_r0->unk_0c  = 0x400;
+            temp_r0->unk_0c = 0x400;
             temp_r0->unk_14 = 0x19;
             temp_r0->unk_1c = 0x1D0;
             temp_r0->unk_20 = 0xD0;

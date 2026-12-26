@@ -19,7 +19,7 @@ s32 func_02114aec(Obj *arg0) {
         arg0->unk_2e  = 2;
         arg0->unk_30  = 0;
         arg0->unk_100 = 7;
-        var_r3                        = 1;
+        var_r3        = 1;
     }
     return var_r3;
 }

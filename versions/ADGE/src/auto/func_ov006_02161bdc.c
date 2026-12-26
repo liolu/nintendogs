@@ -1,8 +1,10 @@
 /* compiler: 1.2/base */
 /* func_ov006_02163b3c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
-extern u8 data_ov006_021640e0[];
+
+extern u32 data_ov006_021640c0[];
 typedef struct {
     u32 w[12];
 } Blk48;
@@ -18,7 +20,7 @@ void func_ov006_02161bdc(u8 **pp, u32 *p2, u32 p3, s32 idx) {
         }
         i = i + 1;
     } while (i < 8);
-    src           = (Blk48 *) (data_ov006_021640e0 + idx * 48);
+    src           = (Blk48 *) (((u8 *) data_ov006_021640e0) + idx * 48);
     s11           = p2[11];
     s10           = p2[10];
     s9            = p2[9];

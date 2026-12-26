@@ -1,7 +1,10 @@
 /* compiler: 1.2/base */
 /* func_020ef2c8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern s32 data_02131758[];
 
 typedef s32 fx32;
 typedef s64 fx64;
@@ -42,8 +45,6 @@ typedef struct {
 typedef struct {
     Info *info;
 } Node;
-
-extern Model *data_027c0b64;
 
 extern void func_01ff8058(const VecFx32 *v, const MtxFx33 *m, VecFx32 *out);   /* MTX_MultVec33 */
 extern void func_02068270(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);    /* VEC_Add */
@@ -127,7 +128,7 @@ void func_02100f98(Node *node, MtxFx43 *mtx) {
     VecFx32 w;
     VecFx32 v;
     VecFx32 d;
-    Model *const obj = data_027c0b64;
+    Model *const obj = ((Model *) data_027c0b64);
     JointTbl *t      = obj->tbl;
     BOOL big;
     s32 k;

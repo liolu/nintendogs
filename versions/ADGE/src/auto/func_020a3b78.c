@@ -18,27 +18,27 @@ s32 func_020a3b78(Obj *arg0, s32 arg1) {
             break;
         case 3:
             arg0->unk_10 = 0;
-            var_r3                       = 1;
+            var_r3       = 1;
             break;
         case 4:
-            var_r3                       = 1;
+            var_r3       = 1;
             arg0->unk_10 = 1;
             break;
         case 5:
             arg0->unk_10 = 2;
-            var_r3                       = 1;
+            var_r3       = 1;
             break;
         case 6:
             arg0->unk_10 = 3;
-            var_r3                       = 1;
+            var_r3       = 1;
             break;
         case 7:
             arg0->unk_10 = 4;
-            var_r3                       = 1;
+            var_r3       = 1;
             break;
     }
     if ((s32) arg0->unk_10 >= (s32) arg0->unk_08) {
-        var_r3                       = 0;
+        var_r3       = 0;
         arg0->unk_10 = -1;
     }
     return var_r3;

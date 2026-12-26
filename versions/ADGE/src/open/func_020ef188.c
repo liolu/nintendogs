@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 extern s32 func_01ffdb08(s16);
 extern void func_020eb9a8(s32, u16 *, s32);

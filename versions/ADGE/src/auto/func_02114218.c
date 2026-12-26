@@ -37,7 +37,7 @@ void func_02114218(Obj *arg0) {
             arg0->unk_7a = (s16) func_020a6080(0, (s32) temp_r8, 1);
             break;
         case 2:
-            var_r7                       = 0;
+            var_r7       = 0;
             arg0->unk_7a = 0;
             if (func_020a6d60((s32) temp_r8) > 0) {
                 do {

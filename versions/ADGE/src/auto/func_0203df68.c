@@ -13,14 +13,12 @@ typedef struct {
     u8 unk_00[0xf8];
     s16 unk_f8;
 } Obj;
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
-void func_0203df68(u8 *obj, s16 idx)
-{
+void func_0203df68(u8 *obj, s16 idx) {
     u8 *q;
     if (idx < 0) {
         return;
@@ -30,7 +28,7 @@ void func_0203df68(u8 *obj, s16 idx)
     }
     SwapByte(1, obj + 163);
     ((Obj *) obj)->unk_f8 = idx;
-    q = obj + 256;
-    ((Unk1 *) q)->unk_18 = 180;
-    ((Unk1 *) q)->unk_1e = 0;
+    q                     = obj + 256;
+    ((Unk1 *) q)->unk_18  = 180;
+    ((Unk1 *) q)->unk_1e  = 0;
 }

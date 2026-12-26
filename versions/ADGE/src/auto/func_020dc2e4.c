@@ -22,7 +22,7 @@ void func_020dc2e4(Obj *arg0) {
         var_r1 = 0;
     }
     arg0->unk_14 = var_r1;
-    temp_r2                      = arg0->unk_14;
+    temp_r2      = arg0->unk_14;
     if (temp_r2 != arg0->unk_18) {
         arg0->unk_18 = temp_r2;
         arg0->unk_1c = 1;

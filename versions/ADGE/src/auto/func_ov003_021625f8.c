@@ -58,10 +58,10 @@ void func_ov003_021625f8(Unk2 *arg0) {
             *(V3 *) ((u8 *) arg0 + 0x26C) = *(V3 *) (o + 8);
         }
         *(V3 *) ((u8 *) arg0 + 0x3B4) = *(V3 *) (((Obj *) data_0215a064)->unk_1c + 0x30);
-        r                      = data_0214da84->seed * 0x10DCD + 1;
-        h                      = (s16) (u16) (r & 0xFFF);
-        data_0214da84->seed    = r;
-        v                      = (s32) (((s64) h * 0x6000 + 0x800) >> 12) - 0x3000;
+        r                             = data_0214da84->seed * 0x10DCD + 1;
+        h                             = (s16) (u16) (r & 0xFFF);
+        data_0214da84->seed           = r;
+        v                             = (s32) (((s64) h * 0x6000 + 0x800) >> 12) - 0x3000;
     } else {
         func_020285d8((u8 *) arg0, (u8 *) arg0 + 0x26C, (u8 *) arg0 + 0x3B4);
         r                   = data_0214da84->seed * 0x10DCD + 1;
@@ -80,10 +80,10 @@ void func_ov003_021625f8(Unk2 *arg0) {
     if ((s32) (((s64) x * x + 0x800) >> 12) + (s32) (((s64) z * z + 0x800) >> 12) <= (s32) (((s64) d * d + 0x800) >> 12)) {
         return;
     }
-    ang                     = func_02068480(arg0->unk_26c, arg0->unk_274);
-    idx                     = (ang >> 4) * 2;
-    c                       = *(s16 *) ((u8 *) data_02124e68 + idx * 2);
+    ang           = func_02068480(arg0->unk_26c, arg0->unk_274);
+    idx           = (ang >> 4) * 2;
+    c             = *(s16 *) ((u8 *) data_02124e68 + idx * 2);
     arg0->unk_26c = (s32) (((s64) d * c + 0x800) >> 12);
-    s                       = *(s16 *) ((u8 *) data_02124e68 + (idx + 1) * 2);
+    s             = *(s16 *) ((u8 *) data_02124e68 + (idx + 1) * 2);
     arg0->unk_274 = (s32) (((s64) d * s + 0x800) >> 12);
 }

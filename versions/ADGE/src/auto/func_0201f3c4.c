@@ -12,13 +12,13 @@ extern void func_0201f49c(u8 *p);
 void func_0201f3c4(Obj *param_1) {
     param_1->unk_152 = 0x28;
     {
-        u8 *q       = (u8 *) param_1 + 0x93;
-        u32 one     = 10;
+        u8 *q     = (u8 *) param_1 + 0x93;
+        u32 one   = 10;
         *(u8 *) q = (u8) one;
     }
     {
-        u8 *q       = (u8 *) param_1 + 0x97;
-        u32 one     = 2;
+        u8 *q     = (u8 *) param_1 + 0x97;
+        u32 one   = 2;
         *(u8 *) q = (u8) one;
     }
     func_02026c14((u8 *) param_1);

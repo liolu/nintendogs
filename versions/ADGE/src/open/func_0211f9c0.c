@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -62,6 +63,6 @@ void func_0211f9c0(Obj *arg0, s32 arg1, s32 arg2) {
             break;
     }
 
-    idx                    = (u16) ((u32) ((u16) n * (u16) (seed * 0x10DCD + 1)) >> 16);
+    idx          = (u16) ((u32) ((u16) n * (u16) (seed * 0x10DCD + 1)) >> 16);
     arg0->unk_3e = table[(s16) idx];
 }

@@ -20,7 +20,7 @@ void func_020ca530(M2C_UNK, M2C_UNK);
 void func_020c9f94(Obj *arg0, s32 arg1) {
     func_020ca530((s32) arg0, 2);
     M2C_FIELD((s32) arg0, void (**)(s32), 0x14) = func_020c9f64;
-    arg0->unk_18          = 0;
+    arg0->unk_18                                = 0;
     func_0200657c((s32) arg0 + 0x1C);
     arg0->unk_24 = arg1;
     arg0->unk_28 = 0x7FFF;

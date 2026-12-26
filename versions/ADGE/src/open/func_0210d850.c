@@ -1,5 +1,8 @@
 #include "m2c.h"
+
 #include "globals.h"
+
+extern s32 data_02131a28[];
 
 typedef struct {
     u8 unk_00[0x2];
@@ -19,8 +22,6 @@ typedef struct {
     s32 unk_18c;
 } Obj;
 
-extern void *data_0215a078;
-
 void func_020a7460(s32);
 void func_020a7470(s32);
 void func_020afbc4(s32);
@@ -37,18 +38,16 @@ void func_0210d850(Obj *arg0) {
     switch (temp_r1) {
         case 2:
             func_020a7460((s32) arg0);
-            M2C_FIELD(arg0->unk_18c, u16 *, 0x20) =
-                (u16) (M2C_FIELD(arg0->unk_18c, u16 *, 0x20) | 1);
+            M2C_FIELD(arg0->unk_18c, u16 *, 0x20) = (u16) (M2C_FIELD(arg0->unk_18c, u16 *, 0x20) | 1);
             func_020afbc4((s32) arg0);
             return;
         case 1:
             var_r4 = 0x1000;
             func_020a7470((s32) arg0);
-            M2C_FIELD(arg0->unk_18c, u16 *, 0x20) =
-                (u16) (M2C_FIELD(arg0->unk_18c, u16 *, 0x20) & ~1);
-            arg0->unk_bc = func_021057c8();
-            arg0->unk_c0 = data_02131a28[arg0->unk_94 - 0x72] - 410;
-            temp_r2                      = func_01ffdb08((s32) ((Unk1 *) data_0215a078)->unk_02);
+            M2C_FIELD(arg0->unk_18c, u16 *, 0x20) = (u16) (M2C_FIELD(arg0->unk_18c, u16 *, 0x20) & ~1);
+            arg0->unk_bc                          = func_021057c8();
+            arg0->unk_c0                          = data_02131a28[arg0->unk_94 - 0x72] - 410;
+            temp_r2                               = func_01ffdb08((s32) ((Unk1 *) data_0215a078)->unk_02);
             if (temp_r2 != 0) {
                 var_r4 = func_02028114(temp_r2);
             }

@@ -22,7 +22,7 @@ void *func_0207e080(Obj *arg0, M2C_UNK arg1, s32 arg2) {
 
     temp_r4 = (Unk1 *) ((u8 *) arg0 + 0x24);
     func_0207d280(arg0, 0x46524D48, (u8 *) temp_r4 + 0xC, arg1, arg2);
-    arg0->unk_24 = (s32) arg0->unk_18;
+    arg0->unk_24    = (s32) arg0->unk_18;
     temp_r4->unk_04 = (s32) arg0->unk_1c;
     temp_r4->unk_08 = 0;
     return arg0;

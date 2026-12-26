@@ -15,7 +15,7 @@ void func_020ca4b8(Unk1 *arg0, Obj *arg1) {
     void *temp_r2;
 
     M2C_FIELD(arg1->unk_08, void **, 0xC) = (void *) arg1->unk_0c;
-    M2C_FIELD(arg1->unk_0c, void **, 8) = (void *) arg1->unk_08;
+    M2C_FIELD(arg1->unk_0c, void **, 8)   = (void *) arg1->unk_08;
     if (arg1 != arg0->unk_10) {
         return;
     }

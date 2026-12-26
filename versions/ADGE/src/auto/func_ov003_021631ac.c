@@ -29,15 +29,13 @@ extern void func_02039128(u8 *p);
 extern void func_01ff832c(s32 a, s32 *b, u8 *c, u8 *d);
 extern void func_02023644(u8 *p, u32 a, u32 b);
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) (p) = (u8) (v);
     return old;
 }
 
-void func_ov003_021631ac(u8 *param_1)
-{
+void func_ov003_021631ac(u8 *param_1) {
     s32 blk[6];
     u32 *P1;
     u32 *P2;
@@ -46,19 +44,21 @@ void func_ov003_021631ac(u8 *param_1)
     s32 iVar4;
 
     ((Obj *) param_1)->unk_152 = 0;
-    SwapByte(7, (u8 *)(param_1 + 147));
-    SwapByte(9, (u8 *)(param_1 + 152));
+    SwapByte(7, (u8 *) (param_1 + 147));
+    SwapByte(9, (u8 *) (param_1 + 152));
     func_02026484(param_1);
     func_02025538(param_1);
     func_02033e78(param_1);
-    P1 = *(u32 **)&data_0214da84;
-    uVar3 = *P1 * 0x10dcd + 1;
-    *P1 = uVar3;
-    iVar4 = (u16)((((u32)(u16)uVar3) * 120) >> 16) + 30;
-    P2 = *(u32 **)&data_0214da84;
-    iVar2 = *(s32 *)P2 * 0x10dcd + 1;
-    *(s32 *)P2 = iVar2;
-    if ((u16)(((u32)iVar2 << 16) >> 31) != 0) iVar4 = -iVar4;
+    P1          = *(u32 **) &data_0214da84;
+    uVar3       = *P1 * 0x10dcd + 1;
+    *P1         = uVar3;
+    iVar4       = (u16) ((((u32) (u16) uVar3) * 120) >> 16) + 30;
+    P2          = *(u32 **) &data_0214da84;
+    iVar2       = *(s32 *) P2 * 0x10dcd + 1;
+    *(s32 *) P2 = iVar2;
+    if ((u16) (((u32) iVar2 << 16) >> 31) != 0) {
+        iVar4 = -iVar4;
+    }
     blk[0] = ((Unk1 *) &data_02150e58)->unk_4c;
     blk[1] = ((Unk1 *) &data_02150e58)->unk_58;
     blk[2] = ((Unk1 *) &data_02150e58)->unk_64;

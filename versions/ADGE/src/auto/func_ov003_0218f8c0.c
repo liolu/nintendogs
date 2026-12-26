@@ -41,13 +41,15 @@ extern void func_0202fa5c(u8 *p);
 extern void func_02035fd8(u8 *p);
 extern void func_020448ac(s32 a);
 
-typedef struct { s32 v[3]; } T12;
-typedef struct { u8 pad[0xb6]; u8 f; } S6;
+typedef struct {
+    s32 v[3];
+} T12;
+typedef struct {
+    u8 pad[0xb6];
+    u8 f;
+} S6;
 
-
-
-void func_ov003_0218f8c0(u8 *p1)
-{
+void func_ov003_0218f8c0(u8 *p1) {
     s32 iv2;
     s32 iv3;
     s32 uv5;
@@ -62,14 +64,14 @@ void func_ov003_0218f8c0(u8 *p1)
     if (iv2 == 0) {
         goto TAIL;
     }
-    if (*(s16 *)(*(u8 **)data_0215a064 + 0x88) <= -10) {
+    if (*(s16 *) (*(u8 **) data_0215a064 + 0x88) <= -10) {
         goto LINC;
     }
     iv2 = func_02028120(p1);
     iv3 = func_02028120(p1);
-    uv7 = ((s32)((((s64)(s32) iv3) * (s64)(s32) iv2 + 0x800) >> 12));
-    uv5 = ((s32)((((s64)(s32) 0x1004) * (s64)(s32) uv7 + 0x800) >> 12));
-    iv2 = func_02114564(*(u32 *)data_0214da80, (s32 *)(p1 + 0x378), uv5);
+    uv7 = ((s32) ((((s64) (s32) iv3) * (s64) (s32) iv2 + 0x800) >> 12));
+    uv5 = ((s32) ((((s64) (s32) 0x1004) * (s64) (s32) uv7 + 0x800) >> 12));
+    iv2 = func_02114564(*(u32 *) data_0214da80, (s32 *) (p1 + 0x378), uv5);
     if (iv2 != 0) {
         ((Obj *) p1)->unk_464 = 0;
         goto LJOIN;
@@ -79,32 +81,32 @@ LINC:
 LJOIN:
     func_0202f694(p1);
     if (((Obj *) p1)->unk_464 == 0) {
-        iv2 = *(s32 *)(*(u8 **)data_0215a064 + 0x1c);
-        l34 = *(T12 *)(iv2 + 0x30);
+        iv2     = *(s32 *) (*(u8 **) data_0215a064 + 0x1c);
+        l34     = *(T12 *) (iv2 + 0x30);
         vA.v[0] = data_02150e58[0x4c / 4];
         vA.v[1] = data_02150e58[0x58 / 4];
         vA.v[2] = data_02150e58[0x64 / 4];
-        func_02114658(*(u32 *)data_0214da80, i1c, (s32 *)(p1 + 0x2dc));
-        func_0206823c(i1c, (s32 *)(p1 + 0x2dc), i1c);
-        func_01ff832c(0x3000, i1c, l34.v, (s32 *)(p1 + 0x3b4));
+        func_02114658(*(u32 *) data_0214da80, i1c, (s32 *) (p1 + 0x2dc));
+        func_0206823c(i1c, (s32 *) (p1 + 0x2dc), i1c);
+        func_01ff832c(0x3000, i1c, l34.v, (s32 *) (p1 + 0x3b4));
         ((Obj *) p1)->unk_3b8 = ((Obj *) p1)->unk_3b8 + ((i1c[1] >> 5) - 0x1400);
-        uv5 = func_020681f8(i1c, vA.v);
+        uv5                   = func_020681f8(i1c, vA.v);
         if (uv5 > 0) {
             ((Obj *) p1)->unk_12e = 0xf400;
         } else {
             ((Obj *) p1)->unk_12e = 0xc00;
         }
     } else {
-        iv2 = *(s32 *)(*(u8 **)data_0215a064 + 0x1c);
-        *(T12 *)(p1 + 0x3b4) = *(T12 *)(iv2 + 0x30);
+        iv2                   = *(s32 *) (*(u8 **) data_0215a064 + 0x1c);
+        *(T12 *) (p1 + 0x3b4) = *(T12 *) (iv2 + 0x30);
         ((Obj *) p1)->unk_3b8 = ((Obj *) p1)->unk_3b8 - 0x1000;
         ((Obj *) p1)->unk_12e = 0;
     }
     if (((Obj *) p1)->unk_464 != 0) {
         goto DEC;
     }
-    a0 = *(s32 *)(*(u8 **)data_0215a064 + 0x98);
-    b0 = *(s32 *)(*(u8 **)data_0215a064 + 0x94);
+    a0 = *(s32 *) (*(u8 **) data_0215a064 + 0x98);
+    b0 = *(s32 *) (*(u8 **) data_0215a064 + 0x94);
     if (a0 <= 0) {
         a0 = -a0;
     }
@@ -139,7 +141,7 @@ DJ:
             }
             if (flag) {
                 func_02027e54(p1, 5, 25);
-                func_02022124(p1, (s8)p1[136], 0, -1, 0);
+                func_02022124(p1, (s8) p1[136], 0, -1, 0);
             }
         }
     } else {
@@ -152,8 +154,7 @@ DJ:
         }
     }
     goto TAIL2;
-TAIL:
-    ;
+TAIL:;
 TAIL2:
     if (((Obj *) p1)->unk_464 <= 2) {
         ((Obj *) p1)->unk_b9 = (u8) 1;
@@ -162,7 +163,7 @@ TAIL2:
     }
     iv2 = func_ov003_02195e78(p1);
     if (iv2 != 0) {
-        func_020448ac((s8)p1[136]);
+        func_020448ac((s8) p1[136]);
         return;
     }
     if (func_020a5d1c() == 0) {
@@ -170,6 +171,6 @@ TAIL2:
         func_02033dd4(p1);
         func_0202fa5c(p1);
         func_02035fd8(p1);
-        func_020448ac((s8)p1[136]);
+        func_020448ac((s8) p1[136]);
     }
 }

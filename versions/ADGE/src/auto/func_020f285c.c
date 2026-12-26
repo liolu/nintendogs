@@ -28,7 +28,7 @@ void func_020f285c(Obj *arg0) {
                 func_020f0fd8((s32) arg0 + 8);
             }
             if ((s32) arg0->unk_28 >= 0x23) {
-                arg0->unk_04    = 1U;
+                arg0->unk_04 = 1U;
                 arg0->unk_28 = 0;
                 func_020eb9fc(2, 1, 0);
             }
@@ -36,7 +36,7 @@ void func_020f285c(Obj *arg0) {
         case 1:
             temp_r0_2 = arg0->unk_28;
             if (temp_r0_2 > 0x20) {
-                arg0->unk_04    = 2U;
+                arg0->unk_04 = 2U;
                 arg0->unk_28 = 0;
                 func_020eb9fc(2, 0, 0);
             } else if (temp_r0_2 <= 0x20) {
@@ -46,7 +46,7 @@ void func_020f285c(Obj *arg0) {
         case 2:
             if ((s32) arg0->unk_28 > 0x3C) {
                 arg0->unk_28 = 0;
-                arg0->unk_04    = 3U;
+                arg0->unk_04 = 3U;
             }
             break;
     }

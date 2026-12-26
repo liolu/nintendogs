@@ -103,7 +103,7 @@ u32 func_020541ac(Unk1 *param_1, Obj *param_2) {
             if (iVar3 == 0) {
                 return 0;
             }
-            iVar3                      = (s32) func_02027884((u8 *) param_1, (u32) iVar3);
+            iVar3            = (s32) func_02027884((u8 *) param_1, (u32) iVar3);
             param_1->unk_484 = iVar3;
             func_0203e5e8((u8 *) param_1, 0x295);
             return 1;

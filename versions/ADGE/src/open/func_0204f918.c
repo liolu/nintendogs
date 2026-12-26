@@ -1,5 +1,6 @@
 #include "m2c.h"
-extern u32 *data_0214da84;
+
+#include "globals.h"
 void func_0203e5e8(M2C_UNK, M2C_UNK);
 s32 func_02036258(M2C_UNK);
 s32 func_0204469c(void);
@@ -11,7 +12,7 @@ s32 func_0204f918(s32 arg0) {
     u16 bit;
     s32 tmp;
 
-    seed  = data_0214da84;
+    seed  = ((u32 *) data_0214da84);
     r     = *seed * 0x10DCD + 1;
     *seed = r;
     sel   = (u16) (((u16) r * 10u) >> 16);
@@ -48,7 +49,7 @@ s32 func_0204f918(s32 arg0) {
     if (tmp == 0) {
         return 0;
     }
-    seed  = data_0214da84;
+    seed  = ((u32 *) data_0214da84);
     r     = *seed * 0x10DCD + 1;
     *seed = r;
     bit   = (u16) ((r << 16) >> 31);

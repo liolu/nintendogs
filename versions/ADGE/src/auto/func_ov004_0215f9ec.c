@@ -2,6 +2,8 @@
 /* func_ov004_0216194c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x8];
     s32 unk_08;
@@ -12,12 +14,10 @@ typedef struct {
     u8 *unk_36c4;
 } Obj;
 
-extern u32 data_ov004_0216e3c0;
 extern void func_ov004_0215fb1c(void);
 extern void func_ov004_0215fd54(u32 a, u32 b);
 
-void func_ov004_0215f9ec(u32 param_1, u32 param_2)
-{
+void func_ov004_0215f9ec(u32 param_1, u32 param_2) {
     Unk1 *P;
     u8 *X;
     s32 iVar5;
@@ -25,9 +25,9 @@ void func_ov004_0215f9ec(u32 param_1, u32 param_2)
     u32 uVar8;
     u8 *q;
 
-    P = (Unk1 *) (((Obj *) data_ov004_0216e3c0)->unk_36c4);
+    P     = (Unk1 *) (((Obj *) data_ov004_0216e3c0)->unk_36c4);
     iVar5 = P->unk_08;
-    q = (u8 *) P + iVar5 * 2;
+    q     = (u8 *) P + iVar5 * 2;
     uVar6 = q[8];
     uVar8 = q[9];
     if (iVar5 > 1) {
@@ -38,12 +38,12 @@ void func_ov004_0215f9ec(u32 param_1, u32 param_2)
         }
     }
     func_ov004_0215fd54(param_1, param_2);
-    X = (u8 *)data_ov004_0216e3c0;
+    X                                     = (u8 *) data_ov004_0216e3c0;
     *(X + *(X + 0x33ba) + 0x3000 + 0x3bb) = 0x30;
-    *((u8 *)data_ov004_0216e3c0 + (u32)*((u8 *)data_ov004_0216e3c0 + 0x33ba) * 2 + 0x3000 + 0x3c1) = (u8)param_1;
-    *((u8 *)data_ov004_0216e3c0 + (u32)*((u8 *)data_ov004_0216e3c0 + 0x33ba) * 2 + 0x3000 + 0x3c2) = (u8)param_2;
-    *((u8 *)data_ov004_0216e3c0 + 0x3000 + 0x3ba) = *((u8 *)data_ov004_0216e3c0 + 0x33ba) + 1;
-    if (*((u8 *)data_ov004_0216e3c0 + 0x33ba) >= 6) {
-        *((u8 *)data_ov004_0216e3c0 + 0x33ba) = 0;
+    *((u8 *) data_ov004_0216e3c0 + (u32) * ((u8 *) data_ov004_0216e3c0 + 0x33ba) * 2 + 0x3000 + 0x3c1) = (u8) param_1;
+    *((u8 *) data_ov004_0216e3c0 + (u32) * ((u8 *) data_ov004_0216e3c0 + 0x33ba) * 2 + 0x3000 + 0x3c2) = (u8) param_2;
+    *((u8 *) data_ov004_0216e3c0 + 0x3000 + 0x3ba) = *((u8 *) data_ov004_0216e3c0 + 0x33ba) + 1;
+    if (*((u8 *) data_ov004_0216e3c0 + 0x33ba) >= 6) {
+        *((u8 *) data_ov004_0216e3c0 + 0x33ba) = 0;
     }
 }

@@ -8,7 +8,7 @@ typedef struct {
 
 void func_0200231c(s32 arg0, Obj *arg1) {
     if (arg0 != 0) {
-        arg1->unk_08 = (s32) * (M2C_UNK *) arg0;
-        *(M2C_UNK *) arg0         = (s32) arg1;
+        arg1->unk_08      = (s32) * (M2C_UNK *) arg0;
+        *(M2C_UNK *) arg0 = (s32) arg1;
     }
 }

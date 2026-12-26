@@ -25,9 +25,9 @@ void func_020d29f4(u8 *rec, u32 len, s32 p3, s32 extra3) {
         goto ELSE;
     }
     *(u32 *) (u8 *) e = 0x444f473f;
-    rec_c1     = rec;
-    n          = len - 4;
-    i          = 0;
+    rec_c1            = rec;
+    n                 = len - 4;
+    i                 = 0;
     if (n != 0) {
         do {
             sum = (u16) (sum + rec_c1[i]);
@@ -38,8 +38,8 @@ void func_020d29f4(u8 *rec, u32 len, s32 p3, s32 extra3) {
     return;
 ELSE:
     *(u32 *) (u8 *) e = 0x544f5458;
-    i_2        = 0;
-    n_2        = len - 4;
+    i_2               = 0;
+    n_2               = len - 4;
     if (n_2 != 0) {
         do {
             sum = (u16) (sum + rec_c1[i_2]);

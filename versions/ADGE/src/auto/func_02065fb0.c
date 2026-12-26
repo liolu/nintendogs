@@ -2,6 +2,8 @@
 /* func_02065ce4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x4];
     u32 unk_04;
@@ -14,7 +16,6 @@ typedef struct {
     s32 unk_20;
     u32 unk_24;
 } Obj;
-extern u8 data_0214ec20[];
 extern s32 func_020806e0(void);
 extern s32 func_02080c28(void);
 extern void func_02080210(u32 a, s32 b);
@@ -35,7 +36,7 @@ static inline BOOL CARDi_IsInTcm(u32 buf, u32 len) {
 }
 
 s32 func_02065fb0(u8 *param_1) {
-    u8 *base = data_0214ec20;
+    u8 *base = ((u8 *) data_0214ec20);
     u32 len;
     s32 iVar9 = 0;
     s32 bVar4 = 0;

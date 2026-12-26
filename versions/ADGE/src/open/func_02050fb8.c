@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x18c];
     s32 unk_18c;
@@ -10,7 +12,6 @@ typedef struct {
     u8 unk_2a4[0x4];
     s32 unk_2a8;
 } Obj;
-extern void *data_0214da84;
 s32 func_0202daec(void);
 void func_0203e5e8(s32 arg0, s32 arg1);
 void func_02027658(s32 arg0, s32 *arg1);
@@ -57,8 +58,7 @@ s32 func_02050fb8(Obj *arg0, s32 arg1) {
                     func_02027658(arg1, v0);
                     d0  = v0[0] - arg0->unk_2a0;
                     d2  = v0[2] - arg0->unk_2a8;
-                    sum = (s32) (((s64) d0 * arg0->unk_18c + 0x800) >> 12) +
-                          (s32) (((s64) d2 * arg0->unk_194 + 0x800) >> 12);
+                    sum = (s32) (((s64) d0 * arg0->unk_18c + 0x800) >> 12) + (s32) (((s64) d2 * arg0->unk_194 + 0x800) >> 12);
                     sel = (s16) (sum <= 0);
                     if (sel == 0) {
                         func_0203e5e8((s32) arg0, 0x2A4);

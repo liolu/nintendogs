@@ -31,13 +31,13 @@ s32 func_020650bc(M2C_UNK arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
         return temp_r0;
     }
     func_02063f34(0x1E, arg0);
-    temp_r3                      = (Unk1 *) (temp_r4->unk_0c);
+    temp_r3         = (Unk1 *) (temp_r4->unk_0c);
     temp_r3->unk_00 = 0x1E;
     temp_r3->unk_02 = arg1;
     temp_r3->unk_04 = arg2;
     temp_r3->unk_06 = arg3;
     temp_r3->unk_08 = arg4;
-    var_r0                       = func_02063de0(0x1E, 0);
+    var_r0          = func_02063de0(0x1E, 0);
     if (var_r0 == 0) {
         var_r0 = 2;
     }

@@ -1,6 +1,6 @@
 #include "m2c.h"
-extern void *data_02159fc4;
-extern void *data_02144b50[];
+
+#include "globals.h"
 extern void func_0206cbc4();
 void func_020e3e2c(s32 arg0) {
     s32 *wk;

@@ -2,6 +2,8 @@
 /* func_020fddec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x53f4];
     u32 unk_53f4;
@@ -74,9 +76,6 @@ typedef struct {
     u16 unk_11162;
 } Obj;
 
-extern u32 data_02145b6c;
-extern u8 *data_02159e70;
-
 extern void func_0206cbc4(u16 a, u8 *b, u32 c);
 extern void func_020eaeb8(u8 *p);
 extern u32 func_020cef48(void);
@@ -100,60 +99,60 @@ void func_020d78ac(Obj *param_1) {
     u32 *puVar4;
     u32 uVar2;
 
-    param_1->unk_ac           = 0;
-    param_1->unk_b0           = 0;
-    param_1->unk_b4           = 0xffffffff;
-    param_1->unk_b8           = 0;
-    param_1->unk_c0           = data_02145b6c;
+    param_1->unk_ac   = 0;
+    param_1->unk_b0   = 0;
+    param_1->unk_b4   = 0xffffffff;
+    param_1->unk_b8   = 0;
+    param_1->unk_c0   = data_02145b6c;
     param_1->unk_1de4 = 0;
     param_1->unk_1de8 = 0;
-    l0                                  = 0;
+    l0                = 0;
     func_0206cbc4(l0, (u8 *) param_1 + 0xc4, 0x1d20);
     l4 = 0;
     func_0206cbc4(l4, (u8 *) param_1 + 0x1dec, 0xa50);
-    param_1->unk_484c       = 0;
-    param_1->unk_4850       = 0;
-    param_1->unk_4854       = 0;
-    param_1->unk_485c       = 0;
-    param_1->unk_4860       = 0;
-    param_1->unk_487c       = 0;
-    param_1->unk_4884       = 0;
-    param_1->unk_4880       = 0;
-    param_1->unk_4870       = 0xffffffff;
-    param_1->unk_4874       = 0;
-    param_1->unk_4878       = 0xffffffff;
-    param_1->unk_c838       = 0;
-    param_1->unk_c83c       = 0;
-    param_1->unk_11160      = 0;
-    param_1->unk_11162      = 2;
-    param_1->unk_4858       = 0;
+    param_1->unk_484c                  = 0;
+    param_1->unk_4850                  = 0;
+    param_1->unk_4854                  = 0;
+    param_1->unk_485c                  = 0;
+    param_1->unk_4860                  = 0;
+    param_1->unk_487c                  = 0;
+    param_1->unk_4884                  = 0;
+    param_1->unk_4880                  = 0;
+    param_1->unk_4870                  = 0xffffffff;
+    param_1->unk_4874                  = 0;
+    param_1->unk_4878                  = 0xffffffff;
+    param_1->unk_c838                  = 0;
+    param_1->unk_c83c                  = 0;
+    param_1->unk_11160                 = 0;
+    param_1->unk_11162                 = 2;
+    param_1->unk_4858                  = 0;
     ((Unk1 *) data_02159e70)->unk_4840 = 0x6400;
     ((Unk1 *) data_02159e70)->unk_4848 = 0x1e400;
     ((Unk1 *) data_02159e70)->unk_483c = 0;
     ((Unk1 *) data_02159e70)->unk_4844 = 0;
     func_020eaeb8((u8 *) param_1 + 0xc840);
-    z                            = 0;
-    param_1->unk_48b0  = z;
-    base                         = (Unk2 *) data_02159e70;
-    pp                           = (u8 *) base + 0x53f4;
-    puVar4                       = (u32 *) pp;
-    puVar4[10]                   = z;
-    base->unk_53f4     = z;
-    puVar4[1]                    = z;
-    puVar4[2]                    = z;
-    puVar4[3]                    = z;
-    puVar4[4]                    = z;
-    *(T5 *) (puVar4 + 5)         = *(T5 *) puVar4;
-    param_1->unk_1114c = 999;
-    param_1->unk_11150 = z;
-    param_1->unk_11154 = 10;
-    param_1->unk_4888  = 220;
-    param_1->unk_488c  = 140;
-    param_1->unk_4890  = z;
-    param_1->unk_4894  = z;
-    param_1->unk_4898  = 1;
-    uVar2                        = func_020cef48();
-    param_1->unk_11158 = uVar2;
+    z                    = 0;
+    param_1->unk_48b0    = z;
+    base                 = (Unk2 *) data_02159e70;
+    pp                   = (u8 *) base + 0x53f4;
+    puVar4               = (u32 *) pp;
+    puVar4[10]           = z;
+    base->unk_53f4       = z;
+    puVar4[1]            = z;
+    puVar4[2]            = z;
+    puVar4[3]            = z;
+    puVar4[4]            = z;
+    *(T5 *) (puVar4 + 5) = *(T5 *) puVar4;
+    param_1->unk_1114c   = 999;
+    param_1->unk_11150   = z;
+    param_1->unk_11154   = 10;
+    param_1->unk_4888    = 220;
+    param_1->unk_488c    = 140;
+    param_1->unk_4890    = z;
+    param_1->unk_4894    = z;
+    param_1->unk_4898    = 1;
+    uVar2                = func_020cef48();
+    param_1->unk_11158   = uVar2;
     func_020eb4ec();
     func_020eb49c();
     param_1->unk_48b4 = -1;
@@ -165,7 +164,7 @@ void func_020d78ac(Obj *param_1) {
     param_1->unk_4864 = z;
     param_1->unk_4868 = z;
     param_1->unk_486c = z;
-    l8                          = (u16) z;
+    l8                = (u16) z;
     func_0206cbc4(l8, (u8 *) param_1 + 0x48c8, 1024);
     func_020dfac0();
     ((Unk1 *) data_02159e70)->unk_4870 |= 0xffffffff;

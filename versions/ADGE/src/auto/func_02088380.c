@@ -43,7 +43,7 @@ void func_02088380(Obj *arg0, s32 arg1) {
             var_r2 = (Unk3 *) (var_r2->unk_04);
         } while ((s32) var_r2 != 0);
     }
-    var_r1->unk_04  = (s32) arg0;
-    arg0->unk_00  = (void *) (s32) var_r1;
-    arg0->unk_04 = NULL;
+    var_r1->unk_04 = (s32) arg0;
+    arg0->unk_00   = (void *) (s32) var_r1;
+    arg0->unk_04   = NULL;
 }

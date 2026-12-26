@@ -1,14 +1,15 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020e946c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_027c0bbc[];
+extern u8 data_02131628[];
 
 extern s8 data_027c0bb8[];
 extern u32 data_027c0bc0[];
 extern u32 data_027c0bc4[];
 
-void func_020fb170(void)
-{
+void func_020fb170(void) {
     u8 loc[6];
     s32 mode;
     u32 x;
@@ -26,9 +27,9 @@ void func_020fb170(void)
         goto blkB;
     }
 blkA:
-    idx = mode * 3;
+    idx              = mode * 3;
     data_027c0bbc[0] = data_02131628[idx];
-    p = data_02131628 + idx;
+    p                = data_02131628 + idx;
     data_027c0bbc[1] = p[1];
     data_027c0bbc[2] = p[2];
     return;
@@ -45,7 +46,7 @@ blkB:
     if (x >= 30) {
         goto blkD;
     }
-    tb = data_02131628;
+    tb     = data_02131628;
     loc[0] = tb[9];
     loc[1] = tb[10];
     loc[2] = tb[11];
@@ -54,7 +55,7 @@ blkB:
     loc[5] = tb[2];
     goto chk18;
 blkD:
-    tb = data_02131628;
+    tb     = data_02131628;
     loc[0] = tb[0];
     loc[1] = tb[1];
     loc[2] = tb[2];
@@ -68,7 +69,7 @@ chk18:
     if (x >= 30) {
         goto blkF;
     }
-    tb = data_02131628;
+    tb     = data_02131628;
     loc[0] = tb[3];
     loc[1] = tb[4];
     loc[2] = tb[5];
@@ -77,30 +78,29 @@ chk18:
     loc[5] = tb[8];
     goto tail;
 blkF:
-    tb = data_02131628;
+    tb     = data_02131628;
     loc[0] = tb[6];
     loc[1] = tb[7];
     loc[2] = tb[8];
     loc[3] = tb[9];
     loc[4] = tb[10];
     loc[5] = tb[11];
-tail:
-    {
-        s32 cnt = 0;
-        u8 *p8 = loc + 3;
-        u8 *p4 = loc;
-        u8 *ob2 = data_027c0bbc;
-        u32 w5 = 4096 - u;
-        do {
-            s32 v = (s32)((u32)*p4 * w5 + (u32)*p8 * u) >> 12;
-            if (v > 31) {
-                v = 31;
-            }
-            *ob2 = (u8)v;
-            p8++;
-            p4++;
-            ob2++;
-            cnt++;
-        } while (cnt < 3);
-    }
+tail: {
+    s32 cnt = 0;
+    u8 *p8  = loc + 3;
+    u8 *p4  = loc;
+    u8 *ob2 = data_027c0bbc;
+    u32 w5  = 4096 - u;
+    do {
+        s32 v = (s32) ((u32) *p4 * w5 + (u32) *p8 * u) >> 12;
+        if (v > 31) {
+            v = 31;
+        }
+        *ob2 = (u8) v;
+        p8++;
+        p4++;
+        ob2++;
+        cnt++;
+    } while (cnt < 3);
+}
 }

@@ -12,6 +12,6 @@ extern s32 data_02159e20;
 extern s32 data_02159e28;
 
 void func_020c92d8(void) {
-    data_02159e28                          = 0;
+    data_02159e28                    = 0;
     ((Obj *) &data_0213cc90)->unk_18 = (s32) data_02159e20;
 }

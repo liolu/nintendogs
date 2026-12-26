@@ -9,10 +9,8 @@ typedef struct {
     u8 *unk_9e8;
 } Obj;
 
-
-void func_02025908(u8 *param_1)
-{
-    s32 v = *(s32 *)(((Obj *) param_1)->unk_9e8 + 8);
-    ((Obj *) param_1)->unk_920 = ((s32)(((s64) v * (0x2008) + 0x800) >> 12));
-    param_1[175] = 2;
+void func_02025908(u8 *param_1) {
+    s32 v                      = *(s32 *) (((Obj *) param_1)->unk_9e8 + 8);
+    ((Obj *) param_1)->unk_920 = ((s32) (((s64) v * (0x2008) + 0x800) >> 12));
+    param_1[175]               = 2;
 }

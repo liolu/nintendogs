@@ -33,16 +33,14 @@ void func_02085618(Unk2 *arg0, Obj *arg1, s32 arg2) {
     temp_r1 = temp_ip->unk_06;
     temp_r3 = temp_ip->unk_07;
     if (arg2 < (s32) temp_r1) {
-        temp_r5 = temp_ip->unk_00;
-        arg0->unk_34 =
-            (s16) (temp_r5 + _s32_div_f(arg2 * (temp_ip->unk_02 - temp_r5), (s32) temp_r1));
+        temp_r5      = temp_ip->unk_00;
+        arg0->unk_34 = (s16) (temp_r5 + _s32_div_f(arg2 * (temp_ip->unk_02 - temp_r5), (s32) temp_r1));
         return;
     }
     if (arg2 < (s32) temp_r3) {
         arg0->unk_34 = (s16) temp_ip->unk_02;
         return;
     }
-    temp_r5_2 = temp_ip->unk_04;
-    arg0->unk_34 =
-        (s16) (temp_r5_2 + _s32_div_f((arg2 - 0xFF) * (temp_r5_2 - temp_ip->unk_02), 0xFF - temp_r3));
+    temp_r5_2    = temp_ip->unk_04;
+    arg0->unk_34 = (s16) (temp_r5_2 + _s32_div_f((arg2 - 0xFF) * (temp_r5_2 - temp_ip->unk_02), 0xFF - temp_r3));
 }

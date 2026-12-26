@@ -2,6 +2,8 @@
 /* func_ov004_021692e4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x90];
     s16 unk_90;
@@ -46,10 +48,6 @@ typedef struct {
     u32 w[3];
 } T3;
 
-extern u8 *data_0215a064;
-extern u8 *data_021555f8;
-extern u16 data_ov004_0216e2fc[];
-extern u32 *data_0214da84;
 extern s32 func_02106ef0(void);
 extern void func_021058ac(s32 a);
 extern void func_0203910c(u8 *a);
@@ -83,13 +81,13 @@ s32 func_ov004_02167384(Obj *param_1, s32 param_2) {
     param_1->unk_3f0 = param_1->unk_3f0 - param_1->unk_484;
     param_1->unk_3fc = param_1->unk_3fc - param_1->unk_484;
     param_1->unk_488 = param_1->unk_488 + 1;
-    bV                         = func_02106ef0();
+    bV               = func_02106ef0();
     if (bV != 0) {
         func_021058ac(param_1->unk_484);
     }
     func_0203910c((u8 *) param_1);
     *(T3 *) ((u8 *) param_1 + 0x3b4) = *(T3 *) ((u8 *) param_1 + 0x26c);
-    iVar5                     = func_02037130((u8 *) param_1, 0x300);
+    iVar5                            = func_02037130((u8 *) param_1, 0x300);
     func_02037ed0((u8 *) param_1);
     func_ov004_02168094((u8 *) param_1);
     if (param_1->unk_112 != 0) {

@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x4];
     u32 unk_04;
@@ -52,13 +54,8 @@ typedef struct {
     u32 unk_10c;
 } Obj;
 void func_02070efc(void *arg0);
-extern u8 data_02154330[];
-extern u8 data_0215433c[];
-extern u8 data_02154350[];
-extern u8 data_02154354[];
-extern u8 data_02154358[];
 void func_0208e408(void) {
-    u8 *p = data_02154350;
+    u8 *p   = data_02154350;
     Unk1 *q = (Unk1 *) (data_02154330);
     Unk2 *r = (Unk2 *) (data_0215433c);
     s16 i;
@@ -68,13 +65,13 @@ void func_0208e408(void) {
     func_02070efc(data_02154358);
     func_02070efc((u8 *) r);
 
-    ((Obj *) p)->unk_0c  = 0x7F;
+    ((Obj *) p)->unk_0c = 0x7F;
     ((Obj *) p)->unk_1a = 0;
     ((Obj *) p)->unk_1c = 0;
     for (i = 0; i < 3; i = (s16) (i + 1)) {
         *(s16 *) (p + 0x12 + i * 2) = -1;
     }
-    ((Obj *) p)->unk_0e   = 0x64;
+    ((Obj *) p)->unk_0e  = 0x64;
     ((Obj *) p)->unk_10  = 0x64;
     ((Obj *) p)->unk_10c = 0;
     ((Obj *) p)->unk_20  = 0;
@@ -105,11 +102,11 @@ void func_0208e408(void) {
     }
     ((Obj *) p)->unk_100 = 0;
     ((Obj *) p)->unk_104 = 0;
-    q->unk_00     = 0;
-    q->unk_04     = 0;
-    q->unk_08     = -1;
-    r->unk_04     = 4;
-    r->unk_08     = 0x3C;
-    r->unk_0c   = 0;
-    r->unk_10  = 0;
+    q->unk_00            = 0;
+    q->unk_04            = 0;
+    q->unk_08            = -1;
+    r->unk_04            = 4;
+    r->unk_08            = 0x3C;
+    r->unk_0c            = 0;
+    r->unk_10            = 0;
 }

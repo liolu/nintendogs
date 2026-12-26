@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -28,32 +29,32 @@ void func_020b31c4(Obj *arg0, M2C_UNK arg1) {
     s32 b;
     s32 c;
 
-    h                           = func_01ffdb08(arg1);
-    a                           = data_0213ec9c;
-    v                           = func_02028120(h);
-    t1                          = data_0213eca0 + (s32) (((s64) v * a + 0x800) >> 12);
-    b                           = data_0213eca4;
-    v                           = func_02028120(h);
-    t2                          = data_0213eca8 + (s32) (((s64) v * b + 0x800) >> 12);
-    c                           = data_0215562c;
+    h            = func_01ffdb08(arg1);
+    a            = data_0213ec9c;
+    v            = func_02028120(h);
+    t1           = data_0213eca0 + (s32) (((s64) v * a + 0x800) >> 12);
+    b            = data_0213eca4;
+    v            = func_02028120(h);
+    t2           = data_0213eca8 + (s32) (((s64) v * b + 0x800) >> 12);
+    c            = data_0215562c;
     arg0->unk_00 = c;
     arg0->unk_04 = t2;
     arg0->unk_08 = t1;
     func_02027658(h, (M2C_UNK) arg0 + 0xC);
-    arg0->unk_0c  = (s32) (((s64) arg0->unk_0c * data_0213ec98 + 0x800) >> 12);
-    a                            = data_0213ec90;
-    v                            = func_02028120(h);
+    arg0->unk_0c = (s32) (((s64) arg0->unk_0c * data_0213ec98 + 0x800) >> 12);
+    a            = data_0213ec90;
+    v            = func_02028120(h);
     arg0->unk_10 = data_0213ec94 + (s32) (((s64) v * a + 0x800) >> 12);
     arg0->unk_14 = 0;
     arg0->unk_18 = 0;
     arg0->unk_1c = 0x1000;
     arg0->unk_20 = 0;
-    a                            = data_0213ec9c;
-    v                            = func_02028120(h);
-    b                            = data_0213ec88;
-    w                            = func_02028120(h);
-    t1                           = data_0213eca0 + (s32) (((s64) v * a + 0x800) >> 12);
-    t2                           = data_0213ec8c + (s32) (((s64) w * b + 0x800) >> 12);
-    c                            = func_02068654(func_02067ca0(t2, t1));
+    a            = data_0213ec9c;
+    v            = func_02028120(h);
+    b            = data_0213ec88;
+    w            = func_02028120(h);
+    t1           = data_0213eca0 + (s32) (((s64) v * a + 0x800) >> 12);
+    t2           = data_0213ec8c + (s32) (((s64) w * b + 0x800) >> 12);
+    c            = func_02068654(func_02067ca0(t2, t1));
     arg0->unk_24 = (s32) (((s64) c * 0x1680000 + 0x80000) >> 20);
 }

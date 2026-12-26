@@ -15,8 +15,8 @@ static inline u8 SwapByte(u32 v, u8 *p) {
     return old;
 }
 void func_02058d48(u8 *p) {
-    u32 w             = 0x7b;
-    u8 *b             = p + 256;
+    u32 w               = 0x7b;
+    u8 *b               = p + 256;
     ((Obj *) b)->unk_52 = (u16) w;
     SwapByte(1, p + 151);
     func_02026b9c(p);

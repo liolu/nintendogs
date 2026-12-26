@@ -1,6 +1,7 @@
 #include "m2c.h"
 
-extern void *data_02139a24[];
+#include "globals.h"
+
 s32 func_02028114(s32 arg0);
 s32 func_02024d30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_02026fd0(s32 arg0);
@@ -26,7 +27,6 @@ typedef struct {
     s16 unk_90;
 } Obj;
 
-extern void *data_02139a24[];
 s32 func_02028114(s32 arg0);
 s32 func_02024d30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_02026fd0(s32 arg0);

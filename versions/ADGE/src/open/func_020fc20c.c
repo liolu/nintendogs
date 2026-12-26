@@ -43,7 +43,8 @@ void func_020fc20c(Obj *arg0) {
     s32 x, y, z;
 
     arg0->unk_b4 -= 0x52;
-    func_02068270((Vec3 *) ((s8 *) (u8 *) arg0 + 0xBC), (Vec3 *) ((s8 *) (u8 *) arg0 + 0xB0), (Vec3 *) ((s8 *) (u8 *) arg0 + 0xBC));
+    func_02068270((Vec3 *) ((s8 *) (u8 *) arg0 + 0xBC), (Vec3 *) ((s8 *) (u8 *) arg0 + 0xB0),
+                  (Vec3 *) ((s8 *) (u8 *) arg0 + 0xBC));
     func_020a7ea0(arg0, 0x11C2);
     x       = arg0->unk_c8;
     z       = arg0->unk_d0;
@@ -70,7 +71,6 @@ void func_020fc20c(Obj *arg0) {
     arg0->unk_e0 = vec_c.x;
     arg0->unk_e4 = vec_c.y;
     arg0->unk_e8 = vec_c.z;
-    func_020aff08(arg0, arg0->unk_f8, 0, 0,
-                  func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020fc408, &func_020fc3a0, 0,
+    func_020aff08(arg0, arg0->unk_f8, 0, 0, func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020fc408, &func_020fc3a0, 0,
                   &func_020fc35c, &func_020fc358);
 }

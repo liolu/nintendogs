@@ -1,5 +1,8 @@
 #include "m2c.h"
+
 #include "globals.h"
+
+extern s8 data_02131710[];
 
 typedef struct {
     u8 unk_00[0xc];
@@ -22,8 +25,6 @@ typedef struct {
 extern void func_02068770(s32);
 extern void func_02066718(UnkMtx22 *m, s32 x, s32 y);
 extern void func_0206a3dc(volatile u32 *reg, const UnkMtx22 *mtx, s32 centerX, s32 centerY, s32 x1, s32 y1);
-extern char data_02124e68[];
-extern u8 data_02131708[];
 void func_020fea08(Obj *arg0) {
     Unk1 *p;
     UnkMtx22 m1;
@@ -43,7 +44,7 @@ void func_020fea08(Obj *arg0) {
         *(volatile u16 *) 0x400100E = (*(volatile u16 *) 0x400100E & ~3) | 1;
         *(volatile u32 *) 0x4001000 = *(volatile u32 *) 0x4001000 & ~0xE000;
         *(volatile u16 *) 0x4001050 = 0;
-        p->unk_154  = 0;
+        p->unk_154                  = 0;
     }
     i = ((s32) p->unk_0c >> 4) * 2;
     j = i + 1;

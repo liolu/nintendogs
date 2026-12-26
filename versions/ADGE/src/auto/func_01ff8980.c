@@ -1,8 +1,9 @@
 /* compiler: 1.2/base */
 #include "ctx.h"
 
+#include "globals.h"
+
 extern s32 func_02068480(s32 a, s32 b);
-extern s16 data_02124e68[];
 
 typedef struct {
     s32 a, b, c;

@@ -1,6 +1,9 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+
 #include "globals.h"
+
+extern u8 data_ov007_0215e5b8[];
 
 typedef struct {
     u8 p0[4];
@@ -30,7 +33,6 @@ void func_ov007_0215b974(s32, u16);
 void func_ov007_0215ba14(s32, u16);
 void func_ov007_0215bb3c(void);
 s32 func_ov007_0215bb48(void);
-extern S7 *data_ov007_0215e7fc;
 extern u8 func_ov007_0215c54c[];
 
 void func_ov007_0215c818(u16 *arg0) {
@@ -47,62 +49,62 @@ void func_ov007_0215c818(u16 *arg0) {
                 return;
             }
             func_0206f850(0x200, 0x200, func_ov007_0215c54c);
-            data_ov007_0215e7fc->f10a = 2;
-            data_ov007_0215e7fc->f10c = 0;
-            data_ov007_0215e7fc->f110 = 0;
-            i                         = 0;
+            ((S7 *) data_ov007_0215e7fc)->f10a = 2;
+            ((S7 *) data_ov007_0215e7fc)->f10c = 0;
+            ((S7 *) data_ov007_0215e7fc)->f110 = 0;
+            i                                  = 0;
             do {
-                data_ov007_0215e7fc->f40[i] = 0;
+                ((S7 *) data_ov007_0215e7fc)->f40[i] = 0;
                 i++;
             } while (i < 0x10);
-            data_ov007_0215e7fc->f40[1] = data_ov007_0215e7fc->f120;
-            func_0206fe14((u8 *) data_ov007_0215e7fc + 8, 0x438, data_ov007_0215e5b8, data_ov007_0215e7fc->f118,
-                          data_ov007_0215e7fc->f11c, 0);
+            ((S7 *) data_ov007_0215e7fc)->f40[1] = ((S7 *) data_ov007_0215e7fc)->f120;
+            func_0206fe14((u8 *) ((S7 *) data_ov007_0215e7fc) + 8, 0x438, data_ov007_0215e5b8,
+                          ((S7 *) data_ov007_0215e7fc)->f118, ((S7 *) data_ov007_0215e7fc)->f11c, 0);
             if (arg0[4] != 7) {
                 return;
             }
-            u = func_0206f68c(data_ov007_0215e7fc->f3c, 0x200);
-            func_ov007_0215ba14(data_ov007_0215e7fc->f3c, u);
+            u = func_0206f68c(((S7 *) data_ov007_0215e7fc)->f3c, 0x200);
+            func_ov007_0215ba14(((S7 *) data_ov007_0215e7fc)->f3c, u);
             return;
         case 12:
             func_0206f788(func_ov007_0215c54c);
-            data_ov007_0215e7fc->f10a = 1;
-            data_ov007_0215e7fc->f10c = 0;
-            data_ov007_0215e7fc->f110 = 0;
-            i                         = 0;
+            ((S7 *) data_ov007_0215e7fc)->f10a = 1;
+            ((S7 *) data_ov007_0215e7fc)->f10c = 0;
+            ((S7 *) data_ov007_0215e7fc)->f110 = 0;
+            i                                  = 0;
             do {
-                data_ov007_0215e7fc->f40[i] = 0;
+                ((S7 *) data_ov007_0215e7fc)->f40[i] = 0;
                 i++;
             } while (i < 0x10);
-            data_ov007_0215e7fc->f40[0] = data_ov007_0215e7fc->f120;
-            func_0206fe14((u8 *) data_ov007_0215e7fc + 8, 0x438, data_ov007_0215e5b8, data_ov007_0215e7fc->f118,
-                          data_ov007_0215e7fc->f11c, 0);
+            ((S7 *) data_ov007_0215e7fc)->f40[0] = ((S7 *) data_ov007_0215e7fc)->f120;
+            func_0206fe14((u8 *) ((S7 *) data_ov007_0215e7fc) + 8, 0x438, data_ov007_0215e5b8,
+                          ((S7 *) data_ov007_0215e7fc)->f118, ((S7 *) data_ov007_0215e7fc)->f11c, 0);
             func_ov007_0215bb3c();
             func_02070008();
             return;
         case 1:
             func_0206fc80(0xFFFF);
             func_0206f6c4();
-            data_ov007_0215e7fc->f4 = 0;
+            ((S7 *) data_ov007_0215e7fc)->f4 = 0;
         case 14:
             if (arg0[2] != 0xA) {
                 return;
             }
             if (r4 == 2) {
-                u = func_0206f68c(data_ov007_0215e7fc->f3c, 0x200);
-                func_ov007_0215ba14(data_ov007_0215e7fc->f3c, u);
+                u = func_0206f68c(((S7 *) data_ov007_0215e7fc)->f3c, 0x200);
+                func_ov007_0215ba14(((S7 *) data_ov007_0215e7fc)->f3c, u);
             } else if (r4 == 3) {
-                u = func_0206f5f4(data_ov007_0215e7fc->f3c, 0x200);
-                func_ov007_0215b974(data_ov007_0215e7fc->f3c, u);
+                u = func_0206f5f4(((S7 *) data_ov007_0215e7fc)->f3c, 0x200);
+                func_ov007_0215b974(((S7 *) data_ov007_0215e7fc)->f3c, u);
             }
             return;
         case 15:
             if (r4 == 2) {
-                u = func_0206f68c(data_ov007_0215e7fc->f3c, 0x200);
-                func_ov007_0215ba14(data_ov007_0215e7fc->f3c, u);
+                u = func_0206f68c(((S7 *) data_ov007_0215e7fc)->f3c, 0x200);
+                func_ov007_0215ba14(((S7 *) data_ov007_0215e7fc)->f3c, u);
             } else if (r4 == 3) {
-                u = func_0206f5f4(data_ov007_0215e7fc->f3c, 0x200);
-                func_ov007_0215b974(data_ov007_0215e7fc->f3c, u);
+                u = func_0206f5f4(((S7 *) data_ov007_0215e7fc)->f3c, 0x200);
+                func_ov007_0215b974(((S7 *) data_ov007_0215e7fc)->f3c, u);
             }
             return;
         default:

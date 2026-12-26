@@ -23,7 +23,9 @@ typedef struct {
     s32 unk_f8;
 } Obj;
 
-typedef struct { u32 w[3]; } T12;
+typedef struct {
+    u32 w[3];
+} T12;
 
 extern u8 data_0215a04c[];
 extern u8 *func_020361ac(u8 *p);
@@ -44,8 +46,7 @@ extern void func_0203e5e8(u8 *p, int v);
 extern s32 func_020362a8(u8 *p, u8 *q);
 extern void func_ov003_02198408(u8 *p);
 
-void func_ov003_021902c8(u8 *param_1)
-{
+void func_ov003_021902c8(u8 *param_1) {
     s64 lVar1;
     s32 bVar2;
     s32 iVar3;
@@ -53,19 +54,19 @@ void func_ov003_021902c8(u8 *param_1)
     s32 iVar5;
     u8 *puVar8;
 
-    iVar3 = (s32)func_020361ac(param_1);
+    iVar3 = (s32) func_020361ac(param_1);
     if (iVar3 != 0) {
-        puVar8 = param_1 + 0x26c;
-        *(T12 *)(param_1 + 0x26c) = *(T12 *)(iVar3 + 0xbc);
-        *(T12 *)(param_1 + 0x3b4) = *(T12 *)(param_1 + 0x26c);
+        puVar8                     = param_1 + 0x26c;
+        *(T12 *) (param_1 + 0x26c) = *(T12 *) (iVar3 + 0xbc);
+        *(T12 *) (param_1 + 0x3b4) = *(T12 *) (param_1 + 0x26c);
         func_0203910c(param_1);
         func_02037130(param_1, 0x312);
-        iVar4 = func_02036874(param_1, (s32 *)puVar8);
+        iVar4 = func_02036874(param_1, (s32 *) puVar8);
         iVar3 = ((Obj *) iVar3)->unk_f8;
         if ((s32) ((Unk1 *) param_1)->unk_464 != 0) {
             iVar5 = func_02028114(param_1);
-            lVar1 = (s64)(iVar3 + 0x10000) * iVar5 + 0x800;
-            if (iVar4 > (s32)(lVar1 >> 12)) {
+            lVar1 = (s64) (iVar3 + 0x10000) * iVar5 + 0x800;
+            if (iVar4 > (s32) (lVar1 >> 12)) {
                 ((Unk1 *) param_1)->unk_464 = 0;
                 func_0203e5ac(param_1, 0, 0x11);
                 func_020266e8(param_1);
@@ -73,8 +74,8 @@ void func_ov003_021902c8(u8 *param_1)
             }
         } else {
             iVar5 = func_02028114(param_1);
-            lVar1 = (s64)(iVar3 + 0x9000) * iVar5 + 0x800;
-            if (iVar4 < (s32)(lVar1 >> 12)) {
+            lVar1 = (s64) (iVar3 + 0x9000) * iVar5 + 0x800;
+            if (iVar4 < (s32) (lVar1 >> 12)) {
                 ((Unk1 *) param_1)->unk_464 = 1;
                 func_0203e5ac(param_1, 0, 0);
                 func_02026b9c(param_1);
@@ -82,37 +83,41 @@ void func_ov003_021902c8(u8 *param_1)
             }
         }
     }
-    iVar3 = (s32)func_020361ac(param_1);
+    iVar3 = (s32) func_020361ac(param_1);
     iVar4 = func_02028714(param_1, 0, 1);
     if (iVar4 != 0) {
         return;
     }
-    bVar2 = func_0203560c(param_1, (u8 *)iVar3);
+    bVar2 = func_0203560c(param_1, (u8 *) iVar3);
     if (bVar2) {
         return;
     }
-    *(s32 *)((int)param_1 + 0x488) = ((Unk1 *) param_1)->unk_488 + 1;
-    if (*(u16 *)*(u8 **)data_0215a04c == 0x8003) {
+    *(s32 *) ((int) param_1 + 0x488) = ((Unk1 *) param_1)->unk_488 + 1;
+    if (*(u16 *) *(u8 **) data_0215a04c == 0x8003) {
         bVar2 = 0;
     } else if (((Unk1 *) param_1)->unk_fa == 0x23) {
         bVar2 = 0;
     } else {
-        if (iVar3 == 0) goto five;
+        if (iVar3 == 0) {
+            goto five;
+        }
         if (((Obj *) iVar3)->unk_90 == 0 || ((Obj *) iVar3)->unk_90 == 2) {
             bVar2 = 1;
-        } else if (((Obj *) iVar3)->unk_94 == 0x35 && func_020abb3c((u8 *)iVar3) == 0) {
+        } else if (((Obj *) iVar3)->unk_94 == 0x35 && func_020abb3c((u8 *) iVar3) == 0) {
             bVar2 = 1;
         } else {
             bVar2 = 0;
         }
-        if (bVar2 == 0) goto out;
+        if (bVar2 == 0) {
+            goto out;
+        }
     five:
         func_0203e5e8(param_1, 0x5d);
         func_02035fd8(param_1);
         bVar2 = 1;
         goto done;
     out:
-        bVar2 = func_02026c30(param_1, (u8 *)iVar3);
+        bVar2 = func_02026c30(param_1, (u8 *) iVar3);
         if (bVar2) {
             func_0202fa5c(param_1);
             func_02035fd8(param_1);
@@ -125,7 +130,7 @@ done:
     if (bVar2) {
         return;
     }
-    if (iVar3 != 0 && (bVar2 = func_020362a8(param_1, (u8 *)iVar3)) == 0) {
+    if (iVar3 != 0 && (bVar2 = func_020362a8(param_1, (u8 *) iVar3)) == 0) {
         func_ov003_02198408(param_1);
         return;
     }

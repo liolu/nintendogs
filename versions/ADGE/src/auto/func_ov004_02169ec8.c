@@ -27,8 +27,7 @@ void func_020446b0(u32 a);
 void func_0204462c(u32 a);
 void func_0204e704(u8 *p, u8 *q);
 
-u32 func_ov004_02169ec8(u8 *param_1, Unk1 *param_2)
-{
+u32 func_ov004_02169ec8(u8 *param_1, Unk1 *param_2) {
     s32 bVar1;
     u32 uVar2;
     s32 iVar3;
@@ -38,7 +37,7 @@ u32 func_ov004_02169ec8(u8 *param_1, Unk1 *param_2)
         uVar2 = func_020276f8((u8 *) param_2);
         bVar1 = func_0203278c(param_1, uVar2);
         if (bVar1) {
-            iVar4 = (s32)((Obj *) param_1)->unk_ea;
+            iVar4 = (s32) ((Obj *) param_1)->unk_ea;
             bVar1 = 0;
             if (iVar4 == 0x4d0) {
                 bVar1 = 1;
@@ -58,7 +57,7 @@ u32 func_ov004_02169ec8(u8 *param_1, Unk1 *param_2)
             if (bVar1) {
                 goto DEC;
             }
-            iVar4 = (s32)param_2->unk_ea;
+            iVar4 = (s32) param_2->unk_ea;
             bVar1 = 0;
             if (iVar4 == 0x4d0) {
                 bVar1 = 1;
@@ -90,7 +89,7 @@ u32 func_ov004_02169ec8(u8 *param_1, Unk1 *param_2)
             if (bVar1) {
                 ((Obj *) param_1)->unk_488 = ((Obj *) param_1)->unk_488 + 1;
             }
-            iVar3 = func_020449c4((s32)((Obj *) param_1)->unk_88);
+            iVar3 = func_020449c4((s32) ((Obj *) param_1)->unk_88);
             if (iVar3 == 0) {
                 goto P4D2;
             }
@@ -98,7 +97,7 @@ u32 func_ov004_02169ec8(u8 *param_1, Unk1 *param_2)
                 goto P4D1;
             }
             param_1[0xb0] = param_1[0xb0] & ~2;
-            iVar4 = 0x2710;
+            iVar4         = 0x2710;
             func_02027f30(param_1, 0, iVar4);
             func_02027f30(param_1, 6, 0);
             func_02027f30(param_1, 2, 0);
@@ -110,7 +109,7 @@ u32 func_ov004_02169ec8(u8 *param_1, Unk1 *param_2)
             func_02027f30((u8 *) param_2, 2, 0);
             func_02027f30((u8 *) param_2, 5, 0x2710);
             func_02027f30((u8 *) param_2, 1, 0);
-            func_02027aac((u8 *) param_2, (u32)((Obj *) param_1)->unk_88, 0);
+            func_02027aac((u8 *) param_2, (u32) ((Obj *) param_1)->unk_88, 0);
             func_020446b0(0x120);
             func_0204462c(0);
             func_0204e704(param_1, (u8 *) param_2);

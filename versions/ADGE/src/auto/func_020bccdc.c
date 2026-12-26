@@ -36,14 +36,13 @@ void func_020bccdc(s32 *param_1, u32 param_2, s32 param_3) {
     off = 0;
     do {
         if (((s32 *) (((Obj *) param_1)->unk_0c))[i] != 1) {
-            a2                = ((Obj *) param_1)->unk_08 + off;
+            a2                    = ((Obj *) param_1)->unk_08 + off;
             ((Unk1 *) a2)->unk_00 = FX((s32) ((Unk1 *) a2)->unk_00, p2);
             ((Unk1 *) a2)->unk_04 = FX(((Unk1 *) a2)->unk_04, p2);
             ((Unk1 *) a2)->unk_08 = FX((s32) ((Unk1 *) a2)->unk_08, p2);
-            a2                = ((Obj *) param_1)->unk_08 + off;
+            a2                    = ((Obj *) param_1)->unk_08 + off;
             ((Unk1 *) a2)->unk_04 = ((Unk1 *) a2)->unk_04 - param_3;
-            func_02068270(((Obj *) param_1)->unk_04 + off, ((Obj *) param_1)->unk_08 + off,
-                          ((Obj *) param_1)->unk_04 + off);
+            func_02068270(((Obj *) param_1)->unk_04 + off, ((Obj *) param_1)->unk_08 + off, ((Obj *) param_1)->unk_04 + off);
         }
         i   = i + 1;
         off = off + 12;

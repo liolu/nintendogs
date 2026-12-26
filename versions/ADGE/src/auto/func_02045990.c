@@ -2,13 +2,13 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 void func_0202fa5c(M2C_UNK);
 s32 func_02035450(void *, s32);
 s32 func_02036258(s32);
 void func_0203e5e8(s32, s32);
 s32 func_0204469c(void);
-
-extern s32 *data_0214da84;
 
 void func_02045990(s32 arg0) {
     s32 temp_r1;

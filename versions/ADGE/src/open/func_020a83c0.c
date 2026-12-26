@@ -77,11 +77,11 @@ void func_020a83c0(Obj *arg0) {
     }
     if (arg0->unk_162 > 0) {
         arg0->unk_162--;
-        old                          = arg0->unk_170;
+        old          = arg0->unk_170;
         arg0->unk_bc = old + (s32) (((s64) (val.f0 - old) * 0x400 + 0x800) >> 12);
-        old                          = arg0->unk_174;
+        old          = arg0->unk_174;
         arg0->unk_c0 = old + (s32) (((s64) (val.f1 - old) * 0x400 + 0x800) >> 12);
-        old                          = arg0->unk_178;
+        old          = arg0->unk_178;
         arg0->unk_c4 = old + (s32) (((s64) (val.f2 - old) * 0x400 + 0x800) >> 12);
         return;
     }

@@ -3,7 +3,9 @@
 #include "ctx.h"
 
 typedef s32 fx32;
-typedef struct { fx32 x, y, z; } VecFx32;
+typedef struct {
+    fx32 x, y, z;
+} VecFx32;
 
 typedef struct {
     u8 unk_00[0x48];
@@ -55,16 +57,16 @@ extern BOOL func_02114564(World *w, VecFx32 *a, fx32 r);
 extern BOOL func_02029874(Dog *dog, s32 a);
 extern void func_0203e5e8(Dog *dog, s16 v);
 
-
-void func_ov003_02186e50(Dog *dog, s32 mode, s32 idx)
-{
+void func_ov003_02186e50(Dog *dog, s32 mode, s32 idx) {
     VecFx32 dir;
     VecFx32 d;
     fx32 len2;
     fx32 r;
     VecFx32 *pos;
     s32 off;
-    struct { VecFx32 *p; } Q;
+    struct {
+        VecFx32 *p;
+    } Q;
 
     func_02027ed0(dog, 5, 10);
     func_ov003_0218a0f0(dog, 1);
@@ -86,33 +88,34 @@ void func_ov003_02186e50(Dog *dog, s32 mode, s32 idx)
     }
     func_ov003_02189b1c(dog);
     dog->fb9 = 1;
-    dir = data_0215a064->cam->dir;
-    off = (s16)idx * 12;
-    Q.p = dog->f2f4;
-    pos = dog->f3c0;
-    Q.p = (VecFx32 *)((u8 *)Q.p + off);
-    pos = (VecFx32 *)((u8 *)pos + off);
+    dir      = data_0215a064->cam->dir;
+    off      = (s16) idx * 12;
+    Q.p      = dog->f2f4;
+    pos      = dog->f3c0;
+    Q.p      = (VecFx32 *) ((u8 *) Q.p + off);
+    pos      = (VecFx32 *) ((u8 *) pos + off);
     func_02114658(data_0214da80, pos, Q.p);
-    func_0206823c((VecFx32 *)((u8 *)dog + 0x3c0 + off), &dog->f2dc, &d);
-    len2 = ((fx32)(((s64)(d.z) * (d.z) + 0x800) >> 12)) + (((fx32)(((s64)(d.x) * (d.x) + 0x800) >> 12)) + ((fx32)(((s64)(d.y) * (d.y) + 0x800) >> 12)));
-    r = ((fx32)(((s64)(func_02028120(dog)) * (0x19a0) + 0x800) >> 12));
-    if (len2 < ((fx32)(((s64) r * (r) + 0x800) >> 12))) {
+    func_0206823c((VecFx32 *) ((u8 *) dog + 0x3c0 + off), &dog->f2dc, &d);
+    len2 = ((fx32) (((s64) (d.z) * (d.z) + 0x800) >> 12)) +
+           (((fx32) (((s64) (d.x) * (d.x) + 0x800) >> 12)) + ((fx32) (((s64) (d.y) * (d.y) + 0x800) >> 12)));
+    r = ((fx32) (((s64) (func_02028120(dog)) * (0x19a0) + 0x800) >> 12));
+    if (len2 < ((fx32) (((s64) r * (r) + 0x800) >> 12))) {
         func_01ff832c(func_02067ca0(r, func_02067c34(len2)), &d, &dog->f2dc, pos);
     }
-    func_01ff832c(((fx32)(((s64)(func_02028120(dog)) * (-10250) + 0x800) >> 12)), &dir, &dog->f2a0, &d);
+    func_01ff832c(((fx32) (((s64) (func_02028120(dog)) * (-10250) + 0x800) >> 12)), &dir, &dog->f2a0, &d);
     func_02114658(data_0214da80, &dog->f3b4, &d);
-    if ((*(vu16 *)0x04000304 & 0x8000) >> 15 == 0) {
+    if ((*(vu16 *) 0x04000304 & 0x8000) >> 15 == 0) {
         fx32 a = func_02028120(dog);
         fx32 b = func_02028120(dog);
-        fx32 s = ((fx32)(((s64) b * (a) + 0x800) >> 12));
-        if (func_02114564(data_0214da80, Q.p, ((fx32)(((s64) s * (0x334) + 0x800) >> 12)))) {
+        fx32 s = ((fx32) (((s64) b * (a) + 0x800) >> 12));
+        if (func_02114564(data_0214da80, Q.p, ((fx32) (((s64) s * (0x334) + 0x800) >> 12)))) {
             goto THEN;
         }
     }
     {
-        u32 v = *data_0214da84 * 0x10dcd + 1;
+        u32 v          = *data_0214da84 * 0x10dcd + 1;
         *data_0214da84 = v;
-        if ((u16)((v << 16) >> 30) == 0) {
+        if ((u16) ((v << 16) >> 30) == 0) {
             func_0203e5e8(dog, mode + 0x13d);
         } else {
             func_0203e5e8(dog, mode + 0xec);
@@ -127,17 +130,17 @@ THEN:
         return;
     }
     switch (mode) {
-    case 1:
-        func_0203e5e8(dog, idx + 0x161);
-        return;
-    case 3:
-        func_0203e5e8(dog, idx + 0x163);
-        return;
-    case 4:
-        func_0203e5e8(dog, idx + 0x165);
-        return;
-    default:
-        func_0203e5e8(dog, mode + 0x13d);
-        return;
+        case 1:
+            func_0203e5e8(dog, idx + 0x161);
+            return;
+        case 3:
+            func_0203e5e8(dog, idx + 0x163);
+            return;
+        case 4:
+            func_0203e5e8(dog, idx + 0x165);
+            return;
+        default:
+            func_0203e5e8(dog, mode + 0x13d);
+            return;
     }
 }

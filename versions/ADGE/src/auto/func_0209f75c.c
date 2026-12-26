@@ -97,9 +97,9 @@ void func_0209f75c(s32 *param_1) {
             if (param_1[2] == -1) {
                 return;
             }
-            *(u16 *) (param_1 + 0x706)         = bVar1;
+            *(u16 *) (param_1 + 0x706)   = bVar1;
             ((Unk3 *) param_1)->unk_1c1a = bVar2;
-            param_1[1]                         = 1;
+            param_1[1]                   = 1;
             func_020eb9fc(2, *(u16 *) (param_1 + 3), 1);
             func_0208ff8c(0x17);
             func_020e23fc(0);

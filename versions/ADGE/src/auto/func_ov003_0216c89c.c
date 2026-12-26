@@ -10,12 +10,15 @@ typedef struct {
 extern void func_02026c14(u8 *p);
 extern u8 func_02025538(u8 *p);
 
-static inline u8 SwapByte(u32 v, u8 *p) { u8 old; *(u8 *) p = (u8) v; return old; }
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
+}
 
-u8 func_ov003_0216c89c(u8 *param_1)
-{
+u8 func_ov003_0216c89c(u8 *param_1) {
     ((Obj *) param_1)->unk_152 = 0x27;
-    SwapByte(9, (u8 *)(param_1 + 147));
+    SwapByte(9, (u8 *) (param_1 + 147));
     func_02026c14(param_1);
     return func_02025538(param_1);
 }

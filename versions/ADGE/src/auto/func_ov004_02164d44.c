@@ -53,7 +53,7 @@ void func_ov004_02164d44(Obj *param_1) {
     param_1->unk_3f0 = param_1->unk_3f0 - param_1->unk_484;
     param_1->unk_3fc = *(s32 *) (0x3fc + (u8 *) param_1) - param_1->unk_484;
     param_1->unk_488 = param_1->unk_488 + 1;
-    bVar1                      = func_02106ef0();
+    bVar1            = func_02106ef0();
     if (bVar1 != 0) {
         func_021058ac(*(u32 *) (0x484 + (u8 *) param_1));
     }

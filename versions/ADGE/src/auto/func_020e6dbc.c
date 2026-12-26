@@ -1,7 +1,35 @@
 /* compiler: 1.2/base */
 /* func_0210d860 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern s32 data_02144f14[];
+extern s32 data_02144fa0[];
+extern s32 data_02144fa8[];
+extern s32 data_02144fb0[];
+extern s32 data_02144fb8[];
+extern s32 data_02144fd4[];
+extern s32 data_02144fec[];
+extern s32 data_02145004[];
+extern s32 data_02145018[];
+extern s32 data_0214501c[];
+extern s32 data_02145038[];
+extern s32 data_02145050[];
+extern s32 data_02145064[];
+extern s32 data_02145068[];
+extern s32 data_02145088[];
+extern s32 data_021450a0[];
+extern s32 data_021450b4[];
+extern s32 data_021450b8[];
+extern s32 data_021450d4[];
+extern s32 data_021450ec[];
+extern s32 data_02145100[];
+extern s32 data_02145104[];
+extern s32 data_02145120[];
+extern s32 data_02145138[];
+extern s32 data_0214514c[];
+extern s32 data_02145150[];
 
 typedef struct {
     u8 unk_00[0x8];
@@ -34,8 +62,6 @@ typedef struct {
     s32 unk_c838;
     s32 unk_c83c;
 } Unk1;
-
-extern u8 *data_02159e70;
 
 extern void func_020ddc28(void);
 extern void func_0205ece8(u8 *d, u32 n, s32 *src, s32 ctx);
@@ -100,10 +126,10 @@ void func_020e6dbc(u8 *param_1, s32 param_2, s32 param_3) {
     u32 lo;
     u32 hi;
 
-    r5                                        = param_2;
-    r6                                        = param_1;
+    r5                                 = param_2;
+    r6                                 = param_1;
     ((Unk1 *) data_02159e70)->unk_1d20 = r5;
-    pq                                        = r6 + 0x1c5c;
+    pq                                 = r6 + 0x1c5c;
     if (param_3 != 0) {
         func_020ddc28();
     }
@@ -121,8 +147,8 @@ void func_020e6dbc(u8 *param_1, s32 param_2, s32 param_3) {
     func_020ec328(2, b1);
     func_020ec134(2, d1);
     func_020ec0d8(2, e1);
-    one                                       = 1;
-    ((Unk2 *) r6)->unk_86c                     = one;
+    one                                = 1;
+    ((Unk2 *) r6)->unk_86c             = one;
     ((Unk1 *) data_02159e70)->unk_c838 = 2;
     ((Unk1 *) data_02159e70)->unk_c83c = one;
     func_020ebb0c(2, 0, 0);
@@ -209,8 +235,8 @@ void func_020e6dbc(u8 *param_1, s32 param_2, s32 param_3) {
     x3 = ((Unk2 *) r6)->unk_878;
     x3 <<= 3;
     ((Unk2 *) r6)->unk_882 = (u16) (x3 + (hi >> 12));
-    t                           = _s32_div_f(n, u880);
-    lo                          = (u32) t;
+    t                      = _s32_div_f(n, u880);
+    lo                     = (u32) t;
     lo <<= 16;
     x4 = ((Unk2 *) r6)->unk_87a;
     x4 <<= 3;

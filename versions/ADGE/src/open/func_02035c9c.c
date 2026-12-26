@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x13e];
     s16 unk_13e;
@@ -26,8 +28,6 @@ typedef struct {
     s32 f1;
     s32 f2;
 } M2C_S12;
-
-extern void *data_021555f8;
 
 typedef struct {
     u8 unk_00[0x140];
@@ -76,7 +76,8 @@ loop_1:
         goto block_18;
     }
     pos    = *(M2C_S12 *) ((s8 *) (u8 *) var_r8 + 0xBC);
-    var_r2 = (s32) func_02009bc0((s32 *) &pos, (s32 *) ((s8 *) (M2C_UNK) arg0 + 0x2A0)) - (s32) func_02038620((M2C_UNK) arg0, (M2C_UNK) var_r8);
+    var_r2 = (s32) func_02009bc0((s32 *) &pos, (s32 *) ((s8 *) (M2C_UNK) arg0 + 0x2A0)) -
+             (s32) func_02038620((M2C_UNK) arg0, (M2C_UNK) var_r8);
     if (var_r2 >= arg1->unk_00) {
         goto block_18;
     }
@@ -95,7 +96,7 @@ check:
         goto copy;
     }
 store:
-    arg1->unk_00     = var_r2;
+    arg1->unk_00  = var_r2;
     arg0->unk_13e = (s16) (var_r4 + 3);
 copy:
     if (arg3 != 0) {

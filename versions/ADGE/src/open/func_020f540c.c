@@ -55,7 +55,7 @@ void func_020f540c(Obj *arg0) {
     arg0->unk_e0 = c.x;
     arg0->unk_e4 = c.y;
     arg0->unk_e8 = c.z;
-    p[7]                   = zero;
-    p[8]                   = zero;
-    p[9]                   = zero;
+    p[7]         = zero;
+    p[8]         = zero;
+    p[9]         = zero;
 }

@@ -2,12 +2,13 @@
 /* func_0200659c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x2];
     u16 unk_02;
 } Obj;
 
-extern u8 data_0214d624[];
 extern void func_02006fd8(u8 *p, s32 v);
 
 typedef struct {
@@ -35,16 +36,16 @@ void func_0200658c(void) {
         u16 s;
         u16 t;
 
-        o0                           = *(u16 *) data_0214d624;
-        t                            = ((Obj *) data_0214d624)->unk_02;
-        a                            = f.a;
+        o0                              = *(u16 *) data_0214d624;
+        t                               = ((Obj *) data_0214d624)->unk_02;
+        a                               = f.a;
         ((Obj *) data_0214d624)->unk_02 = 0;
-        b                            = f.b;
-        f.s10                        = t;
-        data_0214d624[0]             = (u8) a;
-        s                            = f.s10;
-        data_0214d624[1]             = (u8) b;
-        f.s8                         = o0;
+        b                               = f.b;
+        f.s10                           = t;
+        data_0214d624[0]                = (u8) a;
+        s                               = f.s10;
+        data_0214d624[1]                = (u8) b;
+        f.s8                            = o0;
         if (s & 1) {
             ((Obj *) data_0214d624)->unk_02 = ((Obj *) data_0214d624)->unk_02 | 4;
         }
@@ -59,15 +60,15 @@ void func_0200658c(void) {
         u16 a;
         u16 b;
 
-        o0                           = *(u16 *) data_0214d624;
-        t                            = ((Obj *) data_0214d624)->unk_02;
-        a                            = f.a;
+        o0                              = *(u16 *) data_0214d624;
+        t                               = ((Obj *) data_0214d624)->unk_02;
+        a                               = f.a;
         ((Obj *) data_0214d624)->unk_02 = 0x8000;
-        b                            = f.b;
-        data_0214d624[0]             = (u8) a;
-        data_0214d624[1]             = (u8) b;
-        f.s14                        = t;
-        f.s12                        = o0;
+        b                               = f.b;
+        data_0214d624[0]                = (u8) a;
+        data_0214d624[1]                = (u8) b;
+        f.s14                           = t;
+        f.s12                           = o0;
         if (c == 1) {
             ((Obj *) data_0214d624)->unk_02 = ((Obj *) data_0214d624)->unk_02 | 1;
         }

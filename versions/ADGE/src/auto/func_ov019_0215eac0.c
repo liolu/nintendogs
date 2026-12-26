@@ -16,21 +16,19 @@ typedef struct {
     u16 state;
 } Rec;
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_ov019_0215eac0(u8 *param_1)
-{
+void func_ov019_0215eac0(u8 *param_1) {
     u8 *iVar1;
-    iVar1 = (u8 *)func_ov019_0215ad78((u32)param_1);
+    iVar1 = (u8 *) func_ov019_0215ad78((u32) param_1);
     if (iVar1 != NULL) {
-        ((Rec *)iVar1)->state = ((Rec *)iVar1)->state | 1;
-        SwapByte(((Rec *)iVar1)->flag | 1, &((Rec *)iVar1)->flag);
+        ((Rec *) iVar1)->state = ((Rec *) iVar1)->state | 1;
+        SwapByte(((Rec *) iVar1)->flag | 1, &((Rec *) iVar1)->flag);
     }
-    *((Obj *) param_1)->unk_ac = 0;
-    *(u32 *)((u8 *) ((Obj *) param_1)->unk_ac + 4) = 0;
+    *((Obj *) param_1)->unk_ac                      = 0;
+    *(u32 *) ((u8 *) ((Obj *) param_1)->unk_ac + 4) = 0;
 }

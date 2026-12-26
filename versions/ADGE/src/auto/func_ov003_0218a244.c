@@ -50,7 +50,7 @@ void func_ov003_0218a244(Unk2 *arg0, s32 arg1) {
     a = a > 0 ? a : -a;
     b = b > 0 ? b : -b;
     if (b + a > 10) {
-        q                 = (Unk1 *) ((u8 *) arg0 + 256);
+        q         = (Unk1 *) ((u8 *) arg0 + 256);
         q->unk_24 = q->unk_24 + 1;
         if (q->unk_24 >= 600) {
             q->unk_24 = 0;
@@ -67,7 +67,7 @@ void func_ov003_0218a244(Unk2 *arg0, s32 arg1) {
             arg0->unk_128 = 0;
             func_02027b28((u8 *) arg0, -20);
         }
-        q                 = (Unk1 *) ((u8 *) arg0 + 256);
+        q         = (Unk1 *) ((u8 *) arg0 + 256);
         q->unk_26 = q->unk_26 + 1;
         if (q->unk_26 >= 600) {
             q->unk_26 = 0;

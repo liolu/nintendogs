@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x10];
     s32 unk_10;
@@ -21,7 +23,6 @@ typedef struct {
     s32 remainder;
 } DivMod;
 
-extern u16 data_02144f68[];
 void func_020dab90(s32 a0, s32 a1, s32 a2);
 void func_020dae20(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 DivMod _s32_div_f(s32 a0, s32 a1);
@@ -56,7 +57,7 @@ void func_020e65dc(Obj *arg0) {
     if (cnt >= lim) {
         cnt = lim;
     }
-    h                              = arg0->unk_880;
+    h             = arg0->unk_880;
     arg0->unk_882 = (arg0->unk_878 << 3) + ((u32) (cnt % h) << 16 >> 12);
     arg0->unk_884 = (arg0->unk_87a << 3) + ((u32) (cnt / h) << 16 >> 12) + 3;
     func_020ebc18(2, 0xE, 0, 0);

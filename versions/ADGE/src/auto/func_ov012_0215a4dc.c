@@ -30,8 +30,8 @@ u8 *func_ov012_0215a4dc(u8 *param_1) {
     func_020c74f0(param_1, 0);
     func_020ca2ec();
     func_020c9154(aStack);
-    puVar1                  = func_020c90bc(param_1, aStack);
-    iVar2                   = (Obj *) func_020ca604(puVar1);
+    puVar1        = func_020c90bc(param_1, aStack);
+    iVar2         = (Obj *) func_020ca604(puVar1);
     iVar2->unk_3c = 0;
     iVar2->unk_40 = 0x400;
     iVar2->unk_44 = 0;

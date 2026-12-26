@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_0208e7b4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -27,13 +28,11 @@ typedef struct {
 extern void *func_020038a8(u8 *p, u32 n);
 extern void func_0206cbf8(u32 a, void *p, u32 n);
 
-static inline void SwapZero(u16 z, u8 *p)
-{
+static inline void SwapZero(u16 z, u8 *p) {
     *(u8 *) p = (u8) z;
 }
 
-Ent *func_020c9720(u8 *param_1, s32 param_2, u8 *param_3)
-{
+Ent *func_020c9720(u8 *param_1, s32 param_2, u8 *param_3) {
     Ent *puVar3;
     s32 iVar5;
     void *puVar4;
@@ -43,35 +42,35 @@ Ent *func_020c9720(u8 *param_1, s32 param_2, u8 *param_3)
     u32 z2;
     vu32 a0;
 
-    puVar3 = (Ent *)func_020038a8(param_1, param_2 * 36);
-    iVar5 = 0;
+    puVar3 = (Ent *) func_020038a8(param_1, param_2 * 36);
+    iVar5  = 0;
     if (param_2 > 0) {
         puVar6 = puVar3;
-        z2 = 0;
-        zero = 0;
+        z2     = 0;
+        zero   = 0;
         do {
             puVar4 = 0;
             if (((Obj *) param_3)->unk_04 != 0) {
-                uVar7 = (*(((Obj *) param_3)->unk_04 + 0x17) * 2 + 0x1c) & 0xfffffffc;
+                uVar7  = (*(((Obj *) param_3)->unk_04 + 0x17) * 2 + 0x1c) & 0xfffffffc;
                 puVar4 = func_020038a8(param_1, uVar7);
-                a0 = z2;
+                a0     = z2;
                 func_0206cbf8(a0, puVar4, uVar7);
             }
-            puVar6->w0 = zero;
-            puVar6->h4 = data_02142be8;
-            puVar6->h6 = data_02142be8;
-            iVar5 = (s16)(iVar5 + 1);
-            puVar6->w8 = 0x1000;
-            puVar6->wc = (u32)param_3;
-            puVar6->w10 = (u32)puVar4;
-            SwapZero(zero, (u8 *)&puVar6->b14);
-            SwapZero(zero, (u8 *)&puVar6->b15);
+            puVar6->w0  = zero;
+            puVar6->h4  = data_02142be8;
+            puVar6->h6  = data_02142be8;
+            iVar5       = (s16) (iVar5 + 1);
+            puVar6->w8  = 0x1000;
+            puVar6->wc  = (u32) param_3;
+            puVar6->w10 = (u32) puVar4;
+            SwapZero(zero, (u8 *) &puVar6->b14);
+            SwapZero(zero, (u8 *) &puVar6->b15);
             puVar6->h16 = zero;
             puVar6->h18 = zero;
             puVar6->h1a = zero;
             puVar6->w1c = 0x1000;
             puVar6->w20 = zero;
-            puVar6 = puVar6 + 1;
+            puVar6      = puVar6 + 1;
         } while (iVar5 < param_2);
     }
     return puVar3;

@@ -44,34 +44,25 @@ void func_02008510(s32 arg0, s32 arg1, s32 arg2) {
     switch (arg1) {
         case 0:
             if ((u8 *) obj != 0) {
-                obj->unk_20 =
-                    base->unk_2dc + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 4);
-                obj->unk_24 =
-                    base->unk_2e0 + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 8);
-                obj->unk_28 = base->unk_2e4 +
-                                              M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 0xC);
+                obj->unk_20 = base->unk_2dc + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 4);
+                obj->unk_24 = base->unk_2e0 + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 8);
+                obj->unk_28 = base->unk_2e4 + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 0xC);
                 obj->unk_54 = (s16) func_02028120((s32) (u8 *) base);
             }
             break;
         case 1:
             if ((u8 *) obj != 0) {
-                obj->unk_20 =
-                    base->unk_2c4 + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 4);
-                obj->unk_24 =
-                    base->unk_2c8 + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 8);
-                obj->unk_28 = base->unk_2cc +
-                                              M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 0xC);
+                obj->unk_20 = base->unk_2c4 + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 4);
+                obj->unk_24 = base->unk_2c8 + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 8);
+                obj->unk_28 = base->unk_2cc + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 0xC);
                 obj->unk_54 = (s16) func_02028120((s32) (u8 *) base);
             }
             break;
         case 2:
             if ((u8 *) obj != 0) {
-                obj->unk_20 =
-                    base->unk_348 + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 4);
-                obj->unk_24 =
-                    base->unk_34c + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 8);
-                obj->unk_28 = base->unk_350 +
-                                              M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 0xC);
+                obj->unk_20 = base->unk_348 + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 4);
+                obj->unk_24 = base->unk_34c + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 8);
+                obj->unk_28 = base->unk_350 + M2C_FIELD(M2C_FIELD(obj->unk_18, void **, 0), s32 *, 0xC);
                 obj->unk_54 = (s16) func_02028120((s32) (u8 *) base);
             }
             break;

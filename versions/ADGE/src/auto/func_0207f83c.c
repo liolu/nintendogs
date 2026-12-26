@@ -1,7 +1,10 @@
 /* compiler: 1.2/base */
 /* func_0207f720 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_00001400[];
+extern u8 data_00000c00[];
+extern u32 data_02153e70;
 
 typedef struct OSThread OSThread;
 struct OSThread {

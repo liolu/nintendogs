@@ -12,17 +12,15 @@ typedef struct {
     unsigned short s152;
 } Obj;
 
-static inline void SwapByte(unsigned int v, unsigned char *p)
-{
+static inline void SwapByte(unsigned int v, unsigned char *p) {
     *(u8 *) p = (u8) v;
 }
 
-void func_ov003_0216688c(int param_1)
-{
-    Obj *o = (Obj *)param_1;
+void func_ov003_0216688c(int param_1) {
+    Obj *o  = (Obj *) param_1;
     o->s152 = 81;
     SwapByte(1, &o->b97);
-    func_020264e4((void *)param_1);
-    func_02025594((void *)param_1);
-    func_0202d804((void *)param_1, 4);
+    func_020264e4((void *) param_1);
+    func_02025594((void *) param_1);
+    func_0202d804((void *) param_1, 4);
 }

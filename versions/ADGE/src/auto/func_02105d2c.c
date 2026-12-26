@@ -71,13 +71,13 @@ void func_02105d2c(void) {
     if (iVar3->unk_2c == 0) {
         return;
     }
-    x                       = iVar3->unk_0c;
+    x             = iVar3->unk_0c;
     iVar3->unk_1c = iVar3->unk_1c - (s32) (((s64) x * 0x19a + 0x800) >> 12);
-    iVar3                   = (Obj *) ((s32) data_0215a03c);
-    iVar5                   = (Unk1 *) (iVar3->unk_2c);
+    iVar3         = (Obj *) ((s32) data_0215a03c);
+    iVar5         = (Unk1 *) (iVar3->unk_2c);
     iVar5->unk_20 = iVar3->unk_1c + *(s32 *) (*(s32 *) (iVar5->unk_18) + 4);
-    iVar3                   = (Obj *) ((s32) data_0215a03c);
-    iVar5                   = (Unk1 *) (iVar3->unk_3c);
+    iVar3         = (Obj *) ((s32) data_0215a03c);
+    iVar5         = (Unk1 *) (iVar3->unk_3c);
     if ((s32) iVar5 != 0) {
         iVar5->unk_20 = iVar3->unk_1c + *(s32 *) (*(s32 *) (iVar5->unk_18) + 4);
     }
@@ -85,7 +85,7 @@ void func_02105d2c(void) {
     if (iVar3->unk_1c < -0x1e000 && iVar3->unk_42 == 0) {
         func_02081174(unaff_r4, (void *) iVar3->unk_2c);
         ((Unk2 *) data_0215a03c)->unk_2c = 0;
-        q                               = ((Unk2 *) data_0215a03c)->unk_30;
+        q                                = ((Unk2 *) data_0215a03c)->unk_30;
         if (q != 0) {
             func_02081174(unaff_r4, q);
             ((Unk2 *) data_0215a03c)->unk_30 = 0;
@@ -128,7 +128,7 @@ void func_02105d2c(void) {
             ((Unk2 *) data_0215a03c)->unk_30 = func_0208129c(unaff_r4, 49, data_0215a03c + 0x1c);
             ((Unk2 *) data_0215a03c)->unk_34 = func_0208129c(unaff_r4, 53, data_0215a03c + 0x1c);
             ((Unk2 *) data_0215a03c)->unk_38 = func_0208129c(unaff_r4, 54, data_0215a03c + 0x1c);
-            q                               = ((Unk2 *) data_0215a03c)->unk_3c;
+            q                                = ((Unk2 *) data_0215a03c)->unk_3c;
             if (q != 0) {
                 func_02081174(unaff_r4, q);
                 ((Unk2 *) data_0215a03c)->unk_3c = 0;

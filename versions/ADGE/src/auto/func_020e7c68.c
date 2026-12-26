@@ -1,7 +1,18 @@
 /* compiler: 1.2/base */
 /* func_0210e70c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u8 data_021451a0[];
+extern u8 data_021451b4[];
+extern u8 data_021451c8[];
+extern u8 data_021451dc[];
+extern u8 data_021451f8[];
+extern u8 data_02145210[];
+extern u8 data_02145224[];
+extern u8 data_02145238[];
+extern u8 data_0214523c[];
 
 typedef struct {
     s32 f0;
@@ -16,7 +27,6 @@ typedef struct {
     s32 fc83c;
 } Mgr;
 
-extern Mgr *data_02159e70;
 extern void func_020e7f9c(s32 a);
 extern s32 func_020e7ec4(s32 a, u8 *b);
 extern void func_020ec2f4(s32 a, s32 b);
@@ -58,8 +68,8 @@ void func_020e7c68(Work *w) {
     func_020ec2c0(2, c);
     func_020ec134(2, d);
     func_020ec0d8(2, e);
-    data_02159e70->fc838 = 5;
-    data_02159e70->fc83c = 1;
+    ((Mgr *) data_02159e70)->fc838 = 5;
+    ((Mgr *) data_02159e70)->fc83c = 1;
     func_020d6240(10, data_02145210, data_02145224, data_02145238, data_0214523c);
     for (j = 0; j < 7; j++) {
         func_020eb9fc(2, j + 14, 0);

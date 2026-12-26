@@ -2,6 +2,8 @@
 /* func_02083e2c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef s32 fx32;
 typedef s16 fx16;
 typedef s64 fx64;
@@ -79,8 +81,6 @@ typedef struct {
 
     SPLResource *resource;
 } SPLEmitter;
-
-extern u32 data_021541a4;
 
 extern SPLParticle *func_02085b04(SPLParticleList *list);
 extern void func_02085b48(SPLParticleList *list, SPLParticle *ptcl);

@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xa];
     s16 unk_0a;
@@ -25,7 +27,6 @@ typedef struct {
     u8 unk_4a[0xe];
     s16 unk_58;
 } Obj;
-extern M2C_UNK data_02130da8;
 s32 func_020cc580(void *arg0);
 void func_020cc288(void *arg0);
 void func_020cc168(void *arg0);
@@ -34,7 +35,7 @@ s32 func_020cbf5c(Obj *arg0) {
     s32 var_r4;
     s32 i;
 
-    var_r4                    = 0;
+    var_r4       = 0;
     arg0->unk_02 = 0;
     if ((s32) arg0->unk_0e > 0) {
         arg0->unk_0e = arg0->unk_0e - 1;
@@ -64,7 +65,7 @@ s32 func_020cbf5c(Obj *arg0) {
                 arg0->unk_08 = arg0->unk_08 & ~1;
                 arg0->unk_08 = arg0->unk_08 & ~2;
                 arg0->unk_02 = 2;
-                i                         = 0;
+                i            = 0;
                 if (arg0->unk_58 > 0) {
                     do {
                         ((s16 *) ((s8 *) (u8 *) arg0 + 0x5A))[i] = 0;
@@ -72,7 +73,7 @@ s32 func_020cbf5c(Obj *arg0) {
                     } while (i < arg0->unk_58);
                 }
                 arg0->unk_58 = 0;
-                arg0->unk_04    = (s16) ((Unk1 *) &data_02130da8)->unk_0a;
+                arg0->unk_04 = (s16) ((Unk1 *) &data_02130da8)->unk_0a;
             }
             break;
         case 4:
@@ -89,20 +90,20 @@ s32 func_020cbf5c(Obj *arg0) {
         case 6:
             arg0->unk_0a = arg0->unk_0a - 1;
             if ((s32) arg0->unk_0a <= 0) {
-                arg0->unk_00    = 1;
+                arg0->unk_00 = 1;
                 arg0->unk_1a = 0;
             }
             break;
         case 7:
             arg0->unk_0a = arg0->unk_0a - 1;
             if ((s32) arg0->unk_0a <= 0) {
-                arg0->unk_00    = 1;
-                arg0->unk_08    = 0;
+                arg0->unk_00 = 1;
+                arg0->unk_08 = 0;
                 arg0->unk_1a = 1;
-                arg0->unk_0c  = 0x1E;
-                arg0->unk_04    = (s16) ((Unk1 *) &data_02130da8)->unk_0a;
-                arg0->unk_02    = 2;
-                i                            = 0;
+                arg0->unk_0c = 0x1E;
+                arg0->unk_04 = (s16) ((Unk1 *) &data_02130da8)->unk_0a;
+                arg0->unk_02 = 2;
+                i            = 0;
                 if (arg0->unk_58 > 0) {
                     do {
                         ((s16 *) ((s8 *) (u8 *) arg0 + 0x5A))[i] = 0;

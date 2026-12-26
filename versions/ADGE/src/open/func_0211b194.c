@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -26,7 +27,6 @@ extern s32 func_02006bd0(s32 arg0);
 extern s32 func_02006b9c(s32 arg0);
 extern s32 func_02006b68(s32 arg0);
 extern s32 func_02073918(s32 arg0, s32 arg1);
-extern void *data_0215a06c;
 s32 func_0211b194(s32 arg0, s32 arg1, s32 arg2) {
     char name[0x40];
     Obj *p;
@@ -34,7 +34,7 @@ s32 func_0211b194(s32 arg0, s32 arg1, s32 arg2) {
     const char *ext;
     s32 idx;
 
-    p                   = (Obj *) func_020038a8(arg0, 0x3C);
+    p         = (Obj *) func_020038a8(arg0, 0x3C);
     p->unk_00 = 0;
     p->unk_02 = arg1;
     p->unk_04 = 0;
@@ -97,16 +97,16 @@ s32 func_0211b194(s32 arg0, s32 arg1, s32 arg2) {
     func_0205ece8(name, 0x40, data_0214ca94, prefix, idx, ext);
     p->unk_10 = func_02006b68(func_020c7790(name));
 
-    p->unk_14 = func_02073918(p->unk_08, 0);
-    p->unk_18 = 0x80000;
-    p->unk_1c = 0x52000;
-    p->unk_20 = -0x100000;
-    p->unk_24 = 0;
-    p->unk_28 = func_02073918(p->unk_08, 1);
-    p->unk_2c = 0x80000;
-    p->unk_30 = 0x82000;
-    p->unk_34 = 0x100000;
-    p->unk_38 = 0;
-    data_0215a06c       = (u8 *) p;
+    p->unk_14     = func_02073918(p->unk_08, 0);
+    p->unk_18     = 0x80000;
+    p->unk_1c     = 0x52000;
+    p->unk_20     = -0x100000;
+    p->unk_24     = 0;
+    p->unk_28     = func_02073918(p->unk_08, 1);
+    p->unk_2c     = 0x80000;
+    p->unk_30     = 0x82000;
+    p->unk_34     = 0x100000;
+    p->unk_38     = 0;
+    data_0215a06c = (u8 *) p;
     return (s32) (u8 *) p;
 }

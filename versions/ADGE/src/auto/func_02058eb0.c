@@ -9,8 +9,8 @@ extern void func_0202bdcc(u8 *p);
 static inline void SwapAt(u8 *base) {
     u8 *q;
     u32 v;
-    q           = base + 151;
-    v           = 1;
+    q         = base + 151;
+    v         = 1;
     *(u8 *) q = (u8) v;
 }
 void func_02058eb0(u8 *param_1) {

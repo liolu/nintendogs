@@ -18,7 +18,10 @@ typedef struct {
     s32 unk_948;
 } Obj;
 
-typedef struct { u8 pad[0xb6]; u8 f; } SB;
+typedef struct {
+    u8 pad[0xb6];
+    u8 f;
+} SB;
 
 extern u8 *data_0214da84;
 extern u8 *data_0215a04c;
@@ -33,8 +36,7 @@ extern s32 func_02034430(int a, int b, int c);
 extern s32 func_02038588(int a, int b);
 extern s32 func_020383b0(int a);
 
-u32 func_ov003_02196034(Obj *param_1, int param_2)
-{
+u32 func_ov003_02196034(Obj *param_1, int param_2) {
     Unk1 *iVar2;
     s32 iVar3;
     u32 uVar4;
@@ -43,28 +45,36 @@ u32 func_ov003_02196034(Obj *param_1, int param_2)
     s32 bVar1;
 
     if (param_1->unk_fa == 0x25) {
-        if ((((SB *)(int) param_1)->f & 8) != 0) {
-            ((SB *)(int) param_1)->f = ((SB *)(int) param_1)->f & ~8;
-            g = 1;
+        if ((((SB *) (int) param_1)->f & 8) != 0) {
+            ((SB *) (int) param_1)->f = ((SB *) (int) param_1)->f & ~8;
+            g                         = 1;
         } else {
             g = 0;
         }
         if (g != 0) {
             func_02027e54((int) param_1, 3, 0x19);
         }
-        param_1->unk_93 = 0;
+        param_1->unk_93  = 0;
         param_1->unk_948 = 5;
     }
-    param_1->unk_488 = *(s32 *)((u8 *)(int) param_1 + 0x488) + 1;
-    iVar2 = (Unk1 *) (func_ov003_02196338((int) param_1));
+    param_1->unk_488 = *(s32 *) ((u8 *) (int) param_1 + 0x488) + 1;
+    iVar2            = (Unk1 *) (func_ov003_02196338((int) param_1));
     if ((s32) iVar2 != 0) {
         return 1;
     }
-    if (param_2 == 0) goto Lret0;
+    if (param_2 == 0) {
+        goto Lret0;
+    }
     iVar2 = (Unk1 *) (func_020350fc((int) param_1));
-    if ((s32) iVar2 == 0) goto Lzero;
-    if (iVar2->unk_96 == 3) goto C3;
-    if (iVar2->unk_96 != 0xe) goto MAIN;
+    if ((s32) iVar2 == 0) {
+        goto Lzero;
+    }
+    if (iVar2->unk_96 == 3) {
+        goto C3;
+    }
+    if (iVar2->unk_96 != 0xe) {
+        goto MAIN;
+    }
     goto C14;
 C3:
     func_0203e5e8((int) param_1, 0x43c);
@@ -76,9 +86,9 @@ C14:
     return 1;
 MAIN:
     iVar3 = func_02027eb8((int) param_1, 4);
-    if (*(u16 *)data_0215a04c == 10) {
+    if (*(u16 *) data_0215a04c == 10) {
         bVar1 = 1;
-    } else if (*(u16 *)data_0215a04c == 1) {
+    } else if (*(u16 *) data_0215a04c == 1) {
         bVar1 = 1;
     } else {
         bVar1 = 0;
@@ -91,15 +101,17 @@ MAIN:
         uVar4 = 0;
         goto M1A0;
     }
-    if (iVar3 >= 4000) goto L19C;
+    if (iVar3 >= 4000) {
+        goto L19C;
+    }
     t1000 = iVar3 - 1000;
     {
-        u32 *sp = (u32 *)data_0214da84;
-        u32 nv = *sp * 0x10dcd + 1;
-        uVar4 = (((u32)(u16)nv * 0xbb8) >> 16) * 65536u;
-        *sp = nv;
+        u32 *sp = (u32 *) data_0214da84;
+        u32 nv  = *sp * 0x10dcd + 1;
+        uVar4   = (((u32) (u16) nv * 0xbb8) >> 16) * 65536u;
+        *sp     = nv;
     }
-    if (t1000 < (s32)(uVar4 >> 16)) {
+    if (t1000 < (s32) (uVar4 >> 16)) {
         uVar4 = 1;
     } else {
         uVar4 = 0;
@@ -110,11 +122,11 @@ L19C:
 M1A0:
     if (uVar4 != 0) {
         param_1->unk_488 = 0;
-        iVar2 = (Unk1 *) (func_02034430((int) param_1, (s32) iVar2, 1));
+        iVar2            = (Unk1 *) (func_02034430((int) param_1, (s32) iVar2, 1));
         if ((s32) iVar2 != 0) {
-            if ((((SB *)(int) param_1)->f & 0x10) != 0) {
-                ((SB *)(int) param_1)->f = ((SB *)(int) param_1)->f & ~0x10;
-                g = 1;
+            if ((((SB *) (int) param_1)->f & 0x10) != 0) {
+                ((SB *) (int) param_1)->f = ((SB *) (int) param_1)->f & ~0x10;
+                g                         = 1;
             } else {
                 g = 0;
             }
@@ -124,10 +136,10 @@ M1A0:
         }
         iVar2 = (Unk1 *) (func_02027eb8((int) param_1, 4));
         iVar2 = (Unk1 *) (func_02038588((int) param_1, (s32) iVar2));
-        func_0203e5e8((int) param_1, (s16)((s32) iVar2 + 0x3ba));
+        func_0203e5e8((int) param_1, (s16) ((s32) iVar2 + 0x3ba));
     } else {
         iVar2 = (Unk1 *) (func_020383b0((int) param_1));
-        func_0203e5e8((int) param_1, (s16)((s32) iVar2 + 0x3d1));
+        func_0203e5e8((int) param_1, (s16) ((s32) iVar2 + 0x3d1));
     }
     param_1->unk_fa = 0;
     return 1;

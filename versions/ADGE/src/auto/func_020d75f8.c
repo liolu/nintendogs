@@ -56,7 +56,7 @@ void func_020d75f8(void) {
         *(u32 *) (*piVar1 + 0xac) = 0;
         puVar3                    = *piVar1;
         bVar5                     = 1;
-        ((Unk1 *) puVar3)->unk_bc  = ((Unk1 *) puVar3)->unk_b8;
+        ((Unk1 *) puVar3)->unk_bc = ((Unk1 *) puVar3)->unk_b8;
         obj                       = *piVar1;
         ((Obj *) obj)->unk_b8     = 1;
         func_020e809c(obj, piVar1, puVar3);

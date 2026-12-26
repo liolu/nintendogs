@@ -34,7 +34,7 @@ void func_ov008_0215a69c(Unk1 *arg0) {
     }
     r = (u16) (((Obj *) data_0214d5fc)->unk_02 & 0x10);
     if (r != 0) {
-        r                             = arg0->unk_82 + 0x200;
+        r            = arg0->unk_82 + 0x200;
         arg0->unk_82 = r;
     }
     func_020c9ad4(arg0, r);

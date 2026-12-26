@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 void func_020b313c(u32 *arg0) {
     u32 a;

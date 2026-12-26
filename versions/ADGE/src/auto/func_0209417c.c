@@ -11,10 +11,10 @@ typedef struct {
 } Obj;
 
 void func_0209417c(Obj *arg0) {
-    arg0->unk_00    = 0;
-    arg0->unk_04    = 0;
-    arg0->unk_08    = 0;
-    arg0->unk_0c  = 0;
+    arg0->unk_00 = 0;
+    arg0->unk_04 = 0;
+    arg0->unk_08 = 0;
+    arg0->unk_0c = 0;
     arg0->unk_10 = 0;
     arg0->unk_14 = 0;
 }

@@ -30,12 +30,12 @@ void func_02034fc0(Obj *param_1) {
     s16 sVar2;
     s32 f;
 
-    loc                        = *(T12 *) (*(u8 **) (*(u8 **) &data_0215a064 + 0x1c) + 72);
-    sVar2                      = func_02068480(loc.w[0], loc.w[2]);
-    k                          = sVar2 >> 4;
+    loc              = *(T12 *) (*(u8 **) (*(u8 **) &data_0215a064 + 0x1c) + 72);
+    sVar2            = func_02068480(loc.w[0], loc.w[2]);
+    k                = sVar2 >> 4;
     param_1->unk_2a0 = param_1->unk_2a0 + ((s16 *) data_02124e68)[k * 2] * 12;
     param_1->unk_2a8 = param_1->unk_2a8 + ((s16 *) data_02124e68)[k * 2 + 1] * 12;
-    iVar3                      = param_1->unk_ea;
+    iVar3            = param_1->unk_ea;
     if (iVar3 >= 0x35e && iVar3 <= 0x37b) {
         func_ov003_0218c730((u8 *) param_1);
         return;

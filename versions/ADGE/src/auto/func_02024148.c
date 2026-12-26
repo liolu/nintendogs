@@ -4,8 +4,9 @@
 
 typedef s32 fx32;
 typedef s64 fx64;
-typedef struct { fx32 x, y, z; } VecFx32;
-
+typedef struct {
+    fx32 x, y, z;
+} VecFx32;
 
 typedef struct {
     u8 unk_00[8];
@@ -104,23 +105,20 @@ extern Path *func_ov006_02161328(s32 a);
 extern void func_02068270(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 extern void func_0206823c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 
-static inline Dog *GetDog(s16 i)
-{
+static inline Dog *GetDog(s16 i) {
     if (i < 0 || i >= 3) {
         return NULL;
     }
     return data_0214da84->dogs[i];
 }
 
-static inline void VEC_Set(VecFx32 *a, fx32 x, fx32 y, fx32 z)
-{
+static inline void VEC_Set(VecFx32 *a, fx32 x, fx32 y, fx32 z) {
     a->x = x;
     a->y = y;
     a->z = z;
 }
 
-void func_02024148(void)
-{
+void func_02024148(void) {
     fx32 y;
     s16 i;
     s16 b;
@@ -132,7 +130,7 @@ void func_02024148(void)
             d->push.x = 0;
             d->push.y = 0;
             d->push.z = 0;
-            d->hit = 0;
+            d->hit    = 0;
         }
     }
     for (i = 0; i < 2; i++) {
@@ -150,7 +148,7 @@ void func_02024148(void)
             if (d2 == NULL) {
                 continue;
             }
-            r = d1->radius + d2->radius;
+            r  = d1->radius + d2->radius;
             dx = d2->center.x - d1->center.x;
             if ((dx > 0 ? dx : -dx) >= r) {
                 continue;
@@ -170,16 +168,18 @@ void func_02024148(void)
                 fx32 w2;
                 fx32 px;
                 fx32 pz;
-                dist2 = ((fx32)((((fx64)dz) * (dz) + 0x800) >> 12)) + (((fx32)((((fx64)dx) * (dx) + 0x800) >> 12)) + ((fx32)(((fx64)(fx32)(dy) * (fx32)(dy) + 0x800) >> 12)));
-                if (dist2 == 0 || dist2 >= ((fx32)(((fx64)(fx32)(r) * (fx32)(r) + 0x800) >> 12))) {
+                dist2 = ((fx32) ((((fx64) dz) * (dz) + 0x800) >> 12)) +
+                        (((fx32) ((((fx64) dx) * (dx) + 0x800) >> 12)) +
+                         ((fx32) (((fx64) (fx32) (dy) * (fx32) (dy) + 0x800) >> 12)));
+                if (dist2 == 0 || dist2 >= ((fx32) (((fx64) (fx32) (r) * (fx32) (r) + 0x800) >> 12))) {
                     continue;
                 }
                 len = func_02067c34(dist2);
-                s = func_01ff8958(r - len, len);
+                s   = func_01ff8958(r - len, len);
                 if (d1->group == d2->group) {
                     fx32 inv = func_01ff8930(d1->param->mass + d2->param->mass);
-                    w1 = ((fx32)(((fx64)(fx32)(inv) * (fx32)(-d2->param->mass) + 0x800) >> 12));
-                    w2 = ((fx32)(((fx64)(fx32)(inv) * (fx32)(d1->param->mass) + 0x800) >> 12));
+                    w1       = ((fx32) (((fx64) (fx32) (inv) * (fx32) (-d2->param->mass) + 0x800) >> 12));
+                    w2       = ((fx32) (((fx64) (fx32) (inv) * (fx32) (d1->param->mass) + 0x800) >> 12));
                 } else if (d1->group < d2->group) {
                     w1 = -0x1000;
                     w2 = 0;
@@ -190,12 +190,12 @@ void func_02024148(void)
                     w1 = 0;
                     w2 = 0;
                 }
-                px = ((fx32)((((fx64)dx) * (s) + 0x800) >> 12));
-                d1->push.x += ((fx32)(((fx64)(fx32)(px) * (fx32)(w1) + 0x800) >> 12));
-                pz = ((fx32)((((fx64)dz) * (s) + 0x800) >> 12));
-                d1->push.z += ((fx32)(((fx64)(fx32)(pz) * (fx32)(w1) + 0x800) >> 12));
-                d2->push.x += ((fx32)(((fx64)(fx32)(px) * (fx32)(w2) + 0x800) >> 12));
-                d2->push.z += ((fx32)(((fx64)(fx32)(pz) * (fx32)(w2) + 0x800) >> 12));
+                px = ((fx32) ((((fx64) dx) * (s) + 0x800) >> 12));
+                d1->push.x += ((fx32) (((fx64) (fx32) (px) * (fx32) (w1) + 0x800) >> 12));
+                pz = ((fx32) ((((fx64) dz) * (s) + 0x800) >> 12));
+                d1->push.z += ((fx32) (((fx64) (fx32) (pz) * (fx32) (w1) + 0x800) >> 12));
+                d2->push.x += ((fx32) (((fx64) (fx32) (px) * (fx32) (w2) + 0x800) >> 12));
+                d2->push.z += ((fx32) (((fx64) (fx32) (pz) * (fx32) (w2) + 0x800) >> 12));
                 d1->hit |= 1 << b;
                 d2->hit |= 1 << i;
             }
@@ -236,7 +236,7 @@ void func_02024148(void)
             for (k = 0; k < data_0214da7c->counts->n7; k++) {
                 Ball *bl = func_0200c488(7, k);
                 if (bl != NULL) {
-                    fx32 r = d->radius + bl->radius;
+                    fx32 r  = d->radius + bl->radius;
                     fx32 dx = p.x - bl->pos.x;
                     fx32 dy;
                     fx32 dz;
@@ -252,18 +252,20 @@ void func_02024148(void)
                         continue;
                     }
                     {
-                        fx64 X = dx;
-                        fx64 Z = dz;
-                        fx32 dist2 = ((fx32)(((fx64)(fx32)(dz) * (fx32)(dz) + 0x800) >> 12)) + (((fx32)(((fx64)(fx32)(dx) * (fx32)(dx) + 0x800) >> 12)) + ((fx32)(((fx64)(fx32)(dy) * (fx32)(dy) + 0x800) >> 12)));
+                        fx64 X     = dx;
+                        fx64 Z     = dz;
+                        fx32 dist2 = ((fx32) (((fx64) (fx32) (dz) * (fx32) (dz) + 0x800) >> 12)) +
+                                     (((fx32) (((fx64) (fx32) (dx) * (fx32) (dx) + 0x800) >> 12)) +
+                                      ((fx32) (((fx64) (fx32) (dy) * (fx32) (dy) + 0x800) >> 12)));
                         fx32 len;
                         fx32 s;
-                        if (dist2 == 0 || dist2 >= ((fx32)(((fx64)(fx32)(r) * (fx32)(r) + 0x800) >> 12))) {
+                        if (dist2 == 0 || dist2 >= ((fx32) (((fx64) (fx32) (r) * (fx32) (r) + 0x800) >> 12))) {
                             continue;
                         }
                         len = func_02067c34(dist2);
-                        s = func_01ff8958(r - len, len);
-                        d->push.x += ((fx32)(((X) * (s) + 0x800) >> 12));
-                        d->push.z += ((fx32)(((Z) * (s) + 0x800) >> 12));
+                        s   = func_01ff8958(r - len, len);
+                        d->push.x += ((fx32) (((X) * (s) + 0x800) >> 12));
+                        d->push.z += ((fx32) (((Z) * (s) + 0x800) >> 12));
                         d->hit |= 0x20000000;
                     }
                 }
@@ -278,24 +280,25 @@ void func_02024148(void)
             for (k = 0; k < data_0214da7c->counts->n8; k++) {
                 Obj *o = func_0200c488(8, k);
                 if (o != NULL) {
-                    Path *path = func_ov006_02161328((s16)o->f20);
-                    switch (func_02009f80(&p0, &p1, d->radius, &d->push, path, o->f18, o->f14, o->f1c, d->fea == 0x4ec ? 1 : 0)) {
-                    case 1:
-                        d->hit |= 0x20000000;
-                        d->hit |= 0x40000000;
-                        d->hit |= 0x10000000;
-                        d->f9e = 3;
-                        d->f484 = (s16)o->f20;
-                        VEC_Set(&d->f390, path->b.x, path->b.y, path->b.z);
-                        break;
-                    case 2:
-                        d->hit |= 0x20000000;
-                        d->hit |= 0x8000000;
-                        d->f9e = 0;
-                        break;
-                    case 0:
-                        d->f9e = 0;
-                        break;
+                    Path *path = func_ov006_02161328((s16) o->f20);
+                    switch (
+                        func_02009f80(&p0, &p1, d->radius, &d->push, path, o->f18, o->f14, o->f1c, d->fea == 0x4ec ? 1 : 0)) {
+                        case 1:
+                            d->hit |= 0x20000000;
+                            d->hit |= 0x40000000;
+                            d->hit |= 0x10000000;
+                            d->f9e  = 3;
+                            d->f484 = (s16) o->f20;
+                            VEC_Set(&d->f390, path->b.x, path->b.y, path->b.z);
+                            break;
+                        case 2:
+                            d->hit |= 0x20000000;
+                            d->hit |= 0x8000000;
+                            d->f9e = 0;
+                            break;
+                        case 0:
+                            d->f9e = 0;
+                            break;
                     }
                 }
             }
@@ -305,17 +308,17 @@ void func_02024148(void)
             fx32 z;
             fx32 dist2;
             fx32 lim;
-            x = d->pos.x + d->push.x;
-            y = d->pos.y + d->push.y;
-            z = d->pos.z + d->push.z;
-            dist2 = ((fx32)((((fx64)x) * (x) + 0x800) >> 12)) + ((fx32)((((fx64)z) * (z) + 0x800) >> 12));
-            lim = data_0215a048->ground - ((fx32)((((fx64)d->param->mass) * (0x14cc) + 0x800) >> 12));
+            x     = d->pos.x + d->push.x;
+            y     = d->pos.y + d->push.y;
+            z     = d->pos.z + d->push.z;
+            dist2 = ((fx32) ((((fx64) x) * (x) + 0x800) >> 12)) + ((fx32) ((((fx64) z) * (z) + 0x800) >> 12));
+            lim   = data_0215a048->ground - ((fx32) ((((fx64) d->param->mass) * (0x14cc) + 0x800) >> 12));
             if (d->flags & 0x10) {
-                if (dist2 > ((fx32)(((fx64)(fx32)(lim) * (fx32)(lim) + 0x800) >> 12))) {
+                if (dist2 > ((fx32) (((fx64) (fx32) (lim) * (fx32) (lim) + 0x800) >> 12))) {
                     fx32 len = func_02067c34(dist2);
-                    fx32 s = func_01ff8958(lim - len, len);
-                    d->push.x += ((fx32)((((fx64)x) * (s) + 0x800) >> 12));
-                    d->push.z += ((fx32)((((fx64)z) * (s) + 0x800) >> 12));
+                    fx32 s   = func_01ff8958(lim - len, len);
+                    d->push.x += ((fx32) ((((fx64) x) * (s) + 0x800) >> 12));
+                    d->push.z += ((fx32) ((((fx64) z) * (s) + 0x800) >> 12));
                     d->hit |= 0x80000000;
                 }
             }
@@ -332,5 +335,3 @@ void func_02024148(void)
     }
     data_0214da84->f64 = 0;
 }
-
-

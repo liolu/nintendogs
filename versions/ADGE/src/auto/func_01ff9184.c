@@ -1,12 +1,13 @@
 /* compiler: 1.2/base */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x808];
     u32 unk_808;
 } Obj;
 
-extern s16 data_02124e68[];
 extern void func_02066d64(void *out, void *in, s32 a, s32 b);
 extern void func_020668d0(void *a, void *b, void *c);
 

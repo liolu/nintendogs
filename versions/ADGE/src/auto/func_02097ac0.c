@@ -29,9 +29,9 @@ u32 func_02097ac0(u32 param_1, u32 param_2, u32 param_3, u32 param_4) {
         return 0;
     }
     func_020c629c(uVar2, param_2, param_3, (u16 *) abStack_28);
-    abStack_28[0]             = (u8) four;
+    abStack_28[0]                = (u8) four;
     ((Obj *) abStack_28)->unk_04 = (u16) (param_4 >> 16);
-    abStack_28[6]             = (u8) param_3;
+    abStack_28[6]                = (u8) param_3;
     ((Obj *) abStack_28)->unk_02 = (u16) param_4;
     func_020c608c(uVar2, param_2, param_3, abStack_28);
     return 1;

@@ -16,9 +16,9 @@ u8 func_02058b6c(Obj *param_1) {
     u32 v;
 
     param_1->unk_152 = 250;
-    r                                    = (u8 *) (s32) param_1 + 151;
-    v                                    = 1;
-    *(u8 *) r                          = (u8) v;
+    r                = (u8 *) (s32) param_1 + 151;
+    v                = 1;
+    *(u8 *) r        = (u8) v;
     func_02026b9c((s32) param_1);
     uVar1 = func_02025690((s32) param_1);
     return uVar1;

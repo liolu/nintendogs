@@ -23,13 +23,11 @@ typedef struct {
 extern u8 data_0215a04c[];
 extern u8 data_0214da84[];
 
-static inline void SwapByte(u32 v, u8 *p)
-{
+static inline void SwapByte(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
-void func_02043124(void)
-{
+void func_02043124(void) {
     s32 ok;
     s32 px;
     s32 pi;
@@ -59,13 +57,13 @@ void func_02043124(void)
     s32 zs2;
     s32 zs1;
 
-    if (*(u16 *)*(u8 **)data_0215a04c != 0) {
+    if (*(u16 *) *(u8 **) data_0215a04c != 0) {
         goto END;
     }
-    i = 0;
-    tab = *(u8 **)data_0214da84;
-    zn = 0;
-    za = 0;
+    i   = 0;
+    tab = *(u8 **) data_0214da84;
+    zn  = 0;
+    za  = 0;
     zs1 = 0;
     zs2 = 0;
     zs3 = 0;
@@ -80,10 +78,10 @@ P1:
         goto P1ld;
     }
 P1n:
-    obj = (u8 *)zn;
+    obj = (u8 *) zn;
     goto P1c;
 P1ld:
-    obj = *(u8 **)(tab + i * 4 + 0x54);
+    obj = *(u8 **) (tab + i * 4 + 0x54);
 P1c:
     if (obj == 0) {
         goto P1next;
@@ -156,7 +154,7 @@ P1sel:
         goto DONE1;
     }
 P1next:
-    i = (s8)(i + 1);
+    i = (s8) (i + 1);
     if (i < 3) {
         goto P1;
     }
@@ -165,7 +163,7 @@ DONE1:
     if (ok == 0) {
         goto END;
     }
-    pi = 0;
+    pi  = 0;
     pzn = 0;
     pza = 0;
     zs1 = 0;
@@ -184,18 +182,18 @@ P2X:
         goto P2ld;
     }
 P2n:
-    pobj = (u8 *)pzn;
+    pobj = (u8 *) pzn;
     goto P2c;
 P2ld:
-    pobj = *(u8 **)(*(u8 **)data_0214da84 + pi * 4 + 0x54);
+    pobj = *(u8 **) (*(u8 **) data_0214da84 + pi * 4 + 0x54);
 P2c:
     if (pobj == 0) {
         goto P2next;
     }
-    SwapByte(1, (u8 *)(pobj + 0xaa));
-    SwapByte(1, (u8 *)(pobj + 0xd2));
-    *(u16 *)(((Unk1 *) pobj)->unk_9e8 + 0x24) = 0x2710;
-    psv = ((Unk1 *) pobj)->unk_f0;
+    SwapByte(1, (u8 *) (pobj + 0xaa));
+    SwapByte(1, (u8 *) (pobj + 0xd2));
+    *(u16 *) (((Unk1 *) pobj)->unk_9e8 + 0x24) = 0x2710;
+    psv                                        = ((Unk1 *) pobj)->unk_f0;
     if (psv < 4) {
         goto P2a;
     }
@@ -261,15 +259,15 @@ P2sel:
     if (psel == 0) {
         goto P2next;
     }
-    SwapByte(1, (u8 *)(pobj + 0xa8));
+    SwapByte(1, (u8 *) (pobj + 0xa8));
     ((Unk1 *) pobj)->unk_112 = 0;
-    ((Unk1 *) pobj)->unk_f0 = 1;
-    SwapByte(0, (u8 *)(pobj + 0xa5));
+    ((Unk1 *) pobj)->unk_f0  = 1;
+    SwapByte(0, (u8 *) (pobj + 0xa5));
 P2next:
-    pi = (s8)(pi + 1);
+    pi = (s8) (pi + 1);
     if (pi < 3) {
         goto P2;
     }
 END:
-    *(u16 *)(*(u8 **)data_0214da84 + 0x26) = 0;
+    *(u16 *) (*(u8 **) data_0214da84 + 0x26) = 0;
 }

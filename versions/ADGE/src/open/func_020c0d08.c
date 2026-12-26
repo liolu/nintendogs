@@ -24,12 +24,12 @@ void func_020c0d08(void) {
         return;
     }
     func_020bf9a8(data_02156ea4);
-    data_02156ea4             = func_020bfba4(data_02156ea4);
-    temp                      = (Obj *) func_020c0828();
-    temp->unk_04 = data_02156ea4;
-    temp                      = (Obj *) func_020c0828();
-    temp->unk_06 = func_020bfafc();
-    ret                       = (func_020c0088((s32) func_020c0ba4, (s32) &sp[0]) != 0);
+    data_02156ea4 = func_020bfba4(data_02156ea4);
+    temp          = (Obj *) func_020c0828();
+    temp->unk_04  = data_02156ea4;
+    temp          = (Obj *) func_020c0828();
+    temp->unk_06  = func_020bfafc();
+    ret           = (func_020c0088((s32) func_020c0ba4, (s32) &sp[0]) != 0);
     if (ret != 0) {
         return;
     }

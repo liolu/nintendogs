@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x9a];
     s16 unk_9a;
@@ -19,7 +21,6 @@ void func_02116d20(s32 arg0, s32 arg1);
 s32 func_02116cb4(s32 arg0);
 void func_02116f14(s32 arg0);
 void func_020ee2cc(void);
-extern void *data_02159e64;
 
 void func_02121bb8(Obj *arg0) {
     switch (arg0->unk_2e) {
@@ -32,8 +33,8 @@ void func_02121bb8(Obj *arg0) {
             }
             switch (((Unk1 *) data_02159e64)->unk_9a) {
                 case 0:
-                    arg0->unk_2e             = 2;
-                    arg0->unk_30             = 0;
+                    arg0->unk_2e                                   = 2;
+                    arg0->unk_30                                   = 0;
                     M2C_FIELD((u8 *) (s32) arg0 + 0x100, s16 *, 0) = 1;
                     return;
                 case 1:

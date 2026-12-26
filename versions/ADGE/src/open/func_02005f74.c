@@ -1,7 +1,7 @@
 #include "engine.h"
 #include "m2c.h"
-extern void *data_0214cf54;
-extern u8 data_0214cfe0[];
+
+#include "globals.h"
 void func_0206cbc4(M2C_UNK, void *, M2C_UNK);
 #pragma opt_strength_reduction off
 s32 func_020092e4(M2C_UNK, M2C_UNK);

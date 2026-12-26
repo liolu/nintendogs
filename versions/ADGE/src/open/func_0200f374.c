@@ -38,7 +38,8 @@ void func_0200f374(Obj *arg0) {
         t = (s64) func_02028114((M2C_UNK) arg0) * 64;
         t += 0x800;
         v = (s32) (t >> 12);
-        func_01ff832c(v, (void *) ((M2C_UNK) arg0 + 0x18C), (void *) ((M2C_UNK) arg0 + 0x260), (void *) ((M2C_UNK) arg0 + 0x260));
+        func_01ff832c(v, (void *) ((M2C_UNK) arg0 + 0x18C), (void *) ((M2C_UNK) arg0 + 0x260),
+                      (void *) ((M2C_UNK) arg0 + 0x260));
     }
     r4 = arg0->unk_fc > 0x1E;
     r0 = func_020361f0((M2C_UNK) arg0);

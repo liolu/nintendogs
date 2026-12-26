@@ -11,11 +11,10 @@ extern void func_02026a9c(u8 *p);
 extern u8 func_02025ba0(u8 *p);
 extern void func_02033e78(u8 *p);
 
-void func_ov003_0216c660(u8 *p)
-{
+void func_ov003_0216c660(u8 *p) {
     ((Obj *) p)->unk_152 = 19;
-    p[147] = 5;
-    p[152] = 5;
+    p[147]               = 5;
+    p[152]               = 5;
     func_02026a9c(p);
     func_02025ba0(p);
     func_02033e78(p);

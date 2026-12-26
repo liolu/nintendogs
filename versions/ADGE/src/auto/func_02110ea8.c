@@ -26,11 +26,11 @@ void func_02110ea8(Obj *arg0) {
     Unk2 *temp_r2;
 
     if (arg0->unk_88 != 0) {
-        temp_r1                      = (Unk1 *) (arg0->unk_1c);
+        temp_r1         = (Unk1 *) (arg0->unk_1c);
         temp_r1->unk_04 = (s32) (temp_r1->unk_04 | 1);
     }
     func_01ffdfe4((s32) arg0);
-    temp_r2                      = (Unk2 *) (arg0->unk_1c);
+    temp_r2         = (Unk2 *) (arg0->unk_1c);
     temp_r2->unk_04 = (s32) (temp_r2->unk_04 & ~1);
-    arg0->unk_88 = 0;
+    arg0->unk_88    = 0;
 }

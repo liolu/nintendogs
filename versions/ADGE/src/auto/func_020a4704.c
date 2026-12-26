@@ -2,6 +2,8 @@
 /* func_02125958 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x8c];
     s32 unk_8c;
@@ -12,7 +14,6 @@ typedef struct {
     u32 unk_1dd4;
 } Obj;
 
-extern u32 data_02159e70;
 extern void *func_01ffdb08(s32 x);
 extern s32 func_020280e4(void *p);
 extern s32 func_0209fe74(void *p, s32 v);

@@ -1,6 +1,7 @@
 /* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -20,21 +21,20 @@ void func_020ec328(M2C_UNK, M2C_UNK);
 void func_020f0ca4(s32, s32, s32, s32, u16, u16, s32, s16, s16, s16, s16);
 void func_020f27c4(void);
 
-
 void func_020f2694(Obj *arg0) {
     s32 temp_r5;
     s32 temp_r5_2;
     s32 temp_r6;
     s32 temp_r7;
 
-    arg0->unk_04    = 0;
-    arg0->unk_00    = 0;
+    arg0->unk_04 = 0;
+    arg0->unk_00 = 0;
     arg0->unk_44 = 0;
     arg0->unk_48 = 0;
-    temp_r5                      = func_020e7ec4(9, (s32) &data_02147174);
-    temp_r7                      = func_020e7ec4(9, (s32) &data_02147188);
-    temp_r6                      = func_020e7ec4(9, (s32) &data_0214719c);
-    temp_r5_2                    = func_020e7ec4(9, (s32) &data_021471b0);
+    temp_r5      = func_020e7ec4(9, (s32) &data_02147174);
+    temp_r7      = func_020e7ec4(9, (s32) &data_02147188);
+    temp_r6      = func_020e7ec4(9, (s32) &data_0214719c);
+    temp_r5_2    = func_020e7ec4(9, (s32) &data_021471b0);
     func_020ec2f4(0, temp_r5);
     func_020ec328(0, temp_r7);
     func_020ec134(0, temp_r6);

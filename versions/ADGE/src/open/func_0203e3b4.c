@@ -93,9 +93,9 @@ M2C_UNK func_0203e3b4(s32 arg0) {
     if (((Unk2 *) p)->unk_ea == 0x47F) {
         goto invalid;
     }
-    flag                         = 0;
+    flag                   = 0;
     ((Obj *) arg0)->unk_20 = ((Obj *) arg0)->unk_20 & ~1;
-    v                            = (s32) (((s64) M2C_FIELD(((Unk2 *) p)->unk_9e8, s32 *, 8) * 0xB54 + 0x800) >> 12);
+    v                      = (s32) (((s64) M2C_FIELD(((Unk2 *) p)->unk_9e8, s32 *, 8) * 0xB54 + 0x800) >> 12);
     ((Obj *) arg0)->unk_24 = v;
     ((Obj *) arg0)->unk_28 = v;
     ((Obj *) arg0)->unk_2c = v;

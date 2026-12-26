@@ -2,6 +2,8 @@
 /* func_020bb04c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x2e];
     u16 unk_2e;
@@ -16,7 +18,6 @@ typedef struct {
     s16 unk_122;
 } Obj;
 
-extern u8 *data_0215a04c;
 extern s32 func_020ce710(void);
 extern s32 func_01ffdb08(s32 v);
 extern s32 func_02027dcc(s32 v);
@@ -56,7 +57,7 @@ s32 func_021244a8(Obj *param_1) {
             param_1->unk_2e  = 2;
             param_1->unk_30  = 0;
             param_1->unk_100 = 0x13;
-            iVar6                      = 1;
+            iVar6            = 1;
         } else if (bVar1 >= 3 && bVar1 <= 4) {
             if (param_1->unk_122 > 0) {
                 param_1->unk_122 = param_1->unk_122 - 1;
@@ -68,7 +69,7 @@ s32 func_021244a8(Obj *param_1) {
                 param_1->unk_2e  = 2;
                 param_1->unk_30  = 0;
                 param_1->unk_100 = 0x13;
-                iVar6                      = 1;
+                iVar6            = 1;
                 func_02027cbc(uVar4, 2);
                 func_020240d0(uVar4, 0);
                 func_02028174(uVar4);
@@ -79,7 +80,7 @@ s32 func_021244a8(Obj *param_1) {
                 param_1->unk_2e  = 2;
                 param_1->unk_30  = 0;
                 param_1->unk_100 = 0x13;
-                iVar6                      = 1;
+                iVar6            = 1;
             }
         }
     } else {
@@ -100,7 +101,7 @@ s32 func_021244a8(Obj *param_1) {
             param_1->unk_118 = 0;
             param_1->unk_11a = 0;
             param_1->unk_11c = (s16) iVar5;
-            iVar6                      = 1;
+            iVar6            = 1;
             func_02116dec((u8 *) param_1, 0x12);
             func_02116d20((u8 *) param_1, 0);
         } else {
@@ -124,7 +125,7 @@ s32 func_021244a8(Obj *param_1) {
                 param_1->unk_2e  = 2;
                 param_1->unk_30  = 0;
                 param_1->unk_100 = 0x13;
-                iVar6                      = 1;
+                iVar6            = 1;
             }
         }
     }

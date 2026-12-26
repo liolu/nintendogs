@@ -2,6 +2,8 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     s32 unk_00;
     u8 unk_04[0x4];
@@ -23,8 +25,6 @@ M2C_UNK func_020eaddc(void);
 void func_020eb9fc(M2C_UNK, M2C_UNK, M2C_UNK);
 void func_020eba1c(M2C_UNK, M2C_UNK, M2C_UNK);
 void func_020ebbdc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-
-extern void *data_02159e70;
 
 void func_020a16b8(Unk1 *arg0) {
     s32 temp_r0;
@@ -55,7 +55,7 @@ block_8:
             func_020eba1c(2, 2, 0);
             func_020eba1c(2, 1, 1);
             func_020eb9fc(2, 1, 1);
-            arg0->unk_00    = 0;
+            arg0->unk_00 = 0;
             arg0->unk_10 = 1;
             return;
         case 1:
@@ -68,7 +68,7 @@ block_8:
             func_020eba1c(2, 3, 1);
             func_020eb9fc(2, 0, 1);
             func_020eb9fc(2, 3, 1);
-            arg0->unk_00    = 0;
+            arg0->unk_00 = 0;
             arg0->unk_10 = 2;
             return;
         case 2:
@@ -77,7 +77,7 @@ block_8:
                 func_020eba1c(2, 0, 0);
                 func_020eba1c(2, 3, 0);
                 func_020ebbdc(2, 3, 0, 0);
-                arg0->unk_00    = 0;
+                arg0->unk_00 = 0;
                 arg0->unk_10 = 3;
                 func_020d6a1c();
                 return;

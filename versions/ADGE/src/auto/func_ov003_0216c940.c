@@ -27,7 +27,7 @@ void func_ov003_0216c940(void *arg0) {
     Unk1 *t;
     s16 r4;
 
-    b                    = (Obj *) ((u8 *) arg0);
+    b          = (Obj *) ((u8 *) arg0);
     b->unk_152 = 0x153;
     func_02026b58(arg0);
     func_0203b458(arg0);

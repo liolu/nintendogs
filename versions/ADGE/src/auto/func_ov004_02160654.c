@@ -2,7 +2,11 @@
 /* func_ov004_021625b4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-typedef struct { u8 v[4][29]; } Tbl;
+#include "globals.h"
+
+typedef struct {
+    u8 v[4][29];
+} Tbl;
 
 typedef struct {
     u8 unk_00[0x264];
@@ -18,12 +22,9 @@ typedef struct {
 } Work;
 
 extern Tbl data_ov004_0216e0f0;
-extern u8 data_ov004_0216dde8[];
-extern Work *data_ov004_0216e3c0;
 extern u8 *func_0206a1a0(void);
 
-static inline s32 TileIdx(u32 x, u32 y)
-{
+static inline s32 TileIdx(u32 x, u32 y) {
     if (x < 32) {
         if (y < 32) {
             return (x + y * 32) * 2;
@@ -36,27 +37,25 @@ static inline s32 TileIdx(u32 x, u32 y)
     return ((x - 32) + (y - 32) * 32) * 2 + 0x1800;
 }
 
-static inline BOOL NotInList0(u16 tile)
-{
+static inline BOOL NotInList0(u16 tile) {
     s32 i;
     for (i = 0; i < data_ov004_0216dde8[0]; i++) {
-        if ((tile & 0x3ff) == (data_ov004_0216e3c0->list[0][i] & 0x3ff)) {
+        if ((tile & 0x3ff) == (((Work *) data_ov004_0216e3c0)->list[0][i] & 0x3ff)) {
             return FALSE;
         }
     }
     return TRUE;
 }
 
-s32 func_ov004_02160654(u32 x, u32 y, s32 n)
-{
+s32 func_ov004_02160654(u32 x, u32 y, s32 n) {
     Tbl t = data_ov004_0216e0f0;
     s32 idx;
     s32 result;
     s32 k, j;
     u16 tile;
 
-    idx = TileIdx(x, y);
-    tile = *(u16 *)(func_0206a1a0() + idx);
+    idx    = TileIdx(x, y);
+    tile   = *(u16 *) (func_0206a1a0() + idx);
     result = 10;
     if (!NotInList0(tile)) {
         return 0;
@@ -64,10 +63,10 @@ s32 func_ov004_02160654(u32 x, u32 y, s32 n)
     for (k = 1; k < 10; k++) {
         u8 cnt = data_ov004_0216dde8[k];
         for (j = 0; j < cnt; j++) {
-            if (((k == 1 || k == 6) && (tile & 0x3ff) == (data_ov004_0216e3c0->list[k][j] & 0x3ff)) ||
-                tile == data_ov004_0216e3c0->list[k][j]) {
+            if (((k == 1 || k == 6) && (tile & 0x3ff) == (((Work *) data_ov004_0216e3c0)->list[k][j] & 0x3ff)) ||
+                tile == ((Work *) data_ov004_0216e3c0)->list[k][j]) {
                 result = k;
-                j = 72;
+                j      = 72;
             }
         }
         if (result != 10) {
@@ -75,14 +74,14 @@ s32 func_ov004_02160654(u32 x, u32 y, s32 n)
         }
     }
     if (result == 1) {
-        idx = TileIdx(x, y);
-        data_ov004_0216e3c0->scr->screen[idx >> 1] = data_ov004_0216e3c0->pal[n];
+        idx                                                   = TileIdx(x, y);
+        ((Work *) data_ov004_0216e3c0)->scr->screen[idx >> 1] = ((Work *) data_ov004_0216e3c0)->pal[n];
     } else if (result == 6) {
-        idx = TileIdx(x, y);
-        data_ov004_0216e3c0->scr->screen[idx >> 1] = data_ov004_0216e3c0->pal[28];
+        idx                                                   = TileIdx(x, y);
+        ((Work *) data_ov004_0216e3c0)->scr->screen[idx >> 1] = ((Work *) data_ov004_0216e3c0)->pal[28];
     } else {
-        idx = TileIdx(x, y);
-        data_ov004_0216e3c0->scr->screen[idx >> 1] = data_ov004_0216e3c0->pal[(t.v - 2)[result][n]];
+        idx                                                   = TileIdx(x, y);
+        ((Work *) data_ov004_0216e3c0)->scr->screen[idx >> 1] = ((Work *) data_ov004_0216e3c0)->pal[(t.v - 2)[result][n]];
     }
     return 1;
 }

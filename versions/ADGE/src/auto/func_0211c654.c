@@ -62,8 +62,8 @@ void func_0211c654(Obj *obj) {
             return;
         case 0x902:
             if (((Unk1 *) data_02159e64)->unk_a4 != 0) {
-                obj->unk_04    = 0x904;
-                obj->unk_06    = 0;
+                obj->unk_04 = 0x904;
+                obj->unk_06 = 0;
                 obj->unk_18 = 9;
             }
             return;
@@ -77,8 +77,8 @@ void func_0211c654(Obj *obj) {
                 func_020d0c6c(1, ((Unk2 *) data_0215a04c)->unk_0e, 0, 1);
                 func_020d0c6c(6, 0, 0, 1);
                 func_020d08c8();
-                obj->unk_04    = 0x904;
-                obj->unk_06    = 0;
+                obj->unk_04 = 0x904;
+                obj->unk_06 = 0;
                 obj->unk_18 = 12;
                 func_020d2c38();
             }
@@ -88,7 +88,7 @@ void func_0211c654(Obj *obj) {
             if (!func_020bf6a8() && (s16) obj->unk_06 < 180) {
                 return;
             }
-            obj->unk_04   = 1;
+            obj->unk_04 = 1;
             obj->unk_0c = 1;
             if (((Unk3 *) data_02159e10)->unk_02 == 0) {
                 return;

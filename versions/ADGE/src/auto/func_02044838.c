@@ -2,7 +2,7 @@
 /* func_02044b58 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 *data_0214da84;
+#include "globals.h"
 
 void func_02044838(void) {
     s32 i;
@@ -10,7 +10,7 @@ void func_02044838(void) {
     i = 0;
     v = 255;
     do {
-        u32 t = *(u32 *) (data_0214da84 + i * 4 + 0x54);
+        u32 t = *(u32 *) (((u8 *) data_0214da84) + i * 4 + 0x54);
         if (t != 0) {
             u8 *q = (u8 *) (t + 182);
             *q    = v;

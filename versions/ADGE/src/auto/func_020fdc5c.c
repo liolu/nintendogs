@@ -1,7 +1,8 @@
 /* compiler: 1.2/base -pragma "opt_lifetimes off" */
 /* func_020ebf58 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u32 data_021316a0[];
 
 typedef struct {
     u8 unk_00[0x48];
@@ -63,7 +64,7 @@ void func_020fdc5c(u8 *param_1) {
     a = 0;
     o = a;
     for (; a < 3; a++) {
-        pp                    = (Obj *) (*(u8 **) data_0215a030 + 300);
+        pp                           = (Obj *) (*(u8 **) data_0215a030 + 300);
         *(u32 *) ((u8 *) pp + o)     = 0;
         *(u32 *) ((u8 *) pp + o + 4) = 0;
         *(u32 *) ((u8 *) pp + o + 8) = 0;
@@ -72,7 +73,7 @@ void func_020fdc5c(u8 *param_1) {
     b = 0;
     o = b;
     for (; b < 3; b++) {
-        pp                    = (Obj *) (*(u8 **) data_0215a030 + 336);
+        pp                           = (Obj *) (*(u8 **) data_0215a030 + 336);
         *(u32 *) ((u8 *) pp + o)     = 0;
         *(u32 *) ((u8 *) pp + o + 4) = 0;
         o += 12;

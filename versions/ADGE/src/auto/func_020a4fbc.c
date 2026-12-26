@@ -1,7 +1,20 @@
 /* compiler: 1.2/base */
 /* func_02126210 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u8 data_0213e644[];
+extern u8 data_0213e658[];
+extern u8 data_0213e66c[];
+extern u8 data_0213e680[];
+extern u8 data_0213e69c[];
+extern u8 data_0213e6b4[];
+extern u8 data_0213e6cc[];
+extern u8 data_0213e6e4[];
+extern u8 data_0213e704[];
+extern u8 data_0213e5f8[];
+extern u8 data_0213e600[];
 
 typedef struct {
     s32 a;
@@ -33,8 +46,6 @@ typedef struct {
     s32 xc838;
     s32 xc83c;
 } Glbbe48;
-
-extern Glbbe48 *data_02159e70;
 
 extern void func_020e7f9c(s32 a);
 extern s32 func_020e7ec4(s32 a, const void *b);
@@ -77,8 +88,8 @@ void func_020a4fbc(Work *w) {
     func_020ec134(2, h3);
     func_020ec0d8(2, h4);
     func_020d6240(67, data_0213e6b4, data_0213e6cc, data_0213e6e4, data_0213e704);
-    data_02159e70->xc838 = 4;
-    data_02159e70->xc83c = 0;
+    ((Glbbe48 *) data_02159e70)->xc838 = 4;
+    ((Glbbe48 *) data_02159e70)->xc83c = 0;
     func_020db55c();
     for (i = 0; i < 6; i++) {
         func_020db0fc(0, h3, h1, i + 12, 0);
@@ -90,7 +101,7 @@ void func_020a4fbc(Work *w) {
             w->list[w->count++] = i;
         }
     }
-    if (data_02159e70->xbc != 20) {
+    if (((Glbbe48 *) data_02159e70)->xbc != 20) {
         sub->a = 0;
     }
     {

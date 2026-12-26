@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_020c3064 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -21,8 +22,6 @@ typedef struct {
     u8 unk_ec[0x128];
     s32 *unk_214;
 } Obj;
-
-extern s16 data_02124e68[];
 
 extern void func_02068270(s32 *a, s32 *b, s32 *c);
 extern void func_01ff832c(s32 a, s32 *b, s32 *c, s32 *d);
@@ -53,14 +52,12 @@ void func_020acc6c(Obj *param_1) {
     s32 y3;
     s32 t01;
 
-    puVar8                    = param_1->unk_214;
+    puVar8          = param_1->unk_214;
     param_1->unk_b4 = param_1->unk_b4 + data_0213eaa0;
     if (data_02155608 == 0) {
-        puVar8[0] = puVar8[0] + ((s32) (((s64) (-data_02155618) * (puVar8[0]) + 0x800) >> 12));
-        param_1->unk_b0 =
-            param_1->unk_b0 + ((s32) (((s64) (-data_02155614) * (param_1->unk_b0) + 0x800) >> 12));
-        param_1->unk_b8 =
-            param_1->unk_b8 + ((s32) (((s64) (-data_02155614) * (param_1->unk_b8) + 0x800) >> 12));
+        puVar8[0]       = puVar8[0] + ((s32) (((s64) (-data_02155618) * (puVar8[0]) + 0x800) >> 12));
+        param_1->unk_b0 = param_1->unk_b0 + ((s32) (((s64) (-data_02155614) * (param_1->unk_b0) + 0x800) >> 12));
+        param_1->unk_b8 = param_1->unk_b8 + ((s32) (((s64) (-data_02155614) * (param_1->unk_b8) + 0x800) >> 12));
     }
     func_02068270((s32 *) ((u8 *) param_1 + 0xbc), (s32 *) ((u8 *) param_1 + 0xb0), (s32 *) ((u8 *) param_1 + 0xbc));
     a8    = param_1->unk_dc;
@@ -105,8 +102,8 @@ void func_020acc6c(Obj *param_1) {
     param_1->unk_e0 = t2[0];
     param_1->unk_e4 = t2[1];
     param_1->unk_e8 = t2[2];
-    idx = (s32) (((u32) ((s32) (((s64) puVar8[0] * 0x28be60db9391LL + ((s64) 0x800 << 32)) >> 32)) << 4) >> 16);
-    idx = idx >> 4;
+    idx             = (s32) (((u32) ((s32) (((s64) puVar8[0] * 0x28be60db9391LL + ((s64) 0x800 << 32)) >> 32)) << 4) >> 16);
+    idx             = idx >> 4;
     func_02067690(t3, t0, data_02124e68[idx * 2], data_02124e68[idx * 2 + 1]);
     func_01ff810c((s32 *) ((u8 *) param_1 + 200), t3, (s32 *) ((u8 *) param_1 + 200));
 }

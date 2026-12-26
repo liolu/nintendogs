@@ -16,14 +16,11 @@ typedef struct {
 extern s32 func_ov004_0216c5a8(s32 a);
 extern u32 func_02028120(s32 a);
 
-
-static inline void SwapByte(u32 v, u8 *p)
-{
+static inline void SwapByte(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
-void func_ov004_0216d6c0(u8 *param_1)
-{
+void func_ov004_0216d6c0(u8 *param_1) {
     s32 iVar2;
     T3 loc;
     s32 uVar3;
@@ -32,19 +29,19 @@ void func_ov004_0216d6c0(u8 *param_1)
 
     iVar2 = func_ov004_0216c5a8(((Obj *) param_1)->unk_dc);
     if (iVar2 != 0) {
-        uVar3 = func_02028120(iVar2);
-        loc.w[0] = ((u32)((((s64) uVar3 * (-24576)) + 0x800) >> 12));
-        uVar3 = func_02028120(iVar2);
-        loc.w[1] = ((u32)((((s64) uVar3 * (24576)) + 0x800) >> 12));
+        uVar3    = func_02028120(iVar2);
+        loc.w[0] = ((u32) ((((s64) uVar3 * (-24576)) + 0x800) >> 12));
+        uVar3    = func_02028120(iVar2);
+        loc.w[1] = ((u32) ((((s64) uVar3 * (24576)) + 0x800) >> 12));
         loc.w[2] = 0x1000;
     } else {
         loc.w[0] = 0xffffa000;
         loc.w[1] = 0x6000;
         loc.w[2] = 0x1000;
     }
-    zero = 0;
-    q = param_1 + 0xa4;
+    zero                      = 0;
+    q                         = param_1 + 0xa4;
     ((Obj *) param_1)->unk_e0 = zero;
     SwapByte(zero, q);
-    *(T3 *)(param_1 + 0xa8) = loc;
+    *(T3 *) (param_1 + 0xa8) = loc;
 }

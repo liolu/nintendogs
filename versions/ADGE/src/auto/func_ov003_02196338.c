@@ -50,7 +50,7 @@ s32 func_ov003_02196338(Obj *param_1) {
             return 1;
         case 0x2a:
             param_1->unk_948 = 1;
-            iVar5                      = func_020383b0((u8 *) param_1);
+            iVar5            = func_020383b0((u8 *) param_1);
             func_0203e5e8((u8 *) param_1, (s16) (iVar5 + 0x3d1));
             param_1->unk_fa = 0;
             return 1;

@@ -1,7 +1,9 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" -pragma "opt_loop_invariants off" */
 /* func_020fa8fc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_021319e0[];
+extern u8 data_021319dc[];
 
 typedef struct {
     u8 unk_00[0x2];

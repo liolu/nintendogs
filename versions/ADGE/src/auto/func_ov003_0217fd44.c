@@ -2,13 +2,14 @@
 /* func_ov003_02181ca4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x11c];
     u16 unk_11c;
     u16 unk_11e;
 } Obj;
 
-extern u8 *data_0214da80;
 extern s32 func_02028120(u8 *p);
 extern s32 func_02114564(u8 *a, u8 *b, s32 c);
 extern s32 func_0202dabc(u8 *p);
@@ -17,26 +18,37 @@ extern void func_0202f694(u8 *p);
 extern s32 func_0203535c(u8 *p);
 extern void func_0203e5e8(u8 *p, s32 a);
 
-static inline u8 SwapByte(u32 v, u8 *p) { u8 old; *(u8 *) p = (u8) v; return old; }
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
+}
 
-
-void func_ov003_0217fd44(u8 *param_1)
-{
+void func_ov003_0217fd44(u8 *param_1) {
     s32 iVar2;
     s32 iVar3;
 
     iVar2 = func_02028120(param_1);
     iVar3 = func_02028120(param_1);
-    iVar2 = func_02114564(data_0214da80, param_1 + 0x378, ((s32)(((s64)(((s32)(((s64) iVar3 * (iVar2) + 0x800) >> 12))) * (0x1004) + 0x800) >> 12)));
-    if (iVar2 != 0) goto L14c;
+    iVar2 = func_02114564(((u8 *) data_0214da80), param_1 + 0x378,
+                          ((s32) (((s64) (((s32) (((s64) iVar3 * (iVar2) + 0x800) >> 12))) * (0x1004) + 0x800) >> 12)));
+    if (iVar2 != 0) {
+        goto L14c;
+    }
     iVar2 = func_02028120(param_1);
     iVar3 = func_02028120(param_1);
-    iVar2 = func_02114564(data_0214da80, param_1 + 900, ((s32)(((s64)(((s32)(((s64) iVar3 * (iVar2) + 0x800) >> 12))) * (0x14d2) + 0x800) >> 12)));
-    if (iVar2 != 0) goto L14c;
+    iVar2 = func_02114564(((u8 *) data_0214da80), param_1 + 900,
+                          ((s32) (((s64) (((s32) (((s64) iVar3 * (iVar2) + 0x800) >> 12))) * (0x14d2) + 0x800) >> 12)));
+    if (iVar2 != 0) {
+        goto L14c;
+    }
     iVar2 = func_02028120(param_1);
     iVar3 = func_02028120(param_1);
-    iVar2 = func_02114564(data_0214da80, param_1 + 0x348, ((s32)(((s64)(((s32)(((s64) iVar3 * (iVar2) + 0x800) >> 12))) * (0x14d2) + 0x800) >> 12)));
-    if (iVar2 == 0) goto L164;
+    iVar2 = func_02114564(((u8 *) data_0214da80), param_1 + 0x348,
+                          ((s32) (((s64) (((s32) (((s64) iVar3 * (iVar2) + 0x800) >> 12))) * (0x14d2) + 0x800) >> 12)));
+    if (iVar2 == 0) {
+        goto L164;
+    }
 L14c:
     ((Obj *) param_1)->unk_11c = 0;
     ((Obj *) param_1)->unk_11e = 1;

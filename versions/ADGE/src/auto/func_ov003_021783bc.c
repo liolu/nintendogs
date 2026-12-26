@@ -36,8 +36,8 @@ void func_ov003_021783bc(Obj *arg0) {
     t = func_0203535c(arg0);
     func_ov003_021794dc(arg0, 7, 0x19, 1, 1, t, r5, r5);
     if (func_0203547c(arg0, 7) != 0) {
-        v                              = func_02028114(arg0);
-        p                              = (s64) v * -15 + 0x800;
+        v             = func_02028114(arg0);
+        p             = (s64) v * -15 + 0x800;
         arg0->unk_25c = (s32) (p >> 12);
         arg0->unk_264 = arg0->unk_25c * -9;
     }

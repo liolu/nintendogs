@@ -2,6 +2,7 @@
  * -pragma "opt_common_subs off" */
 /* func_020f85d0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {

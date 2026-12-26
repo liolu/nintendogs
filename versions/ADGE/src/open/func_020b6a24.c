@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -14,7 +15,6 @@ typedef struct {
     s32 f4;
     s32 f8;
 } Struct12;
-
 
 s32 func_020b2c40(Struct12 *);
 void func_02068270(Struct12 *, Struct12 *, Struct12 *);
@@ -112,7 +112,7 @@ void func_020b6a24(Obj *arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3) {
     if (d < q2) {
         d = q2;
     }
-    s                            = func_02068654(d);
+    s            = func_02068654(d);
     arg0->unk_24 = (s32) (((s64) s * 0x1680000 + 0x80000) >> 20);
     if (count == 1 && arg3 == 0) {
         arg0->unk_24 = data_0213eeb4;
@@ -121,7 +121,7 @@ void func_020b6a24(Obj *arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3) {
     }
     *(Struct12 *) (M2C_UNK) arg0               = target;
     *(Struct12 *) ((u32) (M2C_UNK) arg0 + 0xC) = dir;
-    arg0->unk_18     = 0;
-    arg0->unk_1c     = 0x1000;
-    arg0->unk_20     = 0;
+    arg0->unk_18                               = 0;
+    arg0->unk_1c                               = 0x1000;
+    arg0->unk_20                               = 0;
 }

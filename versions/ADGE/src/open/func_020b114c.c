@@ -70,8 +70,8 @@ void func_020b114c(Obj *arg0, Vec3 *arg1, Block48 *arg2, s32 arg3, s32 arg4, s32
         }
         arg0->unk_b4 = -(s32) (((s64) arg0->unk_b4 * arg3 + 0x800) >> 12);
     } else {
-        v                            = arg0->unk_b4;
-        arg0->unk_b4 = v - (v >> 2);
-        *(Block48 *) ((s32) arg0 + 0xC8)   = *arg2;
+        v                                = arg0->unk_b4;
+        arg0->unk_b4                     = v - (v >> 2);
+        *(Block48 *) ((s32) arg0 + 0xC8) = *arg2;
     }
 }

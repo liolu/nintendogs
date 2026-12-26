@@ -28,7 +28,7 @@ void func_ov003_02171090(void *arg0) {
         return;
     }
     if (func_020399a4(arg0) != 0) {
-        Obj *x               = (Obj *) ((u8 *) func_020a5fcc() + 0x88);
+        Obj *x    = (Obj *) ((u8 *) func_020a5fcc() + 0x88);
         x->unk_6c = 0;
         func_020a5a1c(2, p->unk_88);
     }

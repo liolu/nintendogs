@@ -1,8 +1,9 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+#include "globals.h"
+
 u16 func_020650bc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-extern u16 data_02155668;
 
 s32 func_020bfa74(M2C_UNK arg0, M2C_UNK arg1, u16 *arg2) {
     if (data_02155668 == 0x8000) {

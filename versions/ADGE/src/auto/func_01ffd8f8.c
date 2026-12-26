@@ -1,10 +1,14 @@
 #include "m2c.h"
+
 #include "globals.h"
+
+extern char data_02139c70[];
+extern char data_02139d94[];
+extern char data_02139a84[];
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_01ffd8f8();
 extern void func_0208aa80();
 extern void func_020c95fc();
-extern char data_0214da84[];
 // clang-format off
 asm void func_01ffd8f8(void) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}

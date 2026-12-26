@@ -90,25 +90,26 @@ void func_ov004_021666dc(Obj *param_1) {
     } else {
         iVar9 = (Unk1 *) (*(s32 *) ((*(u8 **) &data_021555f8) + idx * 4 + 4));
     }
-    iVar15                     = 0;
+    iVar15           = 0;
     param_1->unk_484 = 0;
-    iVar13                     = 0;
+    iVar13           = 0;
     param_1->unk_2a0 = param_1->unk_2a0 - param_1->unk_484;
-    bVar5                      = 1;
+    bVar5            = 1;
     param_1->unk_3f0 = param_1->unk_3f0 - param_1->unk_484;
     param_1->unk_3fc = param_1->unk_3fc - param_1->unk_484;
     param_1->unk_488 = param_1->unk_488 + 1;
-    bVar4                      = func_02106ef0();
+    bVar4            = func_02106ef0();
     if (bVar4) {
         func_021058ac((u32) param_1->unk_484);
     }
     if ((s32) iVar9 != 0) {
-        iVar15                     = iVar9->unk_f8;
+        iVar15                            = iVar9->unk_f8;
         *(T12 *) ((u8 *) param_1 + 0x26c) = *(T12 *) ((s32) iVar9 + 0xbc);
         *(T12 *) ((u8 *) param_1 + 0x3b4) = *(T12 *) ((u8 *) param_1 + 0x26c);
         func_0203910c((u8 *) param_1);
         func_02037130((u8 *) param_1, 0x300);
-        iVar13 = func_02036768((u8 *) param_1, (s32) iVar9, (s32 *) ((u8 *) param_1 + 0x26c), (s32 *) ((u8 *) param_1 + 0x26c), &fr.sStack_38);
+        iVar13 = func_02036768((u8 *) param_1, (s32) iVar9, (s32 *) ((u8 *) param_1 + 0x26c), (s32 *) ((u8 *) param_1 + 0x26c),
+                               &fr.sStack_38);
         if (iVar9->unk_96 == 0x13) {
             goto c13;
         }

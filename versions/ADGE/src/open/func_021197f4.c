@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x20];
     s32 unk_20;
@@ -34,7 +36,6 @@ void func_0208fd08(s32);
 s32 func_02119cfc(s32, s16);
 void func_02119aa8(s32, s32);
 s32 func_020e18d0(void);
-extern void *data_0215a064;
 void func_021197f4(Obj *arg0) {
     s32 temp;
 
@@ -109,7 +110,7 @@ void func_021197f4(Obj *arg0) {
             return;
         case 0x305:
             if (func_020e18d0() != 0) {
-                arg0->unk_04   = 1;
+                arg0->unk_04 = 1;
                 arg0->unk_0c = 1;
             }
             break;

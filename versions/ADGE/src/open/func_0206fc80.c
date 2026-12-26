@@ -1,13 +1,13 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x4];
     u32 unk_04;
     u16 unk_08;
     u16 unk_0a;
 } Obj;
-
-extern int data_0214f574;
 
 M2C_UNK func_02080c28(void);
 void func_02080c3c(M2C_UNK);
@@ -31,11 +31,11 @@ s32 func_0206fc80(u32 mask) {
                 if (mask & (p->unk_08 & bit)) {
                     u16 *flags = (u16 *) ((u8 *) p + 8);
 
-                    ret                = 1;
-                    *flags             = *flags & ~bit;
-                    p->unk_04   = 0x10;
+                    ret       = 1;
+                    *flags    = *flags & ~bit;
+                    p->unk_04 = 0x10;
                     p->unk_0a = bit;
-                    h                  = *(void (**)(u8 *))((u8 *) p + 0x10);
+                    h         = *(void (**)(u8 *))((u8 *) p + 0x10);
                     if (h != 0) {
                         h((u8 *) p);
                     }

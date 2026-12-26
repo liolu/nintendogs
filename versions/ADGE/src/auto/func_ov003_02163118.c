@@ -7,12 +7,11 @@ extern void func_02025538(int a);
 extern void func_02033e78(int a);
 extern void func_ov003_0216bfc4(int a);
 
-void func_ov003_02163118(int param_1)
-{
+void func_ov003_02163118(int param_1) {
     u8 *b;
-    b = (u8 *)param_1;
-    *(u16 *)((u32)(b + 256) + 82) = 0;
-    b[152] = 9;
+    b                               = (u8 *) param_1;
+    *(u16 *) ((u32) (b + 256) + 82) = 0;
+    b[152]                          = 9;
     func_02026b9c(param_1);
     func_02025538(param_1);
     func_02033e78(param_1);

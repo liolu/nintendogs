@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_020c3344 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -22,8 +23,6 @@ typedef struct {
     s32 *unk_214;
 } Obj;
 
-extern s16 data_02124e68[];
-
 u32 func_02067c34(s32 a);
 s32 func_02068038(s32 *p);
 void func_02068270(s32 *a, s32 *b, s32 *c);
@@ -44,8 +43,8 @@ void func_020acf4c(u8 *param_1) {
     s32 auStack_48[12];
     s64 pq;
 
-    pp                   = (Obj *) param_1;
-    puVar11              = pp->unk_214;
+    pp         = (Obj *) param_1;
+    puVar11    = pp->unk_214;
     pp->unk_b4 = pp->unk_b4 + puVar11[3];
     if (data_02155604 == 0) {
         s64 w5;
@@ -70,22 +69,22 @@ void func_020acf4c(u8 *param_1) {
         if (uVar9 > data_0213ea7c) {
             uVar9 = data_0213ea7c;
         }
-        uVar10               = pp->unk_d8;
-        w5                   = uVar5;
-        fx10                 = ((s32) ((((s64) uVar10) * (s64) 0x1000 + 0x800) >> 12));
+        uVar10     = pp->unk_d8;
+        w5         = uVar5;
+        fx10       = ((s32) ((((s64) uVar10) * (s64) 0x1000 + 0x800) >> 12));
         pp->unk_b4 = pp->unk_b4 + ((s32) ((((s64) fx10) * (s64) uVar9 + 0x800) >> 12));
-        iVar6                = func_02068038((s32 *) ((u8 *) pp + 0xb0));
-        t2                   = pp->unk_dc;
-        k5                   = (s32) (((s64) data_0213ea78 * w5 + 0x800) >> 12);
-        t1                   = pp->unk_d8;
-        t0                   = pp->unk_d4;
-        l78[0]               = t0;
-        l78[1]               = t1;
-        l78[2]               = t2;
-        l78[1]               = 0;
-        l78[0]               = ((s32) ((((s64) (l78[0])) * (s64) k5 + 0x800) >> 12));
-        l78[1]               = ((s32) ((((s64) (l78[1])) * (s64) k5 + 0x800) >> 12));
-        l78[2]               = ((s32) ((((s64) t2) * (s64) k5 + 0x800) >> 12));
+        iVar6      = func_02068038((s32 *) ((u8 *) pp + 0xb0));
+        t2         = pp->unk_dc;
+        k5         = (s32) (((s64) data_0213ea78 * w5 + 0x800) >> 12);
+        t1         = pp->unk_d8;
+        t0         = pp->unk_d4;
+        l78[0]     = t0;
+        l78[1]     = t1;
+        l78[2]     = t2;
+        l78[1]     = 0;
+        l78[0]     = ((s32) ((((s64) (l78[0])) * (s64) k5 + 0x800) >> 12));
+        l78[1]     = ((s32) ((((s64) (l78[1])) * (s64) k5 + 0x800) >> 12));
+        l78[2]     = ((s32) ((((s64) t2) * (s64) k5 + 0x800) >> 12));
         func_02068270((s32 *) ((u8 *) pp + 0xb0), l78, (s32 *) ((u8 *) pp + 0xb0));
         iVar7 = func_02068038((s32 *) ((u8 *) pp + 0xb0));
         if (iVar7 > iVar6) {
@@ -94,7 +93,7 @@ void func_020acf4c(u8 *param_1) {
             if (iVar6 < 0) {
                 iVar6 = 0;
             }
-            iVar7                = func_02067ca0(iVar6, iVar7);
+            iVar7      = func_02067ca0(iVar6, iVar7);
             pp->unk_b0 = ((s32) ((((s64) (pp->unk_b0)) * (s64) iVar7 + 0x800) >> 12));
             pp->unk_b4 = ((s32) ((((s64) (pp->unk_b4)) * (s64) iVar7 + 0x800) >> 12));
             pp->unk_b8 = ((s32) ((((s64) (pp->unk_b8)) * (s64) iVar7 + 0x800) >> 12));
@@ -102,16 +101,12 @@ void func_020acf4c(u8 *param_1) {
     }
     if (data_02155608 == 0) {
         puVar11[0] = puVar11[0] + ((s32) ((((s64) (-data_02155618)) * (s64) (puVar11[0]) + 0x800) >> 12));
-        pp->unk_b0 =
-            pp->unk_b0 + ((s32) ((((s64) (-data_02155614)) * (s64) (pp->unk_b0) + 0x800) >> 12));
-        pp->unk_b8 =
-            pp->unk_b8 + ((s32) ((((s64) (-data_02155614)) * (s64) (pp->unk_b8) + 0x800) >> 12));
+        pp->unk_b0 = pp->unk_b0 + ((s32) ((((s64) (-data_02155614)) * (s64) (pp->unk_b0) + 0x800) >> 12));
+        pp->unk_b8 = pp->unk_b8 + ((s32) ((((s64) (-data_02155614)) * (s64) (pp->unk_b8) + 0x800) >> 12));
         if (pp->unk_b4 < 0) {
-            pp->unk_b4 =
-                pp->unk_b4 + ((s32) ((((s64) (-data_0213ea30)) * (s64) (pp->unk_b4) + 0x800) >> 12));
+            pp->unk_b4 = pp->unk_b4 + ((s32) ((((s64) (-data_0213ea30)) * (s64) (pp->unk_b4) + 0x800) >> 12));
         } else {
-            pp->unk_b4 =
-                pp->unk_b4 + ((s32) ((((s64) (-data_0213ea34)) * (s64) (pp->unk_b4) + 0x800) >> 12));
+            pp->unk_b4 = pp->unk_b4 + ((s32) ((((s64) (-data_0213ea34)) * (s64) (pp->unk_b4) + 0x800) >> 12));
         }
     }
     func_02068270((s32 *) ((u8 *) pp + 0xbc), (s32 *) ((u8 *) pp + 0xb0), (s32 *) ((u8 *) pp + 0xbc));

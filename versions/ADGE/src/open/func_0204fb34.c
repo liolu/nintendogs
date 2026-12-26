@@ -26,9 +26,8 @@ s32 func_0204fb34(s32 arg0) {
         func_02027658(arg0, sp0);
         temp_r12 = sp0[0] - p->unk_2a0;
         temp_r2  = sp0[2] - p->unk_2a8;
-        var_r0   = (s32) (((s64) temp_r12 * p->unk_18c + 0x800) >> 12) +
-                 (s32) (((s64) temp_r2 * p->unk_194 + 0x800) >> 12);
-        flag = (var_r0 <= 0);
+        var_r0   = (s32) (((s64) temp_r12 * p->unk_18c + 0x800) >> 12) + (s32) (((s64) temp_r2 * p->unk_194 + 0x800) >> 12);
+        flag     = (var_r0 <= 0);
         if (flag == 0) {
             func_0203e5e8(arg0, 0x2E5);
             return 1;
@@ -42,9 +41,8 @@ s32 func_0204fb34(s32 arg0) {
             func_02027658(arg0, sp0 + 3);
             temp_r12 = sp0[3] - p->unk_2a0;
             temp_r2  = sp0[5] - p->unk_2a8;
-            var_r0   = (s32) (((s64) temp_r12 * p->unk_18c + 0x800) >> 12) +
-                     (s32) (((s64) temp_r2 * p->unk_194 + 0x800) >> 12);
-            flag = (var_r0 <= 0);
+            var_r0 = (s32) (((s64) temp_r12 * p->unk_18c + 0x800) >> 12) + (s32) (((s64) temp_r2 * p->unk_194 + 0x800) >> 12);
+            flag   = (var_r0 <= 0);
             if (flag == 0) {
                 func_0203e5e8(arg0, 0x2E5);
                 return 1;

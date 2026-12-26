@@ -25,7 +25,7 @@ void func_02005c84(Obj *arg0) {
             v   = arg0->unk_08;
             if (v >= lim) {
                 arg0->unk_04 = 2;
-                p[0xC]              = 0;
+                p[0xC]       = 0;
             } else {
                 p[0xC] = 0x10 - _s32_div_f(v << 4);
             }
@@ -42,7 +42,7 @@ void func_02005c84(Obj *arg0) {
             v   = arg0->unk_08;
             if (v >= lim) {
                 arg0->unk_04 = 0;
-                p[0xC]              = 0x10;
+                p[0xC]       = 0x10;
             } else {
                 p[0xC] = _s32_div_f(v << 4);
             }

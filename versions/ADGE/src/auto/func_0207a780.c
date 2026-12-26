@@ -37,8 +37,8 @@ void func_0207a780(Obj *param_1, u32 param_2, Unk1 *param_3) {
     param_3->unk_10 = param_3->unk_10 | (*puVar1 + uVar3);
     param_3->unk_2c = (u16) (puVar1[1] & 0x7ff);
     param_3->unk_2e = (s16) ((puVar1[1] & 0x3ff800) >> 11);
-    uVar3                     = puVar1[1] & 0x7ff;
-    uVar4                     = (puVar1[1] >> 11) & 0x7ff;
+    uVar3           = puVar1[1] & 0x7ff;
+    uVar4           = (puVar1[1] >> 11) & 0x7ff;
     if (uVar3 == param_3->unk_2c) {
         uVar2 = 0x1000;
     } else {

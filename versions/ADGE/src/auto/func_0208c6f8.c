@@ -46,7 +46,7 @@ extern u8 data_02154358[];
 void func_0208c6f8(void) {
     s16 local_20[4];
     Obj *r8 = (Obj *) (data_02154350);
-    u8 *r7 = data_02154358;
+    u8 *r7  = data_02154358;
     u8 *r6;
     s32 iVar4;
     u8 *tbl;
@@ -71,9 +71,9 @@ void func_0208c6f8(void) {
                 func_02070bec((u8 *) r8, 3, local_20);
                 iVar3 = local_20[0];
                 if (iVar3 > 0 && iVar3 != r8->unk_34) {
-                    prod                 = iVar3 * ((Unk2 *) r6)->unk_04;
+                    prod       = iVar3 * ((Unk2 *) r6)->unk_04;
                     r8->unk_3c = (prod << 8) / 127;
-                    r8->unk_34   = iVar3;
+                    r8->unk_34 = iVar3;
                     if (((Unk2 *) r6)->unk_02 == 0x16 && local_20[0] == 0x3b) {
                         func_02091578();
                     }

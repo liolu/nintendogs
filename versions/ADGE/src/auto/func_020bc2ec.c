@@ -21,7 +21,7 @@ void func_020bc2ec(Obj *arg0) {
     temp_r4 = (Unk1 *) ((u8 *) arg0 + 0x60);
     func_02044980(0);
     func_020b95c4(arg0);
-    arg0->unk_60 = 2;
+    arg0->unk_60    = 2;
     temp_r4->unk_02 = 2;
     temp_r4->unk_04 = 2;
 }

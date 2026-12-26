@@ -105,8 +105,8 @@ void func_02120d5c(Obj *obj) {
                     EEND:
                         obj->unk_108 = 1;
                         obj->unk_30  = 0;
-                        sVar1                  = ((Unk2 *) data_0215a050)->unk_04;
-                        iv6                    = func_01ffdb08(((Unk3 *) data_0215a04c)->unk_0e);
+                        sVar1        = ((Unk2 *) data_0215a050)->unk_04;
+                        iv6          = func_01ffdb08(((Unk3 *) data_0215a04c)->unk_0e);
                         func_020f39ec(buf, sVar1, iv6);
                         func_020d2c64(7, buf[0], buf[1], func_020f32e0, 0);
                         return;
@@ -122,8 +122,8 @@ void func_02120d5c(Obj *obj) {
                     }
                     return;
                 case 2:
-                    obj->unk_108            = 3;
-                    obj->unk_30             = 0;
+                    obj->unk_108                       = 3;
+                    obj->unk_30                        = 0;
                     ((Unk4 *) data_02159e70)->unk_5030 = 0;
                     func_020e265c();
                     return;
@@ -144,7 +144,7 @@ LAB_020b7b10:
     iv6   = ((Unk4 *) data_02159e70)->unk_48bc;
     if (!func_0204467c() && obj->unk_10a == 3) {
         obj->unk_10a = (s16) func_0204464c();
-        sVar1                  = obj->unk_10a;
+        sVar1        = obj->unk_10a;
         if (sVar1 == 0) {
             goto FA;
         }
@@ -173,7 +173,7 @@ LAB_020b7b10:
     obj->unk_30  = 0;
     if (obj->unk_10a == 3) {
         obj->unk_10a = (s16) func_0204464c();
-        sVar1                  = obj->unk_10a;
+        sVar1        = obj->unk_10a;
         if (sVar1 == 0) {
             goto GA;
         }

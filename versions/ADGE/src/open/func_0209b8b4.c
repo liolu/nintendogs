@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xb4];
     s32 unk_b4;
@@ -14,7 +16,6 @@ s32 func_02003a50(void);
 s32 func_020cef48(void);
 void func_020dce6c(void);
 void func_0210320c(void);
-extern void *data_02159e70;
 void func_0209b8b4(s32 arg0) {
     s32 *var_r4 = (s32 *) ((s8 *) arg0 + 0x1CC0);
     if (((Obj *) data_02159e70)->unk_11160 != 0) {

@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "opt_lifetimes off" */
 /* func_020ec854 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {

@@ -1,7 +1,20 @@
 /* compiler: 1.2/base */
 /* func_0211013c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_0214539c[];
+extern u8 data_021453b8[];
+extern u8 data_021453d4[];
+extern u8 data_021453f0[];
+extern u8 data_02145410[];
+extern u8 data_0214542c[];
+extern u8 data_0214544c[];
+extern u8 data_0214546c[];
+extern u8 data_02145490[];
+extern u8 data_02145300[];
+extern u8 data_021452e8[];
+extern u8 data_02145314[];
+extern u8 data_021452f0[];
 
 typedef struct {
     u8 unk_00[0xc];
@@ -173,8 +186,7 @@ void func_020e93c0(Obj *p, s32 param_2, s32 param_3, u32 param_4) {
                 iVar11 = (Unk1 *) func_020449ac((s32) iVar11);
                 uVar1  = local_68[iVar8];
                 uVar13 = func_020ebab8(2, uVar1);
-                func_020e83d0(2, uVar1, uVar13, iVar11->unk_88, iVar11->unk_8c, iVar11->unk_90,
-                              0, 0);
+                func_020e83d0(2, uVar1, uVar13, iVar11->unk_88, iVar11->unk_8c, iVar11->unk_90, 0, 0);
                 iVar10       = func_020280c8(iVar10);
                 p->hw[iVar9] = (s16) iVar10;
             }
@@ -228,8 +240,7 @@ void func_020e93c0(Obj *p, s32 param_2, s32 param_3, u32 param_4) {
     puVar20             = auStack_50;
     *(H13 *) auStack_50 = *(H13 *) data_02145314;
     local_34            = *(T4 *) data_021452f0;
-    func_0209ff1c((s32) p + 0x2c, (s32) func_020e9a20, (s32) &local_34, (s32) auStack_50, 13, 5, 48, p->f004,
-                  q6c->unk_0c);
+    func_0209ff1c((s32) p + 0x2c, (s32) func_020e9a20, (s32) &local_34, (s32) auStack_50, 13, 5, 48, p->f004, q6c->unk_0c);
     func_020ebbdc(2, 0x18, -255, 0);
     func_020ebbdc(2, 0x52, -255, 0);
     func_020ebbdc(2, 0x53, -255, 0);

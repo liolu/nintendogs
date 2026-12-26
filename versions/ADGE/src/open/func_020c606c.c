@@ -9,8 +9,8 @@ void func_020c606c(Obj *arg0) {
         s32 f0, f4;
     } sp0;
 
-    sp0.f0                         = 0;
-    sp0.f4                         = 0;
+    sp0.f0       = 0;
+    sp0.f4       = 0;
     arg0->unk_00 = 0;
     arg0->unk_04 = 0;
 }

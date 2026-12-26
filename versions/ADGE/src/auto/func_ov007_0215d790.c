@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u16 unk_00;
     s16 unk_02;
@@ -55,7 +57,6 @@ M2C_UNK func_020d44f4();
 M2C_UNK func_ov007_0215d5f8(s32);
 s32 func_ov007_0215d954(s32);
 M2C_UNK func_ov007_0215de54(s32);
-extern s32 *data_ov007_0215e8cc;
 extern M2C_UNK func_02006890;
 
 void func_ov007_0215d790(void) {
@@ -91,25 +92,25 @@ void func_ov007_0215d790(void) {
     func_020c9304(temp_r5);
     func_020ca2ec();
     func_020c9154((void *) sp8);
-    temp_r4_2                         = func_020c90bc(temp_r5, (void *) sp8);
-    temp_r0_3                         = (Obj *) func_020ca604();
-    temp_r0_4                         = (Unk1 *) ((u8 *) temp_r0_3 + 0x3C);
+    temp_r4_2         = func_020c90bc(temp_r5, (void *) sp8);
+    temp_r0_3         = (Obj *) func_020ca604();
+    temp_r0_4         = (Unk1 *) ((u8 *) temp_r0_3 + 0x3C);
     temp_r0_3->unk_3c = 0;
-    temp_r0_4->unk_04    = 0x400;
-    temp_r0_4->unk_08    = 0;
+    temp_r0_4->unk_04 = 0x400;
+    temp_r0_4->unk_08 = 0;
     temp_r0_3->unk_30 = 0;
-    temp_r1                           = (Unk2 *) ((u8 *) temp_r0_3 + 0x30);
-    temp_r1->unk_04      = 0x3000;
-    temp_r1->unk_08      = 0x7000;
+    temp_r1           = (Unk2 *) ((u8 *) temp_r0_3 + 0x30);
+    temp_r1->unk_04   = 0x3000;
+    temp_r1->unk_08   = 0x7000;
     func_0206823c(temp_r0_4, temp_r1, (u8 *) temp_r0_3 + 0x48);
     temp_r0_5 = (u8 *) temp_r0_3 + 0x48;
     func_02006a20(temp_r0_5, temp_r0_5);
     ((Unk3 *) data_ov007_0215e8cc)->unk_00 = temp_r4_2;
     func_020d44f4();
     ((Unk3 *) data_ov007_0215e8cc)->unk_04 = func_02006cb4(temp_r5, 0x80);
-    temp_r4_3                                  = (Unk4 *) (((Unk3 *) data_ov007_0215e8cc)->unk_04);
-    temp_r4_3->unk_02             = 0;
-    sp4                                        = 0xC0;
+    temp_r4_3                              = (Unk4 *) (((Unk3 *) data_ov007_0215e8cc)->unk_04);
+    temp_r4_3->unk_02                      = 0;
+    sp4                                    = 0xC0;
     func_0206cbf8(sp4, temp_r4_3->unk_04, temp_r4_3->unk_00 * 8);
     func_020075b8(temp_r5);
     func_ov007_0215de54(temp_r5);

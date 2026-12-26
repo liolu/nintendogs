@@ -8,8 +8,7 @@ typedef struct {
     u16 unk_11e;
 } Obj;
 
-static inline u32 SwapOld(u32 v, u8 *p)
-{
+static inline u32 SwapOld(u32 v, u8 *p) {
     u32 old;
     *(u8 *) p = (u8) v;
     return old;
@@ -20,8 +19,7 @@ u32 func_02026e58(u8 *p);
 void func_ov003_0218a0f0(u8 *p, u32 v);
 u32 func_0203e5e8(u8 *p, u32 v);
 
-void func_ov003_021844fc(u8 *param_1)
-{
+void func_ov003_021844fc(u8 *param_1) {
     u32 iVar3;
     s32 iVar2;
     u32 bVar1;
@@ -37,6 +35,7 @@ void func_ov003_021844fc(u8 *param_1)
         bVar1 = SwapOld(0, param_1 + 185);
     }
     if (iVar2 != 0) {
-        func_0203e5e8(param_1, 238); return;
+        func_0203e5e8(param_1, 238);
+        return;
     }
 }

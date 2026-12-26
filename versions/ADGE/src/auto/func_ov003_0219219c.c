@@ -48,11 +48,11 @@ extern s32 func_020362a8(u8 *p, u8 *q);
 extern s32 func_0203535c(u8 *p);
 extern void func_02027e54(u8 *p, s32 a, s32 b);
 
-typedef struct { s32 v[3]; } T3;
+typedef struct {
+    s32 v[3];
+} T3;
 
-
-void func_ov003_0219219c(Unk1 *param_1)
-{
+void func_ov003_0219219c(Unk1 *param_1) {
     Unk2 *iVar5;
     s32 iVar6;
     s32 bVar1, bVar3, bVar4;
@@ -65,13 +65,13 @@ void func_ov003_0219219c(Unk1 *param_1)
     bVar1 = 0;
     if ((u8 *) iVar5 != 0) {
         func_02039128((u8 *) param_1);
-        *(T3 *)((u8 *) param_1 + 0x3b4) = *(T3 *)((u8 *) iVar5 + 0xbc);
-        obj = (Obj *) (*(u8 **)data_0215a064);
-        obj = (Obj *) (obj->unk_1c);
-        *(T3 *)((u8 *) param_1 + 0x278) = *(T3 *)((u8 *) obj + 0x30);
+        *(T3 *) ((u8 *) param_1 + 0x3b4) = *(T3 *) ((u8 *) iVar5 + 0xbc);
+        obj                              = (Obj *) (*(u8 **) data_0215a064);
+        obj                              = (Obj *) (obj->unk_1c);
+        *(T3 *) ((u8 *) param_1 + 0x278) = *(T3 *) ((u8 *) obj + 0x30);
         func_02037130((u8 *) param_1, 0x392);
-        func_0206823c((s32 *)((u8 *) param_1 + 0x3b4), (s32 *)((u8 *) param_1 + 0x2a0), aiStack_30);
-        func_0206823c((s32 *)((u8 *) param_1 + 0x278), (s32 *)((u8 *) param_1 + 0x2a0), aiStack_24);
+        func_0206823c((s32 *) ((u8 *) param_1 + 0x3b4), (s32 *) ((u8 *) param_1 + 0x2a0), aiStack_30);
+        func_0206823c((s32 *) ((u8 *) param_1 + 0x278), (s32 *) ((u8 *) param_1 + 0x2a0), aiStack_24);
         bVar3 = func_02009f28(aiStack_30, aiStack_24) == 0;
         bVar1 = param_1->unk_3b8 < 0x800;
     }
@@ -84,12 +84,14 @@ void func_ov003_0219219c(Unk1 *param_1)
         return;
     }
     param_1->unk_488 = param_1->unk_488 + 1;
-    if (*(u16 *)*(u8 **)data_0215a04c == 0x8003) {
+    if (*(u16 *) *(u8 **) data_0215a04c == 0x8003) {
         bVar4 = 0;
     } else if (param_1->unk_fa == 0x23) {
         bVar4 = 0;
     } else {
-        if ((u8 *) iVar5 == 0) goto B5d;
+        if ((u8 *) iVar5 == 0) {
+            goto B5d;
+        }
         if (iVar5->unk_90 == 0 || iVar5->unk_90 == 2) {
             bVar4 = 1;
         } else if (iVar5->unk_94 == 0x35 && func_020abb3c((u8 *) iVar5) == 0) {
@@ -97,7 +99,9 @@ void func_ov003_0219219c(Unk1 *param_1)
         } else {
             bVar4 = 0;
         }
-        if (bVar4 == 0) goto B26c;
+        if (bVar4 == 0) {
+            goto B26c;
+        }
     B5d:
         func_0203e5e8((u8 *) param_1, 0x5d);
         func_02035fd8((u8 *) param_1);
@@ -130,8 +134,12 @@ after:
         func_ov003_02198408((u8 *) param_1);
         return;
     }
-    if (bVar3 != 0) goto CALLB;
-    if (bVar1 == 0) goto CONT;
+    if (bVar3 != 0) {
+        goto CALLB;
+    }
+    if (bVar1 == 0) {
+        goto CONT;
+    }
 CALLB:
     func_ov003_02198408((u8 *) param_1);
     return;

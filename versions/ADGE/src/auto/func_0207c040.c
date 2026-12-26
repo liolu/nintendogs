@@ -21,9 +21,9 @@ typedef struct {
 } Obj;
 
 void func_0207c040(Obj *arg0, Unk1 *arg1) {
-    arg0->unk_00    = (s32) arg1->unk_18;
+    arg0->unk_00 = (s32) arg1->unk_18;
     arg0->unk_14 = (s32) arg1->unk_1c;
-    arg0->unk_04    = 0;
+    arg0->unk_04 = 0;
     arg0->unk_30 = 0;
     arg0->unk_34 = (s32) ((0 - arg1->unk_2e) * (arg1->unk_1c - 0x1000) * 0x10);
     arg0->unk_10 = 0;

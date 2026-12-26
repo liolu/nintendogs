@@ -1,6 +1,7 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte all" -pragma "unsigned_char on" */
 /* func_0205f19c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 /* MSL printf.c __pformatter */

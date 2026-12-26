@@ -24,7 +24,7 @@ void *func_020c9ffc(M2C_UNK arg0, s32 arg1) {
     temp_r0 = (Obj *) func_020038a8(arg0, 0x30);
     func_020ca530(temp_r0, 2);
     temp_r0->unk_14 = &func_020c9f64;
-    temp_r0->unk_18      = 0;
+    temp_r0->unk_18 = 0;
     func_0200657c((u8 *) temp_r0 + 0x1C);
     temp_r0->unk_24 = arg1;
     temp_r0->unk_28 = 0x7FFF;

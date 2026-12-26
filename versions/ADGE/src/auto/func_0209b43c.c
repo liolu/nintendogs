@@ -62,7 +62,7 @@ void func_0209b43c(Obj *param_1) {
             switch (iVar4) {
                 case 0:
                     *(u16 *) (0x1c18 + (u8 *) param_1) = bVar2;
-                    param_1->unk_1c1a = (u32) bVar1;
+                    param_1->unk_1c1a                  = (u32) bVar1;
                     func_020eb9fc(2, 1, 1);
                     func_020e23fc(0);
                     func_0208ff8c(0x22);
@@ -71,7 +71,7 @@ void func_0209b43c(Obj *param_1) {
                     return;
                 case 1:
                     *(u16 *) (0x1c18 + (u8 *) param_1) = bVar2;
-                    param_1->unk_1c1a = (u32) bVar1;
+                    param_1->unk_1c1a                  = (u32) bVar1;
                     func_020eb9fc(2, 3, 1);
                     func_020e23fc(0);
                     func_0208ff8c(0x22);
@@ -87,7 +87,7 @@ void func_0209b43c(Obj *param_1) {
             }
             func_020eb9fc(2, 1, 0);
             func_020eb9fc(2, 3, 0);
-            param_1->unk_04   = 0;
+            param_1->unk_04                 = 0;
             *(s32 *) (0xc + (u8 *) param_1) = 4;
             return;
         case 4:

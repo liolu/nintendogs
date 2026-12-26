@@ -25,8 +25,8 @@ void func_020c4238(Obj *arg0, M2C_UNK arg1) {
     arg0->unk_1f4 = &func_020c3f1c;
     arg0->unk_1f8 = &func_020c38e4;
     arg0->unk_1f0 = &func_020c4234;
-    arg0->unk_214     = func_020038a8(arg1, 0xC);
-    temp_r4                            = arg0->unk_214;
-    *temp_r4                           = func_02102fd0(0x1E);
+    arg0->unk_214 = func_020038a8(arg1, 0xC);
+    temp_r4       = arg0->unk_214;
+    *temp_r4      = func_02102fd0(0x1E);
     func_02102f2c(0x1E, arg0);
 }

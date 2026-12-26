@@ -18,12 +18,12 @@ void func_02073838(M2C_UNK, M2C_UNK, M2C_UNK);
 void func_02073868(M2C_UNK);
 
 void func_020706f4(s32 arg0) {
-    ((Obj *) arg0)->unk_2e  = 0;
-    ((Obj *) arg0)->unk_2d  = 0;
+    ((Obj *) arg0)->unk_2e = 0;
+    ((Obj *) arg0)->unk_2d = 0;
     ((Obj *) arg0)->unk_34 = 0;
     ((Obj *) arg0)->unk_3e = 0;
-    ((Obj *) arg0)->unk_40  = 0x7F;
-    ((Obj *) arg0)->unk_41  = 0x7F;
+    ((Obj *) arg0)->unk_40 = 0x7F;
+    ((Obj *) arg0)->unk_41 = 0x7F;
     func_02073868(arg0 + 0x1C);
     func_02073838(arg0 + 0x1C, 0x7F00, 1);
 }

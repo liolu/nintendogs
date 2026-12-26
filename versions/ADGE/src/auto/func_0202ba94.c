@@ -19,58 +19,58 @@ typedef struct {
     u8 *unk_9e8;
 } Obj;
 
-typedef struct { u32 w[3]; } V3;
+typedef struct {
+    u32 w[3];
+} V3;
 
 extern void func_01ff8980(s32 *p);
 extern u32 func_02009f28(s32 *p, s32 *q);
 
-static inline void SwapOld(u8 *p, u32 v)
-{
+static inline void SwapOld(u8 *p, u32 v) {
     *(u8 *) p = (u8) v;
 }
 
-void func_0202ba94(u8 *param_1)
-{
+void func_0202ba94(u8 *param_1) {
     V3 loc;
     s32 t0;
     s32 t2;
     s32 iVar3;
     u32 bVar2;
 
-    loc = *(V3 *)(param_1 + 1168);
+    loc                        = *(V3 *) (param_1 + 1168);
     ((Obj *) param_1)->unk_260 = ((Obj *) param_1)->unk_2a0 - loc.w[0];
     ((Obj *) param_1)->unk_264 = 0;
     ((Obj *) param_1)->unk_268 = ((Obj *) param_1)->unk_2a8 - loc.w[2];
-    func_01ff8980((s32 *)(param_1 + 0x260));
-    t0 = ((Obj *) param_1)->unk_260 >> 3;
+    func_01ff8980((s32 *) (param_1 + 0x260));
+    t0                         = ((Obj *) param_1)->unk_260 >> 3;
     ((Obj *) param_1)->unk_260 = t0;
     ((Obj *) param_1)->unk_264 = 0x668;
-    t2 = ((Obj *) param_1)->unk_268 >> 3;
+    t2                         = ((Obj *) param_1)->unk_268 >> 3;
     ((Obj *) param_1)->unk_268 = t2;
-    bVar2 = func_02009f28((s32 *)(param_1 + 0x260), (s32 *)(param_1 + 0x18c));
+    bVar2                      = func_02009f28((s32 *) (param_1 + 0x260), (s32 *) (param_1 + 0x18c));
     if (bVar2 != 0) {
-        iVar3 = (s16)(*(s16 *)(((Obj *) param_1)->unk_9e8 + 0x1c) + -3000);
-        SwapOld((u8 *)(param_1 + 210), 1);
+        iVar3 = (s16) (*(s16 *) (((Obj *) param_1)->unk_9e8 + 0x1c) + -3000);
+        SwapOld((u8 *) (param_1 + 210), 1);
         if (iVar3 < 0) {
             iVar3 = 0;
         }
         if (iVar3 > 10000) {
             iVar3 = 10000;
         }
-        *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x1c) = (s16)iVar3;
-        ((Obj *) param_1)->unk_ea = 0x410;
-        ((Obj *) param_1)->unk_fa = 0;
+        *(s16 *) (((Obj *) param_1)->unk_9e8 + 0x1c) = (s16) iVar3;
+        ((Obj *) param_1)->unk_ea                    = 0x410;
+        ((Obj *) param_1)->unk_fa                    = 0;
         return;
     }
-    iVar3 = (s16)(*(s16 *)(((Obj *) param_1)->unk_9e8 + 0x1c) + -3000);
-    SwapOld((u8 *)(param_1 + 210), 1);
+    iVar3 = (s16) (*(s16 *) (((Obj *) param_1)->unk_9e8 + 0x1c) + -3000);
+    SwapOld((u8 *) (param_1 + 210), 1);
     if (iVar3 < 0) {
         iVar3 = 0;
     }
     if (iVar3 > 10000) {
         iVar3 = 10000;
     }
-    *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x1c) = (s16)iVar3;
-    ((Obj *) param_1)->unk_ea = 0x411;
-    ((Obj *) param_1)->unk_fa = 0;
+    *(s16 *) (((Obj *) param_1)->unk_9e8 + 0x1c) = (s16) iVar3;
+    ((Obj *) param_1)->unk_ea                    = 0x411;
+    ((Obj *) param_1)->unk_fa                    = 0;
 }

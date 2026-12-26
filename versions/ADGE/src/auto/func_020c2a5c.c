@@ -35,9 +35,9 @@ void func_020c2a5c(Obj *arg0, s32 arg1, s32 arg2) {
     func_020a7924((s32) arg0, (s16) arg2);
     M2C_FIELD((s32) arg0, void (**)(s32), 0x1F4) = func_020c27d0;
     M2C_FIELD((s32) arg0, void (**)(s32), 0x1F8) = func_020c26bc;
-    arg0->unk_1f0     = &func_020c2a38;
-    arg0->unk_214          = func_020038a8((s32 *) arg1, 4);
-    temp_r1                                = arg0->unk_214;
+    arg0->unk_1f0                                = &func_020c2a38;
+    arg0->unk_214                                = func_020038a8((s32 *) arg1, 4);
+    temp_r1                                      = arg0->unk_214;
     if (temp_r1 != 0) {
         *(M2C_UNK *) temp_r1 = 0;
     }

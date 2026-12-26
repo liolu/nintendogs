@@ -12,17 +12,15 @@ typedef struct {
     u16 state;
 } Obj;
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-u8 func_ov005_02162f74(u8 *param_1)
-{
+u8 func_ov005_02162f74(u8 *param_1) {
     u8 uVar1;
-    ((Obj *)param_1)->state = 348;
+    ((Obj *) param_1)->state = 348;
     SwapByte(5, param_1 + 147);
     SwapByte(1, param_1 + 153);
     SwapByte(2, param_1 + 151);

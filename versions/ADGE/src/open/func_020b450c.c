@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -38,10 +39,10 @@ void func_020b450c(Obj *dst, s32 *src, s32 arg2) {
     s32 n;
 
     *(Copy3 *) (s32) dst = *(Copy3 *) src;
-    v[0]           = -dst->unk_00;
-    v[1]           = 0;
-    v[2]           = -dst->unk_08;
-    g1             = data_0213eeb8;
+    v[0]                 = -dst->unk_00;
+    v[1]                 = 0;
+    v[2]                 = -dst->unk_08;
+    g1                   = data_0213eeb8;
     func_02006a20(v, v, &data_0213eeb8);
     w[0] = dst->unk_00;
     w[1] = 0;
@@ -50,9 +51,9 @@ void func_020b450c(Obj *dst, s32 *src, s32 arg2) {
     dst->unk_18 = 0;
     dst->unk_1c = 0x1000;
     dst->unk_20 = 0;
-    min                         = 0x64000;
-    count                       = 0;
-    max                         = 0;
+    min         = 0x64000;
+    count       = 0;
+    max         = 0;
     for (i = 0; i < 3; i++) {
         r = func_01ffdb08((s16) i);
         if (r != 0) {
@@ -69,13 +70,13 @@ void func_020b450c(Obj *dst, s32 *src, s32 arg2) {
     res = func_020a7e48();
     t   = func_02033bf4() / 2;
     if (count == 3) {
-        val                        = t * 7 / 6;
+        val         = t * 7 / 6;
         dst->unk_04 = data_0213ed20 + (s32) (((s64) data_0213ed1c * val + 0x800) >> 12);
     } else if (count == 2) {
-        val                        = t * 3 / 2;
+        val         = t * 3 / 2;
         dst->unk_04 = data_0213ed28 + (s32) (((s64) data_0213ed24 * val + 0x800) >> 12);
     } else {
-        val                        = t * 2;
+        val         = t * 2;
         dst->unk_04 = data_0213ed30 + (s32) (((s64) data_0213ed2c * val + 0x800) >> 12);
     }
     x = (s32) (((s64) func_02068480(func_02067ca0(val, arg2), res) * 0x1680000 + 0x80000) >> 20);

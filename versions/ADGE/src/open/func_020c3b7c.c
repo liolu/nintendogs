@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -36,7 +37,6 @@ void func_0208b81c(void *, M2C_UNK, s32 *);
 void func_020ceeac(s32);
 s32 func_020afc54(void *);
 void func_020b114c(void *, M2C_UNK, M2C_UNK, s32, s32, s32);
-extern s32 *data_0215a02c;
 void func_020c3b7c(Obj *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     Work3 work;
     Unk1 *temp_r4;
@@ -93,8 +93,7 @@ void func_020c3b7c(Obj *arg0, M2C_UNK arg1, M2C_UNK arg2) {
                 break;
         }
         func_020c9bf0(func_020a5fcc(), (u8 *) arg0 + 0xBC, sp14);
-        func_0208b8ac((u8 *) arg0 + 0x190, 6,
-                      arg0->unk_b4 <= 0 ? -arg0->unk_b4 : arg0->unk_b4, sp14);
+        func_0208b8ac((u8 *) arg0 + 0x190, 6, arg0->unk_b4 <= 0 ? -arg0->unk_b4 : arg0->unk_b4, sp14);
         func_0208b81c((u8 *) arg0 + 0x190, (s16) temp_r4->unk_08, sp14);
         func_020ceeac(temp_r4->unk_04);
         func_020afc54(arg0);

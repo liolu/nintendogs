@@ -2,6 +2,8 @@
 /* func_0203d3ec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x88];
     s8 unk_88;
@@ -17,18 +19,15 @@ typedef struct {
     u8 *unk_9e8;
 } Obj;
 
-extern u32 data_0214da84[];
 extern void func_0203de80(u8 *p);
 extern s32 func_020a5d54(void);
 extern void func_02029190(u8 *p, s32 a, s32 b, s32 c);
 
-static inline void SwapByte(u32 v, u8 *p)
-{
-    *(u8 *)(p) = (u8)(v);
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) (p) = (u8) (v);
 }
 
-void func_0203d0cc(u8 *param_1)
-{
+void func_0203d0cc(u8 *param_1) {
     s16 sVar1;
     s32 bVar2;
     s32 iVar3, iVar4;
@@ -37,34 +36,44 @@ void func_0203d0cc(u8 *param_1)
 
     if (((Obj *) param_1)->unk_8b == 3) {
         SwapByte(1, param_1 + 0xd2);
-        *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x1a) = 10000;
+        *(s16 *) (((Obj *) param_1)->unk_9e8 + 0x1a) = 10000;
     }
     func_0203de80(param_1);
     iVar3 = func_020a5d54();
-    if (((Obj *) param_1)->unk_88 != iVar3) goto ELSE;
+    if (((Obj *) param_1)->unk_88 != iVar3) {
+        goto ELSE;
+    }
 
-    if (((Obj *) param_1)->unk_8d == 3) goto T3;
-    if (((Obj *) param_1)->unk_8d == 4) goto T4;
-    P = *(u32 **)&data_0214da84;
+    if (((Obj *) param_1)->unk_8d == 3) {
+        goto T3;
+    }
+    if (((Obj *) param_1)->unk_8d == 4) {
+        goto T4;
+    }
+    P     = *(u32 **) &data_0214da84;
     uVar5 = *P * 0x10dcd + 1;
-    *P = uVar5;
-    iVar3 = (s16)(u16)((((u32)(u16)uVar5) * 5u) >> 16);
+    *P    = uVar5;
+    iVar3 = (s16) (u16) ((((u32) (u16) uVar5) * 5u) >> 16);
     goto COMMON2;
 T3:
-    P = *(u32 **)&data_0214da84;
+    P     = *(u32 **) &data_0214da84;
     uVar5 = *P * 0x10dcd + 1;
-    *P = uVar5;
-    iVar3 = (s16)((u16)((((u32)(u16)uVar5) * 5u) >> 16) + 10);
+    *P    = uVar5;
+    iVar3 = (s16) ((u16) ((((u32) (u16) uVar5) * 5u) >> 16) + 10);
     goto COMMON2;
 T4:
-    P = *(u32 **)&data_0214da84;
+    P     = *(u32 **) &data_0214da84;
     uVar5 = *P * 0x10dcd + 1;
-    *P = uVar5;
-    iVar3 = (s16)((u16)((((u32)(u16)uVar5) * 5u) >> 16) + 20);
+    *P    = uVar5;
+    iVar3 = (s16) ((u16) ((((u32) (u16) uVar5) * 5u) >> 16) + 20);
 COMMON2:
     sVar1 = ((Obj *) param_1)->unk_f0;
-    if (sVar1 < 4) goto A2;
-    if (sVar1 > 8) goto A2;
+    if (sVar1 < 4) {
+        goto A2;
+    }
+    if (sVar1 > 8) {
+        goto A2;
+    }
     bVar2 = 1;
     goto TEST2;
 A2:
@@ -72,14 +81,18 @@ A2:
         bVar2 = 1;
         goto TEST2;
     }
-    iVar4 = (s32)((Obj *) param_1)->unk_ea;
-    if (iVar4 < 0xf) goto B2;
+    iVar4 = (s32) ((Obj *) param_1)->unk_ea;
+    if (iVar4 < 0xf) {
+        goto B2;
+    }
     if (iVar4 <= 0x4b) {
         bVar2 = 1;
         goto TEST2;
     }
 B2:
-    if (iVar4 < 0x119) goto C2;
+    if (iVar4 < 0x119) {
+        goto C2;
+    }
     if (iVar4 <= 0x13c) {
         bVar2 = 1;
         goto TEST2;
@@ -91,14 +104,18 @@ TEST2:
         bVar2 = 0;
         goto CHK2;
     }
-    iVar4 = (s32)((Obj *) param_1)->unk_ea;
-    if (iVar4 < 0x478) goto R2a;
+    iVar4 = (s32) ((Obj *) param_1)->unk_ea;
+    if (iVar4 < 0x478) {
+        goto R2a;
+    }
     if (iVar4 <= 0x47e) {
         bVar2 = 0;
         goto CHK2;
     }
 R2a:
-    if (iVar4 < 0x4c7) goto R3a;
+    if (iVar4 < 0x4c7) {
+        goto R3a;
+    }
     if (iVar4 <= 0x4ca) {
         bVar2 = 0;
         goto CHK2;
@@ -108,8 +125,11 @@ R3a:
         bVar2 = 0;
         goto CHK2;
     }
-    if (sVar1 == 0x54) bVar2 = 0;
-    else bVar2 = 1;
+    if (sVar1 == 0x54) {
+        bVar2 = 0;
+    } else {
+        bVar2 = 1;
+    }
 CHK2:
     if (bVar2) {
         func_02029190(param_1, 1, 2, iVar3);
@@ -117,28 +137,36 @@ CHK2:
     return;
 
 ELSE:
-    if (((Obj *) param_1)->unk_8d == 3) goto E3;
-    if (((Obj *) param_1)->unk_8d == 4) goto E4;
-    P = *(u32 **)&data_0214da84;
+    if (((Obj *) param_1)->unk_8d == 3) {
+        goto E3;
+    }
+    if (((Obj *) param_1)->unk_8d == 4) {
+        goto E4;
+    }
+    P     = *(u32 **) &data_0214da84;
     uVar5 = *P * 0x10dcd + 1;
-    *P = uVar5;
-    iVar3 = (s16)(u16)((((u32)(u16)uVar5) * 5u) >> 16);
+    *P    = uVar5;
+    iVar3 = (s16) (u16) ((((u32) (u16) uVar5) * 5u) >> 16);
     goto COMMON1;
 E3:
-    P = *(u32 **)&data_0214da84;
+    P     = *(u32 **) &data_0214da84;
     uVar5 = *P * 0x10dcd + 1;
-    *P = uVar5;
-    iVar3 = (s16)((u16)((((u32)(u16)uVar5) * 5u) >> 16) + 10);
+    *P    = uVar5;
+    iVar3 = (s16) ((u16) ((((u32) (u16) uVar5) * 5u) >> 16) + 10);
     goto COMMON1;
 E4:
-    P = *(u32 **)&data_0214da84;
+    P     = *(u32 **) &data_0214da84;
     uVar5 = *P * 0x10dcd + 1;
-    *P = uVar5;
-    iVar3 = (s16)((u16)((((u32)(u16)uVar5) * 5u) >> 16) + 20);
+    *P    = uVar5;
+    iVar3 = (s16) ((u16) ((((u32) (u16) uVar5) * 5u) >> 16) + 20);
 COMMON1:
     sVar1 = ((Obj *) param_1)->unk_f0;
-    if (sVar1 < 4) goto A1;
-    if (sVar1 > 8) goto A1;
+    if (sVar1 < 4) {
+        goto A1;
+    }
+    if (sVar1 > 8) {
+        goto A1;
+    }
     bVar2 = 1;
     goto TEST1;
 A1:
@@ -146,14 +174,18 @@ A1:
         bVar2 = 1;
         goto TEST1;
     }
-    iVar4 = (s32)((Obj *) param_1)->unk_ea;
-    if (iVar4 < 0xf) goto B1;
+    iVar4 = (s32) ((Obj *) param_1)->unk_ea;
+    if (iVar4 < 0xf) {
+        goto B1;
+    }
     if (iVar4 <= 0x4b) {
         bVar2 = 1;
         goto TEST1;
     }
 B1:
-    if (iVar4 < 0x119) goto C1;
+    if (iVar4 < 0x119) {
+        goto C1;
+    }
     if (iVar4 <= 0x13c) {
         bVar2 = 1;
         goto TEST1;
@@ -165,14 +197,18 @@ TEST1:
         bVar2 = 0;
         goto CHK1;
     }
-    iVar4 = (s32)((Obj *) param_1)->unk_ea;
-    if (iVar4 < 0x478) goto R2b;
+    iVar4 = (s32) ((Obj *) param_1)->unk_ea;
+    if (iVar4 < 0x478) {
+        goto R2b;
+    }
     if (iVar4 <= 0x47e) {
         bVar2 = 0;
         goto CHK1;
     }
 R2b:
-    if (iVar4 < 0x4c7) goto R3b;
+    if (iVar4 < 0x4c7) {
+        goto R3b;
+    }
     if (iVar4 <= 0x4ca) {
         bVar2 = 0;
         goto CHK1;
@@ -182,8 +218,11 @@ R3b:
         bVar2 = 0;
         goto CHK1;
     }
-    if (sVar1 == 0x54) bVar2 = 0;
-    else bVar2 = 1;
+    if (sVar1 == 0x54) {
+        bVar2 = 0;
+    } else {
+        bVar2 = 1;
+    }
 CHK1:
     if (bVar2) {
         func_02029190(param_1, 1, 1, iVar3);

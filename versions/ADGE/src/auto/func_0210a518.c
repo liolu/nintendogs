@@ -1,7 +1,23 @@
 /* compiler: 1.2/base -pragma "optimization_level 2" */
 /* func_020f88cc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_00001d08[];
+extern u8 data_0214b5cc[];
+extern u8 data_0214b5dc[];
+extern u8 data_0214b5ec[];
+extern u8 data_0214b608[];
+extern u8 data_0214b618[];
+extern u8 data_02131970[];
+extern u8 data_0213197c[];
+extern u8 data_02131974[];
+extern u8 data_02131978[];
+extern u8 data_02131988[];
+extern u8 data_02131980[];
+extern u8 data_0214b630[];
+extern u8 data_0214b648[];
+extern u8 data_0214b660[];
+extern u8 data_0214b664[];
 
 typedef struct {
     u8 unk_00[0x2];
@@ -62,13 +78,13 @@ void func_0210a518(Obj *param_1) {
     u8 buf[12];
 
     func_01ffdb08((s16) * (s32 *) ((u8 *) param_1 + (u32) data_00001d08 + 4));
-    b                           = func_0202816c();
-    arr[0]                      = b + 2000;
-    arr[1]                      = b + 0x7d8;
-    arr[2]                      = b + 2016;
-    param_1->unk_08      = 0;
-    param_1->unk_00      = 0;
-    param_1->unk_04      = param_1->unk_00;
+    b                 = func_0202816c();
+    arr[0]            = b + 2000;
+    arr[1]            = b + 0x7d8;
+    arr[2]            = b + 2016;
+    param_1->unk_08   = 0;
+    param_1->unk_00   = 0;
+    param_1->unk_04   = param_1->unk_00;
     param_1->unk_1d08 = -2;
     func_020e7f9c(65);
     c4  = func_020e7ec4(65, data_0214b5cc);

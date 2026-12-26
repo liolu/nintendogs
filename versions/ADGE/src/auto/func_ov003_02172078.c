@@ -50,7 +50,7 @@ void func_ov003_02172078(Obj *arg0) {
     if (func_020399a4(arg0) == 0) {
         return;
     }
-    obj                   = (Unk1 *) ((u8 *) func_020a5fcc() + 0x88);
+    obj         = (Unk1 *) ((u8 *) func_020a5fcc() + 0x88);
     obj->unk_6c = 0;
     func_020a5a1c(2, arg0->unk_88);
 }

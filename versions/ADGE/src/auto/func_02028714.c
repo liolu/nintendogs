@@ -191,10 +191,10 @@ L264:
     }
 L348:
     if (((Obj *) p1)->unk_88 == ((Unk1 *) data_0214da84)->unk_07) {
-        q                   = (Unk2 *) ((u32) func_020a5fcc() + 136);
+        q         = (Unk2 *) ((u32) func_020a5fcc() + 136);
         q->unk_6c = 1;
     } else {
-        q                   = (Unk2 *) ((u32) func_020a5fcc() + 136);
+        q         = (Unk2 *) ((u32) func_020a5fcc() + 136);
         q->unk_6c = 0;
     }
 L384:

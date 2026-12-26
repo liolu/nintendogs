@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x8d];
     s8 unk_8d;
@@ -22,7 +24,6 @@ typedef struct {
     s32 unk8;
 } Struct12;
 
-extern u8 *data_0214da7c;
 s32 func_0200c488(s32, s32);
 s32 func_02009bc0(s32 *, s32 *);
 void func_02035b44(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
@@ -63,7 +64,7 @@ void func_02035b44(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
                 goto Lcopy;
             }
         }
-        *arg1                         = dist;
+        *arg1                    = dist;
         ((Unk1 *) arg0)->unk_13e = (s16) (i + 0xD);
     Lcopy:
         if (arg3 != 0) {

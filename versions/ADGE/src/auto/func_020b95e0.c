@@ -29,12 +29,12 @@ void func_020b95e0(Obj *arg0) {
     if (arg0->unk_6c == 1) {
         return;
     }
-    arg0->unk_30    = 2;
-    arg0->unk_3c    = -1;
-    arg0->unk_44    = 0;
-    arg0->unk_50    = 0x3C;
-    temp_r0                         = (u8 *) arg0 + 0xC;
-    temp_r3                         = (u8 *) arg0 + 0x54;
+    arg0->unk_30                           = 2;
+    arg0->unk_3c                           = -1;
+    arg0->unk_44                           = 0;
+    arg0->unk_50                           = 0x3C;
+    temp_r0                                = (u8 *) arg0 + 0xC;
+    temp_r3                                = (u8 *) arg0 + 0x54;
     *(M2C_S12 *) ((s8 *) (u8 *) arg0 + 84) = *(M2C_S12 *) ((s8 *) (u8 *) arg0 + 12);
 
     func_020bb8e0(arg0);

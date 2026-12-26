@@ -13,8 +13,8 @@ void *func_020c9720(s16 arg0, s16 arg1, void *arg2);
 void func_020ca9b8(Obj *arg0, s16 arg1, s16 arg2) {
     s16 i;
 
-    arg0->unk_6c   = arg2;
-    arg0->unk_74 = func_020c9720(arg1, arg2, (void *) (arg0->unk_1c + 4));
+    arg0->unk_6c                                    = arg2;
+    arg0->unk_74                                    = func_020c9720(arg1, arg2, (void *) (arg0->unk_1c + 4));
     *(s32 *) M2C_FIELD(arg0->unk_1c, void **, 0x5C) = (s32) arg0->unk_74;
     for (i = 0; i < arg0->unk_6c; i++) {
         *(s32 *) ((u8 *) arg0->unk_74 + i * 0x24) = 0;

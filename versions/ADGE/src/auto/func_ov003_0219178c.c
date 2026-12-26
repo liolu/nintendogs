@@ -14,8 +14,7 @@ void func_0203e5ac(u8 *p, s32 a, s32 b);
 void func_020142a4(u8 *p, s32 a);
 void func_0202fa5c(u8 *p);
 
-void func_ov003_0219178c(u8 *param_1)
-{
+void func_ov003_0219178c(u8 *param_1) {
     u16 uVar1;
     s32 iVar2;
 

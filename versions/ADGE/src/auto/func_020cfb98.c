@@ -41,7 +41,7 @@ void func_020cfb98(u8 *param_1, u32 *param_2, s32 *param_3) {
     }
     uVar5 = func_02080d64();
     func_02080d78(buf);
-    *(u32 *) puVar4       = (u32) (uVar5 & 0xffffffffULL);
+    *(u32 *) puVar4          = (u32) (uVar5 & 0xffffffffULL);
     ((Obj *) puVar4)->unk_04 = (u32) ((uVar5 >> 32) & 0xffffffffULL);
     func_02080df4(puVar4 + 8);
     puVar4[14] = (u8) param_3[2];

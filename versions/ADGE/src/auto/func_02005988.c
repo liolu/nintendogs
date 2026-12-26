@@ -14,27 +14,26 @@ extern void func_02005a68(void);
 extern void func_02005de4(void);
 extern void func_02005dc0(void);
 
-void func_02005988(u8 *param_1)
-{
+void func_02005988(u8 *param_1) {
     s32 i;
     int v;
     u8 *t;
     ((Obj *) param_1)->unk_00 = 1;
-    *(u16 *)(4 + param_1) = 3;
-    *(u16 *)(6 + param_1) = 1;
-    *(u16 *)(8 + param_1) = 0;
+    *(u16 *) (4 + param_1)    = 3;
+    *(u16 *) (6 + param_1)    = 1;
+    *(u16 *) (8 + param_1)    = 0;
     ((Obj *) param_1)->unk_0a = 0;
-    ((Obj *) param_1)->unk_10 = (u32)func_02005a68;
-    if (*(u16 *)(12 + param_1) == 0) {
-        ((Obj *) param_1)->unk_14 = (u32)func_02005de4;
+    ((Obj *) param_1)->unk_10 = (u32) func_02005a68;
+    if (*(u16 *) (12 + param_1) == 0) {
+        ((Obj *) param_1)->unk_14 = (u32) func_02005de4;
     } else {
-        ((Obj *) param_1)->unk_14 = (u32)func_02005dc0;
+        ((Obj *) param_1)->unk_14 = (u32) func_02005dc0;
     }
     i = 0;
     v = i;
     do {
-        t = param_1 + i + 26;
+        t  = param_1 + i + 26;
         *t = v;
-        i = i + 1;
+        i  = i + 1;
     } while (i < 192);
 }

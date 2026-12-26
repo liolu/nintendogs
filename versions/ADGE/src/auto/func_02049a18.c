@@ -61,8 +61,7 @@ void func_02049a18(Obj *param_1) {
         func_02027608((int) iVar4, (int) param_1 + 0x26c);
         func_02027644((int) iVar4, (int) param_1 + 0x3b4);
         func_01ff832c(0x5000, (int) ((u8 *) local_40 + 0), (int) param_1 + 0x2a0, (int) param_1 + 0x278);
-        iVar5 = local_34[0] * (local_28[0] - param_1->unk_2a0) +
-                local_34[2] * (local_28[2] - param_1->unk_2a8);
+        iVar5 = local_34[0] * (local_28[0] - param_1->unk_2a0) + local_34[2] * (local_28[2] - param_1->unk_2a8);
         if (iVar5 > 0) {
             func_01ff832c(0x4000, (int) ((u8 *) local_34 + 0), (int) param_1 + 0x278, (int) param_1 + 0x278);
             fl = 1;
@@ -73,19 +72,15 @@ void func_02049a18(Obj *param_1) {
         g1 = ((s32) ((((s64) (s32) (func_02028120((int) iVar4))) * (s32) (-3072) + 0x800) >> 12));
         g2 = ((s32) ((((s64) (s32) (func_02028120((int) iVar4))) * (s32) 15360 + 0x800) >> 12));
         if (fl == 0) {
-            param_1->unk_26c =
-                param_1->unk_26c + (((s32) ((((s64) (s32) (local_40[0])) * (s32) g1 + 0x800) >> 12)) +
-                                              ((s32) ((((s64) (s32) (local_34[0])) * (s32) g2 + 0x800) >> 12)));
-            param_1->unk_274 =
-                param_1->unk_274 + (((s32) ((((s64) (s32) (local_40[2])) * (s32) g1 + 0x800) >> 12)) +
-                                              ((s32) ((((s64) (s32) (local_34[2])) * (s32) g2 + 0x800) >> 12)));
+            param_1->unk_26c = param_1->unk_26c + (((s32) ((((s64) (s32) (local_40[0])) * (s32) g1 + 0x800) >> 12)) +
+                                                   ((s32) ((((s64) (s32) (local_34[0])) * (s32) g2 + 0x800) >> 12)));
+            param_1->unk_274 = param_1->unk_274 + (((s32) ((((s64) (s32) (local_40[2])) * (s32) g1 + 0x800) >> 12)) +
+                                                   ((s32) ((((s64) (s32) (local_34[2])) * (s32) g2 + 0x800) >> 12)));
         } else {
-            param_1->unk_26c =
-                param_1->unk_26c + (((s32) ((((s64) (s32) (local_40[0])) * (s32) g1 + 0x800) >> 12)) -
-                                              ((s32) ((((s64) (s32) (local_34[0])) * (s32) g2 + 0x800) >> 12)));
-            param_1->unk_274 =
-                param_1->unk_274 + (((s32) ((((s64) (s32) (local_40[2])) * (s32) g1 + 0x800) >> 12)) -
-                                              ((s32) ((((s64) (s32) (local_34[2])) * (s32) g2 + 0x800) >> 12)));
+            param_1->unk_26c = param_1->unk_26c + (((s32) ((((s64) (s32) (local_40[0])) * (s32) g1 + 0x800) >> 12)) -
+                                                   ((s32) ((((s64) (s32) (local_34[0])) * (s32) g2 + 0x800) >> 12)));
+            param_1->unk_274 = param_1->unk_274 + (((s32) ((((s64) (s32) (local_40[2])) * (s32) g1 + 0x800) >> 12)) -
+                                                   ((s32) ((((s64) (s32) (local_34[2])) * (s32) g2 + 0x800) >> 12)));
         }
         func_02037130((int) param_1, 0x300);
     }

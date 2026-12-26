@@ -23,7 +23,7 @@ void func_02113918(Obj *param_1) {
 
     uVar1                             = param_1->unk_06;
     *(u16 *) (func_020a5fcc() + 0x26) = uVar1;
-    param_1->unk_06            = param_1->unk_06 ^ 1;
+    param_1->unk_06                   = param_1->unk_06 ^ 1;
     if (param_1->unk_06 == 0) {
         *(vu16 *) 0x04000304 = *(vu16 *) 0x04000304 | 0x8000;
         func_020691bc(8);

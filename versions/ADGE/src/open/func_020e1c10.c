@@ -41,15 +41,15 @@ void func_020e1c10(s32 arg0, s32 arg1) {
     p = (Unk1 *) data_02159e70;
     if (p->unk_b8 == 2) {
         p->unk_1d0c = 2;
-        tmp                         = p->unk_1d0c;
-        q                           = (s32 *) ((char *) (s32 *) p + 0x1D0C);
+        tmp         = p->unk_1d0c;
+        q           = (s32 *) ((char *) (s32 *) p + 0x1D0C);
         if (tmp != 4) {
             q[1] = tmp;
         }
     }
     func_020dd9e4();
-    base                         = (Unk2 *) (data_02159fc4 + 0x160);
-    base->unk_04    = arg0;
+    base         = (Unk2 *) (data_02159fc4 + 0x160);
+    base->unk_04 = arg0;
     base->unk_18 = arg1;
     base->unk_1c = func_020d63cc(0, 0, 0x1AF6, 0);
     base->unk_20 = 1;

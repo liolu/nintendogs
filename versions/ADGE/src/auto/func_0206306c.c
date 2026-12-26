@@ -69,8 +69,8 @@ void func_0206306c(u8 *param_1, u8 *param_2, u8 *param_3) {
     }
     ((Obj *) param_1)->unk_02 = ((Unk1 *) param_2)->unk_02 + ((Unk2 *) param_3)->unk_02;
     if (uVar8 != 0) {
-        puVar7                 = puVar7 - 1;
-        *puVar7                = (u8) uVar8;
+        puVar7                    = puVar7 - 1;
+        *puVar7                   = (u8) uVar8;
         ((Obj *) param_1)->unk_02 = ((Obj *) param_1)->unk_02 + 1;
     }
     uVar8 = 0;

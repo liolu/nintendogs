@@ -79,9 +79,8 @@ void func_020fbc30(Obj *arg0) {
     arg0->unk_e0 = vec_c.x;
     arg0->unk_e4 = vec_c.y;
     arg0->unk_e8 = vec_c.z;
-    func_020aff08(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108,
-                  func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020fbe60, 0, &func_020fbe34,
-                  &func_020fbe1c, &func_020fbda4);
+    func_020aff08(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108, func_020b1d6c(arg0->unk_a0, arg0->unk_f8),
+                  &func_020fbe60, 0, &func_020fbe34, &func_020fbe1c, &func_020fbda4);
     arg0->unk_a8 = 0x1F40000;
     ++temp_r4->unk_00;
     if (temp_r4->unk_00 > 0xB4) {

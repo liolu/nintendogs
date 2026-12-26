@@ -34,8 +34,8 @@ typedef struct {
 } Blob;
 
 void func_02005690(Obj *arg0, Unk1 *arg1) {
-    *(Blob *) (u16 *) arg0                = *(Blob *) (u16 *) arg1;
-    arg0->unk_28 = 0;
+    *(Blob *) (u16 *) arg0 = *(Blob *) (u16 *) arg1;
+    arg0->unk_28           = 0;
     func_02005718((s32) ((u8 *) (u16 *) arg0 + 0x2C), arg1->unk_08);
     func_02005718((s32) ((u8 *) (u16 *) arg0 + 0x78), arg1->unk_0c);
     arg0->unk_74 = 0;

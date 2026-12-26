@@ -23,7 +23,7 @@ void func_02080020(Obj *arg0) {
         return;
     }
     do {
-        temp_r0                      = (Unk1 *) ((void *) func_0207ff40((s32) arg0));
+        temp_r0         = (Unk1 *) ((void *) func_0207ff40((s32) arg0));
         temp_r0->unk_08 = 0;
         temp_r0->unk_04 = 0;
         func_0207f5fc((s32) temp_r0);

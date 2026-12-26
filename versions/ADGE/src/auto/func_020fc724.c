@@ -1,7 +1,9 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_strength_reduction off" -pragma "opt_common_subs off" */
 /* func_020eaa20 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern s32 data_02149cb8[];
+extern s32 data_02149c84[];
 
 typedef struct {
     u8 unk_00[0x84];
@@ -67,8 +69,8 @@ void func_020fc724(Obj *param_1) {
     s32 aiStack_f0[13];
 
     func_02044980(param_1->unk_9c);
-    puVar14                  = param_1->unk_214;
-    iVar6                    = (Unk3 *) (((Unk1 *) data_0215a064)->unk_1c);
+    puVar14                         = param_1->unk_214;
+    iVar6                           = (Unk3 *) (((Unk1 *) data_0215a064)->unk_1c);
     *(T3 *) ((u8 *) param_1 + 0xbc) = *(T3 *) ((u8 *) iVar6 + 0x30);
 
     i = 0;
@@ -246,5 +248,5 @@ void func_020fc724(Obj *param_1) {
     func_0208b5c4((s32 *) ((u8 *) param_1 + 400), aiStack_bc[r4 + iVar15]);
     *(u32 *) ((u8 *) puVar14 + aiStack_f0[r4] * 16 + 0x38) = 0;
     puVar14[1]                                             = r5;
-    param_1->unk_a8                              = 0x1f40000;
+    param_1->unk_a8                                        = 0x1f40000;
 }

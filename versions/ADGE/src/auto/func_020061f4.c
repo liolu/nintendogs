@@ -15,8 +15,7 @@ typedef struct {
 extern u8 data_0214d5e0[];
 extern void func_020062a4(s32 a, s32 b);
 
-void func_020061f4(u32 param_1)
-{
+void func_020061f4(u32 param_1) {
     u32 uVar2;
     u32 uVar3;
     u32 uVar5;
@@ -26,20 +25,20 @@ void func_020061f4(u32 param_1)
     u16 *puVar8;
     s32 cnt;
 
-    cnt = ((Obj *) data_0214d5e0)->unk_14;
+    cnt    = ((Obj *) data_0214d5e0)->unk_14;
     puVar8 = (u16 *) ((Obj *) data_0214d5e0)->unk_08;
-    uVar3 = (u32)puVar8 + cnt;
-    uVar2 = ((Obj *) data_0214d5e0)->unk_04;
+    uVar3  = (u32) puVar8 + cnt;
+    uVar2  = ((Obj *) data_0214d5e0)->unk_04;
     if (uVar3 > uVar2) {
         return;
     }
     if (cnt == 1) {
-        mask = ((Obj *) data_0214d5e0)->unk_18;
+        mask  = ((Obj *) data_0214d5e0)->unk_18;
         uVar5 = 1;
         uVar4 = 1;
         uVar7 = 0;
         do {
-            uVar2 = (u16)uVar5;
+            uVar2 = (u16) uVar5;
             if ((uVar2 & mask) != 0) {
                 if ((uVar2 & param_1) != 0) {
                     uVar7 = uVar7 | uVar4;
@@ -51,9 +50,9 @@ void func_020061f4(u32 param_1)
             }
             uVar5 = uVar5 << 1;
         } while (uVar5 < 0x10000);
-        *(u8 *)puVar8 = (u8)uVar7;
+        *(u8 *) puVar8 = (u8) uVar7;
     } else {
-        *puVar8 = (u16)param_1;
+        *puVar8 = (u16) param_1;
     }
     func_020062a4(1, 1);
     if (((Obj *) data_0214d5e0)->unk_08 > ((Obj *) data_0214d5e0)->unk_0c) {

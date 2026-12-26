@@ -1,5 +1,6 @@
 #include "m2c.h"
-extern s32 *data_0215a050;
+
+#include "globals.h"
 s32 *func_020038a8(s32 arg0, s32 arg1);
 #pragma opt_strength_reduction off
 void func_02111d6c(s32 arg0) {

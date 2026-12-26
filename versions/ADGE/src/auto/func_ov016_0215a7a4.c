@@ -30,8 +30,7 @@ extern PadInfo data_0214d5fc;
 void func_ov016_0215a428(void);
 void func_ov016_0215a0a0(void);
 
-void func_ov016_0215a7a4(void)
-{
+void func_ov016_0215a7a4(void) {
     s32 x;
     s32 y;
     s16 tx;
@@ -41,8 +40,8 @@ void func_ov016_0215a7a4(void)
     if (tp->flags & 1) {
         tx = tp->x;
         ty = tp->y;
-        x = tx / 8 - 8;
-        y = ty / 8 - 8;
+        x  = tx / 8 - 8;
+        y  = ty / 8 - 8;
         if (x >= 0 && x < data_ov016_0215b260->w && y >= 0 && y < data_ov016_0215b260->h) {
             if (tp->flags & 2) {
                 if (data_ov016_0215b260->cells[y][x] == 0) {
@@ -52,18 +51,18 @@ void func_ov016_0215a7a4(void)
                 }
             }
             if (data_ov016_0215b260->mode != 0) {
-                data_ov016_0215b260->cells[y][x] = 1;
+                data_ov016_0215b260->cells[y][x]               = 1;
                 data_ov016_0215b260->map[(y + 8) * 32 + x + 8] = 2;
             } else {
-                data_ov016_0215b260->cells[y][x] = 0;
+                data_ov016_0215b260->cells[y][x]               = 0;
                 data_ov016_0215b260->map[(y + 8) * 32 + x + 8] = 1;
             }
         }
     }
-    if ((u16)(data_0214d5fc.cont & 0x200) && (u16)(data_0214d5fc.trg & 2)) {
+    if ((u16) (data_0214d5fc.cont & 0x200) && (u16) (data_0214d5fc.trg & 2)) {
         func_ov016_0215a428();
     }
-    if ((u16)(data_0214d5fc.trg & 0x20)) {
+    if ((u16) (data_0214d5fc.trg & 0x20)) {
         if (data_ov016_0215b260->w > 1) {
             s32 n;
             n = (data_ov016_0215b260->h + 1) / 2;
@@ -80,15 +79,16 @@ void func_ov016_0215a7a4(void)
             data_ov016_0215b260->w--;
         }
     }
-    if ((u16)(data_0214d5fc.trg & 0x10)) {
+    if ((u16) (data_0214d5fc.trg & 0x10)) {
         if (data_ov016_0215b260->w < 16) {
             for (y = 0; y < data_ov016_0215b260->h; y++) {
-                data_ov016_0215b260->map[(y + 8) * 32 + data_ov016_0215b260->w + 8] = data_ov016_0215b260->cells[y][data_ov016_0215b260->w] + 1;
+                data_ov016_0215b260->map[(y + 8) * 32 + data_ov016_0215b260->w + 8] =
+                    data_ov016_0215b260->cells[y][data_ov016_0215b260->w] + 1;
             }
             data_ov016_0215b260->w++;
         }
     }
-    if ((u16)(data_0214d5fc.trg & 0x40)) {
+    if ((u16) (data_0214d5fc.trg & 0x40)) {
         if (data_ov016_0215b260->h > 1) {
             s32 n;
             n = (data_ov016_0215b260->w + 1) / 2;
@@ -104,10 +104,11 @@ void func_ov016_0215a7a4(void)
             data_ov016_0215b260->h--;
         }
     }
-    if ((u16)(data_0214d5fc.trg & 0x80)) {
+    if ((u16) (data_0214d5fc.trg & 0x80)) {
         if (data_ov016_0215b260->h < 16) {
             for (x = 0; x < data_ov016_0215b260->w; x++) {
-                data_ov016_0215b260->map[(data_ov016_0215b260->h + 8) * 32 + x + 8] = data_ov016_0215b260->cells[data_ov016_0215b260->h][x] + 1;
+                data_ov016_0215b260->map[(data_ov016_0215b260->h + 8) * 32 + x + 8] =
+                    data_ov016_0215b260->cells[data_ov016_0215b260->h][x] + 1;
             }
             data_ov016_0215b260->h++;
         }

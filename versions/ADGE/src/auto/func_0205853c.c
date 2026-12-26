@@ -15,9 +15,9 @@ extern u8 func_020254dc(u8 *p);
 
 u8 func_0205853c(Obj *p) {
     u16 h;
-    h                       = func_0203801c();
+    h          = func_0203801c();
     p->unk_152 = h;
-    p->unk_93       = 5;
+    p->unk_93  = 5;
     func_02025dc4((u8 *) p);
     return func_020254dc((u8 *) p);
 }

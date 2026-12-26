@@ -16,7 +16,7 @@ extern void func_02023644(u8 *p, u32 a, u32 b);
 
 void func_0201de48(Obj *param_1) {
     param_1->unk_152 = 292;
-    param_1->unk_97              = 4;
+    param_1->unk_97  = 4;
     func_02026b9c((u8 *) param_1);
     func_02025ba0((u8 *) param_1);
     func_0202bdcc((u8 *) param_1);

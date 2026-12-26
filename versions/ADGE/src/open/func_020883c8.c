@@ -26,6 +26,6 @@ void func_020883c8(Unk2 *arg0) {
     if (temp_r1 != NULL) {
         temp_r1->unk_00 = temp_r2;
     }
-    node[0]                     = NULL;
+    node[0]      = NULL;
     arg0->unk_04 = node[0];
 }

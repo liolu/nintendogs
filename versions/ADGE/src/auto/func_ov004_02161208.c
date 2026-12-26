@@ -32,8 +32,7 @@ extern Game *data_ov004_0216e3c0;
 extern BytePos data_ov004_0216ddcc[4];
 extern Info data_ov004_0216dde8;
 
-void func_ov004_02161208(void)
-{
+void func_ov004_02161208(void) {
     s32 cnt[2];
     s32 m;
     s32 i;
@@ -51,7 +50,7 @@ void func_ov004_02161208(void)
         for (y = 0; y < 24; y++) {
             for (x = 0; x < 32; x++) {
                 cell = &data_ov004_0216e3c0->maps[i]->cells[y * 32] + x;
-                key = *cell;
+                key  = *cell;
                 for (m = 0; m < n; m++) {
                     if (key == data_ov004_0216e3c0->keys[m]) {
                         data_ov004_0216e3c0->pos[m][cnt[m]].x = x + data_ov004_0216ddcc[i].x;

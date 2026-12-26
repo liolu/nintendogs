@@ -17,10 +17,10 @@ extern u32 data_02159e3c;
 static inline void ResetSlotAt(u32 c, u32 o) {
     u8 *p = (u8 *) data_02159e38 + c + o;
     if (((Obj *) p)->unk_0c != data_02159e3c) {
-        *(u16 *) p         = 0xffff;
-        ((Obj *) p)->unk_02   = 0;
-        ((Obj *) p)->unk_04   = 0;
-        ((Obj *) p)->unk_08   = 0;
+        *(u16 *) p          = 0xffff;
+        ((Obj *) p)->unk_02 = 0;
+        ((Obj *) p)->unk_04 = 0;
+        ((Obj *) p)->unk_08 = 0;
         ((Obj *) p)->unk_0c = 0;
         {
             s16 k = 0;

@@ -32,48 +32,46 @@ extern void func_ov004_0215a3c4(u32 a);
 extern void func_ov004_0215a354(void);
 extern void func_0203e5e8(u8 *p, u32 n);
 
-static inline void ClearByte(u8 *p)
-{
-    u32 z = 0;
+static inline void ClearByte(u8 *p) {
+    u32 z     = 0;
     *(u8 *) p = (u8) z;
 }
 
-void func_ov004_02163fa0(u8 *param_1)
-{
-  s32 bVar2;
-  s32 iVar4;
-  s8 cVar1;
-  ((Obj *) param_1)->unk_484 = 0;
-  ((Obj *) param_1)->unk_2a0 = ((Obj *) param_1)->unk_2a0 - ((Obj *) param_1)->unk_484;
-  ((Obj *) param_1)->unk_3f0 = ((Obj *) param_1)->unk_3f0 - ((Obj *) param_1)->unk_484;
-  ((Obj *) param_1)->unk_3fc = ((Obj *) param_1)->unk_3fc - ((Obj *) param_1)->unk_484;
-  ((Obj *) param_1)->unk_488 = ((Obj *) param_1)->unk_488 + 1;
-  bVar2 = func_02106ef0();
-  if (bVar2 != 0) {
-    func_021058ac((u32) ((Obj *) param_1)->unk_484);
-  }
-  func_ov004_02168094(param_1);
-  if (((Obj *) param_1)->unk_fc == 0x50 && (bVar2 = func_02106ef0(), bVar2 != 0)) {
-    func_0210561c(param_1 + 0x354, func_02028120(param_1));
-  }
-  if (((Obj *) param_1)->unk_fc == 0x50 && (iVar4 = func_02106f0c(), iVar4 != 0) && ((Obj *) param_1)->unk_f0 == 0x4f) {
-    func_02029248(param_1);
-    cVar1 = ((Obj *) param_1)->unk_b7;
-    switch (cVar1) {
-    case 1:
-      func_ov004_0215a38c();
-      break;
-    case 2:
-      func_ov004_0215a3c4(1);
-      break;
-    case 3:
-      func_ov004_0215a354();
-      break;
+void func_ov004_02163fa0(u8 *param_1) {
+    s32 bVar2;
+    s32 iVar4;
+    s8 cVar1;
+    ((Obj *) param_1)->unk_484 = 0;
+    ((Obj *) param_1)->unk_2a0 = ((Obj *) param_1)->unk_2a0 - ((Obj *) param_1)->unk_484;
+    ((Obj *) param_1)->unk_3f0 = ((Obj *) param_1)->unk_3f0 - ((Obj *) param_1)->unk_484;
+    ((Obj *) param_1)->unk_3fc = ((Obj *) param_1)->unk_3fc - ((Obj *) param_1)->unk_484;
+    ((Obj *) param_1)->unk_488 = ((Obj *) param_1)->unk_488 + 1;
+    bVar2                      = func_02106ef0();
+    if (bVar2 != 0) {
+        func_021058ac((u32) ((Obj *) param_1)->unk_484);
     }
-    ClearByte(param_1 + 0xb7);
-  }
-  if (((Obj *) param_1)->unk_fc != 0xa0) {
-    return;
-  }
-  func_0203e5e8(param_1, 0x48b);
+    func_ov004_02168094(param_1);
+    if (((Obj *) param_1)->unk_fc == 0x50 && (bVar2 = func_02106ef0(), bVar2 != 0)) {
+        func_0210561c(param_1 + 0x354, func_02028120(param_1));
+    }
+    if (((Obj *) param_1)->unk_fc == 0x50 && (iVar4 = func_02106f0c(), iVar4 != 0) && ((Obj *) param_1)->unk_f0 == 0x4f) {
+        func_02029248(param_1);
+        cVar1 = ((Obj *) param_1)->unk_b7;
+        switch (cVar1) {
+            case 1:
+                func_ov004_0215a38c();
+                break;
+            case 2:
+                func_ov004_0215a3c4(1);
+                break;
+            case 3:
+                func_ov004_0215a354();
+                break;
+        }
+        ClearByte(param_1 + 0xb7);
+    }
+    if (((Obj *) param_1)->unk_fc != 0xa0) {
+        return;
+    }
+    func_0203e5e8(param_1, 0x48b);
 }

@@ -2,6 +2,8 @@
 /* func_ov005_02163180 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x44];
     s32 unk_44;
@@ -9,9 +11,6 @@ typedef struct {
     s32 unk_54;
 } Obj;
 typedef volatile s32 vs32;
-
-extern u32 data_ov005_02165fa0;
-extern s32 data_ov005_02165ce8;
 
 s32 func_01ffdb08(s32 a);
 void func_ov005_02161dec(s32 a, s32 b, s32 *c);
@@ -43,9 +42,9 @@ void func_ov005_02161220(Obj *param_1) {
     uVar5 = func_02028120(iVar4);
     st[8] += ((s32) (((s64) uVar5 * (2048) + 0x800) >> 12));
     func_02081b5c((u8 *) param_1, &st[3], &st[6]);
-    iVar6                     = func_02028120(iVar4);
-    uVar3                     = func_02028108(iVar4);
-    iVar4                     = *(vs32 *) &(&data_ov005_02165ce8)[uVar3];
+    iVar6           = func_02028120(iVar4);
+    uVar3           = func_02028108(iVar4);
+    iVar4           = *(vs32 *) &(&data_ov005_02165ce8)[uVar3];
     param_1->unk_44 = ((s32) (((s64) iVar4 * (iVar6) + 0x800) >> 12));
     param_1->unk_54 = *(s16 *) (*(u32 *) &data_ov005_02165fa0 + 8);
 }

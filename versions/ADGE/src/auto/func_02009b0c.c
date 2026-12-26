@@ -24,32 +24,31 @@ typedef struct {
     s8 unk_83f;
 } Obj;
 
-void func_02009b0c(u8 *param_1)
-{
-    s16 i = 0;
-    Unk1 *q = (Unk1 *) (param_1);
+void func_02009b0c(u8 *param_1) {
+    s16 i    = 0;
+    Unk1 *q  = (Unk1 *) (param_1);
     u32 zero = 0;
-    s16 neg = -1;
+    s16 neg  = -1;
     do {
         Obj *b;
         s16 *hp;
-        *(u32 *)(param_1 + i * 4 + 0x8fc) = zero;
-        hp = (s16 *)(param_1 + i * 2);
+        *(u32 *) (param_1 + i * 4 + 0x8fc) = zero;
+        hp                                 = (s16 *) (param_1 + i * 2);
         hp += 1024;
-        hp[14] = neg;
-        b = (Obj *) (param_1 + i);
+        hp[14]     = neg;
+        b          = (Obj *) (param_1 + i);
         b->unk_838 = -1;
         b->unk_831 = -1;
         b->unk_82a = -1;
         b->unk_83f = 1;
-        hp[35] = 0;
-        i = (s16)(i + 1);
+        hp[35]     = 0;
+        i          = (s16) (i + 1);
         q->unk_854 = zero;
         q->unk_858 = zero;
         q->unk_85c = zero;
         q->unk_8a8 = zero;
         q->unk_8ac = zero;
         q->unk_8b0 = zero;
-        q = (Unk1 *) ((u8 *) q + 12);
+        q          = (Unk1 *) ((u8 *) q + 12);
     } while (i < 7);
 }

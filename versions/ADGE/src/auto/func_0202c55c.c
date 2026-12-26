@@ -2,6 +2,8 @@
 /* func_0202c87c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x6c];
     s32 unk_6c;
@@ -19,9 +21,6 @@ typedef struct {
     u16 unk_112;
 } Obj;
 
-extern u8 *data_0214da84;
-extern s16 data_0213a36c[][9];
-extern s16 data_0213a100[][9];
 extern void func_0202d3cc(void *p);
 extern s32 func_0202d930(void *p, s32 a, s32 b, u16 c, u8 d, s32 e);
 extern s32 func_020a5d54(void);
@@ -52,7 +51,7 @@ s32 func_0202c55c(u8 *p, s32 param_2) {
             }
             do {
                 *((u8 *) p + 0xa8)             = 0;
-                ((Obj *) p)->unk_112    = 0;
+                ((Obj *) p)->unk_112           = 0;
                 (*(s16 *) ((u8 *) p + (0xf0))) = 111;
                 *((u8 *) p + 0xa5)             = 0;
                 *((u8 *) p + 0xa3)             = 0;
@@ -62,7 +61,7 @@ s32 func_0202c55c(u8 *p, s32 param_2) {
         case 3:
             do {
                 *((u8 *) p + 0xa8)             = 0;
-                ((Obj *) p)->unk_112    = 0;
+                ((Obj *) p)->unk_112           = 0;
                 (*(s16 *) ((u8 *) p + (0xf0))) = 111;
                 *((u8 *) p + 0xa5)             = 0;
                 *((u8 *) p + 0xa3)             = 0;
@@ -101,10 +100,10 @@ s32 func_0202c55c(u8 *p, s32 param_2) {
                     break;
             }
             if ((*(s8 *) ((u8 *) p + (0x88))) == ((Unk1 *) data_0214da84)->unk_07) {
-                obj                   = (Unk2 *) (func_020a5fcc() + 136);
+                obj         = (Unk2 *) (func_020a5fcc() + 136);
                 obj->unk_6c = 1;
             } else {
-                obj                   = (Unk2 *) (func_020a5fcc() + 136);
+                obj         = (Unk2 *) (func_020a5fcc() + 136);
                 obj->unk_6c = 0;
             }
         ret_ec:
@@ -114,7 +113,7 @@ s32 func_0202c55c(u8 *p, s32 param_2) {
             (*(s16 *) ((u8 *) p + (0xea))) = param_2 + 0x122;
             do {
                 *((u8 *) p + 0xa8)             = 0;
-                ((Obj *) p)->unk_112    = 0;
+                ((Obj *) p)->unk_112           = 0;
                 (*(s16 *) ((u8 *) p + (0xf0))) = 111;
                 *((u8 *) p + 0xa5)             = 0;
                 *((u8 *) p + 0xa3)             = 0;
@@ -124,7 +123,7 @@ s32 func_0202c55c(u8 *p, s32 param_2) {
             (*(s16 *) ((u8 *) p + (0xea))) = param_2 + 0x12b;
             do {
                 *((u8 *) p + 0xa8)             = 0;
-                ((Obj *) p)->unk_112    = 0;
+                ((Obj *) p)->unk_112           = 0;
                 (*(s16 *) ((u8 *) p + (0xf0))) = 111;
                 *((u8 *) p + 0xa5)             = 0;
                 *((u8 *) p + 0xa3)             = 0;
@@ -134,7 +133,7 @@ s32 func_0202c55c(u8 *p, s32 param_2) {
             (*(s16 *) ((u8 *) p + (0xea))) = param_2 + 0x134;
             do {
                 *((u8 *) p + 0xa8)             = 0;
-                ((Obj *) p)->unk_112    = 0;
+                ((Obj *) p)->unk_112           = 0;
                 (*(s16 *) ((u8 *) p + (0xf0))) = 111;
                 *((u8 *) p + 0xa5)             = 0;
                 *((u8 *) p + 0xa3)             = 0;
@@ -144,14 +143,14 @@ s32 func_0202c55c(u8 *p, s32 param_2) {
             (*(s16 *) ((u8 *) p + (0xea))) = param_2 + 0x119;
             do {
                 *((u8 *) p + 0xa8)             = 0;
-                ((Obj *) p)->unk_112    = 0;
+                ((Obj *) p)->unk_112           = 0;
                 (*(s16 *) ((u8 *) p + (0xf0))) = 111;
                 *((u8 *) p + 0xa5)             = 0;
                 *((u8 *) p + 0xa3)             = 0;
             } while (0);
             return 1;
         case 10:
-            row                              = p[0xa5];
+            row                            = p[0xa5];
             (*(s16 *) ((u8 *) p + (0xea))) = data_0213a36c[row][param_2];
             return 1;
         case 11:
@@ -159,7 +158,7 @@ s32 func_0202c55c(u8 *p, s32 param_2) {
             r   = data_0213a100[row][param_2];
             if (r != -1) {
                 (*(s16 *) ((u8 *) p + (0xea))) = r;
-                r                                = 1;
+                r                              = 1;
             } else {
                 r = 0;
             }
@@ -168,7 +167,7 @@ s32 func_0202c55c(u8 *p, s32 param_2) {
             }
             do {
                 *((u8 *) p + 0xa8)             = 0;
-                ((Obj *) p)->unk_112    = 0;
+                ((Obj *) p)->unk_112           = 0;
                 (*(s16 *) ((u8 *) p + (0xf0))) = 111;
                 *((u8 *) p + 0xa5)             = 0;
                 *((u8 *) p + 0xa3)             = 0;
@@ -189,7 +188,7 @@ dflt:
     }
     do {
         *((u8 *) p + 0xa8)             = 0;
-        ((Obj *) p)->unk_112    = 0;
+        ((Obj *) p)->unk_112           = 0;
         (*(s16 *) ((u8 *) p + (0xf0))) = 111;
         *((u8 *) p + 0xa5)             = 0;
         *((u8 *) p + 0xa3)             = 0;

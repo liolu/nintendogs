@@ -76,17 +76,14 @@ extern void func_0208efe4(s32 a);
 extern s32 func_ov004_02160d3c(s32 a);
 extern s32 func_ov004_0215ecdc(void);
 
-
-static inline s32 AbsI(s32 v)
-{
+static inline s32 AbsI(s32 v) {
     if (v <= 0) {
         v = -v;
     }
     return v;
 }
 
-void func_ov004_0215d640(void)
-{
+void func_ov004_0215d640(void) {
     TouchState *tp = &data_0214d624;
     s32 tx;
     s32 ty;
@@ -96,11 +93,11 @@ void func_ov004_0215d640(void)
     s32 moved;
     s16 i;
 
-    tx = (*tp).x;
-    ty = (*tp).y;
-    gx = -1;
-    gy = -1;
-    res = -1;
+    tx    = (*tp).x;
+    ty    = (*tp).y;
+    gx    = -1;
+    gy    = -1;
+    res   = -1;
     moved = 0;
     for (i = 0; i < 1; i++) {
         if (func_02044980(i) != 0) {
@@ -133,8 +130,8 @@ void func_ov004_0215d640(void)
     }
     if ((*tp).flags & 1) {
         Piece *pb = data_ov004_0216e3c0->pb;
-        gx = (tx + pb->px) >> 3;
-        gy = (ty + pb->py) >> 3;
+        gx        = (tx + pb->px) >> 3;
+        gy        = (ty + pb->py) >> 3;
         if (!((*tp).flags & 2)) {
             if ((tx & 7) <= 1 && gx == pb->x + 1) {
                 gx = pb->x;
@@ -237,7 +234,7 @@ void func_ov004_0215d640(void)
                     func_ov004_02160aec();
                     data_ov004_0216e3c0->f12f4 = 1;
                     if (data_ov004_0216e3c0->pb->n == 0) {
-                        data_ov004_0216e3c0->f20 = 1;
+                        data_ov004_0216e3c0->f20   = 1;
                         data_ov004_0216e3c0->f12f4 = 0;
                     }
                     func_0208efe4(1);
@@ -245,7 +242,7 @@ void func_ov004_0215d640(void)
                 }
                 data_ov004_0216e3c0->f12f4 = 0;
                 if (near == data_ov004_0216e3c0->pb->n - 1) {
-                    data_ov004_0216e3c0->f20 = 1;
+                    data_ov004_0216e3c0->f20   = 1;
                     data_ov004_0216e3c0->f12f4 = 0;
                 }
             }
@@ -270,8 +267,8 @@ void func_ov004_0215d640(void)
         }
     }
     if (moved == 0 && data_ov004_0216e3c0->f20 == 0 && data_ov004_0216e3c0->f12f4 == 0 && ((*tp).flags & 2)) {
-        s32 bx = tx >> 3;
-        s32 by = ty >> 3;
+        s32 bx   = tx >> 3;
+        s32 by   = ty >> 3;
         u32 edge = 0;
         if (bx < 5) {
             if (data_ov004_0216e3c0->cam.cx != 0) {
@@ -310,7 +307,7 @@ void func_ov004_0215d640(void)
         } else if (func_ov004_02160d3c(0) != 0) {
             func_ov004_02160d3c(1);
             data_ov004_0216e3c0->f12ec = 0;
-            moved = 1;
+            moved                      = 1;
         }
     }
     if (data_ov004_0216e3c0->f20 == 0 && data_ov004_0216e3c0->f12f4 == 0 && moved == 0) {
@@ -320,43 +317,43 @@ void func_ov004_0215d640(void)
         }
     }
     if (moved != 0) {
-        Game *g = data_ov004_0216e3c0;
+        Game *g     = data_ov004_0216e3c0;
         u16 *scroll = g->cam.scroll;
-        Cam *cam = &g->cam;
+        Cam *cam    = &g->cam;
         switch (cam->cx) {
-        case 0:
-            scroll[0] = 0;
-            break;
-        case 1:
-            scroll[0] = 120;
-            break;
-        case 2:
-            scroll[0] = 240;
-            break;
+            case 0:
+                scroll[0] = 0;
+                break;
+            case 1:
+                scroll[0] = 120;
+                break;
+            case 2:
+                scroll[0] = 240;
+                break;
         }
         switch (cam->cy) {
-        case 0:
-            scroll[1] = 0;
-            break;
-        case 1:
-            scroll[1] = 96;
-            break;
-        case 2:
-            scroll[1] = 192;
-            break;
+            case 0:
+                scroll[1] = 0;
+                break;
+            case 1:
+                scroll[1] = 96;
+                break;
+            case 2:
+                scroll[1] = 192;
+                break;
         }
         data_ov004_0216e3c0->cam.ox = data_ov004_0216e3c0->pb->px;
         data_ov004_0216e3c0->cam.oy = data_ov004_0216e3c0->pb->py;
-        data_ov004_0216e3c0->f08 = 0;
-        data_ov004_0216e3c0->state = 1;
-        data_ov004_0216e3c0->f20 = 0;
+        data_ov004_0216e3c0->f08    = 0;
+        data_ov004_0216e3c0->state  = 1;
+        data_ov004_0216e3c0->f20    = 0;
         return;
     }
     {
-        Game *g = data_ov004_0216e3c0;
+        Game *g   = data_ov004_0216e3c0;
         Piece *pb = g->pb;
         if (pb->n > 1 && pb->x == g->f1c && pb->y == g->f1d) {
-            g->f12f0 = 0;
+            g->f12f0                   = 0;
             data_ov004_0216e3c0->state = 2;
             data_ov004_0216e3c0->f36cc = 0;
         } else {

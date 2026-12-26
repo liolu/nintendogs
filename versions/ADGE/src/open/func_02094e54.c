@@ -36,11 +36,11 @@ s32 func_02094e54(s32 arg0, u8 *arg1) {
             if (*(u16 *) q == 0 || ((Obj *) q)->unk_02 != 0x100) {
                 r |= 1 << i;
             }
-            base                   = (Unk1 *) (data_0215467c[arg0] + off);
+            base         = (Unk1 *) (data_0215467c[arg0] + off);
             base->unk_a8 = (s8 *) q;
-            p                      = (Unk2 *) (data_0215467c[arg0] + off);
+            p            = (Unk2 *) (data_0215467c[arg0] + off);
             if (*(u16 *) (p->unk_a8) != 0) {
-                p->unk_94                         = 0;
+                p->unk_94                                   = 0;
                 *(s32 *) (data_0215467c[arg0] + off + 0x98) = 1;
             }
         } else {

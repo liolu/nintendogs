@@ -2,6 +2,8 @@
 /* func_ov019_0215e304 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x4];
     u16 unk_04;
@@ -41,7 +43,6 @@ typedef struct {
     s32 w[3];
 } V3;
 
-extern s16 data_02124e68[];
 extern void func_02067690(u32 *a, u32 *b, s32 c, s32 d);
 extern void func_01ff810c(u32 *a, u32 *b, u32 *c);
 extern u8 *func_ov019_0215f240(void);
@@ -101,14 +102,14 @@ void func_ov019_0215c3a4(Obj *p) {
     i6     = (s32) (*(u16 *) (p->unk_ac + 6)) >> 4;
     func_02067690(auStack_9c, vec, data_02124e68[i6 * 2], data_02124e68[i6 * 2 + 1]);
     func_01ff810c((u32 *) ((u8 *) p + 0x48), auStack_9c, (u32 *) ((u8 *) p + 0x48));
-    o                = (Unk1 *) (p->unk_ac);
+    o         = (Unk1 *) (p->unk_ac);
     o->unk_04 = o->unk_04 + o->unk_06;
-    bVar9            = 0;
-    m1               = -1;
-    local_d8         = 0;
-    local_b0         = 0;
-    local_ac         = 0;
-    counter          = 0;
+    bVar9     = 0;
+    m1        = -1;
+    local_d8  = 0;
+    local_b0  = 0;
+    local_ac  = 0;
+    counter   = 0;
     do {
         i6 = *(s16 *) (p->unk_ac + counter * 2 + 8);
         if (i6 != -1) {
@@ -145,8 +146,7 @@ void func_ov019_0215c3a4(Obj *p) {
                             func_01ff8058(local_48, (u32 *) ((u8 *) p + 0x48), (u32 *) local_48);
                             func_02068270((u32 *) ((u8 *) p + 0x3c), local_48, local_48);
                             uVar8 =
-                                (s32) ((((s64) data_02124e68[((s32) (*(u16 *) (p->unk_ac + 4)) >> 4) * 2]) * 1024 +
-                                        0x800) >>
+                                (s32) ((((s64) data_02124e68[((s32) (*(u16 *) (p->unk_ac + 4)) >> 4) * 2]) * 1024 + 0x800) >>
                                        12);
                             i6 = uVar8 * 6;
                             if (i6 < 0) {
@@ -188,12 +188,12 @@ void func_ov019_0215c3a4(Obj *p) {
                             func_0200b0bc((s32 *) &vC, unaff_r7, unaff_r6, unaff_r8, unaff_r7, unaff_r5, unaff_r4, unaff_r11,
                                           local_e0)) {
                             **(u32 **) ((u8 *) p + 0xac) = 1;
-                            t68                   = o->unk_68;
-                            t64                   = o->unk_64;
-                            t60                   = o->unk_60;
-                            local_48[3]           = t60;
-                            local_48[4]           = t64;
-                            local_48[5]           = t68;
+                            t68                          = o->unk_68;
+                            t64                          = o->unk_64;
+                            t60                          = o->unk_60;
+                            local_48[3]                  = t60;
+                            local_48[4]                  = t64;
+                            local_48[5]                  = t68;
                             func_0206823c((s32 *) ((u8 *) o + 0x3c), (s32 *) ((u8 *) p + 0x3c), aiStack_30);
                             if (func_02009ea8(&local_48[3], aiStack_30)) {
                                 *(s16 *) (o->unk_ac + 6) = 0x200;
@@ -201,9 +201,9 @@ void func_ov019_0215c3a4(Obj *p) {
                                 *(u16 *) (o->unk_ac + 6) = 0xfe00;
                             }
                             o->unk_1e = 6;
-                            i6                  = local_b0;
-                            vq                  = p->unk_ac;
-                            k                   = o->unk_1c;
+                            i6        = local_b0;
+                            vq        = p->unk_ac;
+                            k         = o->unk_1c;
                             do {
                                 if (k == *(s16 *) (vq + i6 * 2 + 8)) {
                                     *(s16 *) (vq + i6 * 2 + 8) = m1;

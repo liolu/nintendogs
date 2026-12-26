@@ -97,16 +97,16 @@ void func_0211f5f4(Obj *param_1, s32 param_2, u32 param_3, u16 *param_4, s32 par
         return;
     }
     if (iVar9 >= 0) {
-        uVar2                = *((u8 *) puVar3 + 2);
-        pb                   = (Unk1 *) ((u8 *) param_1 + iVar9 * 4);
-        pb->unk_66 = (u16) param_3;
-        *((u8 *) pb + 0x68)         = (u8) (u32) param_4;
-        *((u8 *) pb + 0x69)         = (u8) uVar2;
+        uVar2               = *((u8 *) puVar3 + 2);
+        pb                  = (Unk1 *) ((u8 *) param_1 + iVar9 * 4);
+        pb->unk_66          = (u16) param_3;
+        *((u8 *) pb + 0x68) = (u8) (u32) param_4;
+        *((u8 *) pb + 0x69) = (u8) uVar2;
         return;
     }
-    uVar2                = *((u8 *) puVar3 + 2);
-    pb                   = (Unk1 *) ((u8 *) param_1 + iVar8 * 4);
-    pb->unk_66 = (u16) param_3;
-    *((u8 *) pb + 0x68)         = (u8) (u32) param_4;
-    *((u8 *) pb + 0x69)         = (u8) uVar2;
+    uVar2               = *((u8 *) puVar3 + 2);
+    pb                  = (Unk1 *) ((u8 *) param_1 + iVar8 * 4);
+    pb->unk_66          = (u16) param_3;
+    *((u8 *) pb + 0x68) = (u8) (u32) param_4;
+    *((u8 *) pb + 0x69) = (u8) uVar2;
 }

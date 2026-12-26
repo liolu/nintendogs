@@ -11,21 +11,19 @@ void func_020264e4(int a);
 void func_02025594(int a);
 void func_0202d804(int a, int b);
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_ov003_021667c4(int param_1)
-{
+void func_ov003_021667c4(int param_1) {
     s16 k;
     u8 *q;
-    k = 118;
-    q = (u8 *)param_1 + 256;
+    k                   = 118;
+    q                   = (u8 *) param_1 + 256;
     ((Obj *) q)->unk_52 = k;
-    SwapByte(1, (u8 *)(param_1 + 151));
+    SwapByte(1, (u8 *) (param_1 + 151));
     func_020264e4(param_1);
     func_02025594(param_1);
     func_0202d804(param_1, 5);

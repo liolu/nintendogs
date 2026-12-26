@@ -2,6 +2,8 @@
 /* func_ov003_02177624 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xa1];
     s8 unk_a1;
@@ -12,9 +14,6 @@ typedef struct {
     s16 unk_11e;
 } Obj;
 
-
-extern u8 *data_0214da80;
-
 extern s32 func_02028120(u8 *p);
 extern s32 func_02114564(u8 *g, u8 *p, s32 v);
 extern s32 func_0202dabc(u8 *p);
@@ -23,27 +22,32 @@ extern void func_0202f694(u8 *p);
 extern s32 func_0203614c(u8 *p);
 extern void func_0203e5e8(u8 *p, u32 a);
 
-void func_ov003_021756c4(Obj *p)
-{
+void func_ov003_021756c4(Obj *p) {
     s32 v1;
     s32 v2;
     s32 r;
 
     v1 = func_02028120((u8 *) p);
     v2 = func_02028120((u8 *) p);
-    r = func_02114564(data_0214da80, (u8 *) p + 888, ((s32)(((s64)(((s32)(((s64) v2 * (v1) + 0x800) >> 12))) * (0x1004u) + 0x800) >> 12)));
-    if (r != 0)
+    r  = func_02114564(((u8 *) data_0214da80), (u8 *) p + 888,
+                       ((s32) (((s64) (((s32) (((s64) v2 * (v1) + 0x800) >> 12))) * (0x1004u) + 0x800) >> 12)));
+    if (r != 0) {
         goto fail;
+    }
     v1 = func_02028120((u8 *) p);
     v2 = func_02028120((u8 *) p);
-    r = func_02114564(data_0214da80, (u8 *) p + 900, ((s32)(((s64)(((s32)(((s64) v2 * (v1) + 0x800) >> 12))) * (0x14d2u) + 0x800) >> 12)));
-    if (r != 0)
+    r  = func_02114564(((u8 *) data_0214da80), (u8 *) p + 900,
+                       ((s32) (((s64) (((s32) (((s64) v2 * (v1) + 0x800) >> 12))) * (0x14d2u) + 0x800) >> 12)));
+    if (r != 0) {
         goto fail;
+    }
     v1 = func_02028120((u8 *) p);
     v2 = func_02028120((u8 *) p);
-    r = func_02114564(data_0214da80, (u8 *) p + 840, ((s32)(((s64)(((s32)(((s64) v2 * (v1) + 0x800) >> 12))) * (0x14d2u) + 0x800) >> 12)));
-    if (r == 0)
+    r  = func_02114564(((u8 *) data_0214da80), (u8 *) p + 840,
+                       ((s32) (((s64) (((s32) (((s64) v2 * (v1) + 0x800) >> 12))) * (0x14d2u) + 0x800) >> 12)));
+    if (r == 0) {
         goto succ;
+    }
 fail:
     p->unk_11c = 0;
     p->unk_11e = 1;
@@ -64,7 +68,8 @@ flag:
         func_0203e5e8((u8 *) p, 236);
         return;
     }
-    if (func_0203614c((u8 *) p) != 0)
+    if (func_0203614c((u8 *) p) != 0) {
         return;
+    }
     func_0203e5e8((u8 *) p, 236);
 }

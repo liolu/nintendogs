@@ -27,8 +27,8 @@ void func_02007f88(Obj *arg0) {
     if ((s32) arg0 == 0) {
         return;
     }
-    a                            = *(T3 *) ((u8 *) base + 0x2E8);
-    a.y                          = 0;
+    a            = *(T3 *) ((u8 *) base + 0x2E8);
+    a.y          = 0;
     arg0->unk_20 = a.x + M2C_FIELD(M2C_FIELD(arg0->unk_18, void **, 0), s32 *, 4);
     arg0->unk_24 = a.y + M2C_FIELD(M2C_FIELD(arg0->unk_18, void **, 0), s32 *, 8);
     arg0->unk_28 = a.z + M2C_FIELD(M2C_FIELD(arg0->unk_18, void **, 0), s32 *, 0xC);

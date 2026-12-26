@@ -48,10 +48,9 @@ void func_02075754(Obj *arg0) {
     }
     if (!(arg0->unk_08 & 0x100) && (var_r1 == 0)) {
         temp_r0 = (Unk1 *) (arg0->unk_00);
-        func_02077928((s32) ((u8 *) temp_r0 + (temp_r0->unk_01 | (temp_r0->unk_02 << 8) |
-                                        (temp_r0->unk_03 << 0x10) | (temp_r0->unk_04 << 0x18))),
-                      temp_r0->unk_05 | (temp_r0->unk_06 << 8) |
-                          (temp_r0->unk_07 << 0x10) | (temp_r0->unk_08 << 0x18));
+        func_02077928((s32) ((u8 *) temp_r0 + (temp_r0->unk_01 | (temp_r0->unk_02 << 8) | (temp_r0->unk_03 << 0x10) |
+                                               (temp_r0->unk_04 << 0x18))),
+                      temp_r0->unk_05 | (temp_r0->unk_06 << 8) | (temp_r0->unk_07 << 0x10) | (temp_r0->unk_08 << 0x18));
     }
     if (var_r4 == 3) {
         arg0->unk_08 = (s32) (arg0->unk_08 & ~0x40);

@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 void func_020b2a54(s32 arg0, s32 *arg1) {
     s32 local[4];

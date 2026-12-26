@@ -18,15 +18,15 @@ void func_0206ed14(Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 hi;
     s32 lo;
 
-    h                            = func_02070154();
-    arg0->unk_00    = arg1;
-    arg0->unk_08    = 0;
-    arg0->unk_0c  = 0;
+    h            = func_02070154();
+    arg0->unk_00 = arg1;
+    arg0->unk_08 = 0;
+    arg0->unk_0c = 0;
     arg0->unk_10 = 0;
-    hi                           = (s32) (_s32_div_f(arg1, h) >> 32) != 0;
-    lo                           = (s32) _s32_div_f(arg1, h);
+    hi           = (s32) (_s32_div_f(arg1, h) >> 32) != 0;
+    lo           = (s32) _s32_div_f(arg1, h);
     lo += hi;
-    arg0->unk_04    = lo;
+    arg0->unk_04 = lo;
     arg0->unk_14 = arg2;
     arg0->unk_18 = arg3;
     func_0206cd2c(arg2, 0, func_0206ff7c(arg1));

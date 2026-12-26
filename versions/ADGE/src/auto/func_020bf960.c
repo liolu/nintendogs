@@ -1,7 +1,7 @@
 #include "engine.h"
 #include "m2c.h"
-#include "globals.h"
 
+#include "globals.h"
 
 s32 func_020bf960(s32 arg0) {
     if ((u32) arg0 < 0x17U) {

@@ -1,5 +1,6 @@
 #include "m2c.h"
-#include "globals.h"
+
+extern u8 data_02150e60[];
 
 typedef struct {
     u16 unk_00;
@@ -67,14 +68,14 @@ void func_0210e770(void) {
     h = ((Obj *) data_0215a044)->unk_04;
     (*(void (**)(void *))(h + 0x10))(h);
 
-    p                      = (Unk1 *) (((Obj *) data_0215a044)->unk_0c);
+    p         = (Unk1 *) (((Obj *) data_0215a044)->unk_0c);
     p->unk_02 = 0;
-    fill1                  = 0xC0;
+    fill1     = 0xC0;
     func_0206cbf8(fill1, p->unk_04, p->unk_00 << 3);
 
-    p                      = (Unk1 *) (((Obj *) data_0215a044)->unk_10);
+    p         = (Unk1 *) (((Obj *) data_0215a044)->unk_10);
     p->unk_02 = 0;
-    fill2                  = 0xC0;
+    fill2     = 0xC0;
     func_0206cbf8(fill2, p->unk_04, p->unk_00 << 3);
 
     if (data_02159e70 != NULL) {

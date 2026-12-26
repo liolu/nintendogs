@@ -1,7 +1,10 @@
 /* compiler: 1.2/base */
 /* func_020e2acc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u32 data_02149b18[];
 
 typedef struct {
     u8 unk_00[0x4];
@@ -58,7 +61,6 @@ typedef struct {
 } Twelve;
 
 extern u8 *data_0215a064;
-extern u32 data_02149b5c[];
 extern s32 func_02044980(s32 a);
 extern void func_020a8128(u8 *p, s32 *q);
 extern void func_020a7fdc(u8 *p, u32 *q);
@@ -140,13 +142,13 @@ void func_020f47d4(Obj *param_1) {
             uVar10               = _s32_div_f((u32) iVar7->unk_04, iVar7->unk_08);
             iVar5                = local_68[(s32) uVar10];
             iVar3                = iVar7->unk_04 - iVar5;
-            iVar7->unk_04 = iVar3;
+            iVar7->unk_04        = iVar3;
             if (iVar7->unk_04 < 0x78000) {
                 param_1->unk_a6 = 1;
             }
             if (iVar7->unk_04 < 0) {
-                iVar7->unk_04 = 0;
-                param_1->unk_a6   = 2;
+                iVar7->unk_04   = 0;
+                param_1->unk_a6 = 2;
             }
             if (iVar7->unk_04 > 0) {
                 func_0208d030(iVar5);
@@ -161,13 +163,13 @@ void func_020f47d4(Obj *param_1) {
             uVar10               = _s32_div_f((u32) iVar7->unk_04, iVar7->unk_08);
             iVar5                = local_3c[(s32) uVar10];
             iVar3                = iVar7->unk_04 - iVar5;
-            iVar7->unk_04 = iVar3;
+            iVar7->unk_04        = iVar3;
             if (iVar7->unk_04 < 0x78000) {
                 param_1->unk_a6 = 1;
             }
             if (iVar7->unk_04 < 0) {
-                iVar7->unk_04 = 0;
-                param_1->unk_a6   = 2;
+                iVar7->unk_04   = 0;
+                param_1->unk_a6 = 2;
             }
             if (iVar7->unk_04 > 0) {
                 func_0208d030(iVar5);
@@ -181,10 +183,10 @@ void func_020f47d4(Obj *param_1) {
         case 0:
             break;
     }
-    iVar8                                    = (Unk4 *) (param_1->unk_214);
-    uVar10                                   = _s32_div_f(iVar8->unk_04, (u32) iVar8->unk_08);
-    iVar7                                    = (Unk3 *) ((s32) (uVar10 >> 32));
-    iVar5                                    = 0;
+    iVar8                          = (Unk4 *) (param_1->unk_214);
+    uVar10                         = _s32_div_f(iVar8->unk_04, (u32) iVar8->unk_08);
+    iVar7                          = (Unk3 *) ((s32) (uVar10 >> 32));
+    iVar5                          = 0;
     *(s32 *) (iVar8->unk_a4 + 0xc) = (s32) iVar7;
     if (param_1->unk_90 != 2 && param_1->unk_90 != 3) {
         iVar5 = (s32) iVar7 * 8;

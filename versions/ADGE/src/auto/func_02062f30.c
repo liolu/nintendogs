@@ -15,8 +15,8 @@ void func_02062f30(u8 *param_1, u8 *param_2, u16 param_3) {
     u32 uVar3;
 
     ((Obj *) param_1)->unk_02 = param_3;
-    uVar1                  = 0;
-    *param_1               = (u8) uVar1;
+    uVar1                     = 0;
+    *param_1                  = (u8) uVar1;
     for (; ((s32) uVar1 < 0x20 && (*(u8 *) param_2 != 0)); param_2 = param_2 + 1, uVar1 = uVar1 + 1) {
         puVar4  = param_1 + uVar1 + 5;
         *puVar4 = (u8) (*param_2 - 0x30);

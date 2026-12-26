@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-extern void *data_0214da84;
+#include "globals.h"
 
 typedef struct {
     s32 f0;

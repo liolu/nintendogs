@@ -2,6 +2,8 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xa8];
     s32 unk_a8;
@@ -9,8 +11,6 @@ typedef struct {
 
 void func_0208f350(M2C_UNK);
 void func_020907d0(M2C_UNK, M2C_UNK);
-
-extern void *data_02159e70;
 
 void func_020dda80(void) {
     if (((Obj *) data_02159e70)->unk_a8 == 7) {

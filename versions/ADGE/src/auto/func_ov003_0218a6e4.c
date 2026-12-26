@@ -2,10 +2,11 @@
 /* func_ov003_0218c644 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     s32 x, y, z;
 } Vec3;
-extern void *data_0215a064;
 void func_0203e5e8(u8 *obj, s32 v);
 
 BOOL func_ov003_0218a6e4(u8 *p) {

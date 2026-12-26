@@ -1,6 +1,7 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" */
 /* func_ov005_0216699c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -38,33 +39,31 @@ extern u32 func_ov005_0216483c;
 extern u32 func_ov005_021640a8;
 extern u32 func_ov005_021649e0;
 
-static inline void SwapByte(u32 v, u8 *p)
-{
-  *(u8 *) p = (u8) v;
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
 }
 
-void func_ov005_02164a3c(int param_1, int param_2)
-{
-  char acStack_50[68];
-  u8 *q;
-  u32 iVar2;
+void func_ov005_02164a3c(int param_1, int param_2) {
+    char acStack_50[68];
+    u8 *q;
+    u32 iVar2;
 
-  func_020a7924(param_1, 0x6f);
-  ((Obj *) param_1)->unk_1f4 = (u32)&func_ov005_0216483c;
-  ((Obj *) param_1)->unk_1f8 = (u32)&func_ov005_021640a8;
-  ((Obj *) param_1)->unk_1f0 = (u32)&func_ov005_021649e0;
-  ((Obj *) param_1)->unk_214 = func_020038a8(param_2, 0x24);
-  q = (u8 *) ((Obj *) param_1)->unk_214;
-  *(s16 *)q = -1;
-  ((Unk1 *) q)->unk_20 = 0;
-  ((Unk1 *) q)->unk_1c = 0;
-  func_020782bc(*(u32 *)(((Obj *) param_1)->unk_1c + 8), 1, 0x1f0000);
-  func_020ca944(param_1, param_2, 1);
-  func_0205ece8(acStack_50, 64, &data_ov005_02165f5c, ((Obj *) param_1)->unk_1ec);
-  iVar2 = func_0207e0d0(acStack_50);
-  iVar2 = func_02078714(iVar2, 0);
-  q = ((Obj *) param_1)->unk_78;
-  func_020c93d4((u32)q, iVar2);
-  SwapByte(0, q);
-  ((Unk1 *) q)->unk_08 = 0x1000;
+    func_020a7924(param_1, 0x6f);
+    ((Obj *) param_1)->unk_1f4 = (u32) &func_ov005_0216483c;
+    ((Obj *) param_1)->unk_1f8 = (u32) &func_ov005_021640a8;
+    ((Obj *) param_1)->unk_1f0 = (u32) &func_ov005_021649e0;
+    ((Obj *) param_1)->unk_214 = func_020038a8(param_2, 0x24);
+    q                          = (u8 *) ((Obj *) param_1)->unk_214;
+    *(s16 *) q                 = -1;
+    ((Unk1 *) q)->unk_20       = 0;
+    ((Unk1 *) q)->unk_1c       = 0;
+    func_020782bc(*(u32 *) (((Obj *) param_1)->unk_1c + 8), 1, 0x1f0000);
+    func_020ca944(param_1, param_2, 1);
+    func_0205ece8(acStack_50, 64, &data_ov005_02165f5c, ((Obj *) param_1)->unk_1ec);
+    iVar2 = func_0207e0d0(acStack_50);
+    iVar2 = func_02078714(iVar2, 0);
+    q     = ((Obj *) param_1)->unk_78;
+    func_020c93d4((u32) q, iVar2);
+    SwapByte(0, q);
+    ((Unk1 *) q)->unk_08 = 0x1000;
 }

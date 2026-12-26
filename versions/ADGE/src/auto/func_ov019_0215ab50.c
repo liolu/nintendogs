@@ -24,9 +24,9 @@ void func_ov019_0215ab50(Obj *arg0, Unk1 *arg1) {
     if (arg0 == NULL) {
         return;
     }
-    c                          = arg0->unk_a8;
-    b                          = arg0->unk_9c;
-    a                          = arg0->unk_90;
+    c            = arg0->unk_a8;
+    b            = arg0->unk_9c;
+    a            = arg0->unk_90;
     arg1->unk_00 = a;
     arg1->unk_04 = b;
     arg1->unk_08 = c;

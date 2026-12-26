@@ -10,8 +10,8 @@ typedef struct {
 } Obj;
 
 void func_020d5a48(s32 arg0, Obj *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    arg1->unk_00   = arg0;
-    arg1->unk_04   = (s16) arg2;
-    arg1->unk_08   = arg3;
+    arg1->unk_00 = arg0;
+    arg1->unk_04 = (s16) arg2;
+    arg1->unk_08 = arg3;
     arg1->unk_0c = arg4;
 }

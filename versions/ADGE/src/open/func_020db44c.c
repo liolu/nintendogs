@@ -1,6 +1,7 @@
 #include "m2c.h"
 
-extern void *data_02159e74;
+#include "globals.h"
+
 void func_0206cbc4(u16, void *, s32);
 
 static inline void MI_CpuFill16(void *dest, u16 data, u32 size) {

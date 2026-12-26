@@ -16,9 +16,9 @@ void func_020b47fc(Obj *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (arg2 != 0) {
         *(Unk12 *) (M2C_UNK) arg0                = *(Unk12 *) arg1;
         *(Unk12 *) ((s8 *) (M2C_UNK) arg0 + 0xC) = *(Unk12 *) ((s8 *) arg2 + 0xBC);
-        arg0->unk_18  = 0;
-        arg0->unk_1c  = 0x1000;
-        arg0->unk_20  = 0;
-        arg0->unk_24  = 0x14000;
+        arg0->unk_18                             = 0;
+        arg0->unk_1c                             = 0x1000;
+        arg0->unk_20                             = 0;
+        arg0->unk_24                             = 0x14000;
     }
 }

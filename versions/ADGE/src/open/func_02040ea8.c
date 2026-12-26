@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x88];
     s8 unk_88;
@@ -16,7 +18,6 @@ typedef struct {
 s64 func_020d5068(void);
 void func_020412ec(s32, s64);
 void func_02041a2c(s32);
-extern s32 *data_0214da84;
 
 void func_02040ea8(Obj *arg0) {
     s64 v;
@@ -30,17 +31,17 @@ void func_02040ea8(Obj *arg0) {
     v = func_020d5068();
     func_020412ec((s32) arg0, v);
 
-    seed                          = data_0214da84;
-    r                             = *seed * 0x10DCD + 1;
-    *seed                         = r;
-    a                             = (s16) (u16) (r & 0xFFF);
+    seed          = data_0214da84;
+    r             = *seed * 0x10DCD + 1;
+    *seed         = r;
+    a             = (s16) (u16) (r & 0xFFF);
     arg0->unk_2a0 = FX_Mul(a, 0x14000) - 0xA000;
     arg0->unk_2a4 = 0;
 
-    seed                          = data_0214da84;
-    r                             = *seed * 0x10DCD + 1;
-    *seed                         = r;
-    a                             = (s16) (u16) (r & 0xFFF);
+    seed          = data_0214da84;
+    r             = *seed * 0x10DCD + 1;
+    *seed         = r;
+    a             = (s16) (u16) (r & 0xFFF);
     arg0->unk_2a8 = FX_Mul(a, 0x14000) - 0xA000;
 
     func_02041a2c((s32) arg0);
@@ -56,10 +57,10 @@ void func_02040ea8(Obj *arg0) {
             arg0->unk_ea = arg0->unk_88 + 4;
             break;
         case 5:
-            seed                         = data_0214da84;
-            r                            = *seed * 0x10DCD + 1;
-            *seed                        = r;
-            var_r1                       = arg0->unk_88;
+            seed         = data_0214da84;
+            r            = *seed * 0x10DCD + 1;
+            *seed        = r;
+            var_r1       = arg0->unk_88;
             arg0->unk_ea = (var_r1 << 1) + 7 + (u16) (((u32) r << 16) >> 31);
             break;
     }

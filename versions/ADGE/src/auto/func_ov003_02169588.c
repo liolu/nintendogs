@@ -16,14 +16,16 @@ extern void func_020264e4(u8 *p);
 extern void func_02025594(u8 *p);
 extern void func_0202d804(u8 *p, u32 v);
 
-typedef struct { u8 pad[0x152]; u16 s0; } Obj;
+typedef struct {
+    u8 pad[0x152];
+    u16 s0;
+} Obj;
 
-void func_ov003_02169588(Unk1 *p)
-{
-    ((Obj *)(u8 *) p)->s0 = 42;
-    p->unk_93 = 14;
-    p->unk_8f = func_020207bc((u8 *) p);
-    p->unk_97 = 1;
+void func_ov003_02169588(Unk1 *p) {
+    ((Obj *) (u8 *) p)->s0 = 42;
+    p->unk_93              = 14;
+    p->unk_8f              = func_020207bc((u8 *) p);
+    p->unk_97              = 1;
     func_020264e4((u8 *) p);
     func_02025594((u8 *) p);
     func_0202d804((u8 *) p, 3);

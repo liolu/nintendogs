@@ -2,8 +2,14 @@
 /* func_ov004_02163510 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-typedef struct { s32 a; s32 b; } Rec;
-typedef struct { u8 a; u8 b; } Pair;
+typedef struct {
+    s32 a;
+    s32 b;
+} Rec;
+typedef struct {
+    u8 a;
+    u8 b;
+} Pair;
 
 typedef struct {
     u8 unk_00[12];
@@ -48,21 +54,17 @@ extern s16 *data_0215a078;
 extern u8 data_ov004_0216ddcc[4][2];
 extern s8 data_ov004_0216ddf4[][4];
 
-
-static inline u16 Rand(void)
-{
-    u32 s = data_ov004_0216e3c0->seed * 0x10dcd + 1;
+static inline u16 Rand(void) {
+    u32 s                     = data_ov004_0216e3c0->seed * 0x10dcd + 1;
     data_ov004_0216e3c0->seed = s;
-    return (u16)s;
+    return (u16) s;
 }
 
-static inline u16 RandMax(u16 max)
-{
-    return (u16)(((u32)Rand() * max) >> 16);
+static inline u16 RandMax(u16 max) {
+    return (u16) (((u32) Rand() * max) >> 16);
 }
 
-void func_ov004_021615b0(void)
-{
+void func_ov004_021615b0(void) {
     s32 cnt[4];
     s8 used[20];
     Rec lists[4][20];
@@ -110,10 +112,10 @@ void func_ov004_021615b0(void)
             used[ii] = 0;
         }
         if (k < 4) {
-            idx = RandMax(cnt[k]);
-            used[idx] = 1;
-            data_ov004_0216e3c0->res->main[k].a = lists[k][idx].a;
-            data_ov004_0216e3c0->res->main[k].b = lists[k][idx].b;
+            idx                                   = RandMax(cnt[k]);
+            used[idx]                             = 1;
+            data_ov004_0216e3c0->res->main[k].a   = lists[k][idx].a;
+            data_ov004_0216e3c0->res->main[k].b   = lists[k][idx].b;
             data_ov004_0216e3c0->res->mainFlag[k] = 1;
         }
         for (j = 0; j < 2; j++) {
@@ -124,11 +126,11 @@ void func_ov004_021615b0(void)
                     flag = 1;
                 }
             }
-            used[r] = 1;
+            used[r]                                        = 1;
             (data_ov004_0216e3c0->res->sub + k * 2 + j)->a = lists[k][r].a;
             (data_ov004_0216e3c0->res->sub + k * 2 + j)->b = lists[k][r].b;
-            data_ov004_0216e3c0->res->subFlag[k][j] = 1;
-            data_ov004_0216e3c0->res->subX[k][j] = 0;
+            data_ov004_0216e3c0->res->subFlag[k][j]        = 1;
+            data_ov004_0216e3c0->res->subX[k][j]           = 0;
         }
         if (k < 8) {
             flag2 = 0;
@@ -138,7 +140,7 @@ void func_ov004_021615b0(void)
                     flag2 = 1;
                 }
             }
-            used[r] = 1;
+            used[r]                              = 1;
             data_ov004_0216e3c0->res->extra[k].a = lists[k][r].a;
             data_ov004_0216e3c0->res->extra[k].b = lists[k][r].b;
             if (data_ov004_0216ddf4[data_ov004_0216e3c0->res->sel][k] >= 0) {
@@ -149,6 +151,3 @@ void func_ov004_021615b0(void)
         }
     }
 }
-
-
-

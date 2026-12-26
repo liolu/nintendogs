@@ -2,6 +2,8 @@
 /* func_020d4228 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x6];
     u16 unk_06;
@@ -34,7 +36,6 @@ typedef struct {
     u32 unk_54;
 } Obj;
 
-extern u8 *data_02155660;
 extern void func_020bdc54(void);
 extern void func_020bde30(u8 *p);
 extern u32 func_020c0050(u8 *p);
@@ -88,7 +89,7 @@ ST3:
     q = (Unk2 *) func_020c081c();
     if (func_02080ed4((u8 *) q) != 0) {
         if (((Obj *) data_02155660)->unk_1c != 0) {
-            ((void (*)(u8 *)) ((Obj *) data_02155660)->unk_1c)(func_020c081c());
+            ((void (*)(u8 *))((Obj *) data_02155660)->unk_1c)(func_020c081c());
         }
     }
     q = (Unk2 *) func_020c081c();
@@ -136,7 +137,7 @@ L1f0:
     ((Obj *) data_02155660)->unk_3c = func_020bfba4(((Obj *) data_02155660)->unk_3c);
     func_020bf9a8(((Obj *) data_02155660)->unk_3c);
     if (((Obj *) data_02155660)->unk_40 == 1) {
-        q                = (Unk2 *) func_020c0828();
+        q         = (Unk2 *) func_020c0828();
         q->unk_06 = (u16) func_020bfb34();
     }
     if (func_020c0088((u32) func_020bde30, &hb[3]) != 0) {
@@ -178,7 +179,7 @@ L318:
     ((Obj *) data_02155660)->unk_3c = func_020bfba4(((Obj *) data_02155660)->unk_3c);
     func_020bf9a8(((Obj *) data_02155660)->unk_3c);
     if (((Obj *) data_02155660)->unk_40 == 1) {
-        q                = (Unk2 *) func_020c0828();
+        q         = (Unk2 *) func_020c0828();
         q->unk_06 = (u16) func_020bfb34();
     }
     if (func_020c0088((u32) func_020bde30, &hb[4]) != 0) {

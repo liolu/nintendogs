@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x24];
     s32 unk_24;
@@ -40,8 +42,6 @@ typedef struct {
     Vec unk_0x24;
 } UnkArg1;
 
-extern void *data_027c0b64;
-
 void func_020bd064(const UnkSub *arg0, s32 arg1, void *arg2);
 s32 func_02067ca0(s32 num, s32 den);
 s32 func_02067cbc(const Vec *a, const Vec *b);
@@ -70,9 +70,9 @@ void func_020aadf8(s32 arg0, Obj *arg1) {
     func_02067010((Mtx43 *) buf, w, w, (s32) (((s64) v * m + 0x800) >> 12));
     func_0206ccdc((const Mtx43 *) (sub + 0x20), (Mtx43 *) (u8 *) arg1);
     func_01ff810c((const Mtx43 *) buf, (const Mtx43 *) (u8 *) arg1, (Mtx43 *) (u8 *) arg1);
-    x                      = v0.x;
-    z                      = v0.z;
-    y                      = v0.y;
+    x            = v0.x;
+    z            = v0.z;
+    y            = v0.y;
     arg1->unk_24 = x;
     arg1->unk_28 = y;
     arg1->unk_2c = z;

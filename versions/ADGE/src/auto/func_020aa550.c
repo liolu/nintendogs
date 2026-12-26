@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_020c0948 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {

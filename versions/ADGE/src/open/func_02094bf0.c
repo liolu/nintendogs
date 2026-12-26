@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x4];
     u32 unk_04;
@@ -20,7 +22,6 @@ typedef struct {
     u32 unk_00;
 } Obj;
 void func_0206cdc0(register const void *src, register void *dest, register u32 count); /* extern */
-extern void *data_021545d8;
 void func_02094bf0(void **arg0, u32 arg1) {
     Unk2 *temp_r7;
     Unk1 *temp_r6;
@@ -44,6 +45,6 @@ void func_02094bf0(void **arg0, u32 arg1) {
     temp_r7 = (Unk2 *) (temp_r5 + temp_r4);
     func_0206cdc0(temp_r6->unk_14, temp_r7->unk_14, 0x13C);
     M2C_FIELD(temp_r5, u32 *, temp_r4) = temp_r6->unk_00;
-    temp_r7->unk_04     = temp_r6->unk_04;
-    temp_r7->unk_08     = temp_r6->unk_08;
+    temp_r7->unk_04                    = temp_r6->unk_04;
+    temp_r7->unk_08                    = temp_r6->unk_08;
 }

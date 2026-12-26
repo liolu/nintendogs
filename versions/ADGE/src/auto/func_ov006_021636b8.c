@@ -14,22 +14,21 @@ typedef struct {
 extern void func_020266e8(u8 *p);
 extern void func_02025424(u8 *p);
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_ov006_021636b8(u8 *p)
-{
+void func_ov006_021636b8(u8 *p) {
     s32 k;
     ((Obj *) p)->unk_152 = 0x11;
-    k = (__typeof__(k))(656);
-    SwapByte(1, (u8 *)(p + 0xab));
+    k                    = (__typeof__(k)) (656);
+    SwapByte(1, (u8 *) (p + 0xab));
     ((Obj *) p)->unk_25c = -k;
     func_020266e8(p);
     func_02025424(p);
-    SwapByte(((Obj *) p)->unk_b0 | 8, (u8 *)(p + 0xb0));
-    SwapByte(((Obj *) p)->unk_b0 & ~1u, (u8 *)(p + 0xb0)); return;
+    SwapByte(((Obj *) p)->unk_b0 | 8, (u8 *) (p + 0xb0));
+    SwapByte(((Obj *) p)->unk_b0 & ~1u, (u8 *) (p + 0xb0));
+    return;
 }

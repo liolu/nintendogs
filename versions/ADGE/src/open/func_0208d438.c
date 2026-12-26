@@ -33,7 +33,7 @@ void func_020733c0(void *p, s32 a);
 s32 _s32_div_f(s32 a, s32 b);
 s32 func_0208d438(s32 arg0, s32 arg1) {
     Unk2 *q = (Unk2 *) (data_02154350);
-    Obj *p = (Obj *) (data_0215433c);
+    Obj *p  = (Obj *) (data_0215433c);
     s32 h;
 
     if (arg0 == 0x1D) {

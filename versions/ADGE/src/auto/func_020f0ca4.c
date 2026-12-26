@@ -27,11 +27,11 @@ typedef struct {
 
 void func_020f0ca4(Obj *arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4, u16 arg5, s32 arg6, s16 arg7, s16 arg8, s16 arg9,
                    s16 argA) {
-    arg0->unk_00    = arg1;
-    arg0->unk_04    = (s16) arg2;
-    arg0->unk_08    = arg3;
-    arg0->unk_0c  = arg4;
-    arg0->unk_0e  = arg5;
+    arg0->unk_00 = arg1;
+    arg0->unk_04 = (s16) arg2;
+    arg0->unk_08 = arg3;
+    arg0->unk_0c = arg4;
+    arg0->unk_0e = arg5;
     arg0->unk_10 = arg6;
     arg0->unk_14 = arg7;
     arg0->unk_16 = arg8;

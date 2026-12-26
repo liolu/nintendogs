@@ -21,7 +21,7 @@ u8 func_0201e27c(u8 *param_1) {
     u8 *q  = param_1 + 256;
     u8 *a;
     ((Obj *) q)->unk_52 = (u16) st;
-    a                 = param_1 + 147;
+    a                   = param_1 + 147;
     SwapByte(5, (u8 *) a);
     func_020266e8((u32) param_1);
     return func_02025c4c((u32) param_1);

@@ -1,7 +1,10 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_ov004_0215ce88 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern s32 data_ov004_0216e0ac[];
 
 typedef struct {
     u8 unk_00[0x10];
@@ -52,44 +55,43 @@ typedef struct {
 } Obj;
 
 extern u8 *data_ov004_0216e3c0;
-extern u8 *data_0215a044;
 extern void func_020e4d2c(s32 a, s32 b, u16 *c, u8 *d, s32 e);
 
-typedef struct { s32 w[17]; } T17;
+typedef struct {
+    s32 w[17];
+} T17;
 
-
-void func_ov004_0215af28(void)
-{
+void func_ov004_0215af28(void) {
     s32 iVar4;
     s32 i;
     s16 sv;
     T17 loc;
 
-    iVar4 = (300 - (((Obj *) data_ov004_0216e3c0)->unk_24 - *(s32 *)(((Obj *) data_ov004_0216e3c0)->unk_36c4 + 8))) * 0x80;
-    sv = (s16)(iVar4 / 300);
+    iVar4 = (300 - (((Obj *) data_ov004_0216e3c0)->unk_24 - *(s32 *) (((Obj *) data_ov004_0216e3c0)->unk_36c4 + 8))) * 0x80;
+    sv    = (s16) (iVar4 / 300);
     ((Obj *) data_ov004_0216e3c0)->unk_3564 = sv;
     ((Obj *) data_ov004_0216e3c0)->unk_3574 = sv;
     ((Obj *) data_ov004_0216e3c0)->unk_3584 = sv;
     ((Obj *) data_ov004_0216e3c0)->unk_3594 = sv;
-    iVar4 = (300 - ((Obj *) data_ov004_0216e3c0)->unk_24) * 0x80;
-    sv = (s16)(iVar4 / 300);
+    iVar4                                   = (300 - ((Obj *) data_ov004_0216e3c0)->unk_24) * 0x80;
+    sv                                      = (s16) (iVar4 / 300);
     ((Obj *) data_ov004_0216e3c0)->unk_3524 = sv;
     ((Obj *) data_ov004_0216e3c0)->unk_3534 = sv;
     ((Obj *) data_ov004_0216e3c0)->unk_3544 = sv;
     ((Obj *) data_ov004_0216e3c0)->unk_3554 = sv;
-    loc = *(T17 *)data_ov004_0216e0ac;
-    i = 0;
+    loc                                     = *(T17 *) data_ov004_0216e0ac;
+    i                                       = 0;
     do {
-        if ((u8)(s8)(*(s8 *)data_ov004_0216e3c0 - 2) <= 2) {
-            *(s32 *)(data_ov004_0216e3c0 + 0x3000 + loc.w[i] * 16 + 0x41c) = 0;
+        if ((u8) (s8) (*(s8 *) data_ov004_0216e3c0 - 2) <= 2) {
+            *(s32 *) (data_ov004_0216e3c0 + 0x3000 + loc.w[i] * 16 + 0x41c) = 0;
         } else {
-            *(s32 *)(data_ov004_0216e3c0 + 0x3000 + loc.w[i] * 16 + 0x41c) = 1;
+            *(s32 *) (data_ov004_0216e3c0 + 0x3000 + loc.w[i] * 16 + 0x41c) = 1;
         }
         i = i + 1;
     } while (i < 17);
-    if (*(u8 *)data_ov004_0216e3c0 <= 1) {
+    if (*(u8 *) data_ov004_0216e3c0 <= 1) {
         if (((Obj *) data_ov004_0216e3c0)->unk_33b8 != 0) {
-            ((Obj *) data_ov004_0216e3c0)->unk_33b8 = (u8)(((Obj *) data_ov004_0216e3c0)->unk_33b8 - 1);
+            ((Obj *) data_ov004_0216e3c0)->unk_33b8 = (u8) (((Obj *) data_ov004_0216e3c0)->unk_33b8 - 1);
         }
         if (((Obj *) data_ov004_0216e3c0)->unk_33b8 < 10) {
             if (((Obj *) data_ov004_0216e3c0)->unk_0c != 0) {
@@ -106,10 +108,10 @@ void func_ov004_0215af28(void)
             ((Obj *) data_ov004_0216e3c0)->unk_35fc = 0;
         }
         {
-            u8 v9 = data_ov004_0216e3c0[0x3000 + 0x3b9];
+            u8 v9  = data_ov004_0216e3c0[0x3000 + 0x3b9];
             u8 *b9 = data_ov004_0216e3c0 + 0x3000;
             if (v9 != 0) {
-                v9 = (u8)(v9 - 1);
+                v9        = (u8) (v9 - 1);
                 b9[0x3b9] = v9;
             }
         }

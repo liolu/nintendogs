@@ -1,7 +1,12 @@
 /* compiler: 1.2/base */
 /* func_020eba24 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_02149e04[];
+extern u8 data_02149e10[];
+extern u8 data_027c0bbc[];
+extern u8 data_02132470[];
+extern u8 data_02149e1c[];
 
 typedef struct {
     u8 unk_00[0x2c];
@@ -143,13 +148,13 @@ P0B: {
     ((Unk2 *) p300)->unk_08 = func_020ca23c(((Unk3 *) p336)->unk_08, (u32) ((Unk2 *) p300)->unk_04);
     func_020ca368(((Unk2 *) p300)->unk_08);
     ((Unk4 *) data_0215a030)->unk_02 = idx;
-    *(s16 *) data_0215a030       = 1;
+    *(s16 *) data_0215a030           = 1;
     return;
 }
 P1: {
-    s32 i12           = idx * 12;
-    u8 *p336          = g + 336;
-    u8 *rp            = p336 + i12;
+    s32 i12               = idx * 12;
+    u8 *p336              = g + 336;
+    u8 *rp                = p336 + i12;
     ((Unk5 *) rp)->unk_04 = func_020caa6c(((Unk5 *) rp)->unk_08, *(u32 *) (p336 + i12), *(u32 *) (g + i12 + 0x134));
     if (((Unk5 *) rp)->unk_04 != 0) {
         u32 c0 = data_027c0bbc[0];
@@ -159,17 +164,17 @@ P1: {
     }
     func_020ca78c(((Unk5 *) rp)->unk_04, 0x7fff);
     func_020ca73c(((Unk5 *) rp)->unk_04, 3);
-    o                   = ((Unk5 *) rp)->unk_04;
+    o                    = ((Unk5 *) rp)->unk_04;
     ((Unk6 *) o)->unk_20 = ((Unk6 *) o)->unk_20 | 8;
     ((Unk6 *) o)->unk_84 = 0;
     ((Unk6 *) o)->unk_86 = 0;
-    g1                  = data_0215a030;
+    g1                   = data_0215a030;
     if (((Unk7 *) g1)->unk_2c != 0) {
-        ((void (*)(s32, s32, s32)) ((Unk7 *) g1)->unk_2c)(0, idx, *(s16 *) (g1 + idx * 8 + 0x184));
+        ((void (*)(s32, s32, s32))((Unk7 *) g1)->unk_2c)(0, idx, *(s16 *) (g1 + idx * 8 + 0x184));
     }
     func_020ca4f4(data_0215a030 + 4, ((Unk5 *) rp)->unk_04);
     *(u32 *) (data_0215a030 + idx * 4 + 0x178) = 0;
-    ((Unk4 *) data_0215a030)->unk_174           = -1;
+    ((Unk4 *) data_0215a030)->unk_174          = -1;
     return;
 }
 LOOP: {
@@ -189,10 +194,10 @@ LOOP: {
                 *(u32 *) (data_0215a030 + (u32) i * 4 + 0x178) = 1;
             }
             ((Unk4 *) data_0215a030)->unk_174 = i;
-            *(s16 *) data_0215a030           = 0;
-            gq1                              = data_0215a030;
-            rec                              = gq1 + 0x30 + i * 84;
-            base                             = data_02132470 + *(s16 *) (gq1 + i * 8 + 0x184) * 168;
+            *(s16 *) data_0215a030            = 0;
+            gq1                               = data_0215a030;
+            rec                               = gq1 + 0x30 + i * 84;
+            base                              = data_02132470 + *(s16 *) (gq1 + i * 8 + 0x184) * 168;
             ((Unk1 *) rec)->unk_48            = *(u32 *) (base + *(u8 *) (gq1 + i * 8 + 0x187) * 4 + 0x90);
             func_0205ece8(buf2, 64, data_02149e1c, ((Unk1 *) rec)->unk_48);
             if (func_02087fcc(rec, buf2) != 0) {

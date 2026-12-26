@@ -15,14 +15,13 @@ extern void func_020264e4(int a);
 extern void func_02025594(int a);
 extern void func_0202d804(int a, int b);
 
-void func_ov003_02169aac(Obj *param_1)
-{
+void func_ov003_02169aac(Obj *param_1) {
     int iVar1;
 
     param_1->unk_152 = 113;
-    iVar1 = func_02020884((int) param_1);
-    param_1->unk_154 = (u16)iVar1;
-    param_1->unk_97 = 4;
+    iVar1            = func_02020884((int) param_1);
+    param_1->unk_154 = (u16) iVar1;
+    param_1->unk_97  = 4;
     func_020264e4((int) param_1);
     func_02025594((int) param_1);
     func_0202d804((int) param_1, 6);

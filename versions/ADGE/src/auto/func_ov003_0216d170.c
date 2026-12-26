@@ -12,10 +12,9 @@ typedef struct {
 extern void func_02026b9c(u8 *p);
 extern u8 func_02025538(u8 *p);
 
-u8 func_ov003_0216d170(Obj *param_1)
-{
-    param_1->unk_152 = 0;
-    param_1->unk_156 = 16;
+u8 func_ov003_0216d170(Obj *param_1) {
+    param_1->unk_152        = 0;
+    param_1->unk_156        = 16;
     *((u8 *) param_1 + 147) = 5;
     *((u8 *) param_1 + 151) = 1;
     func_02026b9c((u8 *) param_1);

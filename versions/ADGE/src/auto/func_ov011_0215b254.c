@@ -39,7 +39,7 @@ void func_ov011_0215b254(void *arg0) {
         }
         v = (u16) (data_0214d5fc[1] & 0x10);
         if (v != 0) {
-            v                   = b->unk_82 + 0x200;
+            v         = b->unk_82 + 0x200;
             b->unk_82 = (u16) v;
         }
     }

@@ -261,8 +261,8 @@ void func_02112674(void) {
         case 16:
             func_020c0b00();
             ((Unk3 *) data_02159e10)->unk_02 = 1;
-            iVar4->unk_04         = 17;
-            iVar4->unk_06         = 0;
+            iVar4->unk_04                    = 17;
+            iVar4->unk_06                    = 0;
             return;
         case 17:
             iVar4->unk_04 = 18;

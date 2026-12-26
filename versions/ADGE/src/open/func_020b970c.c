@@ -33,18 +33,18 @@ s32 func_02061d7c(void);
 void func_020a7dac(s32);
 void func_020a7d20(s32 *);
 void func_020b970c(Obj *arg0, void *arg1) {
-    arg0->unk_2c  = 1;
-    arg0->unk_28  = 0;
-    arg0->unk_30  = 2;
-    arg0->unk_34  = 0;
-    arg0->unk_38  = 0;
-    arg0->unk_3c  = -1;
-    arg0->unk_3e  = -1;
-    arg0->unk_40  = -1;
-    arg0->unk_44  = 0;
-    arg0->unk_48  = 0;
-    arg0->unk_4c  = 1;
-    arg0->unk_50  = 0;
+    arg0->unk_2c                         = 1;
+    arg0->unk_28                         = 0;
+    arg0->unk_30                         = 2;
+    arg0->unk_34                         = 0;
+    arg0->unk_38                         = 0;
+    arg0->unk_3c                         = -1;
+    arg0->unk_3e                         = -1;
+    arg0->unk_40                         = -1;
+    arg0->unk_44                         = 0;
+    arg0->unk_48                         = 0;
+    arg0->unk_4c                         = 1;
+    arg0->unk_50                         = 0;
     *(Blk *) ((u8 *) (u8 *) arg0 + 0x54) = *(Blk *) ((u8 *) (u8 *) arg0 + 0xC);
     if (func_020b2874() != 0) {
         arg0->unk_70 = 1;
@@ -57,9 +57,9 @@ void func_020b970c(Obj *arg0, void *arg1) {
         case 0: {
             s32 v[3];
 
-            v[0]                         = 0;
-            v[1]                         = 0;
-            v[2]                         = 0x1000;
+            v[0]         = 0;
+            v[1]         = 0;
+            v[2]         = 0x1000;
             arg0->unk_2c = 1;
             func_020a7d20(v);
             func_020a7dac((u16) (func_02061d7c() % 8 * 0x1FFF));
@@ -68,9 +68,9 @@ void func_020b970c(Obj *arg0, void *arg1) {
         case 1: {
             s32 v[3];
 
-            v[0]                         = 0;
-            v[1]                         = 0;
-            v[2]                         = 0x1000;
+            v[0]         = 0;
+            v[1]         = 0;
+            v[2]         = 0x1000;
             arg0->unk_2c = 4;
             func_020a7d20(v);
             break;
@@ -78,9 +78,9 @@ void func_020b970c(Obj *arg0, void *arg1) {
         case 2: {
             s32 v[3];
 
-            v[0]                         = 0x1000;
-            v[1]                         = 0;
-            v[2]                         = 0x1000;
+            v[0]         = 0x1000;
+            v[1]         = 0;
+            v[2]         = 0x1000;
             arg0->unk_2c = 5;
             func_020a7d20(v);
             break;
@@ -88,9 +88,9 @@ void func_020b970c(Obj *arg0, void *arg1) {
         case 3: {
             s32 v[3];
 
-            v[0]                         = 0;
-            v[1]                         = 0;
-            v[2]                         = 0x1000;
+            v[0]         = 0;
+            v[1]         = 0;
+            v[2]         = 0x1000;
             arg0->unk_2c = 6;
             func_020a7d20(v);
             break;
@@ -98,9 +98,9 @@ void func_020b970c(Obj *arg0, void *arg1) {
         case 4: {
             s32 v[3];
 
-            v[0]                         = 0;
-            v[1]                         = 0;
-            v[2]                         = 0x1000;
+            v[0]         = 0;
+            v[1]         = 0;
+            v[2]         = 0x1000;
             arg0->unk_2c = 7;
             func_020a7d20(v);
             break;
@@ -108,9 +108,9 @@ void func_020b970c(Obj *arg0, void *arg1) {
         case 7: {
             s32 v[3];
 
-            v[0]                         = 0;
-            v[1]                         = 0;
-            v[2]                         = 0x1000;
+            v[0]         = 0;
+            v[1]         = 0;
+            v[2]         = 0x1000;
             arg0->unk_2c = 8;
             func_020a7d20(v);
             break;

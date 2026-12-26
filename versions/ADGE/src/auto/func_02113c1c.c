@@ -36,13 +36,13 @@ void func_02113c1c(u8 *param_1) {
     u16 *puVar4;
 
     puVar3                 = (Obj *) func_020038a8(param_1, 20);
-    *(u32 *) (u8 *) puVar3        = 0;
-    puVar3->unk_04  = 0;
-    puVar3->unk_06  = 0;
-    puVar3->unk_08  = -1;
-    puVar3->unk_0a = 0;
-    puVar3->unk_0c = 0;
-    puVar3->unk_10 = 3;
+    *(u32 *) (u8 *) puVar3 = 0;
+    puVar3->unk_04         = 0;
+    puVar3->unk_06         = 0;
+    puVar3->unk_08         = -1;
+    puVar3->unk_0a         = 0;
+    puVar3->unk_0c         = 0;
+    puVar3->unk_10         = 3;
     if (**(u16 **) data_0215a04c == 0xc002) {
         puVar3->unk_10 = 0x13;
     }
@@ -105,7 +105,7 @@ void func_02113c1c(u8 *param_1) {
         func_020054d4(puVar5, 0x20);
     }
     *(u8 **) data_0215a058 = (u8 *) puVar3;
-    *(u8 **) (u8 *) puVar3        = puVar5;
+    *(u8 **) (u8 *) puVar3 = puVar5;
     if ((*(u16 *) *(u8 **) data_0215a04c & 0x4000) != 0) {
         puVar3->unk_04 = (u16) (puVar3->unk_04 | 1);
     } else {

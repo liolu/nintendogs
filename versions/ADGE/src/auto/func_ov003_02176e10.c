@@ -79,7 +79,7 @@ void func_ov003_02176e10(u8 *param_1, s32 param_2) {
         case 5:
         case 6:
             if (func_0203547c((u8 *) p, 8) != 0) {
-                uVar3                = func_02028114((u8 *) p);
+                uVar3      = func_02028114((u8 *) p);
                 p->unk_25c = ((u32) ((((s64) (s32) uVar3) * (-49) + 0x800) >> 12));
                 p->unk_264 = (s32) p->unk_25c * -5;
             }

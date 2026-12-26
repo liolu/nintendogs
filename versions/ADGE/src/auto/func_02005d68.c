@@ -16,8 +16,7 @@ typedef struct {
     u16 unk_18;
 } Obj;
 
-void func_02005d68(u8 *p, u16 w)
-{
+void func_02005d68(u8 *p, u16 w) {
     u16 z = 0;
     s32 i;
     u8 v;
@@ -33,11 +32,11 @@ void func_02005d68(u8 *p, u16 w)
     ((Obj *) p)->unk_10 = z;
     ((Obj *) p)->unk_14 = z;
     ((Obj *) p)->unk_18 = 16;
-    i = z;
-    v = (u8)i;
+    i                   = z;
+    v                   = (u8) i;
     do {
-        t = p + i + 26;
+        t  = p + i + 26;
         *t = v;
-        i = i + 1;
+        i  = i + 1;
     } while (i < 192);
 }

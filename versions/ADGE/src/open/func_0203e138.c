@@ -1,5 +1,6 @@
 #include "m2c.h"
-extern s32 data_0214da84;
+
+#include "globals.h"
 void func_0203e138(s32 arg0, s16 arg1) {
     s32 i;
     s32 flag;
@@ -11,7 +12,7 @@ void func_0203e138(s32 arg0, s16 arg1) {
     }
     flag = 1;
     i    = 0;
-    base = data_0214da84;
+    base = ((s32) data_0214da84);
     do {
         if ((i < 0) || (i >= 3)) {
             entry = 0;

@@ -13,15 +13,14 @@ extern u32 func_02034e44(u8 *p);
 extern void func_02025dc4(u8 *p);
 extern u8 func_02025538(u8 *p);
 
-u8 func_ov003_0216d0c8(u8 *p)
-{
+u8 func_ov003_0216d0c8(u8 *p) {
     u32 uVar2;
 
     ((Obj *) p)->unk_152 = 0x162;
-    uVar2 = func_02034e44(p);
+    uVar2                = func_02034e44(p);
     ((Obj *) p)->unk_158 = uVar2;
-    p[147] = 5;
-    p[151] = 2;
+    p[147]               = 5;
+    p[151]               = 2;
     func_02025dc4(p);
     return func_02025538(p);
 }

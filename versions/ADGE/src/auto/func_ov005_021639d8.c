@@ -1,6 +1,9 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+
 #include "globals.h"
+
+extern s16 data_ov005_02165f10;
 
 typedef struct {
     u8 unk_00[0x9c];
@@ -47,9 +50,6 @@ extern void func_020c2be8(void *, V3 *, s32);
 extern void func_021145d8(s32, void *, V3 *, V3 *);
 extern void func_ov005_021627bc(void);
 extern s32 func_ov005_02162878(V3 *, V3 *);
-extern G *data_0215a064;
-extern s32 data_ov005_02165f14;
-extern s32 data_ov005_02165f1c;
 extern V3 data_ov005_02165f2c;
 
 void func_ov005_021639d8(u8 *arg0) {
@@ -79,7 +79,7 @@ void func_ov005_021639d8(u8 *arg0) {
         x                      = func_02028120(func_01ffdb08((*(Qq **) (arg0 + 0x214))->f0));
         ((Obj *) arg0)->unk_c0 = (s32) (((s64) data_ov005_02165f14 * x + 0x800) >> 12);
     }
-    if (data_0215a064->f84 & 2) {
+    if (((G *) data_0215a064)->f84 & 2) {
         func_0208b9c8(arg0 + 0x190, 5);
     }
     sp24 = data_ov005_02165f2c;
@@ -96,16 +96,17 @@ void func_ov005_021639d8(u8 *arg0) {
         sp24.z = 0;
         func_020c2be8(arg0 + 0xC8, &sp24, 0x1555);
     }
-    if ((data_0215a064->f84 & 1) && (data_0215a064->f94 > data_ov005_02165f10 || data_0215a064->f98 > data_ov005_02165f10)) {
-        sp30 = *(V3 *) (data_0215a064->f1c + 0x30);
-        sp3C = data_0215a064->f9c;
+    if ((((G *) data_0215a064)->f84 & 1) &&
+        (((G *) data_0215a064)->f94 > data_ov005_02165f10 || ((G *) data_0215a064)->f98 > data_ov005_02165f10)) {
+        sp30 = *(V3 *) (((G *) data_0215a064)->f1c + 0x30);
+        sp3C = ((G *) data_0215a064)->f9c;
         r6   = func_ov005_02162878(&sp30, &sp3C);
         func_ov005_021627bc();
         if (r6 == 0) {
             q->f4->f1c |= 2;
             return;
         }
-        sp48 = *(V3 *) (data_0215a064->f1c + 0x48);
+        sp48 = *(V3 *) (((G *) data_0215a064)->f1c + 0x48);
         x    = func_02028120(func_01ffdb08((*(Qq **) (arg0 + 0x214))->f0));
         func_01ff832c((s32) (((s64) data_ov005_02165f14 * x + 0x800) >> 12), &sp48, (V3 *) (arg0 + 0xBC), &sp48);
         q->f4->f1c &= ~2;
@@ -115,7 +116,9 @@ void func_ov005_021639d8(u8 *arg0) {
             p->f20.y = sp48.y + (*p->f18)[2];
             p->f20.z = sp48.z + (*p->f18)[3];
         }
-        func_0208b3dc(arg0 + 0x190, 6, data_0215a064->f94 * data_0215a064->f94 + data_0215a064->f98 * data_0215a064->f98);
+        func_0208b3dc(arg0 + 0x190, 6,
+                      ((G *) data_0215a064)->f94 * ((G *) data_0215a064)->f94 +
+                          ((G *) data_0215a064)->f98 * ((G *) data_0215a064)->f98);
         return;
     }
     q->f4->f1c |= 2;

@@ -1,7 +1,8 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" */
 /* func_020e9a54 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_027c0bb0[];
 
 typedef struct {
     u8 unk_00[0x2c];

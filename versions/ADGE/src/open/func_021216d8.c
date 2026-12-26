@@ -1,5 +1,8 @@
 #include "m2c.h"
+
 #include "globals.h"
+
+extern void *data_0215a080;
 
 typedef struct {
     u8 unk_00[0x260e];
@@ -24,10 +27,6 @@ typedef struct {
     u16 unk_104;
     u16 unk_106;
 } Obj;
-
-extern void *data_021555f8;
-extern u16 *data_0215a04c;
-extern void *data_02159e64;
 
 s32 func_020429a4(void);
 void func_020d2c64(s32, s32, s32, s32, s32);
@@ -84,24 +83,24 @@ index_done:
             }
             switch (*data_0215a04c) {
                 case 0x9: {
-                    u8 *q                         = (u8 *) func_ov004_0215a8a0();
-                    u8 hi                         = q[1];
-                    u8 lo                         = q[0];
+                    u8 *q                   = (u8 *) func_ov004_0215a8a0();
+                    u8 hi                   = q[1];
+                    u8 lo                   = q[0];
                     ((Obj *) arg0)->unk_104 = lo;
                     ((Obj *) arg0)->unk_106 = hi;
                 }
                     func_ov004_0215a788();
                     break;
                 case 0xB:
-                    a                             = *(volatile u16 *) ((u8 *) data_0215a080 + 0x260C);
-                    b                             = ((Unk3 *) data_0215a080)->unk_260e;
+                    a                       = *(volatile u16 *) ((u8 *) data_0215a080 + 0x260C);
+                    b                       = ((Unk3 *) data_0215a080)->unk_260e;
                     ((Obj *) arg0)->unk_104 = a;
                     ((Obj *) arg0)->unk_106 = b;
                     break;
                 default: {
-                    u8 *q                         = (u8 *) func_020c260c(r4);
-                    u8 hi                         = q[1];
-                    u8 lo                         = q[0];
+                    u8 *q                   = (u8 *) func_020c260c(r4);
+                    u8 hi                   = q[1];
+                    u8 lo                   = q[0];
                     ((Obj *) arg0)->unk_104 = lo;
                     ((Obj *) arg0)->unk_106 = hi;
                 } break;

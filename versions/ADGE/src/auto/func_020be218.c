@@ -2,6 +2,8 @@
 /* func_020d4610 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x2a];
     s16 unk_2a;
@@ -36,7 +38,6 @@ typedef struct {
     u8 unk_16;
 } Obj;
 
-extern u8 *data_02155660;
 extern s32 func_020c0178(u8 *p);
 extern s32 func_02064698(s32 a, s32 b);
 extern s32 func_020645f0(s32 a, void *b, s32 c);
@@ -109,8 +110,7 @@ c2:
         return;
     }
     P = (Unk1 *) data_02155660;
-    func_020bfd2c(func_020bd8fc, P->unk_10, (u16) P->unk_0c, P->unk_08, (u16) P->unk_04, 0,
-                  asStack_c);
+    func_020bfd2c(func_020bd8fc, P->unk_10, (u16) P->unk_0c, P->unk_08, (u16) P->unk_04, 0, asStack_c);
     return;
 c3:
     if (P->unk_30 == 0) {
@@ -136,9 +136,9 @@ case7:
         if (P->unk_2c == 1) {
             return;
         }
-        P->unk_2c             = 1;
-        P                               = (Unk1 *) data_02155660;
-        P->unk_28             = iVar5;
+        P->unk_2c                        = 1;
+        P                                = (Unk1 *) data_02155660;
+        P->unk_28                        = iVar5;
         ((Unk2 *) data_02155660)->unk_2a = 13;
         return;
     }
@@ -161,8 +161,8 @@ case9:
     if (P->unk_2c == 1) {
         return;
     }
-    P->unk_2c             = 1;
-    P                               = (Unk1 *) data_02155660;
-    P->unk_28             = 20;
+    P->unk_2c                        = 1;
+    P                                = (Unk1 *) data_02155660;
+    P->unk_28                        = 20;
     ((Unk2 *) data_02155660)->unk_2a = 8;
 }

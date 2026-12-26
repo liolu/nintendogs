@@ -7,18 +7,16 @@ typedef struct {
     s16 unk_52;
 } Obj;
 
-static inline void SwapV(u32 v, u8 *p)
-{
+static inline void SwapV(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
 extern void func_0202674c(u8 *p);
 extern u8 func_02025ba0(u8 *p);
 
-u8 func_ov006_02163b2c(u8 *param_1)
-{
-    s32 k = 18;
-    u8 *q = param_1 + 256;
+u8 func_ov006_02163b2c(u8 *param_1) {
+    s32 k               = 18;
+    u8 *q               = param_1 + 256;
     ((Obj *) q)->unk_52 = k;
     SwapV(1, param_1 + 171);
     func_0202674c(param_1);

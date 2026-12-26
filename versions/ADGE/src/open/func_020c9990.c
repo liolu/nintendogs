@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -23,7 +25,6 @@ void *func_020038a8(s32, s32);
 void func_020c9e1c(void *);
 void func_020ca4b0(void *, void *);
 void func_020c9ad4(void *);
-extern s16 data_02124e68[];
 void func_0206823c(Vec *, Vec *, Vec *);
 void func_02006a20(const Vec *, Vec *);
 void func_0206810c(Vec *, Vec *, Vec *);

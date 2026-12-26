@@ -5,19 +5,17 @@
 extern void func_02026a9c(u8 *p);
 extern void func_02025ba0(u8 *p);
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_ov003_0216e0c4(u8 *param_1)
-{
-    *(u16 *)((u32)(param_1 + 256) + 82) = 19;
-    SwapByte(5, (u8 *)(param_1 + 147));
-    SwapByte(6, (u8 *)(param_1 + 152));
-    SwapByte(2, (u8 *)(param_1 + 151));
+void func_ov003_0216e0c4(u8 *param_1) {
+    *(u16 *) ((u32) (param_1 + 256) + 82) = 19;
+    SwapByte(5, (u8 *) (param_1 + 147));
+    SwapByte(6, (u8 *) (param_1 + 152));
+    SwapByte(2, (u8 *) (param_1 + 151));
     func_02026a9c(param_1);
     func_02025ba0(param_1);
 }

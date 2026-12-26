@@ -49,7 +49,7 @@ void func_ov005_0215b14c(int param_1) {
     func_0206823c(aiStack_2c, (int *) (param_1 + 0x2dc), &big[3]);
     func_01ff832c(0x3000, &big[3], local_38, (int *) (param_1 + 0x3b4));
     ((Unk1 *) param_1)->unk_3b8 = ((Unk1 *) param_1)->unk_3b8 + (big[4] * 3 - 0x6000);
-    uVar1                      = func_020681f8(&big[3], big);
+    uVar1                       = func_020681f8(&big[3], big);
     if ((s32) uVar1 > 0) {
         ((Unk1 *) param_1)->unk_12e = 0xf400;
     } else {

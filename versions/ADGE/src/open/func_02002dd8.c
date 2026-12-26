@@ -1,5 +1,6 @@
 #include "m2c.h"
-extern s32 data_0214cd14;
+
+#include "globals.h"
 void func_02002dd8(void) {
     volatile s32 *p;
 

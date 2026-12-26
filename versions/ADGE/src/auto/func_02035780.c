@@ -1,7 +1,10 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_02035aa0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u8 data_02139e42[];
 
 typedef struct {
     u8 unk_00[0x88];
@@ -21,7 +24,6 @@ typedef struct {
     u32 w[3];
 } T3;
 
-extern u32 data_0214da84;
 extern void func_02035e18(int p, void *a, int b, int c);
 extern void func_02035c9c(int p, void *a, int b, int c);
 extern void func_02035b44(int p, void *a, int b, int c);
@@ -39,8 +41,8 @@ void func_02035780(Obj *param_1) {
     if ((s32) param_1->unk_88 != *(u16 *) (*(u8 **) &data_0214da84 + 0x38)) {
         return;
     }
-    aiStack[0]                    = 0;
-    r4                            = param_1->unk_13e;
+    aiStack[0]       = 0;
+    r4               = param_1->unk_13e;
     param_1->unk_13e = -1;
     if (param_1->unk_8b != 5) {
         func_02035e18((int) param_1, &aiStack[0], 0, 1);
@@ -55,8 +57,8 @@ void func_02035780(Obj *param_1) {
                 iVar2 = func_02009bc0(&aiStack[1], (void *) ((int) param_1 + 672));
                 if (iVar2 - uVar4 * (uVar4 << 14) < aiStack[0]) {
                     aiStack[0]                    = iVar2 - uVar4 * (uVar4 << 14);
-                    param_1->unk_13e = 11;
-                    *(T3 *) ((int) param_1 + 948)       = *(T3 *) &aiStack[1];
+                    param_1->unk_13e              = 11;
+                    *(T3 *) ((int) param_1 + 948) = *(T3 *) &aiStack[1];
                 }
             }
         }

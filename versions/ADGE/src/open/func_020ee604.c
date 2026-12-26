@@ -38,7 +38,7 @@ void func_020ee604(Obj *arg0) {
     u16 idx;
     s32 i;
 
-    arg0->unk_00     = 0;
+    arg0->unk_00  = 0;
     arg0->unk_2f4 = 0;
     arg0->unk_2f8 = 0;
     arg0->unk_2fc = 0;
@@ -143,8 +143,7 @@ tail:
         if (obj != 0) {
             q   = (Unk1 *) (func_020449ac(func_020276f8(obj)));
             idx = (u16) (i + 6);
-            func_020e83d0(2, idx, func_020ebab8(2, idx), q->unk_88, q->unk_8c,
-                          q->unk_90, 1, 1);
+            func_020e83d0(2, idx, func_020ebab8(2, idx), q->unk_88, q->unk_8c, q->unk_90, 1, 1);
         }
     }
 }

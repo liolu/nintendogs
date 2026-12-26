@@ -8,7 +8,9 @@ typedef struct {
     u16 unk_11e;
 } Obj;
 
-static inline void SwapOut(u32 v, u8 *p) { *(u8 *) p = (u8) v; }
+static inline void SwapOut(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
+}
 
 extern u32 func_02035450(u8 *p, u32 a);
 extern u32 func_02026e58(u8 *p);
@@ -17,8 +19,7 @@ extern u32 func_0202c2b8(u8 *p, u32 a);
 extern u32 func_020298c0(u8 *p, u32 a, u32 b, u32 c);
 extern void func_0203e5e8(u8 *p, u32 a);
 
-void func_ov003_02186898(u8 *p)
-{
+void func_ov003_02186898(u8 *p) {
     u32 iVar2, iVar3, bVar1;
 
     iVar2 = func_02035450(p, 4);
@@ -27,9 +28,9 @@ void func_ov003_02186898(u8 *p)
     ((Obj *) p)->unk_11c = 1;
     ((Obj *) p)->unk_11e = 0;
     if (iVar3 != 0) {
-        SwapOut(1, (u8 *)(p + 185));
+        SwapOut(1, (u8 *) (p + 185));
     } else {
-        SwapOut(0, (u8 *)(p + 185));
+        SwapOut(0, (u8 *) (p + 185));
     }
     {
         u32 rr;

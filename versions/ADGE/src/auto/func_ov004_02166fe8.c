@@ -42,8 +42,8 @@ void func_ov004_02166fe8(Obj *arg0) {
     Tri tmp;
 
     if (func_0203547c(arg0, 0xA) != 0) {
-        t                              = func_02028114(arg0);
-        p                              = (s64) t * -0x30 + 0x800;
+        t             = func_02028114(arg0);
+        p             = (s64) t * -0x30 + 0x800;
         arg0->unk_25c = (s32) (p >> 12);
         arg0->unk_264 = arg0->unk_25c * -0xE;
     }
@@ -55,9 +55,9 @@ void func_ov004_02166fe8(Obj *arg0) {
     if (func_02106ef0() != 0) {
         func_021058ac(arg0->unk_484);
     }
-    tmp                            = *(Tri *) ((u8 *) (u8 *) arg0 + 0x2A0);
+    tmp                                   = *(Tri *) ((u8 *) (u8 *) arg0 + 0x2A0);
     *(Tri *) ((u8 *) (u8 *) arg0 + 0x26C) = tmp;
-    arg0->unk_26c = arg0->unk_26c + 0x64000;
+    arg0->unk_26c                         = arg0->unk_26c + 0x64000;
     func_0203910c(arg0);
     func_02037130(arg0, 0x300);
     func_02037ed0(arg0);

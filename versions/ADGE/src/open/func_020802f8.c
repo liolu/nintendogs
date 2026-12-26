@@ -1,5 +1,6 @@
 #include "m2c.h"
-extern u32 data_021540c0;
+
+#include "globals.h"
 u32 func_0207fc98(void);
 u32 func_020802f8(u32 arg0) {
     switch (arg0) {

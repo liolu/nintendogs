@@ -13,13 +13,11 @@ extern void func_02025594(u8 *p);
 extern void func_02023644(u8 *p, s32 a, s32 b);
 extern void func_0202d804(u8 *p, s32 a);
 
-static inline void SwapByteR1(u32 v, u8 *p)
-{
+static inline void SwapByteR1(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
-void func_ov003_0216a794(u8 *param_1)
-{
+void func_ov003_0216a794(u8 *param_1) {
     ((Obj *) param_1)->unk_152 = 0x70;
     ((Obj *) param_1)->unk_154 = 0x30;
     SwapByteR1(9, param_1 + 147);

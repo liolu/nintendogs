@@ -2,6 +2,8 @@
 /* func_020835f8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x8];
     u32 unk_08;
@@ -23,7 +25,6 @@ typedef struct {
     u32 unk_30;
 } Obj;
 
-extern s16 data_02124e68[];
 extern void func_02067028(u32 *a, u8 *b, u32 *c);
 extern void func_0206a4ac(u32 *m);
 extern void func_02083de4(u8 a, u8 b);
@@ -49,7 +50,8 @@ void func_02083668(Obj *param_1, Unk1 *param_2) {
     u32 st[15];
 
     sVar1 =
-        *(s16 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) + (0x18)))) + (0))) + 0x30);
+        *(s16 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) + (0x18)))) + (0))) +
+                  0x30);
     iTop                 = (s32) (((Attr *) ((u8 *) param_2 + 0x40))->a * (((Attr *) ((u8 *) param_2 + 0x40))->b + 1)) >> 5;
     piVar6               = (*(u8 **) ((u8 *) ((u8 *) param_1) + (0x38)));
     *(vu32 *) 0x040004a4 = ((Attr *) ((u8 *) param_2 + 0x40))->c << 24 | (param_1->unk_30 | 0xc0) | iTop << 16;
@@ -61,7 +63,8 @@ void func_02083668(Obj *param_1, Unk1 *param_2) {
     lVar2 = (s64) (s32) uVar7 * (s64) sVar1 + 0x800;
     uVar8 = (u32) (lVar2 >> 12);
     uSel =
-        ((*(u32 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) + (0x18)))) + (0))) + 0x44))
+        ((*(u32 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) + (0x18)))) + (0))) +
+                    0x44))
          << 1) >>
         29;
     if (uSel == 0) {
@@ -114,16 +117,19 @@ end:
     st[14]               = st[2];
     *(vu32 *) 0x04000454 = 0;
     func_0206a4ac(st + 3);
-    *(vu32 *) 0x04000480 = (u16) (((s32) ((param_2->unk_3a & 0x1f) *
-                                          ((uVar7 = *(u16 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34))) + 0x5a)) & 0x1f)) >>
-                                   5) |
-                                  (((s32) ((param_2->unk_3a & 0x3e0) * (uVar7 & 0x3e0)) >> 15) << 5) |
-                                  (((s32) ((param_2->unk_3a & 0x7c00) * (uVar7 & 0x7c00)) >> 25) << 10));
+    *(vu32 *) 0x04000480 =
+        (u16) (((s32) ((param_2->unk_3a & 0x1f) *
+                       ((uVar7 = *(u16 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34))) + 0x5a)) & 0x1f)) >>
+                5) |
+               (((s32) ((param_2->unk_3a & 0x3e0) * (uVar7 & 0x3e0)) >> 15) << 5) |
+               (((s32) ((param_2->unk_3a & 0x7c00) * (uVar7 & 0x7c00)) >> 25) << 10));
     func_02083de4(
-        (u8) ((Bits2 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) + (0x18)))) + (0x14))) +
+        (u8) ((Bits2 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) + (0x18)))) +
+                                    (0x14))) +
                          0x10))
             ->f0,
-        (u8) ((Bits2 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) + (0x18)))) + (0x14))) +
+        (u8) ((Bits2 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) + (0x18)))) +
+                                    (0x14))) +
                          0x10))
             ->f1);
 }

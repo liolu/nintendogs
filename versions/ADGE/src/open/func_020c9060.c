@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u16 unk_00;
     u16 unk_02;
@@ -17,8 +19,6 @@ typedef struct {
     u16 commentLength;
 } OSOwnerInfo;
 
-extern u16 data_02159e10[];
-extern u32 data_02159e18;
 void func_0206cbc4(M2C_UNK, void *, M2C_UNK);
 void func_02080d78(OSOwnerInfo *);
 

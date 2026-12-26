@@ -1,6 +1,8 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x100];
     s16 unk_100;
@@ -14,8 +16,6 @@ typedef struct {
     s32 unk_0c;
 } Obj;
 
-extern void *data_0215a064;
-
 void func_0211d660(Obj *arg0) {
     u16 temp_r1;
 
@@ -27,7 +27,7 @@ void func_0211d660(Obj *arg0) {
             return;
         case 0xE00:
             if (((Unk1 *) data_0215a064)->unk_100 == 2) {
-                arg0->unk_04   = 1U;
+                arg0->unk_04 = 1U;
                 arg0->unk_0c = 1;
             }
             return;

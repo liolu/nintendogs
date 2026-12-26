@@ -20,7 +20,7 @@ void func_0208eea4(s32 arg0) {
     if (func_02091bb8() == 0xff) {
         return;
     }
-    p                      = (Obj *) data_0215446c;
+    p         = (Obj *) data_0215446c;
     p->unk_04 = 0;
     if (arg0 == 0x18) {
         p->unk_14 = 1;

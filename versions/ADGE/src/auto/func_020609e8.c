@@ -3,7 +3,6 @@
 #include "ctx.h"
 typedef s32 s32;
 
-
 typedef struct {
     u8 f0;
     u8 f1;

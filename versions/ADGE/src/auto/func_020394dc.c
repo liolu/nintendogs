@@ -11,10 +11,9 @@ typedef struct {
     s16 unk_ee;
 } Obj;
 
-s32 func_020394dc(Obj *param_1)
-{
+s32 func_020394dc(Obj *param_1) {
     s16 v;
-    v = param_1->unk_ee;
+    v               = param_1->unk_ee;
     param_1->unk_ea = v;
     param_1->unk_8a = -1;
     return 1;

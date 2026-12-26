@@ -1,6 +1,8 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x88];
     s16 unk_88;
@@ -17,22 +19,21 @@ typedef struct {
     u8 unk_0a[0x36];
     s32 unk_40;
 } Obj;
-extern void *data_0214da84;
 s32 func_02042864(s32 arg0) {
     s8 temp_r0;
     Unk1 *var_r0;
     Unk2 *temp_r0_2;
 
-    temp_r0 = ((Obj *) data_0214da84)->unk_09;
+    temp_r0 = ((Obj *) ((void *) data_0214da84))->unk_09;
     if (arg0 == (s32) temp_r0) {
         if ((arg0 < 0) || (arg0 >= 3)) {
             var_r0 = (Unk1 *) NULL;
         } else {
-            var_r0 = (Unk1 *) (M2C_FIELD((data_0214da84 + (arg0 * 4)), void **, 0x54));
+            var_r0 = (Unk1 *) (M2C_FIELD((((void *) data_0214da84) + (arg0 * 4)), void **, 0x54));
         }
         if (var_r0 != NULL) {
-            temp_r0_2                             = (Unk2 *) (var_r0->unk_9e8);
-            ((Obj *) data_0214da84)->unk_40 = (temp_r0_2->unk_88 * 0xA) + 0x12C;
+            temp_r0_2                                  = (Unk2 *) (var_r0->unk_9e8);
+            ((Obj *) ((void *) data_0214da84))->unk_40 = (temp_r0_2->unk_88 * 0xA) + 0x12C;
             return 1;
         }
     }

@@ -54,8 +54,8 @@ s32 func_0206fe14(Unk2 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5) 
         arg0->unk_32 = 0;
     }
     arg0->unk_28 = 0;
-    arg0->unk_00    = arg1;
-    arg0->unk_04    = arg4;
+    arg0->unk_00 = arg1;
+    arg0->unk_04 = arg4;
     arg0->unk_30 = arg5;
     if (arg2 != 0) {
         func_0206cdc0(arg2, (u8 *) arg0 + 8, 0x20);

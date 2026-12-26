@@ -25,8 +25,7 @@ void func_02033c98(Obj *arg0) {
     s32 buf[6];
     s32 work[12];
 
-    if ((arg0->unk_8b == 2 || arg0->unk_ea == 0x4EC) &&
-        (arg0->unk_95 == 0 || arg0->unk_95 == 4)) {
+    if ((arg0->unk_8b == 2 || arg0->unk_ea == 0x4EC) && (arg0->unk_95 == 0 || arg0->unk_95 == 4)) {
         func_01ff832c(0x8000, (u8 *) arg0 + 0x1A4, (u8 *) arg0 + 0x3B4, (u8 *) arg0 + 0x3A8);
         func_01ff832c(-0x8000, (u8 *) arg0 + 0x198, (u8 *) arg0 + 0x3A8, (u8 *) arg0 + 0x3A8);
         *(Blk3 *) ((u8 *) arg0 + 0x39C) = *(Blk3 *) ((u8 *) arg0 + 0x3A8);

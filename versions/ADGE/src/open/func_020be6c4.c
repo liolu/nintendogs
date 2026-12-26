@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x24];
     s32 unk_24;
@@ -11,7 +13,6 @@ typedef struct {
     u16 unk_3e;
     s32 unk_40;
 } Obj;
-extern void *data_02155660;
 M2C_UNK func_020bfe18(void);
 void func_020c0448(s32, s32);
 s32 func_020bfa64(void);
@@ -43,8 +44,8 @@ void func_020be6c4(M2C_UNK arg) {
         case 2:
             ((Obj *) data_02155660)->unk_3c = 0;
             ((Obj *) data_02155660)->unk_3e = 0x65;
-            n                                     = 1;
-            r                                     = func_020bfa64();
+            n                               = 1;
+            r                               = func_020bfa64();
             if (r == 0x8000) {
                 t = 3;
             } else if (r == 0) {

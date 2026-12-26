@@ -1,6 +1,8 @@
 /* compiler: 1.2/base */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x5c];
     u8 *unk_5c;
@@ -21,7 +23,6 @@ typedef struct {
     u8 *res;
     u32 x;
 } Ent;
-extern u8 *data_027c0b64;
 extern s32 func_01ffe3b8(u8 *a, u32 b, s32 c);
 extern void func_01ffe4a0(u8 *a, u8 *b, u8 *c, s32 d);
 extern void func_0206ccc0(u8 *a, u8 *b);

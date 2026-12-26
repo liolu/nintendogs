@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u32 words[8];       /* 0x00..0x1F, copied as words */
 } Unk_020e8214;
@@ -7,12 +9,11 @@ typedef struct {
 #define FIELD_ID(p) M2C_FIELD((p), s16 *, 4)
 #define FIELD_MASK(p) M2C_FIELD((p), u16 *, 0xC)
 
-extern Unk_020e8214 data_02147e8c[];
 extern void func_020e82bc(void);
 
 /* table walk */
 s32 func_020e8214(s32 arg0, Unk_020e8214 *arg1, u16 arg2) {
-    Unk_020e8214 *p = data_02147e8c;
+    Unk_020e8214 *p = ((Unk_020e8214 *) data_02147e8c);
     u16 n           = 0;
 
     func_020e82bc();

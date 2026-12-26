@@ -1,5 +1,10 @@
 #include "m2c.h"
+
 #include "globals.h"
+
+extern s32 data_0214d62c;
+extern s32 data_02134f6c[];
+extern s32 data_02134f78[];
 
 typedef struct {
     void *p;
@@ -18,7 +23,6 @@ typedef struct {
     s32 h;
 } T2;
 
-extern T1 data_0214d630[];
 extern T2 data_0214d670[];
 
 void func_02006984(s32 arg0) {
@@ -27,9 +31,9 @@ void func_02006984(s32 arg0) {
 
     data_0214d62c = arg0;
     for (i = 0; i < 8; i++) {
-        data_0214d630[i].p = data_02134f6c;
-        data_0214d630[i].a = 0xFF;
-        data_0214d630[i].b = 0;
+        ((T1 *) data_0214d630)[i].p = data_02134f6c;
+        ((T1 *) data_0214d630)[i].a = 0xFF;
+        ((T1 *) data_0214d630)[i].b = 0;
     }
     for (j = 0; j < 7; j++) {
         data_0214d670[j].a = (s32) data_02134f78;

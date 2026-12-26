@@ -82,17 +82,15 @@ void func_020f86f0(Obj *param_1, s32 *param_2) {
         vec.w[2] = -820;
     }
     func_02068270((s32 *) ((u8 *) param_1 + 0xbc), vec.w, (s32 *) ((u8 *) param_1 + 0xbc));
-    ta      = param_1->unk_e8;
-    tb      = param_1->unk_e4;
-    tc      = param_1->unk_e0;
-    pv.w[0] = tc;
-    pv.w[2] = ta;
-    pv.w[1] = tb;
-    param_1->unk_b0 =
-        param_1->unk_b0 + ((param_2[0] >> 1) - ((s32) (((s64) (iVar12[2]) * (tc) + 0x800) >> 12)));
-    param_1->unk_b8 =
-        param_1->unk_b8 + ((param_2[2] >> 1) - ((s32) (((s64) (iVar12[2]) * (pv.w[2]) + 0x800) >> 12)));
-    local_6c = 0;
+    ta              = param_1->unk_e8;
+    tb              = param_1->unk_e4;
+    tc              = param_1->unk_e0;
+    pv.w[0]         = tc;
+    pv.w[2]         = ta;
+    pv.w[1]         = tb;
+    param_1->unk_b0 = param_1->unk_b0 + ((param_2[0] >> 1) - ((s32) (((s64) (iVar12[2]) * (tc) + 0x800) >> 12)));
+    param_1->unk_b8 = param_1->unk_b8 + ((param_2[2] >> 1) - ((s32) (((s64) (iVar12[2]) * (pv.w[2]) + 0x800) >> 12)));
+    local_6c        = 0;
     if (param_1->unk_b0 > 0x99c) {
         param_1->unk_b0 = 0x99c;
     }

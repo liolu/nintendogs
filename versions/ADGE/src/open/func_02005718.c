@@ -53,7 +53,7 @@ void func_02005718(Obj *arg0, s32 sel) {
     arg0->unk_18 = 0;
     arg0->unk_1a = 0;
     arg0->unk_1c = 0;
-    v                      = 6;
+    v            = 6;
     switch (sel) {
         case 0:
         case 1:

@@ -19,8 +19,7 @@ extern void func_02026b9c(u8 *p);
 extern s32 func_0203535c(u8 *p);
 extern void func_0200da50(u8 *p, u32 a, u32 b);
 
-void func_0200d550(Obj *param_1)
-{
+void func_0200d550(Obj *param_1) {
     s32 iVar1;
     s32 iVar2;
     u32 r;

@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x30];
     s16 unk_30;
@@ -7,16 +9,14 @@ typedef struct {
     s16 unk_3c;
 } Obj;
 
-extern u8 *data_ov005_02165fa4;
-
 s32 func_ov005_0216297c(void) {
     u8 *p = data_ov005_02165fa4;
     s32 i = 0;
 
     do {
         Obj *e = (Obj *) (p + i * 2);
-        s16 a = e->unk_30;
-        s16 b = e->unk_3c;
+        s16 a  = e->unk_30;
+        s16 b  = e->unk_3c;
 
         if (a < b) {
             return 0;

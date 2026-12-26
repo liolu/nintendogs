@@ -35,14 +35,14 @@ void func_020fd320(Obj *arg0, M2C_UNK arg1) {
     arg0->unk_1f4 = &func_020fd1d4;
     arg0->unk_1f8 = &func_020fce34;
     arg0->unk_1f0 = &func_020fd314;
-    arg0->unk_214      = func_020038a8(arg1, 2);
-    arg0->unk_ac       = 0x2BC;
-    arg0->unk_f8       = 0x666;
-    arg0->unk_128      = 0x666;
-    arg0->unk_120      = 0x666;
-    arg0->unk_124      = 0x333;
-    arg0->unk_12c      = 1;
-    arg0->unk_20       = (u16) (arg0->unk_20 | 8);
-    arg0->unk_84       = 0;
-    arg0->unk_86       = 0;
+    arg0->unk_214 = func_020038a8(arg1, 2);
+    arg0->unk_ac  = 0x2BC;
+    arg0->unk_f8  = 0x666;
+    arg0->unk_128 = 0x666;
+    arg0->unk_120 = 0x666;
+    arg0->unk_124 = 0x333;
+    arg0->unk_12c = 1;
+    arg0->unk_20  = (u16) (arg0->unk_20 | 8);
+    arg0->unk_84  = 0;
+    arg0->unk_86  = 0;
 }

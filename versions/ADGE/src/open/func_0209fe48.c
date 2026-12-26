@@ -11,7 +11,6 @@ typedef struct DivMod {
     s32 remainder;
 } DivMod;
 
-
 void func_020cbb18(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_02065914(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 s32 func_0209fe48(Obj *arg0, s32 arg1) {

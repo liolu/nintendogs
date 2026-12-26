@@ -2,6 +2,8 @@
 /* func_ov004_0215d504 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xc];
     s32 unk_0c;
@@ -62,20 +64,16 @@ typedef struct {
     s32 w12;
 } Blk;
 
-extern u8 *data_ov004_0216e3c0;
 extern Blk data_ov004_0216dfac;
 extern Blk data_ov004_0216dfbc;
-extern u8 *data_0215a044;
 
-static inline void SwapByte(u32 v, u8 *p)
-{
+static inline void SwapByte(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
 extern void func_020e4bec(s32 a, s32 b, void *c, void *d, s32 e, s32 f);
 
-void func_ov004_0215b5a4(void)
-{
+void func_ov004_0215b5a4(void) {
     Blk A;
     Blk B;
     u8 *pc;
@@ -92,15 +90,15 @@ void func_ov004_0215b5a4(void)
     u8 *G;
     s32 cnt;
 
-    A = data_ov004_0216dfac;
+    A  = data_ov004_0216dfac;
     pc = data_ov004_0216e3c0;
-    if (*(s8 *)pc == 4) {
+    if (*(s8 *) pc == 4) {
         iVar5 = 0x20;
         if (((Obj *) pc)->unk_339c >= 0x19a && ((Obj *) pc)->unk_339c < 0x1000) {
             iVar8 = ((Obj *) pc)->unk_36c4;
             bVar1 = pc[0x1c];
-            cnt = ((Unk1 *) iVar8)->unk_2264;
-            iVar6 = (s32)(iVar8 + cnt * 2);
+            cnt   = ((Unk1 *) iVar8)->unk_2264;
+            iVar6 = (s32) (iVar8 + cnt * 2);
             bVar2 = ((Unk2 *) iVar6)->unk_0c;
             if (0 < cnt) {
                 bVar1 = ((Unk2 *) iVar6)->unk_0a;
@@ -116,59 +114,58 @@ void func_ov004_0215b5a4(void)
                 base = iVar8 + 0x2000;
                 SwapByte(1, base + 0x317);
             }
-        SWE:
-            ;
+        SWE:;
         }
         G = data_ov004_0216e3c0;
         if (((Unk3 *) G)->unk_0c != 0) {
-            if (*(u8 *)(((Unk3 *) G)->unk_36c4 + 0x2317) == 0) {
+            if (*(u8 *) (((Unk3 *) G)->unk_36c4 + 0x2317) == 0) {
                 iVar5 = 0x22;
             }
         } else {
-            if (*(u8 *)(((Unk3 *) G)->unk_36c4 + 0x2317) != 0) {
+            if (*(u8 *) (((Unk3 *) G)->unk_36c4 + 0x2317) != 0) {
                 iVar5 = 0x21;
             } else {
                 iVar5 = 0x23;
             }
         }
-        G = data_ov004_0216e3c0;
+        G    = data_ov004_0216e3c0;
         A.h6 = ((Unk3 *) G)->unk_3394 + 4;
         A.h8 = ((Unk3 *) G)->unk_3398 + 4;
         func_020e4bec(((Unk3 *) G)->unk_33d8, ((Unk3 *) G)->unk_33d4, ((Unk4 *) data_0215a044)->unk_10, &A, 0, iVar5);
         return;
     }
     if (((Obj *) pc)->unk_12f4 != 0) {
-        A.h6 = (u16)(((Obj *) pc)->unk_36c4)[0] * 8 - *(s16 *)(((Obj *) pc)->unk_36c4 + 2) + 4;
-        A.h8 = (u16)(((Obj *) pc)->unk_36c4)[1] * 8 - *(s16 *)(((Obj *) pc)->unk_36c4 + 4) + 4;
+        A.h6 = (u16) (((Obj *) pc)->unk_36c4)[0] * 8 - *(s16 *) (((Obj *) pc)->unk_36c4 + 2) + 4;
+        A.h8 = (u16) (((Obj *) pc)->unk_36c4)[1] * 8 - *(s16 *) (((Obj *) pc)->unk_36c4 + 4) + 4;
         func_020e4bec(((Obj *) pc)->unk_33d8, ((Obj *) pc)->unk_33d4, ((Unk4 *) data_0215a044)->unk_10, &A, 0, 0xe);
         return;
     }
-    A.h6 = (u16)(((Obj *) pc)->unk_36c4)[0] * 8 - *(s16 *)(((Obj *) pc)->unk_36c4 + 2) + 14;
-    A.h8 = (u16)(((Obj *) pc)->unk_36c4)[1] * 8 - *(s16 *)(((Obj *) pc)->unk_36c4 + 4) - 3;
-    if (*(s32 *)(((Obj *) pc)->unk_36c4 + 8) == 0) {
-        B = data_ov004_0216dfbc;
-        pv = ((Obj *) pc)->unk_04;
-        uq = pv / 60u;
-        ux = pv % 60u;
+    A.h6 = (u16) (((Obj *) pc)->unk_36c4)[0] * 8 - *(s16 *) (((Obj *) pc)->unk_36c4 + 2) + 14;
+    A.h8 = (u16) (((Obj *) pc)->unk_36c4)[1] * 8 - *(s16 *) (((Obj *) pc)->unk_36c4 + 4) - 3;
+    if (*(s32 *) (((Obj *) pc)->unk_36c4 + 8) == 0) {
+        B     = data_ov004_0216dfbc;
+        pv    = ((Obj *) pc)->unk_04;
+        uq    = pv / 60u;
+        ux    = pv % 60u;
         uVar9 = (ux * 4u) / 30u;
         if (uVar9 >= 4) {
             uVar9 = 8 - uVar9;
         }
         B.h6 = A.h6 - 18;
-        G = data_ov004_0216e3c0;
+        G    = data_ov004_0216e3c0;
         B.h8 = A.h8 - 12 + uVar9;
         func_020e4bec(((Unk3 *) G)->unk_33d8, ((Unk3 *) G)->unk_33d4, ((Unk4 *) data_0215a044)->unk_10, &B, 0, 0xd);
     }
     iVar6 = (((Unk5 *) data_ov004_0216e3c0)->unk_0c != 0) ? 11 : 12;
-    G = data_ov004_0216e3c0;
+    G     = data_ov004_0216e3c0;
     func_020e4bec(((Unk3 *) G)->unk_33d8, ((Unk3 *) G)->unk_33d4, ((Unk4 *) data_0215a044)->unk_10, &A, 0, iVar6);
     G = data_ov004_0216e3c0;
     if (((Unk3 *) G)->unk_20 == 0) {
         return;
     }
-    A.h6 = (u16)(((Unk3 *) G)->unk_36c4)[0] * 8 - *(s16 *)(((Unk3 *) G)->unk_36c4 + 2) + 4;
-    A.h8 = (u16)(((Unk3 *) G)->unk_36c4)[1] * 8 - *(s16 *)(((Unk3 *) G)->unk_36c4 + 4) + 4;
+    A.h6  = (u16) (((Unk3 *) G)->unk_36c4)[0] * 8 - *(s16 *) (((Unk3 *) G)->unk_36c4 + 2) + 4;
+    A.h8  = (u16) (((Unk3 *) G)->unk_36c4)[1] * 8 - *(s16 *) (((Unk3 *) G)->unk_36c4 + 4) + 4;
     iVar6 = (((Unk3 *) G)->unk_0c != 0) ? 9 : 10;
-    G = data_ov004_0216e3c0;
+    G     = data_ov004_0216e3c0;
     func_020e4bec(((Unk3 *) G)->unk_33d8, ((Unk3 *) G)->unk_33d4, ((Unk4 *) data_0215a044)->unk_10, &A, 0, iVar6);
 }

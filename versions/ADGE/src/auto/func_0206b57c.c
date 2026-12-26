@@ -2,11 +2,11 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 M2C_UNK func_0206a00c(void);
 void func_0206c768(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 void func_0206cc0c(M2C_UNK, M2C_UNK, M2C_UNK);
-
-extern s32 data_0213cadc;
 
 void func_0206b57c(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_ip;

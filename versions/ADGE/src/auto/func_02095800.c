@@ -2,7 +2,7 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_02154670;
+#include "globals.h"
 
 void func_02095800(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2 == 1) {

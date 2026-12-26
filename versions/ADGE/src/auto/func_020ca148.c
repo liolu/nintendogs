@@ -33,15 +33,15 @@ u8 *func_020ca148(void *param_1, Obj *param_2) {
     u8 *puVar3;
     Unk1 *piVar1;
 
-    piVar1          = (Unk1 *) func_020038a8(param_1, 100);
+    piVar1                 = (Unk1 *) func_020038a8(param_1, 100);
     *(u32 *) (u8 *) piVar1 = (u32) (u8 *) param_2;
-    uVar4           = 0;
+    uVar4                  = 0;
     if ((u8 *) param_2 != 0) {
         uVar4 = param_2->unk_0c;
     }
     func_020745a8((u8 *) piVar1 + 4, uVar4);
     piVar1->unk_58 = 0;
-    iVar2                    = 0;
+    iVar2          = 0;
     if ((u8 *) param_2 != 0) {
         iVar2 = param_2->unk_0c;
     }
@@ -55,11 +55,11 @@ u8 *func_020ca148(void *param_1, Obj *param_2) {
     if (cnt > 0) {
         puVar5 = (Unk2 *) puVar3;
         do {
-            *(u32 *) (u8 *) puVar5       = 0;
-            puVar5->unk_04 = 0;
-            i                     = (s16) (i + 1);
-            puVar5->unk_08 = 0;
-            puVar5                = (Unk2 *) ((u8 *) puVar5 + 12);
+            *(u32 *) (u8 *) puVar5 = 0;
+            puVar5->unk_04         = 0;
+            i                      = (s16) (i + 1);
+            puVar5->unk_08         = 0;
+            puVar5                 = (Unk2 *) ((u8 *) puVar5 + 12);
         } while (i < cnt);
     }
 store:

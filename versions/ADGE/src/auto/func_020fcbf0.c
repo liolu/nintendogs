@@ -13,24 +13,24 @@ typedef struct {
     u8 unk_92[0x182];
     u8 *unk_214;
 } Obj;
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
-void func_020fcbf0(u8 *o)
-{
+void func_020fcbf0(u8 *o) {
     u8 *q;
     switch (((Obj *) o)->unk_90) {
-    case 2:
-        q = ((Obj *) o)->unk_214;
-        ((Unk1 *) q)->unk_04 = 0xffffffff;
-        SwapByte(0x14, q + 9); return;
-    case 0:
-    case 1:
-    case 3:
-    default:
-        (u32)o; return;
+        case 2:
+            q                    = ((Obj *) o)->unk_214;
+            ((Unk1 *) q)->unk_04 = 0xffffffff;
+            SwapByte(0x14, q + 9);
+            return;
+        case 0:
+        case 1:
+        case 3:
+        default:
+            (u32) o;
+            return;
     }
 }

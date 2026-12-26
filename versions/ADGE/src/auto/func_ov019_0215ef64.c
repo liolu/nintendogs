@@ -2,7 +2,15 @@
  * -pragma "opt_common_subs off" */
 /* func_ov019_02160ec4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_ov019_0215f5f0[];
+extern u8 data_ov019_0215f608[];
+extern u8 data_ov019_0215f624[];
+extern u8 data_ov019_0215f640[];
+extern u8 data_ov019_0215f65c[];
+extern u8 data_ov019_0215f678[];
+extern u8 *data_ov019_0215f6b4;
+extern s16 data_02125268[];
 
 typedef struct {
     u8 unk_00[0x24];
@@ -92,8 +100,8 @@ u8 *func_ov019_0215ef64(u8 *param_1) {
     data_ov019_0215f6a0 = func_020ca3a8(param_1, iVar7);
     func_020ca2ec();
     func_020c9154(auStack_30);
-    puVar9                   = func_020c90bc(param_1, auStack_30);
-    puVar8                   = (Obj *) func_020ca604(puVar9);
+    puVar9         = func_020c90bc(param_1, auStack_30);
+    puVar8         = (Obj *) func_020ca604(puVar9);
     puVar8->unk_30 = 0;
     puVar8->unk_34 = 0x4812;
     puVar8->unk_38 = 0x8000;
@@ -102,8 +110,8 @@ u8 *func_ov019_0215ef64(u8 *param_1) {
     puVar8->unk_44 = 0;
     func_0206823c((u8 *) puVar8 + 60, (u8 *) puVar8 + 48, (u8 *) puVar8 + 72);
     func_02006a20((u8 *) puVar8 + 72, (u8 *) puVar8 + 72);
-    puVar8->unk_6c  = data_02125268[0];
-    puVar8->unk_6e  = data_02125268[1];
+    puVar8->unk_6c            = data_02125268[0];
+    puVar8->unk_6e            = data_02125268[1];
     iVar8                     = func_020034f0(param_1, 0x7d000);
     data_ov019_0215f6bc[0x33] = iVar8;
     func_0207ddc4(iVar8, 1);
@@ -133,7 +141,7 @@ u8 *func_ov019_0215ef64(u8 *param_1) {
     } while (sVar2 < 50);
     puVar10 = (Unk2 *) func_020caa6c(param_1, 0x88, data_ov019_0215f6b4);
     func_020ca4f4(handle, (s32) (u8 *) puVar10);
-    uVar11                    = func_01ff8958(0x20000, 0x10000);
+    uVar11          = func_01ff8958(0x20000, 0x10000);
     puVar10->unk_24 = uVar11;
     puVar10->unk_28 = uVar11;
     puVar10->unk_2c = uVar11;

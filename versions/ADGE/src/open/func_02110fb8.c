@@ -20,7 +20,7 @@ void func_02110fb8(void) {
 
     func_02111b88(p, 0xE);
     p->unk_04 = 0xA;
-    q                      = (Unk1 *) data_0215a04c;
+    q         = (Unk1 *) data_0215a04c;
     q->unk_20 |= 1;
     q->unk_20 |= 2;
     p->unk_1c = 0;

@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x4];
     s32 unk_04;
@@ -13,7 +15,6 @@ typedef struct {
     s32 unk_8c;
     s32 unk_90;
 } Obj;
-extern s32 data_02159e70;
 extern s32 func_01ffdb08(s16);
 extern s32 func_020276f8(s32);
 extern s32 func_020449ac(s32);
@@ -42,8 +43,7 @@ void func_020eff64(void) {
         work = (Obj *) (func_020449ac(func_020276f8((s32) work)));
         key  = i + 7;
         id1  = func_020ebab8(2, key);
-        func_020e83d0(2, key, id1, work->unk_88, work->unk_8c, work->unk_90, 1,
-                      1);
+        func_020e83d0(2, key, id1, work->unk_88, work->unk_8c, work->unk_90, 1, 1);
     }
     base = (Unk1 *) (data_02159e70 + 0x1113C);
     res  = (s32) func_02006b68((void *) base->unk_0c);

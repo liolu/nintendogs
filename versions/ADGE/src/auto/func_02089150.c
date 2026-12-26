@@ -37,7 +37,7 @@ void func_02089150(s32 arg0) {
     loop_2:
         temp_r0 = func_01ffdb08(var_r5);
         if (temp_r0 != 0) {
-            ((Obj *) &data_02154350)->unk_20 = (s16) M2C_FIELD((void *) func_02027530(temp_r0), s16 *, 0xC);
+            ((Obj *) &data_02154350)->unk_20  = (s16) M2C_FIELD((void *) func_02027530(temp_r0), s16 *, 0xC);
             ((Unk1 *) &data_0215422c)->unk_24 = (s16) var_r5;
         } else {
             var_r5 = (s32) (s16) (var_r5 + 1);

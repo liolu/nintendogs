@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" */
 /* func_ov007_0215fa6c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {

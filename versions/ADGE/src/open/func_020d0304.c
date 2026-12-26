@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x8fe];
     u16 unk_8fe;
@@ -36,7 +38,6 @@ typedef struct {
     u8 unk_00[0x144c];
     s32 *unk_144c;
 } Obj;
-extern void *data_02159e38;
 extern void func_0206cbdc(s32, void *, s32);
 extern u32 func_02080978(void);
 void func_020d0304(s32 arg0, s16 arg1) {
@@ -55,19 +56,19 @@ void func_020d0304(s32 arg0, s16 arg1) {
     p    = (Unk6 *) (base->unk_144c);
     q    = (Unk2 *) ((s32 *) p + 1);
     func_0206cbdc(arg0, (s32 *) q, 0x85C);
-    e                          = (Unk3 *) ((s32 *) ((s8 *) (s32 *) q + 0x640));
-    r                          = func_02080978();
-    P                          = (Unk1 *) ((u8 *) data_02159e38);
-    t                          = (Unk5 *) ((u8 *) P->unk_141c);
-    v                          = *(u64 *) ((u8 *) t + 4);
+    e          = (Unk3 *) ((s32 *) ((s8 *) (s32 *) q + 0x640));
+    r          = func_02080978();
+    P          = (Unk1 *) ((u8 *) data_02159e38);
+    t          = (Unk5 *) ((u8 *) P->unk_141c);
+    v          = *(u64 *) ((u8 *) t + 4);
     q->unk_640 = (u32) v;
-    e->unk_04     = (u32) (v >> 32);
-    t                          = (Unk5 *) ((u8 *) P->unk_141c);
-    u                          = (Unk4 *) ((u8 *) t + 0x60);
-    c                          = u->unk_22;
+    e->unk_04  = (u32) (v >> 32);
+    t          = (Unk5 *) ((u8 *) P->unk_141c);
+    u          = (Unk4 *) ((u8 *) t + 0x60);
+    c          = u->unk_22;
     u->unk_22  = c + 1;
     t->unk_6ae = t->unk_6ae | 1;
-    e->unk_08     = c;
-    e->unk_0a   = (u16) (r * 0x10DCD + 1);
+    e->unk_08  = c;
+    e->unk_0a  = (u16) (r * 0x10DCD + 1);
     p->unk_8fe = p->unk_8fe | 1;
 }

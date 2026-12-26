@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -43,7 +44,6 @@ extern M2C_UNK func_020ac754;
 extern M2C_UNK func_020ac82c;
 extern M2C_UNK func_020ac8bc;
 extern M2C_UNK func_020ac96c;
-extern u16 *data_0215a04c;
 extern UnkStruct_020abcfc data_0213eaa8;
 void func_020abf28(void *);
 
@@ -69,12 +69,12 @@ void func_020abcfc(Obj *arg0) {
             func_020c2b8c(-1);
             if ((func_01ffdb08() != 0) && (func_02033ee8() != 0)) {
                 func_020afc84(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108,
-                              func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020ac96c, 0,
-                              &func_020ac8bc, &func_020ac82c, &func_020ac754);
+                              func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020ac96c, 0, &func_020ac8bc, &func_020ac82c,
+                              &func_020ac754);
             } else {
                 func_020aff08(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108,
-                              func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020ac96c, 0,
-                              &func_020ac8bc, &func_020ac82c, &func_020ac754);
+                              func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020ac96c, 0, &func_020ac8bc, &func_020ac82c,
+                              &func_020ac754);
             }
             if (*data_0215a04c == 1) {
                 arg0->unk_a8 += data_0213ea2c;

@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x2];
     u16 unk_02;
@@ -15,9 +17,6 @@ typedef struct {
     u16 unk_16;
     s32 value;
 } Edd14Obj;
-
-extern u8 data_0214d624[];
-extern u8 data_02124e68[];
 
 s32 func_020eb5a4(s32, s32, s32);
 void func_020ebbdc(s32, s32, s32, s32);
@@ -73,7 +72,7 @@ void func_020edd14(Edd14Obj *arg0) {
         }
     }
     if (arg0->flag != 0) {
-        tv = *(s16 *) (data_02124e68 + ((arg0->counter >> 4) << 2));
+        tv = *(s16 *) (((u8 *) data_02124e68) + ((arg0->counter >> 4) << 2));
         v  = (f32) tv;
         x  = v / 4096.0f;
         y  = (4096.0f + x) / 2.0f;

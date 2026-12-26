@@ -33,8 +33,8 @@ u8 *func_020cc510(Obj *arg0, s32 arg1) {
         p                        = (u8 *) arg0 + 0x25C;
         found                    = (Unk1 *) (p + count * 8);
         *(u32 *) (p + count * 8) = arg1;
-        found->unk_04     = 0;
-        arg0->unk_18   = arg0->unk_18 + 1;
+        found->unk_04            = 0;
+        arg0->unk_18             = arg0->unk_18 + 1;
     }
     return (u8 *) found;
 }

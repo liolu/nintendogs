@@ -2,6 +2,8 @@
 /* func_020a3b88 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x1c];
     s32 unk_1c;
@@ -28,9 +30,6 @@ typedef struct {
     u16 unk_36;
 } Obj;
 
-extern u8 data_02154350[];
-extern u8 data_021545bc[];
-extern u8 *data_0215a064;
 extern s32 func_020969e4(void);
 extern void func_02070bec(s32 *p, s32 a, s16 *b);
 extern s32 func_01ffdb08(s32 v);
@@ -99,7 +98,7 @@ fj:
         case 0:
             break;
         case 1: {
-            u8 *d = data_021545bc;
+            u8 *d = ((u8 *) data_021545bc);
             switch (((Unk1 *) d)->unk_04) {
                 case 0:
                     i = 0;
@@ -273,13 +272,13 @@ fj:
         case 32:
         case 33:
         case 35: {
-            u8 *d = data_021545bc;
+            u8 *d = ((u8 *) data_021545bc);
             s32 x;
             if (iVar4 < 30 || iVar4 > 36) {
                 return;
             }
-            x                   = ((Obj *) data_02154350)->unk_32;
-            ((Unk1 *) d)->unk_0c  = 1;
+            x                    = ((Obj *) data_02154350)->unk_32;
+            ((Unk1 *) d)->unk_0c = 1;
             ((Unk1 *) d)->unk_14 = iVar4;
             ((Unk1 *) d)->unk_18 = 0;
             ((Unk1 *) d)->unk_10 = (100 - x) >> 1;
@@ -287,13 +286,13 @@ fj:
         }
         case 34:
         case 36: {
-            u8 *d = data_021545bc;
+            u8 *d = ((u8 *) data_021545bc);
             s32 x;
             if (iVar4 < 30 || iVar4 > 36) {
                 return;
             }
-            x                   = ((Obj *) data_02154350)->unk_32;
-            ((Unk1 *) d)->unk_0c  = 1;
+            x                    = ((Obj *) data_02154350)->unk_32;
+            ((Unk1 *) d)->unk_0c = 1;
             ((Unk1 *) d)->unk_14 = iVar4;
             ((Unk1 *) d)->unk_18 = 1;
             ((Unk1 *) d)->unk_10 = ((100 - x) * 3) >> 2;

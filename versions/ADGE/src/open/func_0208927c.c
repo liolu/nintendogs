@@ -1,6 +1,6 @@
 #include "m2c.h"
-extern s32 data_0215422c;
-extern s16 data_02154234[];
+
+#include "globals.h"
 void func_020721a0(void *a);
 s32 func_0208927c(s32 arg0) {
     M2C_UNK *p = &data_0215422c;

@@ -5,6 +5,8 @@
 Each version is a complete project in versions/<ID>/ (its own config/, src/, tools/), built from its own folder:
     cd versions/ADGE && python tools/configure.py usa && ninja
 """
+import gzip
+import json
 import re
 from pathlib import Path
 
@@ -39,7 +41,14 @@ def progress(vid):
     if not p.exists():
         return None
     m = re.search(r"\*\*([\d.]+)%\*\* of the code matched\D*data ([\d.]+)%\D*(\d+)/(\d+) functions", p.read_text("utf-8"))
-    return m.groups() if m else ("?", "?", "?", "?")
+    if m:
+        return m.groups()
+    g = ROOT / "versions" / vid / "progress" / "report.json.gz"  # a README without the progress line yet
+    if not g.exists():
+        return "?", "?", "?", "?"
+    r = json.loads(gzip.decompress(g.read_bytes()))["measures"]
+    return (f"{r.get('matched_code_percent', 0):.2f}", f"{r.get('matched_data_percent', 0):.2f}",
+            r.get("matched_functions", 0), r["total_functions"])
 
 
 def table():

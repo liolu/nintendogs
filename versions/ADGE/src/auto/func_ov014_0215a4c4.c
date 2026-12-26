@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -37,7 +38,6 @@ M2C_UNK func_020cbc38(void *, s32);
 M2C_UNK func_020ccd00(void *, void *, s32, M2C_UNK);
 M2C_UNK func_020cce14(void *);
 s32 func_ov014_0215a71c(s32);
-extern u8 *data_ov014_0215a840;
 extern M2C_UNK func_02006724;
 extern M2C_UNK func_020067c8;
 extern M2C_UNK func_02006890;
@@ -77,15 +77,15 @@ void func_ov014_0215a4c4(void) {
     w         = func_0200562c(h, (M2C_UNK *) sp14);
     func_020055fc(w + 0x2c, 2, 0, 0, 1, 5, 1, 0);
     func_020055a4(w + 0x2c, 1, 0, 0, 0, 0x18, 1);
-    o                = (Obj *) func_020038a8(h, 0x99c);
-    *(s16 *) (u8 *) o       = -1;
-    o->unk_04 = 0;
-    o->unk_08 = func_020c7790(&data_ov014_0215a820);
+    o                 = (Obj *) func_020038a8(h, 0x99c);
+    *(s16 *) (u8 *) o = -1;
+    o->unk_04         = 0;
+    o->unk_08         = func_020c7790(&data_ov014_0215a820);
     func_020cbc38((u8 *) o + 0xc, o->unk_08);
     func_020cce14((u8 *) o + 0x38);
     func_020ccd00((u8 *) o + 0x38, (u8 *) o + 0xc, 0x13f5, 1);
-    o->unk_398 = func_020073e4(h, 0x20, 0x18, 0);
-    data_ov014_0215a840  = (u8 *) o;
+    o->unk_398          = func_020073e4(h, 0x20, 0x18, 0);
+    data_ov014_0215a840 = (u8 *) o;
     func_020042d8(w);
     ((Unk1 *) data_ov014_0215a840)->unk_04 = func_ov014_0215a71c(h);
     func_0206bcb0(&data_ov014_0215a800, 0, 0x20);

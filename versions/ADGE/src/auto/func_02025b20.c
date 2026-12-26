@@ -11,19 +11,19 @@ typedef struct {
     u8 *unk_9e8;
 } Obj;
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_02025b20(u8 *p)
-{
-    s32 v = *(s32 *)(((Obj *) p)->unk_9e8 + 8);
-    ((Obj *) p)->unk_920 = (s32)(((s64)v * 0x233c + 0x800) >> 12);
+void func_02025b20(u8 *p) {
+    s32 v                = *(s32 *) (((Obj *) p)->unk_9e8 + 8);
+    ((Obj *) p)->unk_920 = (s32) (((s64) v * 0x233c + 0x800) >> 12);
     if (((Obj *) p)->unk_ee >= 960 && ((Obj *) p)->unk_ee <= 966) {
-        (u32)p; return;
+        (u32) p;
+        return;
     }
-    SwapByte(1, (u8 *)(p + 0xaf)); return;
+    SwapByte(1, (u8 *) (p + 0xaf));
+    return;
 }

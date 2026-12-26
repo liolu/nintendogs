@@ -19,7 +19,7 @@ void func_02087274(Obj *arg0, s32 arg1) {
 
     temp_r4 = func_02080c28();
     func_020883c8((s32) arg0);
-    arg0->unk_0c  = (s32) (arg0->unk_0c & ~0xF);
+    arg0->unk_0c = (s32) (arg0->unk_0c & ~0xF);
     arg0->unk_14 = arg1;
     func_0207f5fc((s32) arg0 + 0x18);
     func_02080c3c(temp_r4);

@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     s32 unk_00;
     s32 unk_04;
@@ -28,8 +30,6 @@ typedef struct {
     s32 unk_08;
     s32 unk_0c;
 } Obj;
-extern void *data_02159e70;
-extern s16 data_02124e68[];
 void func_02066718(void *, s32, s32);
 void func_0206670c(void *, s32, s32);
 void func_02066724(void *, void *, void *);
@@ -68,13 +68,12 @@ void func_020ebe84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u
     func_02066724(c, a, b);
 
     base = (Obj *) ((u8 *) data_02159e70 + 0x1dec + arg0 * 0x294);
-    ptr =
-        (Unk1 *) ((u32 *) func_02085d3c(base->unk_0c, M2C_FIELD((u8 *) base->unk_08 + arg1 * 8, s32 *, 0xc)));
+    ptr  = (Unk1 *) ((u32 *) func_02085d3c(base->unk_0c, M2C_FIELD((u8 *) base->unk_08 + arg1 * 8, s32 *, 0xc)));
 
     ptr->unk_00 = (ptr->unk_00 & 0xfe00ff00) | (arg3 & 0xff) | ((arg2 & 0x1ff) << 16);
 
-    ent->unk_06  = ((Unk3 *) b)->unk_00 >> 4;
-    ent->unk_0e  = ((Unk3 *) b)->unk_04 >> 4;
+    ent->unk_06 = ((Unk3 *) b)->unk_00 >> 4;
+    ent->unk_0e = ((Unk3 *) b)->unk_04 >> 4;
     ent->unk_16 = ((Unk3 *) b)->unk_08 >> 4;
     ent->unk_1e = ((Unk3 *) b)->unk_0c >> 4;
 

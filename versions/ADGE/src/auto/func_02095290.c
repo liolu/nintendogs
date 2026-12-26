@@ -1,16 +1,16 @@
 /* compiler: 1.2/base */
 /* func_020dd970 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern s32 data_027c00dc[16];
 
 typedef s32 fx32;
 typedef s64 fx64;
 
 extern fx32 data_027c05e0[32];
 extern fx32 data_027c03e0[32];
-extern s32 data_027c07e0[32];
-extern s16 data_02124e68[];
-extern s32 data_027c005c[16];
 
 extern void func_0206cbf8(u32 data, void *dest, u32 size);
 extern fx32 func_02067c34(fx32 x);
@@ -36,7 +36,7 @@ void func_02095290(s16 *wave) {
     vz = 0;
     func_0206cbf8(vz, data_027c03e0, sizeof(data_027c03e0));
     for (i = 0; i < 32; i++) {
-        j = data_027c07e0[i];
+        j = ((s32 *) data_027c07e0)[i];
         if (i < j) {
             t                = data_027c05e0[i];
             data_027c05e0[i] = data_027c05e0[j];

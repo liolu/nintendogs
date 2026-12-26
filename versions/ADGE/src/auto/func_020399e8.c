@@ -2,7 +2,8 @@
  * "opt_loop_invariants off" */
 /* func_02039d08 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern s8 data_0213fc58[][12];
 
 typedef struct {
     u16 kind;

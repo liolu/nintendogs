@@ -13,17 +13,16 @@ typedef struct {
 extern void func_02026b9c(u8 *p);
 extern void func_02025538(u8 *p);
 
-void func_ov003_0216dc78(u8 *param_1)
-{
+void func_ov003_0216dc78(u8 *param_1) {
     u32 flags;
     ((Obj *) param_1)->unk_152 = 0x156;
     ((Obj *) param_1)->unk_154 = 0x17;
     ((Obj *) param_1)->unk_156 = 1;
-    param_1[147] = 10;
-    param_1[152] = 1;
-    param_1[151] = 1;
+    param_1[147]               = 10;
+    param_1[152]               = 1;
+    param_1[151]               = 1;
     func_02026b9c(param_1);
     func_02025538(param_1);
-    flags = ((Obj *) param_1)->unk_948;
+    flags                      = ((Obj *) param_1)->unk_948;
     ((Obj *) param_1)->unk_948 = flags | 8;
 }

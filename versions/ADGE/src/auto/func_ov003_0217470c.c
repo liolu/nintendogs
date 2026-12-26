@@ -19,8 +19,8 @@ void func_ov003_0217470c(Obj *arg0) {
     s64 prod;
 
     if (func_0203547c(arg0, 3) != 0) {
-        temp_r0                       = func_02028114(arg0);
-        prod                          = (s64) temp_r0 * (s64) -32;
+        temp_r0       = func_02028114(arg0);
+        prod          = (s64) temp_r0 * (s64) -32;
         arg0->unk_25c = (s32) (u32) ((u64) (prod + 0x800) >> 0xC);
         arg0->unk_264 = (s32) (0 - (arg0->unk_25c * 8));
     }

@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_020c5788 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -29,7 +30,6 @@ extern void *func_020038a8(u32 *a, s32 v);
 extern u32 func_0207837c(u32 a, u32 b);
 extern void func_020ca7d8(u8 *o, s32 v, void *p);
 
-
 extern void func_020af22c(void);
 extern void func_020ae4c0(void);
 extern void func_020af38c(void);
@@ -52,13 +52,13 @@ void func_020af390(Obj *param_1, u32 *param_2) {
     u32 v;
 
     func_020a7924((u8 *) param_1, 0x4e);
-    param_1->unk_1f4   = (u32) func_020af22c;
-    param_1->unk_1f8   = (u32) func_020ae4c0;
-    param_1->unk_1f0   = (u32) func_020af38c;
-    param_1->unk_1fc   = (u32) func_020ae464;
-    param_1->unk_200   = (u32) func_020ae350;
-    param_1->unk_124   = 0x19a;
-    param_1->unk_a6    = 2;
+    param_1->unk_1f4 = (u32) func_020af22c;
+    param_1->unk_1f8 = (u32) func_020ae4c0;
+    param_1->unk_1f0 = (u32) func_020af38c;
+    param_1->unk_1fc = (u32) func_020ae464;
+    param_1->unk_200 = (u32) func_020ae350;
+    param_1->unk_124 = 0x19a;
+    param_1->unk_a6  = 2;
     param_1->unk_214 = func_020038a8(param_2, 0x124);
 
     p = (u32 *) param_1->unk_214;

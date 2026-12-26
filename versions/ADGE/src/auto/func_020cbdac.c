@@ -1,7 +1,9 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 /* func_02090e7c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u32 data_02143bd4;
+extern u32 data_02143be4;
 
 typedef struct {
     u32 pad;

@@ -98,7 +98,7 @@ void func_02009688(u8 *param_1) {
                     func_01ff832c((s32) (uVar9 * (*(s32 *) ((u8 *) (pp) + (0x8a8)))) >> 12, A, &D, &D);
                     func_01ff832c((s32) (uVar9 * (*(s32 *) ((u8 *) (pp) + (0x8ac)))) >> 12, B, &D, &D);
                     func_01ff832c((*(s32 *) ((u8 *) (pp) + (0x8b0))), C, &D, &D);
-                    obj                                = (Unk1 *) (*(u8 **) (param_1 + idx * 4 + 0x8fc));
+                    obj                                       = (Unk1 *) (*(u8 **) (param_1 + idx * 4 + 0x8fc));
                     (*(s32 *) ((u8 *) ((u8 *) obj) + (0x20))) = D.x + (*(s32 *) ((u8 *) (*obj->unk_18) + (4)));
                     (*(s32 *) ((u8 *) ((u8 *) obj) + (0x24))) = D.y + (*(s32 *) ((u8 *) (*obj->unk_18) + (8)));
                     (*(s32 *) ((u8 *) ((u8 *) obj) + (0x28))) = D.z + (*(s32 *) ((u8 *) (*obj->unk_18) + (0xc)));
@@ -150,8 +150,8 @@ void func_02009688(u8 *param_1) {
                 tmp[2] = (s16) l2;
                 obj    = (Unk1 *) (*(u8 **) (param_1 + idx * 4 + 0x8fc));
                 {
-                    s16 w0                = tmp[0];
-                    s16 w1                = tmp[1];
+                    s16 w0      = tmp[0];
+                    s16 w1      = tmp[1];
                     obj->unk_3c = w0;
                     obj->unk_3e = w1;
                     obj->unk_40 = tmp[2];

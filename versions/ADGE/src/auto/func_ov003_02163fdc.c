@@ -17,16 +17,15 @@ extern void func_02026484(u8 *p);
 extern s32 func_02028120(u8 *p);
 extern void func_02033e78(u8 *p);
 
-void func_ov003_02163fdc(Obj *p)
-{
+void func_ov003_02163fdc(Obj *p) {
     s32 v;
     s32 fx;
     p->unk_152 = 146;
-    p->unk_93 = 19;
+    p->unk_93  = 19;
     func_02026484((u8 *) p);
-    v = func_02028120((u8 *) p);
-    fx = (s32)(((s64)v * 4920 + 0x800) >> 12);
+    v          = func_02028120((u8 *) p);
+    fx         = (s32) (((s64) v * 4920 + 0x800) >> 12);
     p->unk_920 = fx;
-    p->unk_af = 2;
+    p->unk_af  = 2;
     func_02033e78((u8 *) p);
 }

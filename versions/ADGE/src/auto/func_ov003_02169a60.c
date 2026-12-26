@@ -14,11 +14,10 @@ extern void func_020264e4(s32 p);
 extern void func_02025594(s32 p);
 extern void func_0202d804(s32 p, s32 x);
 
-void func_ov003_02169a60(Obj *p)
-{
+void func_ov003_02169a60(Obj *p) {
     p->unk_152 = 0x18b;
     p->unk_154 = 17;
-    p->unk_97 = 4;
+    p->unk_97  = 4;
     func_020264e4((s32) p);
     func_02025594((s32) p);
     func_0202d804((s32) p, 7);

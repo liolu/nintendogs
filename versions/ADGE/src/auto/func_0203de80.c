@@ -14,51 +14,49 @@ typedef struct {
 extern u32 data_0214da84[];
 extern u16 data_02139bbc[];
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_0203de80(u8 *param_1)
-{
+void func_0203de80(u8 *param_1) {
     s32 i;
     u32 v1;
     s32 t;
     s32 bnd;
     u8 *tb;
     bnd = ((Obj *) param_1)->unk_88;
-    tb = *(u8 **)data_0214da84;
-    i = 0;
-    v1 = 0;
+    tb  = *(u8 **) data_0214da84;
+    i   = 0;
+    v1  = 0;
     do {
         if (i != bnd) {
             if (i < 0 || i >= 3) {
                 v1 = 0;
             } else {
-                v1 = *(u32 *)(tb + i * 4 + 0x54);
+                v1 = *(u32 *) (tb + i * 4 + 0x54);
             }
             if (v1 != 0) {
                 goto found;
             }
         }
-        i = (s16)(i + 1);
+        i = (s16) (i + 1);
     } while (i < 3);
     v1 = 0;
 found:
     if (v1 != 0) {
-        SwapByte(1, (u8 *)(param_1 + 210));
-        *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x24) = 0;
+        SwapByte(1, (u8 *) (param_1 + 210));
+        *(s16 *) (((Obj *) param_1)->unk_9e8 + 0x24) = 0;
         return;
     }
-    t = (s16)((u16)data_02139bbc[((Obj *) param_1)->unk_8d] >> 1);
-    SwapByte(1, (u8 *)(param_1 + 210));
+    t = (s16) ((u16) data_02139bbc[((Obj *) param_1)->unk_8d] >> 1);
+    SwapByte(1, (u8 *) (param_1 + 210));
     if (t < 0) {
         t = 0;
     }
     if (t > 10000) {
         t = 10000;
     }
-    *(s16 *)(((Obj *) param_1)->unk_9e8 + 0x24) = (s16)t;
+    *(s16 *) (((Obj *) param_1)->unk_9e8 + 0x24) = (s16) t;
 }

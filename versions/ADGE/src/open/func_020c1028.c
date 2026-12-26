@@ -1,5 +1,6 @@
 #define M2C_SELF_func_0206fd48
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -30,7 +31,6 @@ typedef struct {
 
 M2C_UNK func_0206fd48(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 u64 func_02080978(void);
-extern void *data_02156ec0;
 
 void func_020c1028(Obj *arg0) {
     s32 temp;
@@ -51,7 +51,7 @@ void func_020c1028(Obj *arg0) {
             if (*(u32 *) ((s32) arg0 + 0x14) < 0x3E8) {
                 break;
             }
-            ((Unk1 *) data_02156ec0)->unk_04     = 0;
+            ((Unk1 *) data_02156ec0)->unk_04  = 0;
             ((Unk1 *) data_02156ec0)->unk_10c = 1;
             break;
         case 3:
@@ -62,8 +62,8 @@ void func_020c1028(Obj *arg0) {
             if (arg0->unk_08 != 0) {
                 break;
             }
-            if (func_0206fda0(((Unk1 *) data_02156ec0)->unk_10a, 0, (s32) data_02156ec0 + 0x80,
-                              (M2C_UNK) func_020c1028) == 0) {
+            if (func_0206fda0(((Unk1 *) data_02156ec0)->unk_10a, 0, (s32) data_02156ec0 + 0x80, (M2C_UNK) func_020c1028) ==
+                0) {
                 ((Unk1 *) data_02156ec0)->unk_04 = 2;
             }
             break;
@@ -97,7 +97,7 @@ void func_020c1028(Obj *arg0) {
             if (arg0->unk_08 != 0) {
                 break;
             }
-            ((Unk1 *) data_02156ec0)->unk_04     = 0;
+            ((Unk1 *) data_02156ec0)->unk_04  = 0;
             ((Unk1 *) data_02156ec0)->unk_110 = 1;
             break;
         case 11:

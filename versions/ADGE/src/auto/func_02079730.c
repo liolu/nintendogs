@@ -8,7 +8,6 @@ typedef struct {
     s32 unk_10;
 } Obj;
 
-
 extern void func_02079428(s32 *dst, u32 flags, u32 *src, u8 *obj);
 extern void func_020795a4(s32 *dst, u32 flags, u32 *src, u8 *obj);
 extern void func_02079cd4(s32 *p);
@@ -89,8 +88,8 @@ void func_02079730(Obj *param_1, s32 param_2, u32 param_3, s32 *param_4, s32 *pa
                 }
                 puVar4 = puVar4 + 2;
             } else {
-                iVar3 = (u8 *) func_0207874c(param_4 + 10, (u8 *) param_1 + param_1->unk_0c,
-                                             (u8 *) param_1 + param_1->unk_10, *puVar4);
+                iVar3 = (u8 *) func_0207874c(param_4 + 10, (u8 *) param_1 + param_1->unk_0c, (u8 *) param_1 + param_1->unk_10,
+                                             *puVar4);
                 if (iVar3 != 0) {
                     s32 a15       = param_4[15];
                     s32 a10       = param_4[10];

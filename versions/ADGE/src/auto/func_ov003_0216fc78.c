@@ -31,7 +31,7 @@ u32 func_ov003_0216fc78(Unk1 *p) {
         return r;
     }
     if (func_020399a4((u8 *) p)) {
-        q                   = (Obj *) (func_020a5fcc() + 136);
+        q         = (Obj *) (func_020a5fcc() + 136);
         q->unk_6c = 0;
         func_020a5a1c(2, p->unk_88);
     }

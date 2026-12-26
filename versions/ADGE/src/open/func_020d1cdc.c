@@ -15,7 +15,7 @@ typedef struct {
 void func_020d1cdc(Obj *arg0, s32 arg1, s32 arg2) {
     u32 stride = arg0->unk_04;
     u8 *p      = arg0->unk_10 + stride * arg1;
-    Unk1 *end    = (Unk1 *) (p + stride - 8);
+    Unk1 *end  = (Unk1 *) (p + stride - 8);
     u16 sum;
     u32 n;
     u32 i;
@@ -28,14 +28,14 @@ void func_020d1cdc(Obj *arg0, s32 arg1, s32 arg2) {
     sum        = 0;
     if (arg2 != 0) {
         *(u32 *) (u8 *) end = 0x444F473F;
-        n            = stride - 4;
+        n                   = stride - 4;
         for (i = 0; i < n; i++) {
             sum = (u16) (sum + p[i]);
         }
         end->unk_04 = sum;
     } else {
         *(u32 *) (u8 *) end = 0x544F5458;
-        n            = stride - 4;
+        n                   = stride - 4;
         for (i = 0; i < n; i++) {
             sum = (u16) (sum + p[i]);
         }

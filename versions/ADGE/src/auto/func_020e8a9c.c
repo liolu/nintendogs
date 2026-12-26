@@ -1,7 +1,10 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" */
 /* func_0210f818 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u16 data_021315b8[];
+extern u16 data_021315b0[];
+extern u16 data_021315a8[];
 
 typedef struct {
     u8 unk_00[0x6c];
@@ -90,11 +93,11 @@ void func_020e8a9c(s32 *param_1) {
             gb = data_02159e70;
             gb = gb + 0x4000;
             if (((Obj *) gb)->unk_8b8 == 1) {
-                u16 u1                             = ((Unk1 *) data_0214d624)->unk_01;
-                u16 u0                             = *(u8 *) (data_0214d624 + 0);
+                u16 u1                       = ((Unk1 *) data_0214d624)->unk_01;
+                u16 u0                       = *(u8 *) (data_0214d624 + 0);
                 ((Unk2 *) param_1)->unk_1c18 = u0;
                 ((Unk2 *) param_1)->unk_1c1a = u1;
-                param_1[10]                        = 3;
+                param_1[10]                  = 3;
                 return;
             }
             if (((Obj *) gb)->unk_860 == 0) {
@@ -190,8 +193,8 @@ void func_020e8a9c(s32 *param_1) {
             func_0208ff8c(24);
             iVar8 = (s32) func_020ec050(2, 17);
             func_020ec028(2, iVar7 + 12, (u32) iVar8);
-            pb->unk_0c = (s16) param_1[0x1d];
-            param_1[10]        = 1;
+            pb->unk_0c  = (s16) param_1[0x1d];
+            param_1[10] = 1;
             func_020e23fc(0);
             return;
         case 1:
@@ -228,7 +231,7 @@ void func_020e8a9c(s32 *param_1) {
             iVar7 = param_1[3];
             {
                 Unk4 *pe = (Unk4 *) (((u8 *) param_1 + 148) + (iVar7 << 5));
-                pv     = func_020d640c(2, 0, *(u16 *) ((int) (u8 *) pe + 6), 2);
+                pv       = func_020d640c(2, 0, *(u16 *) ((int) (u8 *) pe + 6), 2);
                 func_020dab90(0, param_1[8], 11);
                 iVar8 = func_020ec078(2);
                 func_020da0f4(0, iVar8, param_1[8], 11, pv);

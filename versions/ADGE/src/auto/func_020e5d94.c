@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_0210c838 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -14,8 +15,6 @@ typedef struct {
     u8 unk_00[0x2];
     s16 unk_02;
 } Obj;
-
-extern u16 data_02144f68[];
 
 extern s32 func_020eb5a4(s32 a, s32 b, s32 c);
 extern s32 func_020eb6cc(s32 a, s32 b, s32 c, s32 d);
@@ -41,7 +40,7 @@ static inline void SlotAdd(u32 *p) {
     i = 0;
     do {
         if (((Obj *) q)->unk_02 == 0) {
-            *(s16 *) q              = (s16) v;
+            *(s16 *) q          = (s16) v;
             ((Obj *) q)->unk_02 = 5;
             break;
         }

@@ -67,7 +67,7 @@ void func_020a21bc(u8 *param_1) {
     do {
         pb = (Obj *) (param_1 + (u32) i * 8);
         if (pb->unk_28 == 0) {
-            t                     = *(u32 *) ((u8 *) pb + 0x24);
+            t          = *(u32 *) ((u8 *) pb + 0x24);
             pb->unk_24 = t - 16;
             if ((i % 2) == 0) {
                 c1 = -(s32) pb->unk_24;

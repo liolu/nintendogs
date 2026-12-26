@@ -41,15 +41,15 @@ void func_020e1b44(void) {
     P = (Obj *) (*(u8 **) &data_02159e70);
     if (P->unk_b8 == 2) {
         P->unk_1d0c = 3;
-        R                             = (Unk1 *) ((u8 *) P + 0x1d0c);
+        R           = (Unk1 *) ((u8 *) P + 0x1d0c);
         if (P->unk_1d0c != 4) {
             R->unk_04 = P->unk_1d0c;
         }
     }
     func_020dd9e4();
-    Q                   = *(u8 **) &data_02159fc4;
-    S                   = (Unk2 *) (Q + 0x160);
-    uVar1               = func_020d63cc(0, 0, 0x1af7, 0);
+    Q         = *(u8 **) &data_02159fc4;
+    S         = (Unk2 *) (Q + 0x160);
+    uVar1     = func_020d63cc(0, 0, 0x1af7, 0);
     S->unk_1c = uVar1;
     S->unk_20 = 1;
 }

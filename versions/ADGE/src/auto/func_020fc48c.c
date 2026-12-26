@@ -36,8 +36,8 @@ void func_020fc48c(Obj *arg0, M2C_UNK arg1) {
     arg0->unk_1f4 = &func_020fd1d4;
     arg0->unk_1f8 = &func_020fc120;
     arg0->unk_1f0 = &func_020fd314;
-    arg0->unk_214      = func_020038a8(arg1, 2);
-    arg0->unk_ac       = 0x6A4;
+    arg0->unk_214 = func_020038a8(arg1, 2);
+    arg0->unk_ac  = 0x6A4;
     func_020a7470(arg0);
     func_02066f88((u8 *) arg0 + 0xC8);
     arg0->unk_f8  = 0xE6A;

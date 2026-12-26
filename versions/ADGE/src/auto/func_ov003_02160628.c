@@ -2,6 +2,8 @@
 /* func_ov003_02162588 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x24];
     u32 unk_24;
@@ -15,10 +17,9 @@ typedef struct {
     u16 unk_154;
 } Obj;
 
-
-typedef struct { u32 w[3]; } T3;
-
-extern u32 data_02139dd0;
+typedef struct {
+    u32 w[3];
+} T3;
 
 extern void func_02026c14(u8 *p);
 extern void func_02025538(u8 *p);
@@ -28,19 +29,18 @@ extern void func_020093f8(u8 *p, u32 a, u32 b, u32 *c, u32 d);
 extern void func_02023580(u8 *p);
 extern void func_0208ff8c(u32 a);
 
-void func_ov003_02160628(Obj *p)
-{
+void func_ov003_02160628(Obj *p) {
     u32 arr[3];
 
     p->unk_152 = 106;
     p->unk_154 = 69;
-    p->unk_97 = 4;
+    p->unk_97  = 4;
     func_02026c14((u8 *) p);
     func_02025538((u8 *) p);
     func_0202d6e0((u8 *) p, ((Unk1 *) &data_02139dd0)->unk_24);
-    *(T3 *)arr = *(T3 *)((u8 *) p + 0x2dc);
-    arr[1] = arr[1] + ((s32)(((s64)(func_02028120((u8 *) p)) * (0x1ccd) + 0x800) >> 12));
-    *(T3 *)((u8 *) p + 0x490) = *(T3 *)arr;
+    *(T3 *) arr                = *(T3 *) ((u8 *) p + 0x2dc);
+    arr[1]                     = arr[1] + ((s32) (((s64) (func_02028120((u8 *) p)) * (0x1ccd) + 0x800) >> 12));
+    *(T3 *) ((u8 *) p + 0x490) = *(T3 *) arr;
     func_020093f8((u8 *) p, 79, 0, arr, 1);
     func_020093f8((u8 *) p, 73, 0, arr, 1);
     func_020093f8((u8 *) p, 74, 0, arr, 1);

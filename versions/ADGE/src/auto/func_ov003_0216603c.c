@@ -10,14 +10,12 @@ typedef struct {
 extern void func_02026b9c(u8 *p);
 extern u8 func_02025594(u8 *p);
 
-static inline void SwapOne(u8 *p)
-{
-    u32 v = 1;
+static inline void SwapOne(u8 *p) {
+    u32 v     = 1;
     *(u8 *) p = (u8) v;
 }
 
-u8 func_ov003_0216603c(u8 *param_1)
-{
+u8 func_ov003_0216603c(u8 *param_1) {
     ((Obj *) param_1)->unk_152 = 0xff;
     SwapOne(param_1 + 151);
     func_02026b9c(param_1);

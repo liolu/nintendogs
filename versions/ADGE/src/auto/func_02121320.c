@@ -64,7 +64,7 @@ stf00:
         func_020d2c64(0, 1200, 0, 0, 0);
         return;
     }
-    param_1->unk_04   = 1;
+    param_1->unk_04 = 1;
     param_1->unk_0c = 1;
     return;
 stf01:
@@ -83,7 +83,7 @@ stf01:
     func_020d0c6c(0, 0, 0, 1);
     func_020d0c6c(1, (u16) uVar3, 0, 1);
     func_020d08c8();
-    param_1->unk_04   = 1;
+    param_1->unk_04 = 1;
     param_1->unk_0c = 1;
     func_020d2c38();
 }

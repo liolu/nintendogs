@@ -57,16 +57,16 @@ void func_ov019_0215eb0c(Obj *param_1, s32 *param_2) {
     Unk4 *ent;
     Unk1 *pt;
 
-    uVar2                     = (u32) func_020038a8(param_2, 0x18);
+    uVar2                            = (u32) func_020038a8(param_2, 0x18);
     *(u32 *) ((u8 *) param_1 + 0xac) = uVar2;
     if (*(u32 **) ((u8 *) param_1 + 0xac) != 0) {
-        **(u32 **) ((u8 *) param_1 + 0xac)              = 0;
-        *(u32 *) (param_1->unk_ac + 4) = 0;
-        *(u32 *) (param_1->unk_ac + 8) = 0;
-        pt                                       = (Unk1 *) (param_1->unk_ac);
-        pt->unk_0c                      = 0;
+        **(u32 **) ((u8 *) param_1 + 0xac) = 0;
+        *(u32 *) (param_1->unk_ac + 4)     = 0;
+        *(u32 *) (param_1->unk_ac + 8)     = 0;
+        pt                                 = (Unk1 *) (param_1->unk_ac);
+        pt->unk_0c                         = 0;
         {
-            Unk2 *q            = (Unk2 *) ((u8 *) pt + 12);
+            Unk2 *q   = (Unk2 *) ((u8 *) pt + 12);
             q->unk_04 = 0;
             q->unk_08 = 0;
         }

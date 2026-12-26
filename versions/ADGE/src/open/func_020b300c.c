@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -42,23 +43,23 @@ void func_020b300c(M2C_UNK arg0, M2C_UNK arg1) {
 
     t = func_01ffdb08(arg1);
     func_020b2a54(t, arg0 + 0xC);
-    a                            = data_0213ec60;
-    v                            = func_02028120(t);
+    a                      = data_0213ec60;
+    v                      = func_02028120(t);
     ((Obj *) arg0)->unk_10 = (s32) (((s64) v * a + 0x800) >> 12);
-    b                            = data_0213ec68;
-    w                            = func_02028120(t);
-    x                            = ((Obj *) arg0)->unk_14 + (s32) (((s64) w * b + 0x800) >> 12);
-    c                            = data_0213ec6c;
-    u                            = ((Obj *) arg0)->unk_0c;
-    ((Obj *) arg0)->unk_00  = u;
-    ((Obj *) arg0)->unk_04  = c;
-    ((Obj *) arg0)->unk_08  = x;
+    b                      = data_0213ec68;
+    w                      = func_02028120(t);
+    x                      = ((Obj *) arg0)->unk_14 + (s32) (((s64) w * b + 0x800) >> 12);
+    c                      = data_0213ec6c;
+    u                      = ((Obj *) arg0)->unk_0c;
+    ((Obj *) arg0)->unk_00 = u;
+    ((Obj *) arg0)->unk_04 = c;
+    ((Obj *) arg0)->unk_08 = x;
     ((Obj *) arg0)->unk_18 = 0;
     ((Obj *) arg0)->unk_1c = 0x1000;
     ((Obj *) arg0)->unk_20 = 0;
-    d                            = data_0213ec64;
-    v                            = func_02028120(t);
-    q                            = func_02067cbc(arg0 + 0xC, arg0);
-    s                            = func_02068654(func_02067ca0((s32) (((s64) v * d + 0x800) >> 12), q));
+    d                      = data_0213ec64;
+    v                      = func_02028120(t);
+    q                      = func_02067cbc(arg0 + 0xC, arg0);
+    s                      = func_02068654(func_02067ca0((s32) (((s64) v * d + 0x800) >> 12), q));
     ((Obj *) arg0)->unk_24 = (s32) (((s64) s * 0x1680000 + 0x80000) >> 20);
 }

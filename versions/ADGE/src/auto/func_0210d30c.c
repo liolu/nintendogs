@@ -1,7 +1,22 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" */
 /* func_020fb6c0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u8 data_0214b8c4[];
+extern u8 data_0214b8d8[];
+extern u8 data_0214b8ec[];
+extern u8 data_0214b90c[];
+extern u8 data_0214b920[];
+extern u8 data_021319f8[];
+extern u8 data_021319ec[];
+extern u8 data_0214b93c[];
+extern u8 data_0214b954[];
+extern u8 data_0214b96c[];
+extern u8 data_0214b984[];
+extern u8 data_021319dc[];
+extern u8 data_02131a14[];
 
 typedef struct {
     u8 unk_00[0xc838];
@@ -33,7 +48,6 @@ typedef struct {
 } Obj;
 
 extern s32 data_02131a08[];
-extern u8 *data_02159e70;
 
 extern void func_020e7f9c(s32 a);
 extern s32 func_020e7ec4(s32 a, void *b);

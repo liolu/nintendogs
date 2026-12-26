@@ -20,11 +20,11 @@ void func_020632e8(Obj *param_1, u64 param_v) {
     u64 n;
     u8 *puVar3;
 
-    zero     = 0;
+    zero            = 0;
     *(u8 *) param_1 = 0;
-    puVar4   = (u8 *) param_1 + 4;
-    *puVar4  = (u8) zero;
-    n        = param_v;
+    puVar4          = (u8 *) param_1 + 4;
+    *puVar4         = (u8) zero;
+    n               = param_v;
     if (n != 0) {
         ten = 10;
         do {

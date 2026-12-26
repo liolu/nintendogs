@@ -15,13 +15,12 @@ extern void func_0202674c(u8 *p);
 extern void func_02025ba0(u8 *p);
 extern u8 func_02036b54(u8 *p);
 
-u8 func_ov003_0216dfdc(Obj *param_1)
-{
+u8 func_ov003_0216dfdc(Obj *param_1) {
     param_1->unk_152 = 18;
     param_1->unk_156 = 1;
-    param_1->unk_98 = 1;
+    param_1->unk_98  = 1;
     func_0202674c((u8 *) param_1);
     func_02025ba0((u8 *) param_1);
-    *(vu32 *)((u8 *) param_1 + 0x948) = *(vu32 *)((u8 *) param_1 + 0x948) | 1;
+    *(vu32 *) ((u8 *) param_1 + 0x948) = *(vu32 *) ((u8 *) param_1 + 0x948) | 1;
     return func_02036b54((u8 *) param_1);
 }

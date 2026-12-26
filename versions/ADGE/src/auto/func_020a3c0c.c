@@ -16,19 +16,19 @@ s32 func_020a3c0c(Obj *arg0, s32 arg1) {
     switch (arg1) {                                 /* irregular */
         case 2:
             arg0->unk_0c = 2;
-            var_r3                      = 1;
+            var_r3       = 1;
             break;
         case 0:
             arg0->unk_0c = 0;
-            var_r3                      = 1;
+            var_r3       = 1;
             break;
         case 1:
-            var_r3                      = 1;
+            var_r3       = 1;
             arg0->unk_0c = 1;
             break;
     }
     if ((s32) arg0->unk_0c >= (s32) arg0->unk_04) {
-        var_r3                      = 0;
+        var_r3       = 0;
         arg0->unk_0c = -1;
     }
     return var_r3;

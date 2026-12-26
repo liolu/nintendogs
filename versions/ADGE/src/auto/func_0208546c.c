@@ -57,9 +57,9 @@ void func_0208546c(Obj *o, u32 *p2, s32 p3) {
         if ((((u32) ((Unk1 *) q)->unk_08 << 29) >> 31) == 0) {
             num = den;
         }
-        g                   = num * (ag - cg) / den;
-        r                   = num * (ar - cr) / den;
-        b                   = num * (ab - cb) / den;
+        g                          = num * (ag - cg) / den;
+        r                          = num * (ar - cr) / den;
+        b                          = num * (ab - cb) / den;
         *(u16 *) (0x3a + (u8 *) o) = (cb + b) | ((cg + g) << 5) | ((cr + r) << 10);
         return;
     }
@@ -79,9 +79,9 @@ void func_0208546c(Obj *o, u32 *p2, s32 p3) {
         if ((((u32) ((Unk1 *) q)->unk_08 << 29) >> 31) == 0) {
             num = den2;
         }
-        g                   = num * (cg - ag) / den2;
-        r                   = num * (cr - ar) / den2;
-        b                   = num * (cb - ab) / den2;
+        g                          = num * (cg - ag) / den2;
+        r                          = num * (cr - ar) / den2;
+        b                          = num * (cb - ab) / den2;
         *(u16 *) (0x3a + (u8 *) o) = (ab + b) | ((ag + g) << 5) | ((ar + r) << 10);
         return;
     }

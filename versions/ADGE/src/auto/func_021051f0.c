@@ -16,7 +16,6 @@ extern M2C_UNK func_021053d0;
 extern M2C_UNK func_02105568;
 
 void func_021051f0(Obj *arg0) {
-    func_020aff08(arg0, arg0->unk_f8, 0, 0,
-                  func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_02105568, &func_021053d0, 0,
+    func_020aff08(arg0, arg0->unk_f8, 0, 0, func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_02105568, &func_021053d0, 0,
                   &func_021053b8, &func_021053ac);
 }

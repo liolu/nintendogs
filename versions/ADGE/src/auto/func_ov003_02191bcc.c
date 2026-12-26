@@ -42,7 +42,7 @@ void func_ov003_02191bcc(Obj *param_1) {
     }
     iVar2 = (Unk1 *) (func_0203547c((u8 *) param_1, 1));
     if ((s32) iVar2 != 0) {
-        v                          = func_02028114((u8 *) param_1);
+        v                = func_02028114((u8 *) param_1);
         param_1->unk_25c = ((s32) (((s64) v * (-154) + 0x800) >> 12));
         param_1->unk_264 = param_1->unk_25c * -11;
     }

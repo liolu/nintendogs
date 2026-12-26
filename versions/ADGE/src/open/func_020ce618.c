@@ -1,5 +1,6 @@
 #include "m2c.h"
-extern void *data_02159e38;
+
+#include "globals.h"
 #pragma opt_propagation off
 void func_020ce618(void) {
     u8 sp0[0x10];

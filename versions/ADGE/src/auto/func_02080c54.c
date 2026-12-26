@@ -2,8 +2,7 @@
 /* func_02080b34 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-u32 func_02080c54(void)
-{
+u32 func_02080c54(void) {
     u32 t;
     u32 r;
     asm {

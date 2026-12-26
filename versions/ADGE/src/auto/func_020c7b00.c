@@ -36,7 +36,7 @@ s32 func_020c7b00(Obj *arg0, s16 arg1, s16 arg2) {
         arg0->unk_84 = temp_r0;
         arg0->unk_7a = arg1;
         arg0->unk_7c = arg2;
-        arg0->unk_00    = 1;
+        arg0->unk_00 = 1;
         func_01ffde40(arg0, 0, 0);
         var_r7 = 1;
     }

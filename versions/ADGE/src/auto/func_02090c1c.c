@@ -42,9 +42,9 @@ void func_02090c1c(void) {
     iVar5                   = 0;
     do {
         *(u16 *) ((int) iVar1 + iVar5 * 2) = 0;
-        iVar3                        = (Obj *) ((int) iVar1 + iVar5 * 2);
-        iVar3->unk_08         = 0;
-        iVar3->unk_10      = 0x7f;
+        iVar3                              = (Obj *) ((int) iVar1 + iVar5 * 2);
+        iVar3->unk_08                      = 0;
+        iVar3->unk_10                      = 0x7f;
         func_02070efc((u32) puVar4);
         iVar5  = (iVar5 + 1) * 0x10000 >> 0x10;
         puVar4 = puVar4 + 1;

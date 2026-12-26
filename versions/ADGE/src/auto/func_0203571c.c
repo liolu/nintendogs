@@ -1,13 +1,13 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x8d];
     s8 unk_8d;
     u8 unk_8e[0x95a];
     void *unk_9e8;
 } Obj;
-
-extern M2C_UNK data_02139bbc;
 
 s32 func_0203571c(Obj *arg0) {
     if ((s32) M2C_FIELD(arg0->unk_9e8, s16 *, 0x24) >

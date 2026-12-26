@@ -39,10 +39,8 @@ u32 func_020e4bec(u8 *param_1, u32 param_2, u16 *param_3, Unk1 *param_4, s32 par
         if (*(s32 *) param_4 == 0) {
             goto done;
         }
-        *(u16 *) &t0 = (u16) (((s16) * (u16 *) &t0 & -4096) |
-                               (0x0fff & (s16) (param_4->unk_06 + param_4->unk_0a)));
-        *(u16 *) &t1 = (u16) (((s16) * (u16 *) &t1 & -4096) |
-                               (0x0fff & (s16) (param_4->unk_08 + param_4->unk_0c)));
+        *(u16 *) &t0 = (u16) (((s16) * (u16 *) &t0 & -4096) | (0x0fff & (s16) (param_4->unk_06 + param_4->unk_0a)));
+        *(u16 *) &t1 = (u16) (((s16) * (u16 *) &t1 & -4096) | (0x0fff & (s16) (param_4->unk_08 + param_4->unk_0c)));
         uVar2 += func_020e4ed4(param_1, param_3, t0, t1, iVar3->unk_04, param_5, param_4->unk_04, 1);
         goto done;
     zero:

@@ -38,7 +38,7 @@ void func_020626bc(Obj *p1, s32 a, s32 b, u8 *p4) {
             n             = p4[4];
         } while (n < cnt);
     }
-    i                 = 0;
+    i                     = 0;
     ((Unk1 *) p4)->unk_02 = ((Unk1 *) p4)->unk_02 - (n - 1);
     if ((s32) p4[4] <= 0) {
         return;

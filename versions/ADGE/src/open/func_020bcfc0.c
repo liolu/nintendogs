@@ -18,12 +18,12 @@ void func_020bcfc0(Obj *arg0, s32 arg1, T *arg2) {
     T *dst;
     T *zero;
 
-    off                                         = arg1 * 0xC;
-    dst                                         = (T *) (arg0->unk_04 + off);
-    *dst                                        = *arg2;
-    zero                                        = (T *) (arg0->unk_08 + off);
-    zero->a                                     = 0;
-    zero->b                                     = 0;
-    zero->c                                     = 0;
+    off                          = arg1 * 0xC;
+    dst                          = (T *) (arg0->unk_04 + off);
+    *dst                         = *arg2;
+    zero                         = (T *) (arg0->unk_08 + off);
+    zero->a                      = 0;
+    zero->b                      = 0;
+    zero->c                      = 0;
     ((s32 *) arg0->unk_0c)[arg1] = 1;
 }

@@ -1,6 +1,7 @@
 #define M2C_SELF_func_020bf57c
 #define M2C_SELF_func_020066f0
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -15,7 +16,6 @@ typedef struct {
     s32 unk_120;
 } Obj;
 
-extern void *data_02156ec0;
 void func_020bf57c(s32, void *, s32);
 s32 func_020066f0(u32, void (*)(void));
 
@@ -28,7 +28,7 @@ void func_020c1b80(s32 arg0, s32 arg1, s32 arg2) {
     u32 size;
 
     func_020bf57c(arg0, data_0212c5cc, arg2);
-    data_02156ec0                          = (void *) func_020038a8((s32 *) arg0, 0x134);
+    data_02156ec0                    = (void *) func_020038a8((s32 *) arg0, 0x134);
     ((Obj *) data_02156ec0)->unk_120 = arg1;
     ((Obj *) data_02156ec0)->unk_114 = arg2;
     ((Obj *) data_02156ec0)->unk_10a = 1;

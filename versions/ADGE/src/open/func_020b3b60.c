@@ -1,10 +1,11 @@
 #include "m2c.h"
+
+#include "globals.h"
 void *func_0200c488(s32, s32);
 void func_01ff8000(s32 *, s16, s16);
 void func_01ff8020(s32 *, s16, s16);
 void func_01ff803c(s32 *, s16, s16);
 void func_01ff810c(s32 *, s32 *, s32 *);
-extern s16 data_02124e68[];
 
 typedef struct {
     s32 x;

@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x4868];
     s32 unk_4868;
@@ -12,7 +14,6 @@ typedef struct {
 } Obj;
 
 M2C_UNK func_020cf134(void *);                      /* extern */
-extern void *data_02159e70;
 
 void func_021095f0(Obj *arg0) {
     if (arg0->unk_64 == 0) {

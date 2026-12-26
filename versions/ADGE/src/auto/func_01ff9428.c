@@ -1,5 +1,6 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -7,8 +8,6 @@ typedef struct {
     u8 *unk_9e8;
 } Obj;
 
-extern u8 *data_027c0b64;
-extern s8 data_0213aa2d[];
 extern void func_01ff810c();
 extern void func_0206823c();
 extern void func_01ff89d0();

@@ -1,7 +1,9 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" */
 /* func_ov004_0215d1a0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_ov004_0216df9c[];
+extern u8 data_ov004_0216df5c[];
 
 typedef struct {
     u8 unk_00[0x33d4];
@@ -66,13 +68,13 @@ void func_ov004_0215b240(void) {
     do {
         P = (Obj *) data_ov004_0216e3c0;
         if (*(s8 *) (P->unk_36c4 + i + 0x2285) != -1) {
-            *(T16 *) local_38     = *(T16 *) data_ov004_0216df5c;
-            iVar8                 = 2;
-            ((s16 *) local_38)[3] = (s16) (((*(u8 *) (P->unk_36c4 + (u32) i * 2 + 0x2275)) * 8) -
-                                           *(s16 *) (P->unk_36c4 + 2) + 4);
-            ((s16 *) local_38)[4] = (s16) (((*(u8 *) (P->unk_36c4 + (u32) i * 2 + 0x2276)) * 8) -
-                                           *(s16 *) (P->unk_36c4 + 4) + 4);
-            cVar1                 = *(s8 *) (P->unk_36c4 + i + 0x228d);
+            *(T16 *) local_38 = *(T16 *) data_ov004_0216df5c;
+            iVar8             = 2;
+            ((s16 *) local_38)[3] =
+                (s16) (((*(u8 *) (P->unk_36c4 + (u32) i * 2 + 0x2275)) * 8) - *(s16 *) (P->unk_36c4 + 2) + 4);
+            ((s16 *) local_38)[4] =
+                (s16) (((*(u8 *) (P->unk_36c4 + (u32) i * 2 + 0x2276)) * 8) - *(s16 *) (P->unk_36c4 + 4) + 4);
+            cVar1 = *(s8 *) (P->unk_36c4 + i + 0x228d);
             if (cVar1 != 0) {
                 if (cVar1 == 2) {
                     iVar8 = 3;

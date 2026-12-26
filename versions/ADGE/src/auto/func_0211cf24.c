@@ -48,7 +48,7 @@ void func_0211cf24(Obj *arg0) {
             M2C_FIELD(arg0->unk_1c, s16 *, 4) = 0;
         }
     }
-    arg0->unk_04    = 1;
-    arg0->unk_0c  = 1;
+    arg0->unk_04 = 1;
+    arg0->unk_0c = 1;
     arg0->unk_18 = 9;
 }

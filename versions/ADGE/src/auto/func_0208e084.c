@@ -65,9 +65,9 @@ s32 func_0208e084(u32 param_1, s32 param_2, s32 param_3) {
     *(s16 *) (piVar2 + 3) = (s16) param_2;
     func_020733c0(piVar2, param_1);
     if (data_0215422c[7] != 0) {
-        piVar3                         = data_02154350;
-        iVar9                          = 0;
-        iVar8                          = *piVar3;
+        piVar3                    = data_02154350;
+        iVar9                     = 0;
+        iVar8                     = *piVar3;
         ((Unk1 *) piVar3)->unk_0e = 0;
         if (iVar8 != 0) {
             if (piVar3[7] != 0) {
@@ -82,18 +82,18 @@ s32 func_0208e084(u32 param_1, s32 param_2, s32 param_3) {
     } else {
         func_02070e7c(piVar2, param_2, param_3);
         if (param_3 > 10) {
-            piVar2[7]                       = 1;
-            *(s16 *) (piVar2 + 6)           = 0;
+            piVar2[7]                = 1;
+            *(s16 *) (piVar2 + 6)    = 0;
             ((Obj *) piVar2)->unk_1a = (s16) param_3;
         }
         if (piVar2[0x43] != 0) {
-            piVar3                         = data_02154350;
+            piVar3                    = data_02154350;
             ((Unk1 *) piVar3)->unk_0e = 60;
-            *(s16 *) (piVar3 + 4)          = 60;
+            *(s16 *) (piVar3 + 4)     = 60;
         } else {
-            piVar3                         = data_02154350;
+            piVar3                    = data_02154350;
             ((Unk1 *) piVar3)->unk_0e = 100;
-            *(s16 *) (piVar3 + 4)          = 100;
+            *(s16 *) (piVar3 + 4)     = 100;
         }
     }
     piVar4 = data_02154350;

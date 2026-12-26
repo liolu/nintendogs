@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x20];
     u16 unk_20;
@@ -16,7 +18,6 @@ typedef struct {
     s32 unk_7420;
 } Obj;
 #pragma opt_strength_reduction off
-extern void *data_0214da84;
 void *func_020ca574(void);
 void func_020ca4b0(void *, void *);
 void func_020ca4f4(void *, void *);
@@ -48,14 +49,14 @@ void func_02041ffc(void *arg0, void *arg1) {
         func_020ca4b0(obj, func_0203e3b4);
         func_020ca7ac(obj, 8);
         func_020ca7a0(obj, func_020c91d0(zero));
-        obj->unk_88       = i;
-        base                               = (Obj *) data_0214da84;
+        obj->unk_88                               = i;
+        base                                      = (Obj *) data_0214da84;
         *(void **) ((u8 *) base + i * 4 + 0x740C) = obj;
-        base                               = (Obj *) data_0214da84;
+        base                                      = (Obj *) data_0214da84;
         func_020ca4f4(arg1, (void *) *(s32 *) ((u8 *) base + i * 4 + 0x740C));
     }
-    base                     = (Obj *) data_0214da84;
+    base           = (Obj *) data_0214da84;
     base->unk_7420 = (s32) func_02041bfc(arg0);
-    base                     = (Obj *) data_0214da84;
+    base           = (Obj *) data_0214da84;
     func_020ca4f4(arg1, (void *) base->unk_7420);
 }

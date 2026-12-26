@@ -71,7 +71,7 @@ void func_0208d820(void) {
     iVar7   = 60;
     if (pg->f00 != 0) {
         if (pg->f1c != 0) {
-            iVar7              = pg->f1a - pg->f18;
+            iVar7             = pg->f1a - pg->f18;
             *(u16 *) &pg->f18 = 0;
             *(u32 *) &pg->f1c = 0;
         }

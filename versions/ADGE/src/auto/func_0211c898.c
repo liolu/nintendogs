@@ -55,7 +55,7 @@ void func_0211c898(Obj *p1, s32 p2, s32 p3, s32 p4) {
             if (p1->unk_06 < 20) {
                 return;
             }
-            p1->unk_06  = 0;
+            p1->unk_06 = 0;
             p1->unk_20 = 1;
             func_020d2c64(9, 0x27d8, 0, (int) func_0211cda0, 0);
             return;
@@ -90,12 +90,12 @@ void func_0211c898(Obj *p1, s32 p2, s32 p3, s32 p4) {
             if (((Unk1 *) data_02159e64)->unk_a4 == 0) {
                 return;
             }
-            p1->unk_04    = 0x904;
-            p1->unk_06    = 0;
+            p1->unk_04 = 0x904;
+            p1->unk_06 = 0;
             p1->unk_18 = 9;
             {
-                Unk3 *q  = (Unk3 *) (p1->unk_1c);
-                u8 *qa = (u8 *) q + 8;
+                Unk3 *q = (Unk3 *) (p1->unk_1c);
+                u8 *qa  = (u8 *) q + 8;
                 if (q->unk_08 == -1) {
                     return;
                 }

@@ -30,7 +30,7 @@ void func_020a78ac(u8 *param_1, u32 param_2) {
         zero                                         = 0;
         *(u16 *) (((Obj *) param_1)->unk_18c + 0x20) = *(u16 *) (((Obj *) param_1)->unk_18c + 0x20) | 1;
         SwapByte(*(u8 *) (((Obj *) param_1)->unk_18c + 1) | 1, ((Obj *) param_1)->unk_18c + 1);
-        iVar2                   = ((Obj *) param_1)->unk_18c;
+        iVar2                    = ((Obj *) param_1)->unk_18c;
         ((Unk1 *) iVar2)->unk_20 = ((Unk1 *) iVar2)->unk_20 | 8;
         ((Unk1 *) iVar2)->unk_84 = zero;
         ((Unk1 *) iVar2)->unk_86 = zero;

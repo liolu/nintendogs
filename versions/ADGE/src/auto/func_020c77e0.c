@@ -1,6 +1,11 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u32 data_02140d64[];
+extern u8 data_02141000[];
+extern u8 data_02141010[];
 
 typedef struct {
     u8 unk_00[0x8];
@@ -15,7 +20,6 @@ typedef struct {
 } Glob;
 
 extern u32 data_02140d40[];
-extern u8 *data_02158ac8;
 
 extern void func_0205ece8(void *buf, u32 size, void *p, u32 v, ...);
 extern s32 func_0208831c(void *st);
@@ -37,8 +41,8 @@ void func_020c77e0(int param_1, u32 idx) {
     s32 zz;
 
     ((Obj *) data_02158ac8)->unk_08 = idx;
-    r4v                          = data_02140d64[idx];
-    zz                           = 0;
+    r4v                             = data_02140d64[idx];
+    zz                              = 0;
     if (zz != 0) {
         func_0205ece8(buf, 0x40, data_02141000, zz, r4v);
     } else {

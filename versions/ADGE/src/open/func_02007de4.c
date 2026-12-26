@@ -28,6 +28,6 @@ void func_02007de4(Obj *arg0) {
     arg0->unk_20 = q[0] + *(unsigned int *) (*(unsigned int *) (arg0->unk_18) + 4);
     arg0->unk_24 = q[1] + *(unsigned int *) (*(unsigned int *) (arg0->unk_18) + 8);
     arg0->unk_28 = q[2] + *(unsigned int *) (*(unsigned int *) (arg0->unk_18) + 0xC);
-    v                               = func_02028120((int) p);
-    arg0->unk_54          = (v << 16) >> 16;
+    v            = func_02028120((int) p);
+    arg0->unk_54 = (v << 16) >> 16;
 }

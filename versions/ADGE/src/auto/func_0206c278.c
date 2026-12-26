@@ -2,8 +2,8 @@
 /* func_0206be70 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-void func_0206c278(u32 *src, u32 *dst)
-{
+void func_0206c278(u32 *src, u32 *dst) {
+    // clang-format off
     asm {
         ldmia r0!, {r2, r3, r12}
         stmia r1, {r2, r3, r12}
@@ -14,4 +14,5 @@ void func_0206c278(u32 *src, u32 *dst)
         ldmia r0!, {r2, r3, r12}
         stmia r1, {r2, r3, r12}
     }
+    // clang-format on
 }

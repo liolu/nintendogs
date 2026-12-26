@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x4];
     s32 unk_04;
@@ -19,7 +21,6 @@ typedef struct {
 M2C_UNK func_020ebb0c(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_020ebe84(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 s32 func_ov005_02162938();                          /* extern */
-extern void *data_02159e70;
 
 void func_020edf48(Unk1 *arg0) {
     M2C_UNK var_r2;

@@ -1,7 +1,8 @@
 /* compiler: 1.2/base -pragma "opt_lifetimes off" */
 /* func_ov003_021901d4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u32 data_02138450[];
 
 typedef struct {
     u8 unk_00[0x88];
@@ -82,14 +83,14 @@ void func_ov003_0218e274(s32 param_1, s32 param_2, s32 param_3) {
         }
         iVar6 = func_0203547c(param_1, *(s16 *) (param_2 + ((Unk1 *) param_1)->unk_468 * 2));
         if (iVar6 != 0) {
-            uVar11                     = func_02028120(param_1);
-            sVar1                      = iVar5->unk_94;
-            uVar11                     = ((s32) (((s64) 0x666 * (uVar11) + 0x800) >> 12));
+            uVar11                      = func_02028120(param_1);
+            sVar1                       = iVar5->unk_94;
+            uVar11                      = ((s32) (((s64) 0x666 * (uVar11) + 0x800) >> 12));
             ((Unk1 *) param_1)->unk_468 = ((Unk1 *) param_1)->unk_468 + 1;
-            bVar14                     = 0;
+            bVar14                      = 0;
             if (*(s16 *) (param_2 + ((Unk1 *) param_1)->unk_468 * 2) == -1) {
                 ((Unk1 *) param_1)->unk_468 = 0;
-                bVar14                            = 1;
+                bVar14                      = 1;
             }
             if (((Unk1 *) param_1)->unk_fc > 0x14) {
                 switch ((s32) sVar1) {

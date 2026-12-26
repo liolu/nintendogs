@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xbc];
     s32 unk_bc;
@@ -16,8 +18,6 @@ typedef struct {
     s32 unk_2fc;
     s32 unk_300;
 } Obj;
-extern void *data_02159e70;
-extern char data_02124e68[];
 M2C_UNK func_020d6068(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_020039c8(void);                        /* extern */
 void func_020d6a1c(void);                           /* extern */
@@ -35,14 +35,14 @@ void func_020ee498(Obj *arg0) {
     if (arg0->unk_2f4 != 0) {
         if ((s32) arg0->unk_00 <= 0x19) {
             func_020d6068(2, 8, 1);
-            angle                         = (u16) ((((u32) (arg0->unk_00 << 16)) >> 1) / 25 + 0xC000);
-            sin                           = *(s16 *) (data_02124e68 + ((angle >> 4) * 4));
-            v                             = (s32) (((u32) ((sin + 0x1000) * 12) << 4) >> 16);
-            a                             = v << 7;
-            b                             = v * -200;
+            angle         = (u16) ((((u32) (arg0->unk_00 << 16)) >> 1) / 25 + 0xC000);
+            sin           = *(s16 *) (((char *) data_02124e68) + ((angle >> 4) * 4));
+            v             = (s32) (((u32) ((sin + 0x1000) * 12) << 4) >> 16);
+            a             = v << 7;
+            b             = v * -200;
             arg0->unk_2f8 = a / 25;
             arg0->unk_2fc = b / 25;
-            arg0->unk_00     = arg0->unk_00 + 1;
+            arg0->unk_00  = arg0->unk_00 + 1;
             return;
         }
         ((Unk1 *) data_02159e70)->unk_c838 = 1;

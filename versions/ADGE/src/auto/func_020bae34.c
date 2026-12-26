@@ -10,6 +10,6 @@ typedef struct {
 
 void func_020bae34(Obj *arg0) {
     arg0->unk_0c = 3;
-    arg0->unk_08   = 0;
-    arg0->unk_04   = 0;
+    arg0->unk_08 = 0;
+    arg0->unk_04 = 0;
 }

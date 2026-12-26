@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x4];
     unsigned short unk_04;
@@ -23,7 +25,6 @@ typedef struct T_s {
     Entry entries[3];
 } T;
 
-extern unsigned char *data_0215a04c;
 extern void func_02111b88(void *, int);
 void func_02111134(int id, void *base) {
     Obj *p = (Obj *) (data_0215a04c);
@@ -33,7 +34,7 @@ void func_02111134(int id, void *base) {
 
     func_02111b88((unsigned char *) p, 0xB);
     p->unk_04 = 5;
-    p->unk_0e        = id;
+    p->unk_0e = id;
 
     idx = p->unk_0e;
     e   = ((T *) data_0215a04c)->entries + idx;
@@ -44,8 +45,8 @@ void func_02111134(int id, void *base) {
     e    = ((T *) data_0215a04c)->entries + next;
     e->flags |= 1;
     e->flags |= 2;
-    e->a                  = base;
-    e->b                  = (unsigned char *) base + 0x85C;
-    e->c                  = (unsigned char *) base + 0x210C;
+    e->a      = base;
+    e->b      = (unsigned char *) base + 0x85C;
+    e->c      = (unsigned char *) base + 0x210C;
     p->unk_1c = next;
 }

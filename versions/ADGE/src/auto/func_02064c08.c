@@ -24,8 +24,7 @@ s32 func_02064c08(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     }
     func_02063f34(0, arg1);
     temp_r0_2 = (Obj *) func_02063dd0();
-    var_r0 =
-        func_02063de0(0, 3, temp_r0_2->unk_00, temp_r0_2->unk_04, temp_r0_2->unk_10);
+    var_r0    = func_02063de0(0, 3, temp_r0_2->unk_00, temp_r0_2->unk_04, temp_r0_2->unk_10);
     if (var_r0 == 0) {
         var_r0 = 2;
     }

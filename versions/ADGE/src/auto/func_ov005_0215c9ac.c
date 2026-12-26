@@ -161,8 +161,8 @@ Lm3:
         param_1->unk_11a = 0;
     }
     param_1->unk_11c = 0;
-    iVar8                      = *(s32 *) (*(u8 **) data_0215a064 + 0x98);
-    iVar11                     = (Obj *) (*(s32 *) (*(u8 **) data_0215a064 + 0x94));
+    iVar8            = *(s32 *) (*(u8 **) data_0215a064 + 0x98);
+    iVar11           = (Obj *) (*(s32 *) (*(u8 **) data_0215a064 + 0x94));
     if (0 >= iVar8) {
         iVar8 = -iVar8;
     }

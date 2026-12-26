@@ -39,19 +39,19 @@ void func_020f7c5c(Obj *arg0, M2C_UNK arg1) {
     Unk1 *temp_r2;
 
     func_020a7924(arg0, 0x45);
-    arg0->unk_1f4 = &func_020f7af8;
-    arg0->unk_1f8 = &func_020f6bf8;
-    arg0->unk_1f0 = &func_020f7be8;
-    arg0->unk_200 = &func_020f6bbc;
-    arg0->unk_214    = func_020038a8(arg1, 0x20);
-    arg0->unk_24       = 0x6000;
-    arg0->unk_28       = 0x6000;
-    arg0->unk_2c       = 0x6000;
-    temp_r2                            = (Unk1 *) (arg0->unk_214);
-    temp_r2->unk_04       = 0;
-    temp_r2->unk_14    = 0;
-    temp_r2->unk_18    = 1;
-    temp_r2->unk_08       = 0;
-    temp_r2->unk_1c    = 0;
-    arg0->unk_ac       = 0x3E8;
+    arg0->unk_1f4   = &func_020f7af8;
+    arg0->unk_1f8   = &func_020f6bf8;
+    arg0->unk_1f0   = &func_020f7be8;
+    arg0->unk_200   = &func_020f6bbc;
+    arg0->unk_214   = func_020038a8(arg1, 0x20);
+    arg0->unk_24    = 0x6000;
+    arg0->unk_28    = 0x6000;
+    arg0->unk_2c    = 0x6000;
+    temp_r2         = (Unk1 *) (arg0->unk_214);
+    temp_r2->unk_04 = 0;
+    temp_r2->unk_14 = 0;
+    temp_r2->unk_18 = 1;
+    temp_r2->unk_08 = 0;
+    temp_r2->unk_1c = 0;
+    arg0->unk_ac    = 0x3E8;
 }

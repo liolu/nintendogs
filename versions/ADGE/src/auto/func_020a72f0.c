@@ -41,15 +41,13 @@ typedef struct {
     u32 unk_214;
 } Obj;
 
-static inline void SwapByte(u32 v, u8 *p)
-{
+static inline void SwapByte(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
 void func_0208abf8(u8 *p);
 
-void func_020a72f0(u8 *param_1)
-{
+void func_020a72f0(u8 *param_1) {
     void (*cb)(u8 *);
     u8 *iVar1;
 
@@ -66,16 +64,16 @@ void func_020a72f0(u8 *param_1)
     iVar1 = ((Obj *) param_1)->unk_18c;
     if (iVar1 != 0) {
         ((Unk1 *) iVar1)->unk_20 = ((Unk1 *) iVar1)->unk_20 | 1;
-        SwapByte(*(u8 *)(((Obj *) param_1)->unk_18c + 1) | 1, ((Obj *) param_1)->unk_18c + 1);
+        SwapByte(*(u8 *) (((Obj *) param_1)->unk_18c + 1) | 1, ((Obj *) param_1)->unk_18c + 1);
     }
-    ((Obj *) param_1)->unk_90 = 0;
-    ((Obj *) param_1)->unk_8a = 0;
-    ((Obj *) param_1)->unk_98 = -1;
-    ((Obj *) param_1)->unk_8c = -1;
-    ((Obj *) param_1)->unk_9a = -1;
-    ((Obj *) param_1)->unk_8e = -1;
-    ((Obj *) param_1)->unk_9c = -1;
-    ((Obj *) param_1)->unk_9e = 0;
+    ((Obj *) param_1)->unk_90  = 0;
+    ((Obj *) param_1)->unk_8a  = 0;
+    ((Obj *) param_1)->unk_98  = -1;
+    ((Obj *) param_1)->unk_8c  = -1;
+    ((Obj *) param_1)->unk_9a  = -1;
+    ((Obj *) param_1)->unk_8e  = -1;
+    ((Obj *) param_1)->unk_9c  = -1;
+    ((Obj *) param_1)->unk_9e  = 0;
     ((Obj *) param_1)->unk_1f4 = 0;
     ((Obj *) param_1)->unk_1f8 = 0;
     ((Obj *) param_1)->unk_1fc = 0;
@@ -86,7 +84,7 @@ void func_020a72f0(u8 *param_1)
     func_0208abf8(param_1 + 400);
     iVar1 = ((Obj *) param_1)->unk_1e0;
     if (iVar1 != 0) {
-        ((Unk1 *) iVar1)->unk_1c = (((Unk1 *) iVar1)->unk_1c & ~1) | 1;
+        ((Unk1 *) iVar1)->unk_1c   = (((Unk1 *) iVar1)->unk_1c & ~1) | 1;
         ((Obj *) param_1)->unk_1e0 = 0;
     }
 }

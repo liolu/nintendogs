@@ -22,8 +22,8 @@ void func_ov003_021731b0(Obj *arg0) {
     s32 var_r0;
 
     if (func_0203547c((u8 *) arg0, 3) != 0) {
-        temp_r0                 = func_02028114((u8 *) arg0);
-        v                       = (s64) temp_r0 * -0x20 + 0x800;
+        temp_r0       = func_02028114((u8 *) arg0);
+        v             = (s64) temp_r0 * -0x20 + 0x800;
         arg0->unk_25c = (s32) (v >> 12);
         arg0->unk_264 = 0 - (arg0->unk_25c * 8);
     }

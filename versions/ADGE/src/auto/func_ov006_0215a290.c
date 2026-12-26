@@ -1,6 +1,7 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-extern s32 *data_0214da84;
+
+#include "globals.h"
 void func_ov006_0215a3b0(void *arg0, s32 arg1, s32 arg2);
 void func_ov006_0215a290(void *arg0) {
     u32 seed = *data_0214da84 * 0x10DCD + 1;

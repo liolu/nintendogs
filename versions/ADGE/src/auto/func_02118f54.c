@@ -24,13 +24,13 @@ void *func_02118f54(M2C_UNK arg0) {
 
     temp_r4 = (Obj *) func_020038a8(arg0, 0x28);
     func_02114124();
-    temp_r4->unk_00         = 1;
+    temp_r4->unk_00 = 1;
     temp_r4->unk_10 = &func_02118fac;
     temp_r4->unk_14 = &func_02119440;
-    temp_r4->unk_1c      = 0;
-    temp_r4->unk_1e      = 0;
-    temp_r4->unk_20      = 0;
-    temp_r4->unk_22      = 0;
-    temp_r4->unk_24      = 0;
+    temp_r4->unk_1c = 0;
+    temp_r4->unk_1e = 0;
+    temp_r4->unk_20 = 0;
+    temp_r4->unk_22 = 0;
+    temp_r4->unk_24 = 0;
     return temp_r4;
 }

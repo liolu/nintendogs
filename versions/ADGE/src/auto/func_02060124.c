@@ -19,8 +19,8 @@ void func_02060124(u8 *param_1, u32 param_2) {
     }
 neg:
     ((Obj *) param_1)->unk_02 = 0;
-    param_1[4]             = 1;
-    param_1[5]             = 0x30;
+    param_1[4]                = 1;
+    param_1[5]                = 0x30;
     return;
 
 nonneg:
@@ -73,8 +73,8 @@ test:
 after:
     if (uVar5 != 0) {
         ((Obj *) param_1)->unk_02 = ((Obj *) param_1)->unk_02 + 1;
-        param_1[4]             = 1;
-        param_1[5]             = 0x31;
+        param_1[4]                = 1;
+        param_1[5]                = 0x31;
         return;
     }
     if (param_2 != 0) {

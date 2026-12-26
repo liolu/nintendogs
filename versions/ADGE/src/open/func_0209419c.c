@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 extern void func_02080ca4(void);
 void func_0209419c(void) {

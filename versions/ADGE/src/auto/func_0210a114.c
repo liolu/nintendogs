@@ -4,51 +4,57 @@
 
 extern void func_0208ff8c(u32 a);
 
-void func_0210a114(u32 sel, u8 *month, s8 *day)
-{
+void func_0210a114(u32 sel, u8 *month, s8 *day) {
     s32 m;
     s32 max;
     u32 raw;
     s32 d;
 
     raw = *month;
-    m = (s8)raw;
-    d = *day;
+    m   = (s8) raw;
+    d   = *day;
     max = 31;
     switch (sel) {
-    case 0:
-        m = (s8)(m + 1);
-        break;
-    case 1:
-        d = (s8)(d + 1);
-        break;
-    case 2:
-        m = (s8)(m - 1);
-        break;
-    case 3:
-        d = (s8)(d - 1);
-        break;
+        case 0:
+            m = (s8) (m + 1);
+            break;
+        case 1:
+            d = (s8) (d + 1);
+            break;
+        case 2:
+            m = (s8) (m - 1);
+            break;
+        case 3:
+            d = (s8) (d - 1);
+            break;
     }
-    if (m < 1)
+    if (m < 1) {
         m = 12;
-    if (m > 12)
+    }
+    if (m > 12) {
         m = 1;
-    if (m == 2)
+    }
+    if (m == 2) {
         max = 29;
-    if (m == 4 || m == 6 || m == 9 || m == 11)
+    }
+    if (m == 4 || m == 6 || m == 9 || m == 11) {
         max = 30;
-    if (d < 1)
+    }
+    if (d < 1) {
         d = max;
+    }
     if (d > max) {
-        if (m != (s8)raw)
+        if (m != (s8) raw) {
             d = max;
-        else
+        } else {
             d = 1;
+        }
     }
     *month = m;
-    *day = d;
-    if (sel <= 1)
+    *day   = d;
+    if (sel <= 1) {
         func_0208ff8c(25);
-    else
+    } else {
         func_0208ff8c(26);
+    }
 }

@@ -40,9 +40,8 @@ void func_021050a0(Obj *arg0) {
             break;
         case 3:
             func_020b26f0(arg0, 0x50, 0x50, 0x70, 0x1EC, 0x800, 4);
-            func_020aff08(arg0, arg0->unk_f8, 0, 0,
-                          func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_02105568,
-                          &func_021053d0, 0, &func_021053b8, &func_021053ac);
+            func_020aff08(arg0, arg0->unk_f8, 0, 0, func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_02105568, &func_021053d0,
+                          0, &func_021053b8, &func_021053ac);
             break;
         case 1:
             func_02105260(arg0);

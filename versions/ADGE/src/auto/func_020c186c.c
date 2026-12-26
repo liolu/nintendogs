@@ -1,12 +1,12 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x12c];
     s16 unk_12c;
 } Obj;
-
-extern void *data_02156ec0;
 
 s32 func_020c186c(void) {
     if (data_02156ec0 == NULL) {

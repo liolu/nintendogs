@@ -1,7 +1,8 @@
 /* compiler: 1.2/base */
 #include "ctx.h"
 
-extern u8 *data_027c0b64;
+#include "globals.h"
+
 extern int func_01ff8894(int a, u8 *b, u8 *c);
 
 int func_01ffab98(int unused, int a) {

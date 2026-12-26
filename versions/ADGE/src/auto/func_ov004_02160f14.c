@@ -43,8 +43,7 @@ extern Game *data_ov004_0216e3c0;
 extern void func_0206cbc4(u16 a, u8 *b, u32 c);
 extern void func_0207ca98(s32 a, s32 b, u8 *c, s32 d);
 
-void func_ov004_02160f14(void)
-{
+void func_ov004_02160f14(void) {
     s32 j;
     s32 i;
     u32 outer;
@@ -55,16 +54,24 @@ void func_ov004_02160f14(void)
     u32 c;
     vu16 tmp;
 
-    if (*(vu8 *)&data_ov004_0216e3c0->b10 == 1 && *(vu8 *)&data_ov004_0216e3c0->b11 == 1) goto THEN;
+    if (*(vu8 *) &data_ov004_0216e3c0->b10 == 1 && *(vu8 *) &data_ov004_0216e3c0->b11 == 1) {
+        goto THEN;
+    }
 
     data_ov004_0216e3c0->b10 = 1;
     data_ov004_0216e3c0->b11 = 1;
-    c = data_ov004_0216e3c0->b10;
-    d22 = &data_ov004_0216e3c0->h16;
-    pq = &data_ov004_0216e3c0->b10;
-    if (c == 0) goto A0;
-    if (c == 1) goto A1;
-    if (c == 2) *d22 = 0xf0;
+    c                        = data_ov004_0216e3c0->b10;
+    d22                      = &data_ov004_0216e3c0->h16;
+    pq                       = &data_ov004_0216e3c0->b10;
+    if (c == 0) {
+        goto A0;
+    }
+    if (c == 1) {
+        goto A1;
+    }
+    if (c == 2) {
+        *d22 = 0xf0;
+    }
     goto AE;
 A0:
     *d22 = 0;
@@ -73,9 +80,15 @@ A1:
     *d22 = 0x78;
 AE:
     c = pq[1];
-    if (c == 0) goto B0;
-    if (c == 1) goto B1;
-    if (c == 2) d22[1] = 0xc0;
+    if (c == 0) {
+        goto B0;
+    }
+    if (c == 1) {
+        goto B1;
+    }
+    if (c == 2) {
+        d22[1] = 0xc0;
+    }
     goto BE;
 B0:
     d22[1] = 0;
@@ -89,59 +102,69 @@ BE:
     data_ov004_0216e3c0->b00 = 1;
     goto TAIL;
 
-THEN:
-    {
-        u8 *pqt;
-        c = data_ov004_0216e3c0->b10;
-        pqt = &data_ov004_0216e3c0->b10;
-        d22 = (u16 *)&data_ov004_0216e3c0->dog->h2;
-        if (c == 0) goto C0;
-        if (c == 1) goto C1;
-        if (c == 2) *d22 = 0xf0;
-        goto CE;
-    C0:
-        *d22 = 0;
-        goto CE;
-    C1:
-        *d22 = 0x78;
-    CE:
-        c = pqt[1];
-        if (c == 0) goto D0;
-        if (c == 1) goto D1;
-        if (c == 2) d22[1] = 0xc0;
-        goto DE;
-    D0:
-        d22[1] = 0;
-        goto DE;
-    D1:
-        d22[1] = 0x60;
-    DE:
-        ;
+THEN: {
+    u8 *pqt;
+    c   = data_ov004_0216e3c0->b10;
+    pqt = &data_ov004_0216e3c0->b10;
+    d22 = (u16 *) &data_ov004_0216e3c0->dog->h2;
+    if (c == 0) {
+        goto C0;
     }
+    if (c == 1) {
+        goto C1;
+    }
+    if (c == 2) {
+        *d22 = 0xf0;
+    }
+    goto CE;
+C0:
+    *d22 = 0;
+    goto CE;
+C1:
+    *d22 = 0x78;
+CE:
+    c = pqt[1];
+    if (c == 0) {
+        goto D0;
+    }
+    if (c == 1) {
+        goto D1;
+    }
+    if (c == 2) {
+        d22[1] = 0xc0;
+    }
+    goto DE;
+D0:
+    d22[1] = 0;
+    goto DE;
+D1:
+    d22[1] = 0x60;
+DE:;
+}
 
 TAIL:
-    k = 0;
-    off = 0;
+    k                            = 0;
+    off                          = 0;
     data_ov004_0216e3c0->dog->w8 = 0;
     data_ov004_0216e3c0->dog->d0 = data_ov004_0216e3c0->b1c;
     data_ov004_0216e3c0->dog->d1 = data_ov004_0216e3c0->b1d;
-    data_ov004_0216e3c0->b1a = data_ov004_0216e3c0->dog->d0;
-    data_ov004_0216e3c0->b1b = data_ov004_0216e3c0->dog->d1;
-    data_ov004_0216e3c0->w20 = 0;
+    data_ov004_0216e3c0->b1a     = data_ov004_0216e3c0->dog->d0;
+    data_ov004_0216e3c0->b1b     = data_ov004_0216e3c0->dog->d1;
+    data_ov004_0216e3c0->w20     = 0;
     do {
         k++;
-        *(s8 *)((u8 *)data_ov004_0216e3c0 + off + 0x12dc) = -1;
+        *(s8 *) ((u8 *) data_ov004_0216e3c0 + off + 0x12dc) = -1;
         off += 3;
     } while (k < 5);
     tmp = data_ov004_0216e3c0->val;
     func_0206cbc4(tmp, data_ov004_0216e3c0->dog->buf, 0x2000);
     func_0207ca98(25, 0, data_ov004_0216e3c0->dog->buf, 0x2000);
-    j = 0;
+    j     = 0;
     outer = 0;
     do {
         i = 0;
         do {
-            *(u16 *)(outer + (u32)data_ov004_0216e3c0 + i * 2 + 0x28) = data_ov004_0216e3c0->val;
+            *(u16 *) (outer + (u32) data_ov004_0216e3c0 + i * 2 + 0x28) = data_ov004_0216e3c0->val;
             i++;
         } while (i < 5);
         outer += 10;

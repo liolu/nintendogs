@@ -60,7 +60,7 @@ void func_ov021_0215a1b0(void) {
     u16 *puVar4;
 
     if ((u16) (data_0214d5fc & 0x40) != 0) {
-        iVar3                              = (Unk2 *) (((Obj *) data_ov021_0215a740)->unk_04 + 1);
+        iVar3                                 = (Unk2 *) (((Obj *) data_ov021_0215a740)->unk_04 + 1);
         ((Obj *) data_ov021_0215a740)->unk_04 = (s32) iVar3 % 3;
     }
     if ((u16) (data_0214d5fc & 4) != 0) {
@@ -87,7 +87,7 @@ void func_ov021_0215a1b0(void) {
                 ((Obj *) data_ov021_0215a740)->unk_20 = a.y + b.y;
                 break;
             default: {
-                s32 t                   = a.y;
+                s32 t         = a.y;
                 iVar3->unk_1c = a.x;
                 iVar3->unk_20 = t;
                 break;
@@ -98,16 +98,16 @@ void func_ov021_0215a1b0(void) {
         do {
             s32 v0;
             s32 v1;
-            iVar2                   = (Unk3 *) ((s32) iVar3 + (u32) i * 8);
-            v0                      = *(vs32 *) ((s32) iVar2 + 0x1c);
-            v1                      = iVar2->unk_20;
-            i                       = i + 1;
+            iVar2         = (Unk3 *) ((s32) iVar3 + (u32) i * 8);
+            v0            = *(vs32 *) ((s32) iVar2 + 0x1c);
+            v1            = iVar2->unk_20;
+            i             = i + 1;
             iVar2->unk_24 = v0;
             iVar2->unk_28 = v1;
         } while (i < 5);
         {
-            s32 x                   = *(vs32 *) &a.x;
-            s32 y                   = *(s32 *) &a.y;
+            s32 x         = *(vs32 *) &a.x;
+            s32 y         = *(s32 *) &a.y;
             iVar3->unk_24 = x;
             iVar3->unk_28 = y;
         }

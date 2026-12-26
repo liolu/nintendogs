@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x18];
     s16 unk_18;
@@ -11,7 +13,6 @@ typedef struct {
     u8 unk_00[0x74];
     s32 unk_74;
 } Obj;
-extern s16 data_02139b78[];
 s32 func_02035264(Obj *arg0, s32 arg1) {
     if (M2C_FIELD((s32) arg0, s16 *, 0x162 + arg1 * 2) == M2C_FIELD((s32) arg0, s16 *, 0x152 + arg1 * 2)) {
         Unk1 *ptr = (Unk1 *) ((s32 *) (arg0->unk_74 + M2C_FIELD(data_02139b78, s16 *, arg1 * 4) * 0x24));

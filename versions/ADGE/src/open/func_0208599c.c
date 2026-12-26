@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x6];
     u16 unk_06;
@@ -17,7 +19,6 @@ typedef struct {
     u16 unk6;
 } S;
 
-extern u32 data_021541a4;
 extern s64 _s32_div_f(s32, s32);
 
 void func_0208599c(S *arg0, Obj *arg1, s32 *arg2) {

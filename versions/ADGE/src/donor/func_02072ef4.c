@@ -1042,7 +1042,7 @@ static inline fx32 FX32_CAST(s64 res) {
 }
 extern fx32 FX_MulInline(fx32 v1, fx32 v2);
 static inline fx32 FX_MulInline(fx32 v1, fx32 v2) {
-    return FX32_CAST(((s64) v1 *v2 + 0x800LL) >> 12);
+    return FX32_CAST(((s64) v1 * v2 + 0x800LL) >> 12);
 }
 extern fx32 FX_Mul32x64cInline(fx32 v32, fx64c v64c);
 static inline fx32 FX_Mul32x64cInline(fx32 v32, fx64c v64c) {

@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -11,8 +12,6 @@ typedef struct {
 typedef struct {
     u8 unk_00[0x294];
 } PsgCh;
-
-extern void *data_02159e70;
 
 static inline PsgCh *GetPsgCh(s32 idx) {
     return (PsgCh *) ((u8 *) data_02159e70 + 0x1DEC) + idx;
@@ -49,10 +48,10 @@ void func_020eb128(s32 arg0) {
 
         if (d == 0) {
             ((Obj *) q)->unk_10 = 0;
-            ((Obj *) q)->unk_00    = 0;
+            ((Obj *) q)->unk_00 = 0;
         } else {
             ((Obj *) q)->unk_10 = M2C_FIELD(func_02006b68((void *) d), s32 *, 0xC);
-            ((Obj *) q)->unk_00    = 1;
+            ((Obj *) q)->unk_00 = 1;
         }
     }
     func_020ec134(3, (void *) c);
@@ -73,10 +72,10 @@ void func_020eb128(s32 arg0) {
 
         if (d == 0) {
             ((Obj *) q)->unk_10 = 0;
-            ((Obj *) q)->unk_00    = 0;
+            ((Obj *) q)->unk_00 = 0;
         } else {
             ((Obj *) q)->unk_10 = M2C_FIELD(func_02006b68((void *) d), s32 *, 0xC);
-            ((Obj *) q)->unk_00    = 1;
+            ((Obj *) q)->unk_00 = 1;
         }
     }
     func_020ec134(1, (void *) c);

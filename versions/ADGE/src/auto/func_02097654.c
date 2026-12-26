@@ -34,17 +34,17 @@ u8 *func_02097654(u32 param_1, u32 param_2) {
     func_02002cb8();
     func_02002754(1);
     func_0200273c(data_0213d1a4);
-    base                         = data_02154a14;
-    ((Obj *) base)->unk_00          = 3;
-    ((Obj *) base)->unk_04          = param_1;
-    ((Obj *) base)->unk_08          = param_2;
-    ((Obj *) base)->unk_0c         = 0x105d;
-    ((Obj *) base)->unk_10         = 1;
-    ((Obj *) base)->unk_14         = 0;
-    *(u32 *) data_02154a0c       = 1;
-    *(u16 *) data_02154a30       = z;
+    base                             = data_02154a14;
+    ((Obj *) base)->unk_00           = 3;
+    ((Obj *) base)->unk_04           = param_1;
+    ((Obj *) base)->unk_08           = param_2;
+    ((Obj *) base)->unk_0c           = 0x105d;
+    ((Obj *) base)->unk_10           = 1;
+    ((Obj *) base)->unk_14           = 0;
+    *(u32 *) data_02154a0c           = 1;
+    *(u16 *) data_02154a30           = z;
     ((Unk1 *) data_02154a30)->unk_04 = z;
     ((Unk1 *) data_02154a30)->unk_02 = z;
-    *(u32 *) data_02154a08       = 0;
+    *(u32 *) data_02154a08           = 0;
     return base;
 }

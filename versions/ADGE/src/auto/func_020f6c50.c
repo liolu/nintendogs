@@ -138,17 +138,17 @@ void func_020f6c50(u8 *param_1) {
             iVar7 = 0;
         }
         func_02081174(iVar7, (s32 *) ((Unk3 *) iVar13p)->unk_1c);
-        iVar7                     = 0;
+        iVar7                      = 0;
         ((Unk3 *) iVar13p)->unk_1c = 0;
-        *(T3 *) data_0215a020     = *(T3 *) (param_1 + 0xbc);
-        *(s16 *) data_0215a01c    = (s16) (((Unk3 *) iVar13p)->unk_0c >> 5);
-        piVar10                   = *(s32 **) data_0215a02c;
+        *(T3 *) data_0215a020      = *(T3 *) (param_1 + 0xbc);
+        *(s16 *) data_0215a01c     = (s16) (((Unk3 *) iVar13p)->unk_0c >> 5);
+        piVar10                    = *(s32 **) data_0215a02c;
         if (piVar10 != 0) {
             iVar7 = *piVar10;
         }
         func_02081208(iVar7, 0x14, (u8 *) func_020f7a60);
         ((Unk3 *) iVar13p)->unk_04 = 0;
-        iVar13                 = func_020a5fcc();
+        iVar13                     = func_020a5fcc();
         func_020c9bf0(iVar13, (s32 *) (param_1 + 0xbc), auStack_48);
         func_0208b908(param_1 + 400, 7, (s32 *) auStack_48);
         bVar6 = func_020afc24(param_1);
@@ -165,11 +165,11 @@ REST:
                 iVar7 = 0;
             }
             func_02081174(iVar7, (s32 *) ((Unk3 *) iVar13p)->unk_1c);
-            iVar7                     = 0;
+            iVar7                      = 0;
             ((Unk3 *) iVar13p)->unk_1c = 0;
-            *(T3 *) data_0215a020     = *(T3 *) (param_1 + 0xbc);
-            *(s16 *) data_0215a01c    = (s16) (((Unk3 *) iVar13p)->unk_0c >> 5);
-            piVar10                   = *(s32 **) data_0215a02c;
+            *(T3 *) data_0215a020      = *(T3 *) (param_1 + 0xbc);
+            *(s16 *) data_0215a01c     = (s16) (((Unk3 *) iVar13p)->unk_0c >> 5);
+            piVar10                    = *(s32 **) data_0215a02c;
             if (piVar10 != 0) {
                 iVar7 = *piVar10;
             }

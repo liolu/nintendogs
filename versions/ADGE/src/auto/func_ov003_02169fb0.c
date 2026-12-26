@@ -15,11 +15,10 @@ extern void func_02025594(s32 p);
 extern void func_02023644(s32 p, s32 a, s32 b);
 extern void func_0202d804(s32 p, s32 v);
 
-void func_ov003_02169fb0(Obj *param_1)
-{
+void func_ov003_02169fb0(Obj *param_1) {
     param_1->unk_152 = 0x18b;
-    param_1->unk_98 = 9;
-    param_1->unk_97 = 3;
+    param_1->unk_98  = 9;
+    param_1->unk_97  = 3;
     func_020264e4((s32) param_1);
     func_02025594((s32) param_1);
     func_02023644((s32) param_1, 7, 1);

@@ -2,6 +2,8 @@
 /* func_02093cbc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x6ae];
     u16 unk_6ae;
@@ -17,10 +19,7 @@ typedef struct {
     u8 *unk_141c;
 } Obj;
 
-extern u8 *data_02159e38;
-
-s32 func_020ceb98(void)
-{
+s32 func_020ceb98(void) {
     Unk2 *b;
     Unk1 *w;
     s32 res;
@@ -30,28 +29,28 @@ s32 func_020ceb98(void)
     u8 *e;
 
     res = 0;
-    b = (Unk2 *) (((Obj *) data_02159e38)->unk_141c);
-    w = (Unk1 *) ((u8 *) b + 96);
-    wb = w->unk_25;
+    b   = (Unk2 *) (((Obj *) data_02159e38)->unk_141c);
+    w   = (Unk1 *) ((u8 *) b + 96);
+    wb  = w->unk_25;
     cnt = 0;
     off = 0;
-    e = (u8 *) b + 584;
+    e   = (u8 *) b + 584;
     do {
         s32 c;
         s32 k;
         s32 t;
-        k = *(s16 *)(e + off);
-        t = *(s8 *)(e + off + 2);
-        c = *(s8 *)(e + off + 3);
+        k = *(s16 *) (e + off);
+        t = *(s8 *) (e + off + 2);
+        c = *(s8 *) (e + off + 3);
         if (c > 0 && t == 2 && k == wb) {
             res = c;
             break;
         }
-        cnt = (s16)(cnt + 1);
+        cnt = (s16) (cnt + 1);
         off = off + 4;
     } while (cnt < 200);
     if (res <= 0) {
-        w->unk_25 = 0;
+        w->unk_25  = 0;
         b->unk_6ae = b->unk_6ae | 1;
     }
     return w->unk_25;

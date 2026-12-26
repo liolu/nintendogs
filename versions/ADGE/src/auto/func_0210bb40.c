@@ -1,7 +1,17 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020f9ef4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_0214b7c4[];
+extern u8 data_0214b7d8[];
+extern u8 data_0214b7ec[];
+extern u8 data_0214b808[];
+extern u8 data_0214b81c[];
+extern u8 data_021319b8[];
+extern u8 data_0214b834[];
+extern u8 data_0214b84c[];
+extern u8 data_0214b864[];
+extern u8 data_0214b87c[];
 
 typedef struct {
     u8 unk_00[0xc838];
@@ -102,9 +112,9 @@ void func_0210bb40(s32 *param_1) {
     iVar3 = func_020cd9cc(((Obj *) param_1)->unk_1ca8);
     {
         u32 *zp = (u32 *) local_74;
-        zp[0]    = 0;
-        zp[1]    = 0;
-        zp[2]    = 0;
+        zp[0]   = 0;
+        zp[1]   = 0;
+        zp[2]   = 0;
     }
     param_1[2] = 0;
     func_020e7f9c(22);

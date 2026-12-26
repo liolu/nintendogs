@@ -24,7 +24,7 @@ void func_020f63c8(Obj *arg0, void *arg1) {
     if (x >= 0) {
         return;
     }
-    v                            = -(s32) (((s64) x * 0x1004 + 0x800) >> 12);
+    v            = -(s32) (((s64) x * 0x1004 + 0x800) >> 12);
     arg0->unk_b4 = v;
     if (p->unk_14 != 0) {
         return;

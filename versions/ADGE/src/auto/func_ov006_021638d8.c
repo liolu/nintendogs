@@ -25,27 +25,28 @@ typedef struct {
     s32 unk_2a8;
 } Obj;
 
-typedef struct { u32 w[3]; } T3;
+typedef struct {
+    u32 w[3];
+} T3;
 
 extern u16 func_02037f70(void);
 extern void func_02025ba0(u8 *p);
 extern u8 *func_02036188(u8 *p);
 extern u8 *func_0200c488(u32 a, s32 b);
 
-void func_ov006_021638d8(Obj *p)
-{
+void func_ov006_021638d8(Obj *p) {
     Unk1 *obj;
     u8 *res;
     p->unk_152 = func_02037f70();
-    p->unk_ab = 1;
+    p->unk_ab  = 1;
     func_02025ba0((u8 *) p);
     obj = (Unk1 *) (func_02036188((u8 *) p));
     if ((u8 *) obj != 0) {
-        res = func_0200c488(obj->unk_30, (s16)obj->unk_2c);
+        res = func_0200c488(obj->unk_30, (s16) obj->unk_2c);
         if (res != 0) {
-            *(T3 *)((u8 *) p + 0x26c) = *(T3 *)(res + 8);
-            p->unk_26c = (p->unk_26c - p->unk_2a0) * 10 + p->unk_26c;
-            p->unk_274 = (p->unk_274 - p->unk_2a8) * 10 + p->unk_274;
+            *(T3 *) ((u8 *) p + 0x26c) = *(T3 *) (res + 8);
+            p->unk_26c                 = (p->unk_26c - p->unk_2a0) * 10 + p->unk_26c;
+            p->unk_274                 = (p->unk_274 - p->unk_2a8) * 10 + p->unk_274;
         }
     }
     p->unk_b0 &= ~4;

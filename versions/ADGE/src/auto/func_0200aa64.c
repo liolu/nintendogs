@@ -2,6 +2,8 @@
 /* func_0200aa74 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef s32 fx32;
 typedef s64 fx64;
 typedef struct {
@@ -9,7 +11,6 @@ typedef struct {
 } VecFx32;
 
 extern void func_02068270(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern s16 data_02124e68[];
 
 BOOL func_0200aa64(VecFx32 *pos, VecFx32 *prev, fx32 r, VecFx32 *out, VecFx32 *c, u16 ang, fx32 h, fx32 w, fx32 d) {
     VecFx32 p;

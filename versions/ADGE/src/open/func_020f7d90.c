@@ -52,7 +52,7 @@ void func_020f7d90(Unk2 *arg0) {
         v9c  = 0;
         vca  = 0xa;
         do {
-            obj                         = (Unk1 *) (((Obj *) p)->unk_1b0);
+            obj         = (Unk1 *) (((Obj *) p)->unk_1b0);
             obj->unk_9c = (s16) v9c;
             func_020f7c5c((s32) obj, arg0->unk_28);
             if (i == 0) {

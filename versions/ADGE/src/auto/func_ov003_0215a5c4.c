@@ -20,31 +20,29 @@ void func_02081208(s32 a, s32 b, u32 c);
 void func_02023580(u8 *p);
 void func_0208ff8c(s32 a);
 
-static inline void SwapByte(u32 v, u8 *p)
-{
+static inline void SwapByte(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
-void func_ov003_0215a5c4(u8 *param_1)
-{
+void func_ov003_0215a5c4(u8 *param_1) {
     s32 iVar2;
     s32 a0;
     u16 t16;
 
-    iVar2 = *(s32 *)data_0214da84 * 0x10dcd + 1;
-    *(s32 *)data_0214da84 = iVar2;
-    t16 = (u16)((u32)(iVar2 * 0x10000) >> 31);
+    iVar2                      = *(s32 *) data_0214da84 * 0x10dcd + 1;
+    *(s32 *) data_0214da84     = iVar2;
+    t16                        = (u16) ((u32) (iVar2 * 0x10000) >> 31);
     ((Obj *) param_1)->unk_152 = t16 + 0x1f0;
     SwapByte(2, param_1 + 151);
     func_020264e4(param_1);
     func_02025594(param_1);
     func_0202d6e0(param_1, 3);
-    a0 = data_0215a02c ? *(s32 *)data_0215a02c : 0;
-    func_02081208(a0, 0x73, ((u32 *)&data_021384e0)[((Obj *) param_1)->unk_88]);
-    a0 = data_0215a02c ? *(s32 *)data_0215a02c : 0;
-    func_02081208(a0, 0x72, ((u32 *)&data_021384e0)[((Obj *) param_1)->unk_88]);
-    a0 = data_0215a02c ? *(s32 *)data_0215a02c : 0;
-    func_02081208(a0, 0x74, ((u32 *)&data_021384e0)[((Obj *) param_1)->unk_88]);
+    a0 = data_0215a02c ? *(s32 *) data_0215a02c : 0;
+    func_02081208(a0, 0x73, ((u32 *) &data_021384e0)[((Obj *) param_1)->unk_88]);
+    a0 = data_0215a02c ? *(s32 *) data_0215a02c : 0;
+    func_02081208(a0, 0x72, ((u32 *) &data_021384e0)[((Obj *) param_1)->unk_88]);
+    a0 = data_0215a02c ? *(s32 *) data_0215a02c : 0;
+    func_02081208(a0, 0x74, ((u32 *) &data_021384e0)[((Obj *) param_1)->unk_88]);
     func_02023580(param_1);
     func_0208ff8c(0x51);
 }

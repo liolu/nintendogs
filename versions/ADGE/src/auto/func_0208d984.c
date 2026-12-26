@@ -72,10 +72,10 @@ void func_0208d984(void) {
         return;
     }
     {
-        u8 *q               = data_02154350;
+        u8 *q                = data_02154350;
         ((Unk1 *) q)->unk_0e = 60;
-        iVar6               = *(s32 *) q;
-        iVar7               = 30;
+        iVar6                = *(s32 *) q;
+        iVar7                = 30;
         if (iVar6 != 0) {
             if (((Unk1 *) q)->unk_1c != 0) {
                 u16 hi               = ((Unk1 *) q)->unk_1a;
@@ -89,8 +89,8 @@ void func_0208d984(void) {
         }
     }
     {
-        Unk2 *q2               = (Unk2 *) (data_02154350);
-        u8 *pv               = (u8 *) &data_02154354;
+        Unk2 *q2   = (Unk2 *) (data_02154350);
+        u8 *pv     = (u8 *) &data_02154354;
         q2->unk_24 = 60;
         if (*(s32 *) pv != 0) {
             iVar6 = q2->unk_22 * 60;
@@ -98,7 +98,7 @@ void func_0208d984(void) {
         }
     }
     {
-        Unk3 *q3               = (Unk3 *) (data_02154350);
+        Unk3 *q3   = (Unk3 *) (data_02154350);
         q3->unk_10 = 60;
     }
     S->unk_10c = 1;

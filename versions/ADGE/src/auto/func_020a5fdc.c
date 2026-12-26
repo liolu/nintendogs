@@ -2,6 +2,8 @@
 /* func_020bc3d4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x4];
     s32 unk_04;
@@ -11,7 +13,6 @@ typedef struct {
 
 typedef volatile s16 vs16;
 
-extern u8 *data_021555f8;
 extern void func_020a7124(s32 p, u32 v);
 
 void func_020a5fdc(void) {

@@ -71,7 +71,7 @@ void func_ov005_0215c684(Obj *arg0) {
     s32 spC[3];
     s32 sp18[3];
     arg0->unk_464 = arg0->unk_464 + 1;
-    i                       = data_0215a064->f7a;
+    i             = data_0215a064->f7a;
     if (i < 0 || data_021555f8->cnt <= i) {
         e = (Unk1 *) NULL;
     } else {
@@ -107,8 +107,8 @@ void func_ov005_0215c684(Obj *arg0) {
         s32 b = func_02028120((u8 *) arg0);
         s32 s = (s32) (((s64) b * a + 0x800) >> 12);
         if (func_0200b890((u8 *) arg0 + 0x360, sp0, spC) < (s32) (((s64) s * 0x802 + 0x800) >> 12)) {
-            *(V3 *) ((u8 *) arg0 + 0x420)  = *(V3 *) sp0;
-            arg0->unk_464 = 0;
+            *(V3 *) ((u8 *) arg0 + 0x420) = *(V3 *) sp0;
+            arg0->unk_464                 = 0;
         }
     }
     *(V3 *) ((u8 *) arg0 + 0x3B4) = *(V3 *) (data_0215a064->f1c + 0x30);

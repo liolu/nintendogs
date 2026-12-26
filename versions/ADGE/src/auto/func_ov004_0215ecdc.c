@@ -8,50 +8,49 @@ typedef struct {
 } Obj;
 extern u8 data_0214d5fc[];
 extern u8 *data_ov004_0216e3c0;
-u32 func_ov004_0215ecdc(void)
-{
+u32 func_ov004_0215ecdc(void) {
     u32 r = 0;
     u8 *q;
     u8 *b;
     u32 v;
-    if ((u16)(((Obj *) data_0214d5fc)->unk_02 & 0x20) != 0 || (u16)(((Obj *) data_0214d5fc)->unk_02 & 0x800) != 0) {
+    if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x20) != 0 || (u16) (((Obj *) data_0214d5fc)->unk_02 & 0x800) != 0) {
         b = data_ov004_0216e3c0;
         v = b[0x10];
         if (v != 0) {
-            r = v - 1;
-            q = b + 0x10;
+            r         = v - 1;
+            q         = b + 0x10;
             *(u8 *) q = (u8) r;
-            r = 1;
+            r         = 1;
         }
     }
-    if ((u16)(((Obj *) data_0214d5fc)->unk_02 & 0x10) != 0 || (u16)(((Obj *) data_0214d5fc)->unk_02 & 1) != 0) {
+    if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x10) != 0 || (u16) (((Obj *) data_0214d5fc)->unk_02 & 1) != 0) {
         b = data_ov004_0216e3c0;
         v = b[0x10];
         if (v < 2) {
-            r = v + 1;
-            q = b + 0x10;
+            r         = v + 1;
+            q         = b + 0x10;
             *(u8 *) q = (u8) r;
-            r = 1;
+            r         = 1;
         }
     }
-    if ((u16)(((Obj *) data_0214d5fc)->unk_02 & 0x40) != 0 || (u16)(((Obj *) data_0214d5fc)->unk_02 & 0x400) != 0) {
+    if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x40) != 0 || (u16) (((Obj *) data_0214d5fc)->unk_02 & 0x400) != 0) {
         b = data_ov004_0216e3c0;
         v = b[0x11];
         if (v != 0) {
-            r = v - 1;
-            q = b + 0x11;
+            r         = v - 1;
+            q         = b + 0x11;
             *(u8 *) q = (u8) r;
-            r = 1;
+            r         = 1;
         }
     }
-    if ((u16)(((Obj *) data_0214d5fc)->unk_02 & 0x80) != 0 || (u16)(((Obj *) data_0214d5fc)->unk_02 & 2) != 0) {
+    if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x80) != 0 || (u16) (((Obj *) data_0214d5fc)->unk_02 & 2) != 0) {
         b = data_ov004_0216e3c0;
         v = b[0x11];
         if (v < 2) {
-            r = v + 1;
-            q = b + 0x11;
+            r         = v + 1;
+            q         = b + 0x11;
             *(u8 *) q = (u8) r;
-            r = 1;
+            r         = 1;
         }
     }
     return r;

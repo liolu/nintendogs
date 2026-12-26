@@ -20,9 +20,8 @@ void func_020ba108(Obj *arg0, Unk1 *arg1) {
         s32 c;
     } Vec3;
 
-    func_020b780c((void *) (s32) arg1, (void *) (s32) arg0, arg0->unk_1c, arg0->unk_18,
-                  arg0->unk_1a);
+    func_020b780c((void *) (s32) arg1, (void *) (s32) arg0, arg0->unk_1c, arg0->unk_18, arg0->unk_1a);
     *(Vec3 *) ((s32) arg1 + 0xC)  = *(Vec3 *) ((s32) arg0 + 0);
     *(Vec3 *) ((s32) arg1 + 0x18) = *(Vec3 *) ((s32) arg0 + 0xC);
-    arg1->unk_24  = arg0->unk_20;
+    arg1->unk_24                  = arg0->unk_20;
 }

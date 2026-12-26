@@ -10,8 +10,7 @@ typedef struct {
 extern u32 data_ov004_0216e3c0;
 extern u8 data_ov004_0216ddf4[];
 
-void func_ov004_0215aaa4(u8 *param_1, s32 *param_2)
-{
+void func_ov004_0215aaa4(u8 *param_1, s32 *param_2) {
     u8 *tbl = data_ov004_0216ddf4;
     u32 *gp = &data_ov004_0216e3c0;
     u8 *A;
@@ -20,12 +19,12 @@ void func_ov004_0215aaa4(u8 *param_1, s32 *param_2)
     u32 idx;
     s32 sv;
     s8 val;
-    A = *(u8 **)(*gp + 0x36c4);
-    B = A + 0x2000;
-    C = (Obj *) (A + 0x2200);
-    idx = B[0x305];
-    sv = C->unk_a2;
-    val = *(s8 *)(tbl + idx * 4 + sv);
+    A               = *(u8 **) (*gp + 0x36c4);
+    B               = A + 0x2000;
+    C               = (Obj *) (A + 0x2200);
+    idx             = B[0x305];
+    sv              = C->unk_a2;
+    val             = *(s8 *) (tbl + idx * 4 + sv);
     *(u8 *) param_1 = (u8) val;
-    *param_2 = *(s8 *)(*(u8 **)(*gp + 0x36c4) + 0x2200 + 0xa3);
+    *param_2        = *(s8 *) (*(u8 **) (*gp + 0x36c4) + 0x2200 + 0xa3);
 }

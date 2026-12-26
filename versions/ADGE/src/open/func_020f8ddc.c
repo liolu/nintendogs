@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_0x0[0xc];
     u16 angle;
@@ -10,8 +12,6 @@ typedef struct {
     UnkAngle *unk_0x214;
 } UnkMain;
 
-extern void *data_027c0b64;
-extern s16 data_02124e68[];
 void func_01ff8000(void *, s16, s16);
 M2C_UNK func_01ff810c(void *, s32, void *);
 void func_020f8ddc(s32 arg0, void *arg1) {

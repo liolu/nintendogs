@@ -52,18 +52,18 @@ s32 func_020648b8(M2C_UNK arg0, Obj *arg1) {
         return 6;
     }
     func_02063f34(0xA, arg0);
-    temp_r3                       = (Unk1 *) (M2C_FIELD(func_02063dd0(), void **, 0xC));
-    temp_r3->unk_00  = 0xA;
-    temp_r3->unk_02  = (u16) arg1->unk_04;
-    temp_r3->unk_04  = (s32) arg1->unk_00;
-    temp_r3->unk_08  = (u16) arg1->unk_06;
+    temp_r3         = (Unk1 *) (M2C_FIELD(func_02063dd0(), void **, 0xC));
+    temp_r3->unk_00 = 0xA;
+    temp_r3->unk_02 = (u16) arg1->unk_04;
+    temp_r3->unk_04 = (s32) arg1->unk_00;
+    temp_r3->unk_08 = (u16) arg1->unk_06;
     temp_r3->unk_0a = (u8) arg1->unk_08;
     temp_r3->unk_0b = (u8) arg1->unk_09;
     temp_r3->unk_0c = (u8) arg1->unk_0a;
     temp_r3->unk_0d = (u8) arg1->unk_0b;
     temp_r3->unk_0e = (u8) arg1->unk_0c;
     temp_r3->unk_0f = (u8) arg1->unk_0d;
-    var_r0                        = func_02063de0(0xA, 0);
+    var_r0          = func_02063de0(0xA, 0);
     if (var_r0 == 0) {
         var_r0 = 2;
     }

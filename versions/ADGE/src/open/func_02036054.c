@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-extern u8 *data_0214da84;
+#include "globals.h"
 
 void func_02036054(void) {
     s16 i;
@@ -13,7 +13,7 @@ void func_02036054(void) {
             if ((j < 0) || (j >= 3)) {
                 p = NULL;
             } else {
-                p = M2C_FIELD((data_0214da84 + (j * 4)), void **, 0x54);
+                p = M2C_FIELD((((u8 *) data_0214da84) + (j * 4)), void **, 0x54);
             }
             if (p != NULL) {
                 for (k = 0; k < 2; k = (s16) (k + 1)) {

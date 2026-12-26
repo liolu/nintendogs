@@ -58,13 +58,13 @@ void func_ov006_0215f010(Obj *param_1) {
         s32 d2;
         s32 d3;
 
-        iVar8                      = func_02027e3c((u8 *) param_1, 0);
-        iVar8                      = 0x333 + (iVar8 * 0x2752 >> 15);
-        d1                         = param_1->unk_26c - iVar6->unk_08;
+        iVar8            = func_02027e3c((u8 *) param_1, 0);
+        iVar8            = 0x333 + (iVar8 * 0x2752 >> 15);
+        d1               = param_1->unk_26c - iVar6->unk_08;
         param_1->unk_26c = iVar6->unk_08 + ((s32) (((s64) d1 * (iVar8) + 0x800) >> 12));
-        d2                         = param_1->unk_270 - iVar6->unk_0c;
+        d2               = param_1->unk_270 - iVar6->unk_0c;
         param_1->unk_270 = iVar6->unk_0c + ((s32) (((s64) d2 * (iVar8) + 0x800) >> 12));
-        d3                         = param_1->unk_274 - iVar6->unk_10;
+        d3               = param_1->unk_274 - iVar6->unk_10;
         param_1->unk_274 = iVar6->unk_10 + ((s32) (((s64) d3 * (iVar8) + 0x800) >> 12));
     }
 }

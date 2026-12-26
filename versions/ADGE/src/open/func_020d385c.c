@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x1c];
     u16 unk_1c;
@@ -16,8 +18,6 @@ typedef struct {
     u8 unk_1c[0x58];
     s16 unk_74;
 } Obj;
-
-extern void *data_02159e64;
 
 s32 _s32_div_f(s32 dividend, s32 divisor);
 void func_0207ca98(u32 type, u32 dstAddr, const void *pSrc, u32 szByte);
@@ -73,7 +73,7 @@ void func_020d385c(s32 arg0, s32 arg1) {
             b2     = (colorB & 0x7C00) >> 10;
             c2     = _s32_div_f(arg0 * (a2 - b2), arg1) + b2;
         }
-        p                   = (Unk1 *) ((u8 *) (u8 *) obj + (i + 9) * 2);
+        p         = (Unk1 *) ((u8 *) (u8 *) obj + (i + 9) * 2);
         p->unk_1c = c0 | (c1 << 5) | (c2 << 10);
     }
 

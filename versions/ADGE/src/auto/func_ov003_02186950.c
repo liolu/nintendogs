@@ -15,10 +15,13 @@ extern s32 func_0202c2b8(u8 *obj, s32 a);
 extern s32 func_020298c0(u8 *obj, s32 a, s32 b, s32 c);
 extern void func_0203e5e8(u8 *obj, s32 a);
 
-static inline u8 SwapByte(u32 v, u8 *p) { u8 old; *(u8 *) p = (u8) v; return old; }
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
+}
 
-void func_ov003_02186950(u8 *param_1)
-{
+void func_ov003_02186950(u8 *param_1) {
     s32 iVar2;
     s32 iVar3;
     BOOL bVar1;
@@ -27,8 +30,8 @@ void func_ov003_02186950(u8 *param_1)
     iVar2 = func_02035450(param_1, 4);
     iVar3 = func_02026e58(param_1);
     func_ov003_0218a0f0(param_1, iVar3);
-    one = 1;
-    zero = 0;
+    one                        = 1;
+    zero                       = 0;
     ((Obj *) param_1)->unk_11c = one;
     ((Obj *) param_1)->unk_11e = zero;
     if (iVar3 != 0) {

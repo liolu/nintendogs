@@ -1,7 +1,12 @@
 /* compiler: 1.2/base */
 /* func_020f15ec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u8 data_0214aed4[];
+extern u8 data_0214aee0[];
+extern u8 data_0214aeec[];
 
 typedef struct {
     u8 unk_00[0x30];
@@ -43,8 +48,6 @@ typedef struct {
     s32 b;
     s32 c;
 } T3;
-
-extern u8 *data_0215a038;
 
 u8 *func_020ca604(u32 a);
 void func_020ca750(u32 a, u32 b);
@@ -128,7 +131,7 @@ L_1f4:
     t2.c = 0xe73;
 L_23c:
     S                                        = (Unk3 *) (*(u8 **) data_0215a038);
-    S->unk_3c                      = t0.a;
+    S->unk_3c                                = t0.a;
     q                                        = (s32 *) ((u8 *) S + 0x3c);
     q[1]                                     = t0.b;
     q[2]                                     = t0.c;
@@ -140,9 +143,9 @@ L_23c:
     q[8]                                     = t2.c;
     t                                        = (Unk4 *) (func_020ca604(((Unk1 *) data_0215a038)->unk_20));
     v12                                      = ((Unk1 *) data_0215a038)->unk_0c;
-    t->unk_30                      = 0;
-    t->unk_34                      = 0;
-    t->unk_38                      = v12;
+    t->unk_30                                = 0;
+    t->unk_34                                = 0;
+    t->unk_38                                = v12;
     *(s32 *) (*(u8 **) data_0215a038 + 0x34) = ((Unk1 *) data_0215a038)->unk_08;
     func_020ca750((u32) * (u8 **) data_0215a038, 0x39ce);
     func_020ca78c((u32) * (u8 **) data_0215a038, 0x7fff);
@@ -157,5 +160,5 @@ L_328:
         return;
     }
     ((Unk1 *) data_0215a038)->unk_14 = 1;
-    *(u32 *) data_0215a038          = 0;
+    *(u32 *) data_0215a038           = 0;
 }

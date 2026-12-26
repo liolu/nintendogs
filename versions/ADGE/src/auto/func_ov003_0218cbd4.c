@@ -2,6 +2,8 @@
 /* func_ov003_0218eb34 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x2];
     u16 unk_02;
@@ -12,9 +14,15 @@ typedef struct {
     s32 unk_1c;
 } Unk1;
 
-static inline u8 SwapByte(u32 v, u8 *p) { u8 old; *(u8 *)(p) = (u8)(v); return old; }
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) (p) = (u8) (v);
+    return old;
+}
 
-typedef struct { s32 v[3]; } T3;
+typedef struct {
+    s32 v[3];
+} T3;
 
 typedef struct Obj {
     u8 unk_00[0x88];
@@ -43,9 +51,6 @@ typedef struct Obj {
     s32 f484;
 } Obj;
 
-extern u8 *data_0215a064;
-extern u32 *data_0214da84;
-
 extern void func_020361ac(Obj *);
 extern s32 func_0203547c(Obj *, s32);
 extern void func_0208a53c(s32 *, s32, s32);
@@ -64,20 +69,19 @@ extern s32 func_0202c9f0(Obj *, s32);
 extern s32 func_0204496c(void);
 extern void func_0203e5e8(Obj *, s32);
 
-void func_ov003_0218cbd4(Obj *p)
-{
+void func_ov003_0218cbd4(Obj *p) {
     s32 iVar2;
     s32 iVar3;
     u32 uVar6;
     s16 sVar1;
 
     func_020361ac(p);
-    iVar2 = ((Unk1 *) data_0215a064)->unk_1c;
-    p->t3b4 = *(T3 *)(iVar2 + 0x30);
+    iVar2   = ((Unk1 *) data_0215a064)->unk_1c;
+    p->t3b4 = *(T3 *) (iVar2 + 0x30);
     if (p->ffa == 0x22) {
         p->f46c = 400;
     }
-    iVar2 = (s32)p->f152;
+    iVar2 = (s32) p->f152;
     if (iVar2 > 0x110) {
         goto else_b;
     }
@@ -97,11 +101,11 @@ void func_ov003_0218cbd4(Obj *p)
 else_b:
     if (iVar2 == 0x14d) {
         if (p->ffa == 0x22) {
-            uVar6 = *data_0214da84 * 0x10dcd + 1;
+            uVar6          = *data_0214da84 * 0x10dcd + 1;
             *data_0214da84 = uVar6;
-            iVar2 = func_02028004(p, 2);
-            p->f468 = ((s32)(u16)(((u32)(u16)uVar6 * 0x1388u) >> 16) - iVar2) >> 7;
-            p->f464 = p->f468;
+            iVar2          = func_02028004(p, 2);
+            p->f468        = ((s32) (u16) (((u32) (u16) uVar6 * 0x1388u) >> 16) - iVar2) >> 7;
+            p->f464        = p->f468;
             if (p->f464 <= 0) {
                 p->f464 = 1;
             }
@@ -110,17 +114,17 @@ else_b:
         if (0 < p->f464 && (p->f464 = p->f464 - 1, p->f464 == 0)) {
             if (p->f468 < 10) {
                 func_0203e5ac(p, 0, 0x10e);
-                SwapByte(0, (u8 *)&p->f93);
+                SwapByte(0, (u8 *) &p->f93);
                 p->f464 = 5;
                 p->f468 = 0x11;
             } else if (p->f468 < 0x14) {
                 func_0203e5ac(p, 0, 0x10f);
-                SwapByte(0, (u8 *)&p->f93);
+                SwapByte(0, (u8 *) &p->f93);
                 p->f464 = 10;
                 p->f468 = 0x11;
             } else {
                 func_0203e5ac(p, 0, 0x110);
-                SwapByte(0, (u8 *)&p->f93);
+                SwapByte(0, (u8 *) &p->f93);
                 p->f464 = 15;
                 p->f468 = 0x12;
             }
@@ -129,47 +133,47 @@ else_b:
     goto end_b;
 succ:
     p->ffa = 0;
-    iVar2 = func_0203547c(p, (s16)p->f464);
+    iVar2  = func_0203547c(p, (s16) p->f464);
     if (iVar2 != 0) {
-        func_0208a53c((s32 *)((u8 *)p + 0x95c), p->f468, p->f484);
+        func_0208a53c((s32 *) ((u8 *) p + 0x95c), p->f468, p->f484);
         func_02027f7c(p, 2, 50);
     }
     iVar2 = func_0203535c(p);
     if (iVar2 != 0) {
         func_0203e5ac(p, 0, 0x14d);
-        SwapByte(5, (u8 *)&p->f93);
+        SwapByte(5, (u8 *) &p->f93);
         {
             s32 zero = 0;
-            p->f464 = zero;
-            p->f468 = zero;
+            p->f464  = zero;
+            p->f468  = zero;
         }
     }
 end_b:
     if (p->ffc > 10 && (iVar2 = func_0202d6c0(p), iVar2 != 0)) {
         switch (p->fa5) {
-        case 1:
-            iVar2 = (s16)(p->ff0 - 91);
-            if (iVar2 != p->f470) {
-                p->f470 = iVar2;
-                func_020914bc(p, iVar2);
-            }
-            p->f122 = p->f122 + 1;
-            if (0x78 < p->f46c) {
-                p->f46c = 0x78;
-            }
-            break;
-        case 3:
-            iVar2 = (s16)(p->ff0 - 91);
-            if (iVar2 != p->f470) {
-                sVar1 = func_0203b920(p);
-                iVar3 = func_020234f8(p, (s32)sVar1, 1);
-                iVar3 = func_02024104(p, iVar3);
-                p->f470 = iVar2;
-                if (iVar3 != 0) {
-                    func_02091344(p, iVar2, (u32)((Unk2 *) iVar3)->unk_02);
+            case 1:
+                iVar2 = (s16) (p->ff0 - 91);
+                if (iVar2 != p->f470) {
+                    p->f470 = iVar2;
+                    func_020914bc(p, iVar2);
                 }
-            }
-            break;
+                p->f122 = p->f122 + 1;
+                if (0x78 < p->f46c) {
+                    p->f46c = 0x78;
+                }
+                break;
+            case 3:
+                iVar2 = (s16) (p->ff0 - 91);
+                if (iVar2 != p->f470) {
+                    sVar1   = func_0203b920(p);
+                    iVar3   = func_020234f8(p, (s32) sVar1, 1);
+                    iVar3   = func_02024104(p, iVar3);
+                    p->f470 = iVar2;
+                    if (iVar3 != 0) {
+                        func_02091344(p, iVar2, (u32) ((Unk2 *) iVar3)->unk_02);
+                    }
+                }
+                break;
         }
     }
     if (func_02028714(p, 1, 0) != 0) {
@@ -182,7 +186,7 @@ end_b:
     if (0 < p->f46c) {
         return;
     }
-    if (((*(u16 *)0x04000304 & 0x8000) >> 15) == 0 && (iVar2 = func_0204496c(), p->f88 == iVar2)) {
+    if (((*(u16 *) 0x04000304 & 0x8000) >> 15) == 0 && (iVar2 = func_0204496c(), p->f88 == iVar2)) {
         func_0203e5e8(p, 0xef);
         return;
     }

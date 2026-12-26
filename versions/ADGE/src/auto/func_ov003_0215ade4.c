@@ -21,53 +21,51 @@ extern void func_02081208(s32 a, s32 b, u8 *c);
 extern void func_02023580(u8 *p);
 extern void func_0208ff8c(s32 a);
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_ov003_0215ade4(u8 *param_1)
-{
+void func_ov003_0215ade4(u8 *param_1) {
     s32 iVar2;
     s32 *piVar1;
     u16 t;
 
-    iVar2 = *data_0214da84 * 0x10dcd + 1;
-    *data_0214da84 = iVar2;
-    t = (u16)(((u32)iVar2 << 16) >> 31);
-    ((Obj *) param_1)->unk_152 = (u16)(t + 500);
-    SwapByte(2, (u8 *)(param_1 + 0x97));
+    iVar2                      = *data_0214da84 * 0x10dcd + 1;
+    *data_0214da84             = iVar2;
+    t                          = (u16) (((u32) iVar2 << 16) >> 31);
+    ((Obj *) param_1)->unk_152 = (u16) (t + 500);
+    SwapByte(2, (u8 *) (param_1 + 0x97));
     func_020264e4(param_1);
     func_02025594(param_1);
     func_0202d6e0(param_1, 6);
     piVar1 = data_0215a02c;
-    iVar2 = piVar1 != 0 ? *piVar1 : 0;
+    iVar2  = piVar1 != 0 ? *piVar1 : 0;
     func_02081208(iVar2, 0x3f, data_021384e0[((Obj *) param_1)->unk_88]);
     piVar1 = data_0215a02c;
-    iVar2 = piVar1 != 0 ? *piVar1 : 0;
+    iVar2  = piVar1 != 0 ? *piVar1 : 0;
     func_02081208(iVar2, 0x40, data_021384e0[((Obj *) param_1)->unk_88]);
     piVar1 = data_0215a02c;
-    iVar2 = piVar1 != 0 ? *piVar1 : 0;
+    iVar2  = piVar1 != 0 ? *piVar1 : 0;
     func_02081208(iVar2, 0x41, data_021384e0[((Obj *) param_1)->unk_88]);
     piVar1 = data_0215a02c;
-    iVar2 = piVar1 != 0 ? *piVar1 : 0;
+    iVar2  = piVar1 != 0 ? *piVar1 : 0;
     func_02081208(iVar2, 0x42, data_021384c8[((Obj *) param_1)->unk_88]);
     piVar1 = data_0215a02c;
-    iVar2 = piVar1 != 0 ? *piVar1 : 0;
+    iVar2  = piVar1 != 0 ? *piVar1 : 0;
     func_02081208(iVar2, 0x43, data_021384c8[((Obj *) param_1)->unk_88]);
     piVar1 = data_0215a02c;
-    iVar2 = piVar1 != 0 ? *piVar1 : 0;
+    iVar2  = piVar1 != 0 ? *piVar1 : 0;
     func_02081208(iVar2, 0x44, data_021384c8[((Obj *) param_1)->unk_88]);
     piVar1 = data_0215a02c;
-    iVar2 = piVar1 != 0 ? *piVar1 : 0;
+    iVar2  = piVar1 != 0 ? *piVar1 : 0;
     func_02081208(iVar2, 0x45, data_021384b0[((Obj *) param_1)->unk_88]);
     piVar1 = data_0215a02c;
-    iVar2 = piVar1 != 0 ? *piVar1 : 0;
+    iVar2  = piVar1 != 0 ? *piVar1 : 0;
     func_02081208(iVar2, 0x46, data_021384b0[((Obj *) param_1)->unk_88]);
     piVar1 = data_0215a02c;
-    iVar2 = piVar1 != 0 ? *piVar1 : 0;
+    iVar2  = piVar1 != 0 ? *piVar1 : 0;
     func_02081208(iVar2, 0x47, data_021384b0[((Obj *) param_1)->unk_88]);
     func_02023580(param_1);
     func_0208ff8c(0x51);

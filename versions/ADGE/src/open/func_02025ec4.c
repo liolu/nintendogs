@@ -18,8 +18,8 @@ void func_02025ec4(Obj *arg0) {
     Unk1 *p;
     s32 v;
 
-    p                             = (Unk1 *) ((s32 *) arg0->unk_9e8);
-    v                             = p->unk_0c;
+    p             = (Unk1 *) ((s32 *) arg0->unk_9e8);
+    v             = p->unk_0c;
     arg0->unk_240 = (s32) ((((s64) v << 5) + 0x800) >> 12);
     arg0->unk_244 = 0x200;
     arg0->unk_24c = 0x99C;

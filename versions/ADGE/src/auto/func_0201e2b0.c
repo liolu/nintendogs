@@ -8,14 +8,12 @@ typedef struct {
 } Obj;
 extern void func_020266e8(u8 *p);
 extern u8 func_02025c4c(u8 *p);
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
-u8 func_0201e2b0(u8 *p)
-{
+u8 func_0201e2b0(u8 *p) {
     ((Obj *) p)->unk_152 = 0x16b;
     SwapByte(5, p + 147);
     func_020266e8(p);

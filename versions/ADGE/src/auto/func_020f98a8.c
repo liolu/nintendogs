@@ -1,7 +1,10 @@
 /* compiler: 1.2/base */
 /* func_020e7ba4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u32 data_021315f0[];
 
 typedef s32 fx32;
 typedef s64 fx64;
@@ -39,7 +42,6 @@ typedef struct {
     u8 id;
 } Key;
 
-extern Mgr *data_027c0b64;
 extern fx32 data_0213160c[];
 
 extern void func_01ff8058(const VecFx32 *src, const MtxFx33 *m, VecFx32 *dst);

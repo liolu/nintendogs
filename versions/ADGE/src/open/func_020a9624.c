@@ -1,12 +1,13 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
 } Vec;
 
-extern s64 data_02124d28;
 s32 func_020681f8(Vec *, Vec *);
 void func_01ff832c(s32, Vec *, Vec *, Vec *);
 

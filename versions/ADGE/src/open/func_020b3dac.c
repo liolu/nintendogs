@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 s32 func_02061d7c(void);
 void func_020b3dac(void) {

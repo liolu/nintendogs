@@ -2,7 +2,8 @@
 /* func_0200c8d4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern int data_0215a04c;
+#include "globals.h"
+
 extern int func_0203535c(int a);
 extern void func_0208deb4(int a, int b);
 extern BOOL func_02022e04(int a, int b);

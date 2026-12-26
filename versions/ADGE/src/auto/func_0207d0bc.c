@@ -26,9 +26,9 @@ void func_0207d0bc(UnkFndList *list, void *target, void *obj) {
         void *prev           = ((UnkFndLink *) ((u32) target + (list)->unk_0a))->unk_00;
         UnkFndLink *prevLink = ((UnkFndLink *) ((u32) prev + (list)->unk_0a));
 
-        link->unk_00                                               = prev;
-        link->unk_04                                               = target;
-        prevLink->unk_04                                           = obj;
+        link->unk_00                                             = prev;
+        link->unk_04                                             = target;
+        prevLink->unk_04                                         = obj;
         ((UnkFndLink *) ((u32) target + (list)->unk_0a))->unk_00 = obj;
         list->unk_08++;
     }

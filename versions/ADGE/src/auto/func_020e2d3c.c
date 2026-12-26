@@ -1,7 +1,17 @@
 /* compiler: 1.2/b56 -pragma "opt_lifetimes off" -pragma "opt_propagation off" */
 /* func_02109764 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u8 data_02144ab8[];
+extern u8 data_02144ac8[];
+extern u8 data_02144ad8[];
+extern u8 data_02144aec[];
+extern u8 data_02144afc[];
+extern u8 data_02144b0c[];
+extern u8 data_02144b1c[];
+extern u8 data_02144b20[];
 
 typedef struct {
     u8 unk_00[0x8];
@@ -24,8 +34,6 @@ typedef struct {
     s32 unk_24c;
     s32 unk_250;
 } Obj;
-
-extern u32 data_02159e70;
 
 extern void func_020e7f9c(s32 a);
 extern void func_0206cbc4(s32 a, void *b, s32 c);
@@ -65,18 +73,18 @@ void func_020e2d3c(Obj *param_1) {
         *(s32 *) ((u8 *) ((*(u8 **) &data_02159e70) + 0x4000) + 0x83c) = 0x2000;
     }
     func_020e7f9c(9);
-    param_1->unk_00   = 0;
-    param_1->unk_08   = 0;
-    param_1->unk_230 = 0;
-    param_1->unk_234 = 0;
-    param_1->unk_238 = 0;
-    param_1->unk_240 = 0;
-    param_1->unk_244 = 0;
-    param_1->unk_248 = 0;
-    param_1->unk_24c = 0;
-    param_1->unk_250 = 0;
+    param_1->unk_00                   = 0;
+    param_1->unk_08                   = 0;
+    param_1->unk_230                  = 0;
+    param_1->unk_234                  = 0;
+    param_1->unk_238                  = 0;
+    param_1->unk_240                  = 0;
+    param_1->unk_244                  = 0;
+    param_1->unk_248                  = 0;
+    param_1->unk_24c                  = 0;
+    param_1->unk_250                  = 0;
     *(s32 *) (0x23c + (u8 *) param_1) = 0;
-    t1                         = 0;
+    t1                                = 0;
     func_0206cbc4(t1, (u8 *) param_1 + 596, 20);
     t2 = 0;
     func_0206cbc4(t2, (u8 *) param_1 + 616, 8);

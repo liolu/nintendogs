@@ -27,28 +27,27 @@ extern void func_02081208(u32 a, u32 b, u32 c);
 extern void func_02023580(u32 p);
 extern void func_0208ff8c(u32 v);
 
-void func_ov003_0215d758(Obj *param_1)
-{
+void func_ov003_0215d758(Obj *param_1) {
     s32 iVar3;
     s32 sVar1;
     u32 *piVar2;
 
-    sVar1 = 0x1f2;
-    iVar3 = *data_0214da84 * 0x10dcd + 1;
-    *data_0214da84 = iVar3;
-    param_1->unk_152 = (u16)(sVar1 + (u16)(((u32)iVar3 << 16) >> 31));
-    param_1->unk_97 = 4;
+    sVar1            = 0x1f2;
+    iVar3            = *data_0214da84 * 0x10dcd + 1;
+    *data_0214da84   = iVar3;
+    param_1->unk_152 = (u16) (sVar1 + (u16) (((u32) iVar3 << 16) >> 31));
+    param_1->unk_97  = 4;
     func_02026c14((u32) param_1);
     func_02025538((u32) param_1);
     func_0202d6e0((u32) param_1, ((Unk1 *) data_02139dd0)->unk_1c);
     piVar2 = data_0215a02c;
-    iVar3 = piVar2 != 0 ? *piVar2 : 0;
+    iVar3  = piVar2 != 0 ? *piVar2 : 0;
     func_02081208(iVar3, 0x73, data_021384e0[param_1->unk_88]);
     piVar2 = data_0215a02c;
-    iVar3 = piVar2 != 0 ? *piVar2 : 0;
+    iVar3  = piVar2 != 0 ? *piVar2 : 0;
     func_02081208(iVar3, 0x72, data_021384e0[param_1->unk_88]);
     piVar2 = data_0215a02c;
-    iVar3 = piVar2 != 0 ? *piVar2 : 0;
+    iVar3  = piVar2 != 0 ? *piVar2 : 0;
     func_02081208(iVar3, 0x74, data_021384e0[param_1->unk_88]);
     func_02023580((u32) param_1);
     func_0208ff8c(0x51);

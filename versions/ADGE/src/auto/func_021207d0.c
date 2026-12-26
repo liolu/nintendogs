@@ -110,13 +110,13 @@ O1:
     sVar1 = obj->unk_9a;
     switch (sVar1) {
         case 0:
-            iVar4                      = data_0215a064;
-            q                          = (Unk4 *) (iVar4 + 0x104);
-            ((Unk3 *) iVar4)->unk_104   = ((Unk1 *) data_02159e70)->unk_48b4;
-            q->unk_02           = ((Unk1 *) data_02159e70)->unk_48b6;
-            param_1->unk_2e  = 2;
-            param_1->unk_30  = 0;
-            param_1->unk_100 = 2;
+            iVar4                     = data_0215a064;
+            q                         = (Unk4 *) (iVar4 + 0x104);
+            ((Unk3 *) iVar4)->unk_104 = ((Unk1 *) data_02159e70)->unk_48b4;
+            q->unk_02                 = ((Unk1 *) data_02159e70)->unk_48b6;
+            param_1->unk_2e           = 2;
+            param_1->unk_30           = 0;
+            param_1->unk_100          = 2;
             return;
         case 1:
             break;
@@ -124,7 +124,7 @@ O1:
             return;
     }
     func_020d2c64(9, 0x2712, 0, 0, 1);
-    param_1->unk_2a         = 0;
+    param_1->unk_2a                    = 0;
     ((Unk1 *) data_02159e70)->unk_486c = 0;
     func_020d8fd0();
     return;

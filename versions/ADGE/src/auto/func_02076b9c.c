@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_02076a44 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -69,9 +70,6 @@ typedef struct {
     s32 unk_f0;
 } Obj;
 
-extern u8 data_021510c0[];
-extern u8 data_02150e58[];
-
 extern void func_0207782c(s32 a, u32 *b, s32 c);
 
 void func_02076b9c(Obj *param_1, s32 param_2, Unk2 *param_3, u32 param_4) {
@@ -88,10 +86,10 @@ void func_02076b9c(Obj *param_1, s32 param_2, Unk2 *param_3, u32 param_4) {
     u32 stride;
     u32 qq;
 
-    param_1->unk_ad  = (u8) param_4;
-    param_1->unk_08    = param_1->unk_08 | 8;
+    param_1->unk_ad = (u8) param_4;
+    param_1->unk_08 = param_1->unk_08 | 8;
     param_1->unk_b0 = (u8 *) param_1 + 0xf4;
-    cVar7                     = (param_1->unk_1c != 0) ? param_1->unk_90 : 0;
+    cVar7           = (param_1->unk_1c != 0) ? param_1->unk_90 : 0;
     if (cVar7 == 1) {
         param_1->unk_08 = param_1->unk_08 & 0xffffffbf;
         ((void (*)(u8 *))(param_1->unk_1c))((u8 *) param_1);
@@ -133,20 +131,20 @@ void func_02076b9c(Obj *param_1, s32 param_2, Unk2 *param_3, u32 param_4) {
                 }
             }
             *(u32 *) (u8 *) puVar6 = 0;
-            iVar5           = (Unk1 *) (param_1->unk_d8);
-            b4              = (u8 *) ((s32) iVar5 + 4);
-            off             = iVar5->unk_0a;
-            stride          = *(u16 *) (b4 + off);
-            qq              = *(u32 *) (b4 + off + stride * param_4 + 4);
+            iVar5                  = (Unk1 *) (param_1->unk_d8);
+            b4                     = (u8 *) ((s32) iVar5 + 4);
+            off                    = iVar5->unk_0a;
+            stride                 = *(u16 *) (b4 + off);
+            qq                     = *(u32 *) (b4 + off + stride * param_4 + 4);
             if (*(u16 *) ((s32) iVar5 + qq + 30) & 0x20) {
                 *(u32 *) (u8 *) puVar6 = *(u32 *) (u8 *) puVar6 | 0x20;
             }
-            uVar2               = ((u32 *) data_02129108)[(param_3->unk_1e >> 6) & 7];
+            uVar2                      = ((u32 *) data_02129108)[(param_3->unk_1e >> 6) & 7];
             ((u32 *) (u8 *) puVar6)[1] = ((Unk3 *) data_02150e58)->unk_94 & ~uVar2 | param_3->unk_04 & uVar2;
-            uVar2               = ((u32 *) data_02129108)[(param_3->unk_1e >> 9) & 7];
+            uVar2                      = ((u32 *) data_02129108)[(param_3->unk_1e >> 9) & 7];
             ((u32 *) (u8 *) puVar6)[2] = ((Unk3 *) data_02150e58)->unk_98 & ~uVar2 | param_3->unk_08 & uVar2;
-            ((u32 *) (u8 *) puVar6)[3] = ((Unk3 *) data_02150e58)->unk_9c & ~param_3->unk_10 |
-                                  param_3->unk_0c & param_3->unk_10;
+            ((u32 *) (u8 *) puVar6)[3] =
+                ((Unk3 *) data_02150e58)->unk_9c & ~param_3->unk_10 | param_3->unk_0c & param_3->unk_10;
             ((u32 *) (u8 *) puVar6)[4] = param_3->unk_14;
             ((u32 *) (u8 *) puVar6)[5] = param_3->unk_1c;
             if ((param_3->unk_1e & 1) != 0) {
@@ -154,14 +152,14 @@ void func_02076b9c(Obj *param_1, s32 param_2, Unk2 *param_3, u32 param_4) {
                 if ((param_3->unk_1e & 2) == 0) {
                     ((u32 *) (u8 *) puVar6)[6] = puVar4[0];
                     ((u32 *) (u8 *) puVar6)[7] = puVar4[1];
-                    puVar4              = puVar4 + 2;
+                    puVar4                     = puVar4 + 2;
                 } else {
                     *(u32 *) (u8 *) puVar6 = *(u32 *) (u8 *) puVar6 | 1;
                 }
                 if ((param_3->unk_1e & 4) == 0) {
                     puVar6->unk_20 = *(s16 *) puVar4;
                     puVar6->unk_22 = ((Unk5 *) puVar4)->unk_02;
-                    puVar4                   = puVar4 + 1;
+                    puVar4         = puVar4 + 1;
                 } else {
                     *(u32 *) (u8 *) puVar6 = *(u32 *) (u8 *) puVar6 | 2;
                 }
@@ -178,10 +176,10 @@ void func_02076b9c(Obj *param_1, s32 param_2, Unk2 *param_3, u32 param_4) {
                 ((void (*)(u8 *, s32, u32))(iVar3->unk_0c))((u8 *) puVar6, iVar3->unk_08, param_4);
             }
             if ((*(u32 *) (u8 *) puVar6 & 0x18) != 0) {
-                puVar6->unk_2c = param_3->unk_20;
-                puVar6->unk_2e = param_3->unk_22;
-                ((u32 *) (u8 *) puVar6)[0xc]    = param_3->unk_24;
-                ((u32 *) (u8 *) puVar6)[0xd]    = param_3->unk_28;
+                puVar6->unk_2c               = param_3->unk_20;
+                puVar6->unk_2e               = param_3->unk_22;
+                ((u32 *) (u8 *) puVar6)[0xc] = param_3->unk_24;
+                ((u32 *) (u8 *) puVar6)[0xd] = param_3->unk_28;
             }
         }
     store_puVar6:

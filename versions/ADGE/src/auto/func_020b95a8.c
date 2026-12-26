@@ -15,8 +15,8 @@ void func_020b95a8(Obj *arg0) {
     void *temp_r1;
     void *temp_r3;
 
-    arg0->unk_50    = 0x3C;
-    temp_r1                         = (u8 *) arg0 + 0xC;
-    temp_r3                         = (u8 *) arg0 + 0x54;
+    arg0->unk_50                           = 0x3C;
+    temp_r1                                = (u8 *) arg0 + 0xC;
+    temp_r3                                = (u8 *) arg0 + 0x54;
     *(M2C_S12 *) ((s8 *) (u8 *) arg0 + 84) = *(M2C_S12 *) ((s8 *) (u8 *) arg0 + 12);
 }

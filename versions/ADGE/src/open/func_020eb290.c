@@ -1,6 +1,6 @@
 #include "m2c.h"
 
-extern void *data_02159e70;
+#include "globals.h"
 
 typedef struct {
     u8 unk_00[0x4];

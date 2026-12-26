@@ -1,7 +1,10 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_strength_reduction off" -pragma "opt_common_subs off" */
 /* func_020f1f58 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u16 data_0213177c[];
 
 typedef struct {
     u8 unk_00[0x8];
@@ -23,10 +26,6 @@ typedef struct {
     u32 unk_48bc;
 } Obj;
 
-extern u8 *data_02159e70;
-extern u8 data_0214d624[];
-extern s32 data_02131784[];
-
 extern u32 func_020ebbdc(s32 a, u32 b, s32 c, s32 d);
 extern void func_020e23fc(s32 a);
 extern u32 func_0208ff8c(u32 a);
@@ -45,7 +44,7 @@ void func_02103c28(Unk2 *param_1) {
 
     puVar11 = (u32 *) ((u8 *) param_1 + 0x1c90);
     uVar9   = 0x1c90;
-    switch ((s8) *(u8 *) param_1) {
+    switch ((s8) * (u8 *) param_1) {
         case 0: {
             s32 i0;
             BOOL ok0;
@@ -54,7 +53,8 @@ void func_02103c28(Unk2 *param_1) {
             ok0 = TRUE;
             i0  = 0;
             do {
-                *(s32 *) ((u8 *) param_1 + i0 * 8 + 0xfc) = *(s32 *) ((u8 *) param_1 + i0 * 8 + 0xfc) + *(s32 *) ((u8 *) param_1 + i0 * 8 + 0x11c);
+                *(s32 *) ((u8 *) param_1 + i0 * 8 + 0xfc) =
+                    *(s32 *) ((u8 *) param_1 + i0 * 8 + 0xfc) + *(s32 *) ((u8 *) param_1 + i0 * 8 + 0x11c);
                 *(s32 *) ((u8 *) param_1 + i0 * 8 + 0x100) =
                     *(s32 *) ((u8 *) param_1 + i0 * 8 + 0x100) + *(s32 *) ((u8 *) param_1 + i0 * 8 + 0x120);
                 a0 = *(s32 *) ((u8 *) param_1 + i0 * 8 + 0xfc);
@@ -107,18 +107,18 @@ void func_02103c28(Unk2 *param_1) {
             bVar4 = TRUE;
             switch (uVar9) {
                 case 0:
-                    uVar9                  = 0;
+                    uVar9           = 0;
                     param_1->unk_08 = 0;
                     break;
                 case 1:
                     param_1->unk_08 = 1;
                     break;
                 case 2:
-                    uVar9                  = 2;
+                    uVar9           = 2;
                     param_1->unk_08 = 2;
                     break;
                 case 3:
-                    uVar9                  = 3;
+                    uVar9           = 3;
                     param_1->unk_08 = 3;
                     break;
                 default:
@@ -159,7 +159,7 @@ void func_02103c28(Unk2 *param_1) {
                 j2 = j2 + 1;
             } while (j2 < 4);
             *(u8 *) (u8 *) param_1 = (4);
-            uVar9             = func_020e25e8();
+            uVar9                  = func_020e25e8();
             return;
         }
         case 3:
@@ -176,7 +176,8 @@ void func_02103c28(Unk2 *param_1) {
             ok4 = TRUE;
             i4  = 0;
             do {
-                *(s32 *) ((u8 *) param_1 + i4 * 8 + 0xfc) = *(s32 *) ((u8 *) param_1 + i4 * 8 + 0xfc) + *(s32 *) ((u8 *) param_1 + i4 * 8 + 0x11c);
+                *(s32 *) ((u8 *) param_1 + i4 * 8 + 0xfc) =
+                    *(s32 *) ((u8 *) param_1 + i4 * 8 + 0xfc) + *(s32 *) ((u8 *) param_1 + i4 * 8 + 0x11c);
                 *(s32 *) ((u8 *) param_1 + i4 * 8 + 0x100) =
                     *(s32 *) ((u8 *) param_1 + i4 * 8 + 0x100) + *(s32 *) ((u8 *) param_1 + i4 * 8 + 0x120);
                 if (i4 != (s32) param_1->unk_08) {

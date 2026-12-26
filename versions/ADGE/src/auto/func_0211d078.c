@@ -85,24 +85,24 @@ big:
     }
     return;
 c7:
-    param_1->unk_04    = 1;
-    param_1->unk_0c  = 1;
+    param_1->unk_04 = 1;
+    param_1->unk_0c = 1;
     param_1->unk_18 = 1;
     return;
 c2:
-    param_1->unk_04    = 1;
-    param_1->unk_0c  = 1;
+    param_1->unk_04 = 1;
+    param_1->unk_0c = 1;
     param_1->unk_18 = 9;
-    t                         = func_01ffdb08(((Unk2 *) data_0215a04c)->unk_0e);
-    u                         = func_0202816c(t);
+    t               = func_01ffdb08(((Unk2 *) data_0215a04c)->unk_0e);
+    u               = func_0202816c(t);
     func_020cd624((u8 *) (u + 0x834), data_0214d750 + 28, data_0214d750 + 44);
     func_02028174(t);
     return;
 c11:
-    param_1->unk_04    = 1;
-    param_1->unk_0c  = 1;
+    param_1->unk_04 = 1;
+    param_1->unk_0c = 1;
     param_1->unk_18 = 14;
-    k                         = 0;
+    k               = 0;
     do {
         s32 v2;
         func_ov004_0215a948(k, &local_20, &local_1c);
@@ -114,26 +114,26 @@ c11:
     func_02111d44(0xffffffff);
     return;
 c4:
-    param_1->unk_04    = 1;
-    param_1->unk_0c  = 1;
+    param_1->unk_04 = 1;
+    param_1->unk_0c = 1;
     param_1->unk_18 = 6;
     return;
 c15:
-    param_1->unk_04    = 1;
-    param_1->unk_0c  = 1;
+    param_1->unk_04 = 1;
+    param_1->unk_0c = 1;
     param_1->unk_18 = 18;
     return;
 c18: {
     s32 v4;
-    param_1->unk_04    = 1;
-    param_1->unk_0c  = 1;
+    param_1->unk_04 = 1;
+    param_1->unk_0c = 1;
     param_1->unk_18 = 21;
     func_ov004_0215aaa4(local_1f, &local_18);
     func_02111d44(func_ov004_0215a93c());
-    v4                             = local_18;
-    ((Unk3 *) data_0215a050)->unk_04   = local_1f[0];
-    ((Unk3 *) data_0215a050)->unk_08   = v4;
-    ((Unk3 *) data_0215a050)->unk_06   = -1;
+    v4                               = local_18;
+    ((Unk3 *) data_0215a050)->unk_04 = local_1f[0];
+    ((Unk3 *) data_0215a050)->unk_08 = v4;
+    ((Unk3 *) data_0215a050)->unk_06 = -1;
     ((Unk3 *) data_0215a050)->unk_0c = 1;
 }
 end:;

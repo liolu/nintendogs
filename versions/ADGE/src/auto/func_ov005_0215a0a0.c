@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x90];
     s16 unk_90;
@@ -62,9 +64,6 @@ void func_0203e5e8(void *, s32);
 void func_02027ed0(void *, s32, s32);
 s32 func_02027f68(void *, s32);
 s32 func_02041be4(void *);
-extern s32 data_0214da80;
-extern A *data_0215a064;
-extern u8 *data_021555f8;
 
 static inline u8 *getobj(s32 i) {
     if (i < 0 || ((Obj *) data_021555f8)->unk_20 <= i) {
@@ -85,7 +84,7 @@ void func_ov005_0215a0a0(u8 *arg0) {
     s32 ok;
 
     func_02114658(data_0214da80, arg0 + 0x420, arg0 + 0x360);
-    *(V *) (arg0 + 0x3b4) = *(V *) (data_0215a064->f1c + 0x30);
+    *(V *) (arg0 + 0x3b4) = *(V *) (((A *) data_0215a064)->f1c + 0x30);
     if (((Unk1 *) arg0)->unk_152 == 0x15C && func_0203535c(arg0) != 0) {
         func_0203e5ac(arg0, 0, 0x15D);
     }
@@ -96,12 +95,12 @@ void func_ov005_0215a0a0(u8 *arg0) {
     if (func_02114564(data_0214da80, arg0 + 0x360, y) != 0) {
         ((Unk1 *) arg0)->unk_474 = 0;
         ((Unk1 *) arg0)->unk_478 = ((Unk1 *) arg0)->unk_478 + 1;
-        v0                      = data_0215a064->f94;
+        v0                       = ((A *) data_0215a064)->f94;
         if (v0 <= 0) {
             v0 = -v0;
         }
         ((Unk1 *) arg0)->unk_47c = ((Unk1 *) arg0)->unk_47c + v0;
-        v1                      = data_0215a064->f98;
+        v1                       = ((A *) data_0215a064)->f98;
         if (v1 <= 0) {
             v1 = -v1;
         }
@@ -110,14 +109,14 @@ void func_ov005_0215a0a0(u8 *arg0) {
         ((Unk1 *) arg0)->unk_474 = ((Unk1 *) arg0)->unk_474 + 1;
     }
     func_02027ed0(arg0, 5, 10);
-    if ((data_0215a064->f84 & 1) == 0) {
+    if ((((A *) data_0215a064)->f84 & 1) == 0) {
         ((Unk1 *) arg0)->unk_11a = ((Unk1 *) arg0)->unk_11a + 1;
     } else {
         ((Unk1 *) arg0)->unk_11a = 0;
     }
     ((Unk1 *) arg0)->unk_11c = 0;
-    v1                      = data_0215a064->f98;
-    v0                      = data_0215a064->f94;
+    v1                       = ((A *) data_0215a064)->f98;
+    v0                       = ((A *) data_0215a064)->f94;
     if (v1 <= 0) {
         v1 = -v1;
     }
@@ -137,7 +136,7 @@ void func_ov005_0215a0a0(u8 *arg0) {
         func_0203e5e8(arg0, 0x44D);
         return;
     }
-    idx = data_0215a064->f7a;
+    idx = ((A *) data_0215a064)->f7a;
     e   = getobj(idx);
     if (e != 0 && ((Unk2 *) e)->unk_96 == 9 && ((Unk2 *) e)->unk_90 == 3) {
         ok = 1;

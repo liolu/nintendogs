@@ -1,6 +1,8 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x2];
     u16 unk_02;
@@ -22,8 +24,6 @@ void func_0208ff8c(M2C_UNK);
 void func_02113754(M2C_UNK);
 void func_020e23c0(M2C_UNK);
 void func_020a5a00(M2C_UNK);
-extern u16 data_0214d5fc;
-extern M2C_UNK data_0214d624;
 void func_02118fac(Obj *arg0) {
     u16 temp_r0;
 
@@ -88,8 +88,8 @@ void func_02118fac(Obj *arg0) {
         case 0x106:
             arg0->unk_06 = (s16) (arg0->unk_06 + 1);
             if ((s32) arg0->unk_06 >= 0x1E) {
-                arg0->unk_04    = 1;
-                arg0->unk_0c  = 1;
+                arg0->unk_04 = 1;
+                arg0->unk_0c = 1;
                 arg0->unk_18 = 0x13;
             }
             return;

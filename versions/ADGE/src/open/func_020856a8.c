@@ -29,16 +29,7 @@ typedef struct {
 } Dst020856a8;
 
 void func_020856a8(Unk1 *arg0, Obj *arg1) {
-    arg1->unk_14 =
-        arg1->unk_14 +
-        (s32) (((s64) arg0->unk_0c * (arg0->unk_00 - arg1->unk_14) + 0x800) >>
-               12);
-    arg1->unk_18 =
-        arg1->unk_18 +
-        (s32) (((s64) arg0->unk_0c * (arg0->unk_04 - arg1->unk_18) + 0x800) >>
-               12);
-    arg1->unk_1c =
-        arg1->unk_1c +
-        (s32) (((s64) arg0->unk_0c * (arg0->unk_08 - arg1->unk_1c) + 0x800) >>
-               12);
+    arg1->unk_14 = arg1->unk_14 + (s32) (((s64) arg0->unk_0c * (arg0->unk_00 - arg1->unk_14) + 0x800) >> 12);
+    arg1->unk_18 = arg1->unk_18 + (s32) (((s64) arg0->unk_0c * (arg0->unk_04 - arg1->unk_18) + 0x800) >> 12);
+    arg1->unk_1c = arg1->unk_1c + (s32) (((s64) arg0->unk_0c * (arg0->unk_08 - arg1->unk_1c) + 0x800) >> 12);
 }

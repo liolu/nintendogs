@@ -19,16 +19,15 @@ typedef struct {
 extern void func_02026b9c(Obj *o);
 extern void func_02025480(Obj *o);
 
-void func_ov003_0216cc50(Obj *param_1)
-{
+void func_ov003_0216cc50(Obj *param_1) {
     u32 one;
     param_1->f152 = 0xa5;
     param_1->f154 = 0x15;
-    one = 1;
-    param_1->f156 = (u16)one;
-    param_1->f93 = 8;
-    param_1->f97 = (u8)one;
-    param_1->f98 = 6;
+    one           = 1;
+    param_1->f156 = (u16) one;
+    param_1->f93  = 8;
+    param_1->f97  = (u8) one;
+    param_1->f98  = 6;
     func_02026b9c(param_1);
     func_02025480(param_1);
     param_1->f948 |= 0x10;

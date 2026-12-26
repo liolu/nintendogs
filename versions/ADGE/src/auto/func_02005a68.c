@@ -39,8 +39,8 @@ void func_02005a68(u8 *param_1) {
             if (((Obj *) param_1)->unk_0e > 0) {
                 return;
             }
-            bVar1                  = 1;
-            iVar3                  = 0;
+            bVar1                     = 1;
+            iVar3                     = 0;
             ((Obj *) param_1)->unk_08 = ((Obj *) param_1)->unk_08 + 1;
             do {
                 lim = (((Obj *) param_1)->unk_0c == 0) ? (0xbf - iVar3) / 8 : iVar3 / 8;
@@ -53,9 +53,9 @@ void func_02005a68(u8 *param_1) {
                         bVar1 = 0;
                     }
                 } else {
-                    pq                            = param_1 + iVar3;
+                    pq                           = param_1 + iVar3;
                     *(u8 *) ((u8 *) (pq + 0x1a)) = (u8) 0x10;
-                    bVar1                         = 0;
+                    bVar1                        = 0;
                 }
                 iVar3 = iVar3 + 1;
                 if (((Obj *) param_1)->unk_06 == 0) {
@@ -65,15 +65,15 @@ void func_02005a68(u8 *param_1) {
             if (bVar1 == 0) {
                 return;
             }
-            ((Obj *) param_1)->unk_04    = 2;
+            ((Obj *) param_1)->unk_04 = 2;
             ((Obj *) param_1)->unk_18 = 0;
             ((Obj *) param_1)->unk_14 = 0;
             return;
         case 2:
             break;
         case 3:
-            bVar1                  = 1;
-            j                      = 0;
+            bVar1                     = 1;
+            j                         = 0;
             ((Obj *) param_1)->unk_08 = ((Obj *) param_1)->unk_08 + 1;
             do {
                 lim = (((Obj *) param_1)->unk_0c == 0) ? j / 8 : (0xbf - j) / 8;
@@ -88,9 +88,9 @@ void func_02005a68(u8 *param_1) {
                         bVar1 = 0;
                     }
                 } else {
-                    pq                            = param_1 + j;
+                    pq                           = param_1 + j;
                     *(u8 *) ((u8 *) (pq + 0x1a)) = (u8) 0;
-                    bVar1                         = 0;
+                    bVar1                        = 0;
                 }
                 j = j + 1;
                 if (((Obj *) param_1)->unk_06 == 0) {
@@ -98,7 +98,7 @@ void func_02005a68(u8 *param_1) {
                 }
             } while (j < 0xc0);
             if (bVar1 != 0) {
-                ((Obj *) param_1)->unk_04    = 0;
+                ((Obj *) param_1)->unk_04 = 0;
                 ((Obj *) param_1)->unk_18 = 0x10;
                 ((Obj *) param_1)->unk_14 = 0;
             }

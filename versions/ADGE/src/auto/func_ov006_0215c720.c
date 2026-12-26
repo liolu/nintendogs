@@ -67,11 +67,11 @@ extern u32 func_ov006_0215e870(u8 *p, s32 a, u32 b, u32 c);
 extern void func_020e1f90(u32 a);
 extern void func_ov006_0215f3e4(u8 *p);
 
+typedef struct {
+    s32 w[3];
+} T3;
 
-typedef struct { s32 w[3]; } T3;
-
-void func_ov006_0215c720(u8 *param_1)
-{
+void func_ov006_0215c720(u8 *param_1) {
     s32 bVar2;
     s32 bVar12;
     s32 bVar4;
@@ -95,15 +95,19 @@ void func_ov006_0215c720(u8 *param_1)
     s16 gv;
     u8 *dp;
 
-    bVar2 = 0;
+    bVar2  = 0;
     bVar12 = 0;
-    bVar4 = 0;
-    bVar5 = 0;
-    iVar7 = func_02036188(param_1);
-    if (iVar7 == 0) goto GZ;
-    iVar8 = func_0200c488(((Obj *) iVar7)->unk_30, (s16)((Obj *) iVar7)->unk_2c);
-    if (iVar8 == 0) goto GZ;
-    unaff_r7 = (s16 *)(((Unk1 *) data_0214da7c)->unk_18 + (s16)((Unk2 *) iVar8)->unk_20 * 0x24);
+    bVar4  = 0;
+    bVar5  = 0;
+    iVar7  = func_02036188(param_1);
+    if (iVar7 == 0) {
+        goto GZ;
+    }
+    iVar8 = func_0200c488(((Obj *) iVar7)->unk_30, (s16) ((Obj *) iVar7)->unk_2c);
+    if (iVar8 == 0) {
+        goto GZ;
+    }
+    unaff_r7 = (s16 *) (((Unk1 *) data_0214da7c)->unk_18 + (s16) ((Unk2 *) iVar8)->unk_20 * 0x24);
     if (unaff_r7 != 0) {
         bVar1 = 1;
         goto GJ;
@@ -113,14 +117,14 @@ GZ:
 GJ:
     if (bVar1) {
         bVar1 = 0;
-        li = 0;
-        gv = unaff_r7[1];
+        li    = 0;
+        gv    = unaff_r7[1];
         if (gv > 0) {
-            pl = &local_34;
+            pl  = &local_34;
             k10 = 0x9000;
             do {
-                sVar3 = *(s16 *)&unaff_r7[1];
-                cl = li;
+                sVar3 = *(s16 *) &unaff_r7[1];
+                cl    = li;
                 if (li < 0) {
                     cl = 0;
                 }
@@ -128,20 +132,21 @@ GJ:
                     cl = sVar3 - 1;
                 }
                 if (((Obj *) iVar7)->unk_34 == 0) {
-                    unaff_r6 = (s32 *)((s16)(unaff_r7[0] + (s16)cl) * 0x44 + ((Unk1 *) data_0214da7c)->unk_1c);
+                    unaff_r6 = (s32 *) ((s16) (unaff_r7[0] + (s16) cl) * 0x44 + ((Unk1 *) data_0214da7c)->unk_1c);
                 } else if (((Obj *) iVar7)->unk_34 == 1) {
-                    unaff_r6 = (s32 *)((s16)((unaff_r7[0] + sVar3 - 1) - (s16)cl) * 0x44 + ((Unk1 *) data_0214da7c)->unk_1c);
+                    unaff_r6 =
+                        (s32 *) ((s16) ((unaff_r7[0] + sVar3 - 1) - (s16) cl) * 0x44 + ((Unk1 *) data_0214da7c)->unk_1c);
                 }
-                *pl = *(T3 *)unaff_r6;
+                *pl = *(T3 *) unaff_r6;
                 if (li == ((Unk3 *) param_1)->unk_464 - 1) {
                     local_40 = local_34;
                 }
                 if (li == ((Unk3 *) param_1)->unk_464) {
                     local_4c = *pl;
                 }
-                iVar11 = func_02114564((u32)data_0214da80, (s32 *)pl, k10);
+                iVar11 = func_02114564((u32) data_0214da80, (s32 *) pl, k10);
                 if (iVar11 != 0) {
-                    dp = *(u8 * *)&data_0215a064;
+                    dp    = *(u8 **) &data_0215a064;
                     bVar4 = 1;
                     if ((((Unk4 *) dp)->unk_84 & 2) != 0) {
                         ((Unk3 *) param_1)->unk_468 = ((Unk3 *) param_1)->unk_468 + 200;
@@ -151,7 +156,7 @@ GJ:
                     iVar11 = func_02027e3c(param_1, 1);
                     if ((((Unk3 *) param_1)->unk_468 > 1000 - iVar11) &&
                         (iVar11 = func_02027e3c(param_1, 1), ((Unk3 *) param_1)->unk_468 < 0x4b0 - iVar11)) {
-                        iVar11 = func_02027e3c(param_1, 1);
+                        iVar11                      = func_02027e3c(param_1, 1);
                         ((Unk3 *) param_1)->unk_468 = 0x4b0 - iVar11;
                     }
                     if (((Unk3 *) param_1)->unk_46c == 0) {
@@ -163,7 +168,7 @@ GJ:
                         ((Unk3 *) param_1)->unk_46c = 0;
                     }
                 }
-                li = (s16)(li + 1);
+                li = (s16) (li + 1);
             } while (li < unaff_r7[1]);
         }
         if (!bVar4) {
@@ -173,27 +178,27 @@ GJ:
             ((Unk3 *) param_1)->unk_468 = 0;
         }
         if (((Unk3 *) param_1)->unk_46c != 0) {
-            *(T3 *)(param_1 + 0x278) = local_40;
-            *(T3 *)(param_1 + 0x26c) = *(T3 *)(param_1 + 0x278);
+            *(T3 *) (param_1 + 0x278) = local_40;
+            *(T3 *) (param_1 + 0x26c) = *(T3 *) (param_1 + 0x278);
         } else {
-            *(T3 *)(param_1 + 0x278) = local_4c;
-            *(T3 *)(param_1 + 0x26c) = *(T3 *)(param_1 + 0x278);
+            *(T3 *) (param_1 + 0x278) = local_4c;
+            *(T3 *) (param_1 + 0x26c) = *(T3 *) (param_1 + 0x278);
         }
         iVar8 = func_02027e3c(param_1, 1);
         if (iVar8 >= 1000) {
-            uVar9 = func_02028114(param_1);
-            iVar8 = func_02027e3c(param_1, 1);
+            uVar9  = func_02028114(param_1);
+            iVar8  = func_02027e3c(param_1, 1);
             uVar10 = func_020384a0(param_1, iVar8);
-            iVar8 = func_02036c18(param_1, 0x100, uVar10);
-            bVar1 = iVar8 < ((s32)(((s64)((s64)(s32)uVar9 * 0x1000) + 0x800) >> 12));
+            iVar8  = func_02036c18(param_1, 0x100, uVar10);
+            bVar1  = iVar8 < ((s32) (((s64) ((s64) (s32) uVar9 * 0x1000) + 0x800) >> 12));
         } else if (((((Unk3 *) param_1)->unk_464 <= 2) || (((Unk3 *) param_1)->unk_464 >= unaff_r7[1] - 2)) ||
-                (iVar8 = func_02027e3c(param_1, 1), 1000 < ((Unk3 *) param_1)->unk_468 + iVar8)) {
+                   (iVar8 = func_02027e3c(param_1, 1), 1000 < ((Unk3 *) param_1)->unk_468 + iVar8)) {
             func_0203e5ac(param_1, 3, 0);
-            uVar9 = func_02028114(param_1);
-            iVar8 = func_02027e3c(param_1, 1);
+            uVar9  = func_02028114(param_1);
+            iVar8  = func_02027e3c(param_1, 1);
             uVar10 = func_020384a0(param_1, iVar8);
-            iVar8 = func_02036c18(param_1, 0x100, uVar10);
-            bVar1 = iVar8 < ((s32)(((s64)((s64)(s32)uVar9 * 0x1000) + 0x800) >> 12));
+            iVar8  = func_02036c18(param_1, 0x100, uVar10);
+            bVar1  = iVar8 < ((s32) (((s64) ((s64) (s32) uVar9 * 0x1000) + 0x800) >> 12));
         } else {
             func_0203e5ac(param_1, 0, 0x162);
             iVar8 = func_02034e44(param_1);
@@ -201,18 +206,18 @@ GJ:
             func_02026b9c(param_1);
         }
         if (bVar1) {
-            if (((Unk3 *) param_1)->unk_464 == (s32)unaff_r7[1] >> 1) {
-                uVar9 = *(u32 *)data_0214da84 * 0x10dcd + 1;
-                *(u32 *)data_0214da84 = uVar9;
-                iVar8 = func_02027e3c(param_1, 1);
-                if (iVar8 + 2000 < (s32)(u16)(((u32)(u16)uVar9 * 4000) >> 16)) {
+            if (((Unk3 *) param_1)->unk_464 == (s32) unaff_r7[1] >> 1) {
+                uVar9                  = *(u32 *) data_0214da84 * 0x10dcd + 1;
+                *(u32 *) data_0214da84 = uVar9;
+                iVar8                  = func_02027e3c(param_1, 1);
+                if (iVar8 + 2000 < (s32) (u16) (((u32) (u16) uVar9 * 4000) >> 16)) {
                     ((Unk3 *) param_1)->unk_46c = 1;
                 }
             }
             if (((Unk3 *) param_1)->unk_46c != 0) {
                 ((Unk3 *) param_1)->unk_464 = ((Unk3 *) param_1)->unk_464 - 1;
                 if (((Unk3 *) param_1)->unk_464 == 1) {
-                    bVar5 = 0;
+                    bVar5  = 0;
                     bVar12 = 1;
                 }
                 if (((Unk3 *) param_1)->unk_464 <= 0) {
@@ -226,7 +231,7 @@ GJ:
                 }
                 ((Unk3 *) param_1)->unk_464 = ((Unk3 *) param_1)->unk_464 + 1;
                 if (((Unk3 *) param_1)->unk_464 == unaff_r7[1] - 1) {
-                    if (*(s16 *)(u8 *)data_0215a044 == 0 || ((Obj *) iVar7)->unk_20 != -1) {
+                    if (*(s16 *) (u8 *) data_0215a044 == 0 || ((Obj *) iVar7)->unk_20 != -1) {
                         bVar5 = 1;
                     } else {
                         bVar5 = 0;
@@ -243,36 +248,36 @@ GJ:
     if (bVar12) {
         uVar10 = func_ov006_0215e870(param_1, iVar7, 1, 1);
         switch (uVar10) {
-        case 0:
-            break;
-        case 1:
-            if (bVar5) {
-                ((Unk5 *) data_0214da84)->unk_2e = 3;
-                iVar8 = (s32)data_0214da84;
-                ((Unk2 *) iVar8)->unk_2c = ((Unk2 *) iVar8)->unk_2c + 1;
-                if (((Unk2 *) iVar8)->unk_2c >= 5) {
-                    func_020e1f90(3);
+            case 0:
+                break;
+            case 1:
+                if (bVar5) {
+                    ((Unk5 *) data_0214da84)->unk_2e = 3;
+                    iVar8                            = (s32) data_0214da84;
+                    ((Unk2 *) iVar8)->unk_2c         = ((Unk2 *) iVar8)->unk_2c + 1;
+                    if (((Unk2 *) iVar8)->unk_2c >= 5) {
+                        func_020e1f90(3);
+                    } else {
+                        func_020e1f90(2);
+                    }
                 } else {
-                    func_020e1f90(2);
+                    ((Unk5 *) data_0214da84)->unk_2e = 4;
+                    ((Unk5 *) data_0214da84)->unk_2c = 0;
+                    func_020e1f90(1);
                 }
-            } else {
+                break;
+            case 2:
                 ((Unk5 *) data_0214da84)->unk_2e = 4;
                 ((Unk5 *) data_0214da84)->unk_2c = 0;
                 func_020e1f90(1);
-            }
-            break;
-        case 2:
-            ((Unk5 *) data_0214da84)->unk_2e = 4;
-            ((Unk5 *) data_0214da84)->unk_2c = 0;
-            func_020e1f90(1);
-            break;
-        case 3:
-            break;
-        case 4:
-            ((Unk5 *) data_0214da84)->unk_2e = 9;
-            ((Unk5 *) data_0214da84)->unk_2c = 0;
-            func_020e1f90(1);
-            break;
+                break;
+            case 3:
+                break;
+            case 4:
+                ((Unk5 *) data_0214da84)->unk_2e = 9;
+                ((Unk5 *) data_0214da84)->unk_2c = 0;
+                func_020e1f90(1);
+                break;
         }
     }
     if (!bVar2) {

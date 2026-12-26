@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -56,8 +57,6 @@ extern void func_020058f0(void);
 extern void func_02006890(void);
 extern void func_020067c8(void);
 extern void func_02006724(void);
-extern s32 *data_ov025_0215a7f0;
-extern s32 *data_ov025_0215a7f4;
 
 void func_ov025_0215a5d0(void) {
     u16 a10[2];
@@ -81,11 +80,11 @@ void func_ov025_0215a5d0(void) {
     data_ov025_0215a7ec = (s32 *) t;
     func_020c1b80(r4, t, 0x74F8);
     func_02005e08(b14);
-    ((Obj *) b14)->unk_02  = 1;
-    ((Obj *) b14)->unk_06  = 1;
-    ((Obj *) b14)->unk_0a  = 1;
-    ((Obj *) b14)->unk_08  = 0;
-    ((Obj *) b14)->unk_0e  = 8;
+    ((Obj *) b14)->unk_02 = 1;
+    ((Obj *) b14)->unk_06 = 1;
+    ((Obj *) b14)->unk_0a = 1;
+    ((Obj *) b14)->unk_08 = 0;
+    ((Obj *) b14)->unk_0e = 8;
     ((Obj *) b14)->unk_16 = 7;
     ((Obj *) b14)->unk_18 = 0x10;
     ((Obj *) b14)->unk_10 = 0x40;
@@ -101,16 +100,16 @@ void func_ov025_0215a5d0(void) {
     r4 = func_020c90bc(r4, c3c);
     r5 = (s32) func_020ca604();
     {
-        Unk1 *q            = (Unk1 *) ((u8 *) r5 + 0x3C);
-        *(s32 *) (u8 *) q       = 0;
-        q->unk_04 = 0x400;
-        q->unk_08 = 0;
+        Unk1 *q           = (Unk1 *) ((u8 *) r5 + 0x3C);
+        *(s32 *) (u8 *) q = 0;
+        q->unk_04         = 0x400;
+        q->unk_08         = 0;
     }
     {
-        Unk3 *w                       = (Unk3 *) ((u8 *) r5 + 0x30);
+        Unk3 *w               = (Unk3 *) ((u8 *) r5 + 0x30);
         ((Unk2 *) r5)->unk_30 = 0;
-        w->unk_04            = 0x3000;
-        w->unk_08            = 0x7000;
+        w->unk_04             = 0x3000;
+        w->unk_08             = 0x7000;
     }
     func_0206823c((void *) (r5 + 0x3C), (void *) (r5 + 0x30), (void *) (r5 + 0x48));
     func_02006a20((void *) (r5 + 0x48), (void *) (r5 + 0x48));

@@ -47,7 +47,7 @@ void func_020f1e94(Unk2 *arg0) {
                 func_020f0d14((void *) ((s32) arg0 + 0x124), 0);
                 break;
         }
-        arg0->unk_b8 = (s16) -((Unk3 *) data_0215a064)->unk_64;
+        arg0->unk_b8 = (s16) - ((Unk3 *) data_0215a064)->unk_64;
         arg0->unk_bc = ((Unk3 *) data_0215a064)->unk_68 * 100 / 60;
         func_020d5a60((void *) ((s32) arg0 + 0x18), arg0->unk_b8);
         func_020d5a60((void *) ((s32) arg0 + 0x40), arg0->unk_bc);

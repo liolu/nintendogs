@@ -1,5 +1,8 @@
 #include "m2c.h"
+
 #include "globals.h"
+
+extern s16 data_0215a060;
 
 typedef struct {
     u8 unk_00[0x2e];
@@ -16,7 +19,6 @@ typedef struct {
     s16 unk_48b4;
     s16 unk_48b6;
 } Obj;
-extern u8 *data_02159e70;
 void func_02116dec(void *, s32);
 void func_02116d20(void *, s32);
 void func_020e2810(void);
@@ -24,7 +26,7 @@ void func_020cf588(s32, s32);
 void func_02118168(void *, s32);
 void func_020ceb58(s32);
 void func_02118028(Unk1 *arg0) {
-    Obj *base  = (Obj *) (data_02159e70);
+    Obj *base = (Obj *) (data_02159e70);
     s16 state = base->unk_486c;
     s16 r6    = base->unk_48b4;
     s16 r5    = base->unk_48b6;

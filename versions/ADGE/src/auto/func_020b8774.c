@@ -2,6 +2,8 @@
 /* func_020ceb6c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x6c];
     s32 unk_6c;
@@ -10,8 +12,6 @@ typedef struct {
 typedef struct {
     u32 w[10];
 } T10;
-
-extern u32 data_0213eec0;
 
 extern void func_020ba364(u8 *p, s32 m);
 extern void func_020bad7c(u8 *p);
@@ -44,7 +44,7 @@ void func_020b8774(Obj *p, s32 p2) {
             func_020ba42c((u8 *) p + 0x2c, local.w);
             if (p->unk_6c > 0) {
                 p->unk_6c = p->unk_6c - 1;
-                iv                  = func_02067ca0(data_0213eec0 - p->unk_6c, data_0213eec0);
+                iv        = func_02067ca0(data_0213eec0 - p->unk_6c, data_0213eec0);
                 func_020ba16c((u8 *) p + 4, (u8 *) p + 4, local.w, iv, iv, iv);
             } else {
                 *(T10 *) ((u8 *) p + 4) = local;

@@ -32,9 +32,9 @@ void func_0207c080(Unk1 *arg0, Obj *arg1) {
     temp_r4 = arg1->unk_2c << 0xC;
     temp_r7 = arg1->unk_2e << 0xC;
     func_02067b30(temp_r7, temp_r4);
-    arg0->unk_00    = (s32) arg1->unk_22;
+    arg0->unk_00 = (s32) arg1->unk_22;
     arg0->unk_14 = (s32) arg1->unk_22;
-    arg0->unk_04    = (s32) ((s32) (arg1->unk_20 * func_02067bd0()) >> 0xC);
+    arg0->unk_04 = (s32) ((s32) (arg1->unk_20 * func_02067bd0()) >> 0xC);
     func_02067b30(temp_r4, temp_r7);
     arg0->unk_30 = (s32) (arg1->unk_2c * arg1->unk_20 * 0x10);
     arg0->unk_34 = (s32) ((0 - arg1->unk_2e) * (arg1->unk_22 - 0x1000) * 0x10);

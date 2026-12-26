@@ -27,8 +27,7 @@ extern void func_0203e5e8(u8 *p, s32 a);
 extern void func_0202f9a0(u8 *p);
 extern u8 func_02029248(u8 *p);
 
-u8 func_ov003_02195bfc(u8 *param_1)
-{
+u8 func_ov003_02195bfc(u8 *param_1) {
     u8 uVar2;
     Obj *iVar3;
     s32 iVar4;
@@ -45,7 +44,7 @@ u8 func_ov003_02195bfc(u8 *param_1)
             bVar1 = FALSE;
         }
         if (!bVar1) {
-            func_02035fcc(param_1, (s16)(iVar3->unk_88 + 3));
+            func_02035fcc(param_1, (s16) (iVar3->unk_88 + 3));
             iVar3 = (Obj *) func_02034430(param_1, (s32) iVar3, 1);
             if ((s32) iVar3 != 0) {
                 if (param_1[0xb6] & 16) {
@@ -60,7 +59,7 @@ u8 func_ov003_02195bfc(u8 *param_1)
             }
             iVar3 = (Obj *) func_02027eb8(param_1, 4);
             iVar3 = (Obj *) func_02038588(param_1, (s32) iVar3);
-            func_0203e5e8(param_1, (s16)((s32) iVar3 + 954));
+            func_0203e5e8(param_1, (s16) ((s32) iVar3 + 954));
             ((Unk1 *) param_1)->unk_488 = 0;
             goto tail;
         }

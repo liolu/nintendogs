@@ -75,7 +75,7 @@ l48:
     param_1->unk_3f0 = param_1->unk_3f0 - param_1->unk_484;
     param_1->unk_3fc = param_1->unk_3fc - param_1->unk_484;
     param_1->unk_488 = param_1->unk_488 + 1;
-    bVar3                      = func_02106ef0();
+    bVar3            = func_02106ef0();
     if (bVar3 != 0) {
         func_021058ac(param_1->unk_484);
     }

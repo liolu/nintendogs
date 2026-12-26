@@ -2,7 +2,7 @@
 /* func_02101dd0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 *data_02159e74;
+#include "globals.h"
 
 typedef s16 s16;
 

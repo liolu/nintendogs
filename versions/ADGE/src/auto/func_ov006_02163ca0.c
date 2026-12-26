@@ -8,15 +8,14 @@ typedef struct {
 } Obj;
 extern void func_0202674c(u8 *p);
 extern u8 func_02025ba0(u8 *p);
-u8 func_ov006_02163ca0(Obj *param_1)
-{
+u8 func_ov006_02163ca0(Obj *param_1) {
     u8 uVar1;
     u32 v;
     u8 *t;
     param_1->unk_152 = 0x12;
-    t = (u8 *) param_1 + 147;
-    v = 5;
-    *(u8 *) t = (u8) v;
+    t                = (u8 *) param_1 + 147;
+    v                = 5;
+    *(u8 *) t        = (u8) v;
     func_0202674c((u8 *) param_1);
     uVar1 = func_02025ba0((u8 *) param_1);
     return uVar1;

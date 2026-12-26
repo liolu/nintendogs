@@ -26,15 +26,15 @@ void func_0211b418(s32 arg0, s32 arg1) {
             ((Obj *) p)->unk_04 = func_0211b590(&rand, arg1, i);
             switch (i) {
                 case 1:
-                    rand             = rand * 0x10DCD + 1;
+                    rand                = rand * 0x10DCD + 1;
                     ((Obj *) p)->unk_06 = -(s16) ((u16) (((u32) (u16) rand * 0x12D) >> 16) + 0x258);
                     break;
                 case 2:
-                    rand             = rand * 0x10DCD + 1;
+                    rand                = rand * 0x10DCD + 1;
                     ((Obj *) p)->unk_06 = -(s16) ((u16) (((u32) (u16) rand * 0x12C) >> 16) + 0x12C);
                     break;
                 case 3:
-                    rand             = rand * 0x10DCD + 1;
+                    rand                = rand * 0x10DCD + 1;
                     ((Obj *) p)->unk_06 = -(s16) ((u16) (((u32) (u16) rand * 0x12C) >> 16));
                     break;
             }

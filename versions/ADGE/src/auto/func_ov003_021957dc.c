@@ -39,7 +39,7 @@ s32 func_ov003_021957dc(void *arg0) {
     if (t5 >= t * 0x10) {
         return t;
     }
-    x                   = (Obj *) ((u8 *) func_020a5fcc() + 0x88);
+    x         = (Obj *) ((u8 *) func_020a5fcc() + 0x88);
     x->unk_6c = 0;
     return func_0203e5e8(p, 0x413);
 }

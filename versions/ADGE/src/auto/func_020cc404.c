@@ -39,13 +39,13 @@ u32 func_020cc404(Obj *param_1, u32 param_2) {
     }
     if (uVar4 == 0) {
         piVar3->unk_04 = 0;
-        uVar4                 = param_2;
+        uVar4          = param_2;
     }
-    uVar6                     = param_1->unk_40 * 0x10dcd + 1;
+    uVar6           = param_1->unk_40 * 0x10dcd + 1;
     param_1->unk_40 = uVar6;
-    uVar8                     = (u16) ((uVar4 * (u16) uVar6) >> 16);
-    uVar5                     = 0;
-    uVar7                     = 0;
+    uVar8           = (u16) ((uVar4 * (u16) uVar6) >> 16);
+    uVar5           = 0;
+    uVar7           = 0;
     if (uVar7 < param_2) {
         fl = piVar3->unk_04;
         do {
@@ -53,7 +53,7 @@ u32 func_020cc404(Obj *param_1, u32 param_2) {
             if ((fl & bit) == 0) {
                 if (uVar5 == uVar8) {
                     *(u16 *) ((u8 *) piVar3 + 4) = *(u16 *) ((u8 *) piVar3 + 4) | bit;
-                    uVar2                  = uVar7;
+                    uVar2                        = uVar7;
                     break;
                 }
                 uVar5 = (u16) (uVar5 + 1);

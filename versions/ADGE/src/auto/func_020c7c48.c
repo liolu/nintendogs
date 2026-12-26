@@ -75,8 +75,7 @@ void func_020c7c48(Unk2 *param_1) {
             return;
         case 3:
             *(s16 *) (u8 *) param_1 = 4;
-            param_1->unk_94 =
-                func_020caa6c(param_1->unk_70, param_1->unk_80, (int) ((u8 *) param_1 + 0x98));
+            param_1->unk_94         = func_020caa6c(param_1->unk_70, param_1->unk_80, (int) ((u8 *) param_1 + 0x98));
             func_020ca4f4((int) ((u8 *) param_1 + 0x48), param_1->unk_94);
             if (param_1->unk_74 == 0) {
                 return;
@@ -95,7 +94,7 @@ void func_020c7c48(Unk2 *param_1) {
             param_1->unk_88 = 0;
             param_1->unk_8c = 0;
             param_1->unk_90 = 0;
-            param_1->unk_7a  = 0xffff;
+            param_1->unk_7a = 0xffff;
             if (param_1->unk_6c != param_1->unk_70) {
                 func_0207dd68(param_1->unk_70, 0x44464357);
             }

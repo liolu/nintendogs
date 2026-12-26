@@ -1,7 +1,8 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
 /* func_02093a04 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern s32 data_02131508[];
 
 typedef struct {
     u8 unk_00[0xe];
@@ -95,9 +96,9 @@ void func_020ce8e0(s32 p1) {
                         } while (k < 6);
                         ((Unk1 *) ent)->unk_0e = 2;
                         ((Unk1 *) ent)->unk_0f = (u8) iVar7;
-                        pv1                = psVar7[1];
-                        loc[0]             = psVar7[0];
-                        loc[1]             = pv1;
+                        pv1                    = psVar7[1];
+                        loc[0]                 = psVar7[0];
+                        loc[1]                 = pv1;
                         func_020cf19c(loc, 1);
                     }
                     iVar7 = (s16) (iVar7 + 1);

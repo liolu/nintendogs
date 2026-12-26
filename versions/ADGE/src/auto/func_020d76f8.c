@@ -86,7 +86,7 @@ void func_020d76f8(s32 param_1) {
     ((Obj *) data_02159e70)->unk_c0   = (u32) iVar2;
     ((Obj *) data_02159e70)->unk_4858 = 0;
     {
-        Unk2 *p11                = (Unk2 *) (data_02159e70 + 0x11000);
+        Unk2 *p11    = (Unk2 *) (data_02159e70 + 0x11000);
         p11->unk_15c = 1;
         func_020e7f9c(0x18, (u8 *) p11, &data_02159e70, 1);
     }

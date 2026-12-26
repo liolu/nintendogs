@@ -87,7 +87,6 @@ void func_020c39f8(Obj *arg0) {
     arg0->unk_e0 = vec_c.x;
     arg0->unk_e4 = vec_c.y;
     arg0->unk_e8 = vec_c.z;
-    func_020aff08(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108,
-                  func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020c3f04, 0, &func_020c3b7c,
-                  &func_020c3b60, &func_020c3b54);
+    func_020aff08(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108, func_020b1d6c(arg0->unk_a0, arg0->unk_f8),
+                  &func_020c3f04, 0, &func_020c3b7c, &func_020c3b60, &func_020c3b54);
 }

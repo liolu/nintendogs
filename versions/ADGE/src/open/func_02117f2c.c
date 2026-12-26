@@ -48,7 +48,7 @@ void func_02117f2c(Obj *arg0) {
             }
             if (arg0->unk_2a == 1) {
                 if (((Unk2 *) data_02159e64)->unk_a4 != 0) {
-                    arg0->unk_2a     = 0;
+                    arg0->unk_2a                       = 0;
                     ((Unk1 *) data_02159e70)->unk_486c = 0;
                     func_020d8fd0();
                 }

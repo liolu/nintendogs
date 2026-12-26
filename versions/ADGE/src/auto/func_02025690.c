@@ -9,15 +9,13 @@ typedef struct {
     u8 *unk_9e8;
 } Obj;
 
-static inline u32 SwapV(u32 v, u8 *p)
-{
+static inline u32 SwapV(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
     return v;
 }
 
-void func_02025690(u8 *p)
-{
-    s32 v = *(s32 *)(((Obj *) p)->unk_9e8 + 8);
-    ((Obj *) p)->unk_920 = (u32)(((s64)v * 0x1338 + 0x800) >> 12);
-    SwapV(1, (u8 *)(p + 0xaf));
+void func_02025690(u8 *p) {
+    s32 v                = *(s32 *) (((Obj *) p)->unk_9e8 + 8);
+    ((Obj *) p)->unk_920 = (u32) (((s64) v * 0x1338 + 0x800) >> 12);
+    SwapV(1, (u8 *) (p + 0xaf));
 }

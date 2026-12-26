@@ -58,7 +58,7 @@ void func_ov005_0215e288(Obj *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) 
         arg0->unk_11a = 0;
     }
     arg0->unk_11c = arg0->unk_11c + 1;
-    i                       = data_0215a064->f7a;
+    i             = data_0215a064->f7a;
     if (i < 0 || data_021555f8->cnt <= i) {
         e = (Unk1 *) NULL;
     } else {

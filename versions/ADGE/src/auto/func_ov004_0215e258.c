@@ -1,7 +1,10 @@
 /* compiler: 1.2/base */
 /* func_ov004_021601b8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u8 data_ov004_0216ddd4[];
 
 typedef struct {
     u8 unk_00[0x11ba];
@@ -14,7 +17,6 @@ typedef struct {
     s32 v[8];
 } Dirs;
 
-extern Game *data_ov004_0216e3c0;
 extern const Dirs data_ov004_0216dfec;
 extern void *func_0206a1a0(void);
 
@@ -55,7 +57,7 @@ s32 func_ov004_0215e258(void) {
     }
     for (y = -2; y <= 2; y++) {
         for (x = -2; x <= 2; x++) {
-            p  = data_ov004_0216e3c0->pos;
+            p  = ((Game *) data_ov004_0216e3c0)->pos;
             tx = p[0] + x;
             ty = p[1] + y;
             if (tx < 0 || tx > 63 || ty < 0 || ty > 47) {
@@ -67,7 +69,7 @@ s32 func_ov004_0215e258(void) {
             tile = *(u16 *) ((u8 *) func_0206a1a0() + ScrOffset(tx, ty)) & 0x3ff;
             for (i = 2; i < 8; i++) {
                 for (m = 0; m < data_ov004_0216ddd4[i]; m++) {
-                    if (tile == (data_ov004_0216e3c0->table[i][m] & 0x3ff)) {
+                    if (tile == (((Game *) data_ov004_0216e3c0)->table[i][m] & 0x3ff)) {
                         found[i] = 1;
                     }
                 }
@@ -77,14 +79,14 @@ s32 func_ov004_0215e258(void) {
     n = data_ov004_0216ddd4[1];
     for (y = -2; y <= 2; y++) {
         for (x = -2; x <= 2; x++) {
-            p  = data_ov004_0216e3c0->pos;
+            p  = ((Game *) data_ov004_0216e3c0)->pos;
             tx = p[0] + x;
             ty = p[1] + y;
             if (tx >= 0 && tx <= 63 && ty >= 0 && ty <= 47) {
                 hit  = FALSE;
                 tile = *(u16 *) ((u8 *) func_0206a1a0() + ScrOffset(tx, ty)) & 0x3ff;
                 for (m = 0; m < n; m++) {
-                    if (tile == (data_ov004_0216e3c0->table[1][m] & 0x3ff)) {
+                    if (tile == (((Game *) data_ov004_0216e3c0)->table[1][m] & 0x3ff)) {
                         hit = TRUE;
                     }
                 }

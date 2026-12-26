@@ -1,7 +1,9 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020dfa1c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern s16 data_02154a36[];
+extern s32 data_02154a10;
 
 typedef struct {
     u32 type;

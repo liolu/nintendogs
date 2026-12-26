@@ -110,8 +110,8 @@ void func_0203aa00(u8 *p) {
             if ((s8) * ((u8 *) data_0214da84 + ((Obj *) p)->unk_88 + 28) == 0) {
                 func_020ce8e0(1);
             }
-            ((Obj *) p)->unk_d2  = 1;
-            o                    = ((Obj *) p)->unk_9e8;
+            ((Obj *) p)->unk_d2   = 1;
+            o                     = ((Obj *) p)->unk_9e8;
             ((Unk1 *) o)->unk_64c = ((Unk1 *) o)->unk_64c + 1;
             if (((Unk1 *) o)->unk_64c > 59999) {
                 ((Unk1 *) o)->unk_64c = 59999;
@@ -177,7 +177,7 @@ fl:
         s32 ob24 = ((Unk2 *) ob)->unk_24;
         s32 tb   = data_02139bbc[idx];
         if (ob24 > tb + 420) {
-            s                   = (s16) (tb - 1200);
+            s                  = (s16) (tb - 1200);
             *(u8 *) (0xd2 + p) = 1;
             if (s < 0) {
                 s = 0;

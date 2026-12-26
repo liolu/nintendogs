@@ -41,7 +41,7 @@ static inline void SlotAdd(u32 *p) {
     i = 0;
     do {
         if (((Obj *) q)->unk_02 == 0) {
-            *(s16 *) q              = (s16) v;
+            *(s16 *) q          = (s16) v;
             ((Obj *) q)->unk_02 = 5;
             break;
         }

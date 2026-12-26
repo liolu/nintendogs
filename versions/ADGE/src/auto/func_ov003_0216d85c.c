@@ -18,12 +18,11 @@ typedef struct {
 void func_0202674c(u8 *p);
 void func_02025964(u8 *p);
 
-void func_ov003_0216d85c(Obj *param_1)
-{
+void func_ov003_0216d85c(Obj *param_1) {
     param_1->unk_152 = 0x146;
-    param_1->unk_93 = 7;
-    param_1->unk_98 = 5;
-    param_1->unk_ab = 1;
+    param_1->unk_93  = 7;
+    param_1->unk_98  = 5;
+    param_1->unk_ab  = 1;
     func_0202674c((u8 *) param_1);
     func_02025964((u8 *) param_1);
     param_1->unk_b2 = 2;

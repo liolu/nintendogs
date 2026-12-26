@@ -75,8 +75,8 @@ s32 func_0211bb98(u8 *p, s16 param_2, s32 param_3) {
         iVar9  = (s16) (iVar9 - 1);
         psVar8 = psVar8 - 5;
     } while (iVar9 >= 1);
-    ((Obj *) pc)->unk_04  = iVar7;
-    ((Obj *) pc)->unk_06  = 0;
+    ((Obj *) pc)->unk_04 = iVar7;
+    ((Obj *) pc)->unk_06 = 0;
     ((Obj *) pc)->unk_0a = vp2;
     ((Obj *) pc)->unk_0e = iVar1;
     ((Obj *) pc)->unk_0c = p3;

@@ -8,6 +8,5 @@ typedef struct {
 } Obj;
 
 s32 func_02085d3c(Obj *arg0, s32 arg1) {
-    return (M2C_FIELD(((arg1 * 6) + ((s32) arg0 + arg0->unk_08)), u16 *, 2) * 0xC) +
-           ((s32) arg0 + arg0->unk_0c);
+    return (M2C_FIELD(((arg1 * 6) + ((s32) arg0 + arg0->unk_08)), u16 *, 2) * 0xC) + ((s32) arg0 + arg0->unk_0c);
 }

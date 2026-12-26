@@ -20,7 +20,7 @@ void func_020447ac(s32 *arg0) {
     };
 
     if (((Obj *) data_0214da84)->unk_64 == 0) {
-        ((Obj *) data_0214da84)->unk_64    = (s32) data_0214da80[0];
+        ((Obj *) data_0214da84)->unk_64          = (s32) data_0214da80[0];
         *(struct Unk12 *) (data_0214da84 + 0x68) = *(struct Unk12 *) (((Unk1 *) data_0215a064)->unk_1c + 0x48);
         func_01ff8980((s32) (data_0214da84 + 0x68));
     }

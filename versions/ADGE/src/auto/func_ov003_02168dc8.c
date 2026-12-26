@@ -7,8 +7,7 @@ typedef struct {
     u16 unk_152;
 } Obj;
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
@@ -19,10 +18,9 @@ extern u8 func_02025594(s32 a);
 extern void func_02023644(s32 a, s32 b, s32 c);
 extern void func_0202d804(s32 a, s32 b);
 
-void func_ov003_02168dc8(s32 param_1)
-{
+void func_ov003_02168dc8(s32 param_1) {
     ((Obj *) param_1)->unk_152 = 0x37;
-    SwapByte(4, (u8 *)((u8 *)param_1 + 151));
+    SwapByte(4, (u8 *) ((u8 *) param_1 + 151));
     func_020264e4(param_1);
     func_02025594(param_1);
     func_02023644(param_1, 0x18, 2);

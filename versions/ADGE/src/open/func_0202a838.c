@@ -1,11 +1,11 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xea];
     u16 unk_ea;
 } Obj;
-extern s32 data_02150e58[];
-extern s32 *data_0214da84;
 s32 func_020681f8(s32, s32 *);
 s32 func_0202a838(s32 arg0) {
     s32 buf[3];
@@ -14,9 +14,9 @@ s32 func_0202a838(s32 arg0) {
     s32 *seed;
     u16 r;
 
-    buf[0] = data_02150e58[0x13];
-    buf[1] = data_02150e58[0x16];
-    buf[2] = data_02150e58[0x19];
+    buf[0] = ((s32 *) data_02150e58)[0x13];
+    buf[1] = ((s32 *) data_02150e58)[0x16];
+    buf[2] = ((s32 *) data_02150e58)[0x19];
     v      = func_020681f8(arg0 + 0x2A0, buf) > 0 ? func_020681f8(arg0 + 0x2A0, buf) : -func_020681f8(arg0 + 0x2A0, buf);
     if (v > 0x8000) {
         seed  = data_0214da84;

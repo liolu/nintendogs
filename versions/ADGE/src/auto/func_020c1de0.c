@@ -17,10 +17,10 @@ typedef struct {
 
 void func_020c1de0(Obj *arg0) {
     arg0->unk_28 = 1;
-    arg0->unk_00    = 0;
-    arg0->unk_04    = 0x5000;
-    arg0->unk_08    = 0xA000;
-    arg0->unk_0c  = 0;
+    arg0->unk_00 = 0;
+    arg0->unk_04 = 0x5000;
+    arg0->unk_08 = 0xA000;
+    arg0->unk_0c = 0;
     arg0->unk_10 = 0x5000;
     arg0->unk_14 = 0;
     arg0->unk_18 = 0;

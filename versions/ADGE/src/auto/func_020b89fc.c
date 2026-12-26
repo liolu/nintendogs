@@ -200,11 +200,11 @@ void func_020b89fc(s32 *param_1, s32 param_2) {
     }
     func_020a7af4();
     if (param_1[13] != param_1[12]) {
-        param_1[14]                      = param_1[13];
-        param_1[13]                      = param_1[12];
-        *(s16 *) (param_1 + 16)          = ((Unk2 *) param_1)->unk_3e;
+        param_1[14]                = param_1[13];
+        param_1[13]                = param_1[12];
+        *(s16 *) (param_1 + 16)    = ((Unk2 *) param_1)->unk_3e;
         ((Unk2 *) param_1)->unk_3e = ((Unk2 *) param_1)->unk_3c;
-        param_1[18]                      = param_1[17];
+        param_1[18]                = param_1[17];
         switch (param_1[13]) {
             case 0:
             case 1:
@@ -246,9 +246,9 @@ void func_020b89fc(s32 *param_1, s32 param_2) {
         }
     }
     if (param_1[13] == 4 && ((Unk2 *) param_1)->unk_3c != ((Unk2 *) param_1)->unk_3e) {
-        *(s16 *) (param_1 + 16)          = ((Unk2 *) param_1)->unk_3e;
+        *(s16 *) (param_1 + 16)    = ((Unk2 *) param_1)->unk_3e;
         ((Unk2 *) param_1)->unk_3e = ((Unk2 *) param_1)->unk_3c;
-        param_1[18]                      = param_1[17];
+        param_1[18]                = param_1[17];
     }
     st148 = *(W10 *) param_1;
     switch (param_1[13]) {

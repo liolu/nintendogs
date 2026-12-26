@@ -18,12 +18,11 @@ extern void func_02025594(int p);
 extern void func_02023644(int p, int a, int b);
 extern void func_0202d804(int p, int a);
 
-void func_ov003_0216aa88(Obj *param_1)
-{
+void func_ov003_0216aa88(Obj *param_1) {
     s16 x;
     u32 v;
     param_1->unk_152 = 0x18b;
-    x = param_1->unk_ee;
+    x                = param_1->unk_ee;
     if (x == 0x1ce) {
         goto zero;
     }

@@ -44,14 +44,14 @@ s32 func_0208cc84(void) {
         goto ifpart;
     }
     {
-        u8 *S               = data_02154350;
-        iVar7               = 0;
+        u8 *S                = data_02154350;
+        iVar7                = 0;
         ((Unk2 *) S)->unk_0e = 0;
         if (*(s32 *) S == 0) {
             goto done;
         }
         if (((Unk2 *) S)->unk_1c != 0) {
-            iVar7               = ((Unk2 *) S)->unk_1a - ((Unk2 *) S)->unk_18;
+            iVar7                = ((Unk2 *) S)->unk_1a - ((Unk2 *) S)->unk_18;
             ((Unk2 *) S)->unk_18 = 0;
             ((Unk2 *) S)->unk_1c = 0;
         }
@@ -67,14 +67,14 @@ ifpart:
             bVar4 = FALSE;
         }
         if (bVar4) {
-            u8 *S               = data_02154350;
-            iVar8               = 0;
+            u8 *S                = data_02154350;
+            iVar8                = 0;
             ((Unk2 *) S)->unk_0e = 40;
             if (*(s32 *) S == 0) {
                 goto done;
             }
             if (((Unk2 *) S)->unk_1c != 0) {
-                iVar8               = ((Unk2 *) S)->unk_1a - ((Unk2 *) S)->unk_18;
+                iVar8                = ((Unk2 *) S)->unk_1a - ((Unk2 *) S)->unk_18;
                 ((Unk2 *) S)->unk_18 = 0;
                 ((Unk2 *) S)->unk_1c = 0;
             }

@@ -40,7 +40,7 @@ void func_02007a74(Obj *arg0) {
             v = 0;
         }
         arg0->unk_20 = v;
-        v                            = arg0->unk_1e + (q >> 12);
+        v            = arg0->unk_1e + (q >> 12);
         if (v >= 0xC0) {
             v = 0xBF;
         }
@@ -67,10 +67,10 @@ void func_02007a74(Obj *arg0) {
         }
         return;
     }
-    arg0->unk_04    = 2;
-    arg0->unk_10 = 0;
-    arg0->unk_14 = 0;
-    *(volatile u32 *) 0x4001000  = *(volatile u32 *) 0x4001000 & ~0xE000;
-    *(volatile u16 *) 0x4001050  = 0;
-    *(volatile u32 *) 0x4001000  = *(volatile u32 *) 0x4001000 & ~0x800;
+    arg0->unk_04                = 2;
+    arg0->unk_10                = 0;
+    arg0->unk_14                = 0;
+    *(volatile u32 *) 0x4001000 = *(volatile u32 *) 0x4001000 & ~0xE000;
+    *(volatile u16 *) 0x4001050 = 0;
+    *(volatile u32 *) 0x4001000 = *(volatile u32 *) 0x4001000 & ~0x800;
 }

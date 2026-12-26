@@ -33,14 +33,13 @@ s32 func_020f0bfc(Obj *arg0, s16 arg1, s16 arg2) {
         arg0->unk_20 = (s16) arg0->unk_18;
         arg0->unk_22 = arg1;
         arg0->unk_24 = arg2;
-        temp_r1                      = arg0->unk_04;
+        temp_r1      = arg0->unk_04;
         if (temp_r1 != 0xFFFF) {
             if (arg0->unk_08 != 0) {
                 func_020ebb0c(arg0->unk_00, temp_r1, arg0->unk_0e);
             }
             if (arg0->unk_10 != 0) {
-                func_020ebbdc(arg0->unk_00, arg0->unk_04, arg0->unk_14,
-                              arg0->unk_16);
+                func_020ebbdc(arg0->unk_00, arg0->unk_04, arg0->unk_14, arg0->unk_16);
             }
         }
         temp_r1_2 = M2C_FIELD(arg0, M2C_UNK(**)(void *), 0x28);

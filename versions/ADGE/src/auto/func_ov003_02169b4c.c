@@ -12,15 +12,18 @@ extern void func_02025594(u8 *p);
 extern void func_0202d804(u8 *p, s32 n);
 extern u16 func_02020884(u8 *p);
 
-typedef struct { u8 pad[0x152]; u16 s0; u16 s1; } Obj;
+typedef struct {
+    u8 pad[0x152];
+    u16 s0;
+    u16 s1;
+} Obj;
 
-void func_ov003_02169b4c(Unk1 *p)
-{
-    Obj *o = (Obj *)(u8 *) p;
+void func_ov003_02169b4c(Unk1 *p) {
+    Obj *o = (Obj *) (u8 *) p;
     u16 r;
-    o->s0 = 79;
-    r = func_02020884((u8 *) p);
-    o->s1 = r;
+    o->s0     = 79;
+    r         = func_02020884((u8 *) p);
+    o->s1     = r;
     p->unk_97 = 4;
     func_020264e4((u8 *) p);
     func_02025594((u8 *) p);

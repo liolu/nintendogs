@@ -59,8 +59,7 @@ void func_ov003_02195d1c(Unk3 *arg0) {
         if (var_r0 == 0) {
             if ((var_r5->unk_96 == 0) && ((func_020abb3c(var_r5) == 0) || (func_02027f68(arg0, 3) <= 0x12C))) {
                 func_0202f9a0(arg0);
-            } else if ((var_r5->unk_96 == 1) &&
-                       ((func_020abb3c(var_r5) == 0) || (func_02027f68(arg0, 4) <= 0x96))) {
+            } else if ((var_r5->unk_96 == 1) && ((func_020abb3c(var_r5) == 0) || (func_02027f68(arg0, 4) <= 0x96))) {
                 func_0202f9a0(arg0);
             } else {
                 func_02035fcc(arg0, (s16) (var_r5->unk_88 + 3));

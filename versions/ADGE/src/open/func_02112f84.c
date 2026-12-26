@@ -23,12 +23,12 @@ void *func_02112f84(s32 arg0, s32 arg1) {
     volatile u16 z1;
     volatile u16 z2;
 
-    p                   = (Obj *) func_020038a8(arg0, 0x1ac);
-    p->unk_00    = arg1;
-    p->unk_04    = 0;
-    p->unk_06    = 0;
-    p->unk_08    = 0;
-    p->unk_0c  = 0;
+    p         = (Obj *) func_020038a8(arg0, 0x1ac);
+    p->unk_00 = arg1;
+    p->unk_04 = 0;
+    p->unk_06 = 0;
+    p->unk_08 = 0;
+    p->unk_0c = 0;
     p->unk_10 = 0;
     p->unk_14 = 0;
     p->unk_18 = 0;
@@ -37,7 +37,7 @@ void *func_02112f84(s32 arg0, s32 arg1) {
     p->unk_24 = 0;
     p->unk_28 = 0;
     p->unk_2c = func_020034f0(arg0, 0x40000);
-    z1                  = 0;
+    z1        = 0;
     func_0206cbc4(z1, (u8 *) p + 0x30, 0x13C);
     z2 = 0;
     func_0206cbc4(z2, (u8 *) p + 0x16C, 0x40);

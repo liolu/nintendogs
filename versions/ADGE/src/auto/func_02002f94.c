@@ -13,12 +13,12 @@ typedef struct {
 } Obj;
 
 void func_02002f94(Obj *arg0, s32 arg1, s32 arg2) {
-    arg0->unk_00    = 0;
-    arg0->unk_08    = arg1;
-    arg0->unk_0c  = 0;
+    arg0->unk_00 = 0;
+    arg0->unk_08 = arg1;
+    arg0->unk_0c = 0;
     arg0->unk_10 = 0;
     arg0->unk_14 = 0;
     arg0->unk_18 = 0;
-    arg0->unk_04    = -1;
-    arg0->unk_04    = arg2;
+    arg0->unk_04 = -1;
+    arg0->unk_04 = arg2;
 }

@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -31,7 +32,6 @@ M2C_UNK func_020ec2f4(M2C_UNK, s32);                /* extern */
 M2C_UNK func_020ec328(M2C_UNK, s32);                /* extern */
 M2C_UNK func_020f0f3c(void *);                      /* extern */
 M2C_UNK func_020f1160(void *, M2C_UNK, M2C_UNK *, M2C_UNK, s32, s32, s32); /* extern */
-extern void *data_02159e70;
 
 void func_020f148c(Obj *arg0) {
     s32 temp_r4;
@@ -40,17 +40,17 @@ void func_020f148c(Obj *arg0) {
     s32 temp_r7;
     s32 temp_r8;
 
-    arg0->unk_04     = 0;
-    arg0->unk_00     = 0;
+    arg0->unk_04  = 0;
+    arg0->unk_00  = 0;
     arg0->unk_30  = 0x63;
     arg0->unk_38  = 0;
     arg0->unk_3c  = 0;
     arg0->unk_150 = 0;
-    temp_r6                       = func_020e7ec4(0, &data_02146cd0);
-    temp_r4                       = func_020e7ec4(0, &data_02146ce0);
-    temp_r8                       = func_020e7ec4(0, &data_02146cf0);
-    temp_r7                       = func_020e7ec4(0, &data_02146d00);
-    temp_r6_2                     = func_020e7ec4(0, &data_02146d18);
+    temp_r6       = func_020e7ec4(0, &data_02146cd0);
+    temp_r4       = func_020e7ec4(0, &data_02146ce0);
+    temp_r8       = func_020e7ec4(0, &data_02146cf0);
+    temp_r7       = func_020e7ec4(0, &data_02146d00);
+    temp_r6_2     = func_020e7ec4(0, &data_02146d18);
     func_020ec2f4(0, temp_r6);
     func_020ec328(0, temp_r4);
     func_020ec2c0(0, temp_r8);

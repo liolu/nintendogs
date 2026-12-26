@@ -9,14 +9,13 @@ typedef struct {
 
 extern u8 *data_02159e28;
 
-void func_020c9220(u32 param_1, u8 param_2, u8 param_3)
-{
+void func_020c9220(u32 param_1, u8 param_2, u8 param_3) {
     u8 **pg;
     Obj *G;
     u8 *q;
-    pg = &data_02159e28;
-    G = (Obj *) (*pg);
-    q = G->unk_08 + param_1 * 4;
+    pg   = &data_02159e28;
+    G    = (Obj *) (*pg);
+    q    = G->unk_08 + param_1 * 4;
     q[0] = param_2;
     q[1] = 0;
     q[2] = param_3;

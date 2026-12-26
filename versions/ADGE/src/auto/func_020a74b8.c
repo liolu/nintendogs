@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020bd8b0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -43,8 +44,6 @@ typedef struct {
     u8 unk_170[0x1c];
     u8 *unk_18c;
 } Obj;
-
-extern u8 *data_0215a064;
 
 typedef struct {
     u32 w[3];
@@ -102,13 +101,13 @@ void func_020a74b8(u8 *p) {
         goto L_8c;
     }
     ((Unk1 *) q)->unk_20 = ((Unk1 *) q)->unk_20 | 1;
-    q                   = ((Obj *) p)->unk_18c;
-    *(q + 1)            = ((Unk1 *) q)->unk_01 | 1;
+    q                    = ((Obj *) p)->unk_18c;
+    *(q + 1)             = ((Unk1 *) q)->unk_01 | 1;
     goto L_c4;
 L_8c:
     ((Unk1 *) q)->unk_20 = ((Unk1 *) q)->unk_20 & ~1;
-    q                   = ((Obj *) p)->unk_18c;
-    *(1 + q)            = ((Unk1 *) q)->unk_01 & ~1;
+    q                    = ((Obj *) p)->unk_18c;
+    *(1 + q)             = ((Unk1 *) q)->unk_01 & ~1;
     {
         s32 v = ((Obj *) p)->unk_ac;
         VEC_Set((VecFx32 *) (((Obj *) p)->unk_18c + 0x24), v, v, v);
@@ -198,8 +197,8 @@ L_1c8:
     if (q == 0) {
         goto L_244;
     }
-    *(T3 *) (0x30 + q)  = *(T3 *) (p + 0xbc);
-    q                   = ((Obj *) p)->unk_18c;
+    *(T3 *) (0x30 + q)   = *(T3 *) (p + 0xbc);
+    q                    = ((Obj *) p)->unk_18c;
     ((Unk1 *) q)->unk_34 = 0;
 L_244:
     fn = *(void (**)(u8 *))(p + 0x204);

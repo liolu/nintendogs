@@ -27,10 +27,10 @@ void func_020770dc(Obj *arg0) {
 
     if ((arg0->unk_08 & 0x200) == 0) {
         arg0->unk_ac = arg0->unk_00[1];
-        cmd                         = arg0->unk_ac;
+        cmd          = arg0->unk_ac;
         arg0->unk_08 |= 4;
         arg0->unk_b8 = (void *) ((s8 *) (u8 *) arg0 + 0x184);
-        mode                           = arg0->unk_14 != 0 ? arg0->unk_8e : 0;
+        mode         = arg0->unk_14 != 0 ? arg0->unk_8e : 0;
 
         if (mode == 1) {
             arg0->unk_08 &= ~0x40;
@@ -42,10 +42,8 @@ void func_020770dc(Obj *arg0) {
         }
         if (handled == 0) {
             vt = (Unk1 *) (arg0->unk_04);
-            if (vt->unk_18 != 0 &&
-                (M2C_FIELD((s8 *) (u8 *) vt + ((cmd >> 5) * 4), u32 *, 0x4C) & (1 << (cmd & 0x1F))) != 0 &&
-                ((s32(*)(void *, void *, s32)) vt->unk_1c)(arg0->unk_b8,
-                                                                             vt->unk_18, cmd) != 0) {
+            if (vt->unk_18 != 0 && (M2C_FIELD((s8 *) (u8 *) vt + ((cmd >> 5) * 4), u32 *, 0x4C) & (1 << (cmd & 0x1F))) != 0 &&
+                ((s32(*)(void *, void *, s32)) vt->unk_1c)(arg0->unk_b8, vt->unk_18, cmd) != 0) {
                 /* command consumed by the handler */
             } else {
                 M2C_FIELD(arg0->unk_b8, s32 *, 0) = arg0->unk_00[2] & 1;

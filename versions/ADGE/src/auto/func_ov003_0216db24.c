@@ -13,22 +13,25 @@ typedef struct {
     u32 unk_24c;
 } Unk1;
 
-
 extern s32 func_02028114(u8 *p);
 extern void func_02025538(u8 *p);
 
-typedef struct { u8 pad[0x152]; u16 s0; u8 pad2[2]; u16 s1; } Obj;
+typedef struct {
+    u8 pad[0x152];
+    u16 s0;
+    u8 pad2[2];
+    u16 s1;
+} Obj;
 
-void func_ov003_0216db24(Unk1 *p)
-{
+void func_ov003_0216db24(Unk1 *p) {
     s32 x;
-    ((Obj *)(u8 *) p)->s0 = 368;
-    ((Obj *)(u8 *) p)->s1 = 4;
-    p->unk_97 = 4;
-    p->unk_98 = 1;
-    x = func_02028114((u8 *) p);
-    p->unk_240 = ((s32)(((s64) x * (-1024) + 0x800) >> 12));
-    p->unk_244 = 0x111;
-    p->unk_24c = 0x99c;
+    ((Obj *) (u8 *) p)->s0 = 368;
+    ((Obj *) (u8 *) p)->s1 = 4;
+    p->unk_97              = 4;
+    p->unk_98              = 1;
+    x                      = func_02028114((u8 *) p);
+    p->unk_240             = ((s32) (((s64) x * (-1024) + 0x800) >> 12));
+    p->unk_244             = 0x111;
+    p->unk_24c             = 0x99c;
     func_02025538((u8 *) p);
 }

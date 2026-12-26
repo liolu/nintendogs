@@ -15,28 +15,26 @@ typedef struct {
 u32 func_020038a8(u32 *a, u32 b);
 void func_01ffdf78(void);
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_020ca574(u32 *param_1)
-{
+void func_020ca574(u32 *param_1) {
     u8 *base;
     u32 z;
 
-    base = (u8 *)func_020038a8(param_1, 28);
-    SwapByte(255, (u8 *)base);
+    base = (u8 *) func_020038a8(param_1, 28);
+    SwapByte(255, (u8 *) base);
     z = 0;
-    SwapByte(z, (u8 *)(base + 1));
-    SwapByte(z, (u8 *)(base + 2));
-    SwapByte(z, (u8 *)(base + 3));
+    SwapByte(z, (u8 *) (base + 1));
+    SwapByte(z, (u8 *) (base + 2));
+    SwapByte(z, (u8 *) (base + 3));
     ((Obj *) base)->unk_04 = z;
-    ((Obj *) base)->unk_08 = (u32)base;
-    ((Obj *) base)->unk_0c = (u32)base;
+    ((Obj *) base)->unk_08 = (u32) base;
+    ((Obj *) base)->unk_0c = (u32) base;
     ((Obj *) base)->unk_10 = z;
     ((Obj *) base)->unk_14 = z;
-    ((Obj *) base)->unk_18 = (u32)func_01ffdf78;
+    ((Obj *) base)->unk_18 = (u32) func_01ffdf78;
 }

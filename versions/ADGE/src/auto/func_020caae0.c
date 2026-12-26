@@ -31,22 +31,21 @@ extern void func_020ca530(u8 *p, u32 n);
 extern void func_02066f88(u32 *p);
 extern void func_01ffe160(void);
 extern void func_01ffdfe4(void);
-void func_020caae0(Obj *param_1)
-{
+void func_020caae0(Obj *param_1) {
     func_020ca530((u8 *) param_1, 5);
-    param_1->unk_14 = (u32)func_01ffe160;
-    param_1->unk_18 = (u32)func_01ffdfe4;
+    param_1->unk_14 = (u32) func_01ffe160;
+    param_1->unk_18 = (u32) func_01ffdfe4;
     param_1->unk_1c = 0;
     param_1->unk_20 = 0;
     {
         u8 *q;
-        u32 zero = 0;
-        q = (__typeof__(q))((u32) (u8 *) param_1 + (34));
+        u32 zero  = 0;
+        q         = (__typeof__(q)) ((u32) (u8 *) param_1 + (34));
         *(u8 *) q = (u8) zero;
     }
     {
-        u8 *q = (u8 *) param_1 + 0x23;
-        u32 v = 31;
+        u8 *q     = (u8 *) param_1 + 0x23;
+        u32 v     = 31;
         *(u8 *) q = (u8) v;
     }
     param_1->unk_24 = 0x1000;
@@ -55,7 +54,7 @@ void func_020caae0(Obj *param_1)
     param_1->unk_30 = 0;
     param_1->unk_34 = 0;
     param_1->unk_38 = 0;
-    func_02066f88((u32 *)((u8 *) param_1 + 0x3c));
+    func_02066f88((u32 *) ((u8 *) param_1 + 0x3c));
     param_1->unk_6c = 0;
     param_1->unk_6e = 0;
     param_1->unk_70 = 0;

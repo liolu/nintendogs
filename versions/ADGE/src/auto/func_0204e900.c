@@ -2,6 +2,8 @@
 /* func_0204ec20 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x88];
     s8 unk_88;
@@ -18,7 +20,6 @@ typedef struct {
     s16 unk_ea;
 } Obj;
 
-extern u32 *data_0214da84;
 extern s32 func_02027700(u8 *p, u8 *q);
 extern s32 func_02036258(u8 *p);
 extern u32 func_0204469c(void);
@@ -30,8 +31,7 @@ extern void func_02035fd8(u8 *p);
 extern u8 func_020276f8(u8 *p);
 
 /* State machine on the s16 word at p2+0xea; one case per target block, in address order. */
-u32 func_0204e900(u8 *param_1, Obj *param_2)
-{
+u32 func_0204e900(u8 *param_1, Obj *param_2) {
     s32 st;
     s32 r4;
     s32 idx;
@@ -39,40 +39,70 @@ u32 func_0204e900(u8 *param_1, Obj *param_2)
     u32 b;
 
     st = param_2->unk_ea;
-    if (st == 0x2fe) goto A_one;
-    if (st == 0x2ff) goto B_block;
-    if (st != 0x300) goto DEF;
+    if (st == 0x2fe) {
+        goto A_one;
+    }
+    if (st == 0x2ff) {
+        goto B_block;
+    }
+    if (st != 0x300) {
+        goto DEF;
+    }
     goto C_block;
 
 A_one:
     r4 = func_02027700(param_1, (u8 *) param_2);
-    if (r4 == -1) goto A_zero;
-    if (r4 == 0) goto A_zero;
-    if (r4 != 1) goto DEF;
-    nv = *data_0214da84 * 0x10dcd + 1;
+    if (r4 == -1) {
+        goto A_zero;
+    }
+    if (r4 == 0) {
+        goto A_zero;
+    }
+    if (r4 != 1) {
+        goto DEF;
+    }
+    nv             = *data_0214da84 * 0x10dcd + 1;
     *data_0214da84 = nv;
-    idx = (u16)(((u32)(u16)nv * 3) >> 16);
-    if (idx == 0) goto A1_0;
-    if (idx == 1) goto A1_1;
-    if (idx != 2) goto DEF;
+    idx            = (u16) (((u32) (u16) nv * 3) >> 16);
+    if (idx == 0) {
+        goto A1_0;
+    }
+    if (idx == 1) {
+        goto A1_1;
+    }
+    if (idx != 2) {
+        goto DEF;
+    }
     goto A1_2;
 
 A1_0:
     r4 = func_02036258(param_1);
-    if ((func_0204469c() & 2) == 0) return func_0202fa5c(param_1);
-    if (r4 == 0) return 0;
+    if ((func_0204469c() & 2) == 0) {
+        return func_0202fa5c(param_1);
+    }
+    if (r4 == 0) {
+        return 0;
+    }
     func_0203e5e8(param_1, 0x282);
     return 1;
 
 A1_1:
     r4 = func_02036258(param_1);
-    if ((func_0204469c() & 32) == 0) return func_0202fa5c(param_1);
-    if (r4 == 0) return 0;
-    nv = *data_0214da84 * 0x10dcd + 1;
+    if ((func_0204469c() & 32) == 0) {
+        return func_0202fa5c(param_1);
+    }
+    if (r4 == 0) {
+        return 0;
+    }
+    nv             = *data_0214da84 * 0x10dcd + 1;
     *data_0214da84 = nv;
-    b = (u16)((nv << 16) >> 31);
-    if (b == 0) goto A1_1a;
-    if (b != 1) goto A1_1r0;
+    b              = (u16) ((nv << 16) >> 31);
+    if (b == 0) {
+        goto A1_1a;
+    }
+    if (b != 1) {
+        goto A1_1r0;
+    }
     goto A1_1b;
 A1_1a:
     func_0203e5e8(param_1, 0x2cd);
@@ -84,44 +114,73 @@ A1_1r0:
     return 0;
 
 A1_2:
-    if ((func_0204469c() & 256) == 0) return func_0202fa5c(param_1);
-    if ((u8)(s8)(((Unk1 *) param_1)->unk_8b - 4) <= 1) goto R0_X_block;
-    if ((u8)(s8)(param_2->unk_8b - 4) > 1) goto X_block;
+    if ((func_0204469c() & 256) == 0) {
+        return func_0202fa5c(param_1);
+    }
+    if ((u8) (s8) (((Unk1 *) param_1)->unk_8b - 4) <= 1) {
+        goto R0_X_block;
+    }
+    if ((u8) (s8) (param_2->unk_8b - 4) > 1) {
+        goto X_block;
+    }
 R0_X_block:
     return 0;
 
-X_block:
-    { s32 tv = param_2->unk_88; func_02035fcc(param_1, (s16)tv); }
+X_block: {
+    s32 tv = param_2->unk_88;
+    func_02035fcc(param_1, (s16) tv);
+}
     func_0203e5e8(param_1, 0x26f);
-    { s32 tw = ((Unk1 *) param_1)->unk_88; func_02035fcc((u8 *) param_2, (s16)tw); }
+    {
+        s32 tw = ((Unk1 *) param_1)->unk_88;
+        func_02035fcc((u8 *) param_2, (s16) tw);
+    }
     func_0202706c((u8 *) param_2, 24);
     return 1;
 
 A_zero:
-    nv = *data_0214da84 * 0x10dcd + 1;
+    nv             = *data_0214da84 * 0x10dcd + 1;
     *data_0214da84 = nv;
-    idx = (u16)(((u32)(u16)nv * 3) >> 16);
-    if (idx == 0) goto A0_0;
-    if (idx == 1) goto A0_1;
-    if (idx != 2) goto DEF;
+    idx            = (u16) (((u32) (u16) nv * 3) >> 16);
+    if (idx == 0) {
+        goto A0_0;
+    }
+    if (idx == 1) {
+        goto A0_1;
+    }
+    if (idx != 2) {
+        goto DEF;
+    }
     goto A0_2;
 
 A0_0:
     r4 = func_02036258(param_1);
-    if ((func_0204469c() & 2) == 0) return func_0202fa5c(param_1);
-    if (r4 == 0) return 0;
+    if ((func_0204469c() & 2) == 0) {
+        return func_0202fa5c(param_1);
+    }
+    if (r4 == 0) {
+        return 0;
+    }
     func_0203e5e8(param_1, 0x282);
     return 1;
 
 A0_1:
     r4 = func_02036258(param_1);
-    if ((func_0204469c() & 32) == 0) return func_0202fa5c(param_1);
-    if (r4 == 0) return 0;
-    nv = *data_0214da84 * 0x10dcd + 1;
+    if ((func_0204469c() & 32) == 0) {
+        return func_0202fa5c(param_1);
+    }
+    if (r4 == 0) {
+        return 0;
+    }
+    nv             = *data_0214da84 * 0x10dcd + 1;
     *data_0214da84 = nv;
-    b = (u16)((nv << 16) >> 31);
-    if (b == 0) goto A0_1a;
-    if (b != 1) goto A0_1r0;
+    b              = (u16) ((nv << 16) >> 31);
+    if (b == 0) {
+        goto A0_1a;
+    }
+    if (b != 1) {
+        goto A0_1r0;
+    }
     goto A0_1b;
 A0_1a:
     func_0203e5e8(param_1, 0x2cd);
@@ -133,47 +192,78 @@ A0_1r0:
     return 0;
 
 A0_2:
-    if ((func_0204469c() & 256) == 0) return func_0202fa5c(param_1);
-    if ((u8)(s8)(((Unk1 *) param_1)->unk_8b - 4) <= 1) goto R0_X2_block;
-    if ((u8)(s8)(param_2->unk_8b - 4) > 1) goto X2_block;
+    if ((func_0204469c() & 256) == 0) {
+        return func_0202fa5c(param_1);
+    }
+    if ((u8) (s8) (((Unk1 *) param_1)->unk_8b - 4) <= 1) {
+        goto R0_X2_block;
+    }
+    if ((u8) (s8) (param_2->unk_8b - 4) > 1) {
+        goto X2_block;
+    }
 R0_X2_block:
     return 0;
 
-X2_block:
-    { s32 tv = param_2->unk_88; func_02035fcc(param_1, (s16)tv); }
+X2_block: {
+    s32 tv = param_2->unk_88;
+    func_02035fcc(param_1, (s16) tv);
+}
     func_0203e5e8(param_1, 0x26f);
-    { s32 tw = ((Unk1 *) param_1)->unk_88; func_02035fcc((u8 *) param_2, (s16)tw); }
+    {
+        s32 tw = ((Unk1 *) param_1)->unk_88;
+        func_02035fcc((u8 *) param_2, (s16) tw);
+    }
     func_0202706c((u8 *) param_2, 24);
     return 1;
 
 B_block:
     func_02035fd8(param_1);
-    if ((u8 *) param_2 == 0) return 0;
+    if ((u8 *) param_2 == 0) {
+        return 0;
+    }
     param_1[138] = func_020276f8((u8 *) param_2);
     func_0203e5e8(param_1, 0x302);
     return 1;
 
 C_block:
     r4 = func_02027700(param_1, (u8 *) param_2);
-    if (r4 == -1) goto C_neg;
-    if (r4 == 0) goto C_zero;
-    if (r4 != 1) goto DEF;
-    nv = *data_0214da84 * 0x10dcd + 1;
+    if (r4 == -1) {
+        goto C_neg;
+    }
+    if (r4 == 0) {
+        goto C_zero;
+    }
+    if (r4 != 1) {
+        goto DEF;
+    }
+    nv             = *data_0214da84 * 0x10dcd + 1;
     *data_0214da84 = nv;
-    b = (u16)((nv << 16) >> 31);
-    if (b == 0) goto C1_0;
-    if (b != 1) goto DEF;
+    b              = (u16) ((nv << 16) >> 31);
+    if (b == 0) {
+        goto C1_0;
+    }
+    if (b != 1) {
+        goto DEF;
+    }
     goto C1_1;
 
 C1_0:
     r4 = func_02036258(param_1);
-    if ((func_0204469c() & 32) == 0) return func_0202fa5c(param_1);
-    if (r4 == 0) return 0;
-    nv = *data_0214da84 * 0x10dcd + 1;
+    if ((func_0204469c() & 32) == 0) {
+        return func_0202fa5c(param_1);
+    }
+    if (r4 == 0) {
+        return 0;
+    }
+    nv             = *data_0214da84 * 0x10dcd + 1;
     *data_0214da84 = nv;
-    b = (u16)((nv << 16) >> 31);
-    if (b == 0) goto C1_0a;
-    if (b != 1) goto C1_0r0;
+    b              = (u16) ((nv << 16) >> 31);
+    if (b == 0) {
+        goto C1_0a;
+    }
+    if (b != 1) {
+        goto C1_0r0;
+    }
     goto C1_0b;
 C1_0a:
     func_0203e5e8(param_1, 0x2cd);
@@ -185,50 +275,80 @@ C1_0r0:
     return 0;
 
 C1_1:
-    if ((func_0204469c() & 256) == 0) return func_0202fa5c(param_1);
-    if ((u8)(s8)(((Unk1 *) param_1)->unk_8b - 4) <= 1) goto R0_X3_block;
-    if ((u8)(s8)(param_2->unk_8b - 4) > 1) goto X3_block;
+    if ((func_0204469c() & 256) == 0) {
+        return func_0202fa5c(param_1);
+    }
+    if ((u8) (s8) (((Unk1 *) param_1)->unk_8b - 4) <= 1) {
+        goto R0_X3_block;
+    }
+    if ((u8) (s8) (param_2->unk_8b - 4) > 1) {
+        goto X3_block;
+    }
 R0_X3_block:
     return 0;
 
-X3_block:
-    { s32 tv = param_2->unk_88; func_02035fcc(param_1, (s16)tv); }
+X3_block: {
+    s32 tv = param_2->unk_88;
+    func_02035fcc(param_1, (s16) tv);
+}
     func_0203e5e8(param_1, 0x26f);
-    { s32 tw = ((Unk1 *) param_1)->unk_88; func_02035fcc((u8 *) param_2, (s16)tw); }
+    {
+        s32 tw = ((Unk1 *) param_1)->unk_88;
+        func_02035fcc((u8 *) param_2, (s16) tw);
+    }
     func_0202706c((u8 *) param_2, 24);
     return 1;
 
 C_zero:
     func_02035fd8(param_1);
-    if ((u8 *) param_2 == 0) return 0;
+    if ((u8 *) param_2 == 0) {
+        return 0;
+    }
     param_1[138] = func_020276f8((u8 *) param_2);
     func_0203e5e8(param_1, 0x302);
     return 1;
 
 C_neg:
-    nv = *data_0214da84 * 0x10dcd + 1;
+    nv             = *data_0214da84 * 0x10dcd + 1;
     *data_0214da84 = nv;
-    b = (u16)((nv << 16) >> 31);
-    if (b == 0) goto C2_0;
-    if (b != 1) goto DEF;
+    b              = (u16) ((nv << 16) >> 31);
+    if (b == 0) {
+        goto C2_0;
+    }
+    if (b != 1) {
+        goto DEF;
+    }
     goto C2_1;
 
-C2_0:
-    { s32 tw = ((Unk1 *) param_1)->unk_88; func_02035fcc((u8 *) param_2, (s16)tw); }
+C2_0: {
+    s32 tw = ((Unk1 *) param_1)->unk_88;
+    func_02035fcc((u8 *) param_2, (s16) tw);
+}
     func_0202706c((u8 *) param_2, 17);
     return 1;
 
 C2_1:
-    if ((func_0204469c() & 256) == 0) return func_0202fa5c(param_1);
-    if ((u8)(s8)(((Unk1 *) param_1)->unk_8b - 4) <= 1) goto R0_Y_block;
-    if ((u8)(s8)(param_2->unk_8b - 4) > 1) goto Y_block;
+    if ((func_0204469c() & 256) == 0) {
+        return func_0202fa5c(param_1);
+    }
+    if ((u8) (s8) (((Unk1 *) param_1)->unk_8b - 4) <= 1) {
+        goto R0_Y_block;
+    }
+    if ((u8) (s8) (param_2->unk_8b - 4) > 1) {
+        goto Y_block;
+    }
 R0_Y_block:
     return 0;
 
-Y_block:
-    { s32 tv = param_2->unk_88; func_02035fcc(param_1, (s16)tv); }
+Y_block: {
+    s32 tv = param_2->unk_88;
+    func_02035fcc(param_1, (s16) tv);
+}
     func_0203e5e8(param_1, 0x273);
-    { s32 tw = ((Unk1 *) param_1)->unk_88; func_02035fcc((u8 *) param_2, (s16)tw); }
+    {
+        s32 tw = ((Unk1 *) param_1)->unk_88;
+        func_02035fcc((u8 *) param_2, (s16) tw);
+    }
     func_0202706c((u8 *) param_2, 22);
     return 1;
 

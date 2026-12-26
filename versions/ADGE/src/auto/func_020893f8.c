@@ -59,8 +59,8 @@ void func_020893f8(u32 param_1) {
 
     ((Obj *) data_0215422c)->unk_3e = (u16) param_1;
     func_0208fd08(100);
-    data_02154300[0]                 = -1;
-    data_02154300[3]                 = -1;
+    data_02154300[0]                  = -1;
+    data_02154300[3]                  = -1;
     ((Unk1 *) data_02154350)->unk_10c = 0;
     switch (param_1) {
         case 0:
@@ -85,9 +85,9 @@ void func_020893f8(u32 param_1) {
             func_0208fd08(100);
             func_0208927c(0);
             func_0207306c(79, *(int **) data_0215422c);
-            iVar2                 = (Unk4 *) ((int) data_02154234);
-            uVar3                 = func_02072278(*(int **) data_0215422c);
-            iVar2->unk_02  = (s16) uVar3;
+            iVar2         = (Unk4 *) ((int) data_02154234);
+            uVar3         = func_02072278(*(int **) data_0215422c);
+            iVar2->unk_02 = (s16) uVar3;
             iVar2->unk_0a = 1;
             func_0208e084(23, 127, 300);
             if (uVar4 >= 7 && uVar4 <= 19) {
@@ -102,9 +102,9 @@ void func_020893f8(u32 param_1) {
             func_0208fd08(100);
             func_0208927c(0);
             func_0207306c(82, *(int **) data_0215422c);
-            iVar2                 = (Unk4 *) ((int) data_02154234);
-            uVar3                 = func_02072278(*(int **) data_0215422c);
-            iVar2->unk_02  = (s16) uVar3;
+            iVar2         = (Unk4 *) ((int) data_02154234);
+            uVar3         = func_02072278(*(int **) data_0215422c);
+            iVar2->unk_02 = (s16) uVar3;
             iVar2->unk_0a = 1;
             func_020907d0(71, 0);
             func_0208e084(39, 127, 0);

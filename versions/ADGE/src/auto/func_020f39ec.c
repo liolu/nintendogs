@@ -1,7 +1,9 @@
 /* compiler: 1.2/base */
 /* func_0211a79c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern s32 data_02147534;
+extern s32 data_0214752c;
 
 typedef struct {
     u8 unk_00[0x2];
@@ -164,9 +166,9 @@ LB50:
     S.b           = (u16) w;
     goto END;
 END: {
-    u16 ea                 = *(vu16 *) &S.a;
-    u16 eb                 = *(u16 *) &S.b;
-    *(u16 *) (u8 *) param_1       = ea;
-    param_1->unk_02 = eb;
+    u16 ea                  = *(vu16 *) &S.a;
+    u16 eb                  = *(u16 *) &S.b;
+    *(u16 *) (u8 *) param_1 = ea;
+    param_1->unk_02         = eb;
 }
 }

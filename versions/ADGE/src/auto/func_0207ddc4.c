@@ -32,10 +32,10 @@ s32 func_0207ddc4(Obj *arg0, s32 arg1) {
     if (temp_r0 == NULL) {
         return 0;
     }
-    temp_r0->unk_00     = arg1;
-    temp_r0->unk_04     = temp_r5;
-    temp_r0->unk_08     = (s32) temp_r4->unk_04;
+    temp_r0->unk_00 = arg1;
+    temp_r0->unk_04 = temp_r5;
+    temp_r0->unk_08 = (s32) temp_r4->unk_04;
     temp_r0->unk_0c = (void *) temp_r4->unk_08;
-    temp_r4->unk_08   = temp_r0;
+    temp_r4->unk_08 = temp_r0;
     return 1;
 }

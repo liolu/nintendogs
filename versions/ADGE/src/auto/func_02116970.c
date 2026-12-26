@@ -116,7 +116,7 @@ LAB_indirect:
     if (iVar5 == iVar4) {
         goto IM1;
     }
-    iVar4                     = ((u8 *) p4 != 0) ? *(s32 *) (u8 *) p4 : iVar4;
+    iVar4           = ((u8 *) p4 != 0) ? *(s32 *) (u8 *) p4 : iVar4;
     param_1->unk_34 = iVar4;
     if (*(s16 *) (*(u8 **) data_02158ac4 + 8) >= 0) {
         param_1->unk_38 = param_1->unk_38 | (1 << *(s16 *) (*(u8 **) data_02158ac4 + 8));

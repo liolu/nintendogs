@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-#include "globals.h"
+
+extern s32 data_ov005_02165f38;
+extern s32 data_ov005_02165f50[];
 
 typedef struct {
     u8 unk_00[0x8];
@@ -88,13 +90,13 @@ void func_ov005_021646c8(void *arg0) {
     st[10] = 0x1000;
     func_020c2be8((u8 *) obj + 0xC8, &st[8], 0x8000);
     r6->unk_1c = 0;
-    r4b                  = r6->unk_1c;
-    M                    = (Unk3 *) (obj->unk_1c);
-    r5                   = (Unk4 *) (M->unk_08);
-    w                    = r5->unk_08;
-    st[0]                = func_0207837c((u8 *) r5 + w + 4, data_ov005_02165e48);
-    w                    = r5->unk_08;
-    st[1]                = func_0207837c((u8 *) r5 + w + 4, data_ov005_02165e58);
+    r4b        = r6->unk_1c;
+    M          = (Unk3 *) (obj->unk_1c);
+    r5         = (Unk4 *) (M->unk_08);
+    w          = r5->unk_08;
+    st[0]      = func_0207837c((u8 *) r5 + w + 4, data_ov005_02165e48);
+    w          = r5->unk_08;
+    st[1]      = func_0207837c((u8 *) r5 + w + 4, data_ov005_02165e58);
     func_020780c4((u8 *) r5, st[0], r4b);
     func_020780c4((u8 *) r5, st[1], r4b);
 }

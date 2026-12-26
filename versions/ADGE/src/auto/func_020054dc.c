@@ -7,12 +7,11 @@ typedef struct {
     u32 unk_74;
 } Obj;
 
-void func_020054dc(Obj *p, u8 a, u8 b)
-{
+void func_020054dc(Obj *p, u8 a, u8 b) {
     u8 *t;
     u8 *u;
-    t = (u8 *)(p->unk_74 + 2);
+    t         = (u8 *) (p->unk_74 + 2);
     *(u8 *) t = (u8) a;
-    u = (u8 *)(p->unk_74 + 3);
+    u         = (u8 *) (p->unk_74 + 3);
     *(u8 *) u = (u8) b;
 }

@@ -1,7 +1,8 @@
 /* compiler: 1.2/base */
 /* func_020a6a24 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern s16 data_0214c7e8;
 
 typedef struct {
     u8 unk_00[0x4];
@@ -67,14 +68,14 @@ u32 func_02110080(u8 *param_1, u32 *param_2) {
     vu16 z2;
     vu16 z3;
 
-    A          = (Obj *) func_020038a8(param_1, 60);
+    A                 = (Obj *) func_020038a8(param_1, 60);
     *(s16 *) (u8 *) A = *(s16 *) ((*(u8 **) data_0215a04c) + 8);
-    v          = data_0214c7e8;
+    v                 = data_0214c7e8;
     if (v != -1) {
         *(u16 *) (u8 *) A = (u16) v;
     }
-    A->unk_04  = func_02113f40(param_1, *(u16 *) (*(u8 **) data_0215a04c), *(s16 *) (u8 *) A, param_2);
-    A->unk_08  = 0;
+    A->unk_04 = func_02113f40(param_1, *(u16 *) (*(u8 **) data_0215a04c), *(s16 *) (u8 *) A, param_2);
+    A->unk_08 = 0;
     A->unk_0c = func_02006cb4(param_1, 128);
     A->unk_10 = func_02006cb4(param_1, 128);
     A->unk_14 = 0;
@@ -88,10 +89,10 @@ u32 func_02110080(u8 *param_1, u32 *param_2) {
         A->unk_1c = 0;
     }
     A->unk_20 = 0;
-    i                 = 0;
+    i         = 0;
     do {
         *(u32 *) ((u8 *) A + 36 + i * 4) = 0;
-        i                         = (s16) (i + 1);
+        i                                = (s16) (i + 1);
     } while (i < 3);
     zc = 0;
 
@@ -121,15 +122,15 @@ u32 func_02110080(u8 *param_1, u32 *param_2) {
     goto DEF;
 
 C12: {
-    pp                = func_020ce154(*(s16 *) ((*(u8 **) data_0215a050) + 4));
+    pp        = func_020ce154(*(s16 *) ((*(u8 **) data_0215a050) + 4));
     A->unk_20 = 1;
     A->unk_24 = func_020c69a0(param_1, *(s16 *) pp);
-    e                 = (*(u8 **) data_0215a04c) + 32;
-    j                 = 0;
+    e         = (*(u8 **) data_0215a04c) + 32;
+    j         = 0;
     do {
         uv = *(u16 *) e;
         if ((uv & 1) != 0 && (uv & 2) != 0) {
-            ((Unk1 *) e)->unk_04  = A->unk_24;
+            ((Unk1 *) e)->unk_04 = A->unk_24;
             ((Unk1 *) e)->unk_10 = (u16) * (u32 *) ((*(u8 **) data_0215a050) + 8);
             goto DEF;
         }
@@ -147,7 +148,7 @@ C10: {
     do {
         n = *(s16 *) ((*(u8 **) data_0215a050) + zc * 2 + 4);
         if (n >= 0) {
-            pp                         = func_020ce154(n);
+            pp                                = func_020ce154(n);
             *(u32 *) ((u8 *) A + 36 + zc * 4) = func_020c69a0(param_1, *(s16 *) pp);
         }
         zc = (s16) (zc + 1);
@@ -161,9 +162,9 @@ C10: {
         e    = base + off;
         if ((uv & 1) != 0 && (uv & 2) != 0) {
             if (*(s16 *) ((*(u8 **) data_0215a050) + kk * 2 + 4) >= 0) {
-                ((Unk1 *) e)->unk_04  = *(u32 *) ((u8 *) A + 36 + kk * 4);
+                ((Unk1 *) e)->unk_04 = *(u32 *) ((u8 *) A + 36 + kk * 4);
                 ((Unk1 *) e)->unk_10 = (u16) * (u32 *) ((*(u8 **) data_0215a050) + kk * 4 + 8);
-                kk                = (s16) (kk + 1);
+                kk                   = (s16) (kk + 1);
             }
         }
         j = (s16) (j + 1);
@@ -174,13 +175,13 @@ C10: {
 
 C13: {
     A->unk_20 = 3;
-    n                 = A->unk_20;
+    n         = A->unk_20;
     if (n > 0) {
         sz = 0x85c;
         do {
             *(u32 *) ((u8 *) A + 36 + zc * 4) = (u32) func_020038a8(param_1, sz);
-            zc                         = (s16) (zc + 1);
-            n                          = A->unk_20;
+            zc                                = (s16) (zc + 1);
+            n                                 = A->unk_20;
         } while (zc < n);
     }
     k2 = 0;
@@ -212,8 +213,8 @@ C13: {
 
 C18: {
     A->unk_20 = 3;
-    n                 = A->unk_20;
-    i                 = 0;
+    n         = A->unk_20;
+    i         = 0;
     if (n > 0) {
         off = 0;
         w   = (u32) ((u8 *) A + 36);
@@ -225,7 +226,7 @@ C18: {
             func_020c6858((u32 *) w, &loc, param_1, i);
             ((Unk1 *) e)->unk_04 = *(u32 *) ((u8 *) A + 36 + i * 4);
             ((Unk1 *) e)->unk_08 = loc;
-            i                = (s16) (i + 1);
+            i                    = (s16) (i + 1);
             off += 20;
             w += 4;
         } while (i < A->unk_20);
@@ -260,7 +261,7 @@ DEF:
     A->unk_30 = 0;
     if (*(u16 *) (*(u8 **) data_0215a04c) == 14) {
         A->unk_30 = (u32) func_020038a8(param_1, 0xb54);
-        r5b               = (u8 *) A->unk_30;
+        r5b       = (u8 *) A->unk_30;
         func_020d054c(r5b);
         z0 = 0;
         func_0206cbc4(z0, r5b + 0x85c, 316);

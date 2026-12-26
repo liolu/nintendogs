@@ -42,9 +42,9 @@ extern void func_0202a0bc(u8 *p);
 
 u32 func_020298c0(u8 *param_1, s32 param_2, u32 param_3, u32 param_4) {
     Obj *p1 = (Obj *) (param_1);
-    u32 p3 = param_3;
-    u32 p4 = param_4;
-    s32 s2 = param_2;
+    u32 p3  = param_3;
+    u32 p4  = param_4;
+    s32 s2  = param_2;
     s32 v;
     s32 r;
     s32 iVar5;

@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x5c];
     s16 unk_5c;
@@ -18,13 +20,12 @@ void func_01ff803c(s32 *, s16, s16);
 void func_01ff810c(s32 *, s32 *, s32 *);
 void func_02067d44(s32, void *, void *, void *);
 void func_020b6964(M2C_UNK, M2C_UNK, M2C_UNK);
-extern s16 data_02124e68[];
 void func_020bd3bc(Unk1 *arg0, s32 arg1) {
     s32 vec[3];
     s32 row[3];
     s32 m1[12];
     s32 m2[12];
-    Obj *rec     = (Obj *) (func_0200c488(0, 0));
+    Obj *rec    = (Obj *) (func_0200c488(0, 0));
     u16 angle_x = rec->unk_02;
     u16 angle_y = rec->unk_04;
     u16 angle_z = rec->unk_06;

@@ -1,5 +1,9 @@
 #include "m2c.h"
+
 #include "globals.h"
+
+extern s32 data_0214cd74;
+extern char data_02134f20[12];
 
 typedef struct {
     u8 unk_00[0xc];
@@ -11,7 +15,6 @@ typedef struct {
     s32 unk_34;
 } Obj;
 
-extern u8 data_0214cd5c;
 extern char BuildInfo[];
 void func_0200313c(void);
 void func_02005928(void);
@@ -28,14 +31,14 @@ void func_0200303c(void) {
 
     func_0200313c();
     func_02005928();
-    ((Obj *) &data_0214cd5c)->unk_0c  = (u8 *) (BuildInfo - 0xb00);
+    ((Obj *) &data_0214cd5c)->unk_0c = (u8 *) (BuildInfo - 0xb00);
     ((Obj *) &data_0214cd5c)->unk_10 = func_0208050c(0);
     func_02003110();
-    d                                      = func_0208050c(0);
-    d                                      = func_02080520(0) - d;
+    d                                = func_0208050c(0);
+    d                                = func_02080520(0) - d;
     ((Obj *) &data_0214cd5c)->unk_14 = func_02003960(func_0208050c(0), d);
-    d                                      = func_0208050c(4);
-    d                                      = func_02080520(4) - d;
+    d                                = func_0208050c(4);
+    d                                = func_02080520(4) - d;
     if (d == 0) {
         ((Obj *) &data_0214cd5c)->unk_34 = 0;
     } else {

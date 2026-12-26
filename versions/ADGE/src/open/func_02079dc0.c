@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -27,16 +28,16 @@ void func_02079dc0(Obj *arg0, Unk2 *arg1, Unk1 *arg2) {
     u32 val;
     s32 cnt;
 
-    arg0->unk_08   = (u32) (u8 *) arg1;
+    arg0->unk_08 = (u32) (u8 *) arg1;
     arg0->unk_0c = data_0213cafc;
     arg0->unk_19 = arg2->unk_17;
-    pad                   = 0;
-    cnt                   = *(u8 *) ((s32) arg0 + 0x19);
+    pad          = 0;
+    cnt          = *(u8 *) ((s32) arg0 + 0x19);
     func_0206cbc4(pad, (s32) arg0 + 0x1A, cnt * 2);
     list = (u16 *) ((u8 *) arg1 + 0x14);
     for (i = 0; i < arg1->unk_06; i++) {
-        idx                     = list[i];
-        val                     = *(u32 *) ((u8 *) arg1 + idx) >> 24;
+        idx                           = list[i];
+        val                           = *(u32 *) ((u8 *) arg1 + idx) >> 24;
         ((u16 *) (s32) arg0)[i + 0xD] = val | 0x100;
     }
 }

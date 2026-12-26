@@ -1,5 +1,6 @@
 #include "m2c.h"
-#include "globals.h"
+
+extern u16 data_0213ce24[];
 
 typedef struct UnkIrqCallbackInfo {
     void (*func)(void *);

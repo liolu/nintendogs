@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -32,7 +33,6 @@ extern u8 *func_020038a8(s32 arg0, u32 size);
 extern s32 func_020cbbe8(s32 arg0, s32 arg1, s32 arg2);
 extern void func_020d0174(u8 *arg0, s32 arg1);
 extern void func_020d01e0(u8 *arg0);
-extern void *data_02159e30;
 
 void func_020c6858(s32 *arg0, s32 *arg1, s32 arg2, s16 arg3) {
     char name[0x40];

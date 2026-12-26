@@ -68,8 +68,7 @@ void func_020e6bec(Obj *arg0) {
     dst  = (s32) arg0 + 0x64;
     func_0206cbc4(fill, dst, 0x800);
     func_020db55c();
-    arg0->unk_10 = func_020dad78(0, 1, dst, arg0->unk_878, arg0->unk_87a,
-                                                 arg0->unk_87c, arg0->unk_87e, y, 2, 0x32);
+    arg0->unk_10 = func_020dad78(0, 1, dst, arg0->unk_878, arg0->unk_87a, arg0->unk_87c, arg0->unk_87e, y, 2, 0x32);
     arg0->unk_14 = func_020dad78(0, 1, dst, 6, 9, 0x18, 0xA, (u16) (y + w), 2, (u16) (w + 0x32));
     func_020dab90(0, arg0->unk_10, 0);
 }

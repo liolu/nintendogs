@@ -19,31 +19,33 @@ extern void func_02081208(s32 a, s32 b, u32 c);
 extern void func_02023580(u8 *p);
 extern void func_0208ff8c(s32 a);
 
-static inline u8 SwapByte(u32 v, u8 *p) { u8 old; *(u8 *) p = (u8) v; return old; }
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
+}
 
-
-void func_ov003_0215b9e8(u8 *param_1)
-{
+void func_ov003_0215b9e8(u8 *param_1) {
     u32 iVar3;
     s16 sVar1;
 
-    iVar3 = *(s32 *)data_0214da84 * 0x10dcd + 1;
-    *(s32 *)data_0214da84 = iVar3;
-    sVar1 = (s16)0x1ee;
-    ((Obj *) param_1)->unk_152 = sVar1 + (u16)(0x10000 * iVar3 >> 0x1f);
+    iVar3                      = *(s32 *) data_0214da84 * 0x10dcd + 1;
+    *(s32 *) data_0214da84     = iVar3;
+    sVar1                      = (s16) 0x1ee;
+    ((Obj *) param_1)->unk_152 = sVar1 + (u16) (0x10000 * iVar3 >> 0x1f);
     SwapByte(2, param_1 + 0x97);
     func_020264e4(param_1);
     func_02025594(param_1);
     func_0202d6e0(param_1, 0);
-    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x3f, data_021384e0[(s8)param_1[0x88]]);
-    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x40, data_021384e0[(s8)param_1[0x88]]);
-    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x41, data_021384e0[(s8)param_1[0x88]]);
-    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x42, data_021384c8[(s8)param_1[0x88]]);
-    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x43, data_021384c8[(s8)param_1[0x88]]);
-    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x44, data_021384c8[(s8)param_1[0x88]]);
-    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x45, data_021384b0[(s8)param_1[0x88]]);
-    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x46, data_021384b0[(s8)param_1[0x88]]);
-    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x47, data_021384b0[(s8)param_1[0x88]]);
+    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x3f, data_021384e0[(s8) param_1[0x88]]);
+    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x40, data_021384e0[(s8) param_1[0x88]]);
+    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x41, data_021384e0[(s8) param_1[0x88]]);
+    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x42, data_021384c8[(s8) param_1[0x88]]);
+    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x43, data_021384c8[(s8) param_1[0x88]]);
+    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x44, data_021384c8[(s8) param_1[0x88]]);
+    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x45, data_021384b0[(s8) param_1[0x88]]);
+    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x46, data_021384b0[(s8) param_1[0x88]]);
+    func_02081208(((data_0215a02c) != 0 ? *(u32 *) data_0215a02c : 0), 0x47, data_021384b0[(s8) param_1[0x88]]);
     func_02023580(param_1);
     func_0208ff8c(0x51);
 }

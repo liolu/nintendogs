@@ -32,9 +32,9 @@ void func_020e77dc(void) {
     if (((Obj *) data_02159e70)->unk_b8 != 0x26) {
         return;
     }
-    temp_r4                         = (Unk1 *) (data_02159e70 + 0xC4);
+    temp_r4         = (Unk1 *) (data_02159e70 + 0xC4);
     temp_r4->unk_30 = 0;
-    data_02144f68                   = 0;
+    data_02144f68   = 0;
     func_020dab90(0, temp_r4->unk_10, 0);
     func_020e65dc((s32) temp_r4);
 }

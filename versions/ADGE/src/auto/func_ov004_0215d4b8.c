@@ -2,6 +2,8 @@
 /* func_ov004_0215f418 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x36cc];
     u8 unk_36cc;
@@ -26,11 +28,9 @@ typedef struct {
     u8 *f36c4;
 } GS;
 
-extern u32 data_ov004_0216e3c0;
 extern u32 func_02067ca0(u32 a, u32 b);
 
-void func_ov004_0215d4b8(void)
-{
+void func_ov004_0215d4b8(void) {
     GS *G;
     GS *pb;
     s32 x;
@@ -47,47 +47,47 @@ void func_ov004_0215d4b8(void)
     s32 m4;
     u32 zero;
 
-    G = *(GS **)&data_ov004_0216e3c0;
-    cn = G->cnt;
-    cn = cn + 1;
+    G      = *(GS **) &data_ov004_0216e3c0;
+    cn     = G->cnt;
+    cn     = cn + 1;
     G->cnt = cn;
-    G = *(GS **)&data_ov004_0216e3c0;
-    x = G->cnt;
+    G      = *(GS **) &data_ov004_0216e3c0;
+    x      = G->cnt;
     if (x >= 30) {
-        *(s16 *)(G->f36c4 + 2) = G->f16;
-        G = *(GS **)&data_ov004_0216e3c0;
-        *(s16 *)(G->f36c4 + 4) = G->f18;
-        fl = 1;
+        *(s16 *) (G->f36c4 + 2) = G->f16;
+        G                       = *(GS **) &data_ov004_0216e3c0;
+        *(s16 *) (G->f36c4 + 4) = G->f18;
+        fl                      = 1;
     } else {
-        iVar7 = func_02067ca0(x << 12, 0x1e000);
-        G = *(GS **)&data_ov004_0216e3c0;
-        sVar1 = G->f14;
-        d3 = G->f18 - sVar1;
-        t12 = G->f12;
-        d2 = G->f16 - t12;
-        l3 = (s64)iVar7 * (s64)(d3 * 0x1000) + 0x800;
-        l4 = (s64)iVar7 * (s64)(d2 * 0x1000) + 0x800;
-        m3 = (s32)(l3 >> 12);
-        m4 = (s32)(l4 >> 12);
-        fl = 0;
-        *(s16 *)(G->f36c4 + 2) = (s16)((m4 + t12 * 0x1000 + 0x800) >> 12);
-        G = *(GS **)&data_ov004_0216e3c0;
-        *(s16 *)(G->f36c4 + 4) = (s16)((m3 + sVar1 * 0x1000 + 0x800) >> 12);
+        iVar7                   = func_02067ca0(x << 12, 0x1e000);
+        G                       = *(GS **) &data_ov004_0216e3c0;
+        sVar1                   = G->f14;
+        d3                      = G->f18 - sVar1;
+        t12                     = G->f12;
+        d2                      = G->f16 - t12;
+        l3                      = (s64) iVar7 * (s64) (d3 * 0x1000) + 0x800;
+        l4                      = (s64) iVar7 * (s64) (d2 * 0x1000) + 0x800;
+        m3                      = (s32) (l3 >> 12);
+        m4                      = (s32) (l4 >> 12);
+        fl                      = 0;
+        *(s16 *) (G->f36c4 + 2) = (s16) ((m4 + t12 * 0x1000 + 0x800) >> 12);
+        G                       = *(GS **) &data_ov004_0216e3c0;
+        *(s16 *) (G->f36c4 + 4) = (s16) ((m3 + sVar1 * 0x1000 + 0x800) >> 12);
     }
     if (fl == 0) {
         return;
     }
-    zero = 0;
-    G = *(GS **)&data_ov004_0216e3c0;
+    zero   = 0;
+    G      = *(GS **) &data_ov004_0216e3c0;
     G->f20 = zero;
-    G = *(GS **)&data_ov004_0216e3c0;
-    pb = (GS *)G->f36c4;
-    if (pb->cnt > 0 && *(u8 *)pb == G->b1c && *((u8 *)pb + 1) == G->b1d) {
-        G->f12f0 = zero;
-        *(u8 *)*(GS **)&data_ov004_0216e3c0 = 2;
-        G = *(GS **)&data_ov004_0216e3c0;
-        ((Obj *) G)->unk_36cc = (u8)zero;
+    G      = *(GS **) &data_ov004_0216e3c0;
+    pb     = (GS *) G->f36c4;
+    if (pb->cnt > 0 && *(u8 *) pb == G->b1c && *((u8 *) pb + 1) == G->b1d) {
+        G->f12f0                              = zero;
+        *(u8 *) *(GS **) &data_ov004_0216e3c0 = 2;
+        G                                     = *(GS **) &data_ov004_0216e3c0;
+        ((Obj *) G)->unk_36cc                 = (u8) zero;
         return;
     }
-    *(u8 *)G = 0;
+    *(u8 *) G = 0;
 }

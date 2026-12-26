@@ -2,6 +2,8 @@
 /* func_020d0ba8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef s32 fx32;
 typedef s64 fx64;
 typedef struct {
@@ -34,7 +36,6 @@ typedef struct {
     Pose out;
 } Cam;
 
-extern const fx64 data_02124d28;
 extern void func_020b7f2c(const VecFx32 *p0, const VecFx32 *p1, const VecFx32 *p2, const VecFx32 *p3, fx32 t0, fx32 t1,
                           fx32 t2, fx32 t3, fx32 t, VecFx32 *out);
 extern void func_02006a20(const VecFx32 *src, VecFx32 *dst);

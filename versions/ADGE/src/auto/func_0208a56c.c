@@ -44,7 +44,7 @@ body:
         *(u16 *) (param_1 + 2)                       = *(u16 *) (param_1 + 2) | uVar1;
         (param_1 + uVar4)[11]                        = 0;
         (param_1 + uVar4)[14]                        = 0;
-        ((Obj *) param_1)->unk_2a             = ((Obj *) param_1)->unk_2a & ~uVar1;
+        ((Obj *) param_1)->unk_2a                    = ((Obj *) param_1)->unk_2a & ~uVar1;
     }
     return uVar4;
 fail:

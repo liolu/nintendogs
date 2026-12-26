@@ -11,8 +11,8 @@ typedef struct {
 } Obj;
 
 s32 func_02034be4(Obj *arg0) {
-    if (((u32) (u16) (s16) (arg0->unk_ee + 0xFFFFFBD4) <= 1U) &&
-        ((u32) (u16) (s16) (arg0->unk_ea + 0xFFFFFBD4) > 1U) && (arg0->unk_fc == 1)) {
+    if (((u32) (u16) (s16) (arg0->unk_ee + 0xFFFFFBD4) <= 1U) && ((u32) (u16) (s16) (arg0->unk_ea + 0xFFFFFBD4) > 1U) &&
+        (arg0->unk_fc == 1)) {
         return 1;
     }
     return 0;

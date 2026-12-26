@@ -1,11 +1,12 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x1dd4];
     s32 unk_1dd4;
 } Obj;
-extern void *data_02159e70;
 s32 func_01ffdb08(s16 a);
 
 typedef struct {
@@ -25,7 +26,7 @@ void func_020da98c(s32 a, s32 b, void *c, void *d, s32 e);
 #pragma schedule off
 void func_020a4680(s32 arg0, s32 arg1) {
     Obj *p = (Obj *) ((s8 *) data_02159e70);
-    s8 *q = (s8 *) p + 0xC4;
+    s8 *q  = (s8 *) p + 0xC4;
     s32 r;
 
     r = func_02024104(func_01ffdb08((s16) p->unk_1dd4), *(s16 *) (q + arg1 * 2 + 0x68));

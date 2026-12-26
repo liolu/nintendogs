@@ -29,14 +29,14 @@ void func_ov005_0216076c(Obj *param_1) {
     } else {
         func_ov005_02161dec(iVar2, 5, local_18);
     }
-    uVar3                     = func_02028120(iVar2);
-    lVar1                     = (s64) uVar3 * 1229 + 0x800;
-    local_18[2]               = local_18[2] + (u32) (lVar1 >> 12);
+    uVar3           = func_02028120(iVar2);
+    lVar1           = (s64) uVar3 * 1229 + 0x800;
+    local_18[2]     = local_18[2] + (u32) (lVar1 >> 12);
     param_1->unk_20 = local_18[0] + *(u32 *) (*(u8 **) (param_1->unk_18) + 4);
     param_1->unk_24 = local_18[1] + *(u32 *) (*(u8 **) (param_1->unk_18) + 8);
     param_1->unk_28 = local_18[2] + *(u32 *) (*(u8 **) (param_1->unk_18) + 0xc);
-    uVar3                     = func_02028120(iVar2);
-    lVar1                     = (s64) uVar3 * 1434 + 0x800;
+    uVar3           = func_02028120(iVar2);
+    lVar1           = (s64) uVar3 * 1434 + 0x800;
     param_1->unk_44 = (u32) (lVar1 >> 12);
     param_1->unk_54 = (s32) * (s16 *) (*(u8 **) data_ov005_02165fa0 + 8);
 }

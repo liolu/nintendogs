@@ -1,5 +1,6 @@
 #include "m2c.h"
-extern s32 data_021545bc[7];
+
+#include "globals.h"
 void func_020927e0(void) {
     data_021545bc[0] = 0;
     data_021545bc[1] = 0;

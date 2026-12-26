@@ -26,11 +26,11 @@ void func_ov005_02164024(void *arg0, void *arg1) {
     Unk1 *q;
 
     func_020a7924(arg0, 0x6E);
-    p->unk_1f4 = (void *) func_ov005_02163e70;
-    p->unk_1f8 = (void *) func_ov005_02163980;
-    p->unk_1f0 = (void *) func_ov005_02163fc4;
-    p->unk_214 = func_020038a8(arg1, 0xC);
-    q                      = (Unk1 *) ((u8 *) p->unk_214);
-    *(s16 *) (u8 *) q             = -1;
-    q->unk_04       = 0;
+    p->unk_1f4        = (void *) func_ov005_02163e70;
+    p->unk_1f8        = (void *) func_ov005_02163980;
+    p->unk_1f0        = (void *) func_ov005_02163fc4;
+    p->unk_214        = func_020038a8(arg1, 0xC);
+    q                 = (Unk1 *) ((u8 *) p->unk_214);
+    *(s16 *) (u8 *) q = -1;
+    q->unk_04         = 0;
 }

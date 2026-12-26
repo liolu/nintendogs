@@ -2,6 +2,8 @@
 /* func_0202c5d8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x6c];
     s32 unk_6c;
@@ -27,31 +29,26 @@ typedef struct {
     u16 unk_12;
 } Obj;
 
-extern u8 *data_0214da84;
 extern s32 func_020a5d54(void);
 extern void func_020a5a1c(int a, int b);
 extern u8 *func_020a5fcc(void);
 
 /* swpb cannot be written in C; this helper swaps the byte at p with v and returns the old byte */
-static inline u8 SwapByte(u8 *p, u32 v)
-{
+static inline u8 SwapByte(u8 *p, u32 v) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-static inline void SwapR0(u8 *p, u32 v)
-{
+static inline void SwapR0(u8 *p, u32 v) {
     *(u8 *) p = (u8) v;
 }
 
-static inline void SwapR1(u8 *p, u32 v)
-{
+static inline void SwapR1(u8 *p, u32 v) {
     *(u8 *) p = (u8) v;
 }
 
-s32 func_0202c2b8(u8 *param_1, s32 param_2)
-{
+s32 func_0202c2b8(u8 *param_1, s32 param_2) {
     s32 bVar2;
     s8 cVar1;
     s32 iVar4;
@@ -63,25 +60,25 @@ s32 func_0202c2b8(u8 *param_1, s32 param_2)
         return 0;
     }
     switch ((s16) ((Unk1 *) param_1)->unk_f0) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-        goto ret0;
-    case 4:
-        goto c4;
-    case 5:
-        goto c5;
-    case 6:
-        goto c6;
-    case 7:
-        goto c7;
-    case 8:
-        goto c8;
-    case 111:
-        goto ret0;
-    default:
-        goto ret0;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            goto ret0;
+        case 4:
+            goto c4;
+        case 5:
+            goto c5;
+        case 6:
+            goto c6;
+        case 7:
+            goto c7;
+        case 8:
+            goto c8;
+        case 111:
+            goto ret0;
+        default:
+            goto ret0;
     }
 ret0:
     return 0;
@@ -96,21 +93,21 @@ c4:
         goto done_true;
     }
     switch (param_2) {
-    case 0:
-    default:
-        goto d5;
-    case 1:
-        goto s1;
-    case 2:
-        goto s2;
-    case 3:
-        goto d5;
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-        goto s13;
+        case 0:
+        default:
+            goto d5;
+        case 1:
+            goto s1;
+        case 2:
+            goto s2;
+        case 3:
+            goto d5;
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            goto s13;
     }
 d5:
     func_020a5a1c(5, cVar1);
@@ -129,10 +126,10 @@ s13:
     func_020a5a1c(13, cVar1);
 jn:
     if (((Unk1 *) param_1)->unk_88 == ((Unk2 *) data_0214da84)->unk_07) {
-        q = (u8 *)func_020a5fcc() + 136;
+        q                    = (u8 *) func_020a5fcc() + 136;
         ((Unk3 *) q)->unk_6c = 1;
     } else {
-        q = (u8 *)func_020a5fcc() + 136;
+        q                    = (u8 *) func_020a5fcc() + 136;
         ((Unk3 *) q)->unk_6c = 0;
     }
 done_true:
@@ -140,34 +137,34 @@ done_true:
     return 1;
 c5:
     ((Unk1 *) param_1)->unk_ea = param_2 + 0x122;
-    SwapR1((u8 *)(param_1 + 168), 0);
-    ((Obj *) pp)->unk_12 = 0;
+    SwapR1((u8 *) (param_1 + 168), 0);
+    ((Obj *) pp)->unk_12       = 0;
     ((Unk1 *) param_1)->unk_f0 = 0x6f;
-    SwapR0((u8 *)(param_1 + 165), 0);
-    SwapR0((u8 *)(param_1 + 163), 0);
+    SwapR0((u8 *) (param_1 + 165), 0);
+    SwapR0((u8 *) (param_1 + 163), 0);
     return 1;
 c6:
     ((Unk1 *) param_1)->unk_ea = param_2 + 0x12b;
-    SwapR1((u8 *)(param_1 + 168), 0);
-    ((Obj *) pp)->unk_12 = 0;
+    SwapR1((u8 *) (param_1 + 168), 0);
+    ((Obj *) pp)->unk_12       = 0;
     ((Unk1 *) param_1)->unk_f0 = 0x6f;
-    SwapR0((u8 *)(param_1 + 165), 0);
-    SwapR0((u8 *)(param_1 + 163), 0);
+    SwapR0((u8 *) (param_1 + 165), 0);
+    SwapR0((u8 *) (param_1 + 163), 0);
     return 1;
 c7:
     ((Unk1 *) param_1)->unk_ea = param_2 + 0x134;
-    SwapR1((u8 *)(param_1 + 168), 0);
-    ((Obj *) pp)->unk_12 = 0;
+    SwapR1((u8 *) (param_1 + 168), 0);
+    ((Obj *) pp)->unk_12       = 0;
     ((Unk1 *) param_1)->unk_f0 = 0x6f;
-    SwapR0((u8 *)(param_1 + 165), 0);
-    SwapR0((u8 *)(param_1 + 163), 0);
+    SwapR0((u8 *) (param_1 + 165), 0);
+    SwapR0((u8 *) (param_1 + 163), 0);
     return 1;
 c8:
     ((Unk1 *) param_1)->unk_ea = param_2 + 0x119;
-    SwapR1((u8 *)(param_1 + 168), 0);
-    ((Obj *) pp)->unk_12 = 0;
+    SwapR1((u8 *) (param_1 + 168), 0);
+    ((Obj *) pp)->unk_12       = 0;
     ((Unk1 *) param_1)->unk_f0 = 0x6f;
-    SwapR0((u8 *)(param_1 + 165), 0);
-    SwapR0((u8 *)(param_1 + 163), 0);
+    SwapR0((u8 *) (param_1 + 165), 0);
+    SwapR0((u8 *) (param_1 + 163), 0);
     return 1;
 }

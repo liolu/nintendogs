@@ -71,15 +71,15 @@ s32 func_ov000_0215a0a0(void *arg0) {
         if (func_02103aec() != 0) {
             func_021038e4();
         }
-        s                = (Unk1 *) data_ov000_0215a624;
-        q                = (Obj *) (*(u8 **) (u8 *) s);
+        s         = (Unk1 *) data_ov000_0215a624;
+        q         = (Obj *) (*(u8 **) (u8 *) s);
         q->unk_02 = zero;
-        c1               = cnt;
+        c1        = cnt;
         func_0206cbf8(c1, q->unk_04, *(u16 *) (u8 *) q << 3);
-        s                = (Unk1 *) data_ov000_0215a624;
-        q                = (Obj *) (s->unk_04);
+        s         = (Unk1 *) data_ov000_0215a624;
+        q         = (Obj *) (s->unk_04);
         q->unk_02 = zero;
-        c2               = cnt;
+        c2        = cnt;
         func_0206cbf8(c2, q->unk_04, *(u16 *) (u8 *) q << 3);
         func_020d6a50();
         func_020ca618(data_ov000_0215a620);

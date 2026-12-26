@@ -30,7 +30,7 @@ s32 func_020872d8(Obj *arg0) {
     }
     if (var_r7 == 0) {
         arg0->unk_10 = arg0->unk_10 & ~8;
-        var_r6                       = func_02087ad8((s32) arg0);
+        var_r6       = func_02087ad8((s32) arg0);
     }
     func_02080c3c(temp_r5);
     if (var_r6 != 0) {

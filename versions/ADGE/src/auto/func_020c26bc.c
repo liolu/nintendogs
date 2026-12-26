@@ -38,7 +38,7 @@ void func_020c26bc(Obj *arg0) {
         case 2:
             return;
         case 1:
-            temp_r5                      = func_01ffdb08((s32) ((Unk1 *) data_0215a078)->unk_02);
+            temp_r5      = func_01ffdb08((s32) ((Unk1 *) data_0215a078)->unk_02);
             arg0->unk_bc = (s32) (arg0->unk_bc - func_021057d0());
             if ((temp_r5 != 0) && (func_020344e8(temp_r5) != 0) &&
                 (func_020b1ddc(temp_r5, (s32) arg0 + 0xBC, 0x5EC, (s32) sp0) != 0)) {

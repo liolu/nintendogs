@@ -64,23 +64,23 @@ void func_ov006_0216029c(Obj *arg0) {
         if (r5->unk_24 > 0) {
             r5->unk_24 = r5->unk_24 - 1;
             if (r5->unk_24 == 0) {
-                q                 = (Unk3 *) (arg0->unk_2c);
-                ret               = func_020446c4();
-                pq                = (s64) ret * 0x1800 + 0x800;
-                val               = (s32) (pq >> 12);
-                p4                = (Unk2 *) ((u8 *) q + 4);
-                *(s32 *) (u8 *) p4       = 0;
-                p4->unk_04 = val;
-                p4->unk_08 = 0;
+                q                  = (Unk3 *) (arg0->unk_2c);
+                ret                = func_020446c4();
+                pq                 = (s64) ret * 0x1800 + 0x800;
+                val                = (s32) (pq >> 12);
+                p4                 = (Unk2 *) ((u8 *) q + 4);
+                *(s32 *) (u8 *) p4 = 0;
+                p4->unk_04         = val;
+                p4->unk_08         = 0;
                 func_02068270(q->unk_28 + 0x30, (u8 *) p4, q->unk_2c + 0x30);
-                p                   = (Unk4 *) ((u8 *) q + 0x10);
-                *(s32 *) (u8 *) p          = 0;
-                p->unk_04    = 0;
-                p->unk_08    = 0;
-                q->unk_00  = 0;
-                q->unk_1c = 0;
-                q->unk_20 = 0;
-                q->unk_24 = 0;
+                p                 = (Unk4 *) ((u8 *) q + 0x10);
+                *(s32 *) (u8 *) p = 0;
+                p->unk_04         = 0;
+                p->unk_08         = 0;
+                q->unk_00         = 0;
+                q->unk_1c         = 0;
+                q->unk_20         = 0;
+                q->unk_24         = 0;
             }
         }
     }

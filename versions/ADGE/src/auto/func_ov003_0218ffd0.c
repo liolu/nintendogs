@@ -2,6 +2,8 @@
 /* func_ov003_02191f30 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x90];
     s16 unk_90;
@@ -24,7 +26,9 @@ typedef struct {
     s32 unk_f8;
 } Obj;
 
-typedef struct { u32 v[3]; } T3;
+typedef struct {
+    u32 v[3];
+} T3;
 
 extern s32 func_020361ac(u8 *);
 extern void func_0203910c(u8 *);
@@ -45,15 +49,12 @@ extern s32 func_02026c30(u8 *, s32);
 extern void func_0202fa5c(u8 *);
 extern s32 func_020362a8(u8 *, s32);
 extern void func_ov003_02198408(u8 *);
-extern s32 data_0215a04c;
 
-static inline void SwapV(register u32 v, register u8 *p)
-{
+static inline void SwapV(register u32 v, register u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
-void func_ov003_0218ffd0(u8 *param_1, s32 param_2)
-{
+void func_ov003_0218ffd0(u8 *param_1, s32 param_2) {
     s32 iVar4, iVar5, iVar6;
     s32 bVar3;
     u32 uVar7;
@@ -61,32 +62,32 @@ void func_ov003_0218ffd0(u8 *param_1, s32 param_2)
 
     iVar4 = func_020361ac(param_1);
     if (iVar4 != 0) {
-        *(T3 *)(param_1 + 0x26c) = *(T3 *)(iVar4 + 0xbc);
+        *(T3 *) (param_1 + 0x26c) = *(T3 *) (iVar4 + 0xbc);
         func_0203910c(param_1);
         func_02037130(param_1, 0x312);
         iVar5 = func_02036874(param_1, param_1 + 0x26c);
         iVar4 = ((Obj *) iVar4)->unk_f8;
         if (((Unk1 *) param_1)->unk_464 != 0) {
             iVar6 = func_02028114(param_1);
-            if (iVar5 > ((s32)((((s64)(iVar4 + 0x10000) * (s64) iVar6) + 0x800) >> 12))) {
+            if (iVar5 > ((s32) ((((s64) (iVar4 + 0x10000) * (s64) iVar6) + 0x800) >> 12))) {
                 ((Unk1 *) param_1)->unk_464 = 0;
                 func_0203e5ac(param_1, 0, 0x11);
                 func_020266e8(param_1);
-                SwapV(1, (u8 *)(param_1 + 175));
+                SwapV(1, (u8 *) (param_1 + 175));
             }
         } else {
             iVar6 = func_02028114(param_1);
-            if (iVar5 < ((s32)((((s64)(iVar4 + 0x9000) * (s64) iVar6) + 0x800) >> 12))) {
+            if (iVar5 < ((s32) ((((s64) (iVar4 + 0x9000) * (s64) iVar6) + 0x800) >> 12))) {
                 ((Unk1 *) param_1)->unk_464 = 1;
                 func_0203e5ac(param_1, 0, param_2);
                 func_02026b9c(param_1);
-                SwapV(2, (u8 *)(param_1 + 175));
+                SwapV(2, (u8 *) (param_1 + 175));
             }
         }
     }
     if (((Unk1 *) param_1)->unk_464 != 0 && func_02035450(param_1, 0x32) != 0) {
-        uVar7 = func_02028120(param_1);
-        ((Unk1 *) param_1)->unk_920 = ((u32)((((s64)((s32)uVar7) * (s64) 0x233c) + 0x800) >> 12));
+        uVar7                       = func_02028120(param_1);
+        ((Unk1 *) param_1)->unk_920 = ((u32) ((((s64) ((s32) uVar7) * (s64) 0x233c) + 0x800) >> 12));
     }
     iVar8 = func_020361ac(param_1);
     iVar5 = func_02028714(param_1, 0, 1);
@@ -97,8 +98,8 @@ void func_ov003_0218ffd0(u8 *param_1, s32 param_2)
     if (bVar3) {
         return;
     }
-    *(vu32 *)(param_1 + 0x488) = *(vu32 *)(param_1 + 0x488) + 1;
-    if (*(u16 *)*(s32 *)&data_0215a04c == 0x8003) {
+    *(vu32 *) (param_1 + 0x488) = *(vu32 *) (param_1 + 0x488) + 1;
+    if (*(u16 *) *(s32 *) &data_0215a04c == 0x8003) {
         bVar3 = 0;
         goto LAB;
     }

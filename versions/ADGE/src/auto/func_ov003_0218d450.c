@@ -17,12 +17,12 @@ void func_ov003_0218d450(void *arg0) {
     s64 prod;
     u64 sum;
 
-    prod                 = (s64) p->unk_260 * (s64) p->unk_258;
-    sum                  = (u64) prod + 0x800;
+    prod       = (s64) p->unk_260 * (s64) p->unk_258;
+    sum        = (u64) prod + 0x800;
     p->unk_260 = (s32) (sum >> 12);
 
-    prod                 = (s64) p->unk_268 * (s64) p->unk_258;
-    sum                  = (u64) prod + 0x800;
+    prod       = (s64) p->unk_268 * (s64) p->unk_258;
+    sum        = (u64) prod + 0x800;
     p->unk_268 = (s32) (sum >> 12);
 
     func_ov003_0218d548(arg0, 0, -1);

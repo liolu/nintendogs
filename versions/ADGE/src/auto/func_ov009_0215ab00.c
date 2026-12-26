@@ -43,11 +43,11 @@ void *func_ov009_0215ab00(void *arg0) {
     s32 i;
     Unk1 *q;
 
-    o                   = (Obj *) ((u8 *) func_020038a8(arg0, 0x100));
-    o->unk_00  = 0;
-    o->unk_04  = 0;
-    o->unk_08  = 0x800;
-    o->unk_0c  = 0xDDB;
+    o         = (Obj *) ((u8 *) func_020038a8(arg0, 0x100));
+    o->unk_00 = 0;
+    o->unk_04 = 0;
+    o->unk_08 = 0x800;
+    o->unk_0c = 0xDDB;
     o->unk_10 = 0x1555;
     o->unk_14 = 0x1000;
     o->unk_18 = 0x190000;
@@ -60,7 +60,7 @@ void *func_ov009_0215ab00(void *arg0) {
     o->unk_70 = 0x5000;
     func_ov009_0215abc0((u8 *) o + 8, 0x5000, 0);
     for (i = 0; i < 3; i++) {
-        q                   = (Unk1 *) ((u8 *) o + i * 4);
+        q         = (Unk1 *) ((u8 *) o + i * 4);
         q->unk_d0 = 0;
         q->unk_dc = 0;
     }

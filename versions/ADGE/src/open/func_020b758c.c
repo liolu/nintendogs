@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -9,7 +11,6 @@ typedef struct {
 void func_0206823c(Vec3 *, Vec3 *, Vec3 *);
 void func_02006a20(Vec3 *, Vec3 *);
 void func_0206810c(Vec3 *, Vec3 *, Vec3 *);
-extern s64 data_02124d28;
 void func_020b758c(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *d, Vec3 *e, Vec3 *f) {
     s64 limit;
     s64 m;

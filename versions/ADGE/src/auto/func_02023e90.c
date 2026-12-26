@@ -72,7 +72,7 @@ void func_02023e90(u8 *param_1) {
     bv  = ((Unk1 *) param_1)->unk_a7;
     {
         Slot *pu                       = GetSlot(param_1, sel);
-        ((Unk1 *) param_1)->unk_d2       = 1;
+        ((Unk1 *) param_1)->unk_d2     = 1;
         *(u8 *) (param_1 + sel + 0xd3) = 1;
         pu->w2                         = 1;
         pu->w0                         = (u16) w;

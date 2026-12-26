@@ -22,7 +22,7 @@ void func_020d5bb4(Obj *arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4, s32 arg5, 
     s32 i;
     s32 v;
 
-    arg0->unk_00  = arg1;
+    arg0->unk_00 = arg1;
     arg0->unk_18 = arg3;
     arg0->unk_1a = arg4;
     arg0->unk_1c = arg7;

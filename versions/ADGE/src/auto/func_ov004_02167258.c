@@ -27,7 +27,7 @@ void func_ov004_02167258(Obj *param_1) {
     if ((s32) param_1->unk_464 == 0) {
         func_ov004_0216a5a4((int) param_1);
     } else {
-        uVar2                      = func_02028114((int) param_1);
+        uVar2            = func_02028114((int) param_1);
         param_1->unk_484 = (u32) (((s64) uVar2 * 448 + 0x800) >> 12);
     }
     func_ov004_02167384((int) param_1, 1);

@@ -32,10 +32,8 @@ void func_02102bd8(Obj *arg0) {
     Unk1 *temp_r3;
 
     temp_r3 = (Unk1 *) (*arg0->unk_214);
-    func_020b26f0(arg0, temp_r3->unk_48, temp_r3->unk_4c, temp_r3->unk_50,
-                  temp_r3->unk_54, temp_r3->unk_58, 4);
+    func_020b26f0(arg0, temp_r3->unk_48, temp_r3->unk_4c, temp_r3->unk_50, temp_r3->unk_54, temp_r3->unk_58, 4);
     func_02102ca0(arg0);
-    func_020aff08(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108,
-                  func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_02102dc8, 0, &func_02102d94,
-                  &func_02102d78, &func_02102d6c);
+    func_020aff08(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108, func_020b1d6c(arg0->unk_a0, arg0->unk_f8),
+                  &func_02102dc8, 0, &func_02102d94, &func_02102d78, &func_02102d6c);
 }

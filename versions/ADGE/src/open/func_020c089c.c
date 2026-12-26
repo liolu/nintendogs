@@ -1,7 +1,7 @@
 #include "engine.h"
 #include "m2c.h"
+
 #include "globals.h"
-extern u16 data_02156ea0;
 extern s32 func_020c0720(s32, s32);
 extern s32 func_020c05a4(s32, s32);
 extern s32 func_020c0548(s32, s32);

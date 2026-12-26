@@ -2,6 +2,8 @@
 /* func_ov003_021885e0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xfc];
     u16 unk_fc;
@@ -10,8 +12,6 @@ typedef struct {
     u16 unk_11e;
 } Obj;
 
-extern u32 data_0214da84;
-
 void func_02022b6c(u8 *p);
 s32 func_02026e58(u8 *p);
 void func_ov003_0218a0f0(u8 *p, s32 a);
@@ -19,13 +19,11 @@ s32 func_0202c2b8(u8 *p, s32 a);
 s32 func_020298c0(u8 *p, s32 a, s32 b, s32 c);
 void func_0203e5e8(u8 *p, s32 v);
 
-static inline void SwapR(u32 v, u8 *p)
-{
-    *(u8 *)(p) = (u8)(v);
+static inline void SwapR(u32 v, u8 *p) {
+    *(u8 *) (p) = (u8) (v);
 }
 
-void func_ov003_02186680(u8 *param_1)
-{
+void func_ov003_02186680(u8 *param_1) {
     s32 bVar5;
     s32 bVar1;
     s32 iVar2;
@@ -35,17 +33,17 @@ void func_ov003_02186680(u8 *param_1)
 
     bVar5 = 0;
     if (((Obj *) param_1)->unk_fc > 60) {
-        uVar4 = *(u32 *)data_0214da84 * 0x10dcd + 1;
-        *(u32 *)data_0214da84 = uVar4;
-        if ((u16)(((u32)(u16)uVar4 * 30) >> 16) == 0) {
+        uVar4                  = *(u32 *) data_0214da84 * 0x10dcd + 1;
+        *(u32 *) data_0214da84 = uVar4;
+        if ((u16) (((u32) (u16) uVar4 * 30) >> 16) == 0) {
             bVar5 = 1;
         }
     }
     func_02022b6c(param_1);
     iVar2 = func_02026e58(param_1);
     func_ov003_0218a0f0(param_1, iVar2);
-    one = 1;
-    zero = 0;
+    one                        = 1;
+    zero                       = 0;
     ((Obj *) param_1)->unk_11c = one;
     ((Obj *) param_1)->unk_11e = zero;
     if (iVar2 != 0) {

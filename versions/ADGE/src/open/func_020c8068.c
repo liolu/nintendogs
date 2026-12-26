@@ -41,7 +41,7 @@ void *func_020c8068(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
     s32 j;
     s32 *q;
 
-    r4                      = (Obj *) ((s32 *) func_020038a8(arg0, 0x108));
+    r4         = (Obj *) ((s32 *) func_020038a8(arg0, 0x108));
     r4->unk_00 = 0;
     r4->unk_02 = 0;
     func_0208831c((s32) (s32 *) r4 + 4);
@@ -66,7 +66,7 @@ void *func_020c8068(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
     r4->unk_b4 = 0;
     r4->unk_b8 = 0;
     r4->unk_bc = 0;
-    q                          = (s32 *) ((s8 *) (s32 *) r4 + 0xC0);
+    q          = (s32 *) ((s8 *) (s32 *) r4 + 0xC0);
     for (i = 0; i < 6; i++, q = (s32 *) ((s8 *) q + 0xC)) {
         ((Unk1 *) q)->unk_00 = 1;
         ((Unk1 *) q)->unk_02 = 0;

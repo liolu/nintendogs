@@ -2,6 +2,8 @@
 /* func_020c6578 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef s32 fx32;
 typedef s64 fx64;
 
@@ -30,7 +32,6 @@ typedef struct {
     MtxFx43 mtx;
 } Obj;
 
-extern const fx64 data_02124d28;
 extern const VecFx32 data_0213ebe4;
 extern const VecFx32 data_0213ebf0;
 extern void func_01ff8058(const VecFx32 *v, const MtxFx43 *m, VecFx32 *dst);

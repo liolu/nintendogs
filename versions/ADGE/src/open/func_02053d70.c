@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x88];
     s8 unk_88;
@@ -15,7 +17,6 @@ typedef struct {
     u8 unk_8c[0x70];
     u16 unk_fc;
 } Obj;
-extern s32 *data_0214da84;
 s32 func_02036258(s32);
 s32 func_0202fa5c(s32);
 s32 func_0202f9a0(s32);
@@ -51,8 +52,7 @@ s32 func_02053d70(Obj *arg0) {
                         if (!(func_0204469c() & 0x100)) {
                             return func_0202fa5c((s32) arg0);
                         }
-                        if ((u32) (u8) (s8) (arg0->unk_8b - 4) <= 1U ||
-                            (u32) (u8) (s8) (temp_r4->unk_8b - 4) <= 1U) {
+                        if ((u32) (u8) (s8) (arg0->unk_8b - 4) <= 1U || (u32) (u8) (s8) (temp_r4->unk_8b - 4) <= 1U) {
                             return 0;
                         }
                         func_02035fcc((s32) arg0, (s32) (s16) temp_r4->unk_88);
@@ -99,8 +99,7 @@ s32 func_02053d70(Obj *arg0) {
                         if (!(func_0204469c() & 0x100)) {
                             return func_0202fa5c((s32) arg0);
                         }
-                        if ((u32) (u8) (s8) (arg0->unk_8b - 4) <= 1U ||
-                            (u32) (u8) (s8) (temp_r4->unk_8b - 4) <= 1U) {
+                        if ((u32) (u8) (s8) (arg0->unk_8b - 4) <= 1U || (u32) (u8) (s8) (temp_r4->unk_8b - 4) <= 1U) {
                             return 0;
                         }
                         func_02035fcc((s32) arg0, (s32) (s16) temp_r4->unk_88);

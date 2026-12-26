@@ -9,8 +9,8 @@ typedef struct {
 } Obj;
 
 void func_0207d234(Obj *arg0, s32 arg1) {
-    arg0->unk_00   = 0;
-    arg0->unk_04   = 0;
-    arg0->unk_08   = 0;
+    arg0->unk_00 = 0;
+    arg0->unk_04 = 0;
+    arg0->unk_08 = 0;
     arg0->unk_0a = (s16) arg1;
 }

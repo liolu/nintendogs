@@ -26,14 +26,14 @@ void func_0200e008(Obj *arg0) {
     var_r1  = (s32) (((s64) temp_r0 * -0x28F + 0x800) >> 12);
     if (func_0202517c((s32) arg0, 5, var_r1) != 0) {
         if (func_02035424((s32) arg0, 1) != 0) {
-            temp_r0                       = func_02028114((s32) arg0);
-            var_r1                        = (s32) (((s64) temp_r0 * 0x5DF + 0x800) >> 12);
+            temp_r0       = func_02028114((s32) arg0);
+            var_r1        = (s32) (((s64) temp_r0 * 0x5DF + 0x800) >> 12);
             arg0->unk_260 = (s32) (((s64) arg0->unk_198 * var_r1 + 0x800) >> 12);
             arg0->unk_264 = (s32) (((s64) arg0->unk_19c * var_r1 + 0x800) >> 12);
             arg0->unk_268 = (s32) (((s64) arg0->unk_1a0 * var_r1 + 0x800) >> 12);
         } else {
-            temp_r0                       = func_02028114((s32) arg0);
-            var_r1                        = (s32) (((s64) temp_r0 * -0x177 + 0x800) >> 12);
+            temp_r0       = func_02028114((s32) arg0);
+            var_r1        = (s32) (((s64) temp_r0 * -0x177 + 0x800) >> 12);
             arg0->unk_260 = (s32) (((s64) arg0->unk_198 * var_r1 + 0x800) >> 12);
             arg0->unk_264 = (s32) (((s64) arg0->unk_19c * var_r1 + 0x800) >> 12);
             arg0->unk_268 = (s32) (((s64) arg0->unk_1a0 * var_r1 + 0x800) >> 12);

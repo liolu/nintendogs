@@ -1,7 +1,14 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_0208de80 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_02142a0c[];
+extern u8 data_02142a18[];
+extern u8 data_02142a24[];
+extern u8 data_02142a30[];
+extern u8 data_02142a3c[];
+extern u8 data_02142a48[];
+extern u8 data_02142a54[];
 
 extern u16 data_02159e10;
 

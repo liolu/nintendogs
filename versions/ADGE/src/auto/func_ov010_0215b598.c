@@ -2,7 +2,8 @@
 /* func_ov010_0215d4f8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u32 data_ov010_0215ba80;
+#include "globals.h"
+
 extern s32 func_02002e50(void);
 extern u8 *func_02002e48(s32 a);
 extern void func_020068b4(u8 *a, u16 *b);
@@ -69,7 +70,7 @@ void func_ov010_0215b598(void) {
         i = (s16) (i + 1);
     } while (i < 3);
     puVar6              = func_ov010_0215b7a4(piVar4);
-    data_ov010_0215ba80 = (u32) puVar6;
+    data_ov010_0215ba80 = (u8 *) ((u32) puVar6);
     func_020042d8(puVar5);
     func_02080180();
     func_0206bcb0(*(u8 **) &data_ov010_0215ba80 + 0x6018, 0, 0x20);

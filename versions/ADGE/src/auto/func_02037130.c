@@ -1,7 +1,10 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_02037450 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u32 data_02139cfc[];
+extern u32 data_02139d18[];
+extern u32 data_02139d34[];
 
 typedef struct {
     u8 unk_00[0x4];
@@ -101,7 +104,7 @@ extern void func_02037a8c(u8 *p, u32 a);
 /* byte store through swpb with the old value in the value register */
 
 s32 func_02037130(u8 *P0, u32 p20) {
-    Obj *P  = (Obj *) (P0);
+    Obj *P = (Obj *) (P0);
     u32 p2 = p20;
     s32 iVar12;
     s32 r4;
@@ -161,7 +164,7 @@ Ld0: {
 }
     P->unk_a0 = 1;
     P->unk_a1 = 5;
-    v                   = P->unk_148;
+    v         = P->unk_148;
     if (v < 17) {
         goto L910;
     }
@@ -249,8 +252,8 @@ L16c:
             }
             P->unk_152 = 0x11;
         F1_1:
-            xA                   = *(s32 *) (P->unk_9e8 + 0xc);
-            lA                   = (s64) xA * 86 + 0x800;
+            xA         = *(s32 *) (P->unk_9e8 + 0xc);
+            lA         = (s64) xA * 86 + 0x800;
             P->unk_240 = (u32) ((u64) lA >> 12);
             P->unk_244 = 0x111;
             P->unk_24c = 0xb36;
@@ -309,8 +312,8 @@ L16c:
             }
             P->unk_152 = 0x11;
         F1_2:
-            xB                   = *(s32 *) (P->unk_9e8 + 0xc);
-            lB                   = (s64) xB * 86 + 0x800;
+            xB         = *(s32 *) (P->unk_9e8 + 0xc);
+            lB         = (s64) xB * 86 + 0x800;
             P->unk_240 = (u32) ((u64) lB >> 12);
             P->unk_244 = 0x111;
             P->unk_24c = 0xb36;
@@ -357,8 +360,8 @@ L16c:
             }
             P->unk_152 = 0x12;
         F1_3:
-            xC                   = *(s32 *) (P->unk_9e8 + 0xc);
-            lC                   = (s64) xC * 109 + 0x800;
+            xC         = *(s32 *) (P->unk_9e8 + 0xc);
+            lC         = (s64) xC * 109 + 0x800;
             P->unk_240 = (u32) ((u64) lC >> 12);
             P->unk_244 = 448;
             P->unk_24c = 3280;
@@ -422,8 +425,8 @@ L16c:
             }
             P->unk_152 = 0x11;
         F1_4:
-            xD                   = *(s32 *) (P->unk_9e8 + 0xc);
-            lD                   = (s64) xD * 86 + 0x800;
+            xD         = *(s32 *) (P->unk_9e8 + 0xc);
+            lD         = (s64) xD * 86 + 0x800;
             P->unk_240 = (u32) ((u64) lD >> 12);
             P->unk_244 = 0x111;
             P->unk_24c = 0xb36;
@@ -470,8 +473,8 @@ L16c:
             }
             P->unk_152 = 0x12;
         F1_5:
-            xE                   = *(s32 *) (P->unk_9e8 + 0xc);
-            lE                   = (s64) xE * 109 + 0x800;
+            xE         = *(s32 *) (P->unk_9e8 + 0xc);
+            lE         = (s64) xE * 109 + 0x800;
             P->unk_240 = (u32) ((u64) lE >> 12);
             P->unk_244 = 448;
             P->unk_24c = 3280;
@@ -518,8 +521,8 @@ L16c:
             }
             P->unk_152 = 0x13;
         F1_6:
-            xF                   = *(s32 *) (P->unk_9e8 + 0xc);
-            lF                   = (s64) xF * 186 + 0x800;
+            xF         = *(s32 *) (P->unk_9e8 + 0xc);
+            lF         = (s64) xF * 186 + 0x800;
             P->unk_240 = (u32) ((u64) lF >> 12);
             P->unk_244 = 384;
             P->unk_24c = 3280;
@@ -552,13 +555,13 @@ L778: {
     if (r4 == 0) {
         goto L910;
     }
-    P->unk_152 = 0;
-    P->unk_240 = 0;
-    P->unk_244 = 0x111;
-    P->unk_24c = 0x99c;
+    P->unk_152                  = 0;
+    P->unk_240                  = 0;
+    P->unk_244                  = 0x111;
+    P->unk_24c                  = 0x99c;
     *(u32 *) (0x250 + (u8 *) P) = P->unk_240;
-    P->unk_254 = P->unk_244;
-    P->unk_258 = P->unk_24c;
+    P->unk_254                  = P->unk_244;
+    P->unk_258                  = P->unk_24c;
     goto L910;
 
 L7e0:

@@ -2,9 +2,9 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_020c2578(M2C_UNK, M2C_UNK);
+#include "globals.h"
 
-extern s32 data_021555f4;
+void func_020c2578(M2C_UNK, M2C_UNK);
 
 void func_020a5960(s32 arg0) {
     switch (arg0) {                                 /* irregular */

@@ -179,7 +179,7 @@ u8 *func_0210f794(u8 *p) {
     piVar5    = func_02003558(p);
     puVar6    = func_020c90bc(piVar5, lb.l20);
     if ((*(u16 *) *(u8 **) data_0215a04c & 0x4000) != 0) {
-        iVar3                   = (Obj *) ((s32) func_020ca604(puVar6));
+        iVar3         = (Obj *) ((s32) func_020ca604(puVar6));
         iVar3->unk_24 = 1;
     }
     puVar9 = (Unk1 *) (*(u8 **) data_0215a04c);

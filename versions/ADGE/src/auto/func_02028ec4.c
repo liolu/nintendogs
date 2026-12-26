@@ -11,8 +11,7 @@ typedef struct {
     u16 unk_112;
 } Obj;
 
-void func_02028ec4(u8 *param_1, u16 param_2, u8 param_3)
-{
+void func_02028ec4(u8 *param_1, u16 param_2, u8 param_3) {
     s16 sVar1;
     s32 h;
     s32 flag;
@@ -49,10 +48,10 @@ void func_02028ec4(u8 *param_1, u16 param_2, u8 param_3)
         }
     }
     if (flag) {
-        zero = 0;
-        param_1[168] = (u8)zero;
+        zero                       = 0;
+        param_1[168]               = (u8) zero;
         ((Obj *) param_1)->unk_112 = zero;
-        ((Obj *) param_1)->unk_f0 = param_2;
-        param_1[165] = param_3;
+        ((Obj *) param_1)->unk_f0  = param_2;
+        param_1[165]               = param_3;
     }
 }

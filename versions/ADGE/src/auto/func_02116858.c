@@ -37,7 +37,7 @@ void func_02116858(Obj *arg0) {
     s32 var_r5_2;
     Unk3 *var_r0;
 
-    var_r5                       = 0;
+    var_r5       = 0;
     arg0->unk_24 = 0;
 loop_1:
     if ((func_01ffdb08(var_r5) != 0) && (func_02026fc8() != 0)) {

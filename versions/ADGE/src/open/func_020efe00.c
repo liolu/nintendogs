@@ -1,10 +1,11 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x5034];
     s32 unk_5034;
 } Obj;
-extern void *data_02159e70;
 extern s32 func_020ce6b4(void);
 extern void func_020f0fd8(s32 arg0);
 extern void func_020f1098(s32 arg0);

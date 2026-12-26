@@ -2,6 +2,8 @@
 /* func_ov004_021672fc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x20];
     s16 unk_20;
@@ -32,10 +34,6 @@ typedef struct {
     s32 unk_488;
 } Obj;
 
-extern u8 *data_0215a064;
-extern u8 *data_021555f8;
-extern u32 *data_0214da84;
-
 extern s32 func_02106ef0(void);
 extern void func_021058ac(u32);
 extern void func_0203910c(u8 *);
@@ -52,23 +50,21 @@ extern void func_02039128(u8 *);
 extern void func_0202674c(u8 *);
 extern void func_0203e5e8(u8 *, s16);
 
-static inline u8 SwapR(u32 v, u8 *p)
-{
+static inline u8 SwapR(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-static inline void SwapByte(u32 v, u8 *p)
-{
+static inline void SwapByte(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
-typedef struct { u32 w[3]; } T12;
+typedef struct {
+    u32 w[3];
+} T12;
 
-
-void func_ov004_0216539c(u8 *param_1)
-{
+void func_ov004_0216539c(u8 *param_1) {
     s32 iVar3;
     s32 iVar6;
     s32 zz;
@@ -81,7 +77,7 @@ void func_ov004_0216539c(u8 *param_1)
     ((Obj *) param_1)->unk_3f0 = ((Obj *) param_1)->unk_3f0 - ((Obj *) param_1)->unk_484;
     ((Obj *) param_1)->unk_3fc = ((Obj *) param_1)->unk_3fc - ((Obj *) param_1)->unk_484;
     ((Obj *) param_1)->unk_488 = ((Obj *) param_1)->unk_488 + 1;
-    bVar2 = func_02106ef0();
+    bVar2                      = func_02106ef0();
     if (bVar2) {
         func_021058ac((u32) ((Obj *) param_1)->unk_484);
     }
@@ -89,97 +85,97 @@ void func_ov004_0216539c(u8 *param_1)
     if (iVar6 < 0 || ((Unk2 *) data_021555f8)->unk_20 <= iVar6) {
         iVar6 = 0;
     } else {
-        iVar6 = *(s32 *)(data_021555f8 + iVar6 * 4 + 4);
+        iVar6 = *(s32 *) (data_021555f8 + iVar6 * 4 + 4);
     }
     if (iVar6 != 0) {
-        *(T12 *)(param_1 + 0x26c) = *(T12 *)((u8 *)iVar6 + 0xbc);
-        *(T12 *)(param_1 + 0x3b4) = *(T12 *)(param_1 + 0x26c);
+        *(T12 *) (param_1 + 0x26c) = *(T12 *) ((u8 *) iVar6 + 0xbc);
+        *(T12 *) (param_1 + 0x3b4) = *(T12 *) (param_1 + 0x26c);
     }
     switch (((Obj *) param_1)->unk_464) {
-    case 0:
-        func_0203910c(param_1);
-        iVar6 = func_02037130(param_1, 0x314);
-        iVar3 = func_02036874(param_1, param_1 + 0x3b4);
-        if (iVar3 < 0x3000) {
-            ((Obj *) param_1)->unk_464 = 1;
-            ((Obj *) param_1)->unk_468 = 0;
-            func_0203e5ac(param_1, 0, 0);
-            func_02026b9c(param_1);
-        } else {
-            iVar3 = func_02028114(param_1);
-            if (iVar6 < iVar3 * 3) {
-                zz = 0;
-                aa = 0x8e;
-                ((Obj *) param_1)->unk_464 = 3;
-                ((Obj *) param_1)->unk_468 = zz;
-                SwapByte(5, (u8 *)(param_1 + 0x93));
-                func_0203e5ac(param_1, zz, aa);
-                func_02026504(param_1);
+        case 0:
+            func_0203910c(param_1);
+            iVar6 = func_02037130(param_1, 0x314);
+            iVar3 = func_02036874(param_1, param_1 + 0x3b4);
+            if (iVar3 < 0x3000) {
+                ((Obj *) param_1)->unk_464 = 1;
+                ((Obj *) param_1)->unk_468 = 0;
+                func_0203e5ac(param_1, 0, 0);
+                func_02026b9c(param_1);
+            } else {
+                iVar3 = func_02028114(param_1);
+                if (iVar6 < iVar3 * 3) {
+                    zz                         = 0;
+                    aa                         = 0x8e;
+                    ((Obj *) param_1)->unk_464 = 3;
+                    ((Obj *) param_1)->unk_468 = zz;
+                    SwapByte(5, (u8 *) (param_1 + 0x93));
+                    func_0203e5ac(param_1, zz, aa);
+                    func_02026504(param_1);
+                }
             }
-        }
-        break;
-    case 1:
-        uVar4 = func_02028120(param_1);
-        if (((Obj *) param_1)->unk_3b8 > ((s32)((((s64) uVar4) * (s64) 0x300c + 0x800) >> 12))) {
-            func_0203e5ac(param_1, 0, 0x85);
-        } else {
+            break;
+        case 1:
             uVar4 = func_02028120(param_1);
-            if (((Obj *) param_1)->unk_3b8 > ((s32)((((s64) uVar4) * (s64) 0x2008 + 0x800) >> 12))) {
-                func_0203e5ac(param_1, 0, 0x86);
+            if (((Obj *) param_1)->unk_3b8 > ((s32) ((((s64) uVar4) * (s64) 0x300c + 0x800) >> 12))) {
+                func_0203e5ac(param_1, 0, 0x85);
             } else {
-                func_0203e5ac(param_1, 0, 0x87);
+                uVar4 = func_02028120(param_1);
+                if (((Obj *) param_1)->unk_3b8 > ((s32) ((((s64) uVar4) * (s64) 0x2008 + 0x800) >> 12))) {
+                    func_0203e5ac(param_1, 0, 0x86);
+                } else {
+                    func_0203e5ac(param_1, 0, 0x87);
+                }
             }
-        }
-        uVar4 = func_02028120(param_1);
-        iVar6 = func_02036874(param_1, param_1 + 0x3b4);
-        if (iVar6 < ((s32)((((s64) uVar4) * (s64) 0x300c + 0x800) >> 12))) {
-            SwapR(0x10, (u8 *)(param_1 + 0x93));
-        } else {
-            SwapR(7, (u8 *)(param_1 + 0x93));
-        }
-        ((Obj *) param_1)->unk_468 = ((Obj *) param_1)->unk_468 + 1;
-        if (0x3c < ((Obj *) param_1)->unk_468) {
-            ((Obj *) param_1)->unk_464 = 2;
-            ((Obj *) param_1)->unk_468 = 0;
-            iVar6 = *data_0214da84 * 0x10dcd + 1;
-            *data_0214da84 = iVar6;
-            if ((u16)(((u32)iVar6 << 16) >> 31) != 0) {
-                uVar4 = func_02028114(param_1);
-                ((Obj *) param_1)->unk_46c = ((s32)((((s64) uVar4) * (s64) 0x120 + 0x800) >> 12));
+            uVar4 = func_02028120(param_1);
+            iVar6 = func_02036874(param_1, param_1 + 0x3b4);
+            if (iVar6 < ((s32) ((((s64) uVar4) * (s64) 0x300c + 0x800) >> 12))) {
+                SwapR(0x10, (u8 *) (param_1 + 0x93));
             } else {
-                uVar4 = func_02028114(param_1);
-                ((Obj *) param_1)->unk_46c = -((s32)((((s64) uVar4) * (s64) 0x120 + 0x800) >> 12));
+                SwapR(7, (u8 *) (param_1 + 0x93));
             }
-            SwapByte(5, (u8 *)(param_1 + 0x93));
-            func_0203e5ac(param_1, 0, 0x8e);
-            func_02025dc4(param_1);
-        }
-        break;
-    case 2:
-        func_02024fe0(param_1, (s32) ((Obj *) param_1)->unk_46c);
-        *(T12 *)(param_1 + 0x278) = *(T12 *)(param_1 + 0x26c);
-        func_02039128(param_1);
-        func_02037130(param_1, 0x310);
-        *(T12 *)(param_1 + 0x26c) = *(T12 *)(param_1 + 0x278);
-        ((Obj *) param_1)->unk_468 = ((Obj *) param_1)->unk_468 + 1;
-        if (0xf < ((Obj *) param_1)->unk_468) {
-            ((Obj *) param_1)->unk_464 = 0;
-            ((Obj *) param_1)->unk_468 = 0;
-            SwapByte(5, (u8 *)(param_1 + 0x93));
-            func_0203e5ac(param_1, 0, 0x12);
-            func_0202674c(param_1);
-        }
-        break;
-    case 3:
-        ((Obj *) param_1)->unk_468 = ((Obj *) param_1)->unk_468 + 1;
-        if (0x1e < ((Obj *) param_1)->unk_468) {
-            ((Obj *) param_1)->unk_464 = 0;
-            ((Obj *) param_1)->unk_468 = 0;
-            SwapByte(5, (u8 *)(param_1 + 0x93));
-            func_0203e5ac(param_1, 0, 0x12);
-            func_0202674c(param_1);
-        }
-        break;
+            ((Obj *) param_1)->unk_468 = ((Obj *) param_1)->unk_468 + 1;
+            if (0x3c < ((Obj *) param_1)->unk_468) {
+                ((Obj *) param_1)->unk_464 = 2;
+                ((Obj *) param_1)->unk_468 = 0;
+                iVar6                      = *data_0214da84 * 0x10dcd + 1;
+                *data_0214da84             = iVar6;
+                if ((u16) (((u32) iVar6 << 16) >> 31) != 0) {
+                    uVar4                      = func_02028114(param_1);
+                    ((Obj *) param_1)->unk_46c = ((s32) ((((s64) uVar4) * (s64) 0x120 + 0x800) >> 12));
+                } else {
+                    uVar4                      = func_02028114(param_1);
+                    ((Obj *) param_1)->unk_46c = -((s32) ((((s64) uVar4) * (s64) 0x120 + 0x800) >> 12));
+                }
+                SwapByte(5, (u8 *) (param_1 + 0x93));
+                func_0203e5ac(param_1, 0, 0x8e);
+                func_02025dc4(param_1);
+            }
+            break;
+        case 2:
+            func_02024fe0(param_1, (s32) ((Obj *) param_1)->unk_46c);
+            *(T12 *) (param_1 + 0x278) = *(T12 *) (param_1 + 0x26c);
+            func_02039128(param_1);
+            func_02037130(param_1, 0x310);
+            *(T12 *) (param_1 + 0x26c) = *(T12 *) (param_1 + 0x278);
+            ((Obj *) param_1)->unk_468 = ((Obj *) param_1)->unk_468 + 1;
+            if (0xf < ((Obj *) param_1)->unk_468) {
+                ((Obj *) param_1)->unk_464 = 0;
+                ((Obj *) param_1)->unk_468 = 0;
+                SwapByte(5, (u8 *) (param_1 + 0x93));
+                func_0203e5ac(param_1, 0, 0x12);
+                func_0202674c(param_1);
+            }
+            break;
+        case 3:
+            ((Obj *) param_1)->unk_468 = ((Obj *) param_1)->unk_468 + 1;
+            if (0x1e < ((Obj *) param_1)->unk_468) {
+                ((Obj *) param_1)->unk_464 = 0;
+                ((Obj *) param_1)->unk_468 = 0;
+                SwapByte(5, (u8 *) (param_1 + 0x93));
+                func_0203e5ac(param_1, 0, 0x12);
+                func_0202674c(param_1);
+            }
+            break;
     }
     if (((Obj *) param_1)->unk_fc != 100) {
         return;

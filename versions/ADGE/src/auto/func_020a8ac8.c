@@ -45,9 +45,9 @@ void func_020a8ac8(Obj *param_1, void *param_2, s32 *param_3) {
             return;
         case 1:
             v = param_1->unk_124;
-            func_01ff832c(-(((s32) (((s64) v * (0x800) + 0x800) >> 12)) +
-                            ((s32) (((s64) (param_1->unk_128) * (0x333) + 0x800) >> 12))),
-                          &loc[3], aiStack_40, param_3);
+            func_01ff832c(
+                -(((s32) (((s64) v * (0x800) + 0x800) >> 12)) + ((s32) (((s64) (param_1->unk_128) * (0x333) + 0x800) >> 12))),
+                &loc[3], aiStack_40, param_3);
             func_01ff832c(((s32) (((s64) (param_1->unk_128) * (0xccd) + 0x800) >> 12)), loc, param_3, param_3);
             return;
         case 2:
@@ -56,8 +56,7 @@ void func_020a8ac8(Obj *param_1, void *param_2, s32 *param_3) {
             func_01ff832c(param_1->unk_128 - x, loc, param_3, param_3);
             return;
         case 3:
-            func_01ff832c(-((s32) (((s64) (param_1->unk_124) * (0xb33) + 0x800) >> 12)), &loc[3], aiStack_40,
-                          param_3);
+            func_01ff832c(-((s32) (((s64) (param_1->unk_124) * (0xb33) + 0x800) >> 12)), &loc[3], aiStack_40, param_3);
             func_01ff832c(param_1->unk_128, loc, param_3, param_3);
             return;
         case 4:

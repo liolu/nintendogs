@@ -15,8 +15,8 @@ extern void func_02026b9c(u8 *p);
 extern u8 func_02025690(u8 *p);
 
 u8 func_02058a50(u8 *param_1) {
-    s32 k             = 0xff;
-    u8 *q             = param_1 + 256;
+    s32 k               = 0xff;
+    u8 *q               = param_1 + 256;
     ((Obj *) q)->unk_52 = k;
     SwapV(1, param_1 + 151);
     func_02026b9c(param_1);

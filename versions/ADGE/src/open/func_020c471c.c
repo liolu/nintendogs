@@ -1,5 +1,7 @@
 #include "m2c.h"
-#include "globals.h"
+
+extern s32 data_02140c18;
+extern s32 data_02140c14;
 
 typedef struct {
     u8 unk_00[0xc];
@@ -82,11 +84,9 @@ void func_020c471c(Obj *arg0) {
 
     p = (Unk1 *) (arg0->unk_214);
     q = (Unk2 *) (p->unk_00);
-    func_020b26f0(arg0, q->unk_48, q->unk_4c, q->unk_50,
-                  q->unk_54, q->unk_58, 4);
-    func_020aff08(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108,
-                  func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020c4920, 0, &func_020c48ec,
-                  &func_020c48d0, &func_020c48c4);
+    func_020b26f0(arg0, q->unk_48, q->unk_4c, q->unk_50, q->unk_54, q->unk_58, 4);
+    func_020aff08(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108, func_020b1d6c(arg0->unk_a0, arg0->unk_f8),
+                  &func_020c4920, 0, &func_020c48ec, &func_020c48d0, &func_020c48c4);
     val    = data_02140c18;
     a2     = arg0->unk_dc;
     a1     = arg0->unk_d8;
@@ -102,17 +102,17 @@ void func_020c471c(Obj *arg0) {
     vec[5] = a2;
     func_01ff832c(-val, vec, (void *) ((u8 *) (u8 *) arg0 + 0xBC), (void *) ((u8 *) (u8 *) arg0 + 0xBC));
     func_01ff832c(-data_02140c14, &vec[3], (void *) ((u8 *) (u8 *) arg0 + 0xBC), (void *) ((u8 *) (u8 *) arg0 + 0xBC));
-    if ((((Unk3 *) data_0215a064)->unk_84 & 1) && (((Unk4 *) data_021555f8)->unk_24 == 0) &&
-        (arg0->unk_8a == 3) && (func_02099660() != 0)) {
+    if ((((Unk3 *) data_0215a064)->unk_84 & 1) && (((Unk4 *) data_021555f8)->unk_24 == 0) && (arg0->unk_8a == 3) &&
+        (func_02099660() != 0)) {
         return;
     }
     if (p->unk_04 != 0) {
         return;
     }
-    p7c                         = (Unk6 *) (arg0->unk_7c);
-    p74                         = (Unk5 *) (arg0->unk_74);
+    p7c         = (Unk6 *) (arg0->unk_7c);
+    p74         = (Unk5 *) (arg0->unk_74);
     p74->unk_20 = 0;
-    p7c->unk_0c  = 0;
+    p7c->unk_0c = 0;
     func_0208b9c8((u8 *) (u8 *) arg0 + 0x190, 8);
     p->unk_04 = 1;
     func_0208b340((u8 *) (u8 *) arg0 + 0x190);

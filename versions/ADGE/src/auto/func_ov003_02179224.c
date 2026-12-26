@@ -21,8 +21,8 @@ void func_ov003_02179224(Obj *arg0) {
     if (func_0203547c(arg0, 0x18) == 0) {
         return;
     }
-    temp_r0                       = func_02028114(arg0);
-    v                             = (s64) temp_r0 * -0x40 + 0x800;
+    temp_r0       = func_02028114(arg0);
+    v             = (s64) temp_r0 * -0x40 + 0x800;
     arg0->unk_25c = (s32) (v >> 0xC);
     arg0->unk_264 = (s32) (0 - (arg0->unk_25c * 0x10));
 }

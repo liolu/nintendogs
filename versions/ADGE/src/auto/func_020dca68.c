@@ -12,7 +12,7 @@ typedef struct {
 
 void func_020dca68(Obj *arg0) {
     if (arg0->unk_00 != 0) {
-        arg0->unk_04    = 1;
+        arg0->unk_04 = 1;
         arg0->unk_58 = 0;
         arg0->unk_54 = 0;
     }

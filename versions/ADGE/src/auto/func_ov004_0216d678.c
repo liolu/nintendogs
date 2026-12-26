@@ -7,15 +7,16 @@ typedef struct {
     u32 unk_e0;
 } Obj;
 
-typedef struct { u32 w[3]; } T12;
+typedef struct {
+    u32 w[3];
+} T12;
 
-void func_ov004_0216d678(u8 *param_1)
-{
+void func_ov004_0216d678(u8 *param_1) {
     T12 t;
-    t.w[0] = 0xffff8000u;
-    t.w[1] = 18432;
-    t.w[2] = 4096;
+    t.w[0]                    = 0xffff8000u;
+    t.w[1]                    = 18432;
+    t.w[2]                    = 4096;
     ((Obj *) param_1)->unk_e0 = 0;
-    param_1[164] = 0;
-    *(T12 *)(param_1 + 168) = t;
+    param_1[164]              = 0;
+    *(T12 *) (param_1 + 168)  = t;
 }

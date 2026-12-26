@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -26,10 +27,8 @@ extern M2C_UNK func_02088618;
 extern M2C_UNK func_020886a8;
 extern M2C_UNK func_020886b0;
 
-extern u32 data_021541c0;
 extern RomRegion data_021541c4;
 extern RomRegion data_021541cc;
-extern M2C_UNK data_021541d4;
 
 #pragma opt_propagation off
 void func_02088468(u32 dma_no) {

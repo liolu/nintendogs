@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -29,7 +30,7 @@ void func_020ad4c8(Obj *arg0) {
             p = (s32 *) arg0->unk_214;
             func_020a7fdc((s32) arg0, (void *) ((s32) arg0 + 0xC8));
             arg0->unk_a8 = 0;
-            p[3]                   = data_0213eaa0;
+            p[3]         = data_0213eaa0;
             break;
         case 4:
             func_020ad578((s32) arg0);

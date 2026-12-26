@@ -2,7 +2,9 @@
 /* func_020e4260 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-typedef struct { s32 x, y, z; } VecFx32;
+typedef struct {
+    s32 x, y, z;
+} VecFx32;
 
 typedef struct {
     u8 unk_00[4];
@@ -42,23 +44,19 @@ extern void func_0208b3dc(void *p, s32 a, s32 b);
 extern void func_020f67d4(Obj *p);
 extern void func_0208b5c4(void *p, s32 a);
 
-
-static inline u16 RandM(u16 mask)
-{
-    u32 s = *data_021555f8 * 0x10dcd + 1;
+static inline u16 RandM(u16 mask) {
+    u32 s          = *data_021555f8 * 0x10dcd + 1;
     *data_021555f8 = s;
-    return (u16)(s & mask);
+    return (u16) (s & mask);
 }
 
-static inline void VEC_Set(VecFx32 *a, s32 x, s32 y, s32 z)
-{
+static inline void VEC_Set(VecFx32 *a, s32 x, s32 y, s32 z) {
     a->x = x;
     a->y = y;
     a->z = z;
 }
 
-void func_020f5f64(Obj *p)
-{
+void func_020f5f64(Obj *p) {
     State *st = p->state;
 
     func_02044980(p->f9c);
@@ -72,7 +70,8 @@ void func_020f5f64(Obj *p)
         } else if (p->scale.x < 0x1806) {
             s32 r = func_02067ca0(p->scale.x, 0x1806);
             s32 d = 0x10f6 - r;
-            d = ((s32)(((s64) d * (164) + 0x800) >> 12)) + (((s32)(((s64)((s16)RandM(0xfff)) * (0x1000) + 0x800) >> 12)) >> 10);
+            d     = ((s32) (((s64) d * (164) + 0x800) >> 12)) +
+                (((s32) (((s64) ((s16) RandM(0xfff)) * (0x1000) + 0x800) >> 12)) >> 10);
             p->scale.x += d;
             p->scale.y += d;
             p->scale.z += d;
@@ -101,6 +100,6 @@ void func_020f5f64(Obj *p)
     }
     p->scale.y = p->scale.x;
     p->scale.z = p->scale.x;
-    p->fac = ((s32)(((s64)(p->scale.x) * (0xb00) + 0x800) >> 12));
+    p->fac     = ((s32) (((s64) (p->scale.x) * (0xb00) + 0x800) >> 12));
     VEC_Set(&p->child->scale, p->fac, p->fac, p->fac);
 }

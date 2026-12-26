@@ -21,9 +21,9 @@ void func_02081c64(M2C_UNK);
 void func_02081310(Obj *arg0, s32 arg1) {
     Unk1 *var_r5;
 
-    *(u16 *) 0x04000060          = (*(u16 *) 0x04000060 & ~0x3000) | 8;
-    arg0->unk_38 = arg1;
-    var_r5                       = (Unk1 *) (arg0->unk_04);
+    *(u16 *) 0x04000060 = (*(u16 *) 0x04000060 & ~0x3000) | 8;
+    arg0->unk_38        = arg1;
+    var_r5              = (Unk1 *) (arg0->unk_04);
     if (var_r5 == NULL) {
         return;
     }

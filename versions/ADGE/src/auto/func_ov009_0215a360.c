@@ -25,8 +25,8 @@ void func_ov009_0215a360(Unk1 *arg0) {
         }
     }
     if ((u16) (((Obj *) data_0214d5fc)->unk_02 & 0x80) != 0) {
-        lim                    = 0x3f00;
-        lim                    = 0 - lim;
+        lim          = 0x3f00;
+        lim          = 0 - lim;
         arg0->unk_6c = arg0->unk_6c - 0x100;
         if (arg0->unk_6c < lim) {
             arg0->unk_6c = lim;

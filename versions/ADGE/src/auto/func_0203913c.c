@@ -1,7 +1,10 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_0203945c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u8 data_02139e0c[];
 
 typedef struct {
     u8 unk_00[0xea];
@@ -16,10 +19,7 @@ typedef struct {
     s32 unk_2a8;
 } Obj;
 
-extern u32 data_0214da84;
-
-u32 func_0203913c(u8 *param_1, s32 *param_2, u8 param_3)
-{
+u32 func_0203913c(u8 *param_1, s32 *param_2, u8 param_3) {
     u32 v;
     u32 five;
     u32 t;
@@ -28,27 +28,29 @@ u32 func_0203913c(u8 *param_1, s32 *param_2, u8 param_3)
     s32 d0;
     s32 d1;
 
-    d0 = param_2[0] - ((Obj *) param_1)->unk_2a0;
-    d1 = param_2[2] - ((Obj *) param_1)->unk_2a8;
-    s = (s16)((s32)(((s64)d0 * ((Obj *) param_1)->unk_18c + 0x800) >> 12) + (s32)(((s64)d1 * ((Obj *) param_1)->unk_194 + 0x800) >> 12) >= 0);
-    t = data_02139e0c[(s8)param_1[0x8d]];
-    g = (u8 *)data_0214da84;
-    v = *(u32 *)g * 0x10dcd;
-    v = v + 1;
-    five = (u16)(((u32)(u16)v * 5) >> 16) + 5;
-    *(u32 *)g = v;
+    d0         = param_2[0] - ((Obj *) param_1)->unk_2a0;
+    d1         = param_2[2] - ((Obj *) param_1)->unk_2a8;
+    s          = (s16) ((s32) (((s64) d0 * ((Obj *) param_1)->unk_18c + 0x800) >> 12) +
+                   (s32) (((s64) d1 * ((Obj *) param_1)->unk_194 + 0x800) >> 12) >=
+               0);
+    t          = data_02139e0c[(s8) param_1[0x8d]];
+    g          = (u8 *) data_0214da84;
+    v          = *(u32 *) g * 0x10dcd;
+    v          = v + 1;
+    five       = (u16) (((u32) (u16) v * 5) >> 16) + 5;
+    *(u32 *) g = v;
     switch (five - t) {
-    case 0:
-        ((Obj *) param_1)->unk_ea = 0x259;
-        param_1[138] = param_3;
-        return 1;
-    case 1:
-        ((Obj *) param_1)->unk_ea = s + 0x25a;
-        param_1[138] = param_3;
-        return 1;
-    default:
-        ((Obj *) param_1)->unk_ea = s + 0x25c;
-        param_1[138] = param_3;
-        return 1;
+        case 0:
+            ((Obj *) param_1)->unk_ea = 0x259;
+            param_1[138]              = param_3;
+            return 1;
+        case 1:
+            ((Obj *) param_1)->unk_ea = s + 0x25a;
+            param_1[138]              = param_3;
+            return 1;
+        default:
+            ((Obj *) param_1)->unk_ea = s + 0x25c;
+            param_1[138]              = param_3;
+            return 1;
     }
 }

@@ -24,14 +24,14 @@ typedef struct {
 extern M2C_UNK data_0214d5fc;
 
 void func_020063bc(void) {
-    ((Obj *) &data_0214d5fc)->unk_00    = 0;
-    ((Obj *) &data_0214d5fc)->unk_02    = 0;
-    ((Obj *) &data_0214d5fc)->unk_04    = 0;
-    ((Obj *) &data_0214d5fc)->unk_06    = 0;
-    ((Obj *) &data_0214d5fc)->unk_08    = 0;
-    ((Obj *) &data_0214d5fc)->unk_0a  = 0;
-    ((Obj *) &data_0214d5fc)->unk_0c  = 0;
-    ((Obj *) &data_0214d5fc)->unk_0e  = 0x14;
+    ((Obj *) &data_0214d5fc)->unk_00 = 0;
+    ((Obj *) &data_0214d5fc)->unk_02 = 0;
+    ((Obj *) &data_0214d5fc)->unk_04 = 0;
+    ((Obj *) &data_0214d5fc)->unk_06 = 0;
+    ((Obj *) &data_0214d5fc)->unk_08 = 0;
+    ((Obj *) &data_0214d5fc)->unk_0a = 0;
+    ((Obj *) &data_0214d5fc)->unk_0c = 0;
+    ((Obj *) &data_0214d5fc)->unk_0e = 0x14;
     ((Obj *) &data_0214d5fc)->unk_10 = 8;
     ((Obj *) &data_0214d5fc)->unk_12 = 0;
     ((Obj *) &data_0214d5fc)->unk_14 = 0;

@@ -7,17 +7,15 @@ typedef struct {
     u16 unk_02;
 } Obj;
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_0200669c(u8 *p)
-{
+void func_0200669c(u8 *p) {
     u32 c = 0xff;
-    SwapByte(c, (u8 *)p);
-    SwapByte(c, (u8 *)(p + 1));
+    SwapByte(c, (u8 *) p);
+    SwapByte(c, (u8 *) (p + 1));
     ((Obj *) p)->unk_02 = 0;
 }

@@ -15,14 +15,15 @@ typedef struct {
     u16 unk_112;
 } Obj;
 
-void func_02029008(Obj *param_1, u16 param_2, u8 param_3)
-{
+void func_02029008(Obj *param_1, u16 param_2, u8 param_3) {
     s32 s;
     s32 i;
     s32 b;
 
     s = param_1->unk_f0;
-    if (s < 4) goto L20;
+    if (s < 4) {
+        goto L20;
+    }
     if (s <= 8) {
         b = 1;
         goto L60;
@@ -33,13 +34,17 @@ L20:
         goto L60;
     }
     i = param_1->unk_ea;
-    if (i < 15) goto L44;
+    if (i < 15) {
+        goto L44;
+    }
     if (i <= 75) {
         b = 1;
         goto L60;
     }
 L44:
-    if (i < 0x119) goto L5c;
+    if (i < 0x119) {
+        goto L5c;
+    }
     if (i <= 316) {
         b = 1;
         goto L60;
@@ -52,13 +57,17 @@ L60:
         goto Lc0;
     }
     i = param_1->unk_ea;
-    if (i < 0x478) goto L8c;
+    if (i < 0x478) {
+        goto L8c;
+    }
     if (i <= 0x47e) {
         b = 0;
         goto Lc0;
     }
 L8c:
-    if (i < 0x4c7) goto La8;
+    if (i < 0x4c7) {
+        goto La8;
+    }
     if (i <= 0x4ca) {
         b = 0;
         goto Lc0;
@@ -74,9 +83,11 @@ La8:
         b = 1;
     }
 Lc0:
-    if (b == 0) return;
-    param_1->unk_a8 = 1;
+    if (b == 0) {
+        return;
+    }
+    param_1->unk_a8  = 1;
     param_1->unk_112 = 0;
-    param_1->unk_f0 = param_2;
-    param_1->unk_a5 = param_3;
+    param_1->unk_f0  = param_2;
+    param_1->unk_a5  = param_3;
 }

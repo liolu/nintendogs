@@ -123,10 +123,8 @@ void func_020f7eec(Obj *param_1) {
             if (iVar3 >= 0x266) {
                 fl = ((u16 *) data_0214d5fc)[1];
                 if (((u16) (fl & 1)) == 0 && ((u16) (fl & 2)) == 0 && iVar7[0x34 / 4] == 0) {
-                    param_1->unk_b0 =
-                        param_1->unk_b0 + ((s32) (((s64) (s32) iVar4 * (loc[0]) + 0x800) >> 12));
-                    param_1->unk_b8 =
-                        param_1->unk_b8 + ((s32) (((s64) (s32) (iVar7[2]) * (loc[2]) + 0x800) >> 12));
+                    param_1->unk_b0 = param_1->unk_b0 + ((s32) (((s64) (s32) iVar4 * (loc[0]) + 0x800) >> 12));
+                    param_1->unk_b8 = param_1->unk_b8 + ((s32) (((s64) (s32) (iVar7[2]) * (loc[2]) + 0x800) >> 12));
                     iVar7[0x34 / 4] = 1;
                 }
             }
@@ -158,10 +156,8 @@ void func_020f7eec(Obj *param_1) {
             if (iVar3 >= 0x266) {
                 fl = ((u16 *) data_0214d5fc)[1];
                 if (((u16) (fl & 1)) == 0 && ((u16) (fl & 2)) == 0 && iVar7[0x34 / 4] == 0) {
-                    param_1->unk_b0 =
-                        param_1->unk_b0 + ((s32) (((s64) (s32) iVar5 * (loc[0]) + 0x800) >> 12));
-                    param_1->unk_b8 =
-                        param_1->unk_b8 + ((s32) (((s64) (s32) (iVar7[2]) * (loc[2]) + 0x800) >> 12));
+                    param_1->unk_b0 = param_1->unk_b0 + ((s32) (((s64) (s32) iVar5 * (loc[0]) + 0x800) >> 12));
+                    param_1->unk_b8 = param_1->unk_b8 + ((s32) (((s64) (s32) (iVar7[2]) * (loc[2]) + 0x800) >> 12));
                     iVar7[0x34 / 4] = 1;
                 }
             }
@@ -209,7 +205,7 @@ void func_020f7eec(Obj *param_1) {
     }
     param_1->unk_b0 = param_1->unk_b0 - (param_1->unk_b0 >> 4);
     param_1->unk_b8 = param_1->unk_b8 - (param_1->unk_b8 >> 4);
-    iVar6                     = param_1->unk_b0;
+    iVar6           = param_1->unk_b0;
     if (iVar6 <= 0) {
         iVar6 = -iVar6;
     }

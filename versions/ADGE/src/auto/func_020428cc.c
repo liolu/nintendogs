@@ -2,6 +2,8 @@
 /* func_02042bec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xea];
     u16 unk_ea;
@@ -31,15 +33,11 @@ typedef struct {
     s8 unk_09;
 } Obj;
 
-extern u8 *data_0214da84;
-extern u8 *data_0215a064;
-
-u32 func_020428cc(s32 param_1)
-{
+u32 func_020428cc(s32 param_1) {
     u32 flag;
     u8 *v;
     u8 *iv;
-    v = data_0214da84;
+    v = ((u8 *) data_0214da84);
     if (((Obj *) v)->unk_09 == -1) {
         flag = 0;
         if (((Unk1 *) data_0215a064)->unk_26 == 2 && ((Unk1 *) data_0215a064)->unk_2e == 1) {
@@ -49,19 +47,19 @@ u32 func_020428cc(s32 param_1)
             if (param_1 < 0 || param_1 >= 3) {
                 iv = NULL;
             } else {
-                iv = *(u8 **)(v + param_1 * 4 + 0x54);
+                iv = *(u8 **) (v + param_1 * 4 + 0x54);
             }
             if (iv != 0) {
-                v[9] = (u8)param_1;
-                ((Unk2 *) data_0214da84)->unk_40 = 0;
-                ((Unk3 *) iv)->unk_ea = 0x478;
-                iv[164] = 0;
-                ((Unk3 *) iv)->unk_f2 = 0;
-                iv[166] = 0;
-                ((Unk3 *) iv)->unk_116 = 0;
-                iv[163] = 0;
-                ((Unk3 *) iv)->unk_f8 = -1;
-                ((Unk3 *) iv)->unk_118 = 0;
+                v[9]                                      = (u8) param_1;
+                ((Unk2 *) ((u8 *) data_0214da84))->unk_40 = 0;
+                ((Unk3 *) iv)->unk_ea                     = 0x478;
+                iv[164]                                   = 0;
+                ((Unk3 *) iv)->unk_f2                     = 0;
+                iv[166]                                   = 0;
+                ((Unk3 *) iv)->unk_116                    = 0;
+                iv[163]                                   = 0;
+                ((Unk3 *) iv)->unk_f8                     = -1;
+                ((Unk3 *) iv)->unk_118                    = 0;
                 return 1;
             }
         }

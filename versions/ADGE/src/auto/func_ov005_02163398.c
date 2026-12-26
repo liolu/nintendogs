@@ -10,15 +10,14 @@ typedef struct {
 extern void func_020264e4(u8 *p);
 extern u8 func_02025594(u8 *p);
 
-u8 func_ov005_02163398(Obj *param_1)
-{
+u8 func_ov005_02163398(Obj *param_1) {
     u8 *r;
     u32 v;
 
     param_1->unk_152 = 9;
-    r = (u8 *) param_1 + 147;
-    v = 3;
-    *(u8 *) r = (u8) v;
+    r                = (u8 *) param_1 + 147;
+    v                = 3;
+    *(u8 *) r        = (u8) v;
     func_020264e4((u8 *) param_1);
     return func_02025594((u8 *) param_1);
 }

@@ -1,7 +1,10 @@
 /* compiler: 1.2/base -pragma "opt_lifetimes off" */
 /* func_020bd1f0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u32 data_0213e71c;
 
 typedef struct {
     u8 unk_00[0x20];
@@ -44,7 +47,6 @@ typedef struct {
     u32 unk_34;
 } Obj;
 
-extern u32 data_021555f8;
 extern u32 func_020c8354(u8 *p, u32 i);
 extern void func_020a6ff8(u8 *p, void (*f)(u8 *, u32));
 
@@ -81,10 +83,10 @@ void func_020a6df8(void) {
     if (n1 > 0) {
         off1 = i1;
         do {
-            u8 *b1                 = *(u8 **) (*(u8 **) &data_021555f8 + 0x28);
-            el1                    = (Unk1 *) (*(u8 **) (b1 + off1 + 0x1b0));
+            u8 *b1       = *(u8 **) (*(u8 **) &data_021555f8 + 0x28);
+            el1          = (Unk1 *) (*(u8 **) (b1 + off1 + 0x1b0));
             el1->unk_1ec = func_020c8354(b1, i1);
-            i1                     = (s16) (i1 + 1);
+            i1           = (s16) (i1 + 1);
             off1 += 12;
         } while (i1 < n1);
     }
@@ -148,14 +150,14 @@ void func_020a6df8(void) {
         pc((u8 *) el2, base->unk_28);
         el2->unk_9c = 0;
         el2->unk_88 = *(s16 *) ((*(u8 **) &data_021555f8) + 0x20);
-        i2                    = (s16) (i2 + 1);
+        i2          = (s16) (i2 + 1);
         q2 += 12;
         {
-            Unk5 *pb                                       = (Unk5 *) ((*(u8 **) &data_021555f8));
+            Unk5 *pb                                  = (Unk5 *) ((*(u8 **) &data_021555f8));
             *(u32 *) ((u8 *) pb + pb->unk_20 * 4 + 4) = (u32) (u8 *) el2;
         }
         {
-            Unk6 *pq               = (Unk6 *) ((*(u8 **) &data_021555f8));
+            Unk6 *pq   = (Unk6 *) ((*(u8 **) &data_021555f8));
             pq->unk_20 = pq->unk_20 + 1;
         }
     } while (i2 < n2);

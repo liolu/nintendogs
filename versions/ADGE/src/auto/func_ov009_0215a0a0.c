@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
 u16 func_02003a00(void);
 void func_02003aa0(void *a, void *b);
 void func_02003bd4(void);
@@ -14,8 +16,6 @@ void func_020c6e68(void);
 void func_020c7740(void);
 void func_ov009_0215a14c(void);
 void func_ov009_0215a47c(void);
-extern u16 data_0214d5fc;
-extern s32 data_ov009_0215ad80;
 extern void func_ov009_0215a148(void);
 extern void func_ov009_0215a14c(void);
 

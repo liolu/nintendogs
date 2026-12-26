@@ -17,37 +17,35 @@ extern void func_0202674c(u8 *p);
 extern void func_02025ba0(u8 *p);
 extern void func_02023644(u8 *p, u32 a, u32 b);
 
-static inline void SwapByte(u32 v, u8 *p)
-{
+static inline void SwapByte(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
-void func_ov003_02162b7c(u8 *param_1)
-{
+void func_ov003_02162b7c(u8 *param_1) {
     ((Obj *) param_1)->unk_152 = 0x12;
-    SwapByte(5, (u8 *)(param_1 + 147));
+    SwapByte(5, (u8 *) (param_1 + 147));
     func_0202674c(param_1);
     func_02025ba0(param_1);
     switch (((Obj *) param_1)->unk_ee) {
-    case 0x39c:
-    case 0x39e:
-    case 0x3a0:
-    case 0x3a2:
-        SwapByte(7, (u8 *)(param_1 + 152));
-        break;
-    case 0x39d:
-    case 0x39f:
-    case 0x3a1:
-    case 0x3a3:
-        SwapByte(8, (u8 *)(param_1 + 152));
-        break;
-    default:
-        if (((Obj *) param_1)->unk_96 == 1) {
-            SwapByte(7, (u8 *)(param_1 + 152));
-        } else {
-            SwapByte(8, (u8 *)(param_1 + 152));
-        }
-        break;
+        case 0x39c:
+        case 0x39e:
+        case 0x3a0:
+        case 0x3a2:
+            SwapByte(7, (u8 *) (param_1 + 152));
+            break;
+        case 0x39d:
+        case 0x39f:
+        case 0x3a1:
+        case 0x3a3:
+            SwapByte(8, (u8 *) (param_1 + 152));
+            break;
+        default:
+            if (((Obj *) param_1)->unk_96 == 1) {
+                SwapByte(7, (u8 *) (param_1 + 152));
+            } else {
+                SwapByte(8, (u8 *) (param_1 + 152));
+            }
+            break;
     }
     if (((Obj *) param_1)->unk_98 == 7) {
         func_02023644(param_1, 0x23, 3);

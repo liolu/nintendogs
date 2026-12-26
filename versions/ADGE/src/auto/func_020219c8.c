@@ -222,18 +222,18 @@ F2:
     }
     {
         s8 v88;
-        v88                                  = ((Unk3 *) p)->unk_88;
+        v88                              = ((Unk3 *) p)->unk_88;
         ((Unk2 *) data_0214da84)->unk_05 = v88;
-        ((Unk3 *) p)->unk_f6                  = iVar7;
-        ((Unk3 *) p)->unk_f4                  = uVar3;
-        ((Unk3 *) p)->unk_a7                  = (u8) cls;
-        ((Unk3 *) p)->unk_a8                  = 1;
-        ((Unk3 *) p)->unk_112              = 0;
-        ((Unk3 *) p)->unk_f0                  = 4;
-        ((Unk3 *) p)->unk_a5                  = 0;
-        ((Unk2 *) data_0214da84)->unk_0e       = 0;
-        ((Unk2 *) data_0214da84)->unk_0f       = 1;
-        ((Unk2 *) data_0214da84)->unk_24      = 180;
+        ((Unk3 *) p)->unk_f6             = iVar7;
+        ((Unk3 *) p)->unk_f4             = uVar3;
+        ((Unk3 *) p)->unk_a7             = (u8) cls;
+        ((Unk3 *) p)->unk_a8             = 1;
+        ((Unk3 *) p)->unk_112            = 0;
+        ((Unk3 *) p)->unk_f0             = 4;
+        ((Unk3 *) p)->unk_a5             = 0;
+        ((Unk2 *) data_0214da84)->unk_0e = 0;
+        ((Unk2 *) data_0214da84)->unk_0f = 1;
+        ((Unk2 *) data_0214da84)->unk_24 = 180;
         func_02022438(p);
         {
             s8 i;

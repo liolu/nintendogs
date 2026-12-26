@@ -2,6 +2,8 @@
 /* func_0200d21c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x6c];
     u32 unk_6c;
@@ -34,10 +36,12 @@ typedef struct {
     u8 *unk_1c;
 } Obj;
 
-typedef struct { u32 a; u32 b; u32 c; } Tri3;
+typedef struct {
+    u32 a;
+    u32 b;
+    u32 c;
+} Tri3;
 
-extern u8 *data_0214da7c;
-extern u8 *data_0215a04c;
 extern u8 *func_0200c488(s32 a, s32 b);
 extern u8 *func_020a5fcc(void);
 extern void func_020a5a1c(s32 a, s32 b);
@@ -50,9 +54,7 @@ extern void func_0208e824(s32 a);
 extern void func_0203e5e8(u8 *p, s32 a);
 extern void func_02042864(s32 a);
 
-
-void func_0200d20c(Unk2 *param_1)
-{
+void func_0200d20c(Unk2 *param_1) {
     s32 bVar1;
     u32 old918;
     s32 diff;
@@ -64,36 +66,36 @@ void func_0200d20c(Unk2 *param_1)
     Unk3 *q;
 
     bVar1 = 0;
-    iVar5 = (Unk1 *) ((s32)func_0200c488(13, 0));
+    iVar5 = (Unk1 *) ((s32) func_0200c488(13, 0));
     if ((s32) iVar5 != 0) {
-        psVar11 = (s16 *)(((Obj *) data_0214da7c)->unk_18 + (s16)iVar5->unk_20 * 36);
+        psVar11 = (s16 *) (((Obj *) data_0214da7c)->unk_18 + (s16) iVar5->unk_20 * 36);
         if (psVar11 != 0) {
-            puVar10 = (u32 *)(((Obj *) data_0214da7c)->unk_1c + (s16)(*psVar11 + param_1->unk_464) * 68);
+            puVar10 = (u32 *) (((Obj *) data_0214da7c)->unk_1c + (s16) (*psVar11 + param_1->unk_464) * 68);
             if (puVar10 != 0) {
-                param_1->unk_468 = param_1->unk_468 + 0x20;
-                old918 = param_1->unk_918;
-                diff = (s32)(puVar10[1] - old918);
-                param_1->unk_918 = old918 + (u32)(((s64)diff * (s64)param_1->unk_468 + 0x800) >> 12);
-                *(Tri3 *)((u8 *) param_1 + 0x26c) = *(Tri3 *)puVar10;
+                param_1->unk_468                   = param_1->unk_468 + 0x20;
+                old918                             = param_1->unk_918;
+                diff                               = (s32) (puVar10[1] - old918);
+                param_1->unk_918                   = old918 + (u32) (((s64) diff * (s64) param_1->unk_468 + 0x800) >> 12);
+                *(Tri3 *) ((u8 *) param_1 + 0x26c) = *(Tri3 *) puVar10;
                 func_0203910c((u8 *) param_1);
                 iVar5 = (Unk1 *) func_02037130((u8 *) param_1, 0x102);
                 iVar6 = func_02028114((u8 *) param_1);
-                r8 = (s32) iVar5;
+                r8    = (s32) iVar5;
                 if (r8 < iVar6 * 36) {
                     param_1->unk_464 = param_1->unk_464 + 1;
                     param_1->unk_468 = 0;
                     switch (puVar10[9]) {
-                    case 1:
-                        q = (Unk3 *) (func_020a5fcc() + 136);
-                        q->unk_6c = 1;
-                        func_020a5a1c(0xf, (s8)param_1->unk_88);
-                        param_1->unk_b5 = param_1->unk_b5 | 1;
-                        break;
-                    case 2:
-                        func_020a5a1c(1, -1);
-                        q = (Unk3 *) (func_020a5fcc() + 136);
-                        q->unk_6c = 0;
-                        break;
+                        case 1:
+                            q         = (Unk3 *) (func_020a5fcc() + 136);
+                            q->unk_6c = 1;
+                            func_020a5a1c(0xf, (s8) param_1->unk_88);
+                            param_1->unk_b5 = param_1->unk_b5 | 1;
+                            break;
+                        case 2:
+                            func_020a5a1c(1, -1);
+                            q         = (Unk3 *) (func_020a5fcc() + 136);
+                            q->unk_6c = 0;
+                            break;
                     }
                     if (param_1->unk_464 >= psVar11[1]) {
                         bVar1 = 1;
@@ -114,8 +116,8 @@ void func_0200d20c(Unk2 *param_1)
     func_0208e824(0x3c);
     func_02029248((u8 *) param_1);
     func_0203e5e8((u8 *) param_1, 0x47a);
-    if (*(u16 *)data_0215a04c != 0) {
+    if (*(u16 *) data_0215a04c != 0) {
         return;
     }
-    func_02042864((s8)param_1->unk_88);
+    func_02042864((s8) param_1->unk_88);
 }

@@ -35,13 +35,13 @@ void func_020ca4f4(Obj *arg0, Unk1 *arg1) {
     temp_r2 = (Unk2 *) (arg0->unk_10);
     if (temp_r2 == NULL) {
         arg0->unk_10 = arg1;
-        arg1->unk_08    = arg1;
-        arg1->unk_0c  = arg1;
+        arg1->unk_08 = arg1;
+        arg1->unk_0c = arg1;
         return;
     }
-    temp_r0                          = (Unk3 *) (temp_r2->unk_08);
-    arg1->unk_08      = temp_r0;
+    temp_r0         = (Unk3 *) (temp_r2->unk_08);
+    arg1->unk_08    = temp_r0;
     arg1->unk_0c    = temp_r2;
-    temp_r2->unk_08   = arg1;
+    temp_r2->unk_08 = arg1;
     temp_r0->unk_0c = arg1;
 }

@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x4];
     unsigned short unk_04;
@@ -20,7 +22,6 @@ typedef struct T_s {
     Entry entries[3];
 } T;
 
-extern unsigned char *data_0215a04c;
 extern void func_02111b88(void *, int);
 
 void func_02111220(int id) {
@@ -30,7 +31,7 @@ void func_02111220(int id) {
     Entry *e;
     func_02111b88((unsigned char *) p, 0xC);
     p->unk_04 = 4;
-    p->unk_0e        = id;
+    p->unk_0e = id;
 
     idx = p->unk_0e;
     e   = ((T *) data_0215a04c)->entries + idx;

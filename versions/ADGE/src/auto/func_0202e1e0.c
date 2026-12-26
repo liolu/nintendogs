@@ -2,6 +2,8 @@
 /* func_0202e500 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x72];
     u8 b72;
@@ -25,9 +27,6 @@ typedef struct {
     u8 pad114[0x9e8 - 0x114];
     Owner *owner;
 } Dog;
-
-extern u16 *data_0215a04c;
-extern u32 *data_0214da84;
 
 static inline BOOL IsMode17(Dog *d) {
     return *data_0215a04c == 17 && d->owner->b72 == 4;

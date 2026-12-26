@@ -18,8 +18,7 @@ M2C_UNK func_0208a56c(M2C_UNK, M2C_UNK);
 
 void func_0200df78(Obj *arg0) {
     func_02022b6c((s32) arg0);
-    if (((u32) arg0->unk_fc > 1U) && (arg0->unk_464 == 0) &&
-        (arg0->unk_2a4 == 0)) {
+    if (((u32) arg0->unk_fc > 1U) && (arg0->unk_464 == 0) && (arg0->unk_2a4 == 0)) {
         func_0208a56c(func_02027530((s32) arg0), 0x44);
         func_0208a56c(func_02027530((s32) arg0), 0x43);
         arg0->unk_464 = 1;

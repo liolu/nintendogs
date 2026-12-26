@@ -39,7 +39,6 @@ void func_ov001_0215a660(void) {
         t2            = 192;
         func_0206cbf8(t2, puVar1->ptr, puVar1->cnt << 3);
         iVar2 = (Unk1 *) data_ov001_0215c540;
-        func_020e4d2c(iVar2->unk_c164, iVar2->unk_c160, *(void **) (data_02159e70 + 0x1de8),
-                      (u32) iVar2 + 0xc034, 0);
+        func_020e4d2c(iVar2->unk_c164, iVar2->unk_c160, *(void **) (data_02159e70 + 0x1de8), (u32) iVar2 + 0xc034, 0);
     }
 }

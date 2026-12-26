@@ -12,18 +12,17 @@ typedef struct {
 void func_020264e4(u32 p);
 u32 func_02025850(u32 p);
 
-u32 func_ov003_0216ade8(Obj *param_1)
-{
+u32 func_ov003_0216ade8(Obj *param_1) {
     s16 v;
     u8 *p151;
-    v = param_1->unk_152;
-    p151 = (u8 *)(u32) param_1 + 151;
+    v    = param_1->unk_152;
+    p151 = (u8 *) (u32) param_1 + 151;
     if (v == 153) {
         v = 145;
     }
     param_1->unk_152 = v;
-    param_1->unk_93 = 9;
-    *p151 = 4;
+    param_1->unk_93  = 9;
+    *p151            = 4;
     func_020264e4((u32) param_1);
     return func_02025850((u32) param_1);
 }

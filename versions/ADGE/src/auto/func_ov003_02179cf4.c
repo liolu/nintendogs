@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xf0];
     s16 unk_f0;
@@ -45,8 +47,6 @@ void func_02039128(void *);
 void func_0203e5e8(void *, s32);
 void func_0204496c();
 s32 func_020a5d54();
-extern s32 *data_0214da84;
-extern G *data_0215a048;
 
 void func_ov003_02179cf4(Obj *arg0, s32 arg1) {
     V sp0;
@@ -67,7 +67,7 @@ void func_ov003_02179cf4(Obj *arg0, s32 arg1) {
                 func_02027658(h, &sp0);
                 func_02027644(h, (u8 *) arg0 + 0x3B4);
                 r8 = func_02009bc0(&sp0, (u8 *) arg0 + 0x2A0);
-                r7 = data_0215a048->fc;
+                r7 = ((G *) data_0215a048)->fc;
                 r5 = (s32) ((((s64) r7 * r7) + 0x800) >> 12);
                 if (arg0->unk_464 != 0) {
                     func_02039128((u8 *) arg0);
@@ -78,7 +78,7 @@ void func_ov003_02179cf4(Obj *arg0, s32 arg1) {
                     }
                 } else {
                     func_02027680(h, &spC);
-                    t                       = (s32) ((((s64) r7 * 0x99C) + 0x800) >> 12);
+                    t             = (s32) ((((s64) r7 * 0x99C) + 0x800) >> 12);
                     arg0->unk_26c = (s32) ((((s64) spC.x * t) + 0x800) >> 12);
                     arg0->unk_270 = 0;
                     arg0->unk_274 = (s32) ((((s64) spC.z * t) + 0x800) >> 12);

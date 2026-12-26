@@ -1,6 +1,7 @@
 #include "engine.h"
 #include "m2c.h"
-extern void *data_02159e70;
+
+#include "globals.h"
 void func_020eb804(s32 arg0, u16 *arg1, s32 arg2, s32 arg3) {
     s8 *p;
     u16 idx;

@@ -31,6 +31,5 @@ s32 func_02073328(M2C_UNK arg0, s32 arg1, s32 arg2) {
     if (temp_r0 == NULL) {
         return 0;
     }
-    return func_02073090(arg0, temp_r0->unk_09, temp_r0->unk_04, temp_r0->unk_08, temp_r0,
-                         temp_r0_2, arg1, arg2);
+    return func_02073090(arg0, temp_r0->unk_09, temp_r0->unk_04, temp_r0->unk_08, temp_r0, temp_r0_2, arg1, arg2);
 }

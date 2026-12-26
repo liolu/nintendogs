@@ -38,7 +38,7 @@ void func_020b0e44(Obj *arg0, M2C_UNK arg1) {
             ok = 1;
         } else if (func_02034208(r6) != 0) {
             if (arg0->unk_90 == 3) {
-                rng                                = ((Unk1 *) data_021555f8)->unk_00 * 0x10DCD + 1;
+                rng                              = ((Unk1 *) data_021555f8)->unk_00 * 0x10DCD + 1;
                 ((Unk1 *) data_021555f8)->unk_00 = rng;
                 if ((u16) rng >= 0x4000) {
                     goto fail;

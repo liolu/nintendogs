@@ -1,8 +1,8 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 extern s32 func_02110cc0(s32 arg0, s32 arg1);
-extern char data_02130fb4[];
-extern u16 *data_0215a04c;
 
 typedef struct {
     s32 f0;

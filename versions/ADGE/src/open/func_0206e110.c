@@ -52,12 +52,11 @@ s32 func_0206e110(M2C_UNK arg0, s32 arg1, M2C_UNK arg2) {
                     } else if (r11->unk_32 == 1) {
                         r6->unk_14 = ((Obj *) rec)->unk_10;
                         r6->unk_18 = r4;
-                        r6->unk_20     = (s16) func_02070144();
+                        r6->unk_20 = (s16) func_02070144();
                         r6->unk_1c = 0;
                         func_0206ea70(arg0, 13, arg1, 0);
                         if (r6->unk_1c != 0) {
-                            result = func_0206f2a4(arg2, r8, rec[2], r6->unk_14, r6->unk_18,
-                                                   r6->unk_1c, r6->unk_20);
+                            result = func_0206f2a4(arg2, r8, rec[2], r6->unk_14, r6->unk_18, r6->unk_1c, r6->unk_20);
                         }
                     }
                 }

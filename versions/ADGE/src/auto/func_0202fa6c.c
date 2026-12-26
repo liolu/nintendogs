@@ -1,7 +1,8 @@
 /* compiler: 1.2/base */
 /* func_0202fd8c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_02139be4[];
 
 typedef struct {
     u8 unk_00[0x1c];
@@ -68,7 +69,7 @@ s32 func_0202fa6c(Obj *param_1, u32 param_2) {
     }
     x = *(s16 *) (0x152 + (u8 *) param_1);
     if (20 <= x && x <= 22) {
-        f                         = 1;
+        f               = 1;
         param_1->unk_ea = 0x260;
     } else {
         f = 0;

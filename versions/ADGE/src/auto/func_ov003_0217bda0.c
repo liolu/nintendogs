@@ -37,10 +37,13 @@ extern s32 func_0202cde8(u8 *p, s32 a, u8 *b, s32 c);
 extern void func_ov003_021964c0(u8 *p, u8 *a, s32 b);
 extern void func_ov003_0218a480(u8 *p, s32 a, s32 b);
 
-typedef struct { u32 w0; u32 w1; u32 w2; } Trip3;
+typedef struct {
+    u32 w0;
+    u32 w1;
+    u32 w2;
+} Trip3;
 
-void func_ov003_0217bda0(u8 *param_1, s32 param_2, s32 param_3)
-{
+void func_ov003_0217bda0(u8 *param_1, s32 param_2, s32 param_3) {
     u8 *r4;
     s32 r8;
     u32 v;
@@ -50,20 +53,20 @@ void func_ov003_0217bda0(u8 *param_1, s32 param_2, s32 param_3)
 
     r4 = func_020350fc(param_1);
     switch (((Obj *) param_1)->unk_f0) {
-    case -3:
-    case -2:
-    case -1:
-        goto c4c;
-    case 0:
-        goto c54;
-    case 1:
-    case 2:
-    case 3:
-        goto ca4;
-    case 4:
-        goto c104;
-    default:
-        goto c10c;
+        case -3:
+        case -2:
+        case -1:
+            goto c4c;
+        case 0:
+            goto c54;
+        case 1:
+        case 2:
+        case 3:
+            goto ca4;
+        case 4:
+            goto c104;
+        default:
+            goto c10c;
     }
 c4c:
     func_02029144(param_1);
@@ -72,13 +75,13 @@ c54:
         goto c9c;
     }
     switch (((Obj *) param_1)->unk_8d) {
-    case 0:
-    case 1:
-    case 5:
-    case 6:
-        goto c94;
-    default:
-        goto c8c;
+        case 0:
+        case 1:
+        case 5:
+        case 6:
+            goto c94;
+        default:
+            goto c8c;
     }
 c8c:
     r8 = 300;
@@ -94,15 +97,15 @@ ca4:
         goto cfc;
     }
     switch (((Obj *) param_1)->unk_8d) {
-    case 0:
-    case 3:
-        goto cec;
-    case 4:
-    case 7:
-    case 8:
-        goto cf4;
-    default:
-        goto ce4;
+        case 0:
+        case 3:
+            goto cec;
+        case 4:
+        case 7:
+        case 8:
+            goto cf4;
+        default:
+            goto ce4;
     }
 ce4:
     r8 = 20;
@@ -122,27 +125,27 @@ c104:
 c10c:
     r8 = 80;
 cend:
-    B = *(u8 **)(*(u8 **)data_0215a064 + 0x1c);
-    *(Trip3 *)(param_1 + 948) = *(Trip3 *)(B + 48);
+    B                          = *(u8 **) (*(u8 **) data_0215a064 + 0x1c);
+    *(Trip3 *) (param_1 + 948) = *(Trip3 *) (B + 48);
 
     func_02014b14(param_1, param_2);
     func_ov003_0218414c(param_1);
 
     switch (((Obj *) param_1)->unk_8b) {
-    case 0:
-        goto l0;
-    case 1:
-        goto l1;
-    case 2:
-        goto l2;
-    case 3:
-        goto l3;
-    case 4:
-        goto l4;
-    case 5:
-        goto l5;
-    default:
-        goto done;
+        case 0:
+            goto l0;
+        case 1:
+            goto l1;
+        case 2:
+            goto l2;
+        case 3:
+            goto l3;
+        case 4:
+            goto l4;
+        case 5:
+            goto l5;
+        default:
+            goto done;
     }
 l5:
     func_02039588(param_1);
@@ -168,25 +171,25 @@ done:
         func_0203e5ac(param_1, 2, 1);
     }
     if (((Obj *) param_1)->unk_f0 == 4) {
-        u16 k = *(u16 *)((Obj *) param_1)->unk_9e8;
-        func_0203e5ac(param_1, 3, (s16)(data_0213aa2d[100 * k] + 8));
+        u16 k = *(u16 *) ((Obj *) param_1)->unk_9e8;
+        func_0203e5ac(param_1, 3, (s16) (data_0213aa2d[100 * k] + 8));
         func_0203e5ac(param_1, 2, 0);
     }
     if (((Obj *) param_1)->unk_104 != 0) {
         if (((Obj *) param_1)->unk_f0 == 1 || func_02022e04(param_1, 1) != 0) {
-            pc = *(u32 **)data_0214da84;
-            v = *pc * 0x10dcd + 1;
+            pc  = *(u32 **) data_0214da84;
+            v   = *pc * 0x10dcd + 1;
             *pc = v;
-            switch ((u16)((((u16)v) * 3u) >> 16)) {
-            case 0:
-                func_02028ec4(param_1, 62, 2);
-                break;
-            case 1:
-                func_02028ec4(param_1, 63, 2);
-                break;
-            case 2:
-                func_02028ec4(param_1, 64, 2);
-                break;
+            switch ((u16) ((((u16) v) * 3u) >> 16)) {
+                case 0:
+                    func_02028ec4(param_1, 62, 2);
+                    break;
+                case 1:
+                    func_02028ec4(param_1, 63, 2);
+                    break;
+                case 2:
+                    func_02028ec4(param_1, 64, 2);
+                    break;
             }
         }
     }
@@ -198,14 +201,14 @@ done:
         if (t <= r8 - 20) {
             return;
         }
-        pc = *(u32 **)data_0214da84;
-        v = *pc * 0x10dcd + 1;
+        pc  = *(u32 **) data_0214da84;
+        v   = *pc * 0x10dcd + 1;
         *pc = v;
-        if ((u16)((((u16)v) * 20u) >> 16) != 0) {
+        if ((u16) ((((u16) v) * 20u) >> 16) != 0) {
             return;
         }
     }
-    if (func_0202cde8(param_1, (s16)param_2, r4, 1) != 0) {
+    if (func_0202cde8(param_1, (s16) param_2, r4, 1) != 0) {
         return;
     }
     if (r4 != 0) {

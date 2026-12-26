@@ -54,14 +54,14 @@ u32 func_020cc580(Obj *param_1) {
     iVar5 = (Unk1 *) (param_1->unk_30);
     if (*(s32 *) ((u8 *) param_1 + param_1->unk_34 * 4 + 0x38) == 0) {
         param_1->unk_02 = 3;
-        iVar5                  = (Unk1 *) ((u8 *) func_020cbc18(param_1->unk_2c, iVar5->unk_02));
+        iVar5           = (Unk1 *) ((u8 *) func_020cbc18(param_1->unk_2c, iVar5->unk_02));
         *(s32 *) ((u8 *) param_1 + param_1->unk_34 * 4 + 0x38) = (s32) (u8 *) iVar5;
         return 0;
     }
     param_1->unk_06 = param_1->unk_06 + 1;
     if (param_1->unk_06 >= param_1->unk_04) {
         *(u16 *) ((u8 *) param_1 + 6) = 0;
-        flag                   = 1;
+        flag                          = 1;
     }
     if (flag == 0) {
         goto fin;
@@ -72,12 +72,12 @@ u32 func_020cc580(Obj *param_1) {
         goto fin;
     }
     if (param_1->unk_10 != 0) {
-        uVar1                   = func_020cb204(uVar1);
+        uVar1                          = func_020cb204(uVar1);
         *(u16 *) ((u8 *) param_1 + 16) = 0;
     }
     if (uVar1 != 0) {
         *(u16 *) ((u8 *) param_1 + param_1->unk_58 * 2 + 90) = (u16) uVar1;
-        param_1->unk_58                               = param_1->unk_58 + 1;
+        param_1->unk_58                                      = param_1->unk_58 + 1;
     }
     uVar4 = 1;
     if (uVar1 != 0) {
@@ -93,41 +93,41 @@ u32 func_020cc580(Obj *param_1) {
     if (uVar1 == 0xffff) {
         goto lblB;
     }
-    iVar5                     = (Unk1 *) ((u8 *) func_020cb9f8(param_1->unk_2c, uVar1));
+    iVar5                            = (Unk1 *) ((u8 *) func_020cb9f8(param_1->unk_2c, uVar1));
     *(s32 *) ((u8 *) param_1 + 0x30) = (s32) (u8 *) iVar5;
-    iVar2                     = 0;
-    param_1->unk_08    = iVar2;
-    param_1->unk_1a   = uVar4;
-    param_1->unk_0c   = 30;
-    param_1->unk_10   = iVar2;
-    param_1->unk_14   = uVar4;
-    param_1->unk_04    = ((Unk2 *) data_02130da8)->unk_0a;
+    iVar2                            = 0;
+    param_1->unk_08                  = iVar2;
+    param_1->unk_1a                  = uVar4;
+    param_1->unk_0c                  = 30;
+    param_1->unk_10                  = iVar2;
+    param_1->unk_14                  = uVar4;
+    param_1->unk_04                  = ((Unk2 *) data_02130da8)->unk_0a;
     if (param_1->unk_58 > 0) {
         zz = iVar2;
         do {
             *(u16 *) ((u8 *) param_1 + (u32) iVar2 * 2 + 90) = zz;
-            iVar2                                     = iVar2 + 1;
+            iVar2                                            = iVar2 + 1;
         } while (iVar2 < param_1->unk_58);
     }
-    iVar2                   = 0;
+    iVar2           = 0;
     param_1->unk_58 = iVar2;
     param_1->unk_34 = iVar2;
-    zz                      = iVar2;
+    zz              = iVar2;
     do {
         *(s32 *) ((u8 *) param_1 + (u32) iVar2 * 4 + 0x38) = zz;
-        iVar2                                       = iVar2 + 1;
+        iVar2                                              = iVar2 + 1;
     } while (iVar2 < 2u);
     goto fin;
 lblB:
     *(u16 *) (u8 *) param_1 = 2;
     goto fin;
 lblA:
-    *(u16 *) (u8 *) param_1        = 6;
-    param_1->unk_0a = param_1->unk_0c;
+    *(u16 *) (u8 *) param_1 = 6;
+    param_1->unk_0a         = param_1->unk_0c;
     goto fin;
 lblC:
     *(s32 *) ((u8 *) param_1 + param_1->unk_34 * 4 + 0x38) = 0;
-    param_1->unk_34                                 = param_1->unk_34 - 1;
+    param_1->unk_34                                        = param_1->unk_34 - 1;
     goto fin;
 lblD:
     *(s32 *) ((u8 *) param_1 + param_1->unk_34 * 4 + 0x38) = *(s32 *) ((u8 *) param_1 + param_1->unk_34 * 4 + 0x38) + 2;

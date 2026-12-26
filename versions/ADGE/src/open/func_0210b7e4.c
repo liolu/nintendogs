@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x9a];
     s16 unk_9a;
@@ -51,9 +53,6 @@ M2C_UNK func_020f0af4(M2C_UNK);                      /* extern */
 void func_020d2c64(s16, s32, s32, s32, s32);         /* extern */
 void func_0208ff8c(M2C_UNK);                         /* extern */
 void func_0210c0bc(M2C_UNK);                         /* extern */
-extern void *data_02159e70;
-extern u8 data_0214d624[];
-extern void *data_02159e64;
 void func_0210b7e4(s32 arg0) {
     s32 var;
     Unk1 *temp_r4;
@@ -62,10 +61,10 @@ void func_0210b7e4(s32 arg0) {
     s32 temp_r0;
 
     ((Obj *) arg0)->unk_00 = ((Obj *) arg0)->unk_04;
-    temp_r4                     = (Unk1 *) (arg0 + 0x1CA8);
+    temp_r4                = (Unk1 *) (arg0 + 0x1CA8);
     switch (((Obj *) arg0)->unk_00) {
         case 0:
-            var                          = 1;
+            var                    = 1;
             ((Obj *) arg0)->unk_10 = ((Obj *) arg0)->unk_10 + 0x1999;
             if (((Obj *) arg0)->unk_10 >= 0x10000) {
                 ((Obj *) arg0)->unk_10 = 0x10000;
@@ -77,7 +76,7 @@ void func_0210b7e4(s32 arg0) {
             }
             break;
         case 1:
-            var                          = 1;
+            var                    = 1;
             ((Obj *) arg0)->unk_18 = ((Obj *) arg0)->unk_18 + 0x1999;
             if (((Obj *) arg0)->unk_18 >= 0x10000) {
                 ((Obj *) arg0)->unk_18 = 0x10000;
@@ -168,11 +167,11 @@ void func_0210b7e4(s32 arg0) {
         case 6:
             if (((Unk4 *) data_02159e64)->unk_a4 != 0) {
                 if (((Unk4 *) data_02159e64)->unk_9a != 0) {
-                    ((Obj *) arg0)->unk_04  = 2;
+                    ((Obj *) arg0)->unk_04 = 2;
                     ((Obj *) arg0)->unk_1c = 0;
                 } else {
                     ((Obj *) arg0)->unk_60 = 1;
-                    ((Obj *) arg0)->unk_04  = 3;
+                    ((Obj *) arg0)->unk_04 = 3;
                     func_020e25e8();
                 }
             }

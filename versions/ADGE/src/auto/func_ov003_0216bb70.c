@@ -12,17 +12,15 @@ extern void func_02025594(u8 *p);
 extern void func_01ff832c(s32 a, u8 *b, u8 *c, u8 *d);
 extern void func_0202d804(u8 *p, s32 v);
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_ov003_0216bb70(u8 *param_1)
-{
+void func_ov003_0216bb70(u8 *param_1) {
     ((Obj *) param_1)->unk_152 = 0x11;
-    SwapByte(5, (u8 *)(param_1 + 0x93));
+    SwapByte(5, (u8 *) (param_1 + 0x93));
     func_020266e8(param_1);
     func_02025594(param_1);
     func_01ff832c(0xb36, param_1 + 0x18c, param_1 + 0x2a0, param_1 + 0x26c);

@@ -51,43 +51,60 @@ extern const Tbl data_ov004_0216e164;
 extern u8 *func_0206a1a0(void);
 extern void func_ov004_02160654(u8 x, u8 y, u8 v);
 
-static inline s32 ScrOffset(u8 x, u8 y)
-{
+static inline s32 ScrOffset(u8 x, u8 y) {
     s32 off;
     if (x < 32) {
-        if (y < 32) off = (x + y * 32) * 2;
-        else off = (x + (y - 32) * 32) * 2 + 0x1000;
+        if (y < 32) {
+            off = (x + y * 32) * 2;
+        } else {
+            off = (x + (y - 32) * 32) * 2 + 0x1000;
+        }
     } else {
-        if (y < 32) off = ((x - 32) + y * 32) * 2 + 0x800;
-        else off = ((x - 32) + (y - 32) * 32) * 2 + 0x1800;
+        if (y < 32) {
+            off = ((x - 32) + y * 32) * 2 + 0x800;
+        } else {
+            off = ((x - 32) + (y - 32) * 32) * 2 + 0x1800;
+        }
     }
     return off;
 }
 
-static inline s32 ScrOffsetW(u32 x, u32 y)
-{
+static inline s32 ScrOffsetW(u32 x, u32 y) {
     s32 off;
     if (x < 32) {
-        if (y < 32) off = (x + y * 32) * 2;
-        else off = (x + (y - 32) * 32) * 2 + 0x1000;
+        if (y < 32) {
+            off = (x + y * 32) * 2;
+        } else {
+            off = (x + (y - 32) * 32) * 2 + 0x1000;
+        }
     } else {
-        if (y < 32) off = ((x - 32) + y * 32) * 2 + 0x800;
-        else off = ((x - 32) + (y - 32) * 32) * 2 + 0x1800;
+        if (y < 32) {
+            off = ((x - 32) + y * 32) * 2 + 0x800;
+        } else {
+            off = ((x - 32) + (y - 32) * 32) * 2 + 0x1800;
+        }
     }
     return off;
 }
 
-static inline u16 GetBgTile(u8 x, u8 y)
-{
-    return *(u16 *)(func_0206a1a0() + ScrOffset(x, y));
+static inline u16 GetBgTile(u8 x, u8 y) {
+    return *(u16 *) (func_0206a1a0() + ScrOffset(x, y));
 }
 
+static inline u16 GetScr(u8 x, u8 y) {
+    return data_ov004_0216e3c0->sub->scr[ScrOffsetW(x, y) >> 1];
+}
+static inline s32 FindT(u16 t) {
+    s32 i;
+    for (i = 0; i < 29; i++) {
+        if (t == data_ov004_0216e3c0->tiles[i]) {
+            return i;
+        }
+    }
+    return 0;
+}
 
-static inline u16 GetScr(u8 x, u8 y) { return data_ov004_0216e3c0->sub->scr[ScrOffsetW(x, y) >> 1]; }
-static inline s32 FindT(u16 t) { s32 i; for (i = 0; i < 29; i++) { if (t == data_ov004_0216e3c0->tiles[i]) return i; } return 0; }
-
-void func_ov004_0215fd54(u8 x, u8 y)
-{
+void func_ov004_0215fd54(u8 x, u8 y) {
     s32 i;
     s32 nx;
     s32 ny;
@@ -102,35 +119,35 @@ void func_ov004_0215fd54(u8 x, u8 y)
         nx = x + data_ov004_0216dddc[i].dx;
         ny = y + data_ov004_0216dddc[i].dy;
         if (nx >= 0 && nx < 64 && ny >= 0 && ny < 48) {
-            s32 off = ScrOffset(nx, ny);
-            Game *g = data_ov004_0216e3c0;
+            s32 off               = ScrOffset(nx, ny);
+            Game *g               = data_ov004_0216e3c0;
             g->hist[g->sub->n][i] = g->sub->scr[off >> 1];
         }
     }
     data_ov004_0216e3c0->sub->moves[data_ov004_0216e3c0->sub->n].x = x;
     data_ov004_0216e3c0->sub->moves[data_ov004_0216e3c0->sub->n].y = y;
-    found = -1;
+    found                                                          = -1;
     for (i = 1; i < 5; i++) {
         if ((GetBgTile(x, y) & 0x3ff) == (data_ov004_0216e3c0->kinds[i] & 0x3ff)) {
             found = i;
-            i = 5;
+            i     = 5;
         }
     }
     if (found != -1) {
         for (i = 0; i < 5; i++) {
             if (data_ov004_0216e3c0->marks[i].kind == -1) {
-                data_ov004_0216e3c0->marks[i].x = x;
-                data_ov004_0216e3c0->marks[i].y = y;
+                data_ov004_0216e3c0->marks[i].x    = x;
+                data_ov004_0216e3c0->marks[i].y    = y;
                 data_ov004_0216e3c0->marks[i].kind = found;
-                i = 5;
+                i                                  = 5;
             }
         }
     }
     func_ov004_02160654(x, y, 1);
     data_ov004_0216e3c0->sub->n++;
     loc = data_ov004_0216e164;
-    x0 = data_ov004_0216e3c0->sx;
-    y0 = data_ov004_0216e3c0->sy;
+    x0  = data_ov004_0216e3c0->sx;
+    y0  = data_ov004_0216e3c0->sy;
     if (data_ov004_0216e3c0->sub->n >= 2) {
         x0 = (data_ov004_0216e3c0->sub->moves - 2)[data_ov004_0216e3c0->sub->n].x;
         y0 = (data_ov004_0216e3c0->sub->moves - 2)[data_ov004_0216e3c0->sub->n].y;
@@ -154,4 +171,3 @@ void func_ov004_0215fd54(u8 x, u8 y)
         func_ov004_02160654(x, yn, loc.v[3][FindT(GetScr(x, yn))]);
     }
 }
-

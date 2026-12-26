@@ -8,10 +8,9 @@ typedef struct {
     u8 unk_f2[0x20];
     u16 unk_112;
 } Obj;
-void func_0202911c(u8 *p, u16 a, u8 b)
-{
-    p[168] = 1;
+void func_0202911c(u8 *p, u16 a, u8 b) {
+    p[168]               = 1;
     ((Obj *) p)->unk_112 = 0;
-    ((Obj *) p)->unk_f0 = a;
-    p[165] = b;
+    ((Obj *) p)->unk_f0  = a;
+    p[165]               = b;
 }

@@ -28,8 +28,8 @@ void func_02087e90(Obj *arg0) {
         var_r1 = 0;
     }
     if (var_r1 != 0) {
-        arg0->unk_0c     = (s32) (arg0->unk_0c | 2);
-        temp_r2                                  = (Unk1 *) (arg0->unk_08);
+        arg0->unk_0c    = (s32) (arg0->unk_0c | 2);
+        temp_r2         = (Unk1 *) (arg0->unk_08);
         temp_r2->unk_10 = (s32) (temp_r2->unk_10 | 0x20);
     }
     func_02080c3c(temp_r0);

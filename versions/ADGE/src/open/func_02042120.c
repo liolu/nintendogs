@@ -22,7 +22,7 @@ void func_02042120(s32 arg0, s32 arg1) {
     func_020ca4f4((void *) arg1, (void *) result);
     v = *(u16 *) data_0215a04c;
     if (v == 0 || v == 0x11 || v == 8 || v == 0x10) {
-        p                         = (Obj *) ((s8 *) data_0214da84);
+        p         = (Obj *) ((s8 *) data_0214da84);
         p->unk_60 = func_0200c360(arg0, arg1);
         func_020ca4f4((void *) arg1, (void *) M2C_FIELD((s8 *) data_0214da84, s32 *, 0x60));
     }

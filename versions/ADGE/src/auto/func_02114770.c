@@ -2,13 +2,13 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x7c];
     s16 unk_7c;
     s16 unk_7e;
 } Obj;
-
-extern void *data_0215a064;
 
 s32 func_02114770(void) {
     s32 var_r0;

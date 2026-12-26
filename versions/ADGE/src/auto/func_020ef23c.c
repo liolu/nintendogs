@@ -1,7 +1,21 @@
 /* compiler: 1.2/base */
 /* func_0211607c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_02146ae8[];
+extern u8 data_02146af4[];
+extern u8 data_02146b00[];
+extern u8 data_02146b18[];
+extern u8 data_02146b2c[];
+extern u8 data_02146b38[];
+extern u8 data_02146b4c[];
+extern u8 data_02146b60[];
+extern u8 data_02146b64[];
+extern u8 data_02146aa4[];
+extern u8 data_02146a84[];
+extern u8 data_02146a94[];
+extern u8 data_02146a2c[];
+extern u8 data_02146a38[];
 
 typedef struct {
     u8 unk_00[0x78];
@@ -117,8 +131,8 @@ void func_020ef23c(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
         } while (k < 3);
     }
     ((Unk1 *) psVar9)->unk_04 = 0;
-    psVar9[0]                    = (s16) func_020ce6b4();
-    param_1[0xc1]                = 1;
+    psVar9[0]                 = (s16) func_020ce6b4();
+    param_1[0xc1]             = 1;
     func_020ef9b4((s32) param_1);
     func_020db55c();
     {

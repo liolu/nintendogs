@@ -21,6 +21,6 @@ void *func_02119e3c(M2C_UNK arg0, s32 arg1) {
     func_02114124();
     temp_r4->unk_14 = &func_0211a148;
     temp_r4->unk_10 = &func_02119e84;
-    temp_r4->unk_1c      = arg1;
+    temp_r4->unk_1c = arg1;
     return temp_r4;
 }

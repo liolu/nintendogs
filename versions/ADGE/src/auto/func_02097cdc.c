@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_loop_invariants off" */
 /* func_020e03c4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -25,7 +26,6 @@ typedef struct {
     Info info2;
 } G1;
 
-
 extern void func_0206cdc0(void *a, void *b, s32 c);
 extern void func_020977a0(void *a, s16 *b, s32 c, void *d);
 extern void func_020985d0(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
@@ -35,9 +35,7 @@ extern u32 func_02071ae4(u32 a);
 extern void func_020c629c(u32 a, u32 b, u8 c, Info *d);
 extern void func_020c608c(u32 a, u32 b, u8 c, Info *d);
 
-
-void func_02097cdc(s32 *peak, u8 *src, u32 res, u32 id, u32 count, u8 vol, s32 wide)
-{
+void func_02097cdc(s32 *peak, u8 *src, u32 res, u32 id, u32 count, u8 vol, s32 wide) {
     u32 split;
     u8 *p;
     u32 ch;
@@ -75,16 +73,16 @@ void func_02097cdc(s32 *peak, u8 *src, u32 res, u32 id, u32 count, u8 vol, s32 w
     u32 starts[13];
     G1 g1;
 
-    split = 0;
-    p = (u8 *)peak + 800;
-    starts[0] = 0;
+    split      = 0;
+    p          = (u8 *) peak + 800;
+    starts[0]  = 0;
     g1.ends[0] = data_0213d1ac;
-    out16 = (s16 *)(p + 12);
-    out8 = p + 12;
-    ch = 0;
-    pos = 0;
-    npk = 0;
-    in = src + 12;
+    out16      = (s16 *) (p + 12);
+    out8       = p + 12;
+    ch         = 0;
+    pos        = 0;
+    npk        = 0;
+    in         = src + 12;
     func_0206cdc0(in, g0.hdr, 4);
     in += 4;
     while (pos < (n = data_0213d1ac)) {
@@ -92,14 +90,18 @@ void func_02097cdc(s32 *peak, u8 *src, u32 res, u32 id, u32 count, u8 vol, s32 w
         for (j = 0; j < 200; j += 2) {
             func_020977a0(in, g0.s1, 2, g0.hdr);
             in++;
-            if (((g0.s1[0]) < 0 ? -(g0.s1[0]) : (g0.s1[0])) > max) max = ((g0.s1[0]) < 0 ? -(g0.s1[0]) : (g0.s1[0]));
-            if (((g0.s1[1]) < 0 ? -(g0.s1[1]) : (g0.s1[1])) > max) max = ((g0.s1[1]) < 0 ? -(g0.s1[1]) : (g0.s1[1]));
+            if (((g0.s1[0]) < 0 ? -(g0.s1[0]) : (g0.s1[0])) > max) {
+                max = ((g0.s1[0]) < 0 ? -(g0.s1[0]) : (g0.s1[0]));
+            }
+            if (((g0.s1[1]) < 0 ? -(g0.s1[1]) : (g0.s1[1])) > max) {
+                max = ((g0.s1[1]) < 0 ? -(g0.s1[1]) : (g0.s1[1]));
+            }
             pos += 2;
         }
         peak[npk++] = max;
     }
     state = 0;
-    k = 0;
+    k     = 0;
     for (i = 0, pos2 = 0; i < 198; i++) {
         if (state == 0) {
             if (peak[i] < 0x3feb && (peak + i)[1] > 0x3feb && (peak + i)[2] > 0x3feb) {
@@ -120,25 +122,29 @@ void func_02097cdc(s32 *peak, u8 *src, u32 res, u32 id, u32 count, u8 vol, s32 w
         pos2 += 200;
     }
     if (state) {
-        if (k >= count) k = count - 1;
+        if (k >= count) {
+            k = count - 1;
+        }
         g1.ends[k] = n;
         k++;
     }
     end0 = g1.ends[0];
     if (k == 0) {
         starts[1] = 0;
-        k = 1;
+        k         = 1;
     }
     start0 = starts[0];
-    diff = end0 - start0;
+    diff   = end0 - start0;
     if (k == 1 && diff >= 16000) {
         q = diff / 4000;
-        if (diff % 4000 > 3999) q++;
+        if (diff % 4000 > 3999) {
+            q++;
+        }
         sl = diff / q;
         for (k = 0; k < q; k++) {
             if (k != q - 1) {
-                u32 v = (sl * (s32)(k + 1) + start0) & ~1;
-                g1.ends[k] = v;
+                u32 v           = (sl * (s32) (k + 1) + start0) & ~1;
+                g1.ends[k]      = v;
                 (starts + k)[1] = v;
             } else {
                 g1.ends[k] = end0;
@@ -147,8 +153,8 @@ void func_02097cdc(s32 *peak, u8 *src, u32 res, u32 id, u32 count, u8 vol, s32 w
         split = 1;
     }
     pos3 = 0;
-    seg = 0;
-    in3 = src + 12;
+    seg  = 0;
+    in3  = src + 12;
     func_0206cdc0(in3, g0.hdr, 4);
     in3 += 4;
     while (pos3 < starts[0]) {
@@ -173,17 +179,27 @@ void func_02097cdc(s32 *peak, u8 *src, u32 res, u32 id, u32 count, u8 vol, s32 w
         if (pos3 == starts[seg]) {
             if (split) {
                 if (wide == 1) {
-                    if (seg != 1) func_020985d0(out16, 0, 20, 0, 0x7fff, 1);
-                    if (seg != k) func_020985d0(out16, (g1.ends + seg)[-1] - (starts + seg)[-1] - 20, (g1.ends + seg)[-1] - (starts + seg)[-1], 0x7fff, 0, 1);
+                    if (seg != 1) {
+                        func_020985d0(out16, 0, 20, 0, 0x7fff, 1);
+                    }
+                    if (seg != k) {
+                        func_020985d0(out16, (g1.ends + seg)[-1] - (starts + seg)[-1] - 20,
+                                      (g1.ends + seg)[-1] - (starts + seg)[-1], 0x7fff, 0, 1);
+                    }
                 } else {
-                    if (seg != 1) func_020985d0(out8, 0, 20, 0, 255, 0);
-                    if (seg != k) func_020985d0(out8, (g1.ends + seg)[-1] - (starts + seg)[-1] - 20, (g1.ends + seg)[-1] - (starts + seg)[-1], 255, 0, 0);
+                    if (seg != 1) {
+                        func_020985d0(out8, 0, 20, 0, 255, 0);
+                    }
+                    if (seg != k) {
+                        func_020985d0(out8, (g1.ends + seg)[-1] - (starts + seg)[-1] - 20,
+                                      (g1.ends + seg)[-1] - (starts + seg)[-1], 255, 0, 0);
+                    }
                 }
             }
             if (m < count) {
                 len = (g1.ends + seg)[-1] - (starts + seg)[-1];
-                lo = (u32)p & 0xffff;
-                hi = (u32)p >> 16;
+                lo  = (u32) p & 0xffff;
+                hi  = (u32) p >> 16;
                 do {
                     func_02097a2c(p, wide, vol, 8000, 0, len);
                     e = func_02071ce4(res);
@@ -191,65 +207,66 @@ void func_02097cdc(s32 *peak, u8 *src, u32 res, u32 id, u32 count, u8 vol, s32 w
                         mc = m;
                         func_020c629c(h, id, mc, &g1.info);
                         g1.info.type = 4;
-                        g1.info.lo = lo;
-                        g1.info.hi = hi;
-                        g1.info.ch = m;
+                        g1.info.lo   = lo;
+                        g1.info.hi   = hi;
+                        g1.info.ch   = m;
                         func_020c608c(h, id, mc, &g1.info);
                     }
                     m += k;
                 } while (m < count);
             }
-            ch = (u8)(ch + 1);
+            ch = (u8) (ch + 1);
             if (wide == 1) {
-                p = (u8 *)(out16 + j);
-                out16 = (s16 *)(p + 12);
+                p     = (u8 *) (out16 + j);
+                out16 = (s16 *) (p + 12);
             } else {
-                p = out8 + j;
+                p    = out8 + j;
                 out8 = p + 12;
             }
             seg++;
             j = 0;
         }
     }
-    hi2 = (u32)p >> 16;
-    lo2 = (u32)p & 0xffff;
+    hi2 = (u32) p >> 16;
+    lo2 = (u32) p & 0xffff;
     goto Ltest;
-Ltop:
-    {
-        if (pos3 < data_0213d1ac) {
-            do {
-                func_020977a0(in3, g0.s4, 2, g0.hdr);
-                in3++;
-                if (wide == 1) {
-                    out16[j++] = g0.s4[0];
-                    out16[j++] = g0.s4[1];
-                } else {
-                    out8[j++] = g0.s4[0] >> 8;
-                    out8[j++] = g0.s4[1] >> 8;
-                }
-                pos3 += 2;
-            } while (pos3 < data_0213d1ac);
-        }
-        if (split) {
+Ltop: {
+    if (pos3 < data_0213d1ac) {
+        do {
+            func_020977a0(in3, g0.s4, 2, g0.hdr);
+            in3++;
             if (wide == 1) {
-                func_020985d0(out16, 0, 20, 0, 0x7fff, 1);
+                out16[j++] = g0.s4[0];
+                out16[j++] = g0.s4[1];
             } else {
-                func_020985d0(out8, 0, 20, 0, 255, 1);
+                out8[j++] = g0.s4[0] >> 8;
+                out8[j++] = g0.s4[1] >> 8;
             }
-        }
-        func_02097a2c(p, wide, vol, 8000, 0, (g1.ends + seg)[-1] - (starts + seg)[-1]);
-        e = func_02071ce4(res);
-        if (e != NULL && (h = func_02071ae4(*e)) != 0) {
-            cc = ch;
-            func_020c629c(h, id, cc, &g1.info2);
-            g1.info2.type = 4;
-            g1.info2.lo = lo2;
-            g1.info2.hi = hi2;
-            g1.info2.ch = ch;
-            func_020c608c(h, id, cc, &g1.info2);
+            pos3 += 2;
+        } while (pos3 < data_0213d1ac);
+    }
+    if (split) {
+        if (wide == 1) {
+            func_020985d0(out16, 0, 20, 0, 0x7fff, 1);
+        } else {
+            func_020985d0(out8, 0, 20, 0, 255, 1);
         }
     }
+    func_02097a2c(p, wide, vol, 8000, 0, (g1.ends + seg)[-1] - (starts + seg)[-1]);
+    e = func_02071ce4(res);
+    if (e != NULL && (h = func_02071ae4(*e)) != 0) {
+        cc = ch;
+        func_020c629c(h, id, cc, &g1.info2);
+        g1.info2.type = 4;
+        g1.info2.lo   = lo2;
+        g1.info2.hi   = hi2;
+        g1.info2.ch   = ch;
+        func_020c608c(h, id, cc, &g1.info2);
+    }
+}
     ch += k;
 Ltest:
-    if (ch < count) goto Ltop;
+    if (ch < count) {
+        goto Ltop;
+    }
 }

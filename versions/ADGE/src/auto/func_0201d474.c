@@ -22,9 +22,9 @@ typedef struct {
 } Obj;
 
 void func_0201d474(Unk1 *p) {
-    Obj *o            = (Obj *) (u8 *) p;
-    o->s0             = 17;
-    o->s1             = 1;
+    Obj *o    = (Obj *) (u8 *) p;
+    o->s0     = 17;
+    o->s1     = 1;
     p->unk_93 = 5;
     p->unk_98 = 1;
     func_02026688((u8 *) p);

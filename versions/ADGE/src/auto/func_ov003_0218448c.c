@@ -15,8 +15,7 @@ extern int func_02026e58(int p);
 extern void func_ov003_0218a0f0(int p, int q);
 extern void func_0203e5e8(int p, s16 v);
 
-void func_ov003_0218448c(Obj *param_1)
-{
+void func_ov003_0218448c(Obj *param_1) {
     int iVar2;
     int iVar3;
 

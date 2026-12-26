@@ -20,7 +20,7 @@ Progress is published per version on [ByteMatch](https://bytematch.dev/liolu/nin
 | [ADGK](versions/ADGK) | Dachshund & Chingudeul | Korea | 0.00% | 100.00% | 0/8651 |
 | [ADGJ](versions/ADGJ) | Miniature Dachshund & Friends | Japan | 0.00% | 100.00% | 0/8530 |
 | [ADGJ-rev1](versions/ADGJ-rev1) | Miniature Dachshund & Friends | Japan, Rev 1 | 51.59% | 100.00% | 6226/8615 |
-| [AD2E](versions/AD2E) | Chihuahua & Friends | USA | 0.00% | 100.00% | 0/8610 |
+| [AD2E](versions/AD2E) | Chihuahua & Friends | USA | 43.60% | 100.00% | 6090/8610 |
 | [AD2P](versions/AD2P) | Chihuahua & Friends | Europe | 0.00% | 100.00% | 0/8629 |
 | [AD2K](versions/AD2K) | Chihuahua & Chingudeul | Korea | 0.00% | 100.00% | 0/8651 |
 | [AD2J](versions/AD2J) | Chihuahua & Friends | Japan | 0.00% | 100.00% | 0/8530 |
@@ -31,10 +31,10 @@ Progress is published per version on [ByteMatch](https://bytematch.dev/liolu/nin
 | [AD3J](versions/AD3J) | Shiba & Friends | Japan | 0.00% | 100.00% | 0/8530 |
 | [AD3J-rev1](versions/AD3J-rev1) | Shiba & Friends | Japan, Rev 1 | 54.92% | 100.00% | 6691/8615 |
 | [AD5E](versions/AD5E) | Best Friends | USA | 0.00% | 100.00% | 0/8610 |
-| [AD7E](versions/AD7E) | Dalmatian & Friends | USA | ?% | ?% | ?/? |
-| [AD7P](versions/AD7P) | Dalmatian & Friends | Europe | ?% | ?% | ?/? |
-| [A36E](versions/A36E) | Nintendogs Demo (Kiosk) | USA, Europe | ?% | ?% | ?/? |
-| [A36P](versions/A36P) | Nintendogs Demo (Kiosk) | Europe | ?% | ?% | ?/? |
+| [AD7E](versions/AD7E) | Dalmatian & Friends | USA | 0.00% | 100.00% | 0/8633 |
+| [AD7P](versions/AD7P) | Dalmatian & Friends | Europe | 0.00% | 100.00% | 0/8632 |
+| [A36E](versions/A36E) | Nintendogs Demo (Kiosk) | USA, Europe | 42.25% | 100.00% | 5936/8614 |
+| [A36P](versions/A36P) | Nintendogs Demo (Kiosk) | Europe | 0.00% | 100.00% | 0/8648 |
 <!-- versions:end -->
 
 `python versions.py` refreshes this table from each version's README.

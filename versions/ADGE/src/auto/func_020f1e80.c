@@ -8,6 +8,6 @@ typedef struct {
 } Obj;
 
 void func_020f1e80(Obj *arg0) {
-    arg0->unk_00     = 0;
+    arg0->unk_00  = 0;
     arg0->unk_184 = 1;
 }

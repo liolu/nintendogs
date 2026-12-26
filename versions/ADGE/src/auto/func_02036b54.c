@@ -2,6 +2,8 @@
 /* func_02036e74 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x88];
     s8 unk_88;
@@ -17,7 +19,6 @@ typedef struct {
     u32 w[3];
 } Tri;
 
-extern u8 *data_0214da84;
 extern s32 func_02009bc0(u8 *a, Tri *b);
 
 void func_02036b54(Obj *param_1) {
@@ -36,7 +37,7 @@ void func_02036b54(Obj *param_1) {
             if (i < 0 || i >= 3) {
                 cand = 0;
             } else {
-                cand = *(u32 *) (data_0214da84 + i * 4 + 0x54);
+                cand = *(u32 *) (((u8 *) data_0214da84) + i * 4 + 0x54);
             }
             if (cand != 0) {
                 local = *(Tri *) ((u8 *) cand + 0x2a0);

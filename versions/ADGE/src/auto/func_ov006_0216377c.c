@@ -14,28 +14,25 @@ typedef struct {
 extern void func_020266e8(u8 *p);
 extern u32 func_02025ba0(u8 *p);
 
-static inline void SwapSix(u8 *p)
-{
-    u32 v = 6;
+static inline void SwapSix(u8 *p) {
+    u32 v     = 6;
     *(u8 *) p = (u8) v;
 }
 
-static inline u8 SwapRet(u32 v, u8 *p)
-{
+static inline u8 SwapRet(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_ov006_0216377c(u8 *p)
-{
+void func_ov006_0216377c(u8 *p) {
     u8 r;
     u32 one;
     ((Obj *) p)->unk_152 = 17;
     SwapSix(p + 152);
     func_020266e8(p);
     func_02025ba0(p);
-    one = 1;
-    r = SwapRet(((Obj *) p)->unk_b0 & ~1, p + 0xb0);
+    one                  = 1;
+    r                    = SwapRet(((Obj *) p)->unk_b0 & ~1, p + 0xb0);
     ((Obj *) p)->unk_464 = one;
 }

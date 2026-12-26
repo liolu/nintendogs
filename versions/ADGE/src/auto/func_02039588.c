@@ -8,8 +8,8 @@ static inline u8 SwapAt(u8 *base) {
     u8 *p;
     u32 v;
     u8 old;
-    p           = (__typeof__(p)) ((u32) base + (151));
-    v           = 5;
+    p         = (__typeof__(p)) ((u32) base + (151));
+    v         = 5;
     *(u8 *) p = (u8) v;
     return old;
 }

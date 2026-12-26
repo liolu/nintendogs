@@ -83,7 +83,7 @@ void func_020bb590(Unk2 *param_1) {
     }
     {
         Unk1 *q;
-        q                = (Unk1 *) ((__typeof__((u8 *) q)) ((u32) (u8 *) param_1 + (96)));
+        q         = (Unk1 *) ((__typeof__((u8 *) q)) ((u32) (u8 *) param_1 + (96)));
         q->unk_08 = 0;
     }
     param_1->unk_60 = 0x4b0;

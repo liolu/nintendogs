@@ -2,6 +2,8 @@
 /* func_020fcbb4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xc0];
     u8 *unk_c0;
@@ -48,8 +50,6 @@ typedef struct {
     u8 unk_00[0x15c];
     s32 unk_15c;
 } Obj;
-
-extern u8 *data_02159e70;
 
 extern void func_020ec4a0(u32 *p);
 extern void func_020ec5c4(u8 *p);
@@ -99,7 +99,7 @@ void func_020d6688(void) {
     }
     {
         Unk1 *ob2 = (Unk1 *) (data_02159e70);
-        Obj *q   = (Obj *) ((u8 *) ob2 + 0x11000);
+        Obj *q    = (Obj *) ((u8 *) ob2 + 0x11000);
         if (q->unk_15c != 0) {
             switch (ob2->unk_ac) {
                 case 1:
@@ -127,7 +127,7 @@ void func_020d6688(void) {
         }
     }
 dflt: {
-    Unk3 *ob3   = (Unk3 *) (data_02159e70);
+    Unk3 *ob3 = (Unk3 *) (data_02159e70);
     s32 iVar2 = ob3->unk_b8;
     if (iVar2 == 1) {
         (*(vu32 *) 0x04000000) = (*(vu32 *) 0x04000000) & 0xfffffbff;
@@ -146,8 +146,8 @@ dflt: {
     }
     if (iVar2 == 0x2a) {
         Unk4 *q42 = (Unk4 *) ((u8 *) ob3 + 0x1dec);
-        s32 v42 = q42->unk_7bc;
-        u8 *p42 = (u8 *) q42 + 0x7bc;
+        s32 v42   = q42->unk_7bc;
+        u8 *p42   = (u8 *) q42 + 0x7bc;
         if (v42 == 0) {
             return;
         }
@@ -191,8 +191,8 @@ dflt: {
         }
     }
     {
-        u8 *ob4               = data_02159e70;
-        Unk6 *q9                = (Unk6 *) (ob4 + 0xc000);
+        u8 *ob4     = data_02159e70;
+        Unk6 *q9    = (Unk6 *) (ob4 + 0xc000);
         q9->unk_838 = 0;
     }
     if (*(u32 *) pB != 0) {

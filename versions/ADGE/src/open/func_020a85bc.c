@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -28,7 +29,6 @@ typedef struct {
 typedef struct {
     s32 w[12];
 } Block48;
-
 
 s32 func_01ffdb08(s16);
 s32 func_02028108(s32);
@@ -73,8 +73,8 @@ void func_020a85bc(Obj *arg0) {
         s32 wz;
 
         func_0202755c(handle, &b14);
-        wx                           = b14.w[6];
-        wz                           = b14.w[8];
+        wx           = b14.w[6];
+        wz           = b14.w[8];
         arg0->unk_b4 = 0xCD;
         arg0->unk_b0 = (s32) (((s64) wx * 0xCD + 0x800) >> 12);
         arg0->unk_b8 = (s32) (((s64) wz * 0xCD + 0x800) >> 12);
@@ -99,7 +99,8 @@ void func_020a85bc(Obj *arg0) {
         pv[0] = 0;
         pv[1] = 0;
         pv[2] = 0;
-        if (func_020b0180((s32) arg0, (s32) ((u8 *) (u8 *) arg0 + 0xFC), (s32) ((u8 *) (u8 *) arg0 + 0x108), &p50, &work2) == 0) {
+        if (func_020b0180((s32) arg0, (s32) ((u8 *) (u8 *) arg0 + 0xFC), (s32) ((u8 *) (u8 *) arg0 + 0x108), &p50, &work2) ==
+            0) {
             return;
         }
         func_020b114c((s32) arg0, &p50, &work2, 0x333, 0x99A, -1);

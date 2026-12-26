@@ -33,8 +33,8 @@ s32 func_0211ed04(Obj *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
             break;
         }
     }
-    arg0->unk_04    = rank;
-    arg0->unk_06    = 0;
+    arg0->unk_04 = rank;
+    arg0->unk_06 = 0;
     arg0->unk_10 = arg1;
     arg0->unk_12 = arg2;
     arg0->unk_14 = arg3;

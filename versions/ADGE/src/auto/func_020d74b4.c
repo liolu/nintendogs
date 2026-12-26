@@ -2,6 +2,8 @@
 /* func_020fd9e0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xac];
     u32 unk_ac;
@@ -15,8 +17,6 @@ typedef struct {
     u8 unk_00[0xc0];
     u8 *unk_c0;
 } Obj;
-
-extern u8 *data_02159e70;
 
 static inline void VCall(u8 *obj, u32 off) {
     (*(void (**)(u8 *))(((Obj *) obj)->unk_c0 + off))(obj + 196);

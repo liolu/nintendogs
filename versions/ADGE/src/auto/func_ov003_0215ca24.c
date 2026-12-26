@@ -22,18 +22,16 @@ extern void func_02081208(s32, s32, void *);
 extern void func_0208d438(s32, s32);
 extern void func_02023580(u8 *);
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_ov003_0215ca24(u8 *p)
-{
+void func_ov003_0215ca24(u8 *p) {
     s32 *q;
 
-    ((Blk1 *)(p + 0x100))->v = 0x1e7;
+    ((Blk1 *) (p + 0x100))->v = 0x1e7;
     SwapByte(4, p + 151);
     func_020264e4(p);
     func_02025594(p);

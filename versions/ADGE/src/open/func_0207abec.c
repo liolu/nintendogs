@@ -19,11 +19,10 @@ typedef struct {
     s32 unk_34;
 } Obj;
 void func_0207abec(Obj *arg0, Unk1 *arg1) {
-    arg0->unk_00    = arg1->unk_18;
+    arg0->unk_00 = arg1->unk_18;
     arg0->unk_14 = arg1->unk_1c;
-    arg0->unk_04    = 0;
+    arg0->unk_04 = 0;
     arg0->unk_30 = 0;
-    arg0->unk_34 =
-        (s32) (arg1->unk_2e * ((0 - arg1->unk_1c * 2) + (u32) 0x2000) * 8);
+    arg0->unk_34 = (s32) (arg1->unk_2e * ((0 - arg1->unk_1c * 2) + (u32) 0x2000) * 8);
     arg0->unk_10 = 0;
 }

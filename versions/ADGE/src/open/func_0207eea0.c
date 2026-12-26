@@ -1,9 +1,9 @@
 #include "m2c.h"
-extern u32 data_027c0004[];
-extern u8 data_02153e04[];
+
+#include "globals.h"
 u32 func_0207eea0(u32 arg0) {
     s32 i;
-    u32 *p = data_027c0004;
+    u32 *p = ((u32 *) data_027c0004);
 
     for (i = 0; i < 0x16; i++) {
         if (arg0 & 1) {

@@ -19,7 +19,7 @@ void func_020ba460(Obj *arg0) {
 
     switch (arg0->unk_0c) {
         case 0:
-            off                               = *(s32 *) (s32) arg0 + arg0->unk_08 * 0x2C;
+            off                                     = *(s32 *) (s32) arg0 + arg0->unk_08 * 0x2C;
             *(S40 *) ((s32) arg0 + (unsigned) 0x10) = *(S40 *) (off + 0x20);
             break;
         case 1:

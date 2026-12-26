@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_ov005_021636c8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 extern void func_02027608(u8 *p, u32 *q);

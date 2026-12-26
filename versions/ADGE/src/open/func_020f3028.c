@@ -1,5 +1,6 @@
 #include "m2c.h"
-extern u8 *data_02159e70;
+
+#include "globals.h"
 void func_020d5a60();
 void func_020ec2f4();
 void func_020ec328();

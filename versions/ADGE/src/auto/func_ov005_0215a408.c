@@ -52,14 +52,11 @@ extern s32 func_02041be4(u8 *p);
 extern void func_0203e5e8(u8 *p, u32 a);
 extern s32 func_02114564(u32 a, u8 *b, u32 c);
 
-
-static inline void SwapByte(u32 v, u8 *p)
-{
+static inline void SwapByte(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
-void func_ov005_0215a408(u8 *param_1, s16 param_2)
-{
+void func_ov005_0215a408(u8 *param_1, s16 param_2) {
     s32 iVar12;
     s32 a;
     s32 b;
@@ -76,33 +73,34 @@ void func_ov005_0215a408(u8 *param_1, s16 param_2)
     s32 s;
     s32 t;
 
-    iVar12 = (s32)param_2 * 12;
+    iVar12  = (s32) param_2 * 12;
     piVar10 = param_1 + 0x2f4 + iVar12;
     piVar11 = param_1 + 0x3c0 + iVar12;
-    func_02114658(*(u32 *)&data_0214da80, piVar11, piVar10);
+    func_02114658(*(u32 *) &data_0214da80, piVar11, piVar10);
     func_0206823c(param_1 + 0x3c0 + iVar12, param_1 + 0x2dc, local_28);
-    a = (s32)local_28[2];
-    b = (s32)local_28[0];
-    c = (s32)local_28[1];
-    sum = ((s32)((((s64) a) * ((s64) a) + 0x800) >> 12)) + (((s32)((((s64) b) * ((s64) b) + 0x800) >> 12)) + ((s32)((((s64) c) * ((s64) c) + 0x800) >> 12)));
-    a = func_02028120(param_1);
-    a = ((s32)((((s64) a) * ((s64) 0x19a0) + 0x800) >> 12));
-    v4 = ((s32)((((s64) a) * ((s64) a) + 0x800) >> 12));
+    a   = (s32) local_28[2];
+    b   = (s32) local_28[0];
+    c   = (s32) local_28[1];
+    sum = ((s32) ((((s64) a) * ((s64) a) + 0x800) >> 12)) +
+          (((s32) ((((s64) b) * ((s64) b) + 0x800) >> 12)) + ((s32) ((((s64) c) * ((s64) c) + 0x800) >> 12)));
+    a  = func_02028120(param_1);
+    a  = ((s32) ((((s64) a) * ((s64) 0x19a0) + 0x800) >> 12));
+    v4 = ((s32) ((((s64) a) * ((s64) a) + 0x800) >> 12));
     if (sum < v4) {
         s = func_02067c34(sum);
         t = func_02067ca0(a, s);
         func_01ff832c(t, local_28, param_1 + 0x2dc, piVar11);
     }
     func_02027ed0(param_1, 5, 10);
-    if ((*(u16 *)(*(u8 **)&data_0215a064 + 0x84) & 1) == 0) {
+    if ((*(u16 *) (*(u8 **) &data_0215a064 + 0x84) & 1) == 0) {
         ((Obj *) param_1)->unk_11a = ((Obj *) param_1)->unk_11a + 1;
     } else {
         ((Obj *) param_1)->unk_11a = 0;
     }
     ((Obj *) param_1)->unk_11c = 0;
     {
-        s32 x = *(s32 *)(*(u8 **)&data_0215a064 + 0x98);
-        s32 y = *(s32 *)(*(u8 **)&data_0215a064 + 0x94);
+        s32 x = *(s32 *) (*(u8 **) &data_0215a064 + 0x98);
+        s32 y = *(s32 *) (*(u8 **) &data_0215a064 + 0x94);
         if (x <= 0) {
             x = -x;
         }
@@ -119,30 +117,32 @@ void func_ov005_0215a408(u8 *param_1, s16 param_2)
     }
     if (((Obj *) param_1)->unk_11e != 0) {
         SwapByte(2, param_1 + 0x97);
-        *(T12 *)(param_1 + 0x3b4) = *(T12 *)(param_1 + 0x278);
+        *(T12 *) (param_1 + 0x3b4) = *(T12 *) (param_1 + 0x278);
         func_0203e5ac(param_1, 2, 4);
-        q = *(u16 *)((Obj *) param_1)->unk_9e8;
-        func_0203e5ac(param_1, 3, (s32)(s16)((s32)data_0213aa2d[q * 100] + 2));
+        q = *(u16 *) ((Obj *) param_1)->unk_9e8;
+        func_0203e5ac(param_1, 3, (s32) (s16) ((s32) data_0213aa2d[q * 100] + 2));
     } else {
         SwapByte(0, param_1 + 0x97);
         {
-            T12 *src = (T12 *)(*(u8 **)(*(u8 **)&data_0215a064 + 0x1c) + 48);
-            *(T12 *)(param_1 + 0x3b4) = *src;
+            T12 *src                   = (T12 *) (*(u8 **) (*(u8 **) &data_0215a064 + 0x1c) + 48);
+            *(T12 *) (param_1 + 0x3b4) = *src;
         }
         func_0203e5ac(param_1, 2, 0);
         func_0203e5ac(param_1, 3, 0);
     }
-    r4 = func_02028120(param_1);
+    r4  = func_02028120(param_1);
     r0v = func_02028120(param_1);
     {
-        flag = func_02114564(*(u32 *)&data_0214da80, piVar10, (u32)((s32)((((s64)(((s32)((((s64) r0v) * ((s64) r4) + 0x800) >> 12)))) * ((s64) 820) + 0x800) >> 12)));
+        flag = func_02114564(
+            *(u32 *) &data_0214da80, piVar10,
+            (u32) ((s32) ((((s64) (((s32) ((((s64) r0v) * ((s64) r4) + 0x800) >> 12)))) * ((s64) 820) + 0x800) >> 12)));
     }
     if (flag == 0) {
         func_0203e5e8(param_1, 0x43d);
         return;
     }
     {
-        s32 q7 = *(s16 *)(*(u8 **)&data_0215a064 + 0x7a);
+        s32 q7 = *(s16 *) (*(u8 **) &data_0215a064 + 0x7a);
         u8 *Q;
         u8 *e;
         u8 *e2;
@@ -152,16 +152,16 @@ void func_ov005_0215a408(u8 *param_1, s16 param_2)
         if (q7 < 0) {
             goto Z1;
         }
-        Q = *(u8 **)&data_021555f8;
+        Q = *(u8 **) &data_021555f8;
         if (((Unk1 *) Q)->unk_20 > q7) {
             goto NZ1;
         }
-Z1:
+    Z1:
         e = 0;
         goto C1;
-NZ1:
-        e = *(u8 **)(Q + q7 * 4 + 4);
-C1:
+    NZ1:
+        e = *(u8 **) (Q + q7 * 4 + 4);
+    C1:
         if (e == 0) {
             goto F1Z;
         }
@@ -172,9 +172,9 @@ C1:
             f1 = 1;
             goto F1D;
         }
-F1Z:
+    F1Z:
         f1 = 0;
-F1D:
+    F1D:
         if (f1 != 0) {
             goto TAIL;
         }
@@ -182,16 +182,16 @@ F1D:
         if (q7 < 0) {
             goto Z2;
         }
-        Q = *(u8 **)&data_021555f8;
+        Q = *(u8 **) &data_021555f8;
         if (((Unk1 *) Q)->unk_20 > q7) {
             goto NZ2;
         }
-Z2:
+    Z2:
         e2 = 0;
         goto C2;
-NZ2:
-        e2 = *(u8 **)(Q + q7 * 4 + 4);
-C2:
+    NZ2:
+        e2 = *(u8 **) (Q + q7 * 4 + 4);
+    C2:
         if (e2 == 0) {
             goto F2Z;
         }
@@ -199,13 +199,13 @@ C2:
             f2 = 1;
             goto F2D;
         }
-F2Z:
+    F2Z:
         f2 = 0;
-F2D:
+    F2D:
         if (f2 == 0) {
             return;
         }
-TAIL:
+    TAIL:
         if (((Obj *) param_1)->unk_8b != 2) {
             return;
         }

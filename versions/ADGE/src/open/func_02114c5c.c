@@ -30,7 +30,7 @@ void func_02114c5c(void *arg0) {
     } else {
         func_020d2c64(id, q->unk_04, 0, (s32) func_021179f8, 0);
     }
-    *(u16 *) (u8 *) q       = 0xFFFF;
-    q->unk_02 = 0;
-    q->unk_04 = -1;
+    *(u16 *) (u8 *) q = 0xFFFF;
+    q->unk_02         = 0;
+    q->unk_04         = -1;
 }

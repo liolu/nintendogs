@@ -17,7 +17,7 @@ extern M2C_UNK func_ov011_0215b254;
 void *func_ov011_0215b214(void) {
     Obj *temp_r0;
 
-    temp_r0                         = (Obj *) func_020c9990();
+    temp_r0         = (Obj *) func_020c9990();
     temp_r0->unk_3c = 0;
     temp_r0->unk_40 = 0x2000;
     temp_r0->unk_44 = 0;

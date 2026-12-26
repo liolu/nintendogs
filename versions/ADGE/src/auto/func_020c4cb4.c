@@ -21,9 +21,9 @@ void func_020c4cb4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if ((s32) temp_r0 == 0) {
         return;
     }
-    temp_r0->unk_04    = arg0;
-    temp_r0->unk_08    = arg1;
-    temp_r0->unk_0c  = arg2;
+    temp_r0->unk_04 = arg0;
+    temp_r0->unk_08 = arg1;
+    temp_r0->unk_0c = arg2;
     temp_r0->unk_10 = arg3;
     temp_r0->unk_14 = arg4;
     func_020c5858((s32) temp_r0);

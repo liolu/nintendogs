@@ -82,22 +82,22 @@ void func_ov019_0215c88c(void *arg0) {
     if (func_ov019_0215ab40(r4) != 0) {
         return;
     }
-    p                   = (Unk1 *) (obj->unk_ac);
+    p         = (Unk1 *) (obj->unk_ac);
     p->unk_18 = 0;
-    q                   = (Unk2 *) ((u8 *) p + 0x18);
-    q->unk_04    = 0x1800;
-    q->unk_08    = 0;
-    p                   = (Unk1 *) (obj->unk_ac);
+    q         = (Unk2 *) ((u8 *) p + 0x18);
+    q->unk_04 = 0x1800;
+    q->unk_08 = 0;
+    p         = (Unk1 *) (obj->unk_ac);
     p->unk_24 = -0x600;
-    q                   = (Unk2 *) ((u8 *) p + 0x24);
-    q->unk_04    = 0x1800;
-    q->unk_08    = 0;
-    p                   = (Unk1 *) (obj->unk_ac);
+    q         = (Unk2 *) ((u8 *) p + 0x24);
+    q->unk_04 = 0x1800;
+    q->unk_08 = 0;
+    p         = (Unk1 *) (obj->unk_ac);
     p->unk_30 = 0x600;
-    q                   = (Unk2 *) ((u8 *) p + 0x30);
-    q->unk_04    = 0x1800;
-    q->unk_08    = 0;
-    p                   = (Unk1 *) (obj->unk_ac + 0x18);
+    q         = (Unk2 *) ((u8 *) p + 0x30);
+    q->unk_04 = 0x1800;
+    q->unk_08 = 0;
+    p         = (Unk1 *) (obj->unk_ac + 0x18);
     func_01ff8058((u8 *) p, (u8 *) obj + 0x48, (u8 *) p);
     p = (Unk1 *) (obj->unk_ac + 0x24);
     func_01ff8058((u8 *) p, (u8 *) obj + 0x48, (u8 *) p);

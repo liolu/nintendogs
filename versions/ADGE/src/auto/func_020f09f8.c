@@ -17,7 +17,7 @@ void func_020f09f8(s32 arg0) {
 
     if (((Obj *) arg0)->unk_1c != 5) {
         ((Obj *) arg0)->unk_1c = 5;
-        temp_r1                      = M2C_FIELD(arg0, M2C_UNK(**)(), 0x34);
+        temp_r1                = M2C_FIELD(arg0, M2C_UNK(**)(), 0x34);
         if (temp_r1 != NULL) {
             temp_r1(arg0);
         }

@@ -14,11 +14,10 @@ extern void func_020264e4(u8 *p);
 extern void func_02025594(u8 *p);
 extern void func_0202d804(u8 *p, u32 a);
 
-void func_ov003_021666b4(Obj *param_1)
-{
+void func_ov003_021666b4(Obj *param_1) {
     param_1->unk_152 = 113;
     param_1->unk_154 = 19;
-    param_1->unk_97 = 1;
+    param_1->unk_97  = 1;
     func_020264e4((u8 *) param_1);
     func_02025594((u8 *) param_1);
     func_0202d804((u8 *) param_1, 6);

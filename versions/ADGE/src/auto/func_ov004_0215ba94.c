@@ -123,37 +123,38 @@ extern s32 func_ov004_0215e258(void);
 extern void func_02105910(s32 a);
 extern fx32 func_02067ca0(fx32 a, fx32 b);
 
-
-static inline s32 ScrOffset(u8 x, u8 y)
-{
+static inline s32 ScrOffset(u8 x, u8 y) {
     s32 off;
     if (x < 32) {
-        if (y < 32) off = (x + y * 32) * 2;
-        else off = (x + (y - 32) * 32) * 2 + 0x1000;
+        if (y < 32) {
+            off = (x + y * 32) * 2;
+        } else {
+            off = (x + (y - 32) * 32) * 2 + 0x1000;
+        }
     } else {
-        if (y < 32) off = ((x - 32) + y * 32) * 2 + 0x800;
-        else off = ((x - 32) + (y - 32) * 32) * 2 + 0x1800;
+        if (y < 32) {
+            off = ((x - 32) + y * 32) * 2 + 0x800;
+        } else {
+            off = ((x - 32) + (y - 32) * 32) * 2 + 0x1800;
+        }
     }
     return off;
 }
 
-static inline s32 Abs(s32 v)
-{
+static inline s32 Abs(s32 v) {
     if (v <= 0) {
         v = -v;
     }
     return v;
 }
 
-static inline u16 Rand(u16 max)
-{
-    u32 s = data_ov004_0216e3c0->seed * 0x10dcd + 1;
+static inline u16 Rand(u16 max) {
+    u32 s                     = data_ov004_0216e3c0->seed * 0x10dcd + 1;
     data_ov004_0216e3c0->seed = s;
-    return (u16)(((u32)max * (u16)s) >> 16);
+    return (u16) (((u32) max * (u16) s) >> 16);
 }
 
-void func_ov004_0215ba94(void)
-{
+void func_ov004_0215ba94(void) {
     BOOL found = FALSE;
     s32 sel;
     s32 i;
@@ -163,7 +164,7 @@ void func_ov004_0215ba94(void)
         for (i = 0; i < 64; i++) {
             if (data_ov004_0216e3c0->sub->flags[i] == 1) {
                 s32 idx = -1;
-                u8 *e = func_020280d4(sel, i);
+                u8 *e   = func_020280d4(sel, i);
                 s32 off = ScrOffset(e[1], e[2]);
                 s32 j;
                 for (j = 0; j < 8; j++) {
@@ -189,11 +190,13 @@ void func_ov004_0215ba94(void)
     {
         Sub *q = data_ov004_0216e3c0->sub;
         if (q->cur < q->n) {
-            u8 nx = q->path[q->cur].x;
+            u8 nx  = q->path[q->cur].x;
             s32 by = q->y << 3;
             s32 ny = q->path[q->cur].y << 3;
-            data_ov004_0216e3c0->camX = (s16)((((q->x << 3) * (0x1000 - data_ov004_0216e3c0->t) + (nx << 3) * data_ov004_0216e3c0->t) >> 12) - q->sx);
-            data_ov004_0216e3c0->camY = (s16)(((by * (0x1000 - data_ov004_0216e3c0->t) + ny * data_ov004_0216e3c0->t) >> 12) - data_ov004_0216e3c0->sub->sy);
+            data_ov004_0216e3c0->camX =
+                (s16) ((((q->x << 3) * (0x1000 - data_ov004_0216e3c0->t) + (nx << 3) * data_ov004_0216e3c0->t) >> 12) - q->sx);
+            data_ov004_0216e3c0->camY = (s16) (((by * (0x1000 - data_ov004_0216e3c0->t) + ny * data_ov004_0216e3c0->t) >> 12) -
+                                               data_ov004_0216e3c0->sub->sy);
         }
     }
     if (data_ov004_0216e3c0->t == 0x1000 && data_ov004_0216e3c0->sub->busy == 0) {
@@ -203,71 +206,71 @@ void func_ov004_0215ba94(void)
         u32 tile;
         data_ov004_0216e3c0->sub->x = x;
         data_ov004_0216e3c0->sub->y = y;
-        tile = *(u16 *)(func_0206a1a0() + ScrOffset(x, y)) & 0x3ff;
+        tile                        = *(u16 *) (func_0206a1a0() + ScrOffset(x, y)) & 0x3ff;
         for (i = 0; i < 5; i++) {
             if (tile == (data_ov004_0216e3c0->kinds[i] & 0x3ff)) {
                 switch (i) {
-                case 0: {
-                    s32 j;
-                    s32 v;
-                    func_02028fd4(sel, 84, 1);
-                    data_ov004_0216e3c0->result = 1;
-                    id = func_01ffdb08(data_0215a078->id);
-                    for (j = 0; j < 64; j++) {
-                        u8 *e = func_020280d4(id, j);
-                        if (e[3] != 0) {
-                            e[3]--;
+                    case 0: {
+                        s32 j;
+                        s32 v;
+                        func_02028fd4(sel, 84, 1);
+                        data_ov004_0216e3c0->result = 1;
+                        id                          = func_01ffdb08(data_0215a078->id);
+                        for (j = 0; j < 64; j++) {
+                            u8 *e = func_020280d4(id, j);
+                            if (e[3] != 0) {
+                                e[3]--;
+                            }
                         }
+                        func_02028174(id);
+                        if (data_ov004_0216e3c0->sub->lvl < 1) {
+                            data_ov004_0216e3c0->sub->lvl = 1;
+                        }
+                        if (data_ov004_0216e3c0->sub->lvl > 15) {
+                            data_ov004_0216e3c0->sub->lvl = 15;
+                        }
+                        func_02027ed0(sel, 0, -(data_ov004_0216e3c0->sub->cur * 10000 / (s32) data_ov004_0216e3c0->len));
+                        func_02027f30(sel, 2, 2000);
+                        func_02027ed0(sel, 3, 100);
+                        func_02027ed0(sel, 4, 500);
+                        func_02027f30(sel, 1, 10000);
+                        func_02027f30(sel, 5, 0);
+                        func_02027f30(sel, 6, 0);
+                        func_02027ed0(sel, 7, -data_ov004_0216e3c0->sub->cur * 2);
+                        func_02027bcc(sel, data_ov004_0216e3c0->sub->cur / 2);
+                        if (data_ov004_0216e3c0->sub->b2319 < 0) {
+                            func_020ce8e0(-10);
+                        }
+                        v = data_ov004_0216e3c0->sub->lvl + func_0202816c(sel)->x76;
+                        if (v >= 300) {
+                            v = 300;
+                        }
+                        func_0202816c(sel)->x76 = v;
+                        func_02028174(sel);
+                        func_0208df98(180);
+                        found = TRUE;
+                        break;
                     }
-                    func_02028174(id);
-                    if (data_ov004_0216e3c0->sub->lvl < 1) {
-                        data_ov004_0216e3c0->sub->lvl = 1;
-                    }
-                    if (data_ov004_0216e3c0->sub->lvl > 15) {
-                        data_ov004_0216e3c0->sub->lvl = 15;
-                    }
-                    func_02027ed0(sel, 0, -(data_ov004_0216e3c0->sub->cur * 10000 / (s32)data_ov004_0216e3c0->len));
-                    func_02027f30(sel, 2, 2000);
-                    func_02027ed0(sel, 3, 100);
-                    func_02027ed0(sel, 4, 500);
-                    func_02027f30(sel, 1, 10000);
-                    func_02027f30(sel, 5, 0);
-                    func_02027f30(sel, 6, 0);
-                    func_02027ed0(sel, 7, -data_ov004_0216e3c0->sub->cur * 2);
-                    func_02027bcc(sel, data_ov004_0216e3c0->sub->cur / 2);
-                    if (data_ov004_0216e3c0->sub->b2319 < 0) {
-                        func_020ce8e0(-10);
-                    }
-                    v = data_ov004_0216e3c0->sub->lvl + func_0202816c(sel)->x76;
-                    if (v >= 300) {
-                        v = 300;
-                    }
-                    func_0202816c(sel)->x76 = v;
-                    func_02028174(sel);
-                    func_0208df98(180);
-                    found = TRUE;
-                    break;
-                }
-                case 1:
-                    func_02028fd4(sel, 84, 1);
-                    found = TRUE;
-                    data_ov004_0216e3c0->result = 4;
-                    break;
-                case 2:
-                    func_02028fd4(sel, 84, 2);
-                    found = TRUE;
-                    data_ov004_0216e3c0->result = 3;
-                    break;
-                case 3:
-                    data_ov004_0216e3c0->sub->b2306 = 0;
-                case 4:
-                    if (i == 4) {
-                        data_ov004_0216e3c0->sub->b2306 = 1;
-                    }
-                    func_02028fd4(sel, 84, 2);
-                    found = TRUE;
-                    data_ov004_0216e3c0->result = 2;
-                    break;
+                    case 1:
+                        func_02028fd4(sel, 84, 1);
+                        found                       = TRUE;
+                        data_ov004_0216e3c0->result = 4;
+                        break;
+                    case 2:
+                        func_02028fd4(sel, 84, 2);
+                        found                       = TRUE;
+                        data_ov004_0216e3c0->result = 3;
+                        break;
+                    case 3:
+                        data_ov004_0216e3c0->sub->b2306 = 0;
+                    case 4:
+                        if (i == 4) {
+                            data_ov004_0216e3c0->sub->b2306 = 1;
+                        }
+                        func_02028fd4(sel, 84, 2);
+                        found                       = TRUE;
+                        data_ov004_0216e3c0->result = 2;
+                        break;
                 }
             }
         }
@@ -278,15 +281,20 @@ void func_ov004_0215ba94(void)
                     s32 dx;
                     dx = data_ov004_0216e3c0->sub->posA[i].x - x;
                     dy = data_ov004_0216e3c0->sub->posA[i].y - y;
-                    if (dx <= 0) dx = -dx;
+                    if (dx <= 0) {
+                        dx = -dx;
+                    }
                     if (dx <= 1) {
-                        if (dy <= 0) dy = -dy;
+                        if (dy <= 0) {
+                            dy = -dy;
+                        }
                         if (dy <= 1) {
                             data_ov004_0216e3c0->sub->selA = i;
-                            data_ov004_0216e3c0->msgKind = 0;
+                            data_ov004_0216e3c0->msgKind   = 0;
                             data_ov004_0216e3c0->sub->busy = 1;
                             func_0210583c();
-                            if (Abs(data_ov004_0216e3c0->px - data_ov004_0216e3c0->sub->posA[i].x) < 13 && Abs(data_ov004_0216e3c0->py - data_ov004_0216e3c0->sub->posA[i].y) < 13) {
+                            if (Abs(data_ov004_0216e3c0->px - data_ov004_0216e3c0->sub->posA[i].x) < 13 &&
+                                Abs(data_ov004_0216e3c0->py - data_ov004_0216e3c0->sub->posA[i].y) < 13) {
                                 data_ov004_0216e3c0->msg = *func_02102fe4(0, 0, 0);
                             } else {
                                 data_ov004_0216e3c0->msg = *func_02102fe4(func_02027c48(sel), 0, 0);
@@ -294,7 +302,7 @@ void func_ov004_0215ba94(void)
                             func_02028fd4(sel, 83, 1);
                             func_0208deb4(0, 150);
                             found = TRUE;
-                            i = 4;
+                            i     = 4;
                         }
                     }
                 }
@@ -307,19 +315,23 @@ void func_ov004_0215ba94(void)
                     s32 dx;
                     dx = data_ov004_0216e3c0->sub->posB[i].x - x;
                     dy = data_ov004_0216e3c0->sub->posB[i].y - y;
-                    if (dx <= 0) dx = -dx;
+                    if (dx <= 0) {
+                        dx = -dx;
+                    }
                     if (dx <= 1) {
-                        if (dy <= 0) dy = -dy;
+                        if (dy <= 0) {
+                            dy = -dy;
+                        }
                         if (dy <= 1) {
                             data_ov004_0216e3c0->sub->selB = i;
-                            data_ov004_0216e3c0->msgKind = 1;
+                            data_ov004_0216e3c0->msgKind   = 1;
                             data_ov004_0216e3c0->sub->busy = 1;
                             func_0210583c();
                             found = TRUE;
-                            i = 8;
+                            i     = 8;
                             if (Rand(2) == 0) {
                                 Game *g = data_ov004_0216e3c0;
-                                Sub *q = g->sub;
+                                Sub *q  = g->sub;
                                 if (Abs(g->px - q->posB[i].x) < 13 && Abs(g->py - q->posB[i].y) < 13) {
                                     g->msg = *func_02102fe4(0, 0, 2);
                                 } else {
@@ -341,39 +353,43 @@ void func_ov004_0215ba94(void)
                     s32 dx;
                     dx = data_ov004_0216e3c0->sub->posC[i].x - x;
                     dy = data_ov004_0216e3c0->sub->posC[i].y - y;
-                    if (dx <= 0) dx = -dx;
+                    if (dx <= 0) {
+                        dx = -dx;
+                    }
                     if (dx <= 1) {
-                        if (dy <= 0) dy = -dy;
+                        if (dy <= 0) {
+                            dy = -dy;
+                        }
                         if (dy <= 1) {
                             s32 r;
                             s32 tbl[8];
                             data_ov004_0216e3c0->sub->selC = i;
                             r = func_ov004_0215e750(data_ov004_0216e3c0->sub->posC[i].x, data_ov004_0216e3c0->sub->posC[i].y);
-                            *(Tbl8 *)tbl = data_ov004_0216dfcc;
+                            *(Tbl8 *) tbl = data_ov004_0216dfcc;
                             {
-                                s32 t = tbl[data_ov004_0216ddf4[data_ov004_0216e3c0->sub->table][i]];
+                                s32 t                          = tbl[data_ov004_0216ddf4[data_ov004_0216e3c0->sub->table][i]];
                                 data_ov004_0216e3c0->sub->rank = t + r;
                             }
                             if (data_ov004_0216e3c0->sub->rank >= 3) {
                                 data_ov004_0216e3c0->sub->rank = 2;
                             }
                             switch (data_ov004_0216e3c0->sub->rank) {
-                            case 0:
-                                func_02028fd4(sel, 84, 3);
-                                break;
-                            case 1:
-                                func_02028fd4(sel, 84, 1);
-                                break;
-                            case 2:
-                                func_02028fd4(sel, 84, 2);
-                                break;
+                                case 0:
+                                    func_02028fd4(sel, 84, 3);
+                                    break;
+                                case 1:
+                                    func_02028fd4(sel, 84, 1);
+                                    break;
+                                case 2:
+                                    func_02028fd4(sel, 84, 2);
+                                    break;
                             }
-                            data_ov004_0216e3c0->result = 5;
+                            data_ov004_0216e3c0->result    = 5;
                             data_ov004_0216e3c0->sub->busy = 1;
                             func_0210583c();
-                            found = TRUE;
+                            found                           = TRUE;
                             data_ov004_0216e3c0->sub->b2316 = 1;
-                            i = 4;
+                            i                               = 4;
                         }
                     }
                 }
@@ -384,7 +400,7 @@ void func_ov004_0215ba94(void)
                 if (data_ov004_0216e3c0->sub->cur == data_ov004_0216e3c0->sub->marksA[i]) {
                     func_ov004_0216ae98(sel, 2);
                     data_ov004_0216e3c0->sub->markA = i;
-                    data_ov004_0216e3c0->sub->busy = 1;
+                    data_ov004_0216e3c0->sub->busy  = 1;
                     func_0210583c();
                     found = TRUE;
                     func_0208dae8(4);
@@ -420,8 +436,8 @@ void func_ov004_0215ba94(void)
     }
     data_ov004_0216e3c0->fromX = data_ov004_0216e3c0->sub->sx;
     data_ov004_0216e3c0->fromY = data_ov004_0216e3c0->sub->sy;
-    data_ov004_0216e3c0->toX = data_ov004_0216e3c0->sub->sx;
-    data_ov004_0216e3c0->toY = data_ov004_0216e3c0->sub->sy;
+    data_ov004_0216e3c0->toX   = data_ov004_0216e3c0->sub->sx;
+    data_ov004_0216e3c0->toY   = data_ov004_0216e3c0->sub->sy;
     if (data_ov004_0216e3c0->camX <= 56) {
         data_ov004_0216e3c0->toX = data_ov004_0216e3c0->camX - 56 + data_ov004_0216e3c0->sub->sx;
     }
@@ -454,12 +470,11 @@ void func_ov004_0215ba94(void)
         return;
     }
     {
-        fx32 t = func_02067ca0(data_ov004_0216e3c0->step << 12, 0x8000);
-        s16 fy = data_ov004_0216e3c0->fromY;
-        fx32 my = (fx32)(((s64)t * ((data_ov004_0216e3c0->toY - fy) << 12) + 0x800) >> 12);
-        fx32 mx = (fx32)(((s64)t * ((data_ov004_0216e3c0->toX - data_ov004_0216e3c0->fromX) << 12) + 0x800) >> 12);
+        fx32 t  = func_02067ca0(data_ov004_0216e3c0->step << 12, 0x8000);
+        s16 fy  = data_ov004_0216e3c0->fromY;
+        fx32 my = (fx32) (((s64) t * ((data_ov004_0216e3c0->toY - fy) << 12) + 0x800) >> 12);
+        fx32 mx = (fx32) (((s64) t * ((data_ov004_0216e3c0->toX - data_ov004_0216e3c0->fromX) << 12) + 0x800) >> 12);
         data_ov004_0216e3c0->sub->sx = (mx + (data_ov004_0216e3c0->fromX << 12) + 0x800) >> 12;
         data_ov004_0216e3c0->sub->sy = (my + (fy << 12) + 0x800) >> 12;
     }
 }
-

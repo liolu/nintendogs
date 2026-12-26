@@ -42,7 +42,7 @@ void func_02007c18(Obj *arg0, u16 arg1) {
     arg0->unk_1e = 0;
     arg0->unk_20 = 0;
     arg0->unk_22 = 0;
-    p                            = (u16 *) (M2C_UNK) arg0;
+    p            = (u16 *) (M2C_UNK) arg0;
     for (i = 0; i < 0xC0; i++) {
         p[i + 0x12] = 0;
         p[i + 0xD2] = 0;

@@ -32,12 +32,12 @@ void func_020abb70(Obj *arg0) {
     Unk2 *temp_r2_2;
     Unk1 *temp_r4;
 
-    temp_r4                         = (Unk1 *) (arg0->unk_1b0);
+    temp_r4         = (Unk1 *) (arg0->unk_1b0);
     temp_r4->unk_9c = 0;
     func_020ab968((s32) temp_r4, arg0->unk_28);
-    temp_r2                           = temp_r4->unk_214;
-    *temp_r2                          = arg0->unk_1bc;
-    temp_r2_2                         = (Unk2 *) (*temp_r2);
+    temp_r2           = temp_r4->unk_214;
+    *temp_r2          = arg0->unk_1bc;
+    temp_r2_2         = (Unk2 *) (*temp_r2);
     temp_r2_2->unk_20 = (u16) (temp_r2_2->unk_20 | 1);
     func_020a7460((s32) temp_r4);
     func_020a67c0((s32) temp_r4);

@@ -1,6 +1,7 @@
 #include "engine.h"
 #include "m2c.h"
-#include "globals.h"
+
+extern s32 data_02154e38;
 
 extern s32 data_0213d1a8;
 extern s32 data_02154e3c;

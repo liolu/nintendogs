@@ -13,10 +13,9 @@ typedef struct {
     u16 unk_116;
 } Obj;
 
-void func_02023580(Obj *p)
-{
-    p->unk_a4 = 0;
-    p->unk_f2 = 0;
-    p->unk_a6 = 0;
+void func_02023580(Obj *p) {
+    p->unk_a4  = 0;
+    p->unk_f2  = 0;
+    p->unk_a6  = 0;
     p->unk_116 = 0;
 }

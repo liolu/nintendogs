@@ -41,7 +41,7 @@ void func_020a561c(Obj *arg0) {
     if (temp_r1 != arg0->unk_82) {
         arg0->unk_86 = temp_r1;
         arg0->unk_84 = (s16) arg0->unk_82;
-        temp_r0                      = arg0->unk_84;
+        temp_r0      = arg0->unk_84;
         switch (temp_r0) {                          /* switch 1 */
             default:                                    /* switch 1 */
                 break;

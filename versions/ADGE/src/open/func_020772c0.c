@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u32 flag;                /* 0x00 */
     void *resMdl;            /* 0x04 */
@@ -27,7 +29,6 @@ typedef struct {
     u8 unk_00[0x188];
 } UnkRS;
 
-extern UnkRS *data_021510bc;
 extern void func_0206cbf8(u32 value, void *dest, u32 size);
 extern void func_020773bc(u32 *bits, void *anm);
 extern void func_02077434(UnkRS *rs, UnkRenderObj *obj);

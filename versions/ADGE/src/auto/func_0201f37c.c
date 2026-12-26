@@ -14,15 +14,15 @@ void func_0201f37c(int param_1) {
     u32 two;
     u32 v;
 
-    base        = (u8 *) param_1;
-    v           = 0x29;
-    q           = (u16 *) (base + 0x100);
-    q[41]       = v;
-    p           = base + 0x93;
-    ten         = 10;
+    base      = (u8 *) param_1;
+    v         = 0x29;
+    q         = (u16 *) (base + 0x100);
+    q[41]     = v;
+    p         = base + 0x93;
+    ten       = 10;
     *(u8 *) p = (u8) ten;
-    p           = base + 0x97;
-    two         = 2;
+    p         = base + 0x97;
+    two       = 2;
     *(u8 *) p = (u8) two;
     func_02026c14(param_1);
     func_02025a74(param_1);

@@ -15,7 +15,7 @@ s32 func_02116da0(Obj *arg0) {
 
     var_r4 = 0;
     if (func_02003a00() != 0) {
-        var_r4                       = 1;
+        var_r4       = 1;
         arg0->unk_2e = 1;
         arg0->unk_30 = 0;
     }

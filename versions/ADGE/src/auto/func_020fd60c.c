@@ -2,6 +2,8 @@
 /* func_020eb908 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef u32 NNSGfdTexKey;
 typedef u32 NNSGfdPlttKey;
 typedef struct NNSG3dResFileHeader NNSG3dResFileHeader;
@@ -29,7 +31,6 @@ typedef struct {
     NNSGfdPlttKey plttKey[3];   /* 0x1a8 */
 } Mgr;
 
-extern Mgr *data_0215a030;
 extern NNSG3dResTex *func_0207832c(NNSG3dResFileHeader *resFile);
 extern u32 func_020742dc(const NNSG3dResTex *tex);
 extern u32 func_020741d4(const NNSG3dResTex *tex);
@@ -58,28 +59,28 @@ void func_020fd60c(void) {
     NNSG3dResFileHeader *resFile;
     NNSG3dResTex *tex;
 
-    idx = data_0215a030->cur;
+    idx = ((Mgr *) data_0215a030)->cur;
     if (idx < 0) {
         return;
     }
-    res = data_0215a030->slots[idx].res;
+    res = ((Mgr *) data_0215a030)->slots[idx].res;
     if (res != NULL) {
         resFile = res->resFile;
         tex     = func_0207832c(resFile);
         if (tex != NULL) {
-            u32 texSize                 = func_020742dc(tex);
-            u32 plttSize                = func_020741d4(tex);
-            u32 texSizeKey              = texSize >> 4;
-            u32 texAddr                 = NNS_GfdGetTexKeyAddr(data_0215a030->texKey[idx]);
-            u32 plttAddr                = NNS_GfdGetPlttKeyAddr(data_0215a030->plttKey[idx]);
-            data_0215a030->texKey[idx]  = (texSizeKey << 16) | (0x0000FFFF & (texAddr >> 3));
-            data_0215a030->plttKey[idx] = NNS_GfdMakePlttKey(plttAddr, plttSize);
-            func_020742bc(tex, data_0215a030->texKey[idx], 0);
-            func_020741cc(tex, data_0215a030->plttKey[idx]);
+            u32 texSize                           = func_020742dc(tex);
+            u32 plttSize                          = func_020741d4(tex);
+            u32 texSizeKey                        = texSize >> 4;
+            u32 texAddr                           = NNS_GfdGetTexKeyAddr(((Mgr *) data_0215a030)->texKey[idx]);
+            u32 plttAddr                          = NNS_GfdGetPlttKeyAddr(((Mgr *) data_0215a030)->plttKey[idx]);
+            ((Mgr *) data_0215a030)->texKey[idx]  = (texSizeKey << 16) | (0x0000FFFF & (texAddr >> 3));
+            ((Mgr *) data_0215a030)->plttKey[idx] = NNS_GfdMakePlttKey(plttAddr, plttSize);
+            func_020742bc(tex, ((Mgr *) data_0215a030)->texKey[idx], 0);
+            func_020741cc(tex, ((Mgr *) data_0215a030)->plttKey[idx]);
             func_020741e0(tex, TRUE);
             func_02074160(tex, TRUE);
             func_02073dc4(func_0207836c(resFile), tex);
         }
     }
-    data_0215a030->cur = -1;
+    ((Mgr *) data_0215a030)->cur = -1;
 }

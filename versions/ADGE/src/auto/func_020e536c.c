@@ -33,7 +33,7 @@ void func_020e536c(Obj *arg0) {
         return;
     }
     arg0->unk_86c = 0;
-    temp_r4                       = func_020d640c(2, 0, 0xC9, 0);
+    temp_r4       = func_020d640c(2, 0, 0xC9, 0);
     func_020db44c(arg0->unk_18, 0);
     if (temp_r4 != 0) {
         func_020da98c(0, func_020ec078(2), arg0->unk_20, 0, temp_r4);

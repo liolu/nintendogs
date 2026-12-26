@@ -1,5 +1,8 @@
 #include "m2c.h"
+
 #include "globals.h"
+
+extern u16 data_02134e70[];
 
 typedef struct {
     s16 unk_00;
@@ -22,10 +25,6 @@ typedef struct {
     u8 unk_08[0x6];
     s16 unk_0e;
 } Obj;
-
-extern void *data_0215a04c;
-extern void *data_0215a044;
-extern void *data_0214d750;
 
 s32 func_01ffdb08(s32);
 s32 func_0202816c(s32);
@@ -98,16 +97,14 @@ void func_02119aa8(s32 arg0, Unk1 *arg1) {
     func_020d0010((s32) p, ((Obj *) data_0215a04c)->unk_06, ((Unk2 *) data_0215a044)->unk_00, f4);
     switch (((Obj *) data_0215a04c)->unk_06) {
         case 0:
-            func_020cd76c((s32) p, ((Obj *) data_0215a04c)->unk_06, ((Unk2 *) data_0215a044)->unk_00, f4,
-                          arg1->unk_08, 0);
+            func_020cd76c((s32) p, ((Obj *) data_0215a04c)->unk_06, ((Unk2 *) data_0215a044)->unk_00, f4, arg1->unk_08, 0);
             break;
         case 1:
-            func_020cd76c((s32) p, ((Obj *) data_0215a04c)->unk_06, ((Unk2 *) data_0215a044)->unk_00, f4,
-                          arg1->unk_0e, arg1->unk_0c);
+            func_020cd76c((s32) p, ((Obj *) data_0215a04c)->unk_06, ((Unk2 *) data_0215a044)->unk_00, f4, arg1->unk_0e,
+                          arg1->unk_0c);
             break;
         case 2:
-            func_020cd76c((s32) p, ((Obj *) data_0215a04c)->unk_06, ((Unk2 *) data_0215a044)->unk_00, f4,
-                          arg1->unk_10, 0);
+            func_020cd76c((s32) p, ((Obj *) data_0215a04c)->unk_06, ((Unk2 *) data_0215a044)->unk_00, f4, arg1->unk_10, 0);
             break;
     }
     func_020cfa30((s32) p, (s32) data_0214d750 + 0x1c, (s32) data_0214d750 + 0x2c);

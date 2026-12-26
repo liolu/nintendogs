@@ -15,7 +15,7 @@ void func_020ca4b0(void *, void *);
 extern u8 func_ov020_0215a4a8;
 
 void *func_ov020_0215a468(void *arg0) {
-    Obj *p                    = (Obj *) (func_020c9990(arg0));
+    Obj *p    = (Obj *) (func_020c9990(arg0));
     p->unk_3c = 0;
     p->unk_40 = 0x2000;
     p->unk_44 = 0;

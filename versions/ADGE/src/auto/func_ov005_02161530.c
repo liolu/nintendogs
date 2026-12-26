@@ -54,18 +54,18 @@ void func_ov005_02161530(Obj *param_1, s32 param_2) {
     }
     off = param_2 * 2;
     while (iVar7 > 0 && piVar8 != 0) {
-        iVar5                          = (Unk1 *) data_ov005_02165fa0;
-        nx                             = (u32) piVar8[1];
-        iVar5->unk_74        = piVar8[5] + piVar8[2];
-        pw                             = (s32 *) ((u32) (s32) iVar5 + 0x74);
-        pw[1]                          = piVar8[6] + piVar8[3];
-        pw[2]                          = piVar8[7] + piVar8[4];
-        iVar5                          = (Unk1 *) data_ov005_02165fa0;
+        iVar5         = (Unk1 *) data_ov005_02165fa0;
+        nx            = (u32) piVar8[1];
+        iVar5->unk_74 = piVar8[5] + piVar8[2];
+        pw            = (s32 *) ((u32) (s32) iVar5 + 0x74);
+        pw[1]         = piVar8[6] + piVar8[3];
+        pw[2]         = piVar8[7] + piVar8[4];
+        iVar5         = (Unk1 *) data_ov005_02165fa0;
         iVar5->unk_80 = *(u16 *) (off + (s32) iVar5 + 100);
-        iVar9                          = data_0215a02c;
+        iVar9         = data_0215a02c;
         func_02081208((iVar9 != 0) ? *(s32 *) iVar9 : 0, 0x34, (void *) func_ov005_0216165c);
-        iVar7                           = iVar7 - 1;
+        iVar7                     = iVar7 - 1;
         ((Unk2 *) piVar8)->unk_2e = ((Unk2 *) piVar8)->unk_2c;
-        piVar8                          = (s32 *) nx;
+        piVar8                    = (s32 *) nx;
     }
 }

@@ -15,20 +15,18 @@ typedef struct {
     s16 h156;
 } Obj;
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_ov003_02162f70(u8 *p)
-{
-    Obj *o = (Obj *)p;
+void func_ov003_02162f70(u8 *p) {
+    Obj *o  = (Obj *) p;
     o->h152 = 0;
     o->h154 = 49;
     o->h156 = 18;
-    SwapByte(7, (u8 *)&o->b93);
+    SwapByte(7, (u8 *) &o->b93);
     func_02026b9c(p);
     func_02025538(p);
     func_02033e78(p);

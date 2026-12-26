@@ -103,7 +103,8 @@ void func_ov019_0215bee0(Obj *param_1) {
             pq[8]   = uStack[8];
         }
     }
-    func_ov019_0215c08c((u32 *) ((u8 *) param_1 + 0x48), (u32 *) ((u8 *) param_1->unk_ac + 0xc), (u32 *) ((u8 *) param_1 + 0x48), 0x100);
-    puVar4                     = (Vec3 *) param_1->unk_ac;
+    func_ov019_0215c08c((u32 *) ((u8 *) param_1 + 0x48), (u32 *) ((u8 *) param_1->unk_ac + 0xc),
+                        (u32 *) ((u8 *) param_1 + 0x48), 0x100);
+    puVar4                            = (Vec3 *) param_1->unk_ac;
     *(Vec3 *) ((u8 *) param_1 + 0x3c) = *puVar4;
 }

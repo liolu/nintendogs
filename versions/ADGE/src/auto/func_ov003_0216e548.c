@@ -16,19 +16,18 @@ extern void func_02033e78(u8 *p);
 extern void func_020e1478(void);
 extern u8 data_0215a04c[];
 
-void func_ov003_0216e548(u8 *param_1)
-{
+void func_ov003_0216e548(u8 *param_1) {
     u32 flags;
     ((Obj *) param_1)->unk_152 = 21;
     ((Obj *) param_1)->unk_156 = 1;
-    param_1[147] = 5;
-    param_1[152] = 1;
+    param_1[147]               = 5;
+    param_1[152]               = 1;
     func_020268cc(param_1);
     func_02025594(param_1);
-    flags = ((Obj *) param_1)->unk_948;
+    flags                      = ((Obj *) param_1)->unk_948;
     ((Obj *) param_1)->unk_948 = flags | 1;
     func_02033e78(param_1);
-    if (**(u16 **)data_0215a04c == 1) {
+    if (**(u16 **) data_0215a04c == 1) {
         func_020e1478();
         return;
     }

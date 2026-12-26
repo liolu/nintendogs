@@ -34,8 +34,8 @@ s32 func_ov027_0215a52c(void *arg0) {
     r6 = func_020ca3a8(arg0, func_020c74f0(arg0, 0));
     func_020ca2ec();
     func_020c9154(buf);
-    r5                   = func_020c90bc(arg0, buf);
-    r4                   = (Obj *) ((u8 *) func_020ca604());
+    r5         = func_020c90bc(arg0, buf);
+    r4         = (Obj *) ((u8 *) func_020ca604());
     r4->unk_3c = 0;
     r4->unk_40 = 0x400;
     r4->unk_44 = 0;

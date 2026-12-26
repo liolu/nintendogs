@@ -1,7 +1,9 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 /* func_020b8edc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_0214cae0[];
+extern u8 data_0214cae4[];
 
 typedef struct {
     u8 unk_00[0x4];

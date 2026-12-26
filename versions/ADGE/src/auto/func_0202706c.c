@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -10,7 +11,6 @@ typedef struct {
     u8 unk_f2[0x8];
     s16 unk_fa;
 } Obj;
-
 
 void func_0202706c(Obj *arg0, s16 arg1) {
     s16 temp_ip;

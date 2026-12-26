@@ -13,8 +13,8 @@ typedef struct {
 } Obj;
 
 void func_0207c01c(Obj *arg0) {
-    arg0->unk_00    = 0x1000;
-    arg0->unk_04    = 0;
+    arg0->unk_00 = 0x1000;
+    arg0->unk_04 = 0;
     arg0->unk_10 = 0;
     arg0->unk_14 = 0x1000;
     arg0->unk_30 = 0;

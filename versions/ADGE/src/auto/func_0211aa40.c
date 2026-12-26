@@ -2,6 +2,8 @@
 /* func_020b153c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef s32 fx32;
 typedef s16 fx16;
 typedef s64 fx64;
@@ -11,8 +13,6 @@ typedef struct {
     fx32 z;
 } VecFx32;
 
-extern void **data_0215a02c;
-extern fx16 data_02124e68[];
 extern u32 func_02080978(void);
 extern void func_0208129c(void *a, s32 b, VecFx32 *c);
 extern void func_0208f0e4(s32 a, VecFx32 *b);
@@ -53,8 +53,8 @@ void func_0211aa40(void) {
     pos.y = ((fx32) (((fx64) (y) * (0x10000) + 0x800LL) >> 12)) + 0x16000;
     pos.z = ((fx32) (((fx64) (rad) * (FX_CosIdx(ang)) + 0x800LL) >> 12));
     obj   = NULL;
-    if (data_0215a02c != NULL) {
-        obj = *data_0215a02c;
+    if (((void **) data_0215a02c) != NULL) {
+        obj = *((void **) data_0215a02c);
     }
     func_0208129c(obj, 12, &pos);
     func_0208129c(obj, 11, &pos);

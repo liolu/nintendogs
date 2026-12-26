@@ -48,7 +48,7 @@ void func_ov003_0216d300(Obj *param_1) {
 LA:
     func_020093f8((u8 *) param_1, 0x6a, 3, (s32 *) 0, 1);
     func_02028174((u8 *) param_1);
-    iVar2                                        = -3000;
+    iVar2                              = -3000;
     *(u16 *) (param_1->unk_9e8 + 0x70) = 0x3a;
     func_02027ed0((u8 *) param_1, 5, iVar2);
     if (flag) {

@@ -30,9 +30,9 @@ void func_02006c64(Obj *arg0, Unk1 *arg1) {
     if (arg0->unk_02 >= arg0->unk_00) {
         return;
     }
-    idx                       = arg0->unk_02;
-    p                         = (s32 *) (arg0->unk_04 + (idx << 3));
-    p[0]                      = arg1->unk_00;
-    ((Unk2 *) p)->unk_04    = arg1->unk_04;
-    arg0->unk_02 = arg0->unk_02 + 1;
+    idx                  = arg0->unk_02;
+    p                    = (s32 *) (arg0->unk_04 + (idx << 3));
+    p[0]                 = arg1->unk_00;
+    ((Unk2 *) p)->unk_04 = arg1->unk_04;
+    arg0->unk_02         = arg0->unk_02 + 1;
 }

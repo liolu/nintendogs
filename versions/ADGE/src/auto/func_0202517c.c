@@ -21,12 +21,13 @@ typedef struct {
     s32 unk_268;
 } Obj;
 extern void func_01ff832c(s32 a, u8 *b, u8 *c, u8 *d);
-u32 func_0202517c(Obj *param_1, s32 param_2, s32 param_3)
-{
+u32 func_0202517c(Obj *param_1, s32 param_2, s32 param_3) {
     u32 f;
     u32 zero;
     u8 *t;
-    if (param_1->unk_162 != param_1->unk_152) goto Z;
+    if (param_1->unk_162 != param_1->unk_152) {
+        goto Z;
+    }
     if (param_1->unk_14e <= param_2) {
         f = 1;
         goto T;
@@ -34,14 +35,18 @@ u32 func_0202517c(Obj *param_1, s32 param_2, s32 param_3)
 Z:
     f = 0;
 T:
-    if (f == 0) goto RET0;
-    if (param_1->unk_ac == 0) goto CALL;
-    param_1->unk_260 = (s32)(((s64)param_1->unk_1a4 * param_3 + 0x800) >> 12);
-    param_1->unk_264 = (s32)(((s64)param_1->unk_1a8 * param_3 + 0x800) >> 12);
-    param_1->unk_268 = (s32)(((s64)param_1->unk_1ac * param_3 + 0x800) >> 12);
-    zero = 0;
-    t = (u8 *) param_1 + 172;
-    *(u8 *) t = (u8) zero;
+    if (f == 0) {
+        goto RET0;
+    }
+    if (param_1->unk_ac == 0) {
+        goto CALL;
+    }
+    param_1->unk_260 = (s32) (((s64) param_1->unk_1a4 * param_3 + 0x800) >> 12);
+    param_1->unk_264 = (s32) (((s64) param_1->unk_1a8 * param_3 + 0x800) >> 12);
+    param_1->unk_268 = (s32) (((s64) param_1->unk_1ac * param_3 + 0x800) >> 12);
+    zero             = 0;
+    t                = (u8 *) param_1 + 172;
+    *(u8 *) t        = (u8) zero;
     goto END;
 CALL:
     func_01ff832c(param_3, (u8 *) param_1 + 0x1a4, (u8 *) param_1 + 0x260, (u8 *) param_1 + 0x260);

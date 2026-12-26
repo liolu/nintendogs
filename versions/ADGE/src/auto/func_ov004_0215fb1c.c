@@ -2,6 +2,8 @@
 /* func_ov004_02161a7c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x12da];
     s8 unk_12da;
@@ -29,12 +31,9 @@ typedef struct {
     u8 *unk_36c4;
 } Obj;
 
-extern u8 *data_ov004_0216e3c0;
-extern s8 data_ov004_0216dddc[5][2];
 u8 *func_0206a1a0(void);
 
-void func_ov004_0215fb1c(void)
-{
+void func_ov004_0215fb1c(void) {
     s32 cVar11;
     s32 idx;
     u32 a;
@@ -47,12 +46,12 @@ void func_ov004_0215fb1c(void)
     Obj *G;
     Unk1 *T;
 
-    cVar11 = -1;
-    G = (Obj *) data_ov004_0216e3c0;
-    T = (Unk1 *) (G->unk_36c4);
-    idx = T->unk_08;
-    a = *(u8 *)((u8 *) T + idx * 2 + 10);
-    b = *(u8 *)((u8 *) T + idx * 2 + 11);
+    cVar11    = -1;
+    G         = (Obj *) data_ov004_0216e3c0;
+    T         = (Unk1 *) (G->unk_36c4);
+    idx       = T->unk_08;
+    a         = *(u8 *) ((u8 *) T + idx * 2 + 10);
+    b         = *(u8 *) ((u8 *) T + idx * 2 + 11);
     T->unk_08 = idx - 1;
     {
         s32 i = 0;
@@ -81,11 +80,11 @@ void func_ov004_0215fb1c(void)
                         q = ((ux - 32) + (uy - 32) * 32) * 2 + 0x1800;
                     }
                 }
-                G2 = (Unk2 *) data_ov004_0216e3c0;
-                T2 = (Unk3 *) (G2->unk_36c4);
-                w = T2->unk_08;
-                hi = (u32)(q >> 1);
-                *(u16 *)((u8 *) T2 + hi * 2 + 0x264) = *(u16 *)((u8 *) G2 + w * 10 + i * 2 + 0x28);
+                G2                                    = (Unk2 *) data_ov004_0216e3c0;
+                T2                                    = (Unk3 *) (G2->unk_36c4);
+                w                                     = T2->unk_08;
+                hi                                    = (u32) (q >> 1);
+                *(u16 *) ((u8 *) T2 + hi * 2 + 0x264) = *(u16 *) ((u8 *) G2 + w * 10 + i * 2 + 0x28);
             }
             i++;
         } while (i < 5);
@@ -104,10 +103,10 @@ void func_ov004_0215fb1c(void)
         u32 cand;
         u32 vm;
         u32 cm;
-        q00 = (a + b * 32) * 2;
-        q01 = (a + (b - 32) * 32) * 2 + 0x1000;
-        q10 = ((a - 32) + b * 32) * 2 + 0x800;
-        q11 = ((a - 32) + (b - 32) * 32) * 2 + 0x1800;
+        q00      = (a + b * 32) * 2;
+        q01      = (a + (b - 32) * 32) * 2 + 0x1000;
+        q10      = ((a - 32) + b * 32) * 2 + 0x800;
+        q11      = ((a - 32) + (b - 32) * 32) * 2 + 0x1800;
         local_2c = 5;
         do {
             if (a < 32) {
@@ -124,14 +123,14 @@ void func_ov004_0215fb1c(void)
                 }
             }
             base = func_0206a1a0();
-            val = *(vu16 *)(base + q);
-            G3 = data_ov004_0216e3c0;
-            cand = *(u16 *)(G3 + i * 2 + 0xf7a);
-            vm = val & 0x3ff;
-            cm = cand & 0x3ff;
+            val  = *(vu16 *) (base + q);
+            G3   = data_ov004_0216e3c0;
+            cand = *(u16 *) (G3 + i * 2 + 0xf7a);
+            vm   = val & 0x3ff;
+            cm   = cand & 0x3ff;
             if (cm == vm) {
-                cVar11 = (s8)i;
-                i = local_2c;
+                cVar11 = (s8) i;
+                i      = local_2c;
             }
             i++;
         } while (i < 5);
@@ -149,7 +148,7 @@ void func_ov004_0215fb1c(void)
             P3 = (Unk4 *) (G4 + i * 3);
             if (cVar11 == P3->unk_12dc && a == P3->unk_12da && b == P3->unk_12db) {
                 P3->unk_12dc = -1;
-                i = 5;
+                i            = 5;
             }
             i++;
         } while (i < 5);

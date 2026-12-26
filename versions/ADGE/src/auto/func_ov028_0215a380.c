@@ -1,13 +1,12 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
+
 #include "globals.h"
 
 void func_ov028_0215ad8c(void);
 void func_ov028_0215ae28(s32 a, s32 b);
 void func_ov028_0215bb5c(void);
 void func_ov028_0215bbac(void);
-extern s16 data_ov028_0215bfa0;
-extern s32 data_ov028_0215bfb0;
 
 void func_ov028_0215a380(s16 arg0) {
     data_ov028_0215bfa0 = arg0;

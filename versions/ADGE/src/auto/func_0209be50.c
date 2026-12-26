@@ -1,7 +1,22 @@
 /* compiler: 1.2/base */
 /* func_0211d06c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_0212be64[];
+extern u8 data_0213db08[];
+extern u8 data_0212bdd4[];
+extern u8 data_0212bdec[];
+extern u8 data_0212bde0[];
+extern u8 data_0212bdf8[];
+extern u8 data_0212be04[];
+extern u8 data_0212be10[];
+extern u8 data_0212be1c[];
+extern u8 data_0212be28[];
+extern u8 data_0212be34[];
+extern u8 data_0212be40[];
+extern u8 data_0212be4c[];
+extern u8 data_0212be58[];
+extern u8 data_0213d2e0[];
 
 typedef struct {
     u8 unk_00[0x8];
@@ -248,8 +263,7 @@ F2:
     uVar23 = func_0209b034(psVar5, param_1[0x730]);
     func_0209ac14(auStack_3c, 12, (s32) uVar23 * param_1[1]);
     func_020daae8(0, *(u16 *) (param_1 + 12));
-    func_020da82c(0, ((Unk1 *) data_02159e70)->unk_232c, *(u16 *) (param_1 + 12), ((Unk2 *) param_1)->unk_32, auStack_3c,
-                  7);
+    func_020da82c(0, ((Unk1 *) data_02159e70)->unk_232c, *(u16 *) (param_1 + 12), ((Unk2 *) param_1)->unk_32, auStack_3c, 7);
     if (*(int *) piVar22 == 2) {
         goto UA;
     }

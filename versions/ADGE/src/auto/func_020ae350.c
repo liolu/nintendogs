@@ -60,11 +60,11 @@ test:
         if (0 >= iVar2) {
             iVar2 = -iVar2;
         }
-        iVar5 = *(s32 *) (0xa8 + (u8 *) param_1) + ((iVar3 + iVar4 + iVar2) << ((param_1->unk_90 == 3) + 6));
+        iVar5           = *(s32 *) (0xa8 + (u8 *) param_1) + ((iVar3 + iVar4 + iVar2) << ((param_1->unk_90 == 3) + 6));
         param_1->unk_a8 = iVar5;
     }
     *(s32 *) (0xa8 + (u8 *) param_1) = param_1->unk_a8 - 0xa000;
-    lim                       = 0x07530000;
+    lim                              = 0x07530000;
     if (lim < *(s32 *) (0xa8 + (u8 *) param_1)) {
         *(s32 *) (0xa8 + (u8 *) param_1) = lim;
     }

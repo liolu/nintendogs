@@ -26,7 +26,7 @@ void func_020022d4(void **arg0, Obj *arg1) {
     var_r2 = (Unk1 *) (*arg0);
     if (var_r2 == NULL) {
         arg1->unk_08 = NULL;
-        *arg0                       = arg1;
+        *arg0        = arg1;
         return;
     }
     var_r0 = (Unk2 *) (var_r2->unk_08);

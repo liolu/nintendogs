@@ -11,21 +11,19 @@ typedef struct {
 void func_02026b78(u32 p);
 u32 func_02025ba0(u32 p);
 
-static inline void SwapB(u32 v, u8 *p)
-{
+static inline void SwapB(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
-u32 func_ov004_0216b134(u32 param_1)
-{
+u32 func_ov004_0216b134(u32 param_1) {
     u16 k;
     u16 m;
 
-    k = 0x11e;
+    k                          = 0x11e;
     ((Obj *) param_1)->unk_152 = k;
-    m = 58;
+    m                          = 58;
     ((Obj *) param_1)->unk_154 = m;
-    SwapB(9, (u8 *)(param_1 + 152));
+    SwapB(9, (u8 *) (param_1 + 152));
     func_02026b78(param_1);
     return func_02025ba0(param_1);
 }

@@ -48,13 +48,13 @@ void func_020e315c(Unk1 *param_1) {
     s32 iVar3;
     u32 uVar2;
 
-    piVar4                     = (s32 *) ((u8 *) param_1 + 0x1c48);
-    iVar3                      = *(s16 *) (((Obj *) data_0215a044)->unk_04 + 2) + 59;
+    piVar4           = (s32 *) ((u8 *) param_1 + 0x1c48);
+    iVar3            = *(s16 *) (((Obj *) data_0215a044)->unk_04 + 2) + 59;
     param_1->unk_274 = (s16) (iVar3 / 60);
 
     if (param_1->unk_240 != 0 && param_1->unk_274 <= 0) {
         if (piVar4[0] == 3) {
-            piVar4[4]                  = 0x17;
+            piVar4[4]        = 0x17;
             param_1->unk_240 = 0;
         } else if ((u32) (piVar4[0] - 1) <= 1) {
             piVar4[4] = 5;
@@ -83,7 +83,7 @@ void func_020e315c(Unk1 *param_1) {
         case 0:
             break;
         case 1:
-            iVar3                      = param_1->unk_244;
+            iVar3            = param_1->unk_244;
             param_1->unk_244 = iVar3 + 1;
             if (iVar3 < 300) {
                 return;
@@ -139,7 +139,7 @@ void func_020e315c(Unk1 *param_1) {
             } else if (iVar3 == 2) {
                 func_020ddd58((u8 *) param_1, 0x24);
             }
-            piVar4[4]                  = 7;
+            piVar4[4]        = 7;
             param_1->unk_24c = 0;
             return;
         case 7:
@@ -148,7 +148,7 @@ void func_020e315c(Unk1 *param_1) {
         case 8:
             func_020ddd58((u8 *) param_1, 0x14);
             param_1->unk_240 = 1;
-            piVar4[4]                  = 9;
+            piVar4[4]        = 9;
             return;
         case 9:
             if (param_1->unk_18 == 0) {
@@ -201,10 +201,10 @@ void func_020e315c(Unk1 *param_1) {
         case 0xf:
             func_020ddd58((u8 *) param_1, 0x1f);
             param_1->unk_248 = 0;
-            piVar4[4]                  = 0x10;
+            piVar4[4]        = 0x10;
             return;
         case 0x10:
-            uVar2                      = param_1->unk_248;
+            uVar2            = param_1->unk_248;
             param_1->unk_248 = uVar2 + 1;
             if (uVar2 >= (u32) (((Unk2 *) data_02159fc4)->unk_178 * 60)) {
                 return;
@@ -267,7 +267,7 @@ void func_020e315c(Unk1 *param_1) {
             if (param_1->unk_18 == 0) {
                 return;
             }
-            piVar4[4]                  = 0x19;
+            piVar4[4]        = 0x19;
             param_1->unk_250 = 0x5a;
             func_020dd9d4();
             func_020e3df0();

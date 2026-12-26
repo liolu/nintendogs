@@ -97,10 +97,10 @@ T: {
     flag |= func_0207874c(param_1, iVar5, iVar4, (*(u16 *) ((u32) iVar6 + (u32) idx * 2)));
     iVar2 = func_0207874c(local + 9, iVar5, iVar4, (*(u16 *) ((u32) iVar6 + (idx) * 2 + 2)));
     flag |= iVar2;
-    param_1[0]                    = param_1[0] + local[9];
+    param_1[0]           = param_1[0] + local[9];
     *(s32 *) &param_1[1] = *(s32 *) &param_1[1] + local[10];
     *(s32 *) &param_1[2] = *(s32 *) &param_1[2] + local[11];
-    param_1[3]                    = param_1[3] + local[12];
+    param_1[3]           = param_1[3] + local[12];
     *(s32 *) &param_1[4] = *(s32 *) &param_1[4] + local[13];
     *(s32 *) &param_1[5] = *(s32 *) &param_1[5] + local[14];
     func_02067ef8(param_1, param_1);

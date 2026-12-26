@@ -31,10 +31,11 @@ typedef struct {
 
 extern u8 *func_ov019_0215ad78(u8 *p);
 
-static inline void SwapByte(u32 v, u8 *p) { *(u8 *) p = (u8) v; }
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
+}
 
-void func_ov019_0215dd20(u8 *param_1)
-{
+void func_ov019_0215dd20(u8 *param_1) {
     u8 *iVar2;
 
     iVar2 = func_ov019_0215ad78(param_1);

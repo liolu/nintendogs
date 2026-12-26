@@ -2,10 +2,10 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 M2C_UNK func_02080c28(void);
 void func_02080c3c(M2C_UNK);
-
-extern s32 data_0214cd14;
 
 s32 func_02002df0(void) {
     s32 temp_r0;

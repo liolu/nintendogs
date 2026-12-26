@@ -23,7 +23,7 @@ void func_0200e68c(Obj *arg0) {
     func_02024e30((M2C_UNK) arg0, 0xB, v);
     arg0->unk_152 = arg0->unk_148;
     if (func_0203535c((M2C_UNK) arg0) != 0) {
-        work                         = (Unk1 *) ((M2C_UNK) arg0 + 0x100);
+        work         = (Unk1 *) ((M2C_UNK) arg0 + 0x100);
         work->unk_52 = 0;
         func_0202fa5c((M2C_UNK) arg0, (M2C_UNK) work, 0);
     }

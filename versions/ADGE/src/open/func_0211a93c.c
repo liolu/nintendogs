@@ -29,7 +29,7 @@ void func_0211a93c(Obj *arg0) {
                 func_0211aee8();
             }
             if (arg0->unk_06 >= 0x1E && arg0->unk_06 % 0x1E == 0) {
-                rand                         = func_02080978() * 0x10DCD + 1;
+                rand         = func_02080978() * 0x10DCD + 1;
                 arg0->unk_1c = (u16) (((u32) (u16) rand * 0x15) >> 16);
             }
             if (arg0->unk_1c > 0) {
@@ -40,7 +40,7 @@ void func_0211a93c(Obj *arg0) {
                 func_0211aa40();
             }
             if (arg0->unk_06 > 0xC8) {
-                arg0->unk_04   = 1;
+                arg0->unk_04 = 1;
                 arg0->unk_0c = 1;
             }
             break;

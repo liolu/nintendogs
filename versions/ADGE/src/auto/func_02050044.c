@@ -2,7 +2,7 @@
 /* func_02050364 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u32 data_0214da84;
+#include "globals.h"
 
 extern s32 func_02027884(u8 *p, s32 a);
 extern s32 func_0202dfe4(u8 *p);

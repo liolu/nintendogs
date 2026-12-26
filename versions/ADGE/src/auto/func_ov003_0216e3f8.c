@@ -4,8 +4,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned char u8;
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
@@ -13,9 +12,8 @@ static inline u8 SwapByte(u32 v, u8 *p)
 extern void func_02026a9c(u8 *p);
 extern void func_02025b20(u8 *p);
 extern void func_02033dd4(u8 *p);
-void func_ov003_0216e3f8(u8 *param_1)
-{
-    *(u16 *)(param_1 + 0x152) = 0x13;
+void func_ov003_0216e3f8(u8 *param_1) {
+    *(u16 *) (param_1 + 0x152) = 0x13;
     SwapByte(5, param_1 + 147);
     SwapByte(1, param_1 + 152);
     func_02026a9c(param_1);

@@ -29,14 +29,14 @@ void func_02122ee8(Obj *arg0) {
             return;
         case 0x1000:
             if (arg0->unk_1c != 0) {
-                arg0->unk_04    = 1U;
-                arg0->unk_0c  = 1;
+                arg0->unk_04 = 1U;
+                arg0->unk_0c = 1;
                 arg0->unk_18 = 1;
                 return;
             }
             if (arg0->unk_20 != 0) {
-                arg0->unk_04    = 1U;
-                arg0->unk_0c  = 1;
+                arg0->unk_04 = 1U;
+                arg0->unk_0c = 1;
                 arg0->unk_18 = 9;
             }
             return;

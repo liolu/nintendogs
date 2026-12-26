@@ -1,13 +1,13 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" */
 /* func_020dfe88 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
     u8 unk_00[0x2];
     s8 unk_02;
 } Obj;
-
 
 s32 func_020977a0(s8 *param_1, s16 *param_2, s32 param_3, s16 *param_4) {
     s32 iVar1;
@@ -68,8 +68,8 @@ s32 func_020977a0(s8 *param_1, s16 *param_2, s32 param_3, s16 *param_4) {
             param_3  = param_3 - 1;
         } while (param_3 != 0);
     }
-    param_4[0]        = (s16) iVar8;
-    param_2           = param_4 + 1;
+    param_4[0]      = (s16) iVar8;
+    param_2         = param_4 + 1;
     *(u8 *) param_2 = (u8) iVar6;
     return iVar1;
 }

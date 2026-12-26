@@ -9,14 +9,13 @@ typedef struct {
     u16 unk_20;
 } Obj;
 
-static inline u32 SwapByteInPlace(u32 v, u8 *p)
-{
+static inline u32 SwapByteInPlace(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
     return v;
 }
 
-void func_020a7470(u8 *param_1)
-{
+void func_020a7470(u8 *param_1) {
     ((Obj *) param_1)->unk_20 = ((Obj *) param_1)->unk_20 & ~1;
-    SwapByteInPlace(((Obj *) param_1)->unk_01 & ~1, (u8 *)(param_1 + 1)); return;
+    SwapByteInPlace(((Obj *) param_1)->unk_01 & ~1, (u8 *) (param_1 + 1));
+    return;
 }

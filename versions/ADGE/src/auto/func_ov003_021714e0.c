@@ -36,7 +36,7 @@ void func_ov003_021714e0(Obj *arg0) {
         return;
     }
     if (func_020399a4((u8 *) arg0) != 0) {
-        p                   = (Unk1 *) (func_020a5fcc() + 0x88);
+        p         = (Unk1 *) (func_020a5fcc() + 0x88);
         p->unk_6c = 0;
         func_020a5a1c(2, arg0->unk_88);
     }

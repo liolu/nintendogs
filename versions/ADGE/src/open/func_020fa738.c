@@ -51,11 +51,10 @@ void func_020fa738(void *arg0) {
             Unk2 *r = (Unk2 *) (s->unk_00);
             s32 t;
 
-            func_020b26f0((u8 *) p, r->unk_48, r->unk_4c, r->unk_50, r->unk_54,
-                          r->unk_58, 4);
+            func_020b26f0((u8 *) p, r->unk_48, r->unk_4c, r->unk_50, r->unk_54, r->unk_58, 4);
             t = func_020b1d6c(p->unk_a0, p->unk_f8);
-            func_020aff08((u8 *) p, p->unk_f8, (u8 *) p + 0xFC, (u8 *) p + 0x108, t, func_020faa28, 0, func_020fa9f4, func_020fa9d8,
-                          func_020fa978);
+            func_020aff08((u8 *) p, p->unk_f8, (u8 *) p + 0xFC, (u8 *) p + 0x108, t, func_020faa28, 0, func_020fa9f4,
+                          func_020fa9d8, func_020fa978);
             break;
         }
     }

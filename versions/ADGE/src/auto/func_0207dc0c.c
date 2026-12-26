@@ -27,10 +27,10 @@ s32 func_0207dc0c(Unk2 *arg0, Obj *arg1, Unk1 *arg2) {
 
     arg1->unk_08 = (s32) arg2;
     if ((s32) arg2 != 0) {
-        var_r3                      = (Unk3 *) (arg2->unk_0c);
+        var_r3       = (Unk3 *) (arg2->unk_0c);
         arg2->unk_0c = (s32) arg1;
     } else {
-        var_r3                    = (Unk3 *) (arg0->unk_00);
+        var_r3       = (Unk3 *) (arg0->unk_00);
         arg0->unk_00 = (s32) arg1;
     }
     arg1->unk_0c = (s32) var_r3;

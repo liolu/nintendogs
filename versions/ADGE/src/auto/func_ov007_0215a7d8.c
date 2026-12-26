@@ -1,7 +1,10 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_ov007_0215c744 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u8 data_ov007_0215e7e4[];
 
 typedef struct {
     u8 unk_00[0x36];
@@ -19,7 +22,6 @@ typedef struct {
     u16 unk_46;
 } Obj;
 
-extern u8 *data_ov007_0215e7e0;
 extern void func_ov007_0215b548(void);
 extern void func_ov007_0215b140(void);
 extern void func_ov007_0215a540(void);
@@ -30,9 +32,7 @@ extern u8 func_020bfa74(void *, u32, u16 *);
 extern s32 func_020bff2c(void *, u8 *, s16 *);
 extern u8 *func_020c081c(void);
 
-
-void func_ov007_0215a7d8(u8 *param_1)
-{
+void func_ov007_0215a7d8(u8 *param_1) {
     u8 auStack_18[2];
     s16 sStack_16;
     u16 asStack_14[2];
@@ -66,9 +66,9 @@ b1:
 b2:
     ((Obj *) data_ov007_0215e7e0)->unk_44 = 0;
     ((Obj *) data_ov007_0215e7e0)->unk_46 = 0x65;
-    uVar7 = 1;
-    uVar4 = func_020bfa64();
-    uVar6 = uVar4;
+    uVar7                                 = 1;
+    uVar4                                 = func_020bfa64();
+    uVar6                                 = uVar4;
     if (uVar6 == 0x8000) {
         v = 3;
         goto J;
@@ -79,7 +79,7 @@ b2:
     }
     if ((uVar6 & 1) == 0) {
         do {
-            uVar7 = (u16)(uVar7 + 1);
+            uVar7 = (u16) (uVar7 + 1);
             if (uVar7 > 0x10) {
                 v = 22;
                 goto J;
@@ -94,7 +94,7 @@ J:
             return;
         }
         ((Obj *) data_ov007_0215e7e0)->unk_34 = 1;
-        ((Obj *) data_ov007_0215e7e0)->unk_30 = (s16)v;
+        ((Obj *) data_ov007_0215e7e0)->unk_30 = (s16) v;
         ((Obj *) data_ov007_0215e7e0)->unk_32 = 0x1e;
         return;
     }
@@ -108,19 +108,18 @@ J:
     ((Obj *) data_ov007_0215e7e0)->unk_30 = v;
     ((Obj *) data_ov007_0215e7e0)->unk_32 = 0x1e;
     return;
-b3:
-    {
-        u8 *pb = data_ov007_0215e7e4;
-        six = 6;
-        zero = 0;
-        pb[0] = 3;
-        pb[1] = (u8)six;
-        pb[2] = (u8)zero;
-    }
+b3: {
+    u8 *pb = data_ov007_0215e7e4;
+    six    = 6;
+    zero   = 0;
+    pb[0]  = 3;
+    pb[1]  = (u8) six;
+    pb[2]  = (u8) zero;
+}
     iVar5 = func_020bff2c(func_ov007_0215a540, data_ov007_0215e7e4, &sStack_16);
     if (iVar5 == 0) {
         return;
     }
-    piVar1 = (Unk1 *) func_020c081c();
+    piVar1                                = (Unk1 *) func_020c081c();
     ((Obj *) data_ov007_0215e7e0)->unk_44 = piVar1->unk_36;
 }

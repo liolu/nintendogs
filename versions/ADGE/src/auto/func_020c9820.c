@@ -26,24 +26,24 @@ void func_020c9820(u8 *param_1) {
     s32 cv;
     u8 old;
 
-    param_1[1]               = 0;
-    i1                       = h2 << 12;
-    i2                       = h4 << 12;
+    param_1[1]                = 0;
+    i1                        = h2 << 12;
+    i2                        = h4 << 12;
     ((Obj *) param_1)->unk_0c = ((Obj *) param_1)->unk_0c + (s32) ((Obj *) param_1)->unk_08;
-    pc                       = (s32 *) (param_1 + 12);
+    pc                        = (s32 *) (param_1 + 12);
     switch (param_1[0]) {
         case 1:
             if (((Obj *) param_1)->unk_0c < i1) {
                 ((Obj *) param_1)->unk_0c = i1;
-                ((Obj *) param_1)->unk_08   = 0;
-                param_1[1]               = param_1[1] | 1;
+                ((Obj *) param_1)->unk_08 = 0;
+                param_1[1]                = param_1[1] | 1;
             }
             if (((Obj *) param_1)->unk_0c < i2) {
                 return;
             }
             ((Obj *) param_1)->unk_0c = i2 - 1;
-            ((Obj *) param_1)->unk_08   = 0;
-            old                      = param_1[1];
+            ((Obj *) param_1)->unk_08 = 0;
+            old                       = param_1[1];
             {
                 SwapR(old | 1, (u8 *) (param_1 + 1));
                 return;
@@ -58,7 +58,7 @@ void func_020c9820(u8 *param_1) {
                 return;
             }
             ((Obj *) param_1)->unk_0c = cv - i2;
-            old                      = param_1[1];
+            old                       = param_1[1];
             {
                 SwapR(old | 2, (u8 *) (param_1 + 1));
                 return;
@@ -66,15 +66,15 @@ void func_020c9820(u8 *param_1) {
         case 2:
             if (((Obj *) param_1)->unk_0c < i1) {
                 ((Obj *) param_1)->unk_0c = i1;
-                ((Obj *) param_1)->unk_08   = 0;
-                param_1[1]               = param_1[1] | 1;
+                ((Obj *) param_1)->unk_08 = 0;
+                param_1[1]                = param_1[1] | 1;
             }
             if (((Obj *) param_1)->unk_0c < i2) {
                 return;
             }
             ((Obj *) param_1)->unk_0c = i1;
-            ((Obj *) param_1)->unk_08   = 0;
-            old                      = param_1[1];
+            ((Obj *) param_1)->unk_08 = 0;
+            old                       = param_1[1];
             {
                 SwapR(old | 1, (u8 *) (param_1 + 1));
                 return;

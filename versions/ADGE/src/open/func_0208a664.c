@@ -1,5 +1,8 @@
 #include "m2c.h"
+
 #include "globals.h"
+
+extern u8 data_02129390[];
 
 typedef struct {
     u8 unk_00[0x8];
@@ -30,7 +33,6 @@ typedef struct {
     u16 unk_88;
     u16 unk_8a;
 } Obj;
-extern void *data_0215422c;
 void func_0207306c(s32 arg0, s32 arg1);
 void func_02089348(s32 arg0);
 void func_02070b98(s32 arg0, s32 arg1);
@@ -49,7 +51,7 @@ void func_0208a664(Obj *arg0, s32 arg1, Unk1 *arg2) {
     arg0->unk_88 = 0;
     arg0->unk_8a = 0x10;
     arg0->unk_2a = 0;
-    tbl                           = data_02129390 + (arg2->unk_66 << 1);
+    tbl          = data_02129390 + (arg2->unk_66 << 1);
 
     for (i = 0; i < 3; i++) {
         *(s32 *) ((u8 *) (u8 *) arg0 + 0x50 + i * 4) = 0;
@@ -66,7 +68,7 @@ void func_0208a664(Obj *arg0, s32 arg1, Unk1 *arg2) {
     func_02070b98(arg1, arg2->unk_64);
     func_02070b98(arg1 + 4, ((0x1000 - arg2->unk_08) << 11) >> 16);
     arg0->unk_00 = 3;
-    k                          = 0;
+    k            = 0;
     if (arg0->unk_00 > 0) {
         p = (u8 *) (u8 *) arg0 + 0x18;
         do {
@@ -77,10 +79,10 @@ void func_0208a664(Obj *arg0, s32 arg1, Unk1 *arg2) {
             k++;
         } while (k < arg0->unk_00);
     }
-    arg0->unk_04  = 0;
-    arg0->unk_06  = 0;
-    arg0->unk_08  = 0;
-    arg0->unk_0a  = 0;
+    arg0->unk_04 = 0;
+    arg0->unk_06 = 0;
+    arg0->unk_08 = 0;
+    arg0->unk_0a = 0;
     arg0->unk_44 = 0;
     arg0->unk_48 = 0;
     arg0->unk_4c = 0;

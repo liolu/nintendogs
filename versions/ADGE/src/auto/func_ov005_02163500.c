@@ -11,11 +11,10 @@ extern u32 func_02020814(u8 *p);
 extern void func_020264e4(u8 *p);
 extern u8 func_02025594(u8 *p);
 
-u8 func_ov005_02163500(u8 *param_1)
-{
+u8 func_ov005_02163500(u8 *param_1) {
     ((Obj *) param_1)->unk_152 = 45;
-    ((Obj *) param_1)->unk_154 = (s16)func_02020814(param_1);
-    param_1[151] = 4;
+    ((Obj *) param_1)->unk_154 = (s16) func_02020814(param_1);
+    param_1[151]               = 4;
     func_020264e4(param_1);
     return func_02025594(param_1);
 }

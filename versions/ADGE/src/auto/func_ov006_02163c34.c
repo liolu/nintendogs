@@ -13,12 +13,11 @@ extern u32 func_02037fb8(u8 *p);
 extern void func_02026984(u8 *p);
 extern s32 func_02025ba0(u8 *p);
 
-s32 func_ov006_02163c34(Obj *param_1)
-{
+s32 func_ov006_02163c34(Obj *param_1) {
     u32 r;
-    r = func_02037fb8((u8 *) param_1);
-    param_1->unk_152 = (u16)r;
-    param_1->unk_93 = 5;
+    r                = func_02037fb8((u8 *) param_1);
+    param_1->unk_152 = (u16) r;
+    param_1->unk_93  = 5;
     func_02026984((u8 *) param_1);
     return func_02025ba0((u8 *) param_1);
 }

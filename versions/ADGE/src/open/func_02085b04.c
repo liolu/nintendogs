@@ -15,7 +15,7 @@ void *func_02085b04(Obj *arg0) {
     result = NULL;
     node   = (Unk1 *) (arg0->unk_00);
     if (node != NULL) {
-        result                      = node;
+        result       = node;
         arg0->unk_00 = node->unk_00;
         if (arg0->unk_00 != NULL) {
             M2C_FIELD(node->unk_00, void **, 4) = NULL;

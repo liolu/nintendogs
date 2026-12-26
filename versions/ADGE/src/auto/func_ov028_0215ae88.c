@@ -1,7 +1,10 @@
 /* compiler: 1.2/base */
 /* func_ov028_0215cde8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u32 data_ov028_0215bf24[];
 
 typedef struct {
     u8 unk_00[0x38];
@@ -15,7 +18,6 @@ typedef struct {
     u32 unk_11c;
 } Obj;
 
-extern u8 *data_ov028_0215bfb4;
 extern void func_ov028_0215af9c(void);
 extern void func_ov028_0215be08(u8 *p, u32 *a);
 extern u32 func_020038a8(u8 *p, u32 n);
@@ -33,16 +35,16 @@ void func_ov028_0215ae88(u8 *p, u32 p2, u32 p3) {
 
     q3 = p3;
     func_ov028_0215be08(p, data_ov028_0215bf24);
-    t                                               = func_020038a8(p, 0x120);
-    data_ov028_0215bfb4                             = (u8 *) t;
-    ((Obj *) data_ov028_0215bfb4)->unk_11c          = p2;
-    i                                               = 0;
-    ((Obj *) data_ov028_0215bfb4)->unk_110          = q3;
+    t                                      = func_020038a8(p, 0x120);
+    data_ov028_0215bfb4                    = (u8 *) t;
+    ((Obj *) data_ov028_0215bfb4)->unk_11c = p2;
+    i                                      = 0;
+    ((Obj *) data_ov028_0215bfb4)->unk_110 = q3;
     ((Obj *) data_ov028_0215bfb4)->unk_106 = 1;
-    ((Obj *) data_ov028_0215bfb4)->unk_114          = 0;
-    ((Obj *) data_ov028_0215bfb4)->unk_118          = 0;
-    za                                              = i;
-    zb                                              = i;
+    ((Obj *) data_ov028_0215bfb4)->unk_114 = 0;
+    ((Obj *) data_ov028_0215bfb4)->unk_118 = 0;
+    za                                     = i;
+    zb                                     = i;
     do {
         *(u32 *) (data_ov028_0215bfb4 + (u32) i * 4 + 0x3c) = za;
         t                                                   = func_020038a8(p, 40);

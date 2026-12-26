@@ -20,11 +20,11 @@ void *func_02006cb4(s32 arg0, s32 arg1) {
 
     p = (Obj *) ((u8 *) func_020038a8(arg0, 8));
     if ((u8 *) p != NULL) {
-        p->unk_00   = (u16) arg1;
-        p->unk_02   = 0;
+        p->unk_00 = (u16) arg1;
+        p->unk_02 = 0;
         p->unk_04 = (void *) func_020038a8(arg0, arg1 << 3);
-        p->unk_02   = 0;
-        fill               = 0xC0;
+        p->unk_02 = 0;
+        fill      = 0xC0;
         func_0206cbf8(fill, p->unk_04, p->unk_00 << 3);
     }
     return (u8 *) p;

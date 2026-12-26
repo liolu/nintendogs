@@ -1,7 +1,8 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_ov004_021632e0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern s8 data_ov004_0216ddc4[];
 
 typedef struct {
     u8 x;
@@ -39,8 +40,7 @@ extern u32 func_01ffdb08(s32 a);
 extern u8 *func_020280d4(u32 a, s16 b);
 extern void func_0207ca98(u32 a, u32 b, void *c, u32 d);
 
-void func_ov004_02161380(void)
-{
+void func_ov004_02161380(void) {
     s32 i, x, y;
     u32 h;
     s32 k;
@@ -64,7 +64,7 @@ void func_ov004_02161380(void)
     }
     h = func_01ffdb08(data_0215a078->id);
     for (k = 0; k < 64; k++) {
-        u8 *p = func_020280d4(h, (s16)k);
+        u8 *p  = func_020280d4(h, (s16) k);
         u32 px = p[1];
         u32 py = p[2];
         s32 off;

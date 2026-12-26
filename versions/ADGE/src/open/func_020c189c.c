@@ -1,5 +1,6 @@
 #include "m2c.h"
-extern s32 *data_02156ec0;
+
+#include "globals.h"
 s32 func_020beea0(void);
 s32 func_020bef20(void);
 s32 func_020beeb4(void);
@@ -17,7 +18,7 @@ s32 func_020c189c(void) {
         case 2:
         case 3:
             if (func_020beeb4() != 0) {
-                return (data_02156ec0[1] == 0) ? 2 : 4;
+                return (((s32 *) data_02156ec0)[1] == 0) ? 2 : 4;
             }
             return 3;
         case 4:

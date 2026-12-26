@@ -19,8 +19,7 @@ void func_ov003_0218d378(Obj *arg0) {
     if (arg0->unk_fa == 0x20) {
         arg0->unk_fa = 0;
     }
-    if (((u32) arg0->unk_fc > 1U) && (arg0->unk_464 == 0) &&
-        (arg0->unk_2a4 == 0)) {
+    if (((u32) arg0->unk_fc > 1U) && (arg0->unk_464 == 0) && (arg0->unk_2a4 == 0)) {
         func_0208a56c(func_02027530(arg0), 0x44);
         func_0208a56c(func_02027530(arg0), 0x43);
         arg0->unk_464 = 1;

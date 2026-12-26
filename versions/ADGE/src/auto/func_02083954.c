@@ -2,6 +2,8 @@
 /* func_020838e4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 /* particle billboard draw: polygon attr, scale animation, view transform, 4x3 matrix, colour modulation */
 
 typedef s32 fx32;
@@ -15,8 +17,6 @@ typedef struct {
 typedef struct {
     fx32 _00, _01, _02, _10, _11, _12, _20, _21, _22, _30, _31, _32;
 } MtxFx43;
-
-extern fx16 data_02124e68[];
 
 typedef struct ResHeader {
     u8 pad00[0x30];

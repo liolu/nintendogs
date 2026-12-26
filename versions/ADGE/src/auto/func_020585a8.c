@@ -15,12 +15,12 @@ u8 func_020585a8(u8 *param_1) {
     u32 v;
     Obj *q;
     u8 *p;
-    k                 = 17;
-    q                 = (Obj *) (param_1 + 256);
+    k         = 17;
+    q         = (Obj *) (param_1 + 256);
     q->unk_52 = k;
-    p                 = (u8 *) (param_1 + 147);
-    v                 = 5;
-    *(u8 *) p       = (u8) v;
+    p         = (u8 *) (param_1 + 147);
+    v         = 5;
+    *(u8 *) p = (u8) v;
     func_020266e8((s32) param_1);
     return func_02025ba0((s32) param_1);
 }

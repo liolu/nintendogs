@@ -9,19 +9,18 @@ typedef struct {
     u8 *unk_9e8;
 } Obj;
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_02025640(u8 *param_1)
-{
+void func_02025640(u8 *param_1) {
     s32 x;
     u32 q;
-    x = *(s32 *)(((Obj *) param_1)->unk_9e8 + 8);
-    ((Obj *) param_1)->unk_920 = (u32)(((s64)x * 9020 + 0x800) >> 12);
-    q = (__typeof__(q))((u32) param_1 + (175));
-    SwapByte(0, (u8 *)q); return;
+    x                          = *(s32 *) (((Obj *) param_1)->unk_9e8 + 8);
+    ((Obj *) param_1)->unk_920 = (u32) (((s64) x * 9020 + 0x800) >> 12);
+    q                          = (__typeof__(q)) ((u32) param_1 + (175));
+    SwapByte(0, (u8 *) q);
+    return;
 }

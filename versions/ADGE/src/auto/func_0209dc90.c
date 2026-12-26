@@ -69,8 +69,8 @@ void func_0209dc90(u32 *param_1) {
             func_0209fea8(param_1);
             if (*(s32 *) ((*(u8 **) &data_02159e70) + 0x48b8) == 1) {
                 {
-                    u32 q1                             = ((Obj *) data_0214d624)->unk_01;
-                    u32 q0                             = *(u8 *) data_0214d624;
+                    u32 q1                       = ((Obj *) data_0214d624)->unk_01;
+                    u32 q0                       = *(u8 *) data_0214d624;
                     ((Unk1 *) param_1)->unk_1c18 = q0;
                     ((Unk1 *) param_1)->unk_1c1a = q1;
                 }
@@ -124,12 +124,12 @@ void func_0209dc90(u32 *param_1) {
             ((Unk1 *) param_1)->unk_1c18 = bVar3;
             ((Unk1 *) param_1)->unk_1c1a = bVar2;
             func_020e23fc(0);
-            h1                             = *(vu16 *) ((u8 *) param_1 + iVar6 * 32 + 0x68);
-            h2                             = *(u16 *) ((u8 *) param_1 + iVar6 * 32 + 0x6a);
-            ((Unk2 *) piVar11)->unk_08  = h1;
+            h1                         = *(vu16 *) ((u8 *) param_1 + iVar6 * 32 + 0x68);
+            h2                         = *(u16 *) ((u8 *) param_1 + iVar6 * 32 + 0x6a);
+            ((Unk2 *) piVar11)->unk_08 = h1;
             ((Unk2 *) piVar11)->unk_0a = h2;
-            piVar11[3]                     = param_1[0x12];
-            param_1[0x24e]                 = 2;
+            piVar11[3]                 = param_1[0x12];
+            param_1[0x24e]             = 2;
             return;
         case 2:
             param_1[0x24b] = param_1[0x24b] + 1;

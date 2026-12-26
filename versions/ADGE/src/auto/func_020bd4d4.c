@@ -20,7 +20,7 @@ void func_020bd4d4(Obj *arg0) {
 
     if (func_020a5dcc() == 0xA) {
         arg0->unk_00 = 0;
-        temp_r0                   = arg0->unk_00;
+        temp_r0      = arg0->unk_00;
         switch (temp_r0) {                          /* switch 1; irregular */
             case 0:                                     /* switch 1 */
                 arg0->unk_04 = 0;
@@ -39,7 +39,7 @@ void func_020bd4d4(Obj *arg0) {
             return;
         }
         arg0->unk_00 = 2;
-        temp_r0_2                 = arg0->unk_00;
+        temp_r0_2    = arg0->unk_00;
         switch (temp_r0_2) {                        /* switch 2; irregular */
             case 0:                                     /* switch 2 */
                 arg0->unk_04 = 0;

@@ -13,8 +13,8 @@ void func_020268cc(Obj *arg0) {
     s32 x;
     s32 v;
 
-    x                             = M2C_FIELD(arg0->unk_9e8, s32 *, 0xC);
-    v                             = (s32) (((s64) x * 0x118 + 0x800) >> 12);
+    x             = M2C_FIELD(arg0->unk_9e8, s32 *, 0xC);
+    v             = (s32) (((s64) x * 0x118 + 0x800) >> 12);
     arg0->unk_240 = v;
     arg0->unk_244 = 0x300;
     arg0->unk_24c = 0xCD0;

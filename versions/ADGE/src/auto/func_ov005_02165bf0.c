@@ -47,7 +47,7 @@ void func_ov005_02165bf0(Obj *param_1, int param_2) {
         sVar4 = 4;
     }
     if (iVar5->unk_18 >= sVar4) {
-        iVar2                         = (s16) (iVar2 + 1);
+        iVar2                               = (s16) (iVar2 + 1);
         *(u16 *) ((u32) (int) iVar5 + 0x18) = 0;
     }
     func_02027f30(param_2, 7, iVar2);

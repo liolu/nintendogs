@@ -2,6 +2,8 @@
 /* func_02051ae0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x88];
     s8 unk_88;
@@ -19,8 +21,6 @@ typedef struct {
     u8 unk_8c[0x5e];
     s16 unk_ea;
 } Obj;
-
-extern u32 *data_0214da84;
 
 extern s32 func_02027700(u8 *p1, u8 *p2);
 extern s32 func_02036258(u8 *p);
@@ -68,7 +68,7 @@ s32 func_020517c0(Unk1 *p1, Obj *p2) {
         return 0;
     }
     do {
-        P  = data_0214da84;
+        P  = ((u32 *) data_0214da84);
         nv = *P * 0x10dcd + 1;
         *P = nv;
         v  = (u16) (((u32) (nv << 16)) >> 31);
@@ -110,7 +110,7 @@ L158:
         goto L75c;
     }
     do {
-        P  = data_0214da84;
+        P  = ((u32 *) data_0214da84);
         nv = *P * 0x10dcd + 1;
         *P = nv;
         v  = (u16) ((((u32) (u16) nv) * 3u) >> 16);
@@ -145,7 +145,7 @@ L234:
         return 0;
     }
     do {
-        P  = data_0214da84;
+        P  = ((u32 *) data_0214da84);
         nv = *P * 0x10dcd + 1;
         *P = nv;
         v  = (u16) (((u32) (nv << 16)) >> 31);
@@ -190,7 +190,7 @@ L360:
 
 L3b0:
     do {
-        P  = data_0214da84;
+        P  = ((u32 *) data_0214da84);
         nv = *P * 0x10dcd + 1;
         *P = nv;
         v  = (u16) ((((u32) (u16) nv) * 3u) >> 16);
@@ -257,7 +257,7 @@ L518:
         return 0;
     }
     do {
-        P  = data_0214da84;
+        P  = ((u32 *) data_0214da84);
         nv = *P * 0x10dcd + 1;
         *P = nv;
         v  = (u16) (((u32) (nv << 16)) >> 31);
@@ -279,7 +279,7 @@ L5ec:
     return 0;
 L5fc:
     do {
-        P  = data_0214da84;
+        P  = ((u32 *) data_0214da84);
         nv = *P * 0x10dcd + 1;
         *P = nv;
         v  = (u16) (((u32) (nv << 16)) >> 31);
@@ -300,7 +300,7 @@ L638:
         return 0;
     }
     do {
-        P  = data_0214da84;
+        P  = ((u32 *) data_0214da84);
         nv = *P * 0x10dcd + 1;
         *P = nv;
         v  = (u16) (((u32) (nv << 16)) >> 31);

@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" -pragma "opt_common_subs off" */
 /* func_020c5360 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -13,7 +14,6 @@ typedef struct {
     s16 unk_98;
 } Obj;
 
-extern s32 data_0213ebb4;
 extern s32 func_01ffdb08(s32 i);
 extern s32 func_02068038(u8 *p);
 extern void func_0202706c(s32 v, u32 w);

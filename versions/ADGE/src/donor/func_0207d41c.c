@@ -9,8 +9,8 @@ typedef struct {
  * reused by tools/donor_match.py */
 M2C_UNK _u32_div_f(M2C_UNK, M2C_UNK);
 u16 func_0207d41c(u32 arg0, u16 arg1) {
-    Obj *addr               = (Obj *) (arg0 + 0x24);
-    u16 old                = addr->unk_10;
+    Obj *addr    = (Obj *) (arg0 + 0x24);
+    u16 old      = addr->unk_10;
     addr->unk_10 = arg1;
     return old;
 }

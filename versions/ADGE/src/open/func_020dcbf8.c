@@ -27,7 +27,7 @@ void func_020dcbf8(Obj *arg0, s32 arg1) {
     zero = 0;
     func_0206cbc4(zero, (s32) arg0, 0x22c);
     arg0->unk_00 = arg1;
-    v                     = 1;
+    v            = 1;
     arg0->unk_04 = 1;
     if (((*(u16 *) 0x4000304 & 0x8000) >> 0xf) != 0) {
         v = 0;

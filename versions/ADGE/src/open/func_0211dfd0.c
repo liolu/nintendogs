@@ -17,8 +17,8 @@ void func_0211dfd0(Obj *arg0) {
                 return;
             }
             if (func_ov004_0215ab08() == 0) {
-                arg0->unk_2e      = 2;
-                arg0->unk_30      = 0;
+                arg0->unk_2e                             = 2;
+                arg0->unk_30                             = 0;
                 M2C_FIELD((u8 *) arg0 + 0x100, s16 *, 0) = 7;
             }
             return;

@@ -13,6 +13,6 @@ void func_020e23fc(M2C_UNK);
 
 void func_020e9398(Obj *arg0) {
     func_020e23fc(1);
-    arg0->unk_08    = 0;
+    arg0->unk_08 = 0;
     arg0->unk_28 = 0;
 }

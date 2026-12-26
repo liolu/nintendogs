@@ -6,8 +6,7 @@ void func_02026628(int p);
 void func_02025ba0(int p);
 void func_ov003_021625f8(int p);
 
-void func_ov003_02162568(int param_1)
-{
+void func_ov003_02162568(int param_1) {
     u8 *base;
     u16 *q;
     u8 *p;
@@ -15,15 +14,15 @@ void func_ov003_02162568(int param_1)
     u32 two;
     u32 v;
 
-    base = (u8 *)param_1;
-    v = 0x10;
-    q = (u16 *)(base + 0x100);
-    q[41] = v;
-    p = base + 0x93;
-    five = 5;
+    base      = (u8 *) param_1;
+    v         = 0x10;
+    q         = (u16 *) (base + 0x100);
+    q[41]     = v;
+    p         = base + 0x93;
+    five      = 5;
     *(u8 *) p = (u8) five;
-    p = base + 0x97;
-    two = 2;
+    p         = base + 0x97;
+    two       = 2;
     *(u8 *) p = (u8) two;
     func_02026628(param_1);
     func_02025ba0(param_1);

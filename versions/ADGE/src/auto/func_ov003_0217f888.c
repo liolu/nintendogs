@@ -2,6 +2,8 @@
 /* func_ov003_021817e8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xb9];
     u8 unk_b9;
@@ -9,9 +11,6 @@ typedef struct {
     u16 unk_11c;
     u16 unk_11e;
 } Obj;
-
-
-extern s32 data_0214da80;
 
 extern s32 func_02028120(u8 *p);
 extern s32 func_02114564(s32 a, u8 *b, s32 c);
@@ -21,31 +20,29 @@ extern void func_0202f694(u8 *p);
 extern s32 func_0203535c(u8 *p);
 extern void func_0203e5e8(u8 *p, u32 a);
 
-static inline void SwapByte(u32 v, u8 *p)
-{
+static inline void SwapByte(u32 v, u8 *p) {
     *(u8 *) p = (u8) v;
 }
 
-void func_ov003_0217f888(u8 *p)
-{
+void func_ov003_0217f888(u8 *p) {
     s32 v1, v2, f, r;
 
     v1 = func_02028120(p);
     v2 = func_02028120(p);
-    f = ((s32)(((s64) v2 * (v1) + 0x800) >> 12));
-    if (func_02114564(data_0214da80, p + 888, ((s32)(((s64) f * (4100) + 0x800) >> 12))) != 0) {
+    f  = ((s32) (((s64) v2 * (v1) + 0x800) >> 12));
+    if (func_02114564(data_0214da80, p + 888, ((s32) (((s64) f * (4100) + 0x800) >> 12))) != 0) {
         goto flag1;
     }
     v1 = func_02028120(p);
     v2 = func_02028120(p);
-    f = ((s32)(((s64) v2 * (v1) + 0x800) >> 12));
-    if (func_02114564(data_0214da80, p + 900, ((s32)(((s64) f * (5330) + 0x800) >> 12))) != 0) {
+    f  = ((s32) (((s64) v2 * (v1) + 0x800) >> 12));
+    if (func_02114564(data_0214da80, p + 900, ((s32) (((s64) f * (5330) + 0x800) >> 12))) != 0) {
         goto flag1;
     }
     v1 = func_02028120(p);
     v2 = func_02028120(p);
-    f = ((s32)(((s64) v2 * (v1) + 0x800) >> 12));
-    if (func_02114564(data_0214da80, p + 840, ((s32)(((s64) f * (5330) + 0x800) >> 12))) == 0) {
+    f  = ((s32) (((s64) v2 * (v1) + 0x800) >> 12));
+    if (func_02114564(data_0214da80, p + 840, ((s32) (((s64) f * (5330) + 0x800) >> 12))) == 0) {
         goto flag0;
     }
 flag1:

@@ -52,7 +52,7 @@ void func_ov005_02160ecc(u8 *param_1) {
     iVar6 = func_02028120(iVar4);
     uVar3 = func_02028108(iVar4);
     {
-        s32 tv               = ((s32 *) data_ov005_02165ce8)[uVar3];
+        s32 tv     = ((s32 *) data_ov005_02165ce8)[uVar3];
         pp->unk_44 = ((s32) ((((s64) tv * (s64) iVar6) + 0x800) >> 12));
     }
     pp->unk_54 = *(s16 *) (*(u8 **) &data_ov005_02165fa0 + 8);

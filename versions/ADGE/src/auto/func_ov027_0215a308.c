@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_ov027_0215c280 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -13,7 +14,6 @@ typedef struct {
     u8 *unk_04;
 } Obj;
 
-extern u8 data_ov027_0215a660[];
 extern u32 func_02002e50(void);
 extern u8 *func_02002e48(u32 a);
 extern void func_020068b4(u8 *p, u16 *q);
@@ -76,12 +76,12 @@ void func_ov027_0215a308(void) {
     puVar3  = func_0200562c(piVar2, a22);
     func_020055fc((u8 *) (puVar3 + 22), 2, 0, 0, 1, 5, 1, 0);
     func_020055a4((u8 *) (puVar3 + 22), 1, 0, 0, 0, 24, 1);
-    puVar4                = (Obj *) func_020038a8(piVar2, 0x608);
-    *(u32 *) (u8 *) puVar4       = 0;
-    puVar5                = func_020073e4(piVar2, 0x20, 0x18, 0);
-    puVar4->unk_04 = puVar5;
-    pp                    = (Unk1 *) (puVar4->unk_04);
-    a16                   = 0;
+    puVar4                 = (Obj *) func_020038a8(piVar2, 0x608);
+    *(u32 *) (u8 *) puVar4 = 0;
+    puVar5                 = func_020073e4(piVar2, 0x20, 0x18, 0);
+    puVar4->unk_04         = puVar5;
+    pp                     = (Unk1 *) (puVar4->unk_04);
+    a16                    = 0;
     func_0206cbc4(a16, *(u32 *) (u8 *) pp, pp->unk_10);
     iVar1 = 0;
     uVar9 = 0;
@@ -89,17 +89,17 @@ void func_ov027_0215a308(void) {
     do {
         iVar10 = (s32) uVar8;
         do {
-            iVar7                             = (s32) ((u32) iVar10 + uVar9);
+            iVar7                                    = (s32) ((u32) iVar10 + uVar9);
             *(s16 *) ((u8 *) puVar4 + iVar7 * 2 + 8) = (s16) iVar7;
-            iVar10                            = iVar10 + 1;
+            iVar10                                   = iVar10 + 1;
         } while (iVar10 < 32);
         iVar1 = iVar1 + 1;
         uVar9 = uVar9 + 32;
     } while (iVar1 < 24);
     *(u8 **) data_ov027_0215a660 = (u8 *) puVar4;
     func_020042d8(puVar3);
-    puVar6          = func_ov027_0215a52c(piVar2);
-    puVar4          = (Obj *) (*(u8 **) data_ov027_0215a660);
+    puVar6                 = func_ov027_0215a52c(piVar2);
+    puVar4                 = (Obj *) (*(u8 **) data_ov027_0215a660);
     *(u8 **) (u8 *) puVar4 = puVar6;
     func_0206bcb0((u32) data_ov027_0215a628, 0, 32);
     func_0208022c((u32) (*(u8 **) data_ov027_0215a660 + 8), 0x600);

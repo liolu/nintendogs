@@ -150,7 +150,7 @@ void func_0211b824(Unk1 *param_1) {
                 func_020d00dc((s32) iVar3, 1, 1);
                 func_02028174(iVar4);
             }
-            param_1->unk_04   = 1;
+            param_1->unk_04 = 1;
             param_1->unk_0c = 1;
             return;
         case 0x705:
@@ -177,7 +177,7 @@ void func_0211b824(Unk1 *param_1) {
 L705:
     iVar4 = func_020e18d0();
     if (iVar4 != 0) {
-        param_1->unk_04   = 1;
+        param_1->unk_04 = 1;
         param_1->unk_0c = 1;
     }
 FIN:

@@ -26,19 +26,7 @@ typedef struct {
 } Obj;
 
 void func_02085918(Unk1 *arg0, Unk2 *arg1, Obj *arg2) {
-    arg2->unk_00 =
-        (s32) (arg2->unk_00 +
-               ((s32) (arg0->unk_0c *
-                       ((arg0->unk_00 - arg1->unk_14) - arg1->unk_20)) >>
-                0xC));
-    arg2->unk_04 =
-        (s32) (arg2->unk_04 +
-               ((s32) (arg0->unk_0c *
-                       ((arg0->unk_04 - arg1->unk_18) - arg1->unk_24)) >>
-                0xC));
-    arg2->unk_08 =
-        (s32) (arg2->unk_08 +
-               ((s32) (arg0->unk_0c *
-                       ((arg0->unk_08 - arg1->unk_1c) - arg1->unk_28)) >>
-                0xC));
+    arg2->unk_00 = (s32) (arg2->unk_00 + ((s32) (arg0->unk_0c * ((arg0->unk_00 - arg1->unk_14) - arg1->unk_20)) >> 0xC));
+    arg2->unk_04 = (s32) (arg2->unk_04 + ((s32) (arg0->unk_0c * ((arg0->unk_04 - arg1->unk_18) - arg1->unk_24)) >> 0xC));
+    arg2->unk_08 = (s32) (arg2->unk_08 + ((s32) (arg0->unk_0c * ((arg0->unk_08 - arg1->unk_1c) - arg1->unk_28)) >> 0xC));
 }

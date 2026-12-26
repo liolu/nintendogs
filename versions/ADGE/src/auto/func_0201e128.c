@@ -15,8 +15,8 @@ u8 func_02025ba0(u8 *a);
 u8 func_0201e128(u8 *param_1) {
     ((Obj *) param_1)->unk_152 = 17;
     ((Obj *) param_1)->unk_156 = 4;
-    param_1[147]                  = 2;
-    param_1[151]                  = 5;
+    param_1[147]               = 2;
+    param_1[151]               = 5;
     func_020266e8(param_1);
     return func_02025ba0(param_1);
 }

@@ -1,7 +1,9 @@
 /* compiler: 1.2/base */
 /* func_ov009_0215c0ac from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_02150e60[];
+extern u8 data_ov009_0215ad20[];
 
 typedef struct {
     u8 unk_00[0x8];
@@ -71,8 +73,7 @@ void func_ov009_0215a14c(void) {
     obj = data_ov009_0215ad80;
     r5  = (Obj *) (obj + 8);
     p1  = (u8 *) r5 + 20;
-    func_0206ac98(r5->unk_00, r5->unk_04, r5->unk_08, r5->unk_0c, r5->unk_10, 0x1000, 0,
-                  (u32) data_02150e60);
+    func_0206ac98(r5->unk_00, r5->unk_04, r5->unk_08, r5->unk_0c, r5->unk_10, 0x1000, 0, (u32) data_02150e60);
     {
         *(vu32 *) (data_02150e58 + 0xfc) = *(vu32 *) (data_02150e58 + 0xfc) & 0xffffffafu;
     }
@@ -87,19 +88,19 @@ void func_ov009_0215a14c(void) {
     }
     ((Unk1 *) data_ov009_0215ad80)->unk_f0 = (u16) (((Unk1 *) data_ov009_0215ad80)->unk_f0 + 0x200);
     ((Unk1 *) data_ov009_0215ad80)->unk_f2 = (u16) (((Unk1 *) data_ov009_0215ad80)->unk_f2 + 0x400);
-    i                                     = 0;
+    i                                      = 0;
     do {
-        ptr          = (Unk2 *) (((ObjE *) data_ov009_0215ad80)->ent[i]);
+        ptr                 = (Unk2 *) (((ObjE *) data_ov009_0215ad80)->ent[i]);
         *(s32 *) (u8 *) ptr = *(s32 *) (u8 *) ptr + 0x1000;
-        ptr          = (Unk2 *) (((ObjE *) data_ov009_0215ad80)->ent[i]);
-        i            = i + 1;
+        ptr                 = (Unk2 *) (((ObjE *) data_ov009_0215ad80)->ent[i]);
+        i                   = i + 1;
         if (*(s32 *) (u8 *) ptr >= (s32) ((u32) * (u16 *) (ptr->unk_08 + 4) << 12)) {
             *(s32 *) (u8 *) ptr = 0;
         }
     } while (i < 3);
-    pv  = (Unk3 *) (((Unk1 *) data_ov009_0215ad80)->unk_e8);
+    pv          = (Unk3 *) (((Unk1 *) data_ov009_0215ad80)->unk_e8);
     *(s32 *) pv = *(s32 *) pv + 0x1000;
-    pv  = (Unk3 *) (((Unk1 *) data_ov009_0215ad80)->unk_e8);
+    pv          = (Unk3 *) (((Unk1 *) data_ov009_0215ad80)->unk_e8);
     if (*(s32 *) pv >= (s32) ((u32) * (u16 *) (pv->unk_08 + 4) << 12)) {
         *(s32 *) pv = 0;
     }

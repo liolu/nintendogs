@@ -13,7 +13,7 @@ s32 func_02070144(void);
 s32 func_0206eda0(u32, s32);
 s32 func_0206f148(s32, s32, s32, s32, s32, s32, s32);
 s32 func_0206dfcc(char *base, s32 idx, s32 c) {
-    s32 r   = 0;
+    s32 r  = 0;
     Obj *e = (Obj *) (base + 0x1d4 + idx * 0x68);
     s32 flag;
 
@@ -23,7 +23,7 @@ s32 func_0206dfcc(char *base, s32 idx, s32 c) {
             s32 v1 = func_0206eda0(e->unk_10, e->unk_14);
             s32 v2 = func_02070144();
 
-            r         = func_0206f148(c, flag, e->unk_02, e->unk_10, e->unk_14, v1, v2);
+            r                  = func_0206f148(c, flag, e->unk_02, e->unk_10, e->unk_14, v1, v2);
             *(u8 *) (char *) e = 1;
         }
     }

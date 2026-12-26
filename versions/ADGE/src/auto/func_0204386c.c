@@ -144,10 +144,10 @@ u32 func_0204386c(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
         uVar18 = (1 + uVar18);
     } while (uVar18 < 3);
     func_020c6edc(param_1);
-    uVar5                             = func_020c710c(param_1);
-    iVar2                             = (Unk2 *) ((s32) data_0214da84);
-    iVar2->unk_7404         = uVar5;
-    uVar6                             = func_020c7094(param_1);
+    uVar5                              = func_020c710c(param_1);
+    iVar2                              = (Unk2 *) ((s32) data_0214da84);
+    iVar2->unk_7404                    = uVar5;
+    uVar6                              = func_020c7094(param_1);
     ((Unk1 *) data_0214da84)->unk_7418 = uVar6;
     func_020066f0(5, (u32) func_02024144);
     return (u32) data_0214da84;

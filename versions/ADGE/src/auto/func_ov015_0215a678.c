@@ -78,12 +78,12 @@ s32 func_ov015_0215a678(s32 arg0) {
     sp.c                = &func_020faf6c;
     data_ov015_0215ab88 = func_020c90bc(arg0, &sp);
     o                   = (Obj *) func_020ca604();
-    o->unk_3c = 0;
-    o->unk_40 = -0x400;
-    o->unk_44 = 0;
-    o->unk_30 = 0;
-    o->unk_34 = 0x3000;
-    o->unk_38 = 0x7000;
+    o->unk_3c           = 0;
+    o->unk_40           = -0x400;
+    o->unk_44           = 0;
+    o->unk_30           = 0;
+    o->unk_34           = 0x3000;
+    o->unk_38           = 0x7000;
     func_0206823c((u8 *) o + 0x3c, (u8 *) o + 0x30, (u8 *) o + 0x48);
     func_02006a20((u8 *) o + 0x48, (u8 *) o + 0x48);
     h = func_020ca5d4(data_ov015_0215ab88, 0);
@@ -91,7 +91,7 @@ s32 func_ov015_0215a678(s32 arg0) {
     func_020742e8(c->unk_1c + 4, &func_ov015_0215aa40, 0, 4, 2);
     func_020ca4f4(h, (u8 *) c);
     c                       = (Unk1 *) func_020caa6c(arg0, 0x8c, b);
-    c->unk_88     = 1;
+    c->unk_88               = 1;
     data_ov015_0215ab8c->p4 = (u8 *) c;
     func_020ca4f4(h, (u8 *) c);
     func_020ca750((u8 *) c, 0x2108);

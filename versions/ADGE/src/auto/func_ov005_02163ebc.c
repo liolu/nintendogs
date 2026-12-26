@@ -1,7 +1,8 @@
 /* compiler: 1.2/base */
 /* func_ov005_02165e1c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_ov005_02165f18[];
 
 typedef struct {
     u8 unk_00[0x24];
@@ -31,19 +32,19 @@ void func_ov005_02163ebc(Obj *param_1) {
 
     psVar6 = param_1->unk_214;
     func_020a7470((u8 *) param_1);
-    iVar3                      = func_020c2b8c(-1);
-    *psVar6                    = (s16) iVar3;
-    iVar3                      = func_01ffdb08((s32) * param_1->unk_214);
-    iVar3                      = func_02028120(iVar3);
-    param_1->unk_120 = ((s32) (((s64) (*(s32 *) data_ov005_02165f14) * (iVar3) + 0x800) >> 12));
-    iVar3                      = func_01ffdb08((s32) *psVar6);
-    *(s32 *) (psVar6 + 4)      = func_020c2b08(iVar3);
-    iVar3                      = func_02028120(iVar3);
-    uVar5                      = ((s32) (((s64) iVar3 * (*(s32 *) data_ov005_02165f18) + 0x800) >> 12));
-    iVar3                      = 0;
-    param_1->unk_24  = uVar5;
-    param_1->unk_28  = uVar5;
-    param_1->unk_2c  = uVar5;
+    iVar3                 = func_020c2b8c(-1);
+    *psVar6               = (s16) iVar3;
+    iVar3                 = func_01ffdb08((s32) *param_1->unk_214);
+    iVar3                 = func_02028120(iVar3);
+    param_1->unk_120      = ((s32) (((s64) (*(s32 *) data_ov005_02165f14) * (iVar3) + 0x800) >> 12));
+    iVar3                 = func_01ffdb08((s32) *psVar6);
+    *(s32 *) (psVar6 + 4) = func_020c2b08(iVar3);
+    iVar3                 = func_02028120(iVar3);
+    uVar5                 = ((s32) (((s64) iVar3 * (*(s32 *) data_ov005_02165f18) + 0x800) >> 12));
+    iVar3                 = 0;
+    param_1->unk_24       = uVar5;
+    param_1->unk_28       = uVar5;
+    param_1->unk_2c       = uVar5;
     {
         u32 local_20[3] = {0, 0, 0};
         q               = *(u32 **) data_0215a02c;

@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -35,7 +37,6 @@ typedef struct {
     Out out;
 } Ctx;
 
-extern s64 data_02124d28;
 s32 _s32_div_f(s32, s32);
 void func_02006a20(const Vec *, Vec *);
 

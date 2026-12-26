@@ -35,22 +35,19 @@ extern u8 *data_0214da84;
 extern void func_0202405c(u8 *p);
 extern void func_020230ec(u8 *p);
 
-static inline u32 SwapByte(u32 v, u8 *p)
-{
+static inline u32 SwapByte(u32 v, u8 *p) {
     u32 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-static inline u32 SwapP(u8 *p, u32 v)
-{
+static inline u32 SwapP(u8 *p, u32 v) {
     u32 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_02023828(u8 *p)
-{
+void func_02023828(u8 *p) {
     s16 s;
     u8 *ptr;
     u32 cVar2;
@@ -68,12 +65,12 @@ void func_02023828(u8 *p)
         ptr = 0;
     } else {
         base = ((Obj *) p)->unk_9e8;
-        ptr = base + 144 + s * 60;
+        ptr  = base + 144 + s * 60;
     }
-    SwapByte(1, (u8 *)(p + 210));
+    SwapByte(1, (u8 *) (p + 210));
     if (ptr == 0) {
         cVar2 = 0;
-    } else if ((u = *(u16 *)ptr) == 0) {
+    } else if ((u = *(u16 *) ptr) == 0) {
         cVar2 = 0;
     } else if ((v1 = ((Unk1 *) ptr)->unk_02) == 0) {
         cVar2 = 0;
@@ -81,9 +78,9 @@ void func_02023828(u8 *p)
         if (u >= 79 && u < 99) {
             iVar4 = ((Unk2 *) data_02138ed4)->unk_13c;
         } else {
-            iVar4 = *(u32 *)(data_02138ed4 + u * 4);
+            iVar4 = *(u32 *) (data_02138ed4 + u * 4);
         }
-        if (v1 < data_02134fa8[((Unk3 *) iVar4)->unk_02 - 1][((u8 *)(u32) ((Obj *) p)->unk_9e8)[0x13] - 1]) {
+        if (v1 < data_02134fa8[((Unk3 *) iVar4)->unk_02 - 1][((u8 *) (u32) ((Obj *) p)->unk_9e8)[0x13] - 1]) {
             cVar2 = 1;
         } else {
             cVar2 = 2;
@@ -96,22 +93,22 @@ void func_02023828(u8 *p)
     if (((Unk1 *) ptr)->unk_02 == 0) {
         func_0202405c(p);
         func_020230ec(p);
-        ta = (__typeof__(ta))((u32) p + (168));
-        z = (__typeof__(z))(0);
-        r = SwapP((u8 *)ta, z);
-        tb = (__typeof__(tb))((u32) p + (165));
+        ta                   = (__typeof__(ta)) ((u32) p + (168));
+        z                    = (__typeof__(z)) (0);
+        r                    = SwapP((u8 *) ta, z);
+        tb                   = (__typeof__(tb)) ((u32) p + (165));
         ((Obj *) p)->unk_112 = z;
-        ((Obj *) p)->unk_f0 = 5;
-        r = SwapP((u8 *)tb, z);
-        r = SwapP((u8 *)(data_0214da84 + 15), 3);
+        ((Obj *) p)->unk_f0  = 5;
+        r                    = SwapP((u8 *) tb, z);
+        r                    = SwapP((u8 *) (data_0214da84 + 15), 3);
     } else {
-        ta = (__typeof__(ta))((u32) p + (168));
-        z = (__typeof__(z))(0);
-        r = SwapP((u8 *)ta, z);
+        ta                   = (__typeof__(ta)) ((u32) p + (168));
+        z                    = (__typeof__(z)) (0);
+        r                    = SwapP((u8 *) ta, z);
         ((Obj *) p)->unk_112 = z;
-        ((Obj *) p)->unk_f0 = 6;
-        tb = (__typeof__(tb))((u32) p + (165));
-        r = SwapP((u8 *)tb, z);
-        r = SwapP((u8 *)(data_0214da84 + 15), 4);
+        ((Obj *) p)->unk_f0  = 6;
+        tb                   = (__typeof__(tb)) ((u32) p + (165));
+        r                    = SwapP((u8 *) tb, z);
+        r                    = SwapP((u8 *) (data_0214da84 + 15), 4);
     }
 }

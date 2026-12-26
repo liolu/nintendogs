@@ -2,6 +2,8 @@
 /* func_021094ac from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x168];
     u32 unk_168;
@@ -27,14 +29,12 @@ typedef struct {
     s32 unk_240;
 } Obj;
 
-extern u32 data_02159e70;
 void func_020e1564(u32 v);
 void func_020dd934(void);
 u32 func_020e1a70(void);
 void func_020e1958(u32 v);
 
-void func_020e2a84(void)
-{
+void func_020e2a84(void) {
     u8 **G;
     u8 *P;
     Obj *S;
@@ -44,7 +44,7 @@ void func_020e2a84(void)
     u32 v;
     u32 w;
 
-    G = (u8 **)&data_02159e70;
+    G = (u8 **) &data_02159e70;
     P = *G;
     S = (Obj *) (P + 196);
     v = S->unk_240;
@@ -52,33 +52,33 @@ void func_020e2a84(void)
     if (v == 0) {
         return;
     }
-    v = L->unk_0c;
-    Q = (Unk2 *) (P + 0x11000);
-    w = L->unk_10;
-    Q->unk_164 = (u8)v;
-    R = (Unk3 *) (*(u8 **)&data_02159e70 + 0x11000);
+    v          = L->unk_0c;
+    Q          = (Unk2 *) (P + 0x11000);
+    w          = L->unk_10;
+    Q->unk_164 = (u8) v;
+    R          = (Unk3 *) (*(u8 **) &data_02159e70 + 0x11000);
     R->unk_168 = w;
     switch (L->unk_08) {
-    case 0:
-        func_020e1564(27);
-        R = (Unk3 *) (*(u8 **)&data_02159e70 + 0x1000);
-        R->unk_d1c = 10;
-        return;
-    case 1:
-        func_020e1564(31);
-        R = (Unk3 *) (*(u8 **)&data_02159e70 + 0x1000);
-        R->unk_d1c = 15;
-        func_020dd934();
-        return;
-    case 2:
-        func_020e1564(37);
-        R = (Unk3 *) (*(u8 **)&data_02159e70 + 0x1000);
-        R->unk_d1c = 20;
-        if (func_020e1a70() < 4) {
-            func_020e1958(2);
+        case 0:
+            func_020e1564(27);
+            R          = (Unk3 *) (*(u8 **) &data_02159e70 + 0x1000);
+            R->unk_d1c = 10;
             return;
-        }
-        func_020e1958(3);
-        return;
+        case 1:
+            func_020e1564(31);
+            R          = (Unk3 *) (*(u8 **) &data_02159e70 + 0x1000);
+            R->unk_d1c = 15;
+            func_020dd934();
+            return;
+        case 2:
+            func_020e1564(37);
+            R          = (Unk3 *) (*(u8 **) &data_02159e70 + 0x1000);
+            R->unk_d1c = 20;
+            if (func_020e1a70() < 4) {
+                func_020e1958(2);
+                return;
+            }
+            func_020e1958(3);
+            return;
     }
 }

@@ -26,17 +26,16 @@ extern void func_02081208(s32 a, u32 b, u32 c);
 extern void func_02023580(u8 *p);
 extern void func_0208ff8c(u32 a);
 
-void func_ov003_0215dcb8(Obj *param_1)
-{
+void func_ov003_0215dcb8(Obj *param_1) {
     s32 iVar2;
     s32 *piVar1;
     u16 bit;
 
-    param_1->unk_152 = 40;
-    iVar2 = *(s32 *)data_0214da84 * 0x10dcd + 1;
-    *(s32 *)data_0214da84 = iVar2;
-    bit = (u16)((u32)(iVar2 << 16) >> 31);
-    param_1->unk_154 = 0x4d + bit;
+    param_1->unk_152        = 40;
+    iVar2                   = *(s32 *) data_0214da84 * 0x10dcd + 1;
+    *(s32 *) data_0214da84  = iVar2;
+    bit                     = (u16) ((u32) (iVar2 << 16) >> 31);
+    param_1->unk_154        = 0x4d + bit;
     *((u8 *) param_1 + 151) = 4;
     func_02026c14((u8 *) param_1);
     func_02025a74((u8 *) param_1);

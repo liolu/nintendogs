@@ -21,8 +21,7 @@ typedef struct {
 
 extern u32 func_01ff832c(s32 a, void *b, void *c, void *d);
 
-u32 func_02025254(u8 *param_1, s32 param_2, s32 param_3)
-{
+u32 func_02025254(u8 *param_1, s32 param_2, s32 param_3) {
     s32 bVar2;
     u32 z;
     u8 *q;
@@ -40,12 +39,12 @@ test:
         goto ret0;
     }
     if (param_1[0xac] != 0) {
-        ((Obj *) param_1)->unk_260 = (s32)(((s64)((Obj *) param_1)->unk_1a4 * param_3 + 0x800) >> 12);
-        ((Obj *) param_1)->unk_264 = (s32)(((s64)((Obj *) param_1)->unk_1a8 * param_3 + 0x800) >> 12);
-        ((Obj *) param_1)->unk_268 = (s32)(((s64)((Obj *) param_1)->unk_1ac * param_3 + 0x800) >> 12);
-        z = 0;
-        q = (u8 *)(param_1 + 0xac);
-        *(u8 *) q = (u8) z;
+        ((Obj *) param_1)->unk_260 = (s32) (((s64) ((Obj *) param_1)->unk_1a4 * param_3 + 0x800) >> 12);
+        ((Obj *) param_1)->unk_264 = (s32) (((s64) ((Obj *) param_1)->unk_1a8 * param_3 + 0x800) >> 12);
+        ((Obj *) param_1)->unk_268 = (s32) (((s64) ((Obj *) param_1)->unk_1ac * param_3 + 0x800) >> 12);
+        z                          = 0;
+        q                          = (u8 *) (param_1 + 0xac);
+        *(u8 *) q                  = (u8) z;
     } else {
         func_01ff832c(param_3, param_1 + 0x1a4, param_1 + 0x260, param_1 + 0x260);
     }

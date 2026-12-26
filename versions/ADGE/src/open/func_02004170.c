@@ -22,8 +22,8 @@ void func_02004170(s32 arg0) {
     void (**fn)(void);
 
     do {
-        p                   = (Obj *) data_0214cd98;
-        now                 = func_02080978();
+        p                          = (Obj *) data_0214cd98;
+        now                        = func_02080978();
         *(u64 *) ((u8 *) p + 0xC4) = now;
         if (p->unk_0a == 1) {
             func_0206a91c();
@@ -35,9 +35,9 @@ void func_02004170(s32 arg0) {
         now = func_02080978();
         p   = (Obj *) data_0214cd98;
         p->unk_28++;
-        p                         = (Obj *) data_0214cd98;
+        p         = (Obj *) data_0214cd98;
         p->unk_d8 = _ll_udiv((now - M2C_FIELD((u8 *) p, u64 *, 0xCC)) * 0xFA00, 0x82EA);
-        p                         = (Obj *) data_0214cd98;
+        p         = (Obj *) data_0214cd98;
         p->unk_dc = _ll_udiv((now - M2C_FIELD((u8 *) p, u64 *, 0xC4)) * 0xFA00, 0x82EA);
         arg0--;
     } while (arg0 > 0);

@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x1c18];
     s16 unk_1c18;
@@ -13,7 +15,6 @@ typedef struct {
 } Obj;
 
 M2C_UNK func_020eae18(M2C_UNK, s16, s16);           /* extern */
-extern void *data_02159e70;
 
 void func_0209f70c(Unk1 *arg0) {
     if (((Obj *) data_02159e70)->unk_bc != 0x17) {

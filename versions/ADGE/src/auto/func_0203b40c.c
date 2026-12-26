@@ -22,11 +22,11 @@ void func_0203b40c(Obj *arg0) {
     s32 temp_ip_2;
     s32 temp_r3;
 
-    temp_r3                       = arg0->unk_2dc;
+    temp_r3       = arg0->unk_2dc;
     arg0->unk_3b4 = (s32) (temp_r3 + ((arg0->unk_2e8 - temp_r3) * 0x10));
-    temp_ip                       = arg0->unk_2e0;
+    temp_ip       = arg0->unk_2e0;
     arg0->unk_3b8 = (s32) (temp_ip + ((arg0->unk_2ec - temp_ip) * 0x10));
-    temp_ip_2                     = arg0->unk_2e4;
+    temp_ip_2     = arg0->unk_2e4;
     arg0->unk_3bc = (s32) (temp_ip_2 + ((arg0->unk_2f0 - temp_ip_2) * 0x10));
     arg0->unk_12e = 0;
 }

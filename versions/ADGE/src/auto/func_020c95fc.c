@@ -45,25 +45,25 @@ void func_020c95fc(u32 *param_1, u8 *param_2) {
             } while (uVar2 < uVar3->unk_19);
         }
         func_020743d8(param_1[3], (u32) uVar3);
-        q0                               = (u8 *) param_1 + 0x14;
-        uVar1                            = *(u16 *) (*(u32 *) (param_1[4] + 8) + 4);
-        zz                               = 0;
-        *q0                              = zz;
-        q1                               = (u8 *) param_1 + 0x15;
-        *q1                              = zz;
+        q0                         = (u8 *) param_1 + 0x14;
+        uVar1                      = *(u16 *) (*(u32 *) (param_1[4] + 8) + 4);
+        zz                         = 0;
+        *q0                        = zz;
+        q1                         = (u8 *) param_1 + 0x15;
+        *q1                        = zz;
         ((Unk1 *) param_1)->unk_16 = zz;
         ((Unk1 *) param_1)->unk_18 = (s32) ((u32) uVar1 << 12) >> 12;
         ((Unk1 *) param_1)->unk_1a = zz;
-        param_1[7]                       = 0x1000;
-        param_1[8]                       = zz;
+        param_1[7]                 = 0x1000;
+        param_1[8]                 = zz;
         return;
     }
-    zz                               = 0;
-    *((u8 *) param_1 + 0x14)         = zz;
-    *((u8 *) param_1 + 0x15)         = zz;
+    zz                         = 0;
+    *((u8 *) param_1 + 0x14)   = zz;
+    *((u8 *) param_1 + 0x15)   = zz;
     ((Unk1 *) param_1)->unk_16 = zz;
     ((Unk1 *) param_1)->unk_18 = zz;
     ((Unk1 *) param_1)->unk_1a = zz;
-    param_1[7]                       = 0x1000;
-    param_1[8]                       = zz;
+    param_1[7]                 = 0x1000;
+    param_1[8]                 = zz;
 }

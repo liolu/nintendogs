@@ -2,6 +2,8 @@
 /* func_0202cd10 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x6c];
     s32 unk_6c;
@@ -25,11 +27,6 @@ typedef struct {
     u8 unk_114[0x2a];
     u16 unk_13e;
 } Obj;
-
-extern u8 data_02139dd0[];
-extern u8 *data_0214da84;
-extern s16 data_0213a60c[][15];
-extern s16 data_0213a25c[][15];
 
 s32 func_020a5a1c(s32 a, s32 b);
 s32 func_020a5d54(void);
@@ -133,69 +130,69 @@ L14c:
     if (((Obj *) p)->unk_88 != ((Unk1 *) data_0214da84)->unk_07) {
         goto L178;
     }
-    q                   = (Unk2 *) (func_020a5fcc() + 136);
+    q         = (Unk2 *) (func_020a5fcc() + 136);
     q->unk_6c = 1;
     goto L188;
 L178:
-    q                   = (Unk2 *) (func_020a5fcc() + 136);
+    q         = (Unk2 *) (func_020a5fcc() + 136);
     q->unk_6c = 0;
 L188:
     ((Obj *) p)->unk_13e = 10;
     func_ov003_0218a5a4(p, param_2);
     return 1;
 C5:
-    ((Obj *) p)->unk_ea = param_2 + 31;
-    p[168]             = 0;
+    ((Obj *) p)->unk_ea  = param_2 + 31;
+    p[168]               = 0;
     ((Obj *) p)->unk_112 = 0;
-    ((Obj *) p)->unk_f0 = 111;
-    p[165]             = 0;
-    p[163]             = 0;
+    ((Obj *) p)->unk_f0  = 111;
+    p[165]               = 0;
+    p[163]               = 0;
     return 1;
 C6:
-    ((Obj *) p)->unk_ea = param_2 + 46;
-    p[168]             = 0;
+    ((Obj *) p)->unk_ea  = param_2 + 46;
+    p[168]               = 0;
     ((Obj *) p)->unk_112 = 0;
-    ((Obj *) p)->unk_f0 = 111;
-    p[165]             = 0;
-    p[163]             = 0;
+    ((Obj *) p)->unk_f0  = 111;
+    p[165]               = 0;
+    p[163]               = 0;
     return 1;
 C7:
-    ((Obj *) p)->unk_ea = param_2 + 61;
-    p[168]             = 0;
+    ((Obj *) p)->unk_ea  = param_2 + 61;
+    p[168]               = 0;
     ((Obj *) p)->unk_112 = 0;
-    ((Obj *) p)->unk_f0 = 111;
-    p[165]             = 0;
-    p[163]             = 0;
+    ((Obj *) p)->unk_f0  = 111;
+    p[165]               = 0;
+    p[163]               = 0;
     return 1;
 C8:
-    ((Obj *) p)->unk_ea = param_2 + 16;
-    p[168]             = 0;
+    ((Obj *) p)->unk_ea  = param_2 + 16;
+    p[168]               = 0;
     ((Obj *) p)->unk_112 = 0;
-    ((Obj *) p)->unk_f0 = 111;
-    p[165]             = 0;
-    p[163]             = 0;
+    ((Obj *) p)->unk_f0  = 111;
+    p[165]               = 0;
+    p[163]               = 0;
     return 1;
 C10:
     row = p[0xa5];
     t   = data_0213a60c[row][param_2];
     if (t != -1) {
         ((Obj *) p)->unk_ea = (s16) t;
-        t                  = 1;
+        t                   = 1;
     } else {
         t = 0;
     }
     if (t != 0) {
         return 1;
     }
-    p[168]             = 0;
+    p[168]               = 0;
     ((Obj *) p)->unk_112 = 0;
-    ((Obj *) p)->unk_f0 = 111;
-    p[165]             = 0;
-    p[163]             = 0;
+    ((Obj *) p)->unk_f0  = 111;
+    p[165]               = 0;
+    p[163]               = 0;
     return 1;
 C11:
-    row                = p[0xa5];
-    t                  = data_0213a25c[row][param_2];
+    row                 = p[0xa5];
+    t                   = data_0213a25c[row][param_2];
     ((Obj *) p)->unk_ea = (u16) t;
     return 1;
 DEF:
@@ -209,10 +206,10 @@ DEF:
             return func_0202d930(p, 0, param_2, (u16) (iw - 12), p[0xa5], 1);
         }
     }
-    p[168]             = 0;
+    p[168]               = 0;
     ((Obj *) p)->unk_112 = 0;
-    ((Obj *) p)->unk_f0 = 111;
-    p[165]             = 0;
-    p[163]             = 0;
+    ((Obj *) p)->unk_f0  = 111;
+    p[165]               = 0;
+    p[163]               = 0;
     return 0;
 }

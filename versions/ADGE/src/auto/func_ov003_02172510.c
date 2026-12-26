@@ -50,8 +50,8 @@ void func_ov003_02172510(Obj *arg0) {
         return;
     }
     {
-        Unk1 *q               = (Unk1 *) ((u8 *) func_020a5fcc() + 0x88);
-        s32 zero            = 0;
+        Unk1 *q   = (Unk1 *) ((u8 *) func_020a5fcc() + 0x88);
+        s32 zero  = 0;
         q->unk_6c = zero;
     }
     func_020a5a1c(2, arg0->unk_88);

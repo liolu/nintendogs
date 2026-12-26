@@ -1,6 +1,8 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x7e];
     s16 unk_7e;
@@ -12,7 +14,6 @@ typedef struct {
     u8 unk_00[0x141c];
     u32 unk_141c;
 } Obj;
-extern u32 *data_02159e38;
 s16 func_020cf600(void) {
     s16 cur;
     s16 best;
@@ -48,8 +49,8 @@ s16 func_020cf600(void) {
         }
     }
     if (found == 0) {
-        cur                          = best;
-        base                         = (Unk1 *) (((Obj *) data_02159e38)->unk_141c);
+        cur          = best;
+        base         = (Unk1 *) (((Obj *) data_02159e38)->unk_141c);
         base->unk_7e = best;
         base->unk_6ae |= 1;
     }

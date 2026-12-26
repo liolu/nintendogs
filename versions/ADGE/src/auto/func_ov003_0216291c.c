@@ -18,13 +18,12 @@ typedef struct {
 extern void func_02025da0(u8 *p);
 extern s32 func_02025480(u8 *p);
 
-s32 func_ov003_0216291c(Obj *param_1)
-{
+s32 func_ov003_0216291c(Obj *param_1) {
     param_1->unk_152 = 0x15a;
     param_1->unk_156 = 1;
-    param_1->unk_93 = 12;
-    param_1->unk_97 = 1;
-    param_1->unk_9e = 1;
+    param_1->unk_93  = 12;
+    param_1->unk_97  = 1;
+    param_1->unk_9e  = 1;
     func_02025da0((u8 *) param_1);
     return func_02025480((u8 *) param_1);
 }

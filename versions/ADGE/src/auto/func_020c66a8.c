@@ -64,7 +64,7 @@ loop_9:
         ((Obj *) data_02158ac4)->unk_10 = 1;
     }
     ((Obj *) data_02158ac4)->unk_0c = func_02097278();
-    temp_r0_3                            = ((Obj *) data_02158ac4)->unk_00;
+    temp_r0_3                       = ((Obj *) data_02158ac4)->unk_00;
     if (temp_r0_3 != -1) {
         ((Obj *) data_02158ac4)->unk_04 = temp_r0_3;
     }

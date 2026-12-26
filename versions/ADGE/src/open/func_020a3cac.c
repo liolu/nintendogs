@@ -1,5 +1,6 @@
 #include "m2c.h"
-extern void *data_02159e70;
+
+#include "globals.h"
 s32 func_020a3cac(s32 arg0) {
     s32 *p;
     s32 result = 0;

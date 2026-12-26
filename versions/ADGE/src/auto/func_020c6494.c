@@ -24,8 +24,8 @@ void func_020c6494(Obj *arg0) {
     var_r0 = (Unk1 *) (arg0->unk_18);
     if (var_r0 != NULL) {
         do {
-            temp_r6                       = var_r0->unk_04;
-            var_r0->unk_00   = 0;
+            temp_r6        = var_r0->unk_04;
+            var_r0->unk_00 = 0;
             var_r0->unk_04 = NULL;
             func_02080210((s32) var_r0, 8);
             var_r0 = (Unk1 *) temp_r6;

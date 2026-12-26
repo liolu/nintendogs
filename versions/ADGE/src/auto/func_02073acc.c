@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 #include "ctx.h"
 #include "nitro.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -28,7 +29,6 @@ typedef union {
         u16 _3;
     } s;
 } GXOamAttr;
-
 
 static inline void CopyCellAsOamAttr(const NNSG2dCellData *pCell, u16 idx, GXOamAttr *pDst) {
     const NNSG2dCellOAMAttrData *pSrc = &pCell->pOamAttrArray[idx];

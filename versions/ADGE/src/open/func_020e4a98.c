@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -10,7 +11,7 @@ void func_020e4a98(s32 arg0, Obj *arg1) {
     s32 st;
 
     arg1->unk_04 = arg0;
-    st                        = arg1->unk_04;
+    st           = arg1->unk_04;
     if (st < 1 || st > 4) {
         return;
     }

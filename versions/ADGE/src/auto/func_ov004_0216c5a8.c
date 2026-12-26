@@ -2,7 +2,8 @@
 /* func_ov004_0216e508 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern int data_0214da84;
+#include "globals.h"
+
 extern u32 func_01ffdb08(int);
 
 u32 func_ov004_0216c5a8(int param_1) {

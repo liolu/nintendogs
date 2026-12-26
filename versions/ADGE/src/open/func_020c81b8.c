@@ -1,12 +1,13 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x5044];
     u16 unk_5044;
     s16 unk_5046;
 } Obj;
 
-extern void *data_02158acc;
 void *func_020038a8(s32, s32);                      /* extern */
 void func_0206cc3c(M2C_UNK, void *, s32);           /* extern */
 void func_0208831c(void *);                         /* extern */
@@ -37,10 +38,10 @@ void func_020c81b8(s32 arg0, s32 arg1) {
             func_0208831c((s8 *) entry + 0x5000);
             entry->unk_5044 = 0xFFFF;
             entry->unk_5046 = 0;
-            i                         = (s16) (i + 1);
+            i               = (s16) (i + 1);
             off += 0x5048;
         } while (i < *p);
     }
-    data_02158acc = p;
+    data_02158acc = (s32) p;
     func_020066f0(0xC, (s32) func_020c829c);
 }

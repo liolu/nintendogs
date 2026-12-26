@@ -11,12 +11,11 @@ extern u16 func_0203801c(void);
 extern void func_02026b9c(u8 *p);
 extern u32 func_02025538(u8 *p);
 
-u32 func_ov003_0216c4e4(Obj *p)
-{
+u32 func_ov003_0216c4e4(Obj *p) {
     u16 h;
-    h = func_0203801c();
-    *(u16 *)((u32)((u8 *)(u8 *) p + 256) + 82) = h;
-    p->unk_93 = 5;
+    h                                             = func_0203801c();
+    *(u16 *) ((u32) ((u8 *) (u8 *) p + 256) + 82) = h;
+    p->unk_93                                     = 5;
     func_02026b9c((u8 *) p);
     return func_02025538((u8 *) p);
 }

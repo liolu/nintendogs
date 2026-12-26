@@ -27,19 +27,19 @@ void func_021118ec(Obj *arg0) {
     s16 var_ip;
     void *var_r3;
 
-    var_ip                       = 0;
-    arg0->unk_00    = 0x434D5045;
-    arg0->unk_04    = 0;
-    arg0->unk_06    = 0;
-    arg0->unk_08    = 0;
-    arg0->unk_0a  = 0;
-    arg0->unk_0c  = 0;
-    arg0->unk_0e  = 0;
+    var_ip       = 0;
+    arg0->unk_00 = 0x434D5045;
+    arg0->unk_04 = 0;
+    arg0->unk_06 = 0;
+    arg0->unk_08 = 0;
+    arg0->unk_0a = 0;
+    arg0->unk_0c = 0;
+    arg0->unk_0e = 0;
     arg0->unk_10 = 0;
     arg0->unk_12 = 0;
     arg0->unk_14 = 0;
     arg0->unk_16 = 0;
-    var_r3                       = (u8 *) arg0 + 0x18;
+    var_r3       = (u8 *) arg0 + 0x18;
     do {
         ((Unk1 *) var_r3)->unk_00 = 0;
         ((Unk1 *) var_r3)->unk_02 = -1;

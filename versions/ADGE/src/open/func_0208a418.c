@@ -31,7 +31,7 @@ s32 func_0208a418(Obj *arg0, s16 arg1) {
             return slot;
         }
         ((s16 *) ((u8 *) arg0 + 0x12))[slot] = arg1;
-        mask                          = (u16) (1 << slot);
+        mask                                 = (u16) (1 << slot);
         arg0->unk_04 |= mask;
         arg0->unk_06 |= mask;
         arg0->unk_08 |= mask;

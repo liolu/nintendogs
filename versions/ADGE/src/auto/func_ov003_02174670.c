@@ -22,8 +22,8 @@ void func_ov003_02174670(Obj *param_1) {
 
     iVar1 = func_0203547c((u8 *) param_1, 3);
     if (iVar1 != 0) {
-        uVar2                      = func_02028114((u8 *) param_1);
-        t                          = (s64) uVar2 * -32 + 0x800;
+        uVar2            = func_02028114((u8 *) param_1);
+        t                = (s64) uVar2 * -32 + 0x800;
         param_1->unk_25c = (u32) (t >> 12);
         param_1->unk_264 = (s32) param_1->unk_25c * -8;
     }

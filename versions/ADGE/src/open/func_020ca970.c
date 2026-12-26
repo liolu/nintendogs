@@ -13,6 +13,5 @@ s32 func_0207832c(s32);
 void func_020ca970(Obj *arg0, s32 arg1, s32 arg2) {
     arg0->unk_70 = (s16) arg2;
     arg0->unk_7c =
-        func_020c94c0(arg1, arg2, arg0->unk_1c + 4,
-                      func_0207832c(M2C_FIELD(M2C_FIELD(arg0->unk_1c, s32 *, 0), s32 *, 8)));
+        func_020c94c0(arg1, arg2, arg0->unk_1c + 4, func_0207832c(M2C_FIELD(M2C_FIELD(arg0->unk_1c, s32 *, 0), s32 *, 8)));
 }

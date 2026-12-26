@@ -83,7 +83,7 @@ void func_0211e900(Obj *arg0) {
             if ((s16) arg0->unk_06 < 0x78) {
                 return;
             }
-            temp                      = func_01ffdb08(((Unk3 *) data_0215a04c)->unk_0e);
+            temp         = func_01ffdb08(((Unk3 *) data_0215a04c)->unk_0e);
             arg0->unk_04 = 0x805;
             arg0->unk_06 = 0;
             func_020e18f0();
@@ -103,7 +103,7 @@ void func_0211e900(Obj *arg0) {
             return;
         case 0x807:
             if (func_020e18d0() != 0) {
-                arg0->unk_04   = 1;
+                arg0->unk_04 = 1;
                 arg0->unk_0c = 1;
             }
             break;

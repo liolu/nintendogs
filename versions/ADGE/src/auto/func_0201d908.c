@@ -13,7 +13,7 @@ extern u8 func_02025ba0(u8 *p);
 
 u8 func_0201d908(u8 *p) {
     ((Obj *) p)->unk_152 = func_02037fb8(p);
-    p[147]                  = 5;
+    p[147]               = 5;
     func_02026984(p);
     return func_02025ba0(p);
 }

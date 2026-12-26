@@ -38,8 +38,8 @@ void func_020eaee8(u32 param_1) {
     if ((u8 *) P == 0) {
         return;
     }
-    uVar6                 = 0;
-    uVar7                 = 0;
+    uVar6       = 0;
+    uVar7       = 0;
     P->unk_4898 = param_1;
     if (param_1 != 0) {
         if (((*(vu16 *) 0x04000304 & 0x8000) >> 15) == 1) {

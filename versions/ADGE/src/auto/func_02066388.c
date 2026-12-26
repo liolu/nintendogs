@@ -36,7 +36,7 @@ s32 func_02066388(Obj *arg0, s32 *arg1, s32 arg2) {
     func_0208022c(arg0->unk_00, 0x40);
     func_0208025c();
 loop_6:
-    arg0->unk_04            = arg1;
+    arg0->unk_04 = arg1;
     arg0->unk_34 = (s32) (arg0->unk_34 | 0x20);
     do {
 

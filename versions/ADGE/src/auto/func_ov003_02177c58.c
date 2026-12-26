@@ -1,7 +1,9 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
 /* func_ov003_02179bb8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_02139d70[];
+extern u8 data_02139e0c[];
 
 typedef struct {
     u8 unk_00[0x86];
@@ -70,15 +72,12 @@ extern void func_02033dd4(u8 *p);
 extern s32 func_02022dc0(u8 *p);
 extern void func_0202d804(u8 *p, s32 a);
 
-static inline void SwapB(register u8 *p, register u32 v)
-{
-    *(u8 *)(p) = (u8)(v);
+static inline void SwapB(register u8 *p, register u32 v) {
+    *(u8 *) (p) = (u8) (v);
 }
 
-void func_ov003_02177c58(u8 *param_1, s32 param_2, s32 param_3, s32 param_4,
-                         s32 param_5, s32 param_6, s32 param_7, s32 param_8,
-                         s16 param_9, s16 param_10, s8 param_11, s8 param_12)
-{
+void func_ov003_02177c58(u8 *param_1, s32 param_2, s32 param_3, s32 param_4, s32 param_5, s32 param_6, s32 param_7,
+                         s32 param_8, s16 param_9, s16 param_10, s8 param_11, s8 param_12) {
     s32 uVar9;
     s32 iVar5;
     s32 iVar6;
@@ -94,11 +93,11 @@ void func_ov003_02177c58(u8 *param_1, s32 param_2, s32 param_3, s32 param_4,
         goto L3c;
     }
     if (((Obj *) param_1)->unk_8b == 2) {
-        uVar9 = (s16)(uVar9 + 240);
+        uVar9 = (s16) (uVar9 + 240);
     }
     goto L48;
 L3c:
-    uVar9 = (s16)(uVar9 + 60);
+    uVar9 = (s16) (uVar9 + 60);
 L48:
     if (((Obj *) param_1)->unk_8e == 0) {
         goto L5c;
@@ -107,10 +106,10 @@ L48:
         goto L68;
     }
 L5c:
-    uVar9 = (s16)(uVar9 + 120);
+    uVar9 = (s16) (uVar9 + 120);
 L68:
     ((Obj *) param_1)->unk_464 = 0;
-    if (((s32)(*(u16 *)0x04000304 & 0x8000)) >> 15) {
+    if (((s32) (*(u16 *) 0x04000304 & 0x8000)) >> 15) {
         goto L2d4;
     }
     iVar5 = func_020a5d54();
@@ -121,7 +120,7 @@ L68:
     if (((Obj *) param_1)->unk_88 != iVar5) {
         goto L2d4;
     }
-    if ((*(u16 *)(*(u8 **)data_0215a064 + 0x84) & 1) != 0) {
+    if ((*(u16 *) (*(u8 **) data_0215a064 + 0x84) & 1) != 0) {
         func_02027ed0(param_1, 1, 5);
     } else {
         func_02027ed0(param_1, 1, -50);
@@ -134,7 +133,7 @@ L68:
     if (iVar5 == 0) {
         goto LDEC;
     }
-    g = *(u8 **)data_0215a064;
+    g     = *(u8 **) data_0215a064;
     iVar8 = ((Unk1 *) g)->unk_98;
     iVar6 = ((Unk1 *) g)->unk_94;
     if (iVar8 <= 0) {
@@ -156,12 +155,12 @@ L160:
         goto L1e8;
     }
     ((Obj *) param_1)->unk_464 = iVar5;
-    if (((Obj *) param_1)->unk_11e > 20 && (s32)((Obj *) param_1)->unk_11e > (s32)(uVar9 - 20)) {
+    if (((Obj *) param_1)->unk_11e > 20 && (s32) ((Obj *) param_1)->unk_11e > (s32) (uVar9 - 20)) {
         func_0203e5ac(param_1, 1, param_9);
-        SwapB(param_1 + 0x97, (u32)(s32)param_11);
+        SwapB(param_1 + 0x97, (u32) (s32) param_11);
     } else {
         func_0203e5ac(param_1, 1, param_10);
-        SwapB(param_1 + 0x97, (u32)(s32)param_12);
+        SwapB(param_1 + 0x97, (u32) (s32) param_12);
     }
     if (((Obj *) param_1)->unk_464 != 0) {
         SwapB(param_1 + 0xb9, 1);
@@ -180,7 +179,7 @@ L1e8:
         if (((Obj *) param_1)->unk_11a > 100) {
             func_0202d804(param_1, 0);
         } else {
-            g = *(u8 **)data_0215a064;
+            g = *(u8 **) data_0215a064;
             if (((Unk1 *) g)->unk_86 <= -70) {
                 goto LB8;
             }
@@ -195,7 +194,7 @@ L1e8:
                 func_020a5a1c(14, ((Obj *) param_1)->unk_88);
                 func_02039948(param_1);
             }
-            bVar3 = (*(u16 *)(*(u8 **)data_0215a064 + 0x84) & 1) != 0;
+            bVar3 = (*(u16 *) (*(u8 **) data_0215a064 + 0x84) & 1) != 0;
             goto L2d4;
         LB8:
             if (((Unk1 *) g)->unk_88 < -10) {
@@ -215,10 +214,10 @@ L2d4:
     }
     bVar2 = func_02022e04(param_1, 1);
     if (bVar2) {
-        if (*(u16 *)*(u8 **)data_0215a04c != 0x11) {
-            iVar5 = func_020234f8(param_1, (u16)(((Obj *) param_1)->unk_f0 - 12), ((Obj *) param_1)->unk_a5);
+        if (*(u16 *) *(u8 **) data_0215a04c != 0x11) {
+            iVar5 = func_020234f8(param_1, (u16) (((Obj *) param_1)->unk_f0 - 12), ((Obj *) param_1)->unk_a5);
             func_0203df68(param_1, iVar5);
-            func_02028ec4(param_1, 14, (u8)(param_2 + 1));
+            func_02028ec4(param_1, 14, (u8) (param_2 + 1));
         } else {
             func_02029248(param_1);
         }
@@ -248,7 +247,7 @@ L2d4:
         if (func_02026de0(param_1) != 0) {
             iVar5 = func_020350fc(param_1);
             if (iVar5 != 0) {
-                func_ov003_021964c0(param_1, iVar5, *(s32 *)(data_02139d70 + param_2 * 4));
+                func_ov003_021964c0(param_1, iVar5, *(s32 *) (data_02139d70 + param_2 * 4));
                 return;
             }
             func_0202fa5c(param_1);
@@ -256,18 +255,18 @@ L2d4:
         }
         iVar5 = func_020382c4(param_1);
         switch (iVar5) {
-        case 0:
-            func_0203e5e8(param_1, 0x30f);
-            break;
-        case 1:
-            func_0203e5e8(param_1, 0x311);
-            break;
-        case 2:
-            func_0203e5e8(param_1, 0x312);
-            break;
-        case 3:
-            func_0203e5e8(param_1, 0x313);
-            break;
+            case 0:
+                func_0203e5e8(param_1, 0x30f);
+                break;
+            case 1:
+                func_0203e5e8(param_1, 0x311);
+                break;
+            case 2:
+                func_0203e5e8(param_1, 0x312);
+                break;
+            case 3:
+                func_0203e5e8(param_1, 0x313);
+                break;
         }
         if (((Obj *) param_1)->unk_f0 == 1) {
             func_02029248(param_1);
@@ -290,61 +289,60 @@ L4fc:
     }
     if (((Obj *) param_1)->unk_11e > uVar9) {
         switch (((Obj *) param_1)->unk_464) {
-        case 1:
-            func_0203e5e8(param_1, (s16)(param_2 + 0xf5));
-            return;
-        case 2:
-            func_0203e5e8(param_1, (s16)(param_2 + 0xfe));
-            return;
-        case 3:
-            func_0203e5e8(param_1, (s16)(param_2 + 0x107));
-            return;
+            case 1:
+                func_0203e5e8(param_1, (s16) (param_2 + 0xf5));
+                return;
+            case 2:
+                func_0203e5e8(param_1, (s16) (param_2 + 0xfe));
+                return;
+            case 3:
+                func_0203e5e8(param_1, (s16) (param_2 + 0x107));
+                return;
         }
         return;
     }
     if (bVar3 != 0) {
-        uVar7 = *(s32 *)(*(u8 **)data_0214da84) * 0x10dcd + 1;
-        *(s32 *)(*(u8 **)data_0214da84) = uVar7;
-        if ((s32)data_02139e0c[((Obj *) param_1)->unk_8d] > (s32)(u16)((((u32)(u16)uVar7) * 20u) >> 16)) {
+        uVar7                             = *(s32 *) (*(u8 **) data_0214da84) * 0x10dcd + 1;
+        *(s32 *) (*(u8 **) data_0214da84) = uVar7;
+        if ((s32) data_02139e0c[((Obj *) param_1)->unk_8d] > (s32) (u16) ((((u32) (u16) uVar7) * 20u) >> 16)) {
             switch (((Obj *) param_1)->unk_8b) {
-            case 0:
-            case 2:
-            case 3:
-                func_0203e5e8(param_1, 0x38f);
-                return;
-            case 1:
-                func_0203e5e8(param_1, 0x391);
-                return;
-            case 4:
-            case 5:
-            default:
-                goto Lfin;
+                case 0:
+                case 2:
+                case 3:
+                    func_0203e5e8(param_1, 0x38f);
+                    return;
+                case 1:
+                    func_0203e5e8(param_1, 0x391);
+                    return;
+                case 4:
+                case 5:
+                default:
+                    goto Lfin;
             }
         }
     }
     if (param_8 == 0) {
         return;
     }
-    if (*(u16 *)*(u8 **)data_0215a04c == 1 || *(u16 *)*(u8 **)data_0215a04c == 4) {
+    if (*(u16 *) *(u8 **) data_0215a04c == 1 || *(u16 *) *(u8 **) data_0215a04c == 4) {
         func_0203e5e8(param_1, 0x3ab);
         return;
     }
     switch (func_020382c4(param_1)) {
-    case 0:
-        func_0203e5e8(param_1, 0x3ab);
-        return;
-    case 1:
-        func_0203e5e8(param_1, 0x3ad);
-        return;
-    case 2:
-        func_0203e5e8(param_1, 0x3ae);
-        return;
-    case 3:
-        func_0203e5e8(param_1, 0x3af);
-        return;
-    default:
-        return;
+        case 0:
+            func_0203e5e8(param_1, 0x3ab);
+            return;
+        case 1:
+            func_0203e5e8(param_1, 0x3ad);
+            return;
+        case 2:
+            func_0203e5e8(param_1, 0x3ae);
+            return;
+        case 3:
+            func_0203e5e8(param_1, 0x3af);
+            return;
+        default:
+            return;
     }
-Lfin:
-    ;
+Lfin:;
 }

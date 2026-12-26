@@ -13,10 +13,11 @@ void func_02025594(u8 *p);
 void func_02023644(u8 *p, s32 a, s32 b);
 void func_0202d804(u8 *p, s32 v);
 
-static inline void SwapByte(u32 v, u8 *p) { *(u8 *) p = (u8) v; }
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
+}
 
-void func_ov003_0216a0c8(u8 *param_1)
-{
+void func_ov003_0216a0c8(u8 *param_1) {
     ((Obj *) param_1)->unk_152 = 79;
     ((Obj *) param_1)->unk_154 = 48;
     SwapByte(9, param_1 + 147);

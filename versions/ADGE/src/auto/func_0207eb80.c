@@ -1,10 +1,11 @@
 /* compiler: 1.2/sp2p3 */
 #include "ctx.h"
+
+#include "globals.h"
 typedef struct {
     void *head;
     void *tail;
 } Q;
-extern Q data_027c0000;
 extern u8 SDK_AUTOLOAD_DTCM_START[];
 extern u32 func_02080c28(void);
 extern void func_02080c3c(u32 e);
@@ -24,6 +25,6 @@ void func_0207eb80(s32 clear, u32 f) {
     }
     func_02080c3c(e);
     while (!(get() & f)) {
-        func_0207f670(&data_027c0000);
+        func_0207f670((Q *) data_027c0000);
     }
 }

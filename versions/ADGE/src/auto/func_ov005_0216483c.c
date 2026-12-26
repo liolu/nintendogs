@@ -48,14 +48,14 @@ void func_ov005_0216483c(Obj *param_1) {
 two:
     psVar6 = param_1->unk_214;
     func_020a7470((int) param_1);
-    *psVar6                    = (s16) func_020c2b8c(-1);
-    iVar3                      = func_01ffdb08(*(s16 *) (u32) param_1->unk_214);
-    iVar3                      = func_02028120(iVar3);
+    *psVar6          = (s16) func_020c2b8c(-1);
+    iVar3            = func_01ffdb08(*(s16 *) (u32) param_1->unk_214);
+    iVar3            = func_02028120(iVar3);
     param_1->unk_120 = ((u32) ((s32) (((s64) (s32) data_ov005_02165f3c * (s64) (s32) iVar3 + 0x800) >> 12)));
-    iVar3                      = func_01ffdb08(*psVar6);
-    iVar7                      = (s32) data_ov005_02165f48;
-    iVar3                      = func_02028120(iVar3);
-    uVar5                      = ((u32) ((s32) (((s64) (s32) iVar3 * (s64) (s32) iVar7 + 0x800) >> 12)));
+    iVar3            = func_01ffdb08(*psVar6);
+    iVar7            = (s32) data_ov005_02165f48;
+    iVar3            = func_02028120(iVar3);
+    uVar5            = ((u32) ((s32) (((s64) (s32) iVar3 * (s64) (s32) iVar7 + 0x800) >> 12)));
     param_1->unk_24  = uVar5;
     param_1->unk_28  = uVar5;
     param_1->unk_2c  = uVar5;

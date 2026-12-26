@@ -32,8 +32,7 @@ s32 func_0209b034(Obj *arg0, s32 arg1) {
             i  = r4;
             for (; i < 200; i++) {
                 q = (Unk1 *) (func_020cf4e4((s16) i));
-                if (arg0->unk_00 == q->unk_02 &&
-                    arg0->unk_02 == q->unk_00) {
+                if (arg0->unk_00 == q->unk_02 && arg0->unk_02 == q->unk_00) {
                     if (q->unk_03 > 1) {
                         r4 = 1;
                         break;

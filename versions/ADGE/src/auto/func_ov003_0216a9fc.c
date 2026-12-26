@@ -16,16 +16,22 @@ extern void func_02025594(u8 *p);
 extern void func_02023644(u8 *p, s32 a, s32 b);
 extern void func_0202d804(u8 *p, s32 v);
 
-typedef struct { u8 pad[0x152]; u16 s0; } Obj;
+typedef struct {
+    u8 pad[0x152];
+    u16 s0;
+} Obj;
 
-void func_ov003_0216a9fc(Unk1 *p)
-{
+void func_ov003_0216a9fc(Unk1 *p) {
     u8 uVar1;
     s32 x;
-    ((Obj *)(u8 *) p)->s0 = 0x18c;
-    x = p->unk_ee;
-    if (x == 0x1ce) goto zero;
-    if (x != 0x1cf) goto nine;
+    ((Obj *) (u8 *) p)->s0 = 0x18c;
+    x                      = p->unk_ee;
+    if (x == 0x1ce) {
+        goto zero;
+    }
+    if (x != 0x1cf) {
+        goto nine;
+    }
 zero:
     uVar1 = 0;
     goto store;

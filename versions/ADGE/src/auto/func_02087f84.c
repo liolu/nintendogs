@@ -14,8 +14,8 @@ s32 func_02087f84(Obj *arg0) {
     if (func_02087880(arg0, 8) == 0) {
         return 0;
     }
-    arg0->unk_08    = 0;
+    arg0->unk_08 = 0;
     arg0->unk_10 = 0xE;
-    arg0->unk_0c  = (s32) (arg0->unk_0c & ~0x30);
+    arg0->unk_0c = (s32) (arg0->unk_0c & ~0x30);
     return 1;
 }

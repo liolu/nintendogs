@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -57,17 +58,17 @@ void func_020f974c(void *arg0, void *arg1, s32 arg2) {
     p->unk_214 = func_020038a8(arg1, 0x18);
     p->unk_1f4 = func_020f96c8;
     p->unk_1f8 = func_020f8eac;
-    q                      = (Unk1 *) ((u8 *) p->unk_214);
-    p->unk_b0    = 0;
-    p->unk_b4    = 0;
-    p->unk_b8    = 0;
-    p->unk_bc    = 0;
-    p->unk_c0    = 0;
-    p->unk_c4    = 0;
-    q->unk_04     = 0;
-    q->unk_08     = 0;
-    q->unk_0c     = 0;
-    q->unk_00     = 0;
+    q          = (Unk1 *) ((u8 *) p->unk_214);
+    p->unk_b0  = 0;
+    p->unk_b4  = 0;
+    p->unk_b8  = 0;
+    p->unk_bc  = 0;
+    p->unk_c0  = 0;
+    p->unk_c4  = 0;
+    q->unk_04  = 0;
+    q->unk_08  = 0;
+    q->unk_0c  = 0;
+    q->unk_00  = 0;
     if (arg2 == 0x43) {
         p->unk_a6 = 1;
     }

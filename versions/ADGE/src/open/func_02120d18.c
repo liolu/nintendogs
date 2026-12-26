@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -15,9 +16,9 @@ void func_02120d18(s32 arg0, u16 *arg1) {
     u16 v1;
 
     func_0206cbdc(arg0, (s32) data_0215a080, 0x260C);
-    base                     = (Obj *) ((u32) data_0215a080);
-    v0                       = *(volatile u16 *) &arg1[0];
-    v1                       = arg1[1];
+    base           = (Obj *) ((u32) data_0215a080);
+    v0             = *(volatile u16 *) &arg1[0];
+    v1             = arg1[1];
     base->unk_260c = v0;
     base->unk_260e = v1;
 }

@@ -1,6 +1,9 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
-#include "globals.h"
+
+extern s32 data_0213aa7c[];
+extern s32 data_0213aa78[];
+extern s32 data_0213aa74[];
 
 typedef struct {
     u8 unk_00[0x54];

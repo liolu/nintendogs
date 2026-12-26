@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020daf54 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -38,8 +39,7 @@ extern void func_020c4938(void);
 extern void func_020c4408(void);
 extern void func_020c4ab0(void);
 
-void func_020c4abc(u8 *param_1, u8 *param_2)
-{
+void func_020c4abc(u8 *param_1, u8 *param_2) {
     u8 buf1[64];
     u8 buf2[64];
     Obj *p1c;
@@ -52,29 +52,29 @@ void func_020c4abc(u8 *param_1, u8 *param_2)
     p2c = param_2;
     p1c = (Obj *) param_1;
     func_020a7924(param_1, 0x4d);
-    p1c->unk_1f4 = (u32)func_020c4938;
-    p1c->unk_1f8 = (u32)func_020c4408;
-    p1c->unk_1f0 = (u32)func_020c4ab0;
+    p1c->unk_1f4 = (u32) func_020c4938;
+    p1c->unk_1f8 = (u32) func_020c4408;
+    p1c->unk_1f0 = (u32) func_020c4ab0;
     p1c->unk_214 = func_020038a8(p2c, 8);
-    p5 = (u32 *) p1c->unk_214;
-    *p5 = func_02102fd0(0x1f);
+    p5           = (u32 *) p1c->unk_214;
+    *p5          = func_02102fd0(0x1f);
     func_02102f2c(0x1f, (u8 *) p1c);
     func_020ca9b8((u8 *) p1c, p2c, 1);
     func_0205ece8(buf1, 0x40, data_02140c34, p1c->unk_1ec);
-    r = func_02078714(func_0207e0d0(buf1), 0);
+    r  = func_02078714(func_0207e0d0(buf1), 0);
     p5 = p1c->unk_74;
-    func_020c95fc((u8 *)p5, r);
-    z = 0;
-    *((u8 *)p5 + 0x14) = (u8)z;
-    p5[7] = z;
-    p5[8] = z;
+    func_020c95fc((u8 *) p5, r);
+    z                   = 0;
+    *((u8 *) p5 + 0x14) = (u8) z;
+    p5[7]               = z;
+    p5[8]               = z;
     func_020ca970((u8 *) p1c, p2c, 1);
     func_0205ece8(buf2, 0x40, data_02140c44, p1c->unk_1ec);
-    r = func_02078714(func_0207e0d0(buf2), 0);
+    r  = func_02078714(func_0207e0d0(buf2), 0);
     p4 = (Unk1 *) (p1c->unk_7c);
     func_020c93d4((u8 *) p4, r);
-    z = 0;
-    *(u8 *) p4 = (u8)z;
+    z          = 0;
+    *(u8 *) p4 = (u8) z;
     p4->unk_08 = z;
     p4->unk_0c = z;
 }

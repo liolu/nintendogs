@@ -20,7 +20,7 @@ void func_020f094c(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         if (((Obj *) arg0)->unk_1c == 5) {
             ((Obj *) arg0)->unk_1c = 0;
-            temp_r1                      = M2C_FIELD(arg0, M2C_UNK(**)(), 0x38);
+            temp_r1                = M2C_FIELD(arg0, M2C_UNK(**)(), 0x38);
             if (temp_r1 != NULL) {
                 temp_r1(arg0);
             }
@@ -34,7 +34,7 @@ void func_020f094c(s32 arg0, s32 arg1) {
     }
     if (((Obj *) arg0)->unk_1c != 5) {
         ((Obj *) arg0)->unk_1c = 5;
-        temp_r1_3                    = M2C_FIELD(arg0, M2C_UNK(**)(), 0x34);
+        temp_r1_3              = M2C_FIELD(arg0, M2C_UNK(**)(), 0x34);
         if (temp_r1_3 != NULL) {
             temp_r1_3(arg0);
         }

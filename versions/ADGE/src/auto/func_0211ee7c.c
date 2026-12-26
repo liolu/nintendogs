@@ -110,7 +110,7 @@ AFTER:
         case 2:
             break;
     }
-    bVar1                  = r2;
+    bVar1           = r2;
     param_1->unk_02 = param_1->unk_02 - 1;
     if (param_1->unk_02 > 0) {
         if (bVar1 == 0) {

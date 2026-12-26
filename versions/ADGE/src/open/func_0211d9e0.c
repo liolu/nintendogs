@@ -28,7 +28,7 @@ void func_0211d9e0(Obj *arg0) {
     func_0206cbc4(pad3, (void *) ((s32) arg0 + 0x2110), 0x500);
     arg0->unk_2610 = -1;
     arg0->unk_2612 = -1;
-    pad4                           = 0;
+    pad4           = 0;
     func_0206cbc4(pad4, (void *) ((s32) arg0 + 0x2614), 0xA4);
     arg0->unk_74f0 = -1;
 }

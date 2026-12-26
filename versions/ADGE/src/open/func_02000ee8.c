@@ -1,5 +1,8 @@
 #include "m2c.h"
-#include "globals.h"
+
+extern s32 data_0214cbc4;
+extern u8 data_0214cbe0[];
+extern u8 data_0214cbe4[];
 
 typedef struct {
     u8 unk_00[0xac];
@@ -79,7 +82,7 @@ void func_02000ee8(void) {
     *(vu16 *) 0x04000204 = (*(vu16 *) 0x04000204 & ~0x8000) | (exmem << 15);
     func_02000c54(cycles);
     func_02000bac(((Obj *) data_0214cbc0)->unk_02, lock);
-    info                = (u8 *) 0x027FFC30;
+    info                    = (u8 *) 0x027FFC30;
     ((Unk1 *) info)->unk_00 = ((Unk2 *) data_0214cbe0)->unk_be;
     for (i = 0; i < 3; i++) {
         p                        = data_0214cbe0 + i;

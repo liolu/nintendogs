@@ -38,14 +38,12 @@ void func_0208573c(Obj *arg0, Unk1 *arg1) {
             y = arg1->unk_0c;
             if (arg1->unk_0c < x && arg1->unk_0c + arg1->unk_18 > x) {
                 arg1->unk_18 = x - arg1->unk_0c;
-                arg1->unk_24 =
-                    -(s32) (((s64) arg1->unk_24 * arg0->unk_04 + 0x800) >> 12);
+                arg1->unk_24 = -(s32) (((s64) arg1->unk_24 * arg0->unk_04 + 0x800) >> 12);
                 return;
             }
             if (arg1->unk_0c >= x && arg1->unk_0c + arg1->unk_18 < x) {
                 arg1->unk_18 = x - arg1->unk_0c;
-                arg1->unk_24 =
-                    -(s32) (((s64) arg1->unk_24 * arg0->unk_04 + 0x800) >> 12);
+                arg1->unk_24 = -(s32) (((s64) arg1->unk_24 * arg0->unk_04 + 0x800) >> 12);
             }
             break;
     }

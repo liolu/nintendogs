@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_020b6638 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -45,7 +46,7 @@ void func_0211faf0(Obj *param_1, s32 param_2, s32 param_3) {
             tab   = data_02134ee0;
             break;
     }
-    r10                       = 0;
+    r10             = 0;
     param_1->unk_2c = param_2;
     if (param_2 <= 0) {
         return;
@@ -67,13 +68,13 @@ void func_0211faf0(Obj *param_1, s32 param_2, s32 param_3) {
             k++;
         }
         if (k > 0) {
-            seed                                      = seed * 0x10dcd + 1;
-            idx                                       = (s16) (u16) (((u32) (u16) k * (u16) seed) >> 16);
+            seed                                             = seed * 0x10dcd + 1;
+            idx                                              = (s16) (u16) (((u32) (u16) k * (u16) seed) >> 16);
             *(s32 *) ((u8 *) param_1 + (u32) r10 * 4 + 0x30) = stk[idx];
-            prev                                      = (s16) * (s32 *) &stk[idx];
+            prev                                             = (s16) * (s32 *) &stk[idx];
         } else {
             *(s32 *) ((u8 *) param_1 + (u32) r10 * 4 + 0x30) = 4;
-            prev                                      = (s16) * (s32 *) ((u8 *) param_1 + (u32) r10 * 4 + 0x30);
+            prev                                             = (s16) * (s32 *) ((u8 *) param_1 + (u32) r10 * 4 + 0x30);
         }
         r10 = r10 + 1;
     } while (r10 < param_2);

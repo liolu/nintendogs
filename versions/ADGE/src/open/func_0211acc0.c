@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x34];
     s32 unk_34;
@@ -19,8 +21,6 @@ typedef struct {
     s32 z;
 } Vec3;
 
-extern void *data_0215a044;
-extern u32 *data_0215a02c;
 extern Vec3 data_0214c9a4;
 
 s32 func_020e21b8(void);
@@ -81,7 +81,7 @@ void func_0211acc0(Obj *arg0) {
             break;
         case 0x602:
             if (func_020e1544() != 0) {
-                arg0->unk_04   = 1;
+                arg0->unk_04 = 1;
                 arg0->unk_0c = 1;
             }
             break;

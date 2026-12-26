@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -45,27 +46,27 @@ void func_020b382c(Obj *dst, s32 *src, s32 arg2, s32 arg3) {
     w[1] = 0;
     w[2] = src[2];
     func_01ff832c(g1, v, w, (s32) dst);
-    t                          = func_02028120(a);
-    g2                         = data_0213ecf0;
-    g3                         = data_0213ecec;
+    t           = func_02028120(a);
+    g2          = data_0213ecf0;
+    g3          = data_0213ecec;
     dst->unk_04 = g3 + (s32) (((s64) g2 * t + 0x800) >> 12);
-    g4                         = data_0213ece8;
-    v2[0]                      = -src[0];
-    v2[1]                      = 0;
-    v2[2]                      = -src[2];
+    g4          = data_0213ece8;
+    v2[0]       = -src[0];
+    v2[1]       = 0;
+    v2[2]       = -src[2];
     func_02006a20(v2, v2);
     w2[0] = src[0];
     w2[1] = 0;
     w2[2] = src[2];
     func_01ff832c(g4, v2, w2, (s32) dst + 0xC);
-    g5                          = data_0213ece4;
+    g5          = data_0213ece4;
     dst->unk_10 = g5;
     dst->unk_18 = 0;
     dst->unk_1c = 0x1000;
     dst->unk_20 = 0;
-    t                           = func_02028120(a);
-    t                           = (t * 2) / 2;
-    g6                          = data_0213ece0;
+    t           = func_02028120(a);
+    t           = (t * 2) / 2;
+    g6          = data_0213ece0;
     dst->unk_24 =
         (s32) (((s64) func_02068480(func_02067ca0((s32) (((s64) t * g6 + 0x800) >> 12), arg2), res) * 0x1680000 + 0x80000) >>
                20);

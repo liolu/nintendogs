@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 s32 func_020ce888(s32 arg0) {
     s16 best;

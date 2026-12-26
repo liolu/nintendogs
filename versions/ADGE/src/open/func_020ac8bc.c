@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -23,7 +24,7 @@ void func_020ac8bc(Obj *arg0, void *arg1) {
     x   = arg0->unk_b4;
     sub = (Unk1 *) (arg0->unk_214);
     if (x < 0) {
-        v                          = (s32) (((s64) sub->unk_00 * data_0213ea70 + 0x800) >> 12);
+        v           = (s32) (((s64) sub->unk_00 * data_0213ea70 + 0x800) >> 12);
         sub->unk_00 = v;
     }
 

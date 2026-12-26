@@ -11,28 +11,31 @@ typedef struct {
 
 extern s32 func_02029278(u8 *p, s32 a, s32 b);
 
-void func_02029190(u8 *p, s32 a, s32 b, s32 c)
-{
+void func_02029190(u8 *p, s32 a, s32 b, s32 c) {
     s16 v;
 
-    if (c < 0)
+    if (c < 0) {
         return;
-    if (func_02029278(p, a, b) == 0)
-        a = (s8)(-a);
+    }
+    if (func_02029278(p, a, b) == 0) {
+        a = (s8) (-a);
+    }
     v = ((Obj *) p)->unk_f0;
     if (v > 0 && v < 111) {
-        if (a <= 0)
+        if (a <= 0) {
             return;
-        if (a == v)
+        }
+        if (a == v) {
             return;
+        }
     }
-    p[0xa8] = 0;
+    p[0xa8]              = 0;
     ((Obj *) p)->unk_112 = 0;
-    ((Obj *) p)->unk_f0 = 111;
-    p[0xa5] = 0;
-    p[0xa3] = 0;
-    p[0xa8] = 1;
-    ((Obj *) p)->unk_f0 = a;
-    p[0xa5] = b;
+    ((Obj *) p)->unk_f0  = 111;
+    p[0xa5]              = 0;
+    p[0xa3]              = 0;
+    p[0xa8]              = 1;
+    ((Obj *) p)->unk_f0  = a;
+    p[0xa5]              = b;
     ((Obj *) p)->unk_112 = c;
 }

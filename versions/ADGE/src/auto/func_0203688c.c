@@ -46,14 +46,14 @@ void func_0203688c(Obj *param_1, s32 *param_2, s32 *param_3) {
     uVar8  = pp[3];
     uVar10 = ((s32) (((s64) uVar8 * (uVar8) + 0x800) >> 12));
     if (param_1->unk_464 == 0) {
-        uVar8                      = ((s32) (((s64) uVar8 * (3280) + 0x800) >> 12));
+        uVar8            = ((s32) (((s64) uVar8 * (3280) + 0x800) >> 12));
         param_1->unk_26c = ((s32) (((s64) (param_3[0]) * (uVar8) + 0x800) >> 12));
         param_1->unk_270 = param_2[1];
         param_1->unk_274 = ((s32) (((s64) (param_3[2]) * (uVar8) + 0x800) >> 12));
         if (param_1->unk_468 != 0) {
-            uVar11                     = param_1->unk_26c;
+            uVar11           = param_1->unk_26c;
             param_1->unk_26c = ((s32) (((s64) uVar11 * (-6150) + 0x800) >> 12));
-            uVar11                     = param_1->unk_274;
+            uVar11           = param_1->unk_274;
             param_1->unk_274 = ((s32) (((s64) uVar11 * (-6150) + 0x800) >> 12));
         }
         wide  = (s64) uVar10;
@@ -79,7 +79,7 @@ void func_0203688c(Obj *param_1, s32 *param_2, s32 *param_3) {
         return;
     }
     param_1->unk_464 = 0;
-    sVar2                      = param_1->unk_148;
+    sVar2            = param_1->unk_148;
     if (sVar2 >= 17) {
         if (sVar2 > 22) {
             return;

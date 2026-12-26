@@ -126,11 +126,11 @@ c40:
             goto Lb4;
         }
     B88:
-        param_1->unk_a8      = 0;
+        param_1->unk_a8  = 0;
         param_1->unk_112 = 0;
-        param_1->unk_f0      = 111;
-        param_1->unk_a5      = 0;
-        param_1->unk_a3      = 0;
+        param_1->unk_f0  = 111;
+        param_1->unk_a5  = 0;
+        param_1->unk_a3  = 0;
     }
 Lb4:
     if (func_0202afd4((u8 *) param_1) == 0) {
@@ -345,11 +345,11 @@ M1:
 M0:
     param_1->unk_484 = ((s32) (((s64) t * (0x880) + 0x800) >> 12));
 L4b8:
-    P                         = *(u8 **) data_0214da84;
-    newL                      = *(u32 *) P * 0x10dcd + 1;
-    *(u32 *) P                = newL;
-    q                         = (newL << 16) >> 30;
-    q                         = q << 16;
+    P               = *(u8 **) data_0214da84;
+    newL            = *(u32 *) P * 0x10dcd + 1;
+    *(u32 *) P      = newL;
+    q               = (newL << 16) >> 30;
+    q               = q << 16;
     param_1->unk_ea = (s16) (0x4b9 + (q >> 16));
     goto L5a8;
 
@@ -385,7 +385,7 @@ L558:
     goto L5a8;
 
 L568:
-    sel                       = func_02009d24(st, (s32 *) ((u8 *) param_1 + 420), (s32 *) ((u8 *) param_1 + 396));
+    sel             = func_02009d24(st, (s32 *) ((u8 *) param_1 + 420), (s32 *) ((u8 *) param_1 + 396));
     param_1->unk_ea = (s16) (sel + 0x493);
     goto L5a8;
 

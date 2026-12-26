@@ -33,7 +33,7 @@ u32 func_ov003_02170210(Unk1 *param_1) {
     }
     iVar2 = (Obj *) func_020399a4((int) param_1);
     if ((int) iVar2 != 0) {
-        iVar2                   = (Obj *) ((s32) func_020a5fcc() + 136);
+        iVar2         = (Obj *) ((s32) func_020a5fcc() + 136);
         iVar2->unk_6c = 0;
         func_020a5a1c(2, (s16) param_1->unk_88);
     }

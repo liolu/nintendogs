@@ -19,6 +19,6 @@ void func_02037ed0(Obj *arg0) {
         return;
     }
     arg0->unk_152 = temp_r2;
-    temp_r1                       = arg0->unk_148;
+    temp_r1       = arg0->unk_148;
     data_02139cb4[temp_r1 - 0x11]((M2C_UNK) arg0);
 }

@@ -11,10 +11,9 @@ extern void func_020264e4(u8 *p);
 extern void func_02025594(u8 *p);
 extern void func_0202d804(u8 *p, s32 b);
 
-void func_ov003_02166674(Obj *p)
-{
-    *(u16 *)((u32)((u8 *)(u8 *) p + 256) + 82) = 119;
-    p->unk_97 = 1;
+void func_ov003_02166674(Obj *p) {
+    *(u16 *) ((u32) ((u8 *) (u8 *) p + 256) + 82) = 119;
+    p->unk_97                                     = 1;
     func_020264e4((u8 *) p);
     func_02025594((u8 *) p);
     func_0202d804((u8 *) p, 6);

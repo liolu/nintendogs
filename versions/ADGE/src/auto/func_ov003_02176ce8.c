@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x25c];
     s32 unk_25c;
@@ -13,8 +15,6 @@ typedef struct {
     s32 b;
     s32 c;
 } T12;
-
-extern void *data_0214da80;
 
 s32 func_0203547c(void *, s32);
 s32 func_02028114(void *);
@@ -35,15 +35,15 @@ void func_ov003_02176ce8(Obj *arg0) {
     s32 ret0;
 
     if (func_0203547c((u8 *) arg0, 0x26) != 0) {
-        ret                     = func_02028114((u8 *) arg0);
-        pq                      = (s64) ret * (-0x40) + 0x800;
-        val                     = (s32) (pq >> 12);
+        ret           = func_02028114((u8 *) arg0);
+        pq            = (s64) ret * (-0x40) + 0x800;
+        val           = (s32) (pq >> 12);
         arg0->unk_25c = val;
         arg0->unk_264 = -(arg0->unk_25c << 4);
     }
     r5 = func_02035450((u8 *) arg0, 0x46);
     func_020447ac(&buf);
-    func_021145d8(data_0214da80, (u8 *) arg0 + 0x26c, (u8 *) arg0 + 0x2dc, &buf);
+    func_021145d8(((void *) data_0214da80), (u8 *) arg0 + 0x26c, (u8 *) arg0 + 0x2dc, &buf);
     *(T12 *) ((u8 *) arg0 + 0x278) = *(T12 *) ((u8 *) arg0 + 0x26c);
     *(T12 *) ((u8 *) arg0 + 0x3b4) = *(T12 *) ((u8 *) arg0 + 0x26c);
     func_02037130((u8 *) arg0, 0x300);

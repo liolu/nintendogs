@@ -1,7 +1,7 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_0213cf48;
+#include "globals.h"
 
 s32 func_0208c660(s32 arg0) {
     void *temp_r0;

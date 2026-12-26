@@ -16,9 +16,9 @@ void func_0201fc0c(Obj *param_1) {
     u32 v;
 
     param_1->unk_152 = 0xc;
-    a                          = (u8 *) param_1 + 0x97;
-    v                          = 2;
-    *(u8 *) a                = (u8) v;
+    a                = (u8 *) param_1 + 0x97;
+    v                = 2;
+    *(u8 *) a        = (u8) v;
     func_02026c14((u8 *) param_1);
     func_02025538((u8 *) param_1);
     func_02023644((u8 *) param_1, 44, 1);

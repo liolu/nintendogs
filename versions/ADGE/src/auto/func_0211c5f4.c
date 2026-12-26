@@ -23,11 +23,11 @@ void *func_0211c5f4(M2C_UNK arg0, s32 arg1) {
 
     temp_r4 = (Obj *) func_020038a8(arg0, 0x24);
     func_02114124();
-    temp_r4->unk_00         = 8;
+    temp_r4->unk_00 = 8;
     temp_r4->unk_14 = &func_0211ce1c;
     temp_r4->unk_10 = &func_0211c654;
-    temp_r4->unk_1c      = arg1;
-    temp_r4->unk_20      = 0;
-    temp_r4->unk_04         = 0x900;
+    temp_r4->unk_1c = arg1;
+    temp_r4->unk_20 = 0;
+    temp_r4->unk_04 = 0x900;
     return temp_r4;
 }

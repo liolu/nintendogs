@@ -21,9 +21,9 @@ void *func_020722d0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (temp_r0 == NULL) {
         return NULL;
     }
-    temp_r0_2                       = func_0207d024(((s8 *) arg0 + 4), 0);
-    temp_r0->unk_08    = arg1;
-    temp_r0->unk_0c  = arg2;
+    temp_r0_2       = func_0207d024(((s8 *) arg0 + 4), 0);
+    temp_r0->unk_08 = arg1;
+    temp_r0->unk_0c = arg2;
     temp_r0->unk_10 = arg3;
     temp_r0->unk_14 = arg4;
     func_0207d1a0(temp_r0_2, temp_r0);

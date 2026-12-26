@@ -22,16 +22,16 @@ M2C_UNK func_020ebe24(M2C_UNK, M2C_UNK);
 M2C_UNK func_020ebe54(M2C_UNK, M2C_UNK);
 
 void func_020f1160(Obj *arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s16 arg5, u16 arg6) {
-    arg0->unk_00    = arg1;
-    arg0->unk_04    = arg2;
-    arg0->unk_08    = (s16) arg3;
-    arg0->unk_0e  = arg6;
+    arg0->unk_00 = arg1;
+    arg0->unk_04 = arg2;
+    arg0->unk_08 = (s16) arg3;
+    arg0->unk_0e = arg6;
     arg0->unk_10 = 0U;
     arg0->unk_14 = 0;
     arg0->unk_1c = 0;
     arg0->unk_18 = (s16) func_020ebe54(arg1, arg3);
     arg0->unk_1a = (s16) func_020ebe24(arg1, arg3);
-    arg0->unk_0a  = (s16) (arg0->unk_18 + arg4);
-    arg0->unk_0c  = (s16) (arg0->unk_1a + arg5);
+    arg0->unk_0a = (s16) (arg0->unk_18 + arg4);
+    arg0->unk_0c = (s16) (arg0->unk_1a + arg5);
     arg0->unk_1e = (u16) arg0->unk_10;
 }

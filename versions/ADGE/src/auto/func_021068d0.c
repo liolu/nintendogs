@@ -1,7 +1,17 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020f4c00 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_0214b1d0[];
+extern u32 data_0214b170[3][8];
+extern u8 data_021317dc[8];
+extern u8 data_0214b1e8[];
+extern u8 data_0214b1fc[];
+extern u8 data_0214b210[];
+extern u8 data_02131808[3][8];
+extern u8 data_0214b220[];
+extern u8 data_0214b230[];
+extern u8 data_0214b248[];
 
 typedef struct Node {
     u8 b0;
@@ -59,5 +69,118 @@ extern void func_020ca7a0(Node *n, u8 b);
 extern void func_020ca918(Node *n, void *res, s32 b);
 extern void func_02105acc(s32 a);
 
-
-void func_021068d0(void *res, s32 type)  {      void *base;      void *mdl;      long k;      Node *n2;      long m;      long j;      Node *n;      s32 j2;      BOOL found;      s32 k2;      u8 name[64];      void *mdls[3][8];      s32 anms[3][8];        data_0215a03c = func_020038a8(res, 600);      data_0215a03c->w254 = func_02080978();      base = func_020ca3a8(res, func_020c7020(res, data_0214b1d0));      for (k = 2; k >= 0; k--) {          for (j = 0; j < 8; j++) {              found = FALSE;              if (type == 8) {                  found = TRUE;              } else {                  for (m = 0; m < 8; m++) {                      if (j == data_02131820[type][k][m])                          found = TRUE;                  }              }              if (found && data_0214b170[k][j] != 0) {                  if (k == 2 && data_021317dc[j] != 0) {                      if (func_020fb8dc(1) == 1)                          func_0205ece8(name, 64, data_0214b1e8, data_0214b170[k][j]);                      else                          func_0205ece8(name, 64, data_0214b1fc, data_0214b170[k][j]);                  } else {                      func_0205ece8(name, 64, data_0214b210, data_0214b170[k][j]);                  }                  mdls[k][j] = func_020ca3a8(res, func_020c7020(res, name));                  if (data_02131808[k][j] != 0) {                      func_0205ece8(name, 64, data_0214b220, data_0214b170[k][j]);                      anms[k][j] = func_020c6f9c(res, name);                  }              } else {                  mdls[k][j] = 0;              }          }      }      mdl = func_020ca3a8(res, func_020c7020(res, data_0214b230));      func_020c9f18(data_0215a03c->list);      data_0215a03c->p48 = func_020caa6c(res, 0x88, mdl);      data_0215a03c->p48->w34 = -409;      func_020ca4f4(data_0215a03c->list, data_0215a03c->p48);      func_020ca944(data_0215a03c->p48, res, 1);      n = data_0215a03c->p48->p78;      func_020c93d4(n, func_020c6f9c(res, data_0214b248));      n->w8 = 0;      n->b0 = 0;      data_0215a03c->p4c = func_020caa6c(res, 0x88, base);      func_020ca4f4(data_0215a03c->list, data_0215a03c->p4c);      for (k = 0; k < 3; k++) {          for (j = 0; j < 8; j++) {              for (m = 0; m < 5; m++) {                  if (m < data_021317d8[k] && mdls[k][j] != 0) {                      data_0215a03c->cell[k][j][m] = func_020caa6c(res, 0x88, mdls[k][j]);                      data_0215a03c->cell[k][j][m]->w34 = -409;                      func_020ca4f4(data_0215a03c->list, data_0215a03c->cell[k][j][m]);                      data_0215a03c->cell[k][j][m]->b1 |= 1;                      switch (k) {                      case 0:                      case 1:                          func_020ca7a0(data_0215a03c->cell[k][j][m], k + 15);                          break;                      case 2:                          func_020ca7a0(data_0215a03c->cell[k][j][m], k + j + 15);                          break;                      }                      if (data_02131808[k][j] != 0) {                          func_020ca918(data_0215a03c->cell[k][j][m], res, 1);                          n2 = data_0215a03c->cell[k][j][m]->p80;                          func_020c93d4(n2, anms[k][j]);                          n2->w8 = 0;                          n2->b0 = 0;                          if (func_020fb8dc(1) == 1)                              n2->wc = 0;                          else                              n2->wc = 0x1000;                      }                  } else {                      data_0215a03c->cell[k][j][m] = 0;                  }              }          }      }      if (type == 8) {          func_02105acc(0);          data_0215a03c->w0 = 1;      } else {          func_02105acc(type);          data_0215a03c->w0 = 0;      }      data_0215a03c->wc = 0;      data_0215a03c->p48->p78->w8 = data_0215a03c->wc;      data_0215a03c->w8 = 1;      data_0215a03c->w2c = 0;      data_0215a03c->w30 = 0;      data_0215a03c->w34 = 0;      data_0215a03c->w38 = 0;      data_0215a03c->w3c = 0;      data_0215a03c->h40 = 0;      data_0215a03c->b42 = 1;      data_0215a03c->w44 = 0;  }
+void func_021068d0(void *res, s32 type) {
+    void *base;
+    void *mdl;
+    long k;
+    Node *n2;
+    long m;
+    long j;
+    Node *n;
+    s32 j2;
+    BOOL found;
+    s32 k2;
+    u8 name[64];
+    void *mdls[3][8];
+    s32 anms[3][8];
+    data_0215a03c       = func_020038a8(res, 600);
+    data_0215a03c->w254 = func_02080978();
+    base                = func_020ca3a8(res, func_020c7020(res, data_0214b1d0));
+    for (k = 2; k >= 0; k--) {
+        for (j = 0; j < 8; j++) {
+            found = FALSE;
+            if (type == 8) {
+                found = TRUE;
+            } else {
+                for (m = 0; m < 8; m++) {
+                    if (j == data_02131820[type][k][m]) {
+                        found = TRUE;
+                    }
+                }
+            }
+            if (found && data_0214b170[k][j] != 0) {
+                if (k == 2 && data_021317dc[j] != 0) {
+                    if (func_020fb8dc(1) == 1) {
+                        func_0205ece8(name, 64, data_0214b1e8, data_0214b170[k][j]);
+                    } else {
+                        func_0205ece8(name, 64, data_0214b1fc, data_0214b170[k][j]);
+                    }
+                } else {
+                    func_0205ece8(name, 64, data_0214b210, data_0214b170[k][j]);
+                }
+                mdls[k][j] = func_020ca3a8(res, func_020c7020(res, name));
+                if (data_02131808[k][j] != 0) {
+                    func_0205ece8(name, 64, data_0214b220, data_0214b170[k][j]);
+                    anms[k][j] = func_020c6f9c(res, name);
+                }
+            } else {
+                mdls[k][j] = 0;
+            }
+        }
+    }
+    mdl = func_020ca3a8(res, func_020c7020(res, data_0214b230));
+    func_020c9f18(data_0215a03c->list);
+    data_0215a03c->p48      = func_020caa6c(res, 0x88, mdl);
+    data_0215a03c->p48->w34 = -409;
+    func_020ca4f4(data_0215a03c->list, data_0215a03c->p48);
+    func_020ca944(data_0215a03c->p48, res, 1);
+    n = data_0215a03c->p48->p78;
+    func_020c93d4(n, func_020c6f9c(res, data_0214b248));
+    n->w8              = 0;
+    n->b0              = 0;
+    data_0215a03c->p4c = func_020caa6c(res, 0x88, base);
+    func_020ca4f4(data_0215a03c->list, data_0215a03c->p4c);
+    for (k = 0; k < 3; k++) {
+        for (j = 0; j < 8; j++) {
+            for (m = 0; m < 5; m++) {
+                if (m < data_021317d8[k] && mdls[k][j] != 0) {
+                    data_0215a03c->cell[k][j][m]      = func_020caa6c(res, 0x88, mdls[k][j]);
+                    data_0215a03c->cell[k][j][m]->w34 = -409;
+                    func_020ca4f4(data_0215a03c->list, data_0215a03c->cell[k][j][m]);
+                    data_0215a03c->cell[k][j][m]->b1 |= 1;
+                    switch (k) {
+                        case 0:
+                        case 1:
+                            func_020ca7a0(data_0215a03c->cell[k][j][m], k + 15);
+                            break;
+                        case 2:
+                            func_020ca7a0(data_0215a03c->cell[k][j][m], k + j + 15);
+                            break;
+                    }
+                    if (data_02131808[k][j] != 0) {
+                        func_020ca918(data_0215a03c->cell[k][j][m], res, 1);
+                        n2 = data_0215a03c->cell[k][j][m]->p80;
+                        func_020c93d4(n2, anms[k][j]);
+                        n2->w8 = 0;
+                        n2->b0 = 0;
+                        if (func_020fb8dc(1) == 1) {
+                            n2->wc = 0;
+                        } else {
+                            n2->wc = 0x1000;
+                        }
+                    }
+                } else {
+                    data_0215a03c->cell[k][j][m] = 0;
+                }
+            }
+        }
+    }
+    if (type == 8) {
+        func_02105acc(0);
+        data_0215a03c->w0 = 1;
+    } else {
+        func_02105acc(type);
+        data_0215a03c->w0 = 0;
+    }
+    data_0215a03c->wc           = 0;
+    data_0215a03c->p48->p78->w8 = data_0215a03c->wc;
+    data_0215a03c->w8           = 1;
+    data_0215a03c->w2c          = 0;
+    data_0215a03c->w30          = 0;
+    data_0215a03c->w34          = 0;
+    data_0215a03c->w38          = 0;
+    data_0215a03c->w3c          = 0;
+    data_0215a03c->h40          = 0;
+    data_0215a03c->b42          = 1;
+    data_0215a03c->w44          = 0;
+}

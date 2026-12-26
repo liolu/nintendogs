@@ -49,7 +49,7 @@ void func_ov003_02192eac(Obj *param_1) {
     }
     iVar2 = (Unk1 *) (func_0203547c((int) param_1, 0x18));
     if ((int) iVar2 != 0) {
-        uVar3                      = func_02028114((int) param_1);
+        uVar3            = func_02028114((int) param_1);
         param_1->unk_25c = ((u32) ((s32) (((s64) (s32) uVar3 * (s64) (s32) (-80) + 0x800) >> 12)));
         param_1->unk_264 = 0 - (param_1->unk_25c << 4);
     }

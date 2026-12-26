@@ -17,8 +17,7 @@ extern s32 func_020298c0(u8 *p, s32 a, u32 b, int c);
 extern s32 func_0202df7c(u8 *p);
 extern void func_0203e5e8(u8 *p, s32 v);
 
-u32 func_ov003_0218758c(u8 *param_1, s32 param_2, u32 param_3, s32 param_4)
-{
+u32 func_ov003_0218758c(u8 *param_1, s32 param_2, u32 param_3, s32 param_4) {
     s32 iVar2;
     int bVar1;
 
@@ -47,31 +46,31 @@ test:
     }
     iVar2 = func_0202df7c(param_1);
     if (iVar2 != 0) {
-        func_0203e5e8(param_1, (s16)(param_2 + 0xec));
+        func_0203e5e8(param_1, (s16) (param_2 + 0xec));
         return 1;
     }
     if (((Obj *) param_1)->unk_8b != 2) {
         goto other;
     }
     switch (param_2) {
-    case 5:
-        func_0203e5e8(param_1, 0x37c);
-        goto ret0;
-    case 6:
-        func_0203e5e8(param_1, 0x37d);
-        goto ret0;
-    case 7:
-        func_0203e5e8(param_1, 0x37e);
-        goto ret0;
-    case 8:
-        func_0203e5e8(param_1, 0x37f);
-        goto ret0;
-    default:
-        func_0203e5e8(param_1, 0x380);
-        goto ret0;
+        case 5:
+            func_0203e5e8(param_1, 0x37c);
+            goto ret0;
+        case 6:
+            func_0203e5e8(param_1, 0x37d);
+            goto ret0;
+        case 7:
+            func_0203e5e8(param_1, 0x37e);
+            goto ret0;
+        case 8:
+            func_0203e5e8(param_1, 0x37f);
+            goto ret0;
+        default:
+            func_0203e5e8(param_1, 0x380);
+            goto ret0;
     }
 other:
-    func_0203e5e8(param_1, (s16)(param_2 + 0xec));
+    func_0203e5e8(param_1, (s16) (param_2 + 0xec));
     return 1;
 ret0:
     return 0;

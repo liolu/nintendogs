@@ -85,10 +85,10 @@ s32 func_ov012_0215a0a0(void) {
             uVar7 = 0;
         }
         ((Obj *) data_ov012_0215a7c0)->unk_0c = uVar7;
-        puVar9                                      = (Unk1 *) ((u8 *) data_ov012_0215a7c0);
+        puVar9                                = (Unk1 *) ((u8 *) data_ov012_0215a7c0);
         if (puVar9->unk_0c != 0) {
-            s32 tb1                                      = data_0214d624.y;
-            puVar9->unk_10                     = data_0214d624.x;
+            s32 tb1                               = data_0214d624.y;
+            puVar9->unk_10                        = data_0214d624.x;
             ((Obj *) data_ov012_0215a7c0)->unk_14 = tb1;
         }
         func_02080df4(pa);

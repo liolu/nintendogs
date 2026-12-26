@@ -1,12 +1,13 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
 } Vec3;
 
-extern s64 data_02124d28;
 void func_0206823c(s32 *, s32 *, s32 *);
 M2C_UNK func_02006a20(s32 *, s32 *);
 void func_0206810c(s32 *, s32 *, s32 *);

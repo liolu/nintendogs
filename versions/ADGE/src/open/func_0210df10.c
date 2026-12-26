@@ -1,9 +1,10 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     void *unk_00;
 } Obj;
-extern void *data_0215a044;
 s16 *func_0210df10(s32 arg0, s32 arg1) {
     s16 *res  = 0;
     s16 i     = 0;

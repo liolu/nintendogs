@@ -2,14 +2,17 @@
 /* func_ov004_0215c1a8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-static inline u8 SwapByte(u32 v, vu8 *p) { u8 old; asm { swpb old, v, [p] } return old; }
+#include "globals.h"
 
-extern u8 *data_ov004_0216e3c0;
+static inline u8 SwapByte(u32 v, vu8 *p) {
+    u8 old;
+    asm { swpb old, v, [p] }
+    return old;
+}
 
-u8 func_ov004_0215a248(void)
-{
+u8 func_ov004_0215a248(void) {
     u8 *base = data_ov004_0216e3c0 + 0x3000;
-    u8 *obj = *(u8 **)(base + 0x6c4);
-    u8 *q = obj + 0x2000;
+    u8 *obj  = *(u8 **) (base + 0x6c4);
+    u8 *q    = obj + 0x2000;
     return SwapByte(0, q + 0x318);
 }

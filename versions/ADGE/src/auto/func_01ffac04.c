@@ -1,7 +1,8 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 #include "ctx.h"
 
-extern u8 *data_027c0b64;
+#include "globals.h"
+
 extern void func_01ff810c(u32 *a, u8 *b, u32 *c);
 extern void func_0206823c(u8 *a, u8 *b, u32 *c);
 extern void func_01ff89d0(u32 *a);

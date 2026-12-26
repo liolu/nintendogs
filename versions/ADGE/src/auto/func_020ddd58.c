@@ -2,6 +2,8 @@
 /* func_021045fc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0xc];
     s32 unk_0c;
@@ -19,7 +21,6 @@ typedef struct {
     s32 unk_0c;
 } Obj;
 
-extern u8 *data_0215a04c;
 extern void func_020df7e4(u8 *p);
 extern void func_020e2940(s32 a);
 extern void func_020e2968(s32 a);
@@ -54,7 +55,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 2, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -75,7 +76,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 1, 0x3f3, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (1);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -96,7 +97,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 1, 0x3f4, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (1);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -117,7 +118,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 1, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -138,7 +139,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x13ee, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -161,7 +162,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x13ef, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -182,7 +183,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x13f1, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -203,7 +204,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x13f2, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -224,7 +225,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x13f3, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -245,7 +246,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x13f5, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -266,7 +267,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 1, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -287,7 +288,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1b6c, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -308,7 +309,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1b62, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -329,7 +330,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 1, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -350,7 +351,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1770, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -371,7 +372,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1772, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -392,7 +393,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1771, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -413,7 +414,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1771, 2);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -434,7 +435,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1771, 3);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -455,7 +456,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1771, 4);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -476,7 +477,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1771, 5);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -497,7 +498,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1773, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -518,7 +519,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1784, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -539,7 +540,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1785, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -560,7 +561,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1774, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -581,7 +582,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x177a, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -602,7 +603,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x177b, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -623,7 +624,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x177b, 2);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -644,7 +645,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x177b, 3);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -665,7 +666,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x177c, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -686,7 +687,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x177d, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -707,7 +708,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x178e, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -728,7 +729,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x178f, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;
@@ -749,7 +750,7 @@ void func_020ddd58(Unk1 *param_1, s32 param_2) {
             func_020e098c(2, 2, 0x1798, 1);
             param_1->unk_18 = 0;
             param_1->unk_2c = (2);
-            param_1->unk_0c  = 1;
+            param_1->unk_0c = 1;
             func_020eb9fc(2, 3, 1);
             func_020eb9fc(2, 4, 1);
             ;

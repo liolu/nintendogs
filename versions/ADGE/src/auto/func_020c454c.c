@@ -16,7 +16,6 @@ extern M2C_UNK func_020c48ec;
 extern M2C_UNK func_020c4920;
 
 void func_020c454c(Obj *arg0) {
-    func_020aff08(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108,
-                  func_020b1d6c(arg0->unk_a0, arg0->unk_f8), &func_020c4920, 0, &func_020c48ec,
-                  &func_020c48d0, &func_020c48c4);
+    func_020aff08(arg0, arg0->unk_f8, (u8 *) arg0 + 0xFC, (u8 *) arg0 + 0x108, func_020b1d6c(arg0->unk_a0, arg0->unk_f8),
+                  &func_020c4920, 0, &func_020c48ec, &func_020c48d0, &func_020c48c4);
 }

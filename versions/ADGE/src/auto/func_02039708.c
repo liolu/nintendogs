@@ -29,7 +29,7 @@ extern s32 data_0214da84;
 extern s32 data_02139b78;
 
 void func_02039708(Unk1 *p, s32 ch, s16 v, s16 w, s16 p5, u16 p6) {
-    Obj *iv  = (Obj *) ((u32) (u8 *) p + (u32) ch * 2);
+    Obj *iv = (Obj *) ((u32) (u8 *) p + (u32) ch * 2);
     s32 cur = iv->unk_152;
     u16 f;
     u32 uc;
@@ -70,7 +70,7 @@ w_ch2:
     return;
 
 p5_store: {
-    s32 t5                   = *(s16 *) &p5;
+    s32 t5      = *(s16 *) &p5;
     iv->unk_152 = t5;
     if (ch == 0) {
         goto p_ch0;

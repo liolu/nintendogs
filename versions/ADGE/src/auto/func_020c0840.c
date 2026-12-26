@@ -1,7 +1,9 @@
 /* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
-#include "globals.h"
+
+extern s32 data_02155678;
+extern s32 data_0215567c;
 
 extern s16 data_02155664;
 extern s16 data_02155668;

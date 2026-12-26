@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* func_0208d640 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -48,7 +49,6 @@ typedef struct Loader {
     u32 plttOfs;       /* 0x274 */
 } Loader;
 
-extern const char *data_02141080[];
 extern void func_02087f84(FSFile *file);
 extern BOOL func_0207e154(void *arc, const char *name, void *bin);
 extern void *func_0207832c(void *mdl);

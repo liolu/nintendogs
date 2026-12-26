@@ -23,30 +23,29 @@ typedef struct Obj {
 
 extern s32 func_020410e8(Obj *p);
 
-void func_0204103c(Obj *param_1)
-{
+void func_0204103c(Obj *param_1) {
     s32 iVar1;
     param_1->counter = 0;
-    iVar1 = func_020410e8(param_1);
+    iVar1            = func_020410e8(param_1);
     switch (iVar1) {
-    case 1:
-        param_1->counter = param_1->counter + 2;
-        break;
-    case 0:
-        param_1->counter = param_1->counter + 3;
-        break;
-    case 2:
-        param_1->counter = param_1->counter + 1;
-        break;
+        case 1:
+            param_1->counter = param_1->counter + 2;
+            break;
+        case 0:
+            param_1->counter = param_1->counter + 3;
+            break;
+        case 2:
+            param_1->counter = param_1->counter + 1;
+            break;
     }
-    param_1->lock = 1;
+    param_1->lock     = 1;
     param_1->sub->f18 = 10000;
-    param_1->lock = 1;
+    param_1->lock     = 1;
     param_1->sub->f1c = 0;
-    param_1->lock = 1;
+    param_1->lock     = 1;
     param_1->sub->f24 = 0;
-    param_1->lock = 1;
+    param_1->lock     = 1;
     param_1->sub->f1a = 0;
-    param_1->lock = 1;
+    param_1->lock     = 1;
     param_1->sub->f22 = 0;
 }

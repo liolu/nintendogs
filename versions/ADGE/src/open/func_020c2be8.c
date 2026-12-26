@@ -1,5 +1,6 @@
 #include "m2c.h"
-extern s16 data_02124e68[];
+
+#include "globals.h"
 extern void func_02067690();
 extern void func_01ff810c();
 void func_0206f6c4(void);

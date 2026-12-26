@@ -14,7 +14,7 @@ void func_02080c3c(M2C_UNK);
 void func_0207f5c8(Obj *arg0) {
     s32 temp_r4;
 
-    temp_r4                      = func_02080c28();
+    temp_r4      = func_02080c28();
     arg0->unk_64 = 1;
     func_0207f4bc();
     func_02080c3c(temp_r4);

@@ -19,25 +19,28 @@ extern void func_02081208(s32 a, s32 b, u8 *c);
 extern void func_0208d438(s32 a, s32 b);
 extern void func_02023580(u8 *p);
 
-typedef struct { u8 pad[0x152]; u16 s0; u16 s1; } Obj;
+typedef struct {
+    u8 pad[0x152];
+    u16 s0;
+    u16 s1;
+} Obj;
 
-void func_ov003_0215ce70(Unk1 *p)
-{
+void func_ov003_0215ce70(Unk1 *p) {
     s32 *piVar1;
     s32 iVar2;
 
-    ((Obj *)(u8 *) p)->s0 = 25;
-    ((Obj *)(u8 *) p)->s1 = 7;
-    p->unk_97 = 4;
+    ((Obj *) (u8 *) p)->s0 = 25;
+    ((Obj *) (u8 *) p)->s1 = 7;
+    p->unk_97              = 4;
     func_020264e4((u8 *) p);
     func_02025594((u8 *) p);
     func_0202d6e0((u8 *) p, 1);
     piVar1 = data_0215a02c;
-    iVar2 = (piVar1 != 0) ? *piVar1 : 0;
-    func_02081208(iVar2, 0xf, *(u8 **)(data_02138510 + p->unk_88 * 4));
+    iVar2  = (piVar1 != 0) ? *piVar1 : 0;
+    func_02081208(iVar2, 0xf, *(u8 **) (data_02138510 + p->unk_88 * 4));
     piVar1 = data_0215a02c;
-    iVar2 = (piVar1 != 0) ? *piVar1 : 0;
-    func_02081208(iVar2, 0x10, *(u8 **)(data_021384a4 + p->unk_88 * 4));
+    iVar2  = (piVar1 != 0) ? *piVar1 : 0;
+    func_02081208(iVar2, 0x10, *(u8 **) (data_021384a4 + p->unk_88 * 4));
     func_0208d438(0x1e, 0x7f);
     func_02023580((u8 *) p);
 }

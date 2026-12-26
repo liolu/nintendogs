@@ -1,5 +1,16 @@
 #include "m2c.h"
-#include "globals.h"
+
+extern char data_02149e30[];
+extern char data_02149e40[];
+extern char data_02149e50[];
+extern char data_02149e68[];
+extern char data_02149e7c[];
+extern char data_02149e8c[];
+extern char data_02149ea0[];
+extern char data_02149eb0[];
+extern char data_02149ec0[];
+extern char data_02149ed4[];
+extern char data_02131704[];
 
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_020038a8();

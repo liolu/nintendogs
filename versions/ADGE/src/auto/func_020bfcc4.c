@@ -1,5 +1,6 @@
 #include "engine.h"
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -7,7 +8,6 @@ typedef struct {
     u16 unk_02;
     u16 unk_04;
 } Obj;
-
 
 s32 func_020bfcc4(Obj *arg0) {
     if (arg0->unk_02 == 0) {

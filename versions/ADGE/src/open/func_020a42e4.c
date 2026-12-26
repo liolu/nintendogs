@@ -1,4 +1,5 @@
 #include "m2c.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -31,9 +32,6 @@ typedef struct {
 typedef struct {
     s32 w[4];
 } Q4;
-
-extern void *data_02159e70;
-extern void *data_02159e30;
 
 void func_020e7f9c(s32);
 s32 func_020e7ec4(s32, void *);
@@ -111,7 +109,7 @@ void func_020a42e4(Unk2 *arg0) {
         M2C_FIELD((s8 *) arg0 + i * 2, s16 *, 0x68) = -1;
     }
     arg0->unk_88 = 0;
-    cnt                          = (Unk3 *) ((s8 *) arg0 + 0x88);
+    cnt          = (Unk3 *) ((s8 *) arg0 + 0x88);
     for (j = 0; j < 0x14; j++) {
         if (func_02023778(handle, (s16) j) == 2) {
             if (*(u16 *) func_02024104(handle, (s16) j) != 1) {
@@ -121,19 +119,19 @@ void func_020a42e4(Unk2 *arg0) {
         }
     }
     r4->unk_04 = 0;
-    a[0]                    = ((Unk4 *) data_0213e4dc)->unk_00;
-    a[1]                    = ((Unk4 *) data_0213e4dc)->unk_02;
-    a[2]                    = ((Unk4 *) data_0213e4dc)->unk_04;
-    b                       = *(Q4 *) data_0213e4e4;
+    a[0]       = ((Unk4 *) data_0213e4dc)->unk_00;
+    a[1]       = ((Unk4 *) data_0213e4dc)->unk_02;
+    a[2]       = ((Unk4 *) data_0213e4dc)->unk_04;
+    b          = *(Q4 *) data_0213e4e4;
     func_0209ff1c((s32) (s8 *) arg0, (s32) func_020a4680, &b, a, 3, 6, 0x28, arg0->unk_88, r4->unk_04);
     if (func_020449c4((s16) r4->unk_00) != 0) {
         for (i = 0; i < 6; i++) {
             func_020eb9fc(2, (u16) (i + 9), 0);
         }
         arg0->unk_94 = 6;
-        v                            = 1;
+        v            = 1;
     } else {
-        v                            = 0;
+        v            = 0;
         arg0->unk_94 = 0;
     }
     func_020d2c64(2, 0xf6f, v, (void *) func_020a4704, 1);

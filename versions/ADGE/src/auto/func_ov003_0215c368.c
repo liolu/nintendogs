@@ -15,13 +15,17 @@ extern void func_020093f8(u8 *p, s32 a, s32 b, s32 *c, s32 d);
 extern void func_02023580(u8 *p);
 extern void func_0208ff8c(s32 a);
 
-static inline u8 SwapByte(u32 v, u8 *p) { u8 old; *(u8 *) p = (u8) v; return old; }
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
+}
 
-typedef struct { s32 a, b, c; } Vec3;
+typedef struct {
+    s32 a, b, c;
+} Vec3;
 
-
-void func_ov003_0215c368(u8 *param_1)
-{
+void func_ov003_0215c368(u8 *param_1) {
     Vec3 v;
     s32 uVar1;
 
@@ -30,17 +34,17 @@ void func_ov003_0215c368(u8 *param_1)
     func_020264e4(param_1);
     func_02025594(param_1);
     func_0202d6e0(param_1, 3);
-    v = *(Vec3 *)(param_1 + 0x2dc);
-    uVar1 = func_02028120(param_1);
-    v.b = v.b + ((s32)(((s64) uVar1 * (0x1ccd) + 0x800) >> 12));
-    *(Vec3 *)(param_1 + 0x490) = v;
-    func_020093f8(param_1, 0x4f, 0, (s32 *)&v, 1);
-    func_020093f8(param_1, 0x49, 0, (s32 *)&v, 1);
-    func_020093f8(param_1, 0x4a, 0, (s32 *)&v, 1);
-    func_020093f8(param_1, 0x4b, 0, (s32 *)&v, 1);
-    func_020093f8(param_1, 0x4c, 0, (s32 *)&v, 1);
-    func_020093f8(param_1, 0x4d, 0, (s32 *)&v, 1);
-    func_020093f8(param_1, 0x4e, 0, (s32 *)&v, 1);
+    v                           = *(Vec3 *) (param_1 + 0x2dc);
+    uVar1                       = func_02028120(param_1);
+    v.b                         = v.b + ((s32) (((s64) uVar1 * (0x1ccd) + 0x800) >> 12));
+    *(Vec3 *) (param_1 + 0x490) = v;
+    func_020093f8(param_1, 0x4f, 0, (s32 *) &v, 1);
+    func_020093f8(param_1, 0x49, 0, (s32 *) &v, 1);
+    func_020093f8(param_1, 0x4a, 0, (s32 *) &v, 1);
+    func_020093f8(param_1, 0x4b, 0, (s32 *) &v, 1);
+    func_020093f8(param_1, 0x4c, 0, (s32 *) &v, 1);
+    func_020093f8(param_1, 0x4d, 0, (s32 *) &v, 1);
+    func_020093f8(param_1, 0x4e, 0, (s32 *) &v, 1);
     func_02023580(param_1);
     func_0208ff8c(0x45);
 }

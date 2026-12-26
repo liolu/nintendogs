@@ -22,8 +22,9 @@ typedef struct {
     s32 unk_268;
 } Obj;
 
-
-static inline void SwapByte(u32 v, u8 *p) { *(u8 *) p = (u8) v; }
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
+}
 
 extern void func_02026bc0(u8 *p);
 extern void func_02025ba0(u8 *p);
@@ -33,16 +34,15 @@ extern void func_0202bdcc(u8 *p);
 extern void func_02023644(u8 *p, u32 a, u32 b);
 extern s32 func_02022ddc(u8 *p, s32 a, u32 b);
 
-void func_0201db2c(u8 *p)
-{
+void func_0201db2c(u8 *p) {
     s32 x;
 
     ((Obj *) p)->unk_152 = 0x177;
     SwapByte(4, p + 151);
     func_02026bc0(p);
     func_02025ba0(p);
-    x = func_01ff8930(func_02028120(p));
-    ((Obj *) p)->unk_25c = ((s32)(((s64) x * (-192) + 0x800) >> 12));
+    x                    = func_01ff8930(func_02028120(p));
+    ((Obj *) p)->unk_25c = ((s32) (((s64) x * (-192) + 0x800) >> 12));
     func_0202bdcc(p);
     func_02023644(p, 38, 1);
     if (((Obj *) p)->unk_a3 == 0) {

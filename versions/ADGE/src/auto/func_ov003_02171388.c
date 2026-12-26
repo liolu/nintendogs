@@ -35,7 +35,7 @@ void func_ov003_02171388(void *arg0) {
         return;
     }
     if (func_020399a4(arg0) != 0) {
-        Unk1 *x               = (Unk1 *) ((u8 *) func_020a5fcc() + 0x88);
+        Unk1 *x   = (Unk1 *) ((u8 *) func_020a5fcc() + 0x88);
         x->unk_6c = 0;
         func_020a5a1c(2, p->unk_88);
     }

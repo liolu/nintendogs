@@ -13,15 +13,13 @@ extern u32 func_02026e58(u8 *p);
 extern void func_ov003_0218a0f0(u8 *p, u32 v);
 extern u32 func_0203e5e8(u8 *p, u32 v);
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_ov003_021843a8(u8 *param_1)
-{
+void func_ov003_021843a8(u8 *param_1) {
     u32 r6;
     u32 r4;
     u8 old;
@@ -31,11 +29,12 @@ void func_ov003_021843a8(u8 *param_1)
     ((Obj *) param_1)->unk_11c = 1;
     ((Obj *) param_1)->unk_11e = 0;
     if (r6 != 0) {
-        old = SwapByte(1, (u8 *)(param_1 + 185));
+        old = SwapByte(1, (u8 *) (param_1 + 185));
     } else {
-        old = SwapByte(0, (u8 *)(param_1 + 185));
+        old = SwapByte(0, (u8 *) (param_1 + 185));
     }
     if (r4 != 0) {
-        func_0203e5e8(param_1, 241); return;
+        func_0203e5e8(param_1, 241);
+        return;
     }
 }

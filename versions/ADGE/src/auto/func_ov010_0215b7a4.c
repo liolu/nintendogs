@@ -50,7 +50,7 @@ u32 *func_ov010_0215b7a4(int param_1) {
     pb     = (Obj *) ((u8 *) puVar1);
     func_0206c7e4(3, (int) ((u8 *) pb + 24), 0x11111111, 0x6000);
     func_0206c6d8(3, (int) ((u8 *) pb + 0x6018), 0xffff, 0x20);
-    iVar3                  = (int) ((u8 *) pb + 0x6038);
+    iVar3        = (int) ((u8 *) pb + 0x6038);
     pb->unk_601a = 0xffff;
     pb->unk_601c = 0;
     pb->unk_601e = 0x1f;
@@ -77,9 +77,9 @@ u32 *func_ov010_0215b7a4(int param_1) {
         do {
             inq = 0;
             do {
-                sum                                       = inq + oq;
+                sum                                              = inq + oq;
                 *(s16 *) (((u8 *) pb + sum * 2 + 0x6000) + 0x38) = (s16) sum;
-                inq                                       = inq + 1;
+                inq                                              = inq + 1;
             } while (inq < 0x20);
             cq = cq + 1;
             oq = oq + 0x20;
@@ -116,12 +116,12 @@ u32 *func_ov010_0215b7a4(int param_1) {
     zA    = iVar3;
     zB    = iVar3;
     do {
-        iVar6                                              = func_020998c8(iVar3, zA);
+        iVar6                                                     = func_020998c8(iVar3, zA);
         *(u32 *) (((u8 *) pb + (u32) iVar3 * 4 + 0x6000) + 0x640) = iVar6;
-        iVar6                                              = func_020998a8(iVar3, zB);
+        iVar6                                                     = func_020998a8(iVar3, zB);
         *(u32 *) (((u8 *) pb + iVar3 * 4 + 0x6000) + 0x690)       = iVar6;
-        iVar5                                              = iVar3 + 1;
-        iVar3                                              = iVar5;
+        iVar5                                                     = iVar3 + 1;
+        iVar3                                                     = iVar5;
     } while (iVar5 < 0x14);
     puVar1[0x19d3] = 1;
     puVar1[0x19d4] = 1;

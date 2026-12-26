@@ -11,13 +11,12 @@ u32 func_020207bc(u8 *p);
 void func_020264e4(u8 *p);
 u8 func_02025594(u8 *p);
 
-u8 func_ov005_02162fc0(u8 *param_1)
-{
+u8 func_ov005_02162fc0(u8 *param_1) {
     u32 r;
     ((Obj *) param_1)->unk_152 = 1;
-    r = func_020207bc(param_1);
-    param_1[144] = r;
-    param_1[151] = 1;
+    r                          = func_020207bc(param_1);
+    param_1[144]               = r;
+    param_1[151]               = 1;
     func_020264e4(param_1);
     return func_02025594(param_1);
 }

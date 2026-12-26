@@ -39,5 +39,5 @@ void func_02070840(Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     func_020706f4((s32) arg0);
     arg0->unk_30 = func_020c5538();
-    arg0->unk_2c  = 1;
+    arg0->unk_2c = 1;
 }

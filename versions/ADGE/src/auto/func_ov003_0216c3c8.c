@@ -13,14 +13,12 @@ extern void func_02025ba0(u8 *p);
 extern s32 func_02028120(u8 *p);
 extern s32 func_01ff8930(s32 x);
 
-
-void func_ov003_0216c3c8(u8 *p)
-{
+void func_ov003_0216c3c8(u8 *p) {
     s32 x;
     ((Obj *) p)->unk_152 = 0x178;
-    p[151] = 4;
+    p[151]               = 4;
     func_02026bc0(p);
     func_02025ba0(p);
-    x = func_01ff8930(func_02028120(p));
-    ((Obj *) p)->unk_25c = ((s32)(((s64) x * (-192) + 0x800) >> 12));
+    x                    = func_01ff8930(func_02028120(p));
+    ((Obj *) p)->unk_25c = ((s32) (((s64) x * (-192) + 0x800) >> 12));
 }

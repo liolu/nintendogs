@@ -15,7 +15,7 @@ typedef struct {
 M2C_UNK func_02087880(M2C_UNK, M2C_UNK);
 
 s32 func_02088098(Obj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    arg0->unk_08    = arg1;
+    arg0->unk_08 = arg1;
     arg0->unk_34 = arg4;
     arg0->unk_2c = arg2;
     arg0->unk_30 = arg3;

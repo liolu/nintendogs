@@ -54,7 +54,7 @@ void func_ov019_0215b930(int param_1) {
             ((Obj *) param_1)->unk_58 = 0;
             ((Obj *) param_1)->unk_5c = 0x1000;
             ((Obj *) param_1)->unk_60 = 0;
-            ((Obj *) param_1)->unk_64  = 0xfffff000;
+            ((Obj *) param_1)->unk_64 = 0xfffff000;
             ((Obj *) param_1)->unk_68 = 0;
             func_02066fe4(param_1 + 0x48, param_1 + 0x48);
             func_01ff810c((int *) (param_1 + 0x48), (u32 *) ((int) iVar3 + 0x48), (u32 *) (param_1 + 0x48));

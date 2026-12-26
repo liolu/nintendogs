@@ -16,7 +16,7 @@ void func_020a7460(M2C_UNK);
 void func_020ab948(Obj *arg0) {
     Unk1 *temp_r2;
 
-    temp_r2                         = (Unk1 *) (*arg0->unk_214);
+    temp_r2         = (Unk1 *) (*arg0->unk_214);
     temp_r2->unk_20 = (u16) (temp_r2->unk_20 | 1);
     func_020a7460((s32) arg0);
 }

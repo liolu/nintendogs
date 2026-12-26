@@ -2,6 +2,8 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x2c];
     s32 unk_2c;
@@ -12,9 +14,6 @@ typedef struct {
 } Obj;
 
 void func_02081174(M2C_UNK, M2C_UNK);
-
-extern s32 *data_0215a02c;
-extern void *data_0215a03c;
 
 void func_02106808(void) {
     s32 temp_r1;

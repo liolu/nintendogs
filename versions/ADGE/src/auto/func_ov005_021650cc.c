@@ -2,6 +2,8 @@
 /* func_ov005_0216702c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x1c];
     u32 unk_1c;
@@ -15,9 +17,6 @@ typedef struct {
     u8 unk_30[0x1e4];
     s16 *unk_214;
 } Obj;
-
-extern s32 data_ov005_02165f74;
-extern s32 *data_0215a02c;
 
 void func_020a7470(u8 *p);
 s32 func_020c2b8c(s32 a);
@@ -44,24 +43,24 @@ void func_ov005_021650cc(Obj *param_1) {
     s64 lVar1;
 
     func_020a7470((u8 *) param_1);
-    iVar4                     = func_020c2b8c(-1);
-    psVar8[0]                 = (s16) iVar4;
-    iVar4                     = func_01ffdb08((s32) psVar8[0]);
-    bVar3                     = func_020c2b08(iVar4);
-    *(u32 *) (psVar8 + 2)     = bVar3;
-    iVar5                     = func_02028120(iVar4);
-    lVar1                     = (s64) iVar5 * (s64) data_ov005_02165f74 + 0x800;
-    iVar5                     = 0;
-    uVar7                     = (u32) ((u64) lVar1 >> 12);
-    param_1->unk_24 = uVar7;
-    param_1->unk_28 = uVar7;
-    param_1->unk_2c = uVar7;
+    iVar4                 = func_020c2b8c(-1);
+    psVar8[0]             = (s16) iVar4;
+    iVar4                 = func_01ffdb08((s32) psVar8[0]);
+    bVar3                 = func_020c2b08(iVar4);
+    *(u32 *) (psVar8 + 2) = bVar3;
+    iVar5                 = func_02028120(iVar4);
+    lVar1                 = (s64) iVar5 * (s64) data_ov005_02165f74 + 0x800;
+    iVar5                 = 0;
+    uVar7                 = (u32) ((u64) lVar1 >> 12);
+    param_1->unk_24       = uVar7;
+    param_1->unk_28       = uVar7;
+    param_1->unk_2c       = uVar7;
     if (*(s32 *) (psVar8 + 4) == 0) {
         iVar5                                           = (data_0215a02c != 0) ? *data_0215a02c : 0;
         piVar6                                          = func_0208129c(iVar5, 0x57, local_20);
         *(s32 **) (psVar8 + 4)                          = piVar6;
         pq                                              = (Unk1 *) (*(s32 **) (psVar8 + 4));
-        pq->unk_1c                     = pq->unk_1c | 2;
+        pq->unk_1c                                      = pq->unk_1c | 2;
         *(u32 *) ((u8 *) *(s32 **) (psVar8 + 4) + 0x6c) = (u32) func_ov005_02165ab0;
     }
     if (*(s32 *) (psVar8 + 6) == 0) {
@@ -69,7 +68,7 @@ void func_ov005_021650cc(Obj *param_1) {
         piVar6                                          = func_0208129c(iVar5, 0x37, local_20);
         *(s32 **) (psVar8 + 6)                          = piVar6;
         pq                                              = (Unk1 *) (*(s32 **) (psVar8 + 6));
-        pq->unk_1c                     = pq->unk_1c | 2;
+        pq->unk_1c                                      = pq->unk_1c | 2;
         *(u32 *) ((u8 *) *(s32 **) (psVar8 + 6) + 0x6c) = (u32) func_ov005_02165944;
     }
     if (*(s32 *) (psVar8 + 8) == 0) {
@@ -77,7 +76,7 @@ void func_ov005_021650cc(Obj *param_1) {
         piVar6                                          = func_0208129c(iVar5, 0x6f, local_20);
         *(s32 **) (psVar8 + 8)                          = piVar6;
         pq                                              = (Unk1 *) (*(s32 **) (psVar8 + 8));
-        pq->unk_1c                     = pq->unk_1c | 2;
+        pq->unk_1c                                      = pq->unk_1c | 2;
         *(u32 *) ((u8 *) *(s32 **) (psVar8 + 8) + 0x6c) = (u32) func_ov005_02165764;
     }
     if (*(s32 *) (psVar8 + 10) == 0) {
@@ -85,7 +84,7 @@ void func_ov005_021650cc(Obj *param_1) {
         piVar6                                           = func_0208129c(iVar5, 0x70, local_20);
         *(s32 **) (psVar8 + 10)                          = piVar6;
         pq                                               = (Unk1 *) (*(s32 **) (psVar8 + 10));
-        pq->unk_1c                      = pq->unk_1c | 2;
+        pq->unk_1c                                       = pq->unk_1c | 2;
         *(u32 *) ((u8 *) *(s32 **) (psVar8 + 10) + 0x6c) = (u32) func_ov005_02165578;
     }
     iVar5 = func_02027f68(iVar4, 7);

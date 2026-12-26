@@ -17,7 +17,7 @@ void func_020bd648(Obj *arg0, s32 arg1) {
     s32 temp_r0;
 
     arg0->unk_00 = arg1;
-    temp_r0                   = arg0->unk_00;
+    temp_r0      = arg0->unk_00;
     switch (temp_r0) {                              /* irregular */
         case 0:
             arg0->unk_04 = 0;

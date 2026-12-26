@@ -20,5 +20,5 @@ void func_020ba0b0(s32 arg0, Obj *arg1) {
     func_020b777c(arg0, arg0 + 0xC, (s32) arg1 + 0x1C, (s32) arg1 + 0x18, (s32) arg1 + 0x1A);
     *(Vec3 *) ((s32) arg1 + 0)   = *(Vec3 *) (arg0 + 0xC);
     *(Vec3 *) ((s32) arg1 + 0xC) = *(Vec3 *) (arg0 + 0x18);
-    arg1->unk_20 = ((Unk1 *) arg0)->unk_24;
+    arg1->unk_20                 = ((Unk1 *) arg0)->unk_24;
 }

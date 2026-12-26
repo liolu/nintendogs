@@ -2,6 +2,8 @@
 /* func_020942c0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
     s16 key;
     s8 type;
@@ -19,8 +21,6 @@ typedef struct {
     u8 unk_00[0x141c];
     Tbl *tbl;
 } Glob;
-
-extern Glob *data_02159e38;
 
 static inline void Clamp(Rec *rec) {
     switch (rec->type) {
@@ -40,7 +40,7 @@ static inline void Clamp(Rec *rec) {
 static inline s32 GetCount(s32 type, s32 key) {
     s32 n = 0;
     s16 i;
-    Glob *g = data_02159e38;
+    Glob *g = ((Glob *) data_02159e38);
 
     for (i = 0; i < 200; i++) {
         Rec *rec = (Rec *) ((u8 *) g->tbl->recs + i * 4);
@@ -68,7 +68,7 @@ void func_020cf19c(s16 *param_1, s32 param_2) {
     if (param_2 == 0) {
         return;
     }
-    tbl   = data_02159e38->tbl;
+    tbl   = ((Glob *) data_02159e38)->tbl;
     found = -1;
     empty = -1;
     i     = 0;
@@ -104,7 +104,7 @@ void func_020cf19c(s16 *param_1, s32 param_2) {
         }
         if (v > 0) {
             *(s8 *) &rec->type = rec->type;
-            rec->count                  = v;
+            rec->count         = v;
             Clamp(rec);
         } else {
             rec->key   = -1;

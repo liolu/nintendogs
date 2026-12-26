@@ -1,7 +1,10 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020a7134 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
+
+extern u32 data_0214c90c;
 
 typedef struct {
     u8 unk_00[0x8];
@@ -33,7 +36,6 @@ typedef struct {
     u32 unk_8c;
 } Obj;
 
-extern u32 data_0215a048;
 extern void func_02110ea8(void);
 extern u8 *func_020caa6c(s32 a, s32 b, s32 c);
 extern void func_020782bc(s32 a, s32 b, s32 c);

@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x90];
     s16 unk_90;
@@ -12,8 +14,6 @@ typedef struct {
     s32 y;
     s32 z;
 } Vec3;
-
-extern u8 *data_0214da84;
 
 void func_01ff832c(s32, void *, void *, void *);
 void func_02009bc0(void *, void *);
@@ -47,7 +47,7 @@ void func_02036768(u8 *arg0, Obj *arg1, void *arg2, void *arg3, s16 *arg4) {
             if (idx < 0 || idx >= 3) {
                 obj = 0;
             } else {
-                obj = *(void **) (data_0214da84 + idx * 4 + 0x54);
+                obj = *(void **) (((u8 *) data_0214da84) + idx * 4 + 0x54);
             }
             if (obj != 0 && obj != arg0) {
                 buf2 = *(Vec3 *) ((u8 *) obj + 0x260);

@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" -pragma "opt_loop_invariants off" */
 /* func_0211093c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {
@@ -21,7 +22,6 @@ typedef struct {
     Rec recs[70];   /* 0x94 */
     s16 slot[2][3]; /* 0x954 */
 } Board;
-
 
 extern s32 func_0209a094(s32 a);
 extern s32 func_02099ff0(s32 a);

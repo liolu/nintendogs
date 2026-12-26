@@ -1,13 +1,13 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u8 unk_00[0x20];
     s16 unk_20;
 } Obj;
 
 M2C_UNK func_020449ac(s32);
-
-extern void *data_0215a044;
 
 s32 func_0210e388(void) {
     s32 res = 1;

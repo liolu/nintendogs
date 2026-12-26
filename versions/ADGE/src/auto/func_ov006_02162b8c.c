@@ -1,7 +1,8 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_ov006_02164aec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
+
+extern u8 data_ov006_02163d5c[][8];
 
 typedef struct {
     s16 a;
@@ -65,9 +66,7 @@ extern Scr *data_0215a048;
 extern void *func_0200c488(s32 a, s16 b);
 extern u8 func_ov006_02162a88(s32 a);
 
-
-void func_ov006_02162b8c(void)
-{
+void func_ov006_02162b8c(void) {
     s32 n;
     s32 i;
     s32 j;
@@ -80,29 +79,29 @@ void func_ov006_02162b8c(void)
     s32 added;
     s32 idx;
 
-    n = data_0214da7c->info->n;
+    n                          = data_0214da7c->info->n;
     data_ov006_02164264->count = 0;
     for (i = 0; i < 20; i++) {
         data_ov006_02164264->xa[i][0] = 0;
         data_ov006_02164264->xa[i][1] = 0;
-        data_ov006_02164264->ya[i] = 0;
-        data_ov006_02164264->w[i][0] = -1;
-        data_ov006_02164264->w[i][1] = -1;
+        data_ov006_02164264->ya[i]    = 0;
+        data_ov006_02164264->w[i][0]  = -1;
+        data_ov006_02164264->w[i][1]  = -1;
     }
     for (j = 0; j < n; j++) {
         obj = func_0200c488(9, j);
         for (k = 0; k < 2; k++) {
             added = 0;
-            idx = 0;
+            idx   = 0;
             if (k == 1) {
                 idx = 1;
             }
             v = obj->id[idx];
             if (v >= 0) {
-                type = obj->type;
-                o2 = func_0200c488(type, obj->f2c);
-                sel = -1;
-                data_ov006_02164264->w[data_ov006_02164264->count][k] = v;
+                type                                                   = obj->type;
+                o2                                                     = func_0200c488(type, obj->f2c);
+                sel                                                    = -1;
+                data_ov006_02164264->w[data_ov006_02164264->count][k]  = v;
                 data_ov006_02164264->vv[data_ov006_02164264->count][k] = func_ov006_02162a88(v);
                 if (k == 0) {
                     data_ov006_02164264->uu[data_ov006_02164264->count][k] = obj->f34;
@@ -110,32 +109,34 @@ void func_ov006_02162b8c(void)
                     data_ov006_02164264->uu[data_ov006_02164264->count][k] = obj->f38;
                 }
                 if (type == 3 && o2->f24 == 1) {
-                    data_ov006_02164264->uu[data_ov006_02164264->count][k] = 1 - data_ov006_02164264->uu[data_ov006_02164264->count][k];
+                    data_ov006_02164264->uu[data_ov006_02164264->count][k] =
+                        1 - data_ov006_02164264->uu[data_ov006_02164264->count][k];
                 }
                 data_ov006_02164264->r[data_ov006_02164264->count].a = o2->f8 * 132 / data_0215a048->scale + 128;
                 data_ov006_02164264->r[data_ov006_02164264->count].b = o2->f10 * 100 / data_0215a048->scale + 96;
                 switch (type) {
-                case 0:
-                    break;
-                case 1:
-                    sel = 0;
-                    break;
-                case 2:
-                    sel = 1;
-                    break;
-                case 3:
-                    sel = 2;
-                    break;
-                case 4:
-                    sel = 3;
-                    break;
-                case 5:
-                    sel = 4;
-                    break;
+                    case 0:
+                        break;
+                    case 1:
+                        sel = 0;
+                        break;
+                    case 2:
+                        sel = 1;
+                        break;
+                    case 3:
+                        sel = 2;
+                        break;
+                    case 4:
+                        sel = 3;
+                        break;
+                    case 5:
+                        sel = 4;
+                        break;
                 }
-                data_ov006_02164264->s[data_ov006_02164264->count] = (u32)(u16)(o2->f4 + 0xfa5) >> 13;
-                data_ov006_02164264->t[data_ov006_02164264->count] = data_ov006_02163d5c[sel][data_ov006_02164264->s[data_ov006_02164264->count]];
-                added = 1;
+                data_ov006_02164264->s[data_ov006_02164264->count] = (u32) (u16) (o2->f4 + 0xfa5) >> 13;
+                data_ov006_02164264->t[data_ov006_02164264->count] =
+                    data_ov006_02163d5c[sel][data_ov006_02164264->s[data_ov006_02164264->count]];
+                added                                              = 1;
                 data_ov006_02164264->z[data_ov006_02164264->count] = sel;
             }
             if (added) {

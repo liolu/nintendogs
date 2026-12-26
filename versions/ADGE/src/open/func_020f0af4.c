@@ -28,8 +28,7 @@ s32 func_020f0af4(Obj *arg0) {
                     arg0->unk_20 = arg0->unk_1a;
                     if (arg0->unk_04 != 0xFFFF) {
                         if (arg0->unk_08 != 0) {
-                            func_020ebb0c(arg0->unk_00, arg0->unk_04,
-                                          arg0->unk_0c);
+                            func_020ebb0c(arg0->unk_00, arg0->unk_04, arg0->unk_0c);
                         }
                         if (arg0->unk_10 != 0) {
                             func_020ebbdc(arg0->unk_00, arg0->unk_04, 0, 0);
@@ -44,7 +43,7 @@ s32 func_020f0af4(Obj *arg0) {
                 arg0->unk_20 -= 1;
                 if (arg0->unk_20 < 0) {
                     arg0->unk_1c = 3;
-                    var_r4                       = 1;
+                    var_r4       = 1;
                     if (arg0->unk_30 != 0) {
                         ((void (*)(void *)) arg0->unk_30)(arg0);
                     }

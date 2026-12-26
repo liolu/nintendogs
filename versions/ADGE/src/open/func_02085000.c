@@ -63,12 +63,9 @@ void func_02085000(Obj *arg0) {
     arg0->unk_60 = (s16) (FX_Mul(b.y, a.z) - FX_Mul(b.z, a.y));
     arg0->unk_62 = (s16) (FX_Mul(b.z, a.x) - FX_Mul(b.x, a.z));
     arg0->unk_64 = (s16) (FX_Mul(b.x, a.y) - FX_Mul(b.y, a.x));
-    arg0->unk_66 =
-        (s16) (FX_Mul(b.y, arg0->unk_64) - FX_Mul(b.z, arg0->unk_62));
-    arg0->unk_68 =
-        (s16) (FX_Mul(b.z, arg0->unk_60) - FX_Mul(b.x, arg0->unk_64));
-    arg0->unk_6a =
-        (s16) (FX_Mul(b.x, arg0->unk_62) - FX_Mul(b.y, arg0->unk_60));
+    arg0->unk_66 = (s16) (FX_Mul(b.y, arg0->unk_64) - FX_Mul(b.z, arg0->unk_62));
+    arg0->unk_68 = (s16) (FX_Mul(b.z, arg0->unk_60) - FX_Mul(b.x, arg0->unk_64));
+    arg0->unk_6a = (s16) (FX_Mul(b.x, arg0->unk_62) - FX_Mul(b.y, arg0->unk_60));
     func_02067da4((VecFx16 *) ((s32) arg0 + 0x60), (VecFx16 *) ((s32) arg0 + 0x60));
     func_02067da4((VecFx16 *) ((s32) arg0 + 0x66), (VecFx16 *) ((s32) arg0 + 0x66));
 }

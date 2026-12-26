@@ -5,7 +5,6 @@ typedef struct {
     u32 remainder;
 } UDivMod;
 
-
 void func_02119744(s16 *arg0, u32 arg1, u32 *arg2) {
     s16 k;
     s32 i;

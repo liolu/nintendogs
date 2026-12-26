@@ -14,15 +14,13 @@ typedef struct {
 extern u8 *func_ov019_0215ad78(u8 *p);
 extern void func_ov019_0215b930(u8 *p);
 
-static inline u8 SwapByte(u32 v, u8 *p)
-{
+static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;
     *(u8 *) p = (u8) v;
     return old;
 }
 
-void func_ov019_0215b8c8(u8 *param_1)
-{
+void func_ov019_0215b8c8(u8 *param_1) {
     u8 *iVar1;
 
     iVar1 = func_ov019_0215ad78(param_1);
@@ -34,7 +32,7 @@ void func_ov019_0215b8c8(u8 *param_1)
     iVar1 = func_ov019_0215ad78(param_1);
     if (iVar1 != NULL) {
         ((Obj *) iVar1)->unk_20 = ((Obj *) iVar1)->unk_20 & ~1;
-        SwapByte(iVar1[1] & ~1, (u8 *)(iVar1 + 1));
+        SwapByte(iVar1[1] & ~1, (u8 *) (iVar1 + 1));
     }
     func_ov019_0215b930(param_1);
 }

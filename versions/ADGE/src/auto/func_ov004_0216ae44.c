@@ -11,20 +11,19 @@ extern void func_ov004_0215a38c(s32 v);
 extern void func_ov004_0215a3c4(u32 v);
 extern void func_ov004_0215a354(s32 v);
 
-void func_ov004_0216ae44(Obj *param_1, u32 param_2)
-{
+void func_ov004_0216ae44(Obj *param_1, u32 param_2) {
     s8 cVar1;
     cVar1 = param_1->unk_b7;
     switch (cVar1) {
-    case 1:
-        func_ov004_0215a38c(cVar1);
-        break;
-    case 2:
-        func_ov004_0215a3c4(param_2);
-        break;
-    case 3:
-        func_ov004_0215a354(cVar1);
-        break;
+        case 1:
+            func_ov004_0215a38c(cVar1);
+            break;
+        case 2:
+            func_ov004_0215a3c4(param_2);
+            break;
+        case 3:
+            func_ov004_0215a354(cVar1);
+            break;
     }
     param_1->unk_b7 = 0;
 }

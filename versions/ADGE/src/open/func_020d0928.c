@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     s32 f00;
     s16 f04;
@@ -16,10 +18,6 @@ typedef struct {
     s32 f14;
 } SeqEntry;
 
-extern SeqHdr *data_02159e38;
-extern u16 data_02159e34;
-extern s32 data_02159e3c;
-
 SeqEntry *func_020d28d8(u32, s32);
 s32 func_020d18ac(SeqEntry *, s32, s32);
 void func_02065144(u16);
@@ -33,12 +31,12 @@ void func_020d0928(s32 arg0) {
     s32 r;
     register u32 j;
 
-    found              = 0;
-    data_02159e38->f00 = 1;
-    h                  = data_02159e38;
-    h->f04             = 0;
-    h->f06             = 0;
-    h->f08             = 0;
+    found                           = 0;
+    ((SeqHdr *) data_02159e38)->f00 = 1;
+    h                               = ((SeqHdr *) data_02159e38);
+    h->f04                          = 0;
+    h->f06                          = 0;
+    h->f08                          = 0;
     func_02065144(data_02159e34);
     r = 0;
     e = func_020d28d8(0, 0);

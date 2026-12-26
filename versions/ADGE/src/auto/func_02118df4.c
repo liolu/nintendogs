@@ -68,7 +68,7 @@ void func_02118df4(Obj *arg0) {
                 return;
             }
             arg0->unk_58 = -2;
-            temp_r0                      = arg0->unk_5a;
+            temp_r0      = arg0->unk_5a;
             if ((s32) temp_r0 < 0x3E8) {
                 arg0->unk_5a = (s16) (temp_r0 + 1);
             }

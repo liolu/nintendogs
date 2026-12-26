@@ -11,17 +11,16 @@ extern void func_02026c14(u8 *p);
 extern void func_02025538(u8 *p);
 extern void func_02023644(u8 *p, s32 a, s32 b);
 
-void func_0201fa2c(u8 *param_1)
-{
+void func_0201fa2c(u8 *param_1) {
     s16 k;
     u32 v;
     Obj *q;
     u8 *p;
-    k = 0x195;
-    q = (Obj *) (param_1 + 256);
+    k         = 0x195;
+    q         = (Obj *) (param_1 + 256);
     q->unk_52 = k;
-    p = (u8 *)(param_1 + 151);
-    v = 2;
+    p         = (u8 *) (param_1 + 151);
+    v         = 2;
     *(u8 *) p = (u8) v;
     func_02026c14(param_1);
     func_02025538(param_1);

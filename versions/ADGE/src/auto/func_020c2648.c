@@ -2,9 +2,9 @@
 #include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_0208129c(M2C_UNK, M2C_UNK, M2C_UNK);
+#include "globals.h"
 
-extern s32 *data_0215a02c;
+M2C_UNK func_0208129c(M2C_UNK, M2C_UNK, M2C_UNK);
 
 void func_020c2648(s32 arg0) {
     s32 var_r0;

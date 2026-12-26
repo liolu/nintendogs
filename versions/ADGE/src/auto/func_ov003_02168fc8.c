@@ -11,15 +11,14 @@ void func_020264e4(void *p);
 void func_02025594(void *p);
 void func_0202d804(void *p, u32 a);
 
-void func_ov003_02168fc8(Obj *param_1)
-{
+void func_ov003_02168fc8(Obj *param_1) {
     u8 *a;
     u32 v;
 
     param_1->unk_152 = 0x34;
-    a = (u8 *) param_1 + 0x97;
-    v = 4;
-    *(u8 *) a = (u8) v;
+    a                = (u8 *) param_1 + 0x97;
+    v                = 4;
+    *(u8 *) a        = (u8) v;
     func_020264e4((u8 *) param_1);
     func_02025594((u8 *) param_1);
     func_0202d804((u8 *) param_1, 3);

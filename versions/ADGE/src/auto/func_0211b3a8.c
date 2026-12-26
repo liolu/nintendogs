@@ -25,13 +25,13 @@ void *func_0211b3a8(M2C_UNK arg0, M2C_UNK arg1, s32 arg2) {
 
     temp_r4 = (Obj *) func_020038a8(arg0, 0x20);
     func_02114124();
-    temp_r4->unk_00         = 5;
+    temp_r4->unk_00 = 5;
     temp_r4->unk_10 = &func_0211b824;
     temp_r4->unk_14 = &func_0211bd48;
-    temp_r4->unk_02         = 0;
-    temp_r4->unk_08         = 0xB4;
-    temp_r4->unk_1c      = arg2;
-    temp_r0                              = temp_r4->unk_1c;
+    temp_r4->unk_02 = 0;
+    temp_r4->unk_08 = 0xB4;
+    temp_r4->unk_1c = arg2;
+    temp_r0         = temp_r4->unk_1c;
     if (temp_r0 != 0) {
         func_0211b418(temp_r0, arg1);
     }

@@ -1,5 +1,7 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct OSThread OSThread;
 typedef struct OSMutex OSMutex;
 typedef struct OSThreadQueue {
@@ -66,7 +68,6 @@ struct CARDiCommon {
     u8 pageBuffer[0x100];
     u8 stack[0x400];
 };
-extern CARDiCommon data_0214ec20;
 extern int func_02080c28(void);
 extern void func_02080c3c(int state);
 extern void func_0207f670(OSThreadQueue *queue);
@@ -76,7 +77,7 @@ void func_02065598(void) {
     int state;
     OSThread *thread;
     OSThreadQueue *noQueue;
-    common  = &data_0214ec20;
+    common  = (CARDiCommon *) data_0214ec20;
     noQueue = NULL;
     thread  = &common->thread;
 

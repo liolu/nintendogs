@@ -31,17 +31,16 @@ typedef struct {
 
 extern u8 *data_0214da84;
 
-void func_020426ec(void)
-{
+void func_020426ec(void) {
     u8 *g;
     s32 ok;
     s32 v;
     Unk1 *q;
     u32 one;
     u32 k;
-    g = data_0214da84;
+    g  = data_0214da84;
     ok = 0;
-    v = ((Obj *) g)->unk_09;
+    v  = ((Obj *) g)->unk_09;
     if (v != -1) {
         if (((Obj *) g)->unk_40 == 1) {
             ok = 1;
@@ -53,22 +52,22 @@ void func_020426ec(void)
     if (v < 0 || v >= 3) {
         q = (Unk1 *) 0;
     } else {
-        q = (Unk1 *) (*(u8 **)(g + v * 4 + 0x54));
+        q = (Unk1 *) (*(u8 **) (g + v * 4 + 0x54));
     }
     if ((u8 *) q == 0) {
         return;
     }
-    one = 1;
-    q->unk_d2 = one;
-    k = 0x1388;
-    *(u16 *)(q->unk_9e8 + 0x18) = k;
-    q->unk_d2 = one;
-    *(u16 *)(q->unk_9e8 + 0x1a) = 0;
-    q->unk_d2 = one;
-    *(u16 *)(q->unk_9e8 + 0x22) = 0;
-    q->unk_a8 = 0;
-    q->unk_112 = 0;
-    q->unk_f0 = 89;
-    q->unk_a5 = 2;
+    one                              = 1;
+    q->unk_d2                        = one;
+    k                                = 0x1388;
+    *(u16 *) (q->unk_9e8 + 0x18)     = k;
+    q->unk_d2                        = one;
+    *(u16 *) (q->unk_9e8 + 0x1a)     = 0;
+    q->unk_d2                        = one;
+    *(u16 *) (q->unk_9e8 + 0x22)     = 0;
+    q->unk_a8                        = 0;
+    q->unk_112                       = 0;
+    q->unk_f0                        = 89;
+    q->unk_a5                        = 2;
     ((Unk2 *) data_0214da84)->unk_40 = 0;
 }
