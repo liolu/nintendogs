@@ -1,0 +1,11 @@
+/* compiler: 1.2/base */
+/* func_02080604 from https://github.com/chasmlol/nintendogs-decomp */
+#include "ctx.h"
+
+// clang-format off
+asm u32 func_02080724(void)
+{
+    mrc p15, 0, r0, c6, c2, 0
+    bx lr
+}
+// clang-format on

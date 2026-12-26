@@ -6,7 +6,7 @@ extern u8 data_0214ce78;
 extern u8 data_0214cd9c;
 extern void *data_0214cd98;
 extern u64 func_02080978(void);
-extern u64 func_0205dd48(u64, u64);
+extern u64 _ll_udiv(u64, u64);
 void func_02080180(void);
 void func_0207eb80(s32, s32);
 void func_02068744();
@@ -55,7 +55,7 @@ void func_02003fa4(void) {
     }
     p                         = data_0214cd98;
     now                       = func_02080978();
-    M2C_FIELD(p, u32 *, 0xD4) = func_0205dd48((now - M2C_FIELD(p, u64 *, 0xC4)) * 0xFA00, 0x82EA);
+    M2C_FIELD(p, u32 *, 0xD4) = _ll_udiv((now - M2C_FIELD(p, u64 *, 0xC4)) * 0xFA00, 0x82EA);
     for (i = 0; i < M2C_FIELD(data_0214cd98, u16 *, 0); i++) {
         func_0207eb80(1, 1);
     }
