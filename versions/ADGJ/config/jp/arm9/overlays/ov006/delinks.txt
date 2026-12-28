@@ -10,3 +10,39 @@ src/data/ov006_bss_02157140.c:
 src/data/ov006_data_02157120.c:
     complete
     .data       start:0x02157120 end:0x02157140
+
+src/auto/func_ov006_02156b10.c:
+    complete
+    .text       start:0x02156b10 end:0x02156b14
+
+src/auto/func_ov006_0215701c.c:
+    complete
+    .text       start:0x0215701c end:0x0215705c
+
+src/auto/func_ov006_02157114.c:
+    complete
+    .text       start:0x02157114 end:0x02157118
+
+src/auto/func_ov006_02156b14.c:
+    complete
+    .text       start:0x02156b14 end:0x02156b30
+
+src/auto/func_ov006_0215705c.c:
+    complete
+    .text       start:0x0215705c end:0x02157114
+
+src/auto/func_ov006_02156a60.c:
+    complete
+    .text       start:0x02156a60 end:0x02156b10
+
+src/auto/func_ov006_02156b30.c:
+    complete
+    .text       start:0x02156b30 end:0x02156c7c
+
+src/auto/func_ov006_02156e04.c:
+    complete
+    .text       start:0x02156e04 end:0x0215701c
+
+src/prev/func_ov006_02156c7c.c:
+    complete
+    .text       start:0x02156c7c end:0x02156e04

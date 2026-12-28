@@ -10,7 +10,5 @@ extern u8 func_020f9cb4[];
 extern u8 func_020f9cc0[];
 extern u8 func_020f9cc4[];
 
-u32 data_02143208[8] = {
-    (u32)&func_020f9cc4, (u32)&func_020f9cc0, (u32)&func_020f9cb4, (u32)&func_020f9ab4,
-    (u32)&func_020f9ab0, (u32)&func_020f9a98, (u32)&func_020f9a44, (u32)&func_020f9a2c
-};
+u32 data_02143208[8] = {(u32) &func_020f9cc4, (u32) &func_020f9cc0, (u32) &func_020f9cb4, (u32) &func_020f9ab4,
+                        (u32) &func_020f9ab0, (u32) &func_020f9a98, (u32) &func_020f9a44, (u32) &func_020f9a2c};

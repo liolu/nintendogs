@@ -181,7 +181,6 @@ from:0x0215888c kind:load to:0x02158ba0 module:overlay(1)
 from:0x02158890 kind:load to:0x02156a10 module:main
 from:0x02158898 kind:load to:0x021569e4 module:main
 from:0x021588a0 kind:load to:0x021588a4 module:overlay(1)
-from:0x021589c8 kind:load to:0x02158990 module:overlay(1)
 from:0x021589cc kind:load to:0x021589a0 module:overlay(1)
 from:0x021589d0 kind:load to:0x021589ac module:overlay(1)
 from:0x021589d4 kind:load to:0x02158998 module:overlay(1)

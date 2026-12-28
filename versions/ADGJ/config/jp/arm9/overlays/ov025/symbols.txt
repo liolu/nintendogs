@@ -9,6 +9,5 @@ data_ov025_02156fc4 kind:data(any) addr:0x02156fc4
 data_ov025_02156fe0 kind:data(any) addr:0x02156fe0
 data_ov025_02156fe4 kind:data(any) addr:0x02156fe4
 data_ov025_02156fe8 kind:data(any) addr:0x02156fe8
-data_ov025_02156fec kind:data(any) addr:0x02156fec ambiguous
-data_ov025_02156ff8 kind:data(any) addr:0x02156ff8 ambiguous
+data_ov025_02156ff0 kind:data(any) addr:0x02156ff0 ambiguous
 data_ov025_02157020 kind:bss addr:0x02157020

@@ -1,0 +1,27 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x30];
+    s16 unk_30;
+    u8 unk_32[0xa];
+    s16 unk_3c;
+} Obj;
+
+s32 func_ov004_0215f5e0(void) {
+    u8 *p = data_ov004_02162aa4;
+    s32 i = 0;
+
+    do {
+        Obj *e = (Obj *) (p + i * 2);
+        s16 a  = e->unk_30;
+        s16 b  = e->unk_3c;
+
+        if (a < b) {
+            return 0;
+        }
+        i = (s16) (i + 1);
+    } while (i < 6);
+    return 1;
+}

@@ -1,0 +1,46 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x30];
+    s32 unk_30;
+    s32 unk_34;
+    s32 unk_38;
+    s32 unk_3c;
+    s32 unk_40;
+    s32 unk_44;
+    u8 unk_48[0x34];
+    s32 unk_7c;
+    u16 unk_80;
+    u16 unk_82;
+} Obj;
+
+void func_0209924c(void *, void *, void *);
+void func_020069bc(void *, void *);
+void func_0209911c(void *, void *, void *);
+void func_020fe7a4(s32);
+
+void func_020fe62c(Obj *arg0) {
+    s32 i2;
+    s32 i3;
+    s32 j2;
+    s32 j3;
+    s32 y;
+    s32 v;
+
+    i2           = (arg0->unk_80 >> 4) * 2;
+    i3           = i2 + 1;
+    j2           = (arg0->unk_82 >> 4) * 2;
+    j3           = j2 + 1;
+    v            = arg0->unk_7c;
+    y            = (s32) (((s64) v * data_02126ac8[i3] + 0x800) >> 12);
+    arg0->unk_30 = arg0->unk_3c + (s32) (((s64) y * data_02126ac8[j2] + 0x800) >> 12);
+    arg0->unk_34 = arg0->unk_40 + (s32) (((s64) v * data_02126ac8[i2] + 0x800) >> 12);
+    arg0->unk_38 = arg0->unk_44 + (s32) (((s64) y * data_02126ac8[j3] + 0x800) >> 12);
+    func_0209924c((u8 *) arg0 + 0x3C, (u8 *) arg0 + 0x30, (u8 *) arg0 + 0x48);
+    func_020069bc((u8 *) arg0 + 0x48, (u8 *) arg0 + 0x48);
+    func_0209911c((u8 *) arg0 + 0x54, (u8 *) arg0 + 0x48, (u8 *) arg0 + 0x60);
+    func_020069bc((u8 *) arg0 + 0x60, (u8 *) arg0 + 0x60);
+    func_020fe7a4((s32) (u8 *) arg0);
+}

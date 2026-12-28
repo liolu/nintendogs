@@ -1,0 +1,15 @@
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xfa];
+    s16 unk_fa;
+} Obj;
+
+void func_02059534(M2C_UNK);
+
+void func_020355c8(Obj *arg0) {
+    func_02059534((s32) arg0);
+    arg0->unk_fa = 0;
+}

@@ -1,0 +1,114 @@
+#include "m2c.h"
+/* Uses instructions the compiler never generates: written in assembly. */
+extern void func_020159b4();
+extern void func_0202c748();
+extern void func_02032b7c();
+extern void func_020362b0();
+extern void func_0204de60();
+extern char data_0214a674[];
+// clang-format off
+asm void func_ov002_0216f834(void) {
+    stmfd sp!, {r4, lr}
+    mov r4, r0
+    ldr r0, [r4, #0x488]
+    add r0, r0, #0x1
+    str r0, [r4, #0x488]
+    ldr r0, [r4, #0x488]
+    cmp r0, #0x12c
+    ble L_02170b34_jp
+    ldrsb r0, [r4, #0xac]
+    cmp r0, #0x0
+    beq L_02170a34_jp
+    cmp r0, #0x3
+    beq L_02170a94_jp
+    cmp r0, #0x5
+    beq L_02170adc_jp
+    b L_02170b34_jp
+L_02170a34_jp:
+    ldr r1, =data_0214a674
+    ldr r0, =0x10dcd
+    ldr r3, [r1, #0x0]
+    mov r1, #0x3c
+    ldr r2, [r3, #0x0]
+    mul r0, r2, r0
+    add r2, r0, #0x1
+    mov r0, r2, lsl #0x10
+    mov r0, r0, lsr #0x10
+    mul r1, r0, r1
+    mov r0, r1, lsr #0x10
+    mov r0, r0, lsl #0x10
+    str r2, [r3, #0x0]
+    movs r0, r0, lsr #0x10
+    beq L_02170a84_jp
+    cmp r0, #0x1
+    addeq r1, r4, #0xac
+    moveq r0, #0x5
+    swpeqb r0, r0, [r1]
+    b L_02170b34_jp
+L_02170a84_jp:
+    add r1, r4, #0xac
+    mov r0, #0x3
+    swpb r0, r0, [r1]
+    b L_02170b34_jp
+L_02170a94_jp:
+    ldr r1, =data_0214a674
+    ldr r0, =0x10dcd
+    ldr r3, [r1, #0x0]
+    mov r1, #0x64
+    ldr r2, [r3, #0x0]
+    mul r0, r2, r0
+    add r2, r0, #0x1
+    mov r0, r2, lsl #0x10
+    mov r0, r0, lsr #0x10
+    mul r1, r0, r1
+    mov r0, r1, lsr #0x10
+    mov r0, r0, lsl #0x10
+    movs r0, r0, lsr #0x10
+    str r2, [r3, #0x0]
+    addeq r1, r4, #0xac
+    moveq r0, #0x0
+    swpeqb r0, r0, [r1]
+    b L_02170b34_jp
+L_02170adc_jp:
+    bl func_0204de60
+    cmp r0, #0x0
+    beq L_02170af0_jp
+    add r1, r4, #0x3d8
+    bl func_020159b4
+L_02170af0_jp:
+    ldr r1, =data_0214a674
+    ldr r0, =0x10dcd
+    ldr r3, [r1, #0x0]
+    mov r1, #0x64
+    ldr r2, [r3, #0x0]
+    mul r0, r2, r0
+    add r2, r0, #0x1
+    mov r0, r2, lsl #0x10
+    mov r0, r0, lsr #0x10
+    mul r1, r0, r1
+    mov r0, r1, lsr #0x10
+    mov r0, r0, lsl #0x10
+    movs r0, r0, lsr #0x10
+    str r2, [r3, #0x0]
+    addeq r1, r4, #0xac
+    moveq r0, #0x0
+    swpeqb r0, r0, [r1]
+L_02170b34_jp:
+    mov r0, r4
+    mov r1, #0x4b
+    bl func_0202c748
+    cmp r0, #0x0
+    ldmnefd sp!, {r4, lr}
+    bxne lr
+    mov r0, r4
+    mov r1, #0x0
+    bl func_020362b0
+    cmp r0, #0x0
+    ldmeqfd sp!, {r4, lr}
+    bxeq lr
+    mov r0, r4
+    bl func_02032b7c
+    ldmfd sp!, {r4, lr}
+    bx lr
+}
+// clang-format on

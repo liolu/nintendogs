@@ -1,6 +1,8 @@
-/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-
-u32 data_0213a86c[1] = {
-    0x00002000
-};
+extern u8 data_02109acc[];
+extern u8 func_02035af4_usa[];
+extern u8 func_02035af8_usa[];
+extern u8 func_02035b64_usa[];
+extern u8 func_02037b48[];
+extern u8 func_02037b5c[];
+u32 data_0213a86c[1] = {0x00002000};

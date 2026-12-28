@@ -1,0 +1,14 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+M2C_UNK func_0202c4b0(M2C_UNK);                     /* extern */
+s32 func_0203eb18();                                /* extern */
+M2C_UNK func_ov002_021840fc(M2C_UNK, M2C_UNK, s32, s32); /* extern */
+
+void func_ov002_02182a8c(M2C_UNK arg0) {
+    s32 temp_r4;
+
+    temp_r4 = func_0203eb18();
+    func_0202c4b0(arg0);
+    func_ov002_021840fc(arg0, 0, 0x1FF, temp_r4);
+}

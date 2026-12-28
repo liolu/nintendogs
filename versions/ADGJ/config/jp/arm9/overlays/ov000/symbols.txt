@@ -6,5 +6,4 @@ func_ov000_02156ef4 kind:function(arm,size=0xd0) addr:0x02156ef4
 func_ov000_02156fc4 kind:function(arm,size=0x4) addr:0x02156fc4
 data_ov000_02156fe0 kind:bss addr:0x02156fe0
 data_ov000_02156fe4 kind:bss addr:0x02156fe4
-data_ov000_02156fec kind:bss addr:0x02156fec ambiguous
-data_ov000_02156ff8 kind:bss addr:0x02156ff8 ambiguous
+data_ov000_02156ff0 kind:bss addr:0x02156ff0 ambiguous

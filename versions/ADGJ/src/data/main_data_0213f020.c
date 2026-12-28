@@ -1,19 +1,64 @@
-/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-
-extern u8 data_0213eff8[];
-extern u8 data_0213effc[];
-extern u8 data_0213f000[];
-extern u8 data_0213f004[];
-extern u8 data_0213f008[];
-extern u8 data_0213f00c[];
-extern u8 data_0213f010[];
-extern u8 data_0213f014[];
+extern u8 data_ov002_020ada54_jp_usa[];
 extern u8 data_0213f018[];
 extern u8 data_0213f01c[];
-
-u32 data_0213f020[10] = {
-    (u32)&data_0213f01c, (u32)&data_0213f018, (u32)&data_0213f014, (u32)&data_0213f010,
-    (u32)&data_0213f00c, (u32)&data_0213f008, (u32)&data_0213f004, (u32)&data_0213f000,
-    (u32)&data_0213effc, (u32)&data_0213eff8
-};
+extern u8 data_0213f010[];
+extern u8 data_ov002_020ada94_jp_usa[];
+extern u8 data_0213eff8[];
+extern u8 data_ov002_020adabc_jp_usa[];
+extern u8 data_ov002_020adad0_jp_usa[];
+extern u8 data_ov002_020adae4_jp_usa[];
+extern u8 data_ov002_020adaf8_jp_usa[];
+extern u8 data_ov002_020adb0c_jp_usa[];
+extern u8 data_ov002_020adb20_jp_usa[];
+extern u8 data_ov002_020adb34_jp_usa[];
+extern u8 data_ov002_020adb48_jp_usa[];
+extern u8 data_ov002_020adb5c_jp_usa[];
+extern u8 data_ov002_020adb74_jp_usa[];
+extern u8 data_ov002_020adb8c_jp_usa[];
+extern u8 data_0213f014[];
+extern u8 data_ov002_020adbbc_jp_usa[];
+extern u8 data_ov002_020adbd4_jp_usa[];
+extern u8 data_ov002_020adbec_jp_usa[];
+extern u8 data_ov002_020adc04_jp_usa[];
+extern u8 data_0213f00c[];
+extern u8 data_0213f004[];
+extern u8 data_ov002_020adc4c_jp_usa[];
+extern u8 data_ov002_020adc64_jp_usa[];
+extern u8 data_ov002_020adc7c_jp_usa[];
+extern u8 data_ov002_020adc94_jp_usa[];
+extern u8 data_ov002_020adcac_jp_usa[];
+extern u8 data_ov002_020adcc4_jp_usa[];
+extern u8 data_ov002_020adcdc_jp_usa[];
+extern u8 data_ov002_020adcf4_jp_usa[];
+extern u8 data_ov002_020add0c_jp_usa[];
+extern u8 data_ov002_020add24_jp_usa[];
+extern u8 data_ov002_020add3c_jp_usa[];
+extern u8 data_ov002_020add54_jp_usa[];
+extern u8 data_0213f008[];
+extern u8 data_ov002_020add84_jp_usa[];
+extern u8 data_0213effc[];
+extern u8 data_ov002_020addbc_jp_usa[];
+extern u8 data_ov002_020addd8_jp_usa[];
+extern u8 data_ov002_020addf4_jp_usa[];
+extern u8 data_ov002_020ade10_jp_usa[];
+extern u8 data_ov002_020ade2c_jp_usa[];
+extern u8 data_ov002_020ade48_jp_usa[];
+extern u8 data_ov002_020ade64_jp_usa[];
+extern u8 data_ov002_020ade80_jp_usa[];
+extern u8 data_ov002_020ade9c_jp_usa[];
+extern u8 data_ov002_020adeb8_jp_usa[];
+extern u8 data_ov002_020aded4_jp_usa[];
+extern u8 data_ov002_020adef0_jp_usa[];
+extern u8 data_ov002_020adf0c_jp_usa[];
+extern u8 data_0213f000[];
+extern u8 data_ov002_020adf44_jp_usa[];
+extern u8 data_ov002_020adf60_jp_usa[];
+extern u8 data_ov002_020adf7c_jp_usa[];
+extern u8 data_ov002_020adf98_jp_usa[];
+extern u8 data_ov002_020adfb4_jp_usa[];
+extern u8 data_ov002_020adfd4_jp_usa[];
+extern u8 data_ov002_020adff4_jp_usa[];
+u32 data_0213f020[10] = {(u32) &data_0213f01c, (u32) &data_0213f018, (u32) &data_0213f014, (u32) &data_0213f010,
+                         (u32) &data_0213f00c, (u32) &data_0213f008, (u32) &data_0213f004, (u32) &data_0213f000,
+                         (u32) &data_0213effc, (u32) &data_0213eff8};

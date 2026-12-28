@@ -1,0 +1,76 @@
+#include "m2c.h"
+/* Uses instructions the compiler never generates: written in assembly. */
+extern void func_0202cec4();
+extern void func_0202eec4();
+extern void func_0202fe14();
+extern void func_02036f68();
+extern void func_020bf9a4();
+extern void func_0200ecb4();
+extern char data_02136034[];
+extern char data_0214a674[];
+extern char data_02156a44[];
+// clang-format off
+asm void func_ov002_02156b68(void) {
+    stmfd sp!, {r4, lr}
+    ldr r1, =data_0214a674
+    ldr r2, =0x1f5
+    ldr ip, [r1, #0x0]
+    ldr r1, =0x10dcd
+    ldr r3, [ip, #0x0]
+    mov r4, r0
+    mul r1, r3, r1
+    add r3, r1, #0x1
+    mov r1, r3, lsl #0x10
+    mov r1, r1, lsr #0x1f
+    mov r1, r1, lsl #0x10
+    add r2, r2, r1, lsr #0x10
+    str r3, [ip, #0x0]
+    add r1, r4, #0x100
+    strh r2, [r1, #0x50]
+    add r2, r4, #0xb0
+    mov r1, #0x2
+    swpb r1, r1, [r2]
+    bl func_0202fe14
+    mov r0, r4
+    bl func_0202eec4
+    mov r0, r4
+    mov r1, #0x7
+    bl func_02036f68
+    ldr r0, =data_02156a44
+    ldrsb r3, [r4, #0x88]
+    ldr r0, [r0, #0x0]
+    ldr r2, =data_02136034
+    cmp r0, #0x0
+    ldrne r0, [r0, #0x0]
+    ldr r2, [r2, r3, lsl #0x2]
+    moveq r0, #0x0
+    mov r1, #0x73
+    bl func_020bf9a4
+    ldr r0, =data_02156a44
+    ldrsb r3, [r4, #0x88]
+    ldr r0, [r0, #0x0]
+    ldr r2, =data_02136034
+    cmp r0, #0x0
+    ldrne r0, [r0, #0x0]
+    ldr r2, [r2, r3, lsl #0x2]
+    moveq r0, #0x0
+    mov r1, #0x72
+    bl func_020bf9a4
+    ldr r0, =data_02156a44
+    ldrsb r3, [r4, #0x88]
+    ldr r0, [r0, #0x0]
+    ldr r2, =data_02136034
+    cmp r0, #0x0
+    ldrne r0, [r0, #0x0]
+    ldr r2, [r2, r3, lsl #0x2]
+    moveq r0, #0x0
+    mov r1, #0x74
+    bl func_020bf9a4
+    mov r0, r4
+    bl func_0202cec4
+    mov r0, #0x51
+    bl func_0200ecb4
+    ldmfd sp!, {r4, lr}
+    bx lr
+}
+// clang-format on

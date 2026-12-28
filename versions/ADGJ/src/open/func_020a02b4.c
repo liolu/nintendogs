@@ -1,0 +1,25 @@
+#include "m2c.h"
+void func_0209ddd0(const void *src, void *dst, unsigned int size);
+void func_0209dd3c(void *dst, u8 value, u32 size);
+int func_020a02b4(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3, unsigned int a4, const void *a5,
+                  unsigned int a6) {
+    unsigned char hdr = 5;
+    unsigned short s  = a1;
+    unsigned char *p1, *p2, *p3, *p4, *p5;
+    func_0209ddd0(&hdr, dst, 1);
+    p1 = dst + 1;
+    func_0209ddd0(&s, p1, 2);
+    p2 = p1 + 2;
+    func_0209ddd0(&a2, p2, 1);
+    p3 = p2 + 1;
+    func_0209ddd0(&a3, p3, 4);
+    p4 = p3 + 4;
+    func_0209ddd0(&a4, p4, 4);
+    p5 = p4 + 4;
+    if (a5 == 0) {
+        func_0209dd3c(p5, 0, a6);
+    } else {
+        func_0209ddd0(a5, p5, a6);
+    }
+    return (p5 + a6) - dst;
+}

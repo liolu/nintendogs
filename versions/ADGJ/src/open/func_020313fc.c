@@ -1,0 +1,25 @@
+/* compiler: 1.2/base */
+/* func_02027abc from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+void func_020313fc(u8 *p, s32 i, s32 v) {
+    u16 uu;
+    s32 hi;
+    s32 lo;
+    uu = *(u16 *) ((u32) (p + 256) + (i << 1) + 62);
+    hi = (s16) (uu + 5000);
+    lo = (s16) (uu - 5000);
+    if (v > hi) {
+        v = hi;
+    }
+    if (v < lo) {
+        v = lo;
+    }
+    if (v > 10000) {
+        v = 10000;
+    }
+    if (v < 0) {
+        v = 0;
+    }
+    ((s16 *) (p + 256 + 56))[i] = (s16) v;
+}
