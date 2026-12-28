@@ -76,7 +76,7 @@ void func_020edd14(Edd14Obj *arg0) {
         v  = (f32) tv;
         x  = v / 4096.0f;
         y  = (4096.0f + x) / 2.0f;
-        if (y) {
+        if (y > 0.0f) {
             z = 4096.0f * y + 0.5f;
         } else {
             z = 4096.0f * y - 0.5f;

@@ -9,14 +9,14 @@ typedef struct {
 void func_020a7470(u8 *arg0);
 void func_0208bad4(u8 *arg0, s16 arg1);
 void func_020c4038(Obj *arg0) {
-    extern s64 func_02080978();
+    extern u64 func_02080978();
     s32 *p;
     s16 v;
     s16 level;
 
     p = arg0->unk_214;
     func_020a7470((u8 *) arg0);
-    v     = (s16) (s32) (func_02080978() / 100);
+    v     = (s16) (s32) (func_02080978() % 100);
     level = arg0->unk_94;
     if (level == 0x20) {
         p[1] = v * 1900 / 99 + 100;

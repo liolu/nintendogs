@@ -944,5 +944,4 @@ asm void DCmp_CallTrap(void) {
     bx lr
     dcd 0x04000049
     dcd 0x040000c9
-}
-// clang-format on
+}// clang-format on
