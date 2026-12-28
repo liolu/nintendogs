@@ -1,8 +1,13 @@
-/* func_020c90a8 from projets/nintendogs-dachshund/src/auto/func_020c90a8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-extern void *data_02154930;
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2c];
+    s32 unk_2c;
+} Obj;
+
 void func_020c90a8(s32 arg0) {
-    (*(s32 *) ((s8 *) (data_02154930) + (0x2C))) = arg0;
+    ((Obj *) data_02154930)->unk_2c = arg0;
 }

@@ -1,27 +1,32 @@
-/* func_0208b97c from projets/nintendogs-dachshund/src/auto/func_0208b97c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern void func_0205de3c();
-extern char data_021534bc[];
-// clang-format off
-asm void func_0208b97c(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0x4
-    ldr r1, =data_021534bc
-    ldr r1, [r1, #0x0]
-    ldr r1, [r1, #0x8]
-    add r4, r1, r0, lsl #0x2
-    ldrb r3, [r4, #0x1]
-    ldrb r2, [r1, r0, lsl #0x2]
-    ldrb r1, [r4, #0x2]
-    add r0, r3, #0x1
-    add r2, r2, r3
-    and r5, r2, #0xff
-    bl func_0205de3c
-    add r2, r4, #0x1
-    swpb r0, r1, [r2]
-    mov r0, r5
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0208e264 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    u8 *unk_08;
+} Obj;
+
+extern u64 _s32_div_f(u32 a, u32 b);
+
+u8 func_0208b97c(u32 p) {
+    u8 sum;
+    u8 *w;
+    u8 *e;
+    u8 b0;
+    u8 b1;
+    u8 b2;
+    u64 r;
+
+    w    = ((Obj *) data_021534bc)->unk_08;
+    e    = w + (p << 2);
+    b1   = e[1];
+    b0   = w[p << 2];
+    b2   = e[2];
+    sum  = (b0 + b1) & 0xff;
+    r    = _s32_div_f(b1 + 1, b2);
+    e[1] = (u8) (r >> 32);
+    return sum;
 }
-// clang-format on

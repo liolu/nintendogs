@@ -1,5 +1,6 @@
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_0207cb5c(void *arg0) {
+s32 func_0207cb5c(s32 arg0) {
     return M2C_FIELD(arg0, s32 *, -0xC);
 }

@@ -1,10 +1,12 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02054364 from projets/children-of-mana/src/auto/func_02054364.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef int s32;
 extern u32 func_02087670(const char *name, s32 nameLen);
+
+/* func_02060548 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fs/fs_archive.c (license: none), reused by
+ * tools/donor_match.py */
 u32 func_02087670(const char *name, s32 nameLen) {
     u32 ret = 0;
     if (nameLen <= 3) {

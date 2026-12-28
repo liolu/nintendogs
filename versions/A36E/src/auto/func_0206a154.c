@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02006dc4 from projets/code-lyoko/src/auto/func_02006dc4.c (same code in another game of this workspace), reused by
- * tools/donor_match.py */
+
 typedef unsigned int u32;
 typedef int s32;
 typedef volatile u32 vu32;
@@ -17,6 +16,9 @@ typedef struct {
 extern s32 func_0206784c(const UnkVec32 *a, const UnkVec32 *b);
 extern void func_02067760(const UnkVec32 *a, const UnkVec32 *b, UnkVec32 *dest);
 extern void func_0206754c(const UnkVec32 *src, UnkVec32 *dest);
+
+/* func_02065a98 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/gx/g3_util.c (license: none), reused by
+ * tools/donor_match.py */
 void func_0206a154(const UnkVec32 *camPos, const UnkVec32 *camUp, const UnkVec32 *target, BOOL draw, UnkMtx43 *mtx) {
     UnkVec32 vLook, vRight, vUp;
     s32 tx, ty, tz;

@@ -1,8 +1,10 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_020804c4();                            /* extern */
-extern s16 data_0214aa40;
+#include "globals.h"
+
+void func_020804c4(void);
 
 void func_02000eac(s32 arg0, s32 arg1) {
     if ((arg1 & 0x3F) == 1) {

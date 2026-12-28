@@ -1,127 +1,120 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0211e090 from projets/nintendogs-shiba-friends/src/donor/func_0211e090.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-extern u8 data_ov007_0215bf20[];
-extern s32 func_0211ce74(u8 *p);
-extern void func_0211d4a4(u8 *a, u8 *b);
-extern u16 func_0211cc08(u32 a);
-extern void func_0211ca0c(u32 a);
-extern s32 func_0211d884(void);
-extern u32 func_0211cb98(void);
-extern s32 func_0211d0e4(u8 *a, u16 *b);
-extern u16 func_0211cac8(void);
-extern s32 func_0211cad8(u8 *a, u32 b, u16 *c);
-extern void func_ov007_021592b8(void);
-extern void func_ov007_02158eb0(void);
-extern void func_ov007_0215873c(void);
-void func_ov007_0215905c(u8 *param_1) {
-    s32 iVar5;
-    u8 *obj;
-    u32 uVar7;
-    u16 uVar3;
-    u8 auStack_10[2];
-    u16 sStack_e;
-    u16 sv;
-    u16 asStack_c[2];
-    s32 bVar2;
-    u32 uVar6;
-    u16 code;
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
 
-    iVar5 = func_0211ce74(param_1);
-    if (iVar5 == 0) {
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x6];
+    s16 unk_06;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2c];
+    s32 unk_2c;
+    u16 unk_30;
+    s16 unk_32;
+    s32 unk_34;
+    u8 unk_38[0xc];
+    u16 unk_44;
+    s16 unk_46;
+    s32 unk_48;
+} Obj;
+
+M2C_UNK func_0211ca0c(u16);
+s32 func_0211cac8();
+M2C_UNK func_0211cad8(M2C_UNK *, u16, u16 *);
+s16 func_0211cb98();
+u16 func_0211cc08(u16);
+s32 func_0211ce74();
+s32 func_0211d0e4(M2C_UNK *, u16 *);
+M2C_UNK func_0211d4a4(M2C_UNK *, M2C_UNK *);
+u8 *func_0211d884();
+extern M2C_UNK func_ov007_0215873c;
+extern M2C_UNK func_ov007_02158eb0;
+extern M2C_UNK func_ov007_021592b8;
+
+void func_ov007_0215905c(void *arg0) {
+    u16 sp0;
+    u16 sp2;
+    u16 sp4;
+    void (*cb)(void *);
+    s32 t;
+    u16 v3;
+    u16 v4;
+    Unk1 *r4;
+
+    if (func_0211ce74() == 0) {
         return;
     }
-    {
-        u32 fp = *(u32 *) (*(u8 **) data_ov007_0215bf20 + 0x18);
-        if (fp != 0) {
-            ((void (*)(u8 *)) fp)(param_1);
-        }
+    cb = *(void (**)(void *))(data_ov007_0215bf20 + 0x18);
+    if (cb != NULL) {
+        cb(arg0);
     }
-    obj   = *(u8 **) data_ov007_0215bf20;
-    iVar5 = *(s32 *) (obj + 0x2c);
-    if (iVar5 == 1) {
-        goto c1;
-    }
-    if (iVar5 == 2) {
-        goto c2;
-    }
-    if (iVar5 == 3) {
-        goto c3;
-    }
-    return;
-c1:
-    func_0211d4a4((u8 *) func_ov007_021592b8, auStack_10);
-    return;
-c2:
-    *(u16 *) (obj + 0x44)                          = 0;
-    *(u16 *) (*(u8 **) data_ov007_0215bf20 + 0x46) = 0x65;
-    uVar7                                          = 1;
-    uVar3                                          = func_0211cac8();
-    uVar6                                          = uVar3;
-    if (uVar6 == 0x8000) {
-        code = 3;
-    } else if (uVar6 == 0) {
-        code = 0x15;
-    } else {
-        if ((uVar3 & 1) == 0) {
-            u32 base = 1;
-            u32 sh;
-            do {
-                uVar7 = (u16) (uVar7 + 1);
-                if (uVar7 > 0x10) {
-                    code = 0x16;
-                    goto after;
-                }
-                sh = base << (uVar7 - 1);
-            } while ((sh & uVar6) == 0);
-        }
-        bVar2 = func_0211cad8((u8 *) func_ov007_02158eb0, uVar7, asStack_c);
-        uVar6 = (u32) bVar2;
-        code  = asStack_c[0];
-    }
-after:
-    if (code == 0x16) {
-        if (*(s32 *) (*(u8 **) data_ov007_0215bf20 + 0x34) == 1) {
+    switch (((Obj *) data_ov007_0215bf20)->unk_2c) {
+        case 1:
+            func_0211d4a4(&func_ov007_021592b8, (M2C_UNK *) &sp0);
             return;
-        }
-        *(s32 *) (*(u8 **) data_ov007_0215bf20 + 0x34) = 1;
-        *(u16 *) (*(u8 **) data_ov007_0215bf20 + 0x30) = code;
-        *(u16 *) (*(u8 **) data_ov007_0215bf20 + 0x32) = 0x1e;
-        return;
+        case 2:
+            ((Obj *) data_ov007_0215bf20)->unk_44 = 0;
+            ((Obj *) data_ov007_0215bf20)->unk_46 = 0x65;
+            v4                                    = 1;
+            t                                     = func_0211cac8();
+            if (t == 0x8000) {
+                v3 = 3;
+            } else if (t == 0) {
+                v3 = 0x15;
+            } else if (!(t & 1)) {
+            loop:
+                v4 += 1;
+                if (v4 > 0x10) {
+                    v3 = 0x16;
+                } else {
+                    if ((1 << (v4 - 1)) & t) {
+                        goto blk;
+                    }
+                    goto loop;
+                }
+            } else {
+            blk:
+                func_0211cad8(&func_ov007_02158eb0, v4, &sp4);
+                v3 = sp4;
+            }
+            if (v3 == 0x16) {
+                if (((Obj *) data_ov007_0215bf20)->unk_34 == 1) {
+                    return;
+                }
+                ((Obj *) data_ov007_0215bf20)->unk_34 = 1;
+                ((Obj *) data_ov007_0215bf20)->unk_30 = v3;
+                ((Obj *) data_ov007_0215bf20)->unk_32 = 0x1E;
+                return;
+            }
+            if (v3 == 2) {
+                return;
+            }
+            if (((Obj *) data_ov007_0215bf20)->unk_34 == 1) {
+                return;
+            }
+            ((Obj *) data_ov007_0215bf20)->unk_34 = 1;
+            ((Obj *) data_ov007_0215bf20)->unk_30 = v3;
+            ((Obj *) data_ov007_0215bf20)->unk_32 = 0x1E;
+            return;
+        case 3:
+            ((Obj *) data_ov007_0215bf20)->unk_44 = func_0211cc08(((Obj *) data_ov007_0215bf20)->unk_44);
+            func_0211ca0c(((Obj *) data_ov007_0215bf20)->unk_44);
+            if (((Obj *) data_ov007_0215bf20)->unk_48 == 1) {
+                r4         = (Unk1 *) func_0211d884();
+                r4->unk_06 = func_0211cb98();
+            }
+            if (func_0211d0e4(&func_ov007_0215873c, &sp2) != 0) {
+                return;
+            }
+            v3 = sp2;
+            if (((Obj *) data_ov007_0215bf20)->unk_34 == 1) {
+                return;
+            }
+            ((Obj *) data_ov007_0215bf20)->unk_34 = 1;
+            ((Obj *) data_ov007_0215bf20)->unk_30 = v3;
+            ((Obj *) data_ov007_0215bf20)->unk_32 = 0xA;
+            return;
     }
-    if (code == 2) {
-        return;
-    }
-    if (*(s32 *) (*(u8 **) data_ov007_0215bf20 + 0x34) == 1) {
-        return;
-    }
-    *(s32 *) (*(u8 **) data_ov007_0215bf20 + 0x34) = 1;
-    *(u16 *) (*(u8 **) data_ov007_0215bf20 + 0x30) = code;
-    *(u16 *) (*(u8 **) data_ov007_0215bf20 + 0x32) = 30;
-    return;
-c3:
-    uVar3                                          = func_0211cc08(*(u16 *) (obj + 0x44));
-    *(u16 *) (*(u8 **) data_ov007_0215bf20 + 0x44) = uVar3;
-    func_0211ca0c(*(u16 *) (*(u8 **) data_ov007_0215bf20 + 0x44));
-    if (*(s32 *) (*(u8 **) data_ov007_0215bf20 + 0x48) == 1) {
-        iVar5                = func_0211d884();
-        uVar7                = func_0211cb98();
-        *(s16 *) (iVar5 + 6) = (s16) uVar7;
-    }
-    iVar5 = func_0211d0e4((u8 *) func_ov007_0215873c, &sStack_e);
-    if (iVar5 != 0) {
-        return;
-    }
-    sv = sStack_e;
-    if (*(s32 *) (*(u8 **) data_ov007_0215bf20 + 0x34) == 1) {
-        return;
-    }
-    *(s32 *) (*(u8 **) data_ov007_0215bf20 + 0x34) = 1;
-    *(u16 *) (*(u8 **) data_ov007_0215bf20 + 0x30) = sv;
-    *(u16 *) (*(u8 **) data_ov007_0215bf20 + 0x32) = 10;
 }

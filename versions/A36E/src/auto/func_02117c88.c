@@ -1,15 +1,20 @@
-/* func_02117c88 from projets/nintendogs-dachshund/src/auto/func_02117c88.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-s32 func_02117c88(s32 arg0) {
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    s32 *unk_00;
+    s32 unk_04;
+    s32 unk_08;
+} Obj;
+
+s32 func_02117c88(Obj *arg0) {
     s32 temp_r2;
 
-    temp_r2 = (*(s32 *) ((s8 *) (arg0) + (8)));
-    if (temp_r2 >= (s32) (*(*(s32 **) ((s8 *) (arg0) + (0))) - 1)) {
+    temp_r2 = arg0->unk_08;
+    if (temp_r2 >= (s32) (*arg0->unk_00 - 1)) {
         return 0;
     }
-    (*(s32 *) ((s8 *) (arg0) + (8))) = (s32) (temp_r2 + 1);
-    (*(s32 *) ((s8 *) (arg0) + (4))) = 0;
+    arg0->unk_08 = (s32) (temp_r2 + 1);
+    arg0->unk_04 = 0;
     return 1;
 }

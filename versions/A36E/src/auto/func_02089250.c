@@ -1,5 +1,15 @@
-/* func_02089250 from projets/nintendogs-dachshund/src/auto/func_02089250.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+#include "m2c.h"
+
+#include "globals.h"
+
+extern char data_0213b6e8[];
+extern char data_0213b6e4[];
+extern char data_0213b6ec[];
+extern char data_0213b700[];
+extern char data_0213b70c[];
+extern char data_0213b71c[];
+
+/* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02003850();
 extern void func_02006b68();
 extern void func_0205ebd4();
@@ -10,13 +20,6 @@ extern void func_02087740();
 extern void func_02087854();
 extern void func_0208789c();
 extern void func_02087bec();
-extern char data_0212b6a0[];
-extern char data_0213b6e4[];
-extern char data_0213b6e8[];
-extern char data_0213b6ec[];
-extern char data_0213b700[];
-extern char data_0213b70c[];
-extern char data_0213b71c[];
 // clang-format off
 asm void func_02089250(void) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
@@ -52,7 +55,7 @@ asm void func_02089250(void) {
     add r1, sp, #0xa
     bl func_0208789c
     cmp r0, #0x0
-    beq L_020c6b6c
+    beq L_02089340
     ldr r2, [sp, #0x70]
     ldr r1, [sp, #0x6c]
     mov r0, r7
@@ -63,24 +66,24 @@ asm void func_02089250(void) {
     mov r2, #0x10
     bl func_02003850
     movs r7, r0
-    beq L_020c6b64
+    beq L_02089338
     add r9, r7, #0x60
     add r0, sp, #0x4c
     mov r1, r9
     mov r2, r8
     bl func_02087740
     cmp r8, r0
-    bne L_020c6b64
+    bne L_02089338
     mov r0, r7
     mov r1, r5
     mov r2, r9
     bl func_0207d8f0
     cmp r0, #0x0
     movne r4, r7
-L_020c6b64:
+L_02089338:
     add r0, sp, #0x4c
     bl func_02087854
-L_020c6b6c:
+L_02089340:
     ldr r2, =data_0213b700
     add r7, sp, #0x4
     add r0, sp, #0xa

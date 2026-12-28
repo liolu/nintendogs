@@ -1,20 +1,35 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-void func_0203e4e8(void *, s32);
-extern void *data_021538d8;
+#include "globals.h"
 
-void func_ov005_0215b300(void *arg0) {
+typedef struct {
+    u8 unk_00[0x84];
+    u16 unk_84;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+    u8 unk_fe[0x1c];
+    u16 unk_11a;
+    u16 unk_11c;
+    u16 unk_11e;
+} Obj;
+
+void func_0203e4e8(void *, s32);
+
+void func_ov005_0215b300(Obj *arg0) {
     s32 flag;
 
-    flag = M2C_FIELD(arg0, u16 *, 0xFC) > 0x3C;
-    if ((M2C_FIELD(data_021538d8, u16 *, 0x84) & 1) == 0) {
-        M2C_FIELD(arg0, u16 *, 0x11A) = M2C_FIELD(arg0, u16 *, 0x11A) + 1;
+    flag = arg0->unk_fc > 0x3C;
+    if ((((Unk1 *) data_021538d8)->unk_84 & 1) == 0) {
+        arg0->unk_11a = arg0->unk_11a + 1;
     } else {
-        M2C_FIELD(arg0, u16 *, 0x11A) = 0;
+        arg0->unk_11a = 0;
     }
-    M2C_FIELD(arg0, u16 *, 0x11C) = 1;
-    M2C_FIELD(arg0, u16 *, 0x11E) = 0;
+    arg0->unk_11c = 1;
+    arg0->unk_11e = 0;
     if (flag != 0) {
         func_0203e4e8(arg0, 0x451);
     }

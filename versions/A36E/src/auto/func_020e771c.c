@@ -1,28 +1,31 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020e771c from projets/nintendogs-dachshund/src/auto/func_020e771c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_020eb1dc(M2C_UNK, M2C_UNK);
-extern void func_020eee24(M2C_UNK, M2C_UNK, M2C_UNK);
-extern void func_020ef4a4(M2C_UNK, M2C_UNK);
-extern void func_020ef4f8(M2C_UNK, M2C_UNK);
-extern void func_020ef69c(M2C_UNK, M2C_UNK);
-extern void func_020ef6c8(M2C_UNK, M2C_UNK);
-extern M2C_UNK data_021427b0;
-extern M2C_UNK data_021427c0;
-extern M2C_UNK data_021427d4;
-void func_020e771c(s32 arg0) {
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+} Obj;
+
+M2C_UNK func_020eb1dc(M2C_UNK, M2C_UNK);
+void func_020eee24(M2C_UNK, M2C_UNK, M2C_UNK);
+void func_020ef4a4(M2C_UNK, M2C_UNK);
+void func_020ef4f8(M2C_UNK, M2C_UNK);
+void func_020ef69c(M2C_UNK, M2C_UNK);
+void func_020ef6c8(M2C_UNK, M2C_UNK);
+
+void func_020e771c(Obj *arg0) {
     s32 temp_r4;
     s32 temp_r5;
     s32 temp_r6;
 
-    (*(s32 *) ((s8 *) (arg0) + (4))) = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0))) = 0;
-    temp_r6                          = func_020eb1dc(0, (s32) &data_021427b0);
-    temp_r5                          = func_020eb1dc(0, (s32) &data_021427c0);
-    temp_r4                          = func_020eb1dc(0, (s32) &data_021427d4);
+    arg0->unk_04 = 0;
+    arg0->unk_00 = 0;
+    temp_r6      = func_020eb1dc(0, (s32) &data_021427b0);
+    temp_r5      = func_020eb1dc(0, (s32) &data_021427c0);
+    temp_r4      = func_020eb1dc(0, (s32) &data_021427d4);
     func_020ef69c(0, 0);
     func_020ef6c8(0, temp_r6);
     func_020ef4f8(0, temp_r5);

@@ -1,10 +1,14 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0210916c from projets/nintendogs-shiba-friends/src/donor/func_0210916c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020bf1ec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x98];
+    s16 unk_98;
+    u8 unk_9a[0xc8];
+    u16 unk_162;
+} Obj;
+
 typedef struct {
     s32 x;
     s32 y;
@@ -16,6 +20,7 @@ typedef struct {
 typedef struct {
     s32 w[12];
 } T12;
+
 extern s32 func_01ffdb08(s32 a);
 extern void func_02027168(s32 a, VecFx32 *b, s32 c);
 extern s32 func_0206784c(VecFx32 *a, VecFx32 *b);
@@ -23,6 +28,7 @@ extern void func_02067760(VecFx32 *a, VecFx32 *b, VecFx32 *c);
 extern void func_0206754c(VecFx32 *a, VecFx32 *b);
 extern void func_01ff810c(s32 *a, s32 *b, s32 *c);
 extern void func_0209a8cc(s32 *a, s32 b);
+
 void func_0210645c(u8 *param_1) {
     VecFx32 m[4];
     VecFx32 c4, c5, c6;
@@ -36,7 +42,7 @@ void func_0210645c(u8 *param_1) {
     s32 uVar7;
 
     pp    = param_1;
-    iVar1 = func_01ffdb08(*(s16 *) (pp + 0x98));
+    iVar1 = func_01ffdb08(((Obj *) pp)->unk_98);
     func_02027168(iVar1, m, 12);
     c4.x = m[0].x;
     c4.y = m[0].y;
@@ -48,25 +54,25 @@ void func_0210645c(u8 *param_1) {
     c6.y = m[2].y;
     c6.z = m[2].z;
     {
-        s32 a2 = (*(s32 *) ((u8 *) (pp) + (0xd0)));
-        s32 a1 = (*(s32 *) ((u8 *) (pp) + (0xcc)));
-        s32 a0 = (*(s32 *) ((u8 *) (pp) + (0xc8)));
+        s32 a2 = (*(s32 *) ((u8 *) pp + (0xd0)));
+        s32 a1 = (*(s32 *) ((u8 *) pp + (0xcc)));
+        s32 a0 = (*(s32 *) ((u8 *) pp + (0xc8)));
         a7.x   = a0;
         a7.y   = a1;
         a7.z   = a2;
     }
     {
-        s32 a2 = (*(s32 *) ((u8 *) (pp) + (0xdc)));
-        s32 a1 = (*(s32 *) ((u8 *) (pp) + (0xd8)));
-        s32 a0 = (*(s32 *) ((u8 *) (pp) + (0xd4)));
+        s32 a2 = (*(s32 *) ((u8 *) pp + (0xdc)));
+        s32 a1 = (*(s32 *) ((u8 *) pp + (0xd8)));
+        s32 a0 = (*(s32 *) ((u8 *) pp + (0xd4)));
         b8.x   = a0;
         b8.y   = a1;
         b8.z   = a2;
     }
     {
-        s32 a2 = (*(s32 *) ((u8 *) (pp) + (0xe8)));
-        s32 a1 = (*(s32 *) ((u8 *) (pp) + (0xe4)));
-        s32 a0 = (*(s32 *) ((u8 *) (pp) + (0xe0)));
+        s32 a2 = (*(s32 *) ((u8 *) pp + (0xe8)));
+        s32 a1 = (*(s32 *) ((u8 *) pp + (0xe4)));
+        s32 a0 = (*(s32 *) ((u8 *) pp + (0xe0)));
         d9.x   = a0;
         d9.y   = a1;
         d9.z   = a2;
@@ -236,31 +242,31 @@ void func_0210645c(u8 *param_1) {
             func_02067760(&b8, &d9, &a7);
             break;
     }
-    (*(s32 *) ((u8 *) (pp) + (0xc8)))  = a7.x;
-    (*(s32 *) ((u8 *) (pp) + (0xcc)))  = a7.y;
-    (*(s32 *) ((u8 *) (pp) + (0xd0)))  = a7.z;
-    (*(s32 *) ((u8 *) (pp) + (0xd4)))  = b8.x;
-    (*(s32 *) ((u8 *) (pp) + (0xd8)))  = b8.y;
-    (*(s32 *) ((u8 *) (pp) + (0xdc)))  = b8.z;
-    (*(s32 *) ((u8 *) (pp) + (0xe0)))  = d9.x;
-    (*(s32 *) ((u8 *) (pp) + (0xe4)))  = d9.y;
-    (*(s32 *) ((u8 *) (pp) + (0xe8)))  = d9.z;
-    *(T12 *) (pp + 0x130)              = *(T12 *) m;
-    uVar7                              = (*(s32 *) ((u8 *) (pp) + (0x134)));
-    uVar6                              = (*(s32 *) ((u8 *) (pp) + (0x138)));
-    uVar5                              = (*(s32 *) ((u8 *) (pp) + (0x144)));
-    (*(s32 *) ((u8 *) (pp) + (0x134))) = (*(s32 *) ((u8 *) (pp) + (0x13c)));
-    (*(s32 *) ((u8 *) (pp) + (0x138))) = (*(s32 *) ((u8 *) (pp) + (0x148)));
-    (*(s32 *) ((u8 *) (pp) + (0x144))) = (*(s32 *) ((u8 *) (pp) + (0x14c)));
-    (*(s32 *) ((u8 *) (pp) + (0x13c))) = uVar7;
-    (*(s32 *) ((u8 *) (pp) + (0x148))) = uVar6;
-    (*(s32 *) ((u8 *) (pp) + (0x14c))) = uVar5;
+    (*(s32 *) ((u8 *) pp + (0xc8)))  = a7.x;
+    (*(s32 *) ((u8 *) pp + (0xcc)))  = a7.y;
+    (*(s32 *) ((u8 *) pp + (0xd0)))  = a7.z;
+    (*(s32 *) ((u8 *) pp + (0xd4)))  = b8.x;
+    (*(s32 *) ((u8 *) pp + (0xd8)))  = b8.y;
+    (*(s32 *) ((u8 *) pp + (0xdc)))  = b8.z;
+    (*(s32 *) ((u8 *) pp + (0xe0)))  = d9.x;
+    (*(s32 *) ((u8 *) pp + (0xe4)))  = d9.y;
+    (*(s32 *) ((u8 *) pp + (0xe8)))  = d9.z;
+    *(T12 *) (pp + 0x130)            = *(T12 *) m;
+    uVar7                            = (*(s32 *) ((u8 *) pp + (0x134)));
+    uVar6                            = (*(s32 *) ((u8 *) pp + (0x138)));
+    uVar5                            = (*(s32 *) ((u8 *) pp + (0x144)));
+    (*(s32 *) ((u8 *) pp + (0x134))) = (*(s32 *) ((u8 *) pp + (0x13c)));
+    (*(s32 *) ((u8 *) pp + (0x138))) = (*(s32 *) ((u8 *) pp + (0x148)));
+    (*(s32 *) ((u8 *) pp + (0x144))) = (*(s32 *) ((u8 *) pp + (0x14c)));
+    (*(s32 *) ((u8 *) pp + (0x13c))) = uVar7;
+    (*(s32 *) ((u8 *) pp + (0x148))) = uVar6;
+    (*(s32 *) ((u8 *) pp + (0x14c))) = uVar5;
     {
         s32 *puVar4b = (s32 *) (pp + 0x130);
         func_01ff810c((s32 *) (pp + 200), puVar4b, puVar4b);
     }
-    *(u16 *) (pp + 0x162)              = 6;
-    (*(s32 *) ((u8 *) (pp) + (0x164))) = 1;
-    *(T3 *) (pp + 0x17c)               = *(T3 *) (pp + 0xbc);
+    ((Obj *) pp)->unk_162            = 6;
+    (*(s32 *) ((u8 *) pp + (0x164))) = 1;
+    *(T3 *) (pp + 0x17c)             = *(T3 *) (pp + 0xbc);
     func_0209a8cc((s32 *) (pp + 400), 3);
 }

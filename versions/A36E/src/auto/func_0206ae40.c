@@ -1,16 +1,18 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_02069874();                                /* extern */
-M2C_UNK func_0206bcb4(s32, M2C_UNK, s32, u32);      /* extern */
-M2C_UNK func_0206c230(M2C_UNK, s32, u32);           /* extern */
-extern s32 data_0213b0fc;
+#include "globals.h"
 
-void func_0206ae40(M2C_UNK arg0, s32 arg1, u32 arg2) {
+M2C_UNK func_02069874(void);
+void func_0206bcb4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void func_0206c230(M2C_UNK, M2C_UNK, M2C_UNK);
+
+void func_0206ae40(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_ip;
 
     temp_ip = func_02069874();
-    if ((data_0213b0fc != -1) && (arg2 > 0x1CU)) {
+    if ((data_0213b0fc != -1) && ((u32) arg2 > 0x1CU)) {
         func_0206bcb4(data_0213b0fc, arg0, temp_ip + arg1, arg2);
         return;
     }

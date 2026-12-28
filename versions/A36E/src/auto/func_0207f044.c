@@ -1,0 +1,96 @@
+/* compiler: 1.2/base */
+/* func_0207f720 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u8 data_00001400[];
+extern u8 data_00000c00[];
+extern u32 data_02151cf0;
+
+typedef struct OSThread OSThread;
+struct OSThread {
+    u8 context[0x64];
+    u32 state;
+    OSThread *next;
+    u32 id;
+    u32 priority;
+    void *profiler;
+    void *mutex;
+    void *mutexQueue[2];
+    u32 stackTop;
+    u32 stackBottom;
+    u32 stackWarningOffset;
+    u16 joinQueue;
+};
+
+typedef struct {
+    u16 isNeedRescheduling;
+    u16 max_entry;
+    u16 irqDepth;
+    OSThread *current;
+    OSThread *list;
+    void *switchCallback;
+    OSThread *entry[16];
+} OSThreadInfo;
+
+extern OSThreadInfo data_02151cf8;
+extern OSThread **data_02151cec;
+extern OSThread data_02151de0;
+extern OSThread data_02151d4c;
+extern u32 data_02151f3c[];
+extern u8 data_027c0000[];
+extern u8 data_00001400[];   /* SDK_SYS_STACKSIZE, a linker symbol */
+extern u8 data_00000c00[];   /* SDK_IRQ_STACKSIZE */
+extern void func_0207ebb8(void *callback);
+extern void func_0207ef3c(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
+extern void func_0207eba4(void *arg);
+
+void func_0207f044(void) {
+    void *stackLo;
+    int i;
+
+    if (data_02151cf0) {
+        return;
+    }
+    data_02151cf0 = 1;
+
+    for (i = 0; i < 16; i++) {
+        data_02151cf8.entry[i] = 0;
+    }
+
+    data_02151cec = &data_02151cf8.current;
+
+    data_02151de0.priority = 16;
+    data_02151de0.id       = 0;
+    data_02151de0.state    = 1;
+    data_02151de0.next     = 0;
+    data_02151de0.profiler = 0;
+
+    data_02151cf8.entry[0] = &data_02151de0;
+    data_02151cf8.list     = &data_02151de0;
+    data_02151cf8.current  = &data_02151de0;
+
+    stackLo = (((u32) data_00001400) <= 0)
+                  ? (void *) (0x027c0be0 - ((u32) data_00001400))
+                  : (void *) ((u32) (((u32) data_027c0000 + 0x3f80) - ((u32) data_00000c00)) - ((u32) data_00001400));
+
+    data_02151de0.stackBottom        = (u32) (((u32) data_027c0000 + 0x3f80) - ((u32) data_00000c00));
+    data_02151de0.stackTop           = (u32) stackLo;
+    data_02151de0.stackWarningOffset = 0;
+
+    *(u32 *) (data_02151de0.stackBottom - sizeof(u32)) = 0xfddb597d;
+    *(u32 *) data_02151de0.stackTop                    = 0x7bf9dd5b;
+
+    data_02151de0.joinQueue = 0;
+
+    data_02151cf8.max_entry          = 16;
+    data_02151cf8.isNeedRescheduling = 0;
+    data_02151cf8.irqDepth           = 0;
+
+    *(OSThreadInfo **) 0x027fffa0 = &data_02151cf8;
+
+    func_0207ebb8(0);
+
+    func_0207ef3c(&data_02151d4c, func_0207eba4, 0, data_02151f3c, 200, 31);
+    data_02151d4c.priority = 32;
+    data_02151d4c.state    = 1;
+}

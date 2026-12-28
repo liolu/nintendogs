@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0203c7ec from projets/battle-of-giants-dinosaurs/src/auto/func_0203c7ec.c (same code in another game of this
- * workspace), reused by tools/donor_match.py */
+/* func_02062740 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fx/fx_mtx44.c (license: none), reused by
+ * tools/donor_match.py */
 typedef int s32;
 typedef struct {
     s32 _00, _01, _02, _03;

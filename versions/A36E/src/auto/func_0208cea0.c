@@ -1,16 +1,21 @@
-/* compiler: 1.2/sp2p3 */
-/* func_0208cea0 from projets/nintendogs-dachshund/src/auto/func_0208cea0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_0207c9d0(M2C_UNK, M2C_UNK);
-extern void func_0208ccdc(M2C_UNK, M2C_UNK);
-void func_0208cea0(s32 arg0) {
-    func_0208ccdc(arg0, 0);
-    (*(s32 *) ((s8 *) (arg0) + (0x1C))) = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0x20))) = 0;
-    func_0207c9d0(arg0 + 0x24, 0x1C);
-    func_0207c9d0(arg0 + 0x30, 0x1C);
-    func_0207c9d0(arg0 + 0x3C, 0x1C);
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x1c];
+    s32 unk_1c;
+    s32 unk_20;
+} Obj;
+
+void func_0207c9d0(M2C_UNK, M2C_UNK);
+void func_0208ccdc(M2C_UNK, M2C_UNK);
+
+void func_0208cea0(Obj *arg0) {
+    func_0208ccdc((s32) arg0, 0);
+    arg0->unk_1c = 0;
+    arg0->unk_20 = 0;
+    func_0207c9d0((s32) arg0 + 0x24, 0x1C);
+    func_0207c9d0((s32) arg0 + 0x30, 0x1C);
+    func_0207c9d0((s32) arg0 + 0x3C, 0x1C);
 }

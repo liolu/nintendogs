@@ -1,36 +1,44 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020f40fc from projets/nintendogs-dachshund/src/auto/func_020f40fc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef unsigned short u16;
-typedef long s32;
-typedef unsigned long u32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_020eec38(s32, s32, M2C_UNK, M2C_UNK);
-void func_020f40fc(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    u8 unk_08[0x6];
+    u16 unk_0e;
+    u8 unk_10[0x4];
+    s32 unk_14;
+    u8 unk_18[0x4];
+    u16 unk_1c;
+    u16 unk_1e;
+} Obj;
+
+M2C_UNK func_020eec38(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
+
+void func_020f40fc(Obj *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s32 temp_r0_2;
     u16 temp_r0;
 
-    func_020eec38((*(s32 *) ((s8 *) (arg0) + (0))), (*(s32 *) ((s8 *) (arg0) + (4))), arg1, arg2);
-    temp_r0 = (*(u16 *) ((s8 *) (arg0) + (0x1E)));
+    func_020eec38(arg0->unk_00, arg0->unk_04, arg1, arg2);
+    temp_r0 = arg0->unk_1e;
     if (temp_r0 != 0) {
-        (*(u16 *) ((s8 *) (arg0) + (0x1E))) = (u16) (temp_r0 - 1);
+        arg0->unk_1e = (u16) (temp_r0 - 1);
         return;
     }
-    temp_r0_2 = (*(s32 *) ((s8 *) (arg0) + (0x14)));
-    switch (temp_r0_2) {
+    temp_r0_2 = arg0->unk_14;
+    switch (temp_r0_2) {                            /* irregular */
         case 2:
-            (*(u16 *) ((s8 *) (arg0) + (0x1C))) = (u16) ((*(u16 *) ((s8 *) (arg0) + (0x1C))) + 1);
-            if ((u32) (*(u16 *) ((s8 *) (arg0) + (0x1C))) > (u32) (*(u16 *) ((s8 *) (arg0) + (0xE)))) {
-                (*(s32 *) ((s8 *) (arg0) + (0x14))) = 3;
-                (*(u16 *) ((s8 *) (arg0) + (0x1C))) = (u16) (*(u16 *) ((s8 *) (arg0) + (0xE)));
+            arg0->unk_1c = (u16) (arg0->unk_1c + 1);
+            if ((u32) arg0->unk_1c > (u32) arg0->unk_0e) {
+                arg0->unk_14 = 3;
+                arg0->unk_1c = (u16) arg0->unk_0e;
             }
             return;
         case 4:
-            (*(u16 *) ((s8 *) (arg0) + (0x1C))) = (u16) ((*(u16 *) ((s8 *) (arg0) + (0x1C))) - 1);
-            if ((*(u16 *) ((s8 *) (arg0) + (0x1C))) == 0) {
-                (*(s32 *) ((s8 *) (arg0) + (0x14))) = 1;
-                (*(u16 *) ((s8 *) (arg0) + (0x1C))) = 0U;
+            arg0->unk_1c = (u16) (arg0->unk_1c - 1);
+            if (arg0->unk_1c == 0) {
+                arg0->unk_14 = 1;
+                arg0->unk_1c = 0U;
             }
             return;
     }

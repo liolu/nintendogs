@@ -1,7 +1,8 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_0214ed58;
+#include "globals.h"
 
 void func_02074024(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *((M2C_UNK *) ((s8 *) &data_0214ed58 + (arg0 * 4))) =

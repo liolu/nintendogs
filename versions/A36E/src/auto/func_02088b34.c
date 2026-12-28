@@ -1,0 +1,12 @@
+/* compiler: 1.2/base */
+/* func_020892ac from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+void func_02088b34(u32 *param_1) {
+    u16 x;
+    *(vu16 *) 0x040001a2 = *(u8 *) (*(u8 **) (param_1 + 1));
+    param_1[1]           = param_1[1] + 1;
+    while (*(vu16 *) 0x040001a0 & 0x80) {
+    }
+    *(vu16 *) &x = *(vu16 *) 0x040001a2;
+}

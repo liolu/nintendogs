@@ -1,131 +1,99 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0211dc00 from projets/nintendogs-shiba-friends/src/donor/func_0211dc00.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-extern u8 *data_ov007_0215bf20;
-extern s32 func_0211d1d4(u8 *p);
-extern s32 func_0211d848(void);
-extern void func_0211d824(u32 a);
-extern s32 func_020644dc(s32 a, u32 b);
-extern s32 func_02064434(s32 a, u32 b, s32 c);
-extern void func_0211cd88(u32 a, u32 b, u32 c, u32 d, u32 e, s32 f, u16 *g);
-extern void func_ov007_02158070(void);
-extern void func_ov007_02158214(void);
-void func_ov007_02158bcc(u8 *param_1) {
-    u8 *obj;
-    s32 uVar1;
-    s32 iVar4;
-    u32 sVar3;
-    u16 asStack_c[2];
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
 
-    iVar4 = func_0211d1d4(param_1);
-    if (iVar4 == 0) {
+typedef struct G {
+    u8 unk_00[4];
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    u8 unk_14[4];
+    void (*f18)(void *);
+    s32 (*f1C)(void *);
+    u8 pad20[0xC];
+    s32 f2C;
+    s16 f30;
+    s16 f32;
+    s32 f34;
+    s16 f38;
+    u8 pad3A[0xE];
+    s32 f48;
+} G;
+
+u16 func_02064434(s32, void *, s32);
+s16 func_020644dc(s32, u16);
+void func_0211cd88(void *, s32, u16, s32, s32, s32, u16 *);
+s32 func_0211d1d4(void);
+void func_0211d824(u16);
+s32 func_0211d848(void);
+extern G *data_ov007_0215bf20;
+extern u8 func_ov007_02158070[];
+extern u8 func_ov007_02158214[];
+
+void func_ov007_02158bcc(u16 *arg0) {
+    u16 spC;
+    s16 r;
+
+    if (func_0211d1d4() == 0) {
         return;
     }
-    uVar1 = *(u16 *) (param_1 + 8);
-    if (uVar1 > 7) {
-        goto hi8;
+    switch (arg0[4]) {
+        case 0:
+            switch (data_ov007_0215bf20->f2C) {
+                case 1:
+                    if (data_ov007_0215bf20->f38 == 0) {
+                        data_ov007_0215bf20->f38 = 1;
+                    }
+                    return;
+                case 2:
+                    spC = func_02064434(5, func_ov007_02158070, 0);
+                    if (spC != 0) {
+                        return;
+                    }
+                    func_0211cd88(func_ov007_02158214, data_ov007_0215bf20->f10, (u16) data_ov007_0215bf20->fC,
+                                  data_ov007_0215bf20->f8, (u16) data_ov007_0215bf20->f4, 0, &spC);
+                    return;
+                case 3:
+                    if (data_ov007_0215bf20->f38 == 0) {
+                        data_ov007_0215bf20->f38 = 1;
+                    }
+                    return;
+            }
+            break;
+        case 2:
+            break;
+        case 7:
+            if (data_ov007_0215bf20->f1C != NULL && data_ov007_0215bf20->f1C(arg0) == 0) {
+                r = func_020644dc(0, arg0[8]);
+                if (r == 2) {
+                    return;
+                }
+                if (data_ov007_0215bf20->f34 == 1) {
+                    return;
+                }
+                data_ov007_0215bf20->f34 = 1;
+                data_ov007_0215bf20->f30 = r;
+                data_ov007_0215bf20->f32 = 0xD;
+                return;
+            }
+            if (data_ov007_0215bf20->f18 != NULL) {
+                data_ov007_0215bf20->f18(arg0);
+            }
+            func_0211d824(arg0[8]);
+            return;
+        case 9:
+            if (data_ov007_0215bf20->f48 == 0) {
+                return;
+            }
+            if (func_0211d848() != 0) {
+                return;
+            }
+            if (data_ov007_0215bf20->f34 == 1) {
+                return;
+            }
+            data_ov007_0215bf20->f34 = 1;
+            data_ov007_0215bf20->f30 = 0x14;
+            data_ov007_0215bf20->f32 = 8;
+            return;
     }
-    if (7 <= uVar1) {
-        goto case7;
-    }
-    if (uVar1 > 2) {
-        return;
-    }
-    if (0 > uVar1) {
-        return;
-    }
-    if (uVar1 == 0) {
-        goto case0;
-    }
-    if (uVar1 == 2) {
-        return;
-    }
-    return;
-hi8:
-    if (uVar1 == 9) {
-        goto case9;
-    }
-    return;
-case0:
-    obj   = data_ov007_0215bf20;
-    iVar4 = *(s32 *) (obj + 0x2c);
-    if (iVar4 == 1) {
-        goto c0a;
-    }
-    if (iVar4 == 2) {
-        goto c0b;
-    }
-    if (3 == iVar4) {
-        goto c0c;
-    }
-    return;
-c0a:
-    if (*(s16 *) (obj + 0x38) == 0) {
-        *(u16 *) (obj + 0x38) = 1;
-    }
-    return;
-c0b:
-    sVar3        = func_02064434(5, (u32) func_ov007_02158070, 0);
-    asStack_c[0] = sVar3;
-    if (asStack_c[0] != 0) {
-        return;
-    }
-    obj = data_ov007_0215bf20;
-    func_0211cd88((u32) func_ov007_02158214, *(u32 *) (obj + 0x10), (u16) * (u32 *) (obj + 0xc), *(u32 *) (8 + obj),
-                  (u16) * (u32 *) (obj + 4), 0, asStack_c);
-    return;
-c0c:
-    if (*(s16 *) (obj + 0x38) == 0) {
-        *(u16 *) (obj + 0x38) = 1;
-    }
-    return;
-case7:
-    obj = data_ov007_0215bf20;
-    if (*(u32 *) (obj + 0x1c) == 0) {
-        goto g_path;
-    }
-    iVar4 = ((s32(*)(u8 *))(*(u32 *) (0x1c + obj)))(param_1);
-    if (iVar4 != 0) {
-        goto g_path;
-    }
-    iVar4 = func_020644dc(0, *(u16 *) (param_1 + 0x10));
-    if (2 == iVar4) {
-        return;
-    }
-    obj = data_ov007_0215bf20;
-    if (*(s32 *) (data_ov007_0215bf20 + 0x34) == 1) {
-        return;
-    }
-    *(s32 *) (data_ov007_0215bf20 + 0x34) = 1;
-    *(s16 *) (data_ov007_0215bf20 + 0x30) = (s16) iVar4;
-    *(u16 *) (0x32 + data_ov007_0215bf20) = 13;
-    return;
-g_path:
-    if (*(u32 *) (data_ov007_0215bf20 + 0x18) != 0) {
-        ((void (*)(u8 *))(*(u32 *) (data_ov007_0215bf20 + 0x18)))(param_1);
-    }
-    func_0211d824(*(u16 *) (param_1 + 0x10));
-    return;
-case9:
-    obj = data_ov007_0215bf20;
-    if (*(u32 *) (obj + 0x48) == 0) {
-        return;
-    }
-    sVar3 = func_0211d848();
-    obj   = data_ov007_0215bf20;
-    if (sVar3 != 0) {
-        return;
-    }
-    if (*(s32 *) (data_ov007_0215bf20 + 0x34) == 1) {
-        return;
-    }
-    *(s32 *) (data_ov007_0215bf20 + 0x34) = 1;
-    *(u16 *) (data_ov007_0215bf20 + 0x30) = 20;
-    *(u16 *) (0x32 + data_ov007_0215bf20) = 8;
-    return;
 }

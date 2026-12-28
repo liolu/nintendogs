@@ -1,7 +1,9 @@
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_021054cc();                            /* extern */
-extern s32 data_02154ae4;
+#include "globals.h"
+
+void func_021054cc(void);
 
 void func_02103530(void) {
     data_02154ae4 = 0;

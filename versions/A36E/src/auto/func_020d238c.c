@@ -1,12 +1,20 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020d238c from projets/nintendogs-dachshund/src/auto/func_020d238c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_02080a44(M2C_UNK, M2C_UNK);
-extern s32 *data_0215492c;
-extern void *data_0215493c;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2c];
+    s32 unk_2c;
+    s32 unk_30;
+    s32 unk_34;
+    s32 unk_38;
+    s32 unk_3c;
+} Obj;
+
+void func_02080a44(M2C_UNK, M2C_UNK);
+
 void func_020d238c(void) {
     s32 temp_r1;
     s32 temp_r1_2;
@@ -15,32 +23,32 @@ void func_020d238c(void) {
     s32 temp_r1_5;
     s32 var_r4;
 
-    if (data_0215492c != ((void *) 0)) {
+    if (data_0215492c != NULL) {
         var_r4 = *data_0215492c;
     } else {
         var_r4 = 0;
     }
     if (var_r4 != 0) {
-        temp_r1 = (*(s32 *) ((s8 *) (data_0215493c) + (0x2C)));
+        temp_r1 = ((Obj *) data_0215493c)->unk_2c;
         if (temp_r1 != 0) {
             func_02080a44(var_r4, temp_r1);
         }
-        temp_r1_2 = (*(s32 *) ((s8 *) (data_0215493c) + (0x30)));
+        temp_r1_2 = ((Obj *) data_0215493c)->unk_30;
         if (temp_r1_2 != 0) {
             func_02080a44(var_r4, temp_r1_2);
         }
-        temp_r1_3 = (*(s32 *) ((s8 *) (data_0215493c) + (0x34)));
+        temp_r1_3 = ((Obj *) data_0215493c)->unk_34;
         if (temp_r1_3 != 0) {
             func_02080a44(var_r4, temp_r1_3);
         }
-        temp_r1_4 = (*(s32 *) ((s8 *) (data_0215493c) + (0x38)));
+        temp_r1_4 = ((Obj *) data_0215493c)->unk_38;
         if (temp_r1_4 != 0) {
             func_02080a44(var_r4, temp_r1_4);
         }
-        temp_r1_5 = (*(s32 *) ((s8 *) (data_0215493c) + (0x3C)));
+        temp_r1_5 = ((Obj *) data_0215493c)->unk_3c;
         if (temp_r1_5 != 0) {
             func_02080a44(var_r4, temp_r1_5);
         }
     }
-    data_0215493c = ((void *) 0);
+    data_0215493c = NULL;
 }

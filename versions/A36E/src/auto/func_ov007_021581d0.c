@@ -1,15 +1,20 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0211d130 from projets/nintendogs-shiba-friends/src/donor/func_0211d130.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef void (*FnPtr)(u8 *);
-extern u32 data_ov007_0215bf20;
-void func_ov007_021581d0(u8 *param_1) {
-    FnPtr fn;
-    *(u32 *) ((u8 *) data_ov007_0215bf20 + 0x3c) = 1;
-    fn                                           = *(FnPtr *) ((u8 *) data_ov007_0215bf20 + 0x18);
-    if (fn != 0) {
-        fn(param_1);
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x3c];
+    s32 unk_3c;
+} Obj;
+
+void func_ov007_021581d0(void *arg0) {
+    void (*fn)(void *);
+
+    ((Obj *) data_ov007_0215bf20)->unk_3c = 1;
+    fn                                    = *(void (**)(void *))(data_ov007_0215bf20 + 0x18);
+    if (fn == NULL) {
+        return;
     }
+    fn(arg0);
 }

@@ -1,7 +1,8 @@
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_0209d1dc(M2C_UNK);                     /* extern */
+void func_0209d1dc(M2C_UNK);
 
 void func_020e1268(void) {
-    func_0209d1dc(46);
+    func_0209d1dc(0x2E);
 }

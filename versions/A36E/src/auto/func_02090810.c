@@ -1,9 +1,5 @@
-/* func_02090810 from projets/nintendogs-dachshund/src/auto/func_02090810.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef long s32;
+#include "m2c.h"
+
 void func_02090810(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     s16 var_ip;
     u8 *var_r3;
@@ -11,7 +7,7 @@ void func_02090810(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     var_r3 = arg3;
     var_ip = 0;
 loop_1:
-    if (*var_r3 != (*(u8 *) ((s8 *) ((arg0 + var_ip)) + (8)))) {
+    if (*var_r3 != M2C_FIELD((arg0 + var_ip), u8 *, 8)) {
         return;
     }
     var_ip += 1;

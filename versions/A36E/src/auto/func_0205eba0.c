@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02001dfc from projets/children-of-mana/src/donor/func_02001dfc.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* sprintf from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/printf.c (license: none), reused by
+ * tools/donor_match.py */
 typedef char *va_list;
-extern int func_0205ec04(char *s, unsigned int n, const char *format, va_list arg);
+int func_0205ec04(char *s, unsigned int n, const char *format, va_list arg);
 int func_0205eba0(char *s, const char *format, ...) {
     return func_0205ec04(
         s, 0xffffffffUL, format,

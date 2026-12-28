@@ -1,6 +1,13 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xf0];
+    s16 unk_f0;
+    u8 unk_f2[0xa];
+    u16 unk_fc;
+} Obj;
+
 void func_0201408c(void *, s32);
 s32 func_02022e04(void *, s32);
 void func_0202922c(void *);
@@ -8,13 +15,13 @@ s32 func_020381c4(void *);
 void func_0203e4e8(void *, s32);
 
 void func_ov003_02178098(void *arg0) {
-    u8 *b;
+    Obj *b;
     s32 r4;
     s32 s;
 
-    b  = (u8 *) arg0;
+    b  = (Obj *) ((u8 *) arg0);
     r4 = 0;
-    if (*(u16 *) (b + 0xFC) > 0x50) {
+    if (b->unk_fc > 0x50) {
         r4 = 1;
         s  = func_020381c4(arg0);
         switch (s) {
@@ -33,7 +40,7 @@ void func_ov003_02178098(void *arg0) {
                 func_0203e4e8(arg0, 0x313);
                 break;
         }
-        if (*(s16 *) (b + 0xF0) == 1) {
+        if (b->unk_f0 == 1) {
             func_0202922c(arg0);
         } else if (func_02022e04(arg0, 1) != 0) {
             func_0202922c(arg0);

@@ -1,10 +1,12 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020599e4 from projets/children-of-mana/src/auto/func_020599e4.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef volatile u32 vu32;
 typedef volatile u16 vu16;
+
+/* func_020673ec from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/mi/mi_dma.c (license: none), reused by
+ * tools/donor_match.py */
 void func_0206ba40(u32 dmaNo) {
     u32 e = func_02080448();
     (((vu16 *) 0x040000b0)[(dmaNo) * 6 + 5]) &= ~0x3a00;

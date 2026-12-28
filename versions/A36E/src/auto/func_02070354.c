@@ -1,13 +1,18 @@
 #include "m2c.h"
 
-void func_02070354(void **arg0, s16 arg1, s16 arg2) {
-    void *temp_ip;
+typedef struct {
+    u8 unk_00[0x34];
+    s16 unk_34;
+} Obj;
 
-    temp_ip = *arg0;
+void func_02070354(void **arg0, s16 arg1, s16 arg2) {
+    Obj *temp_ip;
+
+    temp_ip = (Obj *) (*arg0);
     if (temp_ip == NULL) {
         return;
     }
-    M2C_FIELD(temp_ip, s16 *, 0x34) = 2;
-    M2C_FIELD(*arg0, s16 *, 0x38)   = arg1;
-    M2C_FIELD(*arg0, s16 *, 0x3A)   = arg2;
+    temp_ip->unk_34               = 2;
+    M2C_FIELD(*arg0, s16 *, 0x38) = arg1;
+    M2C_FIELD(*arg0, s16 *, 0x3A) = arg2;
 }

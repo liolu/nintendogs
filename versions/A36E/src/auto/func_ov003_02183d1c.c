@@ -1,13 +1,18 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+} Obj;
+
 void func_02022b6c(void *);
 void func_ov003_0218545c(void *, s32, s32, s32);
 
-void func_ov003_02183d1c(void *arg0) {
+void func_ov003_02183d1c(Obj *arg0) {
     s32 r4;
 
-    if (*(u16 *) ((u8 *) arg0 + 0xFC) > 0x28) {
+    if (arg0->unk_fc > 0x28) {
         r4 = 1;
     } else {
         r4 = 0;

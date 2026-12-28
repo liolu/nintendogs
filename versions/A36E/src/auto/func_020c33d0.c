@@ -1,25 +1,40 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020d37a0 from projets/nintendogs-shiba-friends/src/donor/func_020d37a0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020e5a84 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x214];
+    u8 *unk_214;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x9c];
+    s16 unk_9c;
+    u8 unk_9e[0x176];
+    s16 *unk_214;
+} Obj;
+
 extern u32 data_021538d8;
 extern u32 data_02154ae8;
+
 extern void func_0204486c(s32 a);
 extern s32 func_021043c8(s32 a);
 extern void func_0209a8cc(void *p, s32 a);
-void func_020c33d0(u8 *param_1) {
+
+void func_020c33d0(Obj *param_1) {
     s16 *psVar5;
     s32 iVar1;
     s32 iVar6;
     s32 iVar4;
     u32 uVar2;
 
-    psVar5 = *(s16 **) (param_1 + 0x214);
-    func_0204486c(*(s16 *) (param_1 + 156));
+    psVar5 = param_1->unk_214;
+    func_0204486c(param_1->unk_9c);
     if (*psVar5 > 0) {
         *psVar5 = *psVar5 - 1;
         return;
@@ -36,13 +51,13 @@ void func_020c33d0(u8 *param_1) {
         do {
             u8 *iVar9;
             s32 iVar7;
-            if (iVar6 < 0 || *(s16 *) (tbl + 0x20) <= iVar6) {
+            if (iVar6 < 0 || ((Unk1 *) tbl)->unk_20 <= iVar6) {
                 iVar9 = 0;
             } else {
                 iVar9 = *(u8 **) (tbl + iVar6 * 4 + 4);
             }
             iVar7 = iVar6;
-            if (*(s32 *) (*(u8 **) (iVar9 + 0x214) + 4) == 0) {
+            if (*(s32 *) (((Unk2 *) iVar9)->unk_214 + 4) == 0) {
                 iVar4 = iVar6;
                 iVar7 = iVar1;
             }
@@ -54,12 +69,12 @@ void func_020c33d0(u8 *param_1) {
         do {
             u8 *iVar9;
             u32 uVar8;
-            if (iVar6 < 0 || *(s16 *) (tbl + 0x20) <= iVar6) {
+            if (iVar6 < 0 || ((Unk1 *) tbl)->unk_20 <= iVar6) {
                 iVar9 = 0;
             } else {
                 iVar9 = *(u8 **) (tbl + iVar6 * 4 + 4);
             }
-            uVar8 = *(u32 *) (*(u8 **) (iVar9 + 0x214) + 0x14);
+            uVar8 = *(u32 *) (((Unk2 *) iVar9)->unk_214 + 0x14);
             if (uVar8 <= uVar2) {
                 uVar2 = uVar8;
                 iVar4 = iVar6;
@@ -74,8 +89,8 @@ void func_020c33d0(u8 *param_1) {
         } else {
             iVar9 = *(u8 **) (*(u8 **) &data_02154ae8 + iVar4 * 4 + 4);
         }
-        *(s32 *) (*(u8 **) (iVar9 + 0x214) + 8) = 1;
+        *(s32 *) (((Unk2 *) iVar9)->unk_214 + 8) = 1;
     }
     *psVar5 = 6;
-    func_0209a8cc(param_1 + 400, 6);
+    func_0209a8cc((u8 *) param_1 + 400, 6);
 }

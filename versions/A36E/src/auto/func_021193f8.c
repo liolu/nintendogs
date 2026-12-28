@@ -1,18 +1,22 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0211bcd8 from projets/nintendogs-shiba-friends/src/donor/func_0211bcd8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020d2854 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x28];
+    u32 unk_28;
+} Obj;
+
 extern u32 data_021538d8;
 extern u32 data_02154ae8;
+
 extern void func_0204486c(s32 a);
 extern void func_021111c8(void *a, s32 b, s32 c);
 extern void func_02117308(u8 *a, s32 b);
 extern void func_02110024(s32 a);
 extern void func_02117110(u8 *a, u8 *b, s32 *c, s32 d, s32 e, s32 f);
-void func_021193f8(u8 *param_1, s32 param_2) {
+
+void func_021193f8(Obj *param_1, s32 param_2) {
     s32 iVar1;
     s32 idx;
     s32 aiStack_38[10];
@@ -23,21 +27,21 @@ void func_021193f8(u8 *param_1, s32 param_2) {
     } else {
         iVar1 = *(s32 *) (*(u8 **) &data_02154ae8 + idx * 4 + 4);
     }
-    switch (*(u32 *) (param_1 + 0x28)) {
+    switch (param_1->unk_28) {
         case 0:
-            func_021111c8(param_1, 0, 40960);
-            func_02117308(param_1, param_2);
+            func_021111c8((u8 *) param_1, 0, 40960);
+            func_02117308((u8 *) param_1, param_2);
             if (iVar1 == 0) {
                 return;
             }
-            *(u32 *) (param_1 + 0x28) = 1;
-            func_021111c8(param_1, 1, 40960);
+            param_1->unk_28 = 1;
+            func_021111c8((u8 *) param_1, 1, 40960);
             return;
         case 1:
             func_02110024(-1);
             func_021111c8(aiStack_38, 2, 40960);
-            func_02117110(param_1, param_1, aiStack_38, 128, 32, 64);
-            func_02117308(param_1, param_2);
+            func_02117110((u8 *) param_1, (u8 *) param_1, aiStack_38, 128, 32, 64);
+            func_02117308((u8 *) param_1, param_2);
             return;
     }
 }

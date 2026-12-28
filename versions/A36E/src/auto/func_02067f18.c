@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020b8730 from projets/eyeshield-21/src/auto/func_020b8730.c (same code in another game of this workspace), reused by
+/* GX_VBlankIntr from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/gx/gx.c (license: none), reused by
  * tools/donor_match.py */
 typedef unsigned short u16;
 typedef int s32;

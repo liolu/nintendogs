@@ -1,11 +1,16 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x152];
+    s16 unk_152;
+} Obj;
+
 void func_02026bfc(u8 *);
 void func_02025538(u8 *);
 
-void func_ov004_02169c94(u8 *arg0) {
-    *(s16 *) (arg0 + 0x152) = 0x5;
-    func_02026bfc(arg0);
-    func_02025538(arg0);
+void func_ov004_02169c94(Obj *arg0) {
+    arg0->unk_152 = 0x5;
+    func_02026bfc((u8 *) arg0);
+    func_02025538((u8 *) arg0);
 }

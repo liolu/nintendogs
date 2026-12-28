@@ -1,0 +1,12 @@
+/* compiler: 1.2/base */
+/* func_02095a0c from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+extern u8 *data_021534c8;
+void func_02092e98(void) {
+    u8 *p            = data_021534c8;
+    *(u32 *) p       = 1;
+    p                = data_021534c8;
+    *(u16 *) (p + 4) = 0;
+    *(u16 *) (p + 6) = 0;
+    *(u16 *) (p + 8) = 0;
+}

@@ -1,12 +1,9 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020e8044 from projets/nintendogs-shiba-friends/src/donor/func_020e8044.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
+/* compiler: 1.2/base */
+/* func_020fa740 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 extern void func_02069a14(u32 a, u32 b, u32 c, s32 d, s32 e);
+
 void func_020d7edc(s32 *param_1) {
     vu16 *puVar1;
     vu16 *puVar2;

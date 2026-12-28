@@ -1,19 +1,64 @@
-/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-
+extern u8 data_ov003_020ada54_usa[];
 extern u8 data_0213eef0[];
-extern u8 data_0213eef8[];
-extern u8 data_0213ef00[];
-extern u8 data_0213ef08[];
-extern u8 data_0213ef10[];
-extern u8 data_0213ef18[];
-extern u8 data_0213ef20[];
-extern u8 data_0213ef28[];
-extern u8 data_0213ef30[];
 extern u8 data_0213ef38[];
-
-u32 data_0213ef40[10] = {
-    (u32)&data_0213ef38, (u32)&data_0213eef0, (u32)&data_0213ef20, (u32)&data_0213ef00,
-    (u32)&data_0213ef18, (u32)&data_0213ef30, (u32)&data_0213ef08, (u32)&data_0213ef10,
-    (u32)&data_0213eef8, (u32)&data_0213ef28
-};
+extern u8 data_0213ef00[];
+extern u8 data_ov003_020ada94_usa[];
+extern u8 data_0213ef28[];
+extern u8 data_ov003_020adabc_usa[];
+extern u8 data_ov003_020adad0_usa[];
+extern u8 data_ov003_020adae4_usa[];
+extern u8 data_ov003_020adaf8_usa[];
+extern u8 data_ov003_020adb0c_usa[];
+extern u8 data_ov003_020adb20_usa[];
+extern u8 data_ov003_020adb34_usa[];
+extern u8 data_ov003_020adb48_usa[];
+extern u8 data_ov003_020adb5c_usa[];
+extern u8 data_ov003_020adb74_usa[];
+extern u8 data_ov003_020adb8c_usa[];
+extern u8 data_0213ef20[];
+extern u8 data_ov003_020adbbc_usa[];
+extern u8 data_ov003_020adbd4_usa[];
+extern u8 data_ov003_020adbec_usa[];
+extern u8 data_ov003_020adc04_usa[];
+extern u8 data_0213ef18[];
+extern u8 data_0213ef08[];
+extern u8 data_ov003_020adc4c_usa[];
+extern u8 data_ov003_020adc64_usa[];
+extern u8 data_ov003_020adc7c_usa[];
+extern u8 data_ov003_020adc94_usa[];
+extern u8 data_ov003_020adcac_usa[];
+extern u8 data_ov003_020adcc4_usa[];
+extern u8 data_ov003_020adcdc_usa[];
+extern u8 data_ov003_020adcf4_usa[];
+extern u8 data_ov003_020add0c_usa[];
+extern u8 data_ov003_020add24_usa[];
+extern u8 data_ov003_020add3c_usa[];
+extern u8 data_ov003_020add54_usa[];
+extern u8 data_0213ef30[];
+extern u8 data_ov003_020add84_usa[];
+extern u8 data_0213eef8[];
+extern u8 data_ov003_020addbc_usa[];
+extern u8 data_ov003_020addd8_usa[];
+extern u8 data_ov003_020addf4_usa[];
+extern u8 data_ov003_020ade10_usa[];
+extern u8 data_ov003_020ade2c_usa[];
+extern u8 data_ov003_020ade48_usa[];
+extern u8 data_ov003_020ade64_usa[];
+extern u8 data_ov003_020ade80_usa[];
+extern u8 data_ov003_020ade9c_usa[];
+extern u8 data_ov003_020adeb8_usa[];
+extern u8 data_ov003_020aded4_usa[];
+extern u8 data_ov003_020adef0_usa[];
+extern u8 data_ov003_020adf0c_usa[];
+extern u8 data_0213ef10[];
+extern u8 data_ov003_020adf44_usa[];
+extern u8 data_ov003_020adf60_usa[];
+extern u8 data_ov003_020adf7c_usa[];
+extern u8 data_ov003_020adf98_usa[];
+extern u8 data_ov003_020adfb4_usa[];
+extern u8 data_ov003_020adfd4_usa[];
+extern u8 data_ov003_020adff4_usa[];
+u32 data_0213ef40[10] = {(u32) &data_0213ef38, (u32) &data_0213eef0, (u32) &data_0213ef20, (u32) &data_0213ef00,
+                         (u32) &data_0213ef18, (u32) &data_0213ef30, (u32) &data_0213ef08, (u32) &data_0213ef10,
+                         (u32) &data_0213eef8, (u32) &data_0213ef28};

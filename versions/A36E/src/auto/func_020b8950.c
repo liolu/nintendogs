@@ -1,41 +1,53 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020b8950 from projets/nintendogs-dachshund/src/auto/func_020b8950.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef unsigned short u16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_02003a00(void);
-extern u16 data_0214b47c;
-extern M2C_UNK data_0214b4a4;
-void func_020b8950(s32 arg0) {
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    s16 unk_06;
+    u8 unk_08[0x4];
+    s32 unk_0c;
+    u8 unk_10[0xc];
+    s16 unk_1c;
+} Obj;
+
+M2C_UNK func_02003a00(void);
+
+void func_020b8950(Obj *arg0) {
     s32 var_r0;
     u16 temp_r0;
 
-    temp_r0 = (*(u16 *) ((s8 *) (arg0) + (4)));
-    switch (temp_r0) {
+    temp_r0 = arg0->unk_04;
+    switch (temp_r0) {                              /* irregular */
         case 0x0:
             if (func_02003a00() == 0) {
                 return;
             }
-            (*(u16 *) ((s8 *) (arg0) + (4)))    = 0x1200U;
-            (*(s16 *) ((s8 *) (arg0) + (6)))    = 0;
-            (*(s16 *) ((s8 *) (arg0) + (0x1C))) = 0;
+            arg0->unk_04 = 0x1200U;
+            arg0->unk_06 = 0;
+            arg0->unk_1c = 0;
             return;
         case 0x1200:
-            var_r0                              = 0;
-            (*(s16 *) ((s8 *) (arg0) + (0x1C))) = (s16) ((*(s16 *) ((s8 *) (arg0) + (0x1C))) + 1);
-            if ((*(u16 *) ((s8 *) (&data_0214b4a4) + (2))) & 2) {
+            var_r0       = 0;
+            arg0->unk_1c = (s16) (arg0->unk_1c + 1);
+            if (((Unk1 *) &data_0214b4a4)->unk_02 & 2) {
                 var_r0 = 1;
             } else if ((u16) (data_0214b47c & 0xC03) != 0) {
                 var_r0 = 1;
-            } else if ((s32) (*(s16 *) ((s8 *) (arg0) + (0x1C))) >= 0x2A30) {
+            } else if ((s32) arg0->unk_1c >= 0x2A30) {
                 var_r0 = 1;
             }
             if (var_r0 != 0) {
-                (*(u16 *) ((s8 *) (arg0) + (4)))   = 1U;
-                (*(s32 *) ((s8 *) (arg0) + (0xC))) = 1;
+                arg0->unk_04 = 1U;
+                arg0->unk_0c = 1;
             }
             return;
     }

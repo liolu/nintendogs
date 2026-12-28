@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02063fec from projets/children-of-mana/src/auto/func_02063fec.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned char u8;
 typedef int s32;
 typedef void (*UnkSndAlarmHandler)(void *arg);
@@ -11,6 +10,9 @@ typedef struct UnkSndAlarm {
 } UnkSndAlarm;
 extern void func_02122c88(void);
 extern UnkSndAlarm data_02157f60[8];
+
+/* func_0207ae54 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/snd/snd_alarm.c (license: none), reused by
+ * tools/donor_match.py */
 void func_02122c88(void) {
     s32 i;
 

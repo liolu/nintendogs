@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov004_0216c118[36] = "TakeWalk/Map2D/block_map_obj.bnbl";
+u32 data_ov004_0216c118[1] = {0x656B6154};

@@ -1,10 +1,11 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_0207275c();                            /* extern */
+void func_0207275c(void);
 
 void func_02098958(s32 arg0) {
-    if (arg0 == 255) {
+    if (arg0 == 0xFF) {
         return;
     }
     func_0207275c();

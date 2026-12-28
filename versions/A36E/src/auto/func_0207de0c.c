@@ -1,92 +1,102 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207de0c from projets/nintendogs-shiba-friends/src/donor/func_0207de0c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef struct DgtHash2Context {
-    u32 state[5];
-    volatile u32 length_low;
-    volatile u32 length_high;
-    int block_index;
-    u8 block[64];
-    int computed;
-    int error;
-} DgtHash2Context;
-extern void func_0207de0c(DgtHash2Context *context);
-typedef struct DgtHash2Constants {
-    u32 words[4];
-} DgtHash2Constants;
-extern DgtHash2Constants data_0213b434;
-extern int data_02151c80;
-void func_0207de0c(DgtHash2Context *context) {
-    u32 saved24;
-    u32 saved56;
-    DgtHash2Constants constants = data_0213b434;
-    u32 words[80];
-    u32 a, b, c, d, e;
-    int i;
-    u32 *block_words = (u32 *) context->block;
+/* compiler: 1.2/base */
+/* func_0207e4e8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct SHA1Context {
+    u32 Intermediate_Hash[5];
+    u32 Length_Low;
+    u32 Length_High;
+    int Message_Block_Index;
+    u8 Message_Block[64];
+} SHA1Context;
+
+typedef struct {
+    u32 k[4];
+} SHA1K;
+extern const SHA1K data_0213b434;  /* { 0x5A827999, 0x6ED9EBA1, 0x8F1BBCDC, 0xCA62C1D6 } */
+
+void func_0207de0c(SHA1Context *context) {
+    const SHA1K K = data_0213b434;
+    int t;
+    u32 temp;
+    u32 W[80];
+    u32 A, B, C, D, E;
+    u32 save0, save1;
+    u32 *block = (u32 *) context->Message_Block;
+
     if (data_02151c80) {
-        saved24         = block_words[6];
-        saved56         = block_words[14];
-        block_words[6]  = 0;
-        block_words[14] = 0;
+        save0     = block[6];
+        save1     = block[14];
+        block[6]  = 0;
+        block[14] = 0;
     }
-    for (i = 0; i < 16; i++) {
-        ((volatile u32 *) words)[i] = (u32) context->block[4 * i] << 24;
-        ((volatile u32 *) words)[i] |= (u32) context->block[4 * i + 1] << 16;
-        ((volatile u32 *) words)[i] |= (u32) context->block[4 * i + 2] << 8;
-        ((volatile u32 *) words)[i] |= context->block[4 * i + 3];
+
+    for (t = 0; t < 16; t++) {
+        W[t] = context->Message_Block[t * 4] << 24;
+        W[t] |= context->Message_Block[t * 4 + 1] << 16;
+        W[t] |= context->Message_Block[t * 4 + 2] << 8;
+        W[t] |= context->Message_Block[t * 4 + 3];
     }
-    for (i = 16; i < 80; i++) {
-        u32 value = words[i - 16] ^ (words[i - 14] ^ (words[i - 3] ^ words[i - 8]));
-        words[i]  = (value << 1) | (value >> 31);
+
+    for (t = 16; t < 80; t++) {
+        W[t] = (((W[t - 3] ^ W[t - 8] ^ W[t - 14] ^ W[t - 16]) << (1)) |
+                ((W[t - 3] ^ W[t - 8] ^ W[t - 14] ^ W[t - 16]) >> (32 - (1))));
     }
-    a = context->state[0];
-    b = context->state[1];
-    c = context->state[2];
-    d = context->state[3];
-    e = context->state[4];
-    for (i = 0; i < 20; i++) {
-        u32 value = constants.words[0] + (words[i] + (e + (((a << 5) | (a >> 27)) + ((b & c) | (~b & d)))));
-        e         = d;
-        d         = c;
-        c         = (b << 30) | (b >> 2);
-        b         = a;
-        a         = value;
+
+    A = context->Intermediate_Hash[0];
+    B = context->Intermediate_Hash[1];
+    C = context->Intermediate_Hash[2];
+    D = context->Intermediate_Hash[3];
+    E = context->Intermediate_Hash[4];
+
+    for (t = 0; t < 20; t++) {
+        temp = (((A) << (5)) | ((A) >> (32 - (5)))) + ((B & C) | ((~B) & D)) + E + W[t] + K.k[0];
+        E    = D;
+        D    = C;
+        C    = (((B) << (30)) | ((B) >> (32 - (30))));
+        B    = A;
+        A    = temp;
     }
-    for (i = 20; i < 40; i++) {
-        u32 value = constants.words[1] + (words[i] + (e + (((a << 5) | (a >> 27)) + (d ^ (b ^ c)))));
-        e         = d;
-        d         = c;
-        c         = (b << 30) | (b >> 2);
-        b         = a;
-        a         = value;
+
+    for (t = 20; t < 40; t++) {
+        temp = (((A) << (5)) | ((A) >> (32 - (5)))) + (B ^ C ^ D) + E + W[t] + K.k[1];
+        E    = D;
+        D    = C;
+        C    = (((B) << (30)) | ((B) >> (32 - (30))));
+        B    = A;
+        A    = temp;
     }
-    for (i = 40; i < 60; i++) {
-        u32 value = constants.words[2] + (words[i] + (e + (((a << 5) | (a >> 27)) + ((c & d) | (b & (c | d))))));
-        e         = d;
-        d         = c;
-        c         = (b << 30) | (b >> 2);
-        b         = a;
-        a         = value;
+
+    for (t = 40; t < 60; t++) {
+        temp = (((A) << (5)) | ((A) >> (32 - (5)))) + ((B & C) | (B & D) | (C & D)) + E + W[t] + K.k[2];
+        E    = D;
+        D    = C;
+        C    = (((B) << (30)) | ((B) >> (32 - (30))));
+        B    = A;
+        A    = temp;
     }
-    for (i = 60; i < 80; i++) {
-        u32 value = constants.words[3] + (words[i] + (e + (((a << 5) | (a >> 27)) + (d ^ (b ^ c)))));
-        e         = d;
-        d         = c;
-        c         = (b << 30) | (b >> 2);
-        b         = a;
-        a         = value;
+
+    for (t = 60; t < 80; t++) {
+        temp = (((A) << (5)) | ((A) >> (32 - (5)))) + (B ^ C ^ D) + E + W[t] + K.k[3];
+        E    = D;
+        D    = C;
+        C    = (((B) << (30)) | ((B) >> (32 - (30))));
+        B    = A;
+        A    = temp;
     }
-    context->state[0] += a;
-    context->state[1] += b;
-    context->state[2] += c;
-    context->state[3] += d;
-    context->state[4] += e;
-    context->block_index = 0;
+
+    context->Intermediate_Hash[0] += A;
+    context->Intermediate_Hash[1] += B;
+    context->Intermediate_Hash[2] += C;
+    context->Intermediate_Hash[3] += D;
+    context->Intermediate_Hash[4] += E;
+
+    context->Message_Block_Index = 0;
+
     if (data_02151c80) {
-        block_words[6]  = saved24;
-        block_words[14] = saved56;
+        block[6]  = save0;
+        block[14] = save1;
     }
 }

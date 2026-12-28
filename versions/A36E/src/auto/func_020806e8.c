@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205cb24 from projets/children-of-mana/src/auto/func_0205cb24.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
@@ -8,7 +7,10 @@ extern u32 func_02080448(void);
 extern u32 func_0208045c(u32 state);
 extern u32 data_0215200c;
 extern u16 data_02152010[9];
-extern u32 func_020806e0(register u32 value);
+u32 func_020806e0(register u32 value);
+
+/* func_02079f00 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/os/os_vramexclusive.c (license: none),
+ * reused by tools/donor_match.py */
 void func_020806e8(u32 bank, u16 lockID) {
     u32 mask;
     u32 enabled = func_02080448();

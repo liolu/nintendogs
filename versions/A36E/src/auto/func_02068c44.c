@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02056ec0 from projets/children-of-mana/src/auto/func_02056ec0.c (same code in another game of this workspace), reused
+/* GX_SetBankForTex from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/gx/gx_vramcnt.c (license: none), reused
  * by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -24,7 +24,7 @@ typedef struct {
 } UnkGxVramState;
 extern UnkGxVramState data_0214d2d0;
 extern UnkGxVramState data_0214d2d0;
-extern void func_02069438(u32 lcdc);
+void func_02069438(u32 lcdc);
 void func_02068c44(s32 tex) {
     data_0214d2d0.lcdc = ~tex & (data_0214d2d0.lcdc | data_0214d2d0.tex);
     data_0214d2d0.tex  = tex;

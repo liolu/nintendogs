@@ -1,9 +1,15 @@
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_0202d5fc(void *arg0) {
+typedef struct {
+    u8 unk_00[0xf0];
+    s16 unk_f0;
+} Obj;
+
+s32 func_0202d5fc(Obj *arg0) {
     s16 temp_r0;
 
-    temp_r0 = M2C_FIELD(arg0, s16 *, 0xF0);
+    temp_r0 = arg0->unk_f0;
     if (((s32) temp_r0 >= 0x5B) && ((s32) temp_r0 < 0x6F)) {
         return 1;
     }

@@ -1,11 +1,16 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0210f1f8 from projets/nintendogs-shiba-friends/src/donor/func_0210f1f8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef signed long long s64;
+/* compiler: 1.2/base */
+/* func_020c5424 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x98];
+    s16 unk_98;
+    u8 unk_9a[0x17a];
+    s32 *unk_214;
+} Obj;
+
 extern s32 func_01ffdb08(s32 a);
 extern s32 func_02034b94(s32 a);
 extern s32 func_02027528(s32 a);
@@ -16,11 +21,12 @@ extern void func_020678c4(s32 *a, s32 *b, s32 *c);
 extern s32 func_0206768c(s32 *a);
 extern void func_0202706c(s32 a, u32 b);
 extern void func_020274b8(s32 a, s32 *b);
-extern u32 data_02149248;
+
 typedef struct {
     s32 w[3];
 } T3;
-void func_0210c694(u8 *p1) {
+
+void func_0210c694(Obj *p1) {
     s32 iv10;
     s32 iv9;
     s32 iv4;
@@ -39,11 +45,11 @@ void func_0210c694(u8 *p1) {
     s32 t;
     u32 uVar6;
 
-    piVar3 = *(s32 **) (p1 + 0x214);
+    piVar3 = p1->unk_214;
     iv10   = 0;
     do {
         iv4 = func_01ffdb08(iv10);
-        if (iv10 != *(s16 *) (p1 + 0x98) && iv4 != 0 && func_02034b94(iv4)) {
+        if (iv10 != p1->unk_98 && iv4 != 0 && func_02034b94(iv4)) {
             puVar7 = (s32 *) ((u8 *) piVar3 + 132) + 3;
             puVar8 = puVar7;
             iv9    = k1;

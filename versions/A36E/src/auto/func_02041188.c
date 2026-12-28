@@ -1,31 +1,36 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020415a8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_02041188(void) {
-    stmfd sp!, {lr}
-    sub sp, sp, #0x4
-    add r2, r0, #0xd2
-    mov lr, #0x1
-    swpb r1, lr, [r2]
-    ldr ip, =0x2710
-    ldr r1, [r0, #0x9e8]
-    mov r3, #0x0
-    strh ip, [r1, #0x18]
-    swpb r1, lr, [r2]
-    ldr r1, [r0, #0x9e8]
-    strh r3, [r1, #0x1c]
-    swpb r1, lr, [r2]
-    ldr r1, [r0, #0x9e8]
-    strh ip, [r1, #0x1a]
-    swpb r1, lr, [r2]
-    ldr r1, [r0, #0x9e8]
-    strh r3, [r1, #0x22]
-    swpb r1, lr, [r2]
-    ldr r0, [r0, #0x9e8]
-    strh r3, [r0, #0x24]
-    add sp, sp, #0x4
-    ldmfd sp!, {lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x9e8];
+    u8 *unk_9e8;
+} Obj;
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+void func_02041188(u8 *param_1) {
+    u32 one;
+    u16 big;
+    u16 zero;
+    u8 *q;
+
+    one = 1;
+    q   = param_1 + 210;
+    SwapByte(one, (u8 *) q);
+    big                                        = 0x2710;
+    zero                                       = 0;
+    *(u16 *) (((Obj *) param_1)->unk_9e8 + 24) = big;
+    SwapByte(one, (u8 *) q);
+    *(u16 *) (((Obj *) param_1)->unk_9e8 + 28) = zero;
+    SwapByte(one, (u8 *) q);
+    *(u16 *) (((Obj *) param_1)->unk_9e8 + 26) = big;
+    SwapByte(one, (u8 *) q);
+    *(u16 *) (((Obj *) param_1)->unk_9e8 + 34) = zero;
+    SwapByte(one, (u8 *) q);
+    *(u16 *) (((Obj *) param_1)->unk_9e8 + 36) = zero;
+}

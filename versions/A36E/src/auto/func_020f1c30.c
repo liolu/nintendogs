@@ -1,27 +1,24 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0211565c from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_0211565c.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-typedef int BOOL;
+/* compiler: 1.2/base */
+/* func_0211565c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef struct {
-    u8 pad[0x2f4];
-    s32 active;
-    s32 x;
-    s32 y;
-    s32 f300;
-    s32 f304;
+    u8 unk_00[0x2f4];
+    s32 active; /* 0x2f4 */
+    s32 x;      /* 0x2f8 */
+    s32 y;      /* 0x2fc */
+    s32 f300;   /* 0x300 */
+    s32 f304;   /* 0x304 */
 } Obj;
+
 static inline void G2x_SetBGyOffset_(vu32 *ptr, int hOffset, int vOffset) {
     *ptr = (u32) (((hOffset << 0) & 0x000001ff) | ((vOffset << 16) & 0x01ff0000));
 }
+
 static inline void G2S_SetBG3Offset(int hOffset, int vOffset) {
     G2x_SetBGyOffset_(&(*(vu32 *) 0x0400101c), hOffset, vOffset);
 }
+
 static inline void G2S_SetWnd0InsidePlane(int wnd, BOOL effect) {
     u32 tmp;
     tmp = (u32) (((*(vu16 *) 0x04001048) & ~0x003f) | (wnd << 0));
@@ -30,6 +27,7 @@ static inline void G2S_SetWnd0InsidePlane(int wnd, BOOL effect) {
     }
     (*(vu16 *) 0x04001048) = (u16) tmp;
 }
+
 static inline void G2S_SetWndOutsidePlane(int wnd, BOOL effect) {
     u32 tmp;
     tmp = (u32) (((*(vu16 *) 0x0400104a) & ~0x003f) | (wnd << 0));
@@ -38,13 +36,16 @@ static inline void G2S_SetWndOutsidePlane(int wnd, BOOL effect) {
     }
     (*(vu16 *) 0x0400104a) = (u16) tmp;
 }
+
 static inline void G2S_SetWnd0Position(int x1, int y1, int x2, int y2) {
     (*(vu16 *) 0x04001040) = (u16) (((x1 << 8) & 0xff00) | ((x2 << 0) & 0x00ff));
     (*(vu16 *) 0x04001044) = (u16) (((y1 << 8) & 0xff00) | ((y2 << 0) & 0x00ff));
 }
+
 static inline void GXS_SetVisibleWnd(int window) {
     (*(vu32 *) 0x04001000) = (u32) (((*(vu32 *) 0x04001000) & ~(0x00002000 | 0x00004000 | 0x00008000)) | (window << 13));
 }
+
 void func_020f1c30(Obj *p) {
     if (p->active != 0) {
         s32 x = 255 - p->x;
@@ -56,8 +57,8 @@ void func_020f1c30(Obj *p) {
             x = 0;
         }
         G2S_SetBG3Offset(p->x, p->y);
-        G2S_SetWnd0InsidePlane(8, 0);
-        G2S_SetWndOutsidePlane(0x17, 0);
+        G2S_SetWnd0InsidePlane(8, FALSE);
+        G2S_SetWndOutsidePlane(0x17, FALSE);
         G2S_SetWnd0Position(0, y, x, 191);
         GXS_SetVisibleWnd(1);
     } else if (p->f300 != 0) {

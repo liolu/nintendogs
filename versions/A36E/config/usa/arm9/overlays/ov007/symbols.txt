@@ -75,7 +75,6 @@ data_ov007_0215bdd4 kind:data(any) addr:0x0215bdd4
 data_ov007_0215bdd8 kind:data(any) addr:0x0215bdd8
 data_ov007_0215bde8 kind:data(any) addr:0x0215bde8
 data_ov007_0215be08 kind:data(any) addr:0x0215be08
-data_ov007_0215be18 kind:data(any) addr:0x0215be18 ambiguous
 data_ov007_0215be28 kind:data(any) addr:0x0215be28
 data_ov007_0215be38 kind:data(any) addr:0x0215be38
 data_ov007_0215be4c kind:data(any) addr:0x0215be4c
@@ -90,6 +89,7 @@ data_ov007_0215bf20 kind:bss addr:0x0215bf20
 data_ov007_0215bf24 kind:bss addr:0x0215bf24
 data_ov007_0215bf28 kind:bss addr:0x0215bf28
 data_ov007_0215bf30 kind:bss addr:0x0215bf30
+data_ov007_0215bf34 kind:bss addr:0x0215bf34 ambiguous
 data_ov007_0215bf70 kind:bss addr:0x0215bf70
 data_ov007_0215bfe0 kind:bss addr:0x0215bfe0
 data_ov007_0215bfe4 kind:bss addr:0x0215bfe4

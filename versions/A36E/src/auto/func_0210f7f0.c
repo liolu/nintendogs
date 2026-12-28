@@ -1,9 +1,6 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_021120d0 from projets/nintendogs-shiba-friends/src/donor/func_021120d0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned int u32;
-typedef signed int s32;
-typedef signed long long s64;
+/* compiler: 1.2/base */
+/* func_020c8580 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 u32 func_0210f7f0(s32 *param_1, s32 param_2, s32 *param_3, s32 param_4) {
     s32 sum = param_2 + param_4;
     s32 dy  = param_1[1] - param_3[1];

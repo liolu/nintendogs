@@ -1,135 +1,78 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0200c968 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0200ccc4();
-extern void func_02022e04();
-extern void func_0202922c();
-extern void func_0202c964();
-extern void func_0203501c();
-extern void func_0203527c();
-extern void func_0203e4ac();
-extern char data_0214b904[];
-// clang-format off
-asm void func_0200c958(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    bl func_0203501c
-    cmp r0, #0x0
-    bne L_0200cab4
-    ldr r0, [r4, #0x464]
-    cmp r0, #0x3c
-    bge L_0200ca08
-    add r0, r0, #0x1
-    str r0, [r4, #0x464]
-    ldr r0, [r4, #0x464]
-    cmp r0, #0x3c
-    bne L_0200cab4
-    mov r0, r4
-    mov r1, #0x2
-    mov r2, #0x0
-    bl func_0203e4ac
-    ldr r0, =data_0214b904
-    ldr r1, =0x10dcd
-    ldr ip, [r0, #0x0]
-    mov r2, #0x3
-    ldr r3, [ip, #0x0]
-    mov r0, r4
-    mul r1, r3, r1
-    add r3, r1, #0x1
-    mov r1, r3, lsl #0x10
-    mov r1, r1, lsr #0x10
-    mul r2, r1, r2
-    mov r1, r2, lsr #0x10
-    mov r1, r1, lsl #0x10
-    mov r1, r1, lsr #0x10
-    add r1, r1, #0x9c
-    mov r1, r1, lsl #0x10
-    mov r2, r1, asr #0x10
-    mov r1, #0x0
-    str r3, [ip, #0x0]
-    bl func_0203e4ac
-    add r1, r4, #0x93
-    mov r0, #0x0
-    swpb r0, r0, [r1]
-    ldr r0, [r4, #0x464]
-    add r0, r0, #0x1
-    str r0, [r4, #0x464]
-    b L_0200cab4
-L_0200ca08:
-    cmp r0, #0x3d
-    bne L_0200ca40
-    mov r0, r4
-    bl func_0203527c
-    cmp r0, #0x0
-    beq L_0200cab4
-    mov r0, r4
-    mov r1, #0x0
-    mov r2, #0x9a
-    bl func_0203e4ac
-    ldr r0, [r4, #0x464]
-    add r0, r0, #0x1
-    str r0, [r4, #0x464]
-    b L_0200cab4
-L_0200ca40:
-    cmp r0, #0x3e
-    bne L_0200cab4
-    ldr r1, =data_0214b904
-    ldr r0, =0x10dcd
-    ldr r3, [r1, #0x0]
-    mov r1, #0x12c
-    ldr r2, [r3, #0x0]
-    mul r0, r2, r0
-    add r2, r0, #0x1
-    mov r0, r2, lsl #0x10
-    mov r0, r0, lsr #0x10
-    mul r1, r0, r1
-    mov r0, r1, lsr #0x10
-    mov r0, r0, lsl #0x10
-    str r2, [r3, #0x0]
-    movs r0, r0, lsr #0x10
-    beq L_0200ca90
-    cmp r0, #0x1
-    beq L_0200caa4
-    b L_0200cab4
-L_0200ca90:
-    mov r0, r4
-    mov r1, #0x0
-    mov r2, #0x95
-    bl func_0203e4ac
-    b L_0200cab4
-L_0200caa4:
-    mov r0, r4
-    mov r1, #0x0
-    mov r2, #0x9a
-    bl func_0203e4ac
-L_0200cab4:
-    ldrsh r0, [r4, #0xf0]
-    cmp r0, #0x6f
-    beq L_0200caf0
-    mov r0, r4
-    mov r1, #0x46
-    bl func_02022e04
-    cmp r0, #0x0
-    bne L_0200caf0
-    mov r0, r4
-    mov r1, #0x4d
-    bl func_02022e04
-    cmp r0, #0x0
-    bne L_0200caf0
-    mov r0, r4
-    bl func_0202922c
-L_0200caf0:
-    mov r0, r4
-    bl func_0200ccc4
-    mov r0, r4
-    mov r1, #0x0
-    bl func_0202c964
-    cmp r0, #0x0
-    ldmeqfd sp!, {r4, lr}
-    bxeq lr
-    mov r0, r4
-    bl func_0202922c
-    ldmfd sp!, {r4, lr}
-    bx lr
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xf0];
+    s16 unk_f0;
+    u8 unk_f2[0x372];
+    s32 unk_464;
+} Obj;
+
+extern s32 func_0203501c(u8 *p);
+extern void func_0203e4ac(u8 *p, u32 a, u32 b);
+extern s32 func_0203527c(u8 *p);
+extern s32 func_02022e04(u8 *p, u32 a);
+extern s32 func_0202922c(u8 *p);
+extern void func_0200ccc4(u8 *p);
+extern s32 func_0202c964(u8 *p, u32 a);
+
+static inline u32 SwapByte(u32 v, u8 *p) {
+    u32 r;
+    *(u8 *) (p) = (u8) (v);
+    return r;
 }
-// clang-format on
+
+s32 func_0200c958(u8 *param_1) {
+    s32 iVar3;
+    u32 uVar4;
+    u32 t;
+    s32 r;
+    u32 cnt;
+
+    if (func_0203501c(param_1) == 0) {
+        iVar3 = ((Obj *) param_1)->unk_464;
+        if (iVar3 < 60) {
+            ((Obj *) param_1)->unk_464 = iVar3 + 1;
+            if (((Obj *) param_1)->unk_464 == 60) {
+                func_0203e4ac(param_1, 2, 0);
+                cnt            = *data_0214b904;
+                uVar4          = cnt * 0x10dcd + 1;
+                *data_0214b904 = uVar4;
+                func_0203e4ac(param_1, 0, (s16) ((u16) (((u32) (u16) uVar4 * 3u) >> 16) + 156));
+                SwapByte(0, param_1 + 0x93);
+                iVar3                      = ((Obj *) param_1)->unk_464;
+                ((Obj *) param_1)->unk_464 = iVar3 + 1;
+            }
+        } else if (iVar3 == 61) {
+            if (func_0203527c(param_1) != 0) {
+                func_0203e4ac(param_1, 0, 154);
+                iVar3                      = ((Obj *) param_1)->unk_464;
+                ((Obj *) param_1)->unk_464 = iVar3 + 1;
+            }
+        } else if (iVar3 == 62) {
+            uVar4          = *data_0214b904 * 0x10dcd + 1;
+            *data_0214b904 = uVar4;
+            t              = (u16) (((u32) (u16) uVar4 * 300u) >> 16);
+            switch (t) {
+                case 0:
+                    func_0203e4ac(param_1, 0, 149);
+                    break;
+                case 1:
+                    func_0203e4ac(param_1, 0, 154);
+                    break;
+            }
+        }
+    }
+    if (((Obj *) param_1)->unk_f0 != 0x6f && func_02022e04(param_1, 0x46) == 0 && func_02022e04(param_1, 0x4d) == 0) {
+        func_0202922c(param_1);
+    }
+    func_0200ccc4(param_1);
+    r = func_0202c964(param_1, 0);
+    if (r == 0) {
+        return r;
+    }
+    return func_0202922c(param_1);
+}

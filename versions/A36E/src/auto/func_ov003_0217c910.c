@@ -1,10 +1,11 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
 s32 func_0203527c(void *);
 s32 func_020381c4(void *);
 void func_0203e4e8(void *, s32);
-extern u16 *data_021538c0;
 
 void func_ov003_0217c910(void *arg0) {
     u16 t;

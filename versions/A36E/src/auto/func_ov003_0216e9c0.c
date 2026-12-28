@@ -1,29 +1,42 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x6b];
+    u16 unk_f4;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x6c];
+    s32 unk_6c;
+} Obj;
+
 s32 func_020398a4(void *);
-void func_0203e4e8(void *, s32);
-void func_021030ac(s32, s8);
-void *func_02103634(void);
-s32 func_ov003_021707ec(void *, s32, s32, s32, s32, s32, s32);
+M2C_UNK func_0203e4e8(void *, s32);
+M2C_UNK func_021030ac(M2C_UNK, s8);
+s32 func_02103634();
+s32 func_ov003_021707ec(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 
-void func_ov003_0216e9c0(void *arg0) {
-    u8 *p;
-    u16 f4;
+void func_ov003_0216e9c0(Unk1 *arg0) {
+    u16 temp_r0;
+    Obj *p;
+    s32 zero;
 
-    p = (u8 *) arg0;
     if (func_ov003_021707ec(arg0, 1, 0x51, 0x52, 0x53, 0x54, 0x64) == 0) {
         return;
     }
     if (func_020398a4(arg0) != 0) {
-        u8 *x               = (u8 *) func_02103634() + 0x88;
-        *(s32 *) (x + 0x6C) = 0;
-        func_021030ac(2, *(s8 *) (p + 0x88));
+        p         = (Obj *) ((u8 *) func_02103634() + 0x88);
+        zero      = 0;
+        p->unk_6c = zero;
+        func_021030ac(2, arg0->unk_88);
     }
-    f4 = *(u16 *) (p + 0xF4);
-    if (f4 >= 0x4F && f4 < 0x63) {
+    temp_r0 = arg0->unk_f4;
+    if (((u32) temp_r0 >= 0x4FU) && ((u32) temp_r0 < 0x63U)) {
         func_0203e4e8(arg0, 0x438);
         return;
     }
-    func_0203e4e8(arg0, 11);
+    func_0203e4e8(arg0, 0xB);
 }

@@ -2,4 +2,3 @@
 #include "m2c.h"
 
 char data_021452f4[4] = "Car";
-char data_021452f8[8] = "WigA";

@@ -1,11 +1,14 @@
-/* compiler: 1.2/sp2p3 */
-#include "m2c.h"
-
-M2C_UNK func_02025594(void *);
-M2C_UNK func_020264e4(void *);
-
-void func_ov005_02161298(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x152) = 0x1A0;
-    func_020264e4(arg0);
-    func_02025594(arg0);
+/* compiler: 1.2/base */
+/* func_ov005_0216505c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+extern void func_020264e4(u8 *p);
+extern u8 func_02025594(u8 *p);
+u8 func_ov005_02161298(u8 *param_1) {
+    u8 uVar1;
+    *(u16 *) (param_1 + 0x152) = 0x1a0;
+    func_020264e4(param_1);
+    uVar1 = func_02025594(param_1);
+    return uVar1;
 }

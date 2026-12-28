@@ -1,13 +1,32 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020e2e10 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_020e2e10.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef signed long long s64;
-extern s32 data_0213f364[11];
-extern s32 data_0213f338[11];
+/* compiler: 1.2/base */
+/* func_020e2e10 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xa0];
+    u16 unk_a0;
+    u8 unk_a2[0x4];
+    u16 unk_a6;
+    u8 unk_a8[0xc];
+    s32 unk_b4;
+    u8 unk_b8[0x10];
+    s32 unk_c8;
+    s32 unk_cc;
+    s32 unk_d0;
+    s32 unk_d4;
+    s32 unk_d8;
+    s32 unk_dc;
+    s32 unk_e0;
+    s32 unk_e4;
+    s32 unk_e8;
+    u8 unk_ec[0xc];
+    s32 unk_f8;
+    u8 unk_fc[0x118];
+    s32 *unk_214;
+} Obj;
+
 typedef struct {
     s32 w[3];
 } T3;
@@ -18,17 +37,18 @@ typedef struct {
     s32 w[12];
 } T12;
 typedef struct {
-    T11 tbl;
-    T11 loc2;
-    T3 X;
-    T3 Y;
-    T3 Z;
+    T11 tbl;   /* sp+96  */
+    T11 loc2;  /* sp+140 */
+    T3 X;      /* sp+184 */
+    T3 Y;      /* sp+196 */
+    T3 Z;      /* sp+208 */
 } FT;
+
 extern void func_020c0f8c(void);
 extern void func_020c0f24(void);
 extern void func_020c0f08(void);
 extern void func_020c0ee8(void);
-extern u32 func_0205de3c(u32 a, u32 b);
+extern u32 _s32_div_f(u32 a, u32 b);
 extern void func_02105508(u8 *p, s32 a);
 extern void func_02067760(s32 *a, s32 *b, s32 *c);
 extern void func_02006a20(s32 *a, s32 *b);
@@ -37,14 +57,16 @@ extern void func_020c0d94(u8 *p);
 extern void func_0209be74(s32 a);
 extern u32 func_0210f3d4(u32 a, s32 b);
 extern void func_0210d570(u8 *p, s32 a, s32 *b, s32 *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+
 static inline void vset3(s32 *d, s32 a, s32 b, s32 c) {
     d[0] = a;
     d[1] = b;
     d[2] = c;
 }
+
 void func_020c0760(u8 *p1) {
     FT f;
-    s32 *piVar3 = *(s32 **) (p1 + 0x214);
+    s32 *piVar3 = ((Obj *) p1)->unk_214;
     T3 A        = {{0, 0, 0}};
     T3 B;
     s32 n;
@@ -52,16 +74,15 @@ void func_020c0760(u8 *p1) {
     s32 iv;
     s32 t;
     s32 *pv;
-    s32 *pa;
     s32 d;
 
-    *(s32 *) (p1 + 0xb4) += *(s32 *) (*(s32 **) piVar3);
+    ((Obj *) p1)->unk_b4 += *(s32 *) (*(s32 **) piVar3);
     if (piVar3[4] != 0 && piVar3[5] != 0) {
         n = piVar3[1];
         if (n > 0) {
             T12 loc          = *(T12 *) (p1 + 0x3c);
             *(T11 *) f.tbl.w = *(T11 *) data_0213f364;
-            idx              = func_0205de3c(n, piVar3[2]);
+            idx              = _s32_div_f(n, piVar3[2]);
             t                = f.tbl.w[idx];
             A.w[0]           = ((s32) (((s64) (loc.w[6]) * (t) + 0x800) >> 12));
             A.w[2]           = ((s32) (((s64) (loc.w[8]) * (t) + 0x800) >> 12));
@@ -70,42 +91,42 @@ void func_020c0760(u8 *p1) {
     *(T3 *) (piVar3 + 7) = A;
     if (piVar3[4] == 0) {
         func_02105508(p1, *(s32 *) (*(s32 **) piVar3 + 0x5c / 4));
-        vset3(f.X.w, *(s32 *) (p1 + 0xc8), *(s32 *) (p1 + 0xcc), *(s32 *) (p1 + 0xd0));
-        vset3(f.Y.w, *(s32 *) (p1 + 0xd4), *(s32 *) (p1 + 0xd8), *(s32 *) (p1 + 0xdc));
+        vset3(f.X.w, ((Obj *) p1)->unk_c8, ((Obj *) p1)->unk_cc, ((Obj *) p1)->unk_d0);
+        vset3(f.Y.w, ((Obj *) p1)->unk_d4, ((Obj *) p1)->unk_d8, ((Obj *) p1)->unk_dc);
         func_02067760(f.X.w, f.Y.w, f.Z.w);
         func_02006a20(f.X.w, f.X.w);
         func_02006a20(f.Z.w, f.Z.w);
         func_02067760(f.Z.w, f.X.w, f.Y.w);
-        *(s32 *) (p1 + 0xc8) = f.X.w[0];
-        *(s32 *) (p1 + 0xcc) = f.X.w[1];
-        *(s32 *) (p1 + 0xd0) = f.X.w[2];
-        *(s32 *) (p1 + 0xd4) = f.Y.w[0];
-        *(s32 *) (p1 + 0xd8) = f.Y.w[1];
-        *(s32 *) (p1 + 0xdc) = f.Y.w[2];
-        *(s32 *) (p1 + 0xe0) = f.Z.w[0];
-        *(s32 *) (p1 + 0xe4) = f.Z.w[1];
-        *(s32 *) (p1 + 0xe8) = f.Z.w[2];
+        ((Obj *) p1)->unk_c8 = f.X.w[0];
+        ((Obj *) p1)->unk_cc = f.X.w[1];
+        ((Obj *) p1)->unk_d0 = f.X.w[2];
+        ((Obj *) p1)->unk_d4 = f.Y.w[0];
+        ((Obj *) p1)->unk_d8 = f.Y.w[1];
+        ((Obj *) p1)->unk_dc = f.Y.w[2];
+        ((Obj *) p1)->unk_e0 = f.Z.w[0];
+        ((Obj *) p1)->unk_e4 = f.Z.w[1];
+        ((Obj *) p1)->unk_e8 = f.Z.w[2];
     }
     func_020678c4((s32 *) (p1 + 0xb0), A.w, B.w);
     func_020678c4((s32 *) (p1 + 0xbc), B.w, (s32 *) (p1 + 0xbc));
     func_020c0d94(p1);
-    pv                = *(s32 **) (p1 + 0x214);
+    pv                = ((Obj *) p1)->unk_214;
     *(T11 *) f.loc2.w = *(T11 *) data_0213f338;
-    idx               = func_0205de3c(pv[1], pv[2]);
+    idx               = _s32_div_f(pv[1], pv[2]);
     pv[1] -= (d = f.loc2.w[idx]);
     if (pv[1] < 0x78000) {
-        *(u16 *) (p1 + 0xa6) = 1;
+        ((Obj *) p1)->unk_a6 = 1;
     }
     if (pv[1] < 0) {
         pv[1]                = 0;
-        *(u16 *) (p1 + 0xa6) = 2;
+        ((Obj *) p1)->unk_a6 = 2;
     }
     if (pv[1] > 0) {
         func_0209be74(d);
     } else {
         func_0209be74(0);
     }
-    iv = func_0210f3d4(*(u16 *) (p1 + 0xa0), *(s32 *) (p1 + 0xf8));
-    func_0210d570(p1, *(s32 *) (p1 + 0xf8), (s32 *) (p1 + 0xfc), (s32 *) (p1 + 0x108), iv, (s32) func_020c0f8c, 0,
+    iv = func_0210f3d4(((Obj *) p1)->unk_a0, ((Obj *) p1)->unk_f8);
+    func_0210d570(p1, ((Obj *) p1)->unk_f8, (s32 *) (p1 + 0xfc), (s32 *) (p1 + 0x108), iv, (s32) func_020c0f8c, 0,
                   (s32) func_020c0f24, (s32) func_020c0f08, (s32) func_020c0ee8);
 }

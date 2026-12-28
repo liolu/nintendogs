@@ -1,22 +1,23 @@
-/* compiler: 1.2/sp2p3 */
-#include "m2c.h"
+/* compiler: 1.2/base */
+/* func_ov003_0217a958 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-M2C_UNK func_ov003_021773e4(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
-extern s32 *data_0214b904;
-
-void func_ov003_02176900(void *arg0) {
-    s32 var_r2;
-    u32 next;
-    u32 scaled;
-
-    var_r2 = 0;
-    if ((u32) M2C_FIELD(arg0, u16 *, 0xFC) >= 0x3C) {
-        next           = (u32) *data_0214b904 * 0x10DCDU + 1U;
-        scaled         = (u16) next * 0x3CU;
-        *data_0214b904 = (s32) next;
-        if ((u16) (scaled >> 0x10) == 0) {
-            var_r2 = 1;
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+} Obj;
+extern u8 data_0214b904[];
+extern void func_ov003_021773e4(u8 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+void func_ov003_02176900(Obj *param_1) {
+    s32 iVar1;
+    u32 uVar2;
+    iVar1 = 0;
+    if (param_1->unk_fc >= 0x3c) {
+        uVar2                    = **(u32 **) data_0214b904 * 0x10dcd + 1;
+        **(u32 **) data_0214b904 = uVar2;
+        if ((u16) (((u32) (u16) uVar2 * 0x3cu) >> 16) == 0) {
+            iVar1 = 1;
         }
     }
-    func_ov003_021773e4(arg0, -1, -1, 0, 1, var_r2, 0x17, 0x17);
+    func_ov003_021773e4((u8 *) param_1, -1, -1, 0, 1, iVar1, 0x17, 0x17);
 }

@@ -1,16 +1,17 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020f0b68 from projets/nintendogs-dachshund/src/auto/func_020f0b68.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef unsigned short u16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_020eed08(M2C_UNK, M2C_UNK *, M2C_UNK);
-extern M2C_UNK func_020eedd0(M2C_UNK, M2C_UNK *, M2C_UNK);
-extern M2C_UNK func_020eee24(s32, u16, s32);
-extern M2C_UNK data_02143bf0;
-extern M2C_UNK data_02143bfc;
-extern void *data_02154a94;
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x19c];
+    s32 unk_19c;
+} Obj;
+
+M2C_UNK func_020eed08(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK func_020eedd0(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK func_020eee24(s32, u16, s32);               /* extern */
+
 void func_020f0b68(void) {
     s32 var_r5;
 
@@ -24,5 +25,5 @@ void func_020f0b68(void) {
         var_r5 += 1;
     } while (var_r5 < 0xA);
     func_020eee24(0, 0xEU, 0);
-    (*(s32 *) ((s8 *) (data_02154a94) + (0x19C))) = 1;
+    ((Obj *) data_02154a94)->unk_19c = 1;
 }

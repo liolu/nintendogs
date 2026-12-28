@@ -1,0 +1,63 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[2];
+    s16 val;
+} Slot;
+
+s32 func_02044638(s32 arg0, s32 arg1);
+
+s32 func_020a03d0(s32 arg0, s32 arg1) {
+    Slot *table;
+    s16 count;
+    s16 i;
+    s16 v1;
+    s16 v2;
+    s32 diff;
+    Slot *base;
+
+    table = (Slot *) data_021537fc;
+    count = 0;
+    base  = (Slot *) func_02044638(arg0, arg1);
+    i     = 0;
+    while (i < 0x10) {
+        v1 = base[i].val;
+        v2 = table[i].val;
+        if (v2 == v1) {
+            goto check;
+        }
+        if (v1 == -1) {
+            if (v2 != -1) {
+                count++;
+                goto check;
+            }
+        }
+        if (v2 == -1) {
+            if (v1 != -1) {
+                count++;
+                goto check;
+            }
+        }
+        diff = v1 - v2;
+        if (diff <= 2) {
+            if (diff >= -2) {
+                count++;
+                goto check;
+            }
+        }
+        if (diff <= 2) {
+            if (diff >= -2) {
+                goto check;
+            }
+        }
+        return 0;
+    check:
+        if (count > 1) {
+            return 0;
+        }
+        i++;
+    }
+    return 1;
+}

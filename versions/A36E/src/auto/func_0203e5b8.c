@@ -1,120 +1,153 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0203e9d8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_0214b5d0[];
-extern char data_0214b904[];
-extern char data_021538c0[];
-// clang-format off
-asm void func_0203e5b8(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x4
-    ldr r1, =data_021538c0
-    ldr r1, [r1, #0x0]
-    ldrh r1, [r1, #0x0]
-    cmp r1, #0xa
-    addeq sp, sp, #0x4
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxeq lr
-    cmp r1, #0xc
-    addeq sp, sp, #0x4
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxeq lr
-    mov r9, #0x0
-    ldr r2, =data_0214b904
-    ldr r1, =data_0214b5d0
-    mov r7, r9
-    mov r6, r9
-    mov lr, r9
-    mov r3, #0x1
-L_0203e708:
-    cmp r9, #0x0
-    blt L_0203e718
-    cmp r9, #0x3
-    blt L_0203e720
-L_0203e718:
-    mov r5, r7
-    b L_0203e72c
-L_0203e720:
-    ldr r4, [r2, #0x0]
-    add r4, r4, r9, lsl #0x2
-    ldr r5, [r4, #0x54]
-L_0203e72c:
-    ldrsb r4, [r0, #0x88]
-    cmp r9, r4
-    beq L_0203e834
-    cmp r5, #0x0
-    beq L_0203e834
-    ldr r4, [r0, #0x9e8]
-    mov r10, r6
-    add r8, r4, #0x650
-L_0203e74c:
-    cmp r8, #0x0
-    beq L_0203e81c
-    ldr r4, [r5, #0x9e8]
-    ldr ip, [r8, #0x0]
-    ldr r11, [r4, #0x640]
-    add r4, r4, #0x640
-    cmp ip, r11
-    bne L_0203e81c
-    ldr ip, [r8, #0x4]
-    ldr r11, [r4, #0x4]
-    cmp ip, r11
-    bne L_0203e81c
-    ldrh ip, [r8, #0x8]
-    ldrh r11, [r4, #0x8]
-    cmp ip, r11
-    bne L_0203e81c
-    ldrh r11, [r8, #0xa]
-    ldrh r4, [r4, #0xa]
-    cmp r11, r4
-    bne L_0203e81c
-    ldr r10, [r1, #0x0]
-    add ip, r0, r9, lsl #0x1
-    ldr r4, [r10, #0x1c]
-    add r5, r8, #0x15
-    swpb r4, r4, [r5]
-    add r4, r10, #0x1c
-    ldr r5, [r4, #0x4]
-    add r11, r8, #0x14
-    swpb r5, r5, [r11]
-    add r5, r8, #0x13
-    ldr r11, [r4, #0x8]
-    add r4, r8, #0x12
-    swpb r11, r11, [r5]
-    add r5, r10, #0x2c
-    ldr r11, [r10, #0x2c]
-    add r10, r8, #0x11
-    swpb r11, r11, [r4]
-    add r11, r8, #0x10
-    ldr r4, [r5, #0x4]
-    add ip, ip, #0x100
-    swpb r4, r4, [r10]
-    add r4, r8, #0x16
-    ldr r10, [r5, #0x8]
-    add r5, r8, #0x17
-    swpb r10, r10, [r11]
-    add r10, r0, #0xd2
-    swpb r11, lr, [r4]
-    swpb r4, lr, [r5]
-    ldrh r4, [ip, #0x32]
-    strh r4, [r8, #0xe]
-    swpb r4, r3, [r10]
-    b L_0203e834
-L_0203e81c:
-    add r4, r10, #0x1
-    mov r4, r4, lsl #0x10
-    mov r10, r4, asr #0x10
-    cmp r10, #0x10
-    add r8, r8, #0x18
-    blt L_0203e74c
-L_0203e834:
-    add r4, r9, #0x1
-    mov r4, r4, lsl #0x10
-    mov r9, r4, asr #0x10
-    cmp r9, #0x3
-    blt L_0203e708
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x1c];
+    u32 unk_1c;
+    u8 unk_20[0xc];
+    u32 unk_2c;
+} Unk5;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u16 unk_08;
+    u16 unk_0a;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u16 unk_08;
+    u16 unk_0a;
+    u8 unk_0c[0x2];
+    u16 unk_0e;
+    u8 unk_10;
+    u8 unk_11;
+    u8 unk_12;
+    u8 unk_13;
+    u8 unk_14;
+    u8 unk_15;
+    u8 unk_16;
+    u8 unk_17;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x640];
+    u32 unk_640;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x9e8];
+    u8 *unk_9e8;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x49];
+    u8 unk_d2;
+    u8 unk_d3[0x915];
+    u8 *unk_9e8;
+} Obj;
+
+extern u8 *data_021538c0;
+extern u8 *data_0214b904;
+extern u8 *data_0214b5d0;
+
+void func_0203e5b8(Obj *p0) {
+    s32 i;
+    u32 z3;
+    u32 t0;
+    Unk4 *q;
+    u32 z1;
+    u32 z2;
+    u16 st;
+
+    st = *(u16 *) data_021538c0;
+    if (st == 10) {
+        return;
+    }
+    if (st == 12) {
+        return;
+    }
+    i  = 0;
+    z1 = i;
+    z2 = i;
+    z3 = i;
+top: {
+    s32 c;
+    Unk1 *val;
+    Unk3 *node;
+    Unk2 *other;
+    Unk5 *piv;
+    u32 *qa;
+    u32 *qb;
+
+    if (i < 0) {
+        goto zv;
+    }
+    if (i < 3) {
+        goto ld;
+    }
+zv:
+    val = (Unk1 *) z1;
+    goto chk;
+ld:
+    val = (Unk1 *) (*(u32 *) (data_0214b904 + (u32) i * 4 + 0x54));
+chk:
+    if (i == p0->unk_88) {
+        goto next;
+    }
+    if ((u32) val == 0) {
+        goto next;
+    }
+    node = (Unk3 *) (p0->unk_9e8 + 0x650);
+    c    = z2;
+srch:
+    if ((u8 *) node == 0) {
+        goto cnext;
+    }
+    other = (Unk2 *) (val->unk_9e8);
+    t0    = other->unk_640;
+    q     = (Unk4 *) ((u8 *) other + 1600);
+    if (*(u32 *) (u8 *) node != t0) {
+        goto cnext;
+    }
+    if (node->unk_04 != q->unk_04) {
+        goto cnext;
+    }
+    if (node->unk_08 != q->unk_08) {
+        goto cnext;
+    }
+    if (node->unk_0a != q->unk_0a) {
+        goto cnext;
+    }
+    piv          = (Unk5 *) data_0214b5d0;
+    node->unk_15 = (u8) (piv->unk_1c);
+    qa           = (u32 *) ((u8 *) piv + 0x1c);
+    node->unk_14 = (u8) (qa[1]);
+    node->unk_13 = (u8) (qa[2]);
+    node->unk_12 = (u8) (piv->unk_2c);
+    qb           = (u32 *) ((u8 *) piv + 0x2c);
+    node->unk_11 = (u8) (qb[1]);
+    node->unk_10 = (u8) (qb[2]);
+    node->unk_16 = (u8) z3;
+    node->unk_17 = (u8) z3;
+    node->unk_0e = *(u16 *) ((u8 *) p0 + 0x132 + (u32) i * 2);
+    p0->unk_d2   = (u8) 1;
+    goto next;
+cnext:
+    c    = (s16) (c + 1);
+    node = (Unk3 *) ((u8 *) node + 24);
+    if (c < 16) {
+        goto srch;
+    }
+next:;
 }
-// clang-format on
+    i = (s16) (i + 1);
+    if (i < 3) {
+        goto top;
+    }
+}

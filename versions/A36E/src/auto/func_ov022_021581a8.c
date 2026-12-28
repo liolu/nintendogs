@@ -1,0 +1,122 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_strength_reduction off" */
+/* func_ov022_0215c1c8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+extern u8 data_ov022_02158688[];
+extern u8 data_ov022_021586a0[];
+extern u8 data_ov022_021586b8[];
+extern u8 data_ov022_021586d0[];
+extern u8 data_ov022_021586e8[];
+extern s32 data_ov022_02158680;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x38];
+    u32 unk_38;
+    u8 unk_3c[0x3c];
+    u8 *unk_78;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+} Obj;
+
+extern void func_ov022_02158548(void);
+extern void func_ov022_0215851c(void);
+extern void func_ov022_021584d8(void);
+extern void func_ov022_0215853c(void);
+extern void func_0208bab0(int a);
+extern u32 *func_0208cb54(int a, int b);
+extern s32 func_020897f4(int a, int b);
+extern void func_020896b0(int a);
+extern s32 func_02089958(int a, int b);
+extern void func_0208ca98(void);
+extern void func_0208b900(void *a);
+extern u8 *func_0208b868(int a, void *b);
+extern u32 func_0208cd80(void *a, int b);
+extern u8 *func_0208d218(int a, int b, int c);
+extern void func_0208cca0(int a, int b);
+extern void func_0208cc5c(int a, int b);
+extern void func_0208d0f0(int a, int b, int c);
+extern s32 func_02089770(int a, int b);
+extern void func_0208bb80(int a, int b);
+extern void func_0208cefc(int a, int b);
+extern void func_0208d164(int a, int b, int c);
+extern void func_0208cf74(int a, int b);
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
+}
+
+typedef struct {
+    u16 w[2];
+    u32 fn;
+} Blk;
+
+u8 *func_ov022_021581a8(int param_1) {
+    u32 *puVar5;
+    s32 t;
+    u32 *local_38[2];
+    u8 *puVar7;
+    u8 *puVar6;
+    u8 *puVar10;
+    s32 iVar3;
+    u32 *puVar4;
+    s16 i;
+    Blk local_10;
+    u32 *puVar2;
+
+    func_0208bab0(param_1);
+    puVar2      = func_0208cb54(param_1, 0);
+    puVar5      = func_0208cb54(param_1, func_020897f4(param_1, (int) data_ov022_02158688));
+    puVar4      = func_0208cb54(param_1, func_020897f4(param_1, (int) data_ov022_021586a0));
+    local_38[0] = func_0208cb54(param_1, func_020897f4(param_1, (int) data_ov022_021586b8));
+    local_38[1] = func_0208cb54(param_1, func_020897f4(param_1, (int) data_ov022_021586d0));
+    func_020896b0(param_1);
+    t                                     = func_02089958(param_1, 0);
+    ((Obj *) data_ov022_02158700)->unk_08 = t;
+    t                                     = func_02089958(param_1, 4);
+    ((Obj *) data_ov022_02158700)->unk_0c = t;
+    func_0208ca98();
+    func_0208b900(&local_10);
+    local_10.fn = (u32) func_ov022_02158548;
+    puVar6      = func_0208b868(param_1, &local_10);
+    iVar3       = func_0208cd80(puVar6, 0);
+    puVar7      = func_0208d218(param_1, 0x88, (int) puVar4);
+    func_0208cca0(iVar3, (int) puVar7);
+    puVar7 = func_0208d218(param_1, 0x88, (int) puVar5);
+    func_0208cc5c((int) puVar7, (int) func_ov022_0215851c);
+    func_0208d0f0((int) puVar7, param_1, 1);
+    puVar10 = ((Unk1 *) puVar7)->unk_78;
+    func_0208bb80((int) puVar10, func_02089770(param_1, (int) data_ov022_021586e8));
+    ((Unk2 *) puVar10)->unk_08 = data_ov022_02158680;
+    SwapByte(0, (u8 *) puVar10);
+    func_0208cca0(iVar3, (int) puVar7);
+    i = 0;
+    do {
+        puVar7                    = func_0208d218(param_1, 0x88, (int) local_38[i & 1]);
+        ((Unk1 *) puVar7)->unk_38 = (u32) (i * 0x64000);
+        func_0208cc5c((int) puVar7, (int) func_ov022_021584d8);
+        func_0208cca0(iVar3, (int) puVar7);
+        i++;
+    } while (i < 4);
+    puVar7                                = func_0208d218(param_1, 0x88, (int) puVar2);
+    ((Obj *) data_ov022_02158700)->unk_04 = (u32) puVar7;
+    func_0208cca0(iVar3, (int) puVar7);
+    func_0208cefc((int) puVar7, 0x2108);
+    func_0208d164((int) puVar7, param_1, 1);
+    func_0208cf74((int) puVar7, ((Obj *) data_ov022_02158700)->unk_0c);
+    func_0208cc5c((int) puVar7, (int) func_ov022_0215853c);
+    return puVar6;
+}

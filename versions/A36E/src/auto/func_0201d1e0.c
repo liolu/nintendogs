@@ -1,128 +1,140 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0201d1f0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0203566c();
-extern void func_02039488();
-extern void func_020394c4();
-extern void func_02039500();
-extern void func_0203954c();
-extern void func_0203958c();
-extern void func_020395cc();
-// clang-format off
-asm void func_0201d1e0(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    ldrsb r1, [r4, #0x8b]
-    cmp r1, #0x5
-    addls pc, pc, r1, lsl #0x2
-    b L_0201d368
-L_0201d1f8:
-    b L_0201d364
-    b L_0201d358
-    b L_0201d34c
-    b L_0201d260
-    b L_0201d254
-    b L_0201d210
-L_0201d210:
-    bl func_02039488
-    mov r0, r4
-    bl func_0203566c
-    cmp r0, #0x0
-    ldmeqfd sp!, {r4, lr}
-    bxeq lr
-    add r1, r4, #0x97
-    mov r0, #0x6
-    swpb r0, r0, [r1]
-    add r1, r4, #0x94
-    mov r0, #0x0
-    swpb r0, r0, [r1]
-    add r1, r4, #0x93
-    ldrsb r0, [r4, #0x94]
-    swpb r0, r0, [r1]
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_0201d254:
-    bl func_020394c4
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_0201d260:
-    bl func_02039500
-    ldrsb r0, [r4, #0x93]
-    cmp r0, #0x14
-    addls pc, pc, r0, lsl #0x2
-    b L_0201d368
-L_0201d274:
-    b L_0201d368
-    b L_0201d368
-    b L_0201d368
-    b L_0201d368
-    b L_0201d2c8
-    b L_0201d2c8
-    b L_0201d2c8
-    b L_0201d2c8
-    b L_0201d2c8
-    b L_0201d2c8
-    b L_0201d2c8
-    b L_0201d2c8
-    b L_0201d2c8
-    b L_0201d2c8
-    b L_0201d368
-    b L_0201d368
-    b L_0201d368
-    b L_0201d368
-    b L_0201d368
-    b L_0201d368
-    b L_0201d2c8
-L_0201d2c8:
-    add r0, r4, #0x100
-    ldrsh r0, [r0, #0x54]
-    cmp r0, #0xa
-    bgt L_0201d308
-    cmp r0, #0x7
-    blt L_0201d2f8
-    cmp r0, #0x7
-    beq L_0201d32c
-    cmp r0, #0xa
-    beq L_0201d32c
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_0201d2f8:
-    cmp r0, #0x1
-    beq L_0201d32c
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_0201d308:
-    cmp r0, #0x32
-    bgt L_0201d320
-    cmp r0, #0x32
-    beq L_0201d32c
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_0201d320:
-    cmp r0, #0x33
-    ldmnefd sp!, {r4, lr}
-    bxne lr
-L_0201d32c:
-    add r1, r4, #0x94
-    mov r0, #0x0
-    swpb r0, r0, [r1]
-    add r1, r4, #0x93
-    ldrsb r0, [r4, #0x94]
-    swpb r0, r0, [r1]
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_0201d34c:
-    bl func_0203954c
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_0201d358:
-    bl func_0203958c
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_0201d364:
-    bl func_020395cc
-L_0201d368:
-    ldmfd sp!, {r4, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x8b];
+    s8 unk_8b;
+    u8 unk_8c[0x7];
+    s8 unk_93;
+    s8 unk_94;
+    u8 unk_95[0xbf];
+    s16 unk_154;
+} Obj;
+
+extern u32 func_020395cc(u8 *);
+extern u32 func_0203958c(u8 *);
+extern u32 func_0203954c(u8 *);
+extern u32 func_020394c4(u8 *);
+extern void func_02039488(u8 *);
+extern u8 func_0203566c(u8 *);
+extern void func_02039500(u8 *);
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) (p) = (u8) (v);
+    return old;
 }
-// clang-format on
+
+void func_0201d1e0(u8 *param_1) {
+    s8 c;
+    u8 bVar1;
+    u8 bVar2;
+    s16 w;
+    u32 ret;
+
+    switch (((Obj *) param_1)->unk_8b) {
+        case 5:
+            func_02039488(param_1);
+            bVar2 = func_0203566c(param_1);
+            if (bVar2 == 0) {
+                return;
+            }
+            SwapByte(6, (u8 *) (param_1 + 151));
+            SwapByte(0, (u8 *) (param_1 + 148));
+            bVar1 = SwapByte(((Obj *) param_1)->unk_94, (u8 *) (param_1 + 147));
+            return;
+        case 4: {
+            func_020394c4(param_1);
+            return;
+        }
+        case 3:
+            goto c3;
+        case 2:
+            goto c2;
+        case 1:
+            goto c1;
+        case 0:
+            goto c0;
+        default:
+            goto fin;
+    }
+c3:
+    func_02039500(param_1);
+    c   = ((Obj *) param_1)->unk_93;
+    ret = (u32) (s32) c;
+    switch (c) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 14:
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+        case 19:
+            goto fin;
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 20:
+            goto tail;
+        default:
+            goto fin;
+    }
+tail:
+    w = ((Obj *) param_1)->unk_154;
+    if (w > 10) {
+        goto hi;
+    }
+    if (w < 7) {
+        goto lo;
+    }
+    if (w == 7) {
+        goto sw;
+    }
+    if (w == 10) {
+        goto sw;
+    }
+    return;
+lo:
+    if (w == 1) {
+        goto sw;
+    }
+    return;
+hi:
+    if (w > 50) {
+        goto hi2;
+    }
+    if (w == 50) {
+        goto sw;
+    }
+    return;
+hi2:
+    if (w != 51) {
+        return;
+    }
+sw:
+    SwapByte(0, (u8 *) (param_1 + 148));
+    bVar1 = SwapByte(((Obj *) param_1)->unk_94, (u8 *) (param_1 + 147));
+    return;
+c2: {
+    func_0203954c(param_1);
+    return;
+}
+c1: {
+    func_0203958c(param_1);
+    return;
+}
+c0:
+    ret = func_020395cc(param_1);
+fin:
+}

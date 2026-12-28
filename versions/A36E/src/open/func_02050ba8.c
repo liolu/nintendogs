@@ -1,0 +1,96 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x18c];
+    s32 unk_18c;
+    u8 unk_190[0x4];
+    s32 unk_194;
+    u8 unk_198[0x108];
+    s32 unk_2a0;
+    u8 unk_2a4[0x4];
+    s32 unk_2a8;
+} Obj;
+s32 func_0202da0c(void);
+void func_0203e4e8(s32 arg0, s32 arg1);
+void func_02027658(s32 arg0, s32 *arg1);
+s32 func_02050ba8(Obj *arg0, s32 arg1) {
+    s32 v0[3];
+    s32 v1[3];
+    s32 v2[3];
+    u32 *p;
+    u32 seed;
+    u16 bit;
+    s32 d0;
+    s32 d2;
+    s32 sum;
+    s16 sel;
+
+    switch (func_0202da0c()) {
+        case 1:
+        case 2:
+        case 3:
+            func_02027658(arg1, v0);
+            d0  = v0[0] - arg0->unk_2a0;
+            d2  = v0[2] - arg0->unk_2a8;
+            sum = (s32) (((s64) d0 * arg0->unk_18c + 0x800) >> 12) + (s32) (((s64) d2 * arg0->unk_194 + 0x800) >> 12);
+            sel = (s16) (sum <= 0);
+            if (sel == 0) {
+                func_0203e4e8((s32) arg0, 0x2B0);
+            } else {
+                func_0203e4e8((s32) arg0, 0x2AF);
+            }
+            return 1;
+        case 4:
+        case 5:
+        case 6:
+            func_0203e4e8((s32) arg0, 0x2B9);
+            return 1;
+        case 7:
+        case 9:
+        case 11:
+        case 13:
+            func_0203e4e8((s32) arg0, 0x2C3);
+            return 1;
+        case 8:
+        case 10:
+        case 12:
+        case 14:
+            func_0203e4e8((s32) arg0, 0x2C8);
+            return 1;
+        case 0:
+            p    = (u32 *) data_0214b904;
+            seed = *p * 0x10DCD + 1;
+            *p   = seed;
+            bit  = (u16) ((seed << 16) >> 31);
+            switch (bit) {
+                case 0:
+                    func_02027658(arg1, v1);
+                    d0  = v1[0] - arg0->unk_2a0;
+                    d2  = v1[2] - arg0->unk_2a8;
+                    sum = (s32) (((s64) d0 * arg0->unk_18c + 0x800) >> 12) + (s32) (((s64) d2 * arg0->unk_194 + 0x800) >> 12);
+                    sel = (s16) (sum <= 0);
+                    if (sel == 0) {
+                        func_0203e4e8((s32) arg0, 0x2A8);
+                    } else {
+                        func_0203e4e8((s32) arg0, 0x2A7);
+                    }
+                    return 1;
+                case 1:
+                    func_02027658(arg1, v2);
+                    d0  = v2[0] - arg0->unk_2a0;
+                    d2  = v2[2] - arg0->unk_2a8;
+                    sum = (s32) (((s64) d0 * arg0->unk_18c + 0x800) >> 12) + (s32) (((s64) d2 * arg0->unk_194 + 0x800) >> 12);
+                    sel = (s16) (sum <= 0);
+                    if (sel == 0) {
+                        func_0203e4e8((s32) arg0, 0x2A6);
+                    } else {
+                        func_0203e4e8((s32) arg0, 0x2A5);
+                    }
+                    return 1;
+            }
+            break;
+    }
+    return 0;
+}

@@ -1,183 +1,161 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02048680 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02028714();
-extern void func_020353c8();
-extern void func_0203552c();
-extern void func_020357e8();
-extern void func_02036178();
-extern void func_0203e4e8();
-extern void func_0204ff30();
-// clang-format off
-asm void func_0204824c(void) {
-    stmfd sp!, {r4, r5, r6, r7, lr}
-    sub sp, sp, #0x4
-    mov r7, r0
-    mov r6, r1
-    mov r5, r2
-    bl func_02036178
-    mov r4, r0
-    cmp r7, #0x0
-    ldrh r1, [r7, #0xfc]
-    beq L_020483d0
-    ldr r0, [r7, #0x484]
-    mov r0, r0, lsl #0x18
-    movs r0, r0, asr #0x18
-    beq L_020483c8
-    cmp r0, #0x1
-    beq L_020483b8
-    cmp r0, #0x2
-    bne L_020483d0
-    cmp r1, #0x64
-    movlo r1, #0x3
-    movhs r1, #0x4
-    b L_020483d4
-L_020483b8:
-    cmp r1, #0x1f4
-    movlo r1, #0x5
-    movhs r1, #0x6
-    b L_020483d4
-L_020483c8:
-    mov r1, #0x1
-    b L_020483d4
-L_020483d0:
-    mov r1, #0x1
-L_020483d4:
-    add r2, r7, #0x97
-    mov r0, r7
-    swpb r1, r1, [r2]
-    bl func_020357e8
-    mov r0, r7
-    mov r1, #0xf
-    mov r2, #0x0
-    bl func_02028714
-    cmp r0, #0x0
-    beq L_0204848c
-    cmp r6, #0x8
-    addls pc, pc, r6, lsl #0x2
-    b L_020485a8
-L_02048408:
-    b L_0204842c
-    b L_0204842c
-    b L_0204842c
-    b L_0204842c
-    b L_02048444
-    b L_020485a8
-    b L_020485a8
-    b L_0204845c
-    b L_02048474
-L_0204842c:
-    ldr r1, =0x2b5
-    mov r0, r7
-    bl func_0203e4e8
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, lr}
-    bx lr
-L_02048444:
-    ldr r1, =0x2bf
-    mov r0, r7
-    bl func_0203e4e8
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, lr}
-    bx lr
-L_0204845c:
-    ldr r1, =0x2bf
-    mov r0, r7
-    bl func_0203e4e8
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, lr}
-    bx lr
-L_02048474:
-    ldr r1, =0x2bf
-    mov r0, r7
-    bl func_0203e4e8
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, lr}
-    bx lr
-L_0204848c:
-    mov r0, r7
-    mov r1, #0x0
-    bl func_0203552c
-    cmp r0, #0x0
-    addne sp, sp, #0x4
-    ldmnefd sp!, {r4, r5, r6, r7, lr}
-    bxne lr
-    mov r0, r7
-    mov r1, #0x0
-    bl func_020353c8
-    cmp r0, #0x0
-    addne sp, sp, #0x4
-    ldmnefd sp!, {r4, r5, r6, r7, lr}
-    bxne lr
-    cmp r4, #0x0
-    beq L_020484f8
-    ldrsh r1, [r4, #0xea]
-    ldr r0, =0x295
-    cmp r1, r0
-    blt L_020484ec
-    ldr r0, =0x299
-    cmp r1, r0
-    movle r0, #0x1
-    ble L_020484f0
-L_020484ec:
-    mov r0, #0x0
-L_020484f0:
-    cmp r0, #0x0
-    bne L_02048588
-L_020484f8:
-    cmp r6, #0x8
-    addls pc, pc, r6, lsl #0x2
-    b L_020485a8
-L_02048504:
-    b L_02048528
-    b L_02048528
-    b L_02048528
-    b L_02048528
-    b L_02048540
-    b L_020485a8
-    b L_020485a8
-    b L_02048558
-    b L_02048570
-L_02048528:
-    ldr r1, =0x2b5
-    mov r0, r7
-    bl func_0203e4e8
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, lr}
-    bx lr
-L_02048540:
-    ldr r1, =0x2bf
-    mov r0, r7
-    bl func_0203e4e8
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, lr}
-    bx lr
-L_02048558:
-    ldr r1, =0x2bf
-    mov r0, r7
-    bl func_0203e4e8
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, lr}
-    bx lr
-L_02048570:
-    ldr r1, =0x2bf
-    mov r0, r7
-    bl func_0203e4e8
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, lr}
-    bx lr
-L_02048588:
-    cmp r5, #0x0
-    addeq sp, sp, #0x4
-    ldmeqfd sp!, {r4, r5, r6, r7, lr}
-    bxeq lr
-    mov r0, r7
-    mov r1, r4
-    mov r2, r6
-    bl func_0204ff30
-L_020485a8:
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+    u8 unk_fe[0x386];
+    u32 unk_484;
+} Obj;
+
+extern s32 func_02036178(u8 *p);
+extern void func_020357e8(u8 *p);
+extern s32 func_02028714(u8 *p, u32 a, u32 b);
+extern s32 func_0203552c(u8 *p, u32 b);
+extern s32 func_020353c8(u8 *p, u32 b);
+extern void func_0203e4e8(u8 *p, u32 a);
+extern void func_0204ff30(u8 *p, s32 a, u32 b);
+
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
 }
-// clang-format on
+
+void func_0204824c(u8 *param_1, u32 param_2, s32 param_3) {
+    s32 iVar3;
+    s32 iVar4;
+    u32 uVar5;
+    u32 x0;
+    s8 cVar1;
+    s32 x;
+    s32 bb;
+
+    iVar3 = func_02036178(param_1);
+    x0    = ((Obj *) param_1)->unk_fc;
+    if (param_1 == 0) {
+        goto Ldef;
+    }
+    cVar1 = (s8) ((Obj *) param_1)->unk_484;
+    if (cVar1 == 0) {
+        goto Lz;
+    }
+    if (cVar1 == 1) {
+        goto L500;
+    }
+    if (cVar1 != 2) {
+        goto Ldef;
+    }
+    uVar5 = (x0 < 100) ? 3 : 4;
+    goto Ljoin;
+L500:
+    uVar5 = (x0 < 500) ? 5 : 6;
+    goto Ljoin;
+Lz:
+    uVar5 = 1;
+    goto Ljoin;
+Ldef:
+    uVar5 = 1;
+Ljoin:
+    SwapByte(uVar5, (u8 *) (param_1 + 0x97));
+    func_020357e8(param_1);
+    iVar4 = func_02028714(param_1, 15, 0);
+    if (iVar4 == 0) {
+        goto Lnon;
+    }
+    switch (param_2) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            goto L2b5;
+        case 4:
+            goto L4;
+        case 5:
+        case 6:
+            goto Lend;
+        case 7:
+            goto L7;
+        case 8:
+            goto L8;
+        default:
+            goto Lend;
+    }
+L2b5:
+    func_0203e4e8(param_1, 0x2b5);
+    return;
+L4:
+    func_0203e4e8(param_1, 0x2bf);
+    return;
+L7:
+    func_0203e4e8(param_1, 0x2bf);
+    return;
+L8:
+    func_0203e4e8(param_1, 0x2bf);
+    return;
+Lnon:
+    if (func_0203552c(param_1, 0) != 0) {
+        return;
+    }
+    if (func_020353c8(param_1, 0) != 0) {
+        return;
+    }
+    if (iVar3 == 0) {
+        goto Ls2;
+    }
+    x = ((Unk1 *) iVar3)->unk_ea;
+    if (x < 0x295) {
+        goto zb;
+    }
+    if (x <= 0x299) {
+        bb = 1;
+        goto tb;
+    }
+zb:
+    bb = 0;
+tb:
+    if (bb != 0) {
+        goto Lcall;
+    }
+Ls2:
+    switch (param_2) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            goto M2b5;
+        case 4:
+            goto M4;
+        case 5:
+        case 6:
+            goto Lend;
+        case 7:
+            goto M7;
+        case 8:
+            goto M8;
+        default:
+            goto Lend;
+    }
+M2b5:
+    func_0203e4e8(param_1, 0x2b5);
+    return;
+M4:
+    func_0203e4e8(param_1, 0x2bf);
+    return;
+M7:
+    func_0203e4e8(param_1, 0x2bf);
+    return;
+M8:
+    func_0203e4e8(param_1, 0x2bf);
+    return;
+Lcall:
+    if (param_3 != 0) {
+        func_0204ff30(param_1, iVar3, param_2);
+    }
+    return;
+Lend:
+}

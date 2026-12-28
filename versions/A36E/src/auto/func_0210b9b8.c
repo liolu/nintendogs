@@ -1,14 +1,21 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0210e51c from projets/nintendogs-shiba-friends/src/donor/func_0210e51c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020c4748 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x16];
+    s32 unk_a8;
+} Obj;
+
 typedef struct {
     s32 w[3];
 } T12;
+
 extern void func_0204486c(s32 a);
-void func_0210b9b8(u8 *param_1) {
+
+void func_0210b9b8(Obj *param_1) {
     s32 iVar2;
     s32 iVar3;
     s32 bVar1;
@@ -16,8 +23,8 @@ void func_0210b9b8(u8 *param_1) {
     s32 v[3];
     int iVar4;
     int lim;
-    func_0204486c(*(s16 *) (156 + param_1));
-    *(T12 *) v = *(T12 *) (*(u8 **) (0x214 + param_1) + 192);
+    func_0204486c(*(s16 *) (156 + (u8 *) param_1));
+    *(T12 *) v = *(T12 *) (*(u8 **) (0x214 + (u8 *) param_1) + 192);
     if (v[0] > 8192) {
         bVar1 = 1;
         goto test;
@@ -53,15 +60,15 @@ test:
         if (0 >= iVar2) {
             iVar2 = -iVar2;
         }
-        iVar5 = *(s32 *) (0xa8 + param_1) + ((iVar3 + iVar4 + iVar2) << ((*(s16 *) (param_1 + 144) == 3) + 6));
-        *(s32 *) (param_1 + 0xa8) = iVar5;
+        iVar5           = *(s32 *) (0xa8 + (u8 *) param_1) + ((iVar3 + iVar4 + iVar2) << ((param_1->unk_90 == 3) + 6));
+        param_1->unk_a8 = iVar5;
     }
-    *(s32 *) (0xa8 + param_1) = *(s32 *) (param_1 + 0xa8) - 0xa000;
-    lim                       = 0x07530000;
-    if (lim < *(s32 *) (0xa8 + param_1)) {
-        *(s32 *) (0xa8 + param_1) = lim;
+    *(s32 *) (0xa8 + (u8 *) param_1) = param_1->unk_a8 - 0xa000;
+    lim                              = 0x07530000;
+    if (lim < *(s32 *) (0xa8 + (u8 *) param_1)) {
+        *(s32 *) (0xa8 + (u8 *) param_1) = lim;
     }
-    if (*(s32 *) (param_1 + 0xa8) < 0x3e8000) {
-        *(s32 *) (0xa8 + param_1) = 0x3e8000;
+    if (param_1->unk_a8 < 0x3e8000) {
+        *(s32 *) (0xa8 + (u8 *) param_1) = 0x3e8000;
     }
 }

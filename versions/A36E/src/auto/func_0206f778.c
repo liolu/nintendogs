@@ -1,7 +1,8 @@
+#include "engine.h"
 #include "m2c.h"
 
-extern s16 data_0214d400;
+#include "globals.h"
 
-void func_0206f778(s16 arg0) {
-    data_0214d400 = arg0;
+void func_0206f778(s32 arg0) {
+    data_0214d400 = (s16) arg0;
 }

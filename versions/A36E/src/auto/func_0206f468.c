@@ -1,5 +1,25 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    u8 unk_08[0x20];
+    s32 unk_28;
+    s32 unk_2c;
+    u16 unk_30;
+    s16 unk_32;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x28];
+    void *unk_28;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x28];
+    void *unk_28;
+} Obj;
 
 M2C_UNK func_0206c380(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_0206c414(s32, void *, M2C_UNK);        /* extern */
@@ -8,39 +28,39 @@ void *func_0206f6b8();                              /* extern */
 s32 func_02080448();                                /* extern */
 M2C_UNK func_0208045c(s32);                         /* extern */
 
-s32 func_0206f468(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5) {
+s32 func_0206f468(Unk2 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5) {
     s32 temp_r4;
-    void *var_r0;
-    void *var_r1;
+    Obj *var_r0;
+    Unk1 *var_r1;
 
     temp_r4 = func_02080448();
     if (func_0206f6b8() == NULL) {
         func_0206f6a8(arg0);
     } else {
-        var_r0 = func_0206f6b8();
-        var_r1 = M2C_FIELD(var_r0, void **, 0x28);
+        var_r0 = (Obj *) func_0206f6b8();
+        var_r1 = (Unk1 *) (var_r0->unk_28);
         if (var_r1 != NULL) {
             do {
-                var_r0 = var_r1;
-                var_r1 = M2C_FIELD(var_r1, void **, 0x28);
+                var_r0 = (Obj *) var_r1;
+                var_r1 = (Unk1 *) (var_r1->unk_28);
             } while (var_r1 != NULL);
         }
-        M2C_FIELD(var_r0, void **, 0x28) = arg0;
+        var_r0->unk_28 = arg0;
     }
     if (arg3 == 0) {
-        M2C_FIELD(arg0, s16 *, 0x32) = 1;
+        arg0->unk_32 = 1;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x2C) = arg3;
-        M2C_FIELD(arg0, s16 *, 0x32) = 0;
+        arg0->unk_2c = arg3;
+        arg0->unk_32 = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0)    = arg1;
-    M2C_FIELD(arg0, s32 *, 4)    = arg4;
-    M2C_FIELD(arg0, u16 *, 0x30) = arg5;
+    arg0->unk_28 = 0;
+    arg0->unk_00 = arg1;
+    arg0->unk_04 = arg4;
+    arg0->unk_30 = arg5;
     if (arg2 != 0) {
-        func_0206c414(arg2, arg0 + 8, 0x20);
+        func_0206c414(arg2, (u8 *) arg0 + 8, 0x20);
     } else {
-        func_0206c380(arg0 + 8, 0, 0x20);
+        func_0206c380((u8 *) arg0 + 8, 0, 0x20);
     }
     func_0208045c(temp_r4);
     return 1;

@@ -1,60 +1,78 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0210acb8 from projets/nintendogs-shiba-friends/src/donor/func_0210acb8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020c0d38 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x1c];
+    u32 unk_1c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+    u8 unk_22[0x6e];
+    s16 unk_90;
+    u8 unk_92[0x6];
+    s16 unk_98;
+    u8 unk_9a[0xe];
+    u32 unk_a8;
+    u8 unk_ac[0xdc];
+    u32 unk_188;
+    u8 unk_18c[0x88];
+    u8 *unk_214;
+} Obj;
+
 typedef struct {
     u32 w[3];
 } T12;
+
 extern s32 func_01ffdb08(s32 a);
 extern void func_02104ac8(u8 *p);
 extern void func_02104ad8(u8 *p);
 extern void func_02105724(u8 *p, u32 *a, u32 b);
 extern void func_0211a01c(u8 *a, u32 *b);
 extern void func_02028188(s32 a);
-void func_02107fa8(u8 *param_1) {
-    u8 *piVar1;
+
+void func_02107fa8(Obj *param_1) {
+    Unk1 *piVar1;
     u32 aiStack_18[3];
-    switch (*(s16 *) (param_1 + 0x90)) {
+    switch (param_1->unk_90) {
         case 0:
-            func_02104ac8(param_1);
+            func_02104ac8((u8 *) param_1);
             return;
         case 1:
             break;
         case 2:
-            piVar1 = *(u8 **) (param_1 + 0x214);
-            func_02104ad8(param_1);
-            *(u16 *) (param_1 + 0x20) = *(u16 *) (param_1 + 0x20) | 0x10;
-            func_02105724(param_1, aiStack_18, 0x8000);
-            func_0211a01c(piVar1, aiStack_18);
-            *(u32 *) (piVar1 + 0x1c) = 0;
+            piVar1 = (Unk1 *) (param_1->unk_214);
+            func_02104ad8((u8 *) param_1);
+            param_1->unk_20 = param_1->unk_20 | 0x10;
+            func_02105724((u8 *) param_1, aiStack_18, 0x8000);
+            func_0211a01c((u8 *) piVar1, aiStack_18);
+            piVar1->unk_1c = 0;
             return;
         case 3:
-            *(u32 *) (*(u8 **) (param_1 + 0x214) + 0x1c) = 0;
-            *(u32 *) (param_1 + 0xa8)                    = 0;
+            *(u32 *) (param_1->unk_214 + 0x1c) = 0;
+            param_1->unk_a8                    = 0;
             return;
         case 4: {
-            s32 rv = func_01ffdb08(*(s16 *) (param_1 + 0x98));
-            if (*(u32 *) (param_1 + 0x188) == 0) {
+            s32 rv = func_01ffdb08(param_1->unk_98);
+            if (param_1->unk_188 == 0) {
                 func_02028188(rv);
-                *(u32 *) (param_1 + 0x188) = 1;
+                param_1->unk_188 = 1;
             }
         }
-            *(T12 *) (param_1 + 380) = *(T12 *) (param_1 + 188);
+            *(T12 *) ((u8 *) param_1 + 380) = *(T12 *) ((u8 *) param_1 + 188);
             return;
         case 5:
-            func_01ffdb08(*(s16 *) (param_1 + 0x98));
+            func_01ffdb08(param_1->unk_98);
             return;
         case 6:
-            func_01ffdb08(*(s16 *) (param_1 + 0x98));
+            func_01ffdb08(param_1->unk_98);
             return;
         case 7:
-            func_01ffdb08(*(s16 *) (param_1 + 0x98));
+            func_01ffdb08(param_1->unk_98);
             return;
         case 8:
-            func_01ffdb08(*(s16 *) (param_1 + 0x98));
+            func_01ffdb08(param_1->unk_98);
     }
 }

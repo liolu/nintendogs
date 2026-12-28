@@ -1,20 +1,21 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_020010a4();                            /* extern */
-M2C_UNK func_02002cb8();                            /* extern */
-M2C_UNK func_02065450();                            /* extern */
-M2C_UNK func_0206c6c0();                            /* extern */
-M2C_UNK func_0206c6e4();                            /* extern */
-M2C_UNK func_0207e758();                            /* extern */
-M2C_UNK func_0207eab0();                            /* extern */
-M2C_UNK func_0207f044();                            /* extern */
-M2C_UNK func_0207fd54();                            /* extern */
-M2C_UNK func_0207fde8();                            /* extern */
-M2C_UNK func_020800ec();                            /* extern */
-M2C_UNK func_020803c4();                            /* extern */
-M2C_UNK func_020805cc();                            /* extern */
-M2C_UNK func_02080770();                            /* extern */
+void func_020010a4(void);
+void func_02002cb8(void);
+void func_02065450(void);
+void func_0206c6c0(void);
+void func_0206c6e4(void);
+void func_0207e758(void);
+void func_0207eab0(void);
+void func_0207f044(void);
+void func_0207fd54(void);
+void func_0207fde8(void);
+void func_020800ec(void);
+void func_020803c4(void);
+void func_020805cc(void);
+void func_02080770(void);
 
 void func_0207faa4(void) {
     func_0207fde8();

@@ -1,17 +1,22 @@
 /* compiler: 1.2/sp2p3 */
-#include "engine.h"
 #include "m2c.h"
 
-void func_ov005_02161b74(M2C_UNK);
-void func_ov005_02161ed0(M2C_UNK);
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+} Obj;
 
-void func_ov005_02161b1c(s32 arg0) {
-    s16 temp_r1;
+void func_ov005_02161b74(void *);
+void func_ov005_02161ed0(void *);
 
-    temp_r1 = M2C_FIELD(arg0, s16 *, 0x90);
-    switch (temp_r1) {
-        case 0:
-            return;
+void func_ov005_02161b1c(Obj *arg0) {
+    s16 t;
+
+    t = arg0->unk_90;
+    if (t == 0) {
+        return;
+    }
+    switch (t) {
         case 2:
             func_ov005_02161ed0(arg0);
             return;

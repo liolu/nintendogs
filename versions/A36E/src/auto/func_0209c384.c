@@ -1,22 +1,18 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0209eff4 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_0209eff4.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_0209eff4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef struct {
     s32 h0;
     s32 h1;
-    s32 pad08;
+    s32 unk_08;
     s16 vol0;
     u16 fade0;
-    u8 pad10[8];
+    u8 unk_10[8];
     u16 cnt;
     u16 max;
     s32 active;
-    u8 pad20[2];
+    u8 unk_20[2];
     s16 vol1;
     u16 fade1;
     u8 pad26[0x5c - 0x26];
@@ -27,18 +23,21 @@ typedef struct {
     u8 padfe[0x108 - 0xfe];
     s32 flag;
 } Bgm;
+
 typedef struct {
     s32 busy;
-    s32 pad04;
+    s32 unk_04;
     s32 frames;
     s32 pending;
 } BgmReq;
+
 extern BgmReq data_02153618;
 extern Bgm data_0215362c;
 extern void func_02070528(void *handle, s32 volume, s32 frames);
 extern void func_02070488(void *handle, u32 mask, s32 volume);
 extern s32 func_020bca1c(void);
 extern void func_0209b5e4(void);
+
 void func_0209c384(void) {
     BgmReq *req = &data_02153618;
     Bgm *b      = &data_0215362c;

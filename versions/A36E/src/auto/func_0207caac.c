@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02064898 from projets/children-of-mana/src/auto/func_02064898.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct UnkFndLink {
@@ -23,6 +22,9 @@ typedef struct UnkFndHeapHead {
 } UnkFndHeapHead;
 extern UnkFndList data_02151c74;
 extern UnkFndHeapHead *func_0207cad8(UnkFndList *list, const void *memBlock);
+
+/* func_020f298c from projets/resident-evil-deadly-silence/src/donor/func_020f298c.c (same code in another game of this
+ * workspace), reused by tools/donor_match.py */
 UnkFndList *func_0207caac(void *heap) {
     UnkFndList *list            = &data_02151c74;
     UnkFndHeapHead *containHeap = func_0207cad8(list, heap);

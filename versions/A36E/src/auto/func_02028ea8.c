@@ -1,77 +1,57 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02029180 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_02028ea8(void) {
-    stmfd sp!, {lr}
-    sub sp, sp, #0x4
-    ldrsh lr, [r0, #0xf0]
-    cmp lr, #0x4
-    blt L_02028ee4
-    cmp lr, #0x8
-    movle r3, #0x1
-    ble L_02028f24
-L_02028ee4:
-    cmp lr, #0x57
-    moveq r3, #0x1
-    beq L_02028f24
-    ldrsh ip, [r0, #0xea]
-    cmp ip, #0xf
-    blt L_02028f08
-    cmp ip, #0x4b
-    movle r3, #0x1
-    ble L_02028f24
-L_02028f08:
-    ldr r3, =0x119
-    cmp ip, r3
-    blt L_02028f20
-    cmp ip, #0x13c
-    movle r3, #0x1
-    ble L_02028f24
-L_02028f20:
-    mov r3, #0x0
-L_02028f24:
-    cmp r3, #0x0
-    movne r3, #0x0
-    bne L_02028f84
-    ldrsh ip, [r0, #0xea]
-    ldr r3, =0x478
-    cmp ip, r3
-    blt L_02028f50
-    ldr r3, =0x47e
-    cmp ip, r3
-    movle r3, #0x0
-    ble L_02028f84
-L_02028f50:
-    ldr r3, =0x4c7
-    cmp ip, r3
-    blt L_02028f6c
-    ldr r3, =0x4ca
-    cmp ip, r3
-    movle r3, #0x0
-    ble L_02028f84
-L_02028f6c:
-    cmp lr, #0x53
-    moveq r3, #0x0
-    beq L_02028f84
-    cmp lr, #0x54
-    moveq r3, #0x0
-    movne r3, #0x1
-L_02028f84:
-    cmp r3, #0x0
-    addeq sp, sp, #0x4
-    ldmeqfd sp!, {lr}
-    bxeq lr
-    add ip, r0, #0xa8
-    mov lr, #0x0
-    swpb r3, lr, [ip]
-    add r3, r0, #0x100
-    strh lr, [r3, #0x12]
-    strh r1, [r0, #0xf0]
-    add r1, r0, #0xa5
-    swpb r0, r2, [r1]
-    add sp, sp, #0x4
-    ldmfd sp!, {lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+    u8 unk_ec[0x4];
+    s16 unk_f0;
+    u8 unk_f2[0x20];
+    u16 unk_112;
+} Obj;
+
+void func_02028ea8(u8 *param_1, u16 param_2, u8 param_3) {
+    s16 sVar1;
+    s32 h;
+    s32 flag;
+    u16 zero;
+    sVar1 = ((Obj *) param_1)->unk_f0;
+    if (sVar1 >= 4 && sVar1 <= 8) {
+        flag = 1;
+    } else if (sVar1 == 87) {
+        flag = 1;
+    } else {
+        h = ((Obj *) param_1)->unk_ea;
+        if (h >= 15 && h <= 75) {
+            flag = 1;
+        } else if (h >= 281 && h <= 316) {
+            flag = 1;
+        } else {
+            flag = 0;
+        }
+    }
+    if (flag) {
+        flag = 0;
+    } else {
+        h = ((Obj *) param_1)->unk_ea;
+        if (h >= 0x478 && h <= 0x47e) {
+            flag = 0;
+        } else if (h >= 0x4c7 && h <= 0x4ca) {
+            flag = 0;
+        } else if (sVar1 == 83) {
+            flag = 0;
+        } else if (sVar1 == 84) {
+            flag = 0;
+        } else {
+            flag = 1;
+        }
+    }
+    if (flag) {
+        zero                       = 0;
+        param_1[168]               = (u8) zero;
+        ((Obj *) param_1)->unk_112 = zero;
+        ((Obj *) param_1)->unk_f0  = param_2;
+        param_1[165]               = param_3;
+    }
 }
-// clang-format on

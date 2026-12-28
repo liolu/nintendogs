@@ -1,18 +1,32 @@
-/* func_02083510 from projets/nintendogs-dachshund/src/auto/func_02083510.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-void func_02083510(s32 arg0, s32 arg1, s32 arg2) {
-    (*(s32 *) ((s8 *) (arg2) + (0)))    = arg1;
-    (*(s32 *) ((s8 *) (arg2) + (0xC)))  = 0;
-    (*(s32 *) ((s8 *) (arg2) + (0x18))) = arg0;
-    (*(s32 *) ((s8 *) (arg2) + (0x24))) = 0;
-    (*(s32 *) ((s8 *) (arg2) + (4)))    = 0;
-    (*(s32 *) ((s8 *) (arg2) + (0x10))) = 0x1000;
-    (*(s32 *) ((s8 *) (arg2) + (0x1C))) = 0;
-    (*(s32 *) ((s8 *) (arg2) + (0x28))) = 0;
-    (*(s32 *) ((s8 *) (arg2) + (8)))    = (s32) (0 - arg0);
-    (*(s32 *) ((s8 *) (arg2) + (0x14))) = 0;
-    (*(s32 *) ((s8 *) (arg2) + (0x20))) = arg1;
-    (*(s32 *) ((s8 *) (arg2) + (0x2C))) = 0;
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+    s32 unk_24;
+    s32 unk_28;
+    s32 unk_2c;
+} Obj;
+
+void func_02083510(s32 arg0, s32 arg1, Obj *arg2) {
+    arg2->unk_00 = arg1;
+    arg2->unk_0c = 0;
+    arg2->unk_18 = arg0;
+    arg2->unk_24 = 0;
+    arg2->unk_04 = 0;
+    arg2->unk_10 = 0x1000;
+    arg2->unk_1c = 0;
+    arg2->unk_28 = 0;
+    arg2->unk_08 = (s32) (0 - arg0);
+    arg2->unk_14 = 0;
+    arg2->unk_20 = arg1;
+    arg2->unk_2c = 0;
 }

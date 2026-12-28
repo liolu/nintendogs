@@ -1,19 +1,7 @@
-/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-
-extern u8 func_0207955c[];
-extern u8 func_020796c8[];
-extern u8 func_02079a78[];
-extern u8 func_0207a008[];
-extern u8 func_0207a10c[];
-
-u32 data_0213b138[1] = {
-    0x4D41004D
-};
-u32 data_0213b13c[19] = {
-    (u32)&func_020796c8, 0x5450004D, (u32)&func_0207a008, 0x5441004D,
-    (u32)&func_02079a78, 0x56410056, (u32)&func_0207a10c, 0x4341004A,
-    (u32)&func_0207955c, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000
-};
+extern u8 NNSi_G3dAnmObjInitNsBca[];
+extern u8 NNSi_G3dAnmObjInitNsBva[];
+extern u8 func_02089c24[];
+extern u8 func_020c7808_usa[];
+extern u8 func_020c78e4_usa[];
+u32 data_0213b138[1] = {0x4D41004D};

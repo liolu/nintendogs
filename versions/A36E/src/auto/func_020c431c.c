@@ -1,7 +1,11 @@
-/* func_0205d0ac from projets/dragon-ball-origins/src/auto/func_0205d0ac.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-void func_020c431c(void *arg0) {
-    (*(s32 *) ((s8 *) (arg0) + (0xC0))) = 0;
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xc0];
+    s32 unk_c0;
+} Obj;
+
+void func_020c431c(Obj *arg0) {
+    arg0->unk_c0 = 0;
 }

@@ -1,10 +1,13 @@
-#include "engine.h"
 #include "m2c.h"
 
-extern s32 data_ov004_0216c300;
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+} Obj;
 
 s32 func_ov004_021606f0(void) {
-    if (data_ov004_0216c300 != 0) {
+    if (((Obj *) &data_ov004_0216c300)->unk_00 != 0) {
         return 1;
     }
     return 0;

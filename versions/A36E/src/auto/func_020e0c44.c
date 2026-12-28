@@ -1,6 +1,28 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xb8];
+    s32 unk_b8;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+    u8 unk_10[0x4];
+    s32 unk_14;
+    u8 unk_18[0x38];
+    s32 unk_50;
+    s32 unk_54;
+    s32 unk_58;
+    u8 unk_5c[0xa4];
+    s32 unk_100;
+    u8 unk_104[0x38];
+    s32 unk_13c;
+} Obj;
 
 M2C_UNK func_020e0eb4(void);
 void func_020eee24(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -8,10 +30,7 @@ void func_020f3c58(M2C_UNK, M2C_UNK);
 void func_020f3d04(M2C_UNK);
 M2C_UNK func_020a83dc(void);
 
-extern s32 data_02154ae8;
-extern void *data_02154940;
-
-void func_020e0c44(s32 arg0) {
+void func_020e0c44(Obj *arg0) {
     s32 temp_r2;
     s32 var_r0;
     s32 var_r2;
@@ -21,8 +40,8 @@ void func_020e0c44(s32 arg0) {
     s32 var_r6;
 
     var_r4 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
-        if (M2C_FIELD(data_02154940, s32 *, 0xB8) == 1) {
+    if (arg0->unk_0c != 0) {
+        if (((Unk1 *) data_02154940)->unk_b8 == 1) {
             return;
         }
         func_020eee24(1, 0x19, 0);
@@ -30,8 +49,8 @@ void func_020e0c44(s32 arg0) {
         func_020eee24(1, 0x1B, 0);
         func_020eee24(1, 0x1D, 0);
         func_020eee24(3, 0x1D, 0);
-        func_020f3d04(arg0 + 0x120);
-        func_020f3d04(arg0 + 0xE4);
+        func_020f3d04((s32) arg0 + 0x120);
+        func_020f3d04((s32) arg0 + 0xE4);
         return;
     }
     var_r0 = 0;
@@ -43,23 +62,23 @@ void func_020e0c44(s32 arg0) {
             var_r4 = 0;
             break;
         case 1:                                         /* switch 1 */
-            M2C_FIELD(arg0, s32 *, 0x50) = 0;
-            var_r4                       = 1;
+            arg0->unk_50 = 0;
+            var_r4       = 1;
             break;
         case 2:                                         /* switch 1 */
             var_r4 = 2;
-            if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-                M2C_FIELD(arg0, s32 *, 0x50) = 1;
-                if (M2C_FIELD(arg0, s32 *, 0x54) == 0) {
-                    M2C_FIELD(arg0, s32 *, 0x58) = 1;
+            if (arg0->unk_14 != 0) {
+                arg0->unk_50 = 1;
+                if (arg0->unk_54 == 0) {
+                    arg0->unk_58 = 1;
                 }
             } else {
-                M2C_FIELD(arg0, s32 *, 0x50) = 0;
+                arg0->unk_50 = 0;
             }
             break;
     }
-    if ((M2C_FIELD(arg0, s32 *, 0x58) != 0) && (func_020e0eb4() != 0)) {
-        M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    if ((arg0->unk_58 != 0) && (func_020e0eb4() != 0)) {
+        arg0->unk_58 = 0;
     }
     var_r2 = 0;
     var_r6 = 0;
@@ -71,37 +90,37 @@ void func_020e0c44(s32 arg0) {
             var_r6 = 1;
             break;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x14) == 0) {
+    if (arg0->unk_14 == 0) {
         var_r6 = 0;
         var_r2 = 0;
     }
     func_020eee24(1, 0x19, var_r2);
     func_020eee24(1, 0x1A, var_r6);
-    func_020eee24(1, 0x1B, M2C_FIELD(arg0, s32 *, 0x50));
-    M2C_FIELD(arg0, s32 *, 0x54) = (s32) M2C_FIELD(arg0, s32 *, 0x50);
-    temp_r2                      = M2C_FIELD(arg0, s32 *, 0x14);
+    func_020eee24(1, 0x1B, arg0->unk_50);
+    arg0->unk_54 = (s32) arg0->unk_50;
+    temp_r2      = arg0->unk_14;
     if (temp_r2 == 0) {
         var_r4_2 = 1;
     } else {
         var_r4_2 = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x13C) == 4) {
+    if (arg0->unk_13c == 4) {
         func_020eee24(1, 0x1C, temp_r2);
     } else {
-        func_020f3c58(arg0 + 0x120, temp_r2);
+        func_020f3c58((s32) arg0 + 0x120, temp_r2);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x100) == 4) {
+    if (arg0->unk_100 == 4) {
         func_020eee24(3, 0x1C, var_r4_2);
     } else {
-        func_020f3c58(arg0 + 0xE4, var_r4_2);
+        func_020f3c58((s32) arg0 + 0xE4, var_r4_2);
     }
-    if (M2C_FIELD(data_02154940, s32 *, 0xB8) == 3) {
+    if (((Unk1 *) data_02154940)->unk_b8 == 3) {
         func_020eee24(1, 0x1D, 0);
         func_020eee24(3, 0x1D, 0);
         return;
     }
-    func_020eee24(1, 0x1D, M2C_FIELD(arg0, s32 *, 0x14));
-    if (M2C_FIELD(arg0, s32 *, 0x14) == 0) {
+    func_020eee24(1, 0x1D, arg0->unk_14);
+    if (arg0->unk_14 == 0) {
         var_r2_2 = 1;
     } else {
         var_r2_2 = 0;

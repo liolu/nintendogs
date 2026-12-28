@@ -1,12 +1,11 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020bd31c from projets/nintendogs-dachshund/src/auto/func_020bd31c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef long s32;
-typedef unsigned long u32;
-typedef s32 M2C_UNK;
-extern void func_0200273c(M2C_UNK);
-extern s32 data_0213f2dc;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+void func_0200273c(M2C_UNK);
+
 void func_020bd31c(s32 arg0) {
     s32 var_r4;
 

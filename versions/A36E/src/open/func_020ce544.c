@@ -1,0 +1,53 @@
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+} Obj;
+typedef struct {
+    M2C_UNK unk_00;
+    M2C_UNK unk_04;
+    M2C_UNK unk_08;
+    M2C_UNK unk_0C;
+    M2C_UNK unk_10;
+    M2C_UNK unk_14;
+} UnkStruct_020c5d0c;
+
+void func_020ce894(void *arg0);
+void func_020ce7e8(void *arg0);
+void func_020ce68c(void *arg0);
+void func_020ce618(void *arg0);
+void func_0210fa5c(void *arg0, M2C_UNK (*arg1)(void *), void *arg2);
+void func_0210f9c8(void *arg0, M2C_UNK arg1);
+void func_0210f8dc(void *arg0);
+extern UnkStruct_020c5d0c data_0213f768;
+void func_020ce544(Obj *arg0) {
+    UnkStruct_020c5d0c local;
+
+    switch (arg0->unk_90) {
+        case 2:
+            func_020ce894(arg0);
+            break;
+        case 3:
+            func_020ce7e8(arg0);
+            break;
+        case 1:
+            func_020ce68c(arg0);
+            break;
+        case 4:
+            local = data_0213f768;
+            func_0210fa5c(arg0, (M2C_UNK(*)(void *)) func_020ce618, &local);
+            break;
+        case 5:
+            func_0210f9c8(arg0, 0x1000);
+            break;
+        case 8:
+            func_0210f8dc(arg0);
+            break;
+        case 0:
+        case 6:
+        case 7:
+        default:
+            break;
+    }
+}

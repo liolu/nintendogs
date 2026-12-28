@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02074a54 from projets/children-of-mana/src/auto/func_02074a54.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef int s32;
@@ -40,6 +39,9 @@ typedef struct UnkSndStrmChannel {
     int volume;
 } UnkSndStrmChannel;
 extern UnkSndStrmChannel data_0214e570[16];
+
+/* func_02073f14 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/snd/snd_stream.c (license: none),
+ * reused by tools/donor_match.py */
 void func_02070814(UnkSndStrm *strm, int volume) {
     int chNo;
     int i;

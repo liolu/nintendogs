@@ -1,71 +1,62 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0203e1a0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_021381dc[];
-extern char data_0214b904[];
-// clang-format off
-asm void func_0203dd80(void) {
-    stmfd sp!, {lr}
-    sub sp, sp, #0x4
-    ldr r1, =data_0214b904
-    ldrsb ip, [r0, #0x88]
-    ldr r3, [r1, #0x0]
-    mov lr, #0x0
-    mov r2, lr
-L_0203de9c:
-    cmp lr, ip
-    beq L_0203decc
-    cmp lr, #0x0
-    blt L_0203deb4
-    cmp lr, #0x3
-    blt L_0203debc
-L_0203deb4:
-    mov r1, r2
-    b L_0203dec4
-L_0203debc:
-    add r1, r3, lr, lsl #0x2
-    ldr r1, [r1, #0x54]
-L_0203dec4:
-    cmp r1, #0x0
-    bne L_0203dee4
-L_0203decc:
-    add r1, lr, #0x1
-    mov r1, r1, lsl #0x10
-    mov lr, r1, asr #0x10
-    cmp lr, #0x3
-    blt L_0203de9c
-    mov r1, #0x0
-L_0203dee4:
-    cmp r1, #0x0
-    beq L_0203df10
-    add r2, r0, #0xd2
-    mov r1, #0x1
-    swpb r1, r1, [r2]
-    add sp, sp, #0x4
-    ldr r0, [r0, #0x9e8]
-    mov r1, #0x0
-    strh r1, [r0, #0x24]
-    ldmfd sp!, {lr}
-    bx lr
-L_0203df10:
-    ldrsb r3, [r0, #0x8d]
-    ldr r1, =data_021381dc
-    add r2, r0, #0xd2
-    mov r3, r3, lsl #0x1
-    ldrh r1, [r1, r3]
-    mov r3, #0x1
-    mov r1, r1, asr #0x1
-    mov r1, r1, lsl #0x10
-    movs ip, r1, asr #0x10
-    swpb r1, r3, [r2]
-    movmi ip, #0x0
-    ldr r1, =0x2710
-    ldr r0, [r0, #0x9e8]
-    cmp ip, r1
-    movgt ip, r1
-    strh ip, [r0, #0x24]
-    add sp, sp, #0x4
-    ldmfd sp!, {lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x4];
+    s8 unk_8d;
+    u8 unk_8e[0x95a];
+    u8 *unk_9e8;
+} Obj;
+
+extern u32 data_0214b904[];
+extern u16 data_021381dc[];
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+void func_0203dd80(u8 *param_1) {
+    s32 i;
+    u32 v1;
+    s32 t;
+    s32 bnd;
+    u8 *tb;
+    bnd = ((Obj *) param_1)->unk_88;
+    tb  = *(u8 **) data_0214b904;
+    i   = 0;
+    v1  = 0;
+    do {
+        if (i != bnd) {
+            if (i < 0 || i >= 3) {
+                v1 = 0;
+            } else {
+                v1 = *(u32 *) (tb + i * 4 + 0x54);
+            }
+            if (v1 != 0) {
+                goto found;
+            }
+        }
+        i = (s16) (i + 1);
+    } while (i < 3);
+    v1 = 0;
+found:
+    if (v1 != 0) {
+        SwapByte(1, (u8 *) (param_1 + 210));
+        *(s16 *) (((Obj *) param_1)->unk_9e8 + 0x24) = 0;
+        return;
+    }
+    t = (s16) ((u16) data_021381dc[((Obj *) param_1)->unk_8d] >> 1);
+    SwapByte(1, (u8 *) (param_1 + 210));
+    if (t < 0) {
+        t = 0;
+    }
+    if (t > 10000) {
+        t = 10000;
+    }
+    *(s16 *) (((Obj *) param_1)->unk_9e8 + 0x24) = (s16) t;
+}

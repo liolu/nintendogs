@@ -1,16 +1,20 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020ed424 from projets/nintendogs-shiba-friends/src/donor/func_020ed424.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_0209e5a0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    s16 unk_02;
+    s32 unk_04;
+} Obj;
+
 extern u32 data_0213ec58[];
 extern s32 data_0215362c[];
 extern u32 data_021535d8;
 extern u32 data_02153504;
 extern s32 data_02153634[];
+
 extern void func_0209f5f8(s32, s32);
 extern void func_0206c380(u8 *, s32, s32);
 extern void func_020bec98(u8 *, u32, s32, s32, s32);
@@ -19,6 +23,7 @@ extern void func_02070528(s32 *, s32, s32);
 extern void func_02072ab0(s32 *, s32);
 extern void func_02070260(s32 *, s32, s32);
 extern void func_02070488(s32 *, s32, s32);
+
 u32 func_0209ba58(s32 param_1, s32 param_2, s32 param_3) {
     s32 *piVar1;
     s32 *piVar2;
@@ -26,12 +31,12 @@ u32 func_0209ba58(s32 param_1, s32 param_2, s32 param_3) {
     u32 uVar3;
     s32 iVar4;
     s32 iVar5;
-    s32 iVar6;
+    Obj *iVar6;
     u32 uVar7;
     u32 *puVar8;
 
     piVar1 = data_0215362c;
-    iVar6  = data_0213ec58[param_1];
+    iVar6  = (Obj *) (data_0213ec58[param_1]);
     if (param_2 < 0) {
         param_2 = 0;
     } else if (param_2 > 0x7f) {
@@ -43,9 +48,9 @@ u32 func_0209ba58(s32 param_1, s32 param_2, s32 param_3) {
         *(s16 *) ((u8 *) piVar1 + iVar5 * 2 + 0x12) = -1;
         iVar5                                       = (iVar5 + 1) * 0x10000 >> 0x10;
     } while (iVar5 < 3);
-    if ((iVar6 != 0) && (*(u8 *) (iVar6 + 1) == '0')) {
+    if (((s32) iVar6 != 0) && (iVar6->unk_01 == '0')) {
         *(s16 *) (piVar1 + 0xc) = (s16) param_2;
-        iVar4                   = param_2 * *(s32 *) (iVar6 + 4);
+        iVar4                   = param_2 * iVar6->unk_04;
         piVar1[0xf]             = (iVar4 * 0x100) / 127;
         func_0209f5f8(0x30, 4);
         if (param_1 == 100) {
@@ -58,7 +63,7 @@ u32 func_0209ba58(s32 param_1, s32 param_2, s32 param_3) {
             func_02070528((s32 *) ub, 0x7f, 0);
             func_02070528((s32 *) ub, 0x5f, 300);
         }
-        func_02072ab0(piVar1, *(s16 *) (iVar6 + 2));
+        func_02072ab0(piVar1, iVar6->unk_02);
         func_02070260(piVar1, 0xf, *(s16 *) (piVar1 + 0xc));
         func_02070528(piVar1, param_3, 0);
         piVar2 = data_0215362c;

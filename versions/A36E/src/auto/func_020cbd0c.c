@@ -1,18 +1,5 @@
-/* func_020cbd0c from projets/nintendogs-dachshund/src/auto/func_020cbd0c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern void func_020038a8();
-extern void func_0205de3c();
-extern void func_0205ebd4();
-extern void func_02073114();
-extern void func_02073184();
-extern void func_020731d4();
-extern void func_0207d86c();
-extern void func_02085570();
-extern void func_020855e4();
-extern void func_0209b54c();
-extern void func_02094fe0();
-extern char data_0212f194[];
-extern char data_0212f198[];
+#include "m2c.h"
+
 extern char data_0213f60c[];
 extern char data_0213f61c[];
 extern char data_0213f62c[];
@@ -23,6 +10,21 @@ extern char data_0213f67c[];
 extern char data_0213f68c[];
 extern char data_0213f69c[];
 extern char data_0213f6b0[];
+extern char data_0212f194[];
+
+/* Uses instructions the compiler never generates: written in assembly. */
+extern void func_020038a8();
+extern void _s32_div_f();
+extern void func_0205ebd4();
+extern void func_02073114();
+extern void func_02073184();
+extern void func_020731d4();
+extern void func_0207d86c();
+extern void func_02085570();
+extern void func_020855e4();
+extern void func_0209b54c();
+extern void func_02094fe0();
+extern char data_0212f198[];
 extern char data_0215362c[];
 extern char func_020ca604[];
 extern char func_020ca618[];
@@ -160,7 +162,7 @@ asm void func_020cbd0c(void) {
     mov ip, r3
     mov r1, r3
     mov r2, #0x1
-L_021002fc:
+L_020cbf0c:
     add lr, r4, r3, lsl #0x4
     sub r7, r3, #0x1
     str r2, [lr, #0xa4]
@@ -168,22 +170,22 @@ L_021002fc:
     strls r0, [lr, #0xa4]
     ldrsh r7, [r6, #0x94]
     cmp r7, #0x64
-    bne L_0210033c
+    bne L_020cbf4c
     cmp r3, #0x9
-    beq L_02100330
+    beq L_020cbf40
     sub r7, r3, #0x5
     cmp r7, #0x1
-    bhi L_0210034c
-L_02100330:
+    bhi L_020cbf5c
+L_020cbf40:
     add r7, r4, r3, lsl #0x4
     str ip, [r7, #0xa4]
-    b L_0210034c
-L_0210033c:
+    b L_020cbf5c
+L_020cbf4c:
     sub r7, r3, #0x3
     cmp r7, #0x7
     addls r7, r4, r3, lsl #0x4
     strls r8, [r7, #0xa4]
-L_0210034c:
+L_020cbf5c:
     add r7, r4, r3, lsl #0x4
     strh r1, [r7, #0xaa]
     strh r1, [r7, #0xac]
@@ -192,7 +194,7 @@ L_0210034c:
     add r3, r3, #0x1
     strh r2, [r7, #0xa8]
     cmp r3, #0xb
-    blt L_021002fc
+    blt L_020cbf0c
     ldr r7, [r4, #0x64]
     ldr r0, [r4, #0x68]
     add r8, r7, #0x8
@@ -288,13 +290,13 @@ L_0210034c:
     ldr r0, [r0, #0x3c]
     mov r2, r0, asr #0x8
     cmp r2, #0x0
-    ble L_02100588
+    ble L_020cc198
     ldr r0, =0x11c7
     mov r1, #0x1
     mul r0, r2, r0
     str r1, [r4, #0x18]
     ldr r1, [r4, #0x8]
-    bl func_0205de3c
+    bl _s32_div_f
     ldr r1, =0xeef
     ldr r2, =0x20b6
     add r0, r0, r1
@@ -326,15 +328,15 @@ L_0210034c:
     str r2, [r4, #0x2c]
     ldr r0, [r4, #0x2c]
     strh r0, [r4, #0xb0]
-    b L_021005a0
-L_02100588:
+    b L_020cc1b0
+L_020cc198:
     mov r1, #0x0
     str r1, [r4, #0x18]
     strh r1, [r4, #0x1c]
     mov r0, #0x400
     strh r0, [r4, #0xe]
     str r1, [r4, #0x2c]
-L_021005a0:
+L_020cc1b0:
     mov r3, #0x0
     strh r3, [r4, #0x0]
     ldrsh r0, [r4, #0x0]

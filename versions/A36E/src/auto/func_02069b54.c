@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0203e4b0 from projets/battle-of-giants-dinosaurs/src/auto/func_0203e4b0.c (same code in another game of this
- * workspace), reused by tools/donor_match.py */
+/* func_02002dd0 from projets/farm-frenzy/src/donor/func_02002dd0.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
 extern void func_02069b54(volatile void *fifo);
 // clang-format off
 asm void func_02069b54(register volatile void *fifo) {

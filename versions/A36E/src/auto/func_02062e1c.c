@@ -1,0 +1,51 @@
+/* compiler: 1.2/base -pragma "avoid_byte all" */
+/* func_02063318 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Obj;
+
+extern void func_0206340c(u32 a, u32 b);
+
+void func_02062e1c(u8 *param_1, u8 *param_2, u16 param_3) {
+    u32 uVar1;
+    u8 *puVar4;
+    u32 uVar3;
+
+    ((Obj *) param_1)->unk_02 = param_3;
+    uVar1                     = 0;
+    *param_1                  = (u8) uVar1;
+    for (; ((s32) uVar1 < 0x20 && (*(u8 *) param_2 != 0)); param_2 = param_2 + 1, uVar1 = uVar1 + 1) {
+        puVar4  = param_1 + uVar1 + 5;
+        *puVar4 = (u8) (*param_2 - 0x30);
+    }
+    *(param_1 + 4) = (u8) uVar1;
+    uVar3          = *param_2;
+    if (uVar3 == 0) {
+        return;
+    }
+    if (uVar3 < 5) {
+        return;
+    }
+    if (uVar3 > 5) {
+        goto LAB_02063328;
+    }
+    {
+        u8 *pp = param_2 + 1;
+        uVar3  = *pp;
+        while (uVar3 != 0) {
+            if (uVar3 != 0x30) {
+                goto LAB_02063328;
+            }
+            pp    = pp + 1;
+            uVar3 = *pp;
+        }
+        if ((*(param_1 + (uVar1 - 1) + 5) & 1) == 0) {
+            return;
+        }
+    }
+LAB_02063328:
+    func_0206340c((u32) param_1, param_1[4]);
+}

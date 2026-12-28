@@ -4,6 +4,18 @@
     .data       start:0x021592e0 end:0x02159300 kind:data align:32
     .bss        start:0x02159300 end:0x02159320 kind:bss align:32
 
+src/auto/func_ov011_02158ca4.c:
+    complete
+    .text       start:0x02158ca4 end:0x02158cb4
+
+src/auto/func_ov011_02158cb4.c:
+    complete
+    .text       start:0x02158cb4 end:0x02158cc4
+
+src/auto/func_ov011_02158cc4.c:
+    complete
+    .text       start:0x02158cc4 end:0x02158cd4
+
 src/data/ov011_bss_02159300.c:
     complete
     .bss        start:0x02159300 end:0x02159320
@@ -28,6 +40,29 @@ src/data/ov011_rodata_02159298.c:
     complete
     .rodata     start:0x02159298 end:0x021592d8
 
+src/auto/func_ov011_021580c4.c:
+    .text       start:0x021580c4 end:0x021586ac
+
+src/auto/func_ov011_02158e0c.c:
+    complete
+    .text       start:0x02158e0c end:0x02159154
+
+src/auto/func_ov011_02159154.c:
+    complete
+    .text       start:0x02159154 end:0x02159194
+
+src/auto/func_ov011_02159264.c:
+    complete
+    .text       start:0x02159264 end:0x02159268
+
+src/auto/func_ov011_02157fe0.c:
+    complete
+    .text       start:0x02157fe0 end:0x021580a8
+
+src/auto/func_ov011_021580a8.c:
+    complete
+    .text       start:0x021580a8 end:0x021580c4
+
 src/auto/func_ov011_021586ac.c:
     complete
     .text       start:0x021586ac end:0x0215880c
@@ -40,34 +75,18 @@ src/auto/func_ov011_02158b6c.c:
     complete
     .text       start:0x02158b6c end:0x02158ca4
 
-src/auto/func_ov011_02157fe0.c:
-    complete
-    .text       start:0x02157fe0 end:0x021580a8
-
-src/auto/func_ov011_021580a8.c:
-    complete
-    .text       start:0x021580a8 end:0x021580c4
-
-src/auto/func_ov011_02158ca4.c:
-    complete
-    .text       start:0x02158ca4 end:0x02158cb4
-
-src/auto/func_ov011_02158cb4.c:
-    complete
-    .text       start:0x02158cb4 end:0x02158cc4
-
-src/auto/func_ov011_02158cc4.c:
-    complete
-    .text       start:0x02158cc4 end:0x02158cd4
-
-src/auto/func_ov011_02159154.c:
-    complete
-    .text       start:0x02159154 end:0x02159194
-
 src/auto/func_ov011_02159194.c:
     complete
     .text       start:0x02159194 end:0x02159264
 
-src/auto/func_ov011_02159264.c:
+src/auto/func_ov011_0215880c.c:
     complete
-    .text       start:0x02159264 end:0x02159268
+    .text       start:0x0215880c end:0x021589dc
+
+src/auto/func_ov011_02158a88.c:
+    complete
+    .text       start:0x02158a88 end:0x02158b6c
+
+src/auto/func_ov011_02158cd4.c:
+    complete
+    .text       start:0x02158cd4 end:0x02158e0c

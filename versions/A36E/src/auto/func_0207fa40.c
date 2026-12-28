@@ -7,14 +7,14 @@ asm void func_0207fa40(void) {
     orr r2, r3, #0x80
     add r1, r1, r0
     bic r0, r0, #0x1f
-L_0208023c:
+L_0207fa50:
     msr cpsr_c, r2
     mcr p15, 0, r0, c7, c10, 1
     mcr p15, 0, r0, c7, c6, 1
     msr cpsr_c, r3
     add r0, r0, #0x20
     cmp r0, r1
-    blt L_0208023c
+    blt L_0207fa50
     bx lr
 }
 // clang-format on

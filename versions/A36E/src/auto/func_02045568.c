@@ -1,5 +1,10 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Obj;
 
 s32 func_02028714(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK func_0202f8c0(M2C_UNK);                     /* extern */
@@ -11,9 +16,9 @@ void *func_02036178();                              /* extern */
 M2C_UNK func_0204d4c0(M2C_UNK, void *);             /* extern */
 
 void func_02045568(M2C_UNK arg0) {
-    void *temp_r0;
+    Obj *temp_r0;
 
-    temp_r0 = func_02036178();
+    temp_r0 = (Obj *) func_02036178();
     func_0204d4c0(arg0, temp_r0);
     func_020357e8(arg0);
     if (func_02028714(arg0, 0, 1) != 0) {
@@ -25,7 +30,7 @@ void func_02045568(M2C_UNK arg0) {
     if (func_020353c8(arg0, 0) != 0) {
         return;
     }
-    if ((temp_r0 != NULL) && (M2C_FIELD(temp_r0, s16 *, 0xEA) == 0x2FD)) {
+    if ((temp_r0 != NULL) && (temp_r0->unk_ea == 0x2FD)) {
         return;
     }
     func_02035ef8(arg0);

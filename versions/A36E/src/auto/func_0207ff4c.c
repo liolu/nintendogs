@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205c4c0 from projets/children-of-mana/src/auto/func_0205c4c0.c (same code in another game of this workspace), reused
+/* func_02079988 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/os/os_exception.c (license: none), reused
  * by tools/donor_match.py */
 typedef unsigned int u32;
 extern u32 data_02151f4c;
@@ -43,4 +43,4 @@ _loop:
     bx      lr
 }
 // clang-format on
-extern void func_0207ffc0(void);
+void func_0207ffc0(void);

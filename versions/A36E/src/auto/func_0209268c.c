@@ -1,18 +1,22 @@
-/* func_0209268c from projets/nintendogs-dachshund/src/auto/func_0209268c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-void func_0209268c(void *arg0, s32 arg1, s16 arg2) {
-    switch (arg1) {
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x68];
+    s16 unk_68;
+    s16 unk_6a;
+    s16 unk_6c;
+} Obj;
+
+void func_0209268c(Obj *arg0, s32 arg1, s16 arg2) {
+    switch (arg1) {                                 /* irregular */
         case 2:
-            (*(s16 *) ((s8 *) (arg0) + (0x6C))) = arg2;
+            arg0->unk_6c = arg2;
             return;
         case 0:
-            (*(s16 *) ((s8 *) (arg0) + (0x68))) = arg2;
+            arg0->unk_68 = arg2;
             return;
         case 1:
-            (*(s16 *) ((s8 *) (arg0) + (0x6A))) = arg2;
+            arg0->unk_6a = arg2;
             return;
     }
 }

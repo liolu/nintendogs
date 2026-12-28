@@ -1,8 +1,15 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern void (*data_ov019_0215d1e8[])(void *);
+typedef struct {
+    u8 unk_00[0x1e];
+    s16 unk_1e;
+} Obj;
 
-void func_ov019_0215b730(void *arg0) {
-    data_ov019_0215d1e8[*(s16 *) ((u8 *) arg0 + 0x1E)](arg0);
+typedef void (*fn_t)(u8 *);
+extern fn_t data_ov019_0215d1e8[];
+
+void func_ov019_0215b730(Obj *arg0) {
+    s16 idx = arg0->unk_1e;
+    data_ov019_0215d1e8[idx]((u8 *) arg0);
 }

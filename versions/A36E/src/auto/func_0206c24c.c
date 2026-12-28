@@ -1,8 +1,6 @@
-/* func_02000920 from projets/children-of-mana/src/donor/func_02000920.c (same code in another game of this workspace), reused
+/* func_0200093c from projets/powerpuff-girls-z/src/donor/func_0200093c.c (same code in another game of this workspace), reused
  * by tools/donor_match.py */
 // clang-format off
-#pragma cplusplus off
-#pragma cplusplus off
 #pragma cplusplus off
 asm void func_0206c24c(void) {
     add ip, r1, r2

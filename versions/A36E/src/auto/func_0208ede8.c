@@ -1,46 +1,43 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020c7034 from projets/nintendogs-shiba-friends/src/donor/func_020c7034.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef int BOOL;
+/* compiler: 1.2/base */
+/* func_0209189c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 extern s16 data_0212bdc4[];
+
 typedef struct MsgCtx {
-    u16 state;
-    u16 mode;
-    s16 x04;
-    u16 x06;
-    u16 flags;
-    u16 x0a;
-    s16 x0c;
-    u16 x0e;
-    u16 x10;
-    u16 x12;
-    u16 x14;
-    u16 x16;
-    u16 x18;
-    s16 x1a;
-    u16 x1c;
-    u16 x1e;
-    u8 pad20[8];
-    u32 (*callback)(u32 key, u32 arg);
+    u16 state;       /* 0x00 */
+    u16 mode;        /* 0x02 */
+    s16 x04;         /* 0x04 */
+    u16 x06;         /* 0x06 */
+    u16 flags;       /* 0x08 */
+    u16 x0a;         /* 0x0a */
+    s16 x0c;         /* 0x0c */
+    u16 x0e;         /* 0x0e */
+    u16 x10;         /* 0x10 */
+    u16 x12;         /* 0x12 */
+    u16 x14;         /* 0x14 */
+    u16 x16;         /* 0x16 */
+    u16 x18;         /* 0x18 */
+    s16 x1a;         /* 0x1a */
+    u16 x1c;         /* 0x1c */
+    u16 x1e;         /* 0x1e */
+    u8 unk_20[8];
+    u32 (*callback)(u32 key, u32 arg);   /* 0x28 */
     u8 pad2c[8];
-    u16 sp;
+    u16 sp;          /* 0x34 */
     u16 pad36;
-    u8 *stack[3];
-    u16 x44;
-    u16 x46;
-    s16 x48;
+    u8 *stack[3];    /* 0x38 */
+    u16 x44;         /* 0x44 */
+    u16 x46;         /* 0x46 */
+    s16 x48;         /* 0x48 */
     u16 pad4a;
-    u32 x4c;
-    u32 x50;
-    u32 x54;
-    s16 count;
-    u16 arr[1];
+    u32 x4c;         /* 0x4c */
+    u32 x50;         /* 0x50 */
+    u32 x54;         /* 0x54 */
+    s16 count;       /* 0x58 */
+    u16 arr[1];      /* 0x5a */
 } MsgCtx;
+
 void func_0208ede8(MsgCtx *ctx) {
     u16 *rec;
     u32 len;
@@ -48,7 +45,7 @@ void func_0208ede8(MsgCtx *ctx) {
     u32 w0, w8, w7;
     u32 raw;
     u32 b6;
-    BOOL flag = 1;
+    BOOL flag = TRUE;
 
     rec = (u16 *) ctx->stack[ctx->sp];
     key = ((u32) (u16) (rec[1] >> 8) << 16) | rec[2];
@@ -188,7 +185,7 @@ void func_0208ede8(MsgCtx *ctx) {
         case 0x30014:
         case 0x30015: {
             u8 *ret             = (u8 *) ctx->callback(key, b6);
-            flag                = 0;
+            flag                = FALSE;
             ctx->stack[ctx->sp] = (u8 *) (len + (u32) ctx->stack[ctx->sp]);
             ctx->sp++;
             ctx->stack[ctx->sp] = ret;
@@ -196,7 +193,7 @@ void func_0208ede8(MsgCtx *ctx) {
         }
     }
 
-    if (flag == 0) {
+    if (flag == FALSE) {
         return;
     }
     ctx->stack[ctx->sp] = (u8 *) (len + (u32) ctx->stack[ctx->sp]);

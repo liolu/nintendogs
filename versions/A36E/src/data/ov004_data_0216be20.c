@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov004_0216be20[8] = "UL_04";
+u32 data_ov004_0216be20[1] = {0x305F4C55};

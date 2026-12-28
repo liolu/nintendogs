@@ -1,6 +1,33 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x1c];
+    u8 unk_a5;
+    u8 unk_a6[0x3be];
+    s32 unk_464;
+    s32 unk_468;
+    s32 unk_46c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x20];
+    s32 unk_20;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x18];
+    u8 *unk_18;
+    u8 *unk_1c;
+} Obj;
+
 typedef struct T3 {
     s32 a;
     s32 b;
@@ -24,29 +51,29 @@ extern u8 *data_0214b8fc;
 extern T5 data_ov003_02196724;
 
 void func_ov003_0218a8a4(void *arg0) {
-    u8 *a;
-    u8 *q;
-    u8 *p4;
+    Unk2 *a;
+    Unk1 *q;
+    Unk3 *p4;
     u8 *e;
     T5 arr;
     s32 r6;
     s32 k;
 
-    a = arg0;
-    q = func_0200c488(0xE, 0);
-    if (q != NULL) {
-        p4 = *(u8 **) (data_0214b8fc + 0x18) + (s16) (*(s32 *) (q + 0x20)) * 0x24;
-        if (p4 != NULL) {
-            k = *(s16 *) p4;
-            e = *(u8 **) (data_0214b8fc + 0x1C) + (s16) (k + *(s32 *) (a + 0x464)) * 0x44;
+    a = (Unk2 *) arg0;
+    q = (Unk1 *) func_0200c488(0xE, 0);
+    if ((u8 *) q != NULL) {
+        p4 = (Unk3 *) (((Obj *) data_0214b8fc)->unk_18 + (s16) (q->unk_20) * 0x24);
+        if ((u8 *) p4 != NULL) {
+            k = *(s16 *) (u8 *) p4;
+            e = ((Obj *) data_0214b8fc)->unk_1c + (s16) (k + a->unk_464) * 0x44;
             if (e != NULL) {
-                *(T3 *) (a + 0x26C) = *(T3 *) e;
+                *(T3 *) ((u8 *) a + 0x26C) = *(T3 *) e;
                 func_0203900c(arg0);
                 r6 = func_02037050(arg0, 0x102);
                 if (r6 < (func_02028114(arg0) << 6)) {
-                    *(s32 *) (a + 0x464) = *(s32 *) (a + 0x464) + 1;
-                    if (*(s32 *) (a + 0x464) >= *(s16 *) (p4 + 2)) {
-                        *(s32 *) (a + 0x464) = 0;
+                    a->unk_464 = a->unk_464 + 1;
+                    if (a->unk_464 >= p4->unk_02) {
+                        a->unk_464 = 0;
                     }
                 }
             }
@@ -54,16 +81,16 @@ void func_ov003_0218a8a4(void *arg0) {
     }
     arr = data_ov003_02196724;
     if (func_02022e04(arg0, 0x4E) != 0) {
-        *(s32 *) (a + 0x468) = *(u8 *) (a + 0xA5);
-        *(s32 *) (a + 0x46C) = 0xB4 - (*(u8 *) (a + 0xA5) * 0x1E);
+        a->unk_468 = a->unk_a5;
+        a->unk_46c = 0xB4 - (a->unk_a5 * 0x1E);
         func_0202922c(arg0);
     }
-    func_02037d18(arg0, arr.w[*(s32 *) (a + 0x468)]);
-    *(s32 *) (a + 0x46C) = *(s32 *) (a + 0x46C) - 1;
-    if (*(s32 *) (a + 0x46C) > 0) {
+    func_02037d18(arg0, arr.w[a->unk_468]);
+    a->unk_46c = a->unk_46c - 1;
+    if (a->unk_46c > 0) {
         return;
     }
-    func_020420c4(*(s8 *) (a + 0x88));
+    func_020420c4(a->unk_88);
     if (func_02022e04(arg0, 0x4E) != 0) {
         func_0202922c(arg0);
     }

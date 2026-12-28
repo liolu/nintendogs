@@ -1,0 +1,22 @@
+#include "m2c.h"
+s32 func_02028114(M2C_UNK);
+void func_02025254(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 func_0203527c(M2C_UNK);
+void func_02035ef8(M2C_UNK);
+void func_0202f8c0(M2C_UNK);
+void func_0202532c(M2C_UNK, M2C_UNK);
+void func_02024e30(M2C_UNK, M2C_UNK, M2C_UNK);
+void func_02024fe0(M2C_UNK, M2C_UNK);
+s32 func_0202507c(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void func_0204824c(M2C_UNK, M2C_UNK, M2C_UNK);
+void func_020489e4(M2C_UNK arg0) {
+    s32 v;
+
+    v = (s32) (((s64) func_02028114(arg0) * 0x66 + 0x800) >> 12);
+    func_02025254(arg0, 0x15, v);
+    if (func_0203527c(arg0) == 0) {
+        return;
+    }
+    func_02035ef8(arg0);
+    func_0202f8c0(arg0);
+}

@@ -1,16 +1,20 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020c0d78 from projets/nintendogs-shiba-friends/src/donor/func_020c0d78.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-extern u16 data_0214b47c;
-extern u32 data_021534c4;
+/* compiler: 1.2/base */
+/* func_0211ab34 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    u16 unk_08;
+    u16 unk_0a;
+} Obj;
+
 extern u32 func_0208e170(u32 a, u32 b, u32 c);
 extern void func_02094fe0(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 func_020f71e8;
-void func_020f6fe4(u8 *param_1) {
+
+void func_020f6fe4(Obj *param_1) {
     u32 uVar1;
     u32 uVar2;
     u32 uVar4;
@@ -22,67 +26,67 @@ void func_020f6fe4(u8 *param_1) {
     uVar5 = 0x226a;
     iVar3 = *(s32 *) (*(u32 *) &data_021534c4 + 0x20);
     if ((u16) (data_0214b47c & 0x40) != 0) {
-        uVar4 = *(u16 *) (param_1 + 8);
+        uVar4 = param_1->unk_08;
         do {
             if (uVar4 < uVar5) {
                 uVar4 = (u16) (uVar4 + 1);
                 uVar2 = func_0208e170(iVar3, uVar4, 0);
             } else {
-                uVar4 = *(u16 *) (param_1 + 8);
+                uVar4 = param_1->unk_08;
                 uVar2 = 0;
             }
         } while (uVar2 == 0xffffffff);
-        *(u16 *) (param_1 + 8)  = (u16) uVar4;
-        *(u16 *) (param_1 + 10) = 0;
+        param_1->unk_08 = (u16) uVar4;
+        param_1->unk_0a = 0;
     } else {
         if ((u16) (data_0214b47c & 0x80) != 0) {
-            uVar5 = *(u16 *) (param_1 + 8);
+            uVar5 = param_1->unk_08;
             do {
                 if (uVar4 < uVar5) {
                     uVar5 = (u16) (uVar5 - 1);
                     uVar2 = func_0208e170(iVar3, uVar5, 0);
                 } else {
-                    uVar5 = *(u16 *) (param_1 + 8);
+                    uVar5 = param_1->unk_08;
                     uVar2 = 0;
                 }
             } while (uVar2 == 0xffffffff);
-            *(u16 *) (param_1 + 8)  = (u16) uVar5;
-            *(u16 *) (param_1 + 10) = 0;
+            param_1->unk_08 = (u16) uVar5;
+            param_1->unk_0a = 0;
         }
     }
     if ((u16) (data_0214b47c & 0x10) != 0) {
-        uVar1 = *(u16 *) (param_1 + 8);
-        uVar5 = *(u16 *) (param_1 + 10);
+        uVar1 = param_1->unk_08;
+        uVar5 = param_1->unk_0a;
         do {
             if (uVar5 < 5) {
                 uVar5 = (u16) (uVar5 + 1);
                 uVar4 = func_0208e170(iVar3, uVar1, uVar5);
             } else {
-                uVar5 = *(u16 *) (param_1 + 10);
+                uVar5 = param_1->unk_0a;
                 uVar4 = 0;
             }
         } while (uVar4 == 0xffffffff);
-        *(u16 *) (param_1 + 8)  = uVar1;
-        *(u16 *) (param_1 + 10) = (u16) uVar5;
+        param_1->unk_08 = uVar1;
+        param_1->unk_0a = (u16) uVar5;
     } else {
         if ((u16) (data_0214b47c & 0x20) != 0) {
-            uVar6 = *(u16 *) (param_1 + 8);
-            uVar5 = *(u16 *) (param_1 + 10);
+            uVar6 = param_1->unk_08;
+            uVar5 = param_1->unk_0a;
             do {
                 if (uVar5 != 0) {
                     uVar5 = (u16) (uVar5 - 1);
                     uVar4 = func_0208e170(iVar3, uVar6, uVar5);
                 } else {
-                    uVar5 = *(u16 *) (param_1 + 10);
+                    uVar5 = param_1->unk_0a;
                     uVar4 = 0;
                 }
             } while (uVar4 == 0xffffffff);
-            *(u16 *) (param_1 + 8)  = uVar6;
-            *(u16 *) (param_1 + 10) = (u16) uVar5;
+            param_1->unk_08 = uVar6;
+            param_1->unk_0a = (u16) uVar5;
         }
     }
     if ((u16) (data_0214b47c & 1) != 0) {
-        func_02094fe0(7, *(u16 *) (param_1 + 8), *(u16 *) (param_1 + 10), (u32) &func_020f71e8, 0);
+        func_02094fe0(7, param_1->unk_08, param_1->unk_0a, (u32) &func_020f71e8, 0);
         return;
     }
 }

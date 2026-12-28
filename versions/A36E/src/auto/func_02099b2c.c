@@ -1,43 +1,44 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0209c710 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_0209c710.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_0209c710 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef struct Handle {
     void *obj;
 } Handle;
+
 typedef struct Mgr {
-    s32 count;
-    u16 f4;
-    u16 f6;
-    u8 pad8[0x10];
-    Handle h[3];
-    u16 f24;
-    u16 f26;
+    s32 count;      /* 0x00 */
+    u16 f4;         /* 0x04 */
+    u16 f6;         /* 0x06 */
+    u8 unk_08[0x10];  /* 0x08 */
+    Handle h[3];    /* 0x18 */
+    u16 f24;        /* 0x24 */
+    u16 f26;        /* 0x26 */
 } Mgr;
+
 typedef struct G74 {
-    u8 pad[0x2c];
+    u8 unk_00[0x2c];
     s32 f2c;
 } G74;
+
 typedef struct G198 {
-    u8 pad[0x40];
+    u8 unk_00[0x40];
     s32 f40;
 } G198;
+
 typedef struct G148 {
-    s16 f0;
+    s16 f0;     /* 0x00 */
     s16 f2;
     s16 f4;
-    s16 f6;
-    u8 pad8[8];
-    u32 f10;
-    u8 pad14[0x10];
-    u32 f24;
-    u32 f28;
-    u32 f2c;
+    s16 f6;     /* 0x06 */
+    u8 unk_08[8];
+    u32 f10;    /* 0x10 */
+    u8 unk_14[0x10];
+    u32 f24;    /* 0x24 */
+    u32 f28;    /* 0x28 */
+    u32 f2c;    /* 0x2c */
 } G148;
+
 extern void func_02070678(Handle *h, s32 a);
 extern void func_0209c0b0(s32 a);
 extern void func_020a051c(void);
@@ -48,6 +49,7 @@ extern void func_02098c00(Mgr *m);
 extern G74 data_02153508;
 extern G198 data_0215362c;
 extern G148 data_021535dc;
+
 void func_02099b2c(Mgr *m) {
     G148 *g = &data_021535dc;
     s16 i;
@@ -55,7 +57,7 @@ void func_02099b2c(Mgr *m) {
     for (i = 0; i < m->count; i++) {
         u16 bit   = (u16) (1 << i);
         Handle *h = &m->h[i];
-        if (h != ((void *) 0)) {
+        if (h != NULL) {
             func_02070678(h, 0);
             m->f6 &= ~bit;
             m->f4 &= ~bit;

@@ -1,13 +1,14 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
 typedef struct {
     u32 a;
     u32 b;
     u32 c;
 } Triple;
 
-extern void *data_0214b900;
 void func_02039028(void *);
 s32 func_020a82fc(void *, void *);
 void func_02037050(void *, s32);
@@ -20,7 +21,7 @@ void func_ov003_02175ab0(void *arg0) {
     s32 ret;
 
     func_02039028(arg0);
-    r = func_020a82fc(data_0214b900, &tmp);
+    r = func_020a82fc(((void *) data_0214b900), &tmp);
     if (r != 0) {
         *(Triple *) ((u8 *) arg0 + 0x278) = tmp;
     }

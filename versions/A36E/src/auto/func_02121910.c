@@ -1,13 +1,23 @@
-/* compiler: 1.2/sp2p3 */
-/* func_02121910 from projets/nintendogs-dachshund/src/auto/func_02121910.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_0210e7b4(void *, M2C_UNK, M2C_UNK, s32, s32, s32);
-void func_02121910(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    void *temp_lr;
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
 
-    temp_lr = *(*(void ***) ((s8 *) (arg0) + (0x214)));
-    func_0210e7b4(arg0, arg1, arg2, (*(s32 *) ((s8 *) (temp_lr) + (4))), (*(s32 *) ((s8 *) (temp_lr) + (0x10))), 0);
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    u8 unk_08[0x8];
+    s32 unk_10;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x214];
+    void **unk_214;
+} Obj;
+
+M2C_UNK func_0210e7b4(void *, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+
+void func_02121910(Obj *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    Unk1 *temp_lr;
+
+    temp_lr = (Unk1 *) (*arg0->unk_214);
+    func_0210e7b4(arg0, arg1, arg2, temp_lr->unk_04, temp_lr->unk_10, 0);
 }

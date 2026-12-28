@@ -1,76 +1,83 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020838e4 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_020838e4.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef signed long long s64;
-typedef volatile u32 vu32;
+/* compiler: 1.2/base */
+/* func_020838e4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+/* particle billboard draw: polygon attr, scale animation, view transform, 4x3 matrix, colour modulation */
+
 typedef s32 fx32;
 typedef s16 fx16;
 typedef s64 fx64;
 typedef u16 GXRgb;
+
 typedef struct {
     fx32 x, y, z;
 } VecFx32;
 typedef struct {
     fx32 _00, _01, _02, _10, _11, _12, _20, _21, _22, _30, _31, _32;
 } MtxFx43;
-extern fx16 data_02123800[];
+
 typedef struct ResHeader {
     u8 pad00[0x30];
-    fx16 aspectRatio;
+    fx16 aspectRatio;       /* 0x30 */
     u8 pad32[0x12];
     struct {
         u32 pad : 24;
-        u32 texS : 2;
-        u32 texT : 2;
-        u32 scaleAnimDir : 3;
+        u32 texS : 2;       /* bits 24-25 */
+        u32 texT : 2;       /* bits 26-27 */
+        u32 scaleAnimDir : 3; /* bits 28-30 */
         u32 pad31 : 1;
-    } misc;
+    } misc;                 /* 0x44 */
 } ResHeader;
+
 typedef struct Resource {
     ResHeader *header;
 } Resource;
+
 typedef struct Emitter {
-    u8 pad00[0x18];
-    Resource *resource;
-    u8 pad1c[0x3e];
-    GXRgb color;
+    u8 unk_00[0x18];
+    Resource *resource;     /* 0x18 */
+    u8 unk_1c[0x3e];
+    GXRgb color;            /* 0x5a */
 } Emitter;
+
 typedef struct Manager {
-    u8 pad00[0x30];
-    u32 polygonAttr;
-    Emitter *emitter;
-    const MtxFx43 *viewMtx;
+    u8 unk_00[0x30];
+    u32 polygonAttr;        /* 0x30 */
+    Emitter *emitter;       /* 0x34 */
+    const MtxFx43 *viewMtx; /* 0x38 */
 } Manager;
+
 typedef struct Visibility {
     u16 baseAlpha : 5;
     u16 animAlpha : 5;
     u16 polygonID : 6;
 } Visibility;
+
 typedef struct Particle {
-    u8 pad00[8];
-    VecFx32 position;
-    VecFx32 emitterPos;
+    u8 unk_00[8];
+    VecFx32 position;       /* 0x08 */
+    VecFx32 emitterPos;     /* 0x14 */
     u8 pad20[0x10];
-    fx32 baseScale;
-    fx16 animScale;
-    u16 rotation;
+    fx32 baseScale;         /* 0x30 */
+    fx16 animScale;         /* 0x34 */
+    u16 rotation;           /* 0x36 */
     u16 pad38;
-    GXRgb color;
+    GXRgb color;            /* 0x3a */
     u8 pad3c[4];
-    Visibility visibility;
+    Visibility visibility;  /* 0x40 */
 } Particle;
+
 extern void func_0206667c(const VecFx32 *src, const MtxFx43 *m, VecFx32 *dst);
 extern void func_02069b00(const MtxFx43 *m);
 extern void func_020836b4(u8 s, u8 t);
+
 static inline void G3_PolygonAttr(int light, int polyMode, int cullMode, int polygonID, int alpha, int misc) {
     (*(vu32 *) 0x040004a4) =
         (u32) (((light) << 0) | ((polyMode) << 4) | ((cullMode) << 6) | (misc) | ((polygonID) << 24) | ((alpha) << 16));
 }
+
 void func_02083224(Manager *mgr, Particle *ptcl) {
     VecFx32 vec;
     MtxFx43 mtx;

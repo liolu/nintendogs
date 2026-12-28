@@ -1,8 +1,13 @@
 #include "engine.h"
 #include "m2c.h"
 
-s32 func_02034b94(s32 arg0) {
-    if ((u32) (u16) (s16) (M2C_FIELD(arg0, s16 *, 0xEA) + 0xFFFFFBD6) <= 3U) {
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Obj;
+
+s32 func_02034b94(Obj *arg0) {
+    if ((u32) (u16) (s16) (arg0->unk_ea + 0xFFFFFBD6) <= 3U) {
         return 1;
     }
     return 0;

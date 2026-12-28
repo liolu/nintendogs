@@ -1,19 +1,25 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x46c];
+    s32 unk_46c;
+} Obj;
+
 void func_0203e4ac(void *, s32, s32);
 s32 func_02034d64(void *);
 void func_02026468(void *);
 void func_02025e44(void *);
-extern u32 *data_0214b904;
 
 void func_ov004_02167260(void *arg0) {
-    u8 *a;
+    Obj *a;
     u32 v;
     u16 idx;
     s32 t;
 
-    a              = arg0;
+    a              = (Obj *) arg0;
     v              = *data_0214b904 * 0x10DCD + 1;
     idx            = (u16) (((u32) (v << 16)) >> 29);
     *data_0214b904 = v;
@@ -23,31 +29,31 @@ void func_ov004_02167260(void *arg0) {
             t = func_02034d64(arg0);
             func_0203e4ac(arg0, 3, t);
             func_02026468(arg0);
-            *(s32 *) (a + 0x46C) = 1;
+            a->unk_46c = 1;
             return;
         case 1:
             func_0203e4ac(arg0, 0, 0x180);
             func_0203e4ac(arg0, 3, 0);
             func_02026468(arg0);
-            *(s32 *) (a + 0x46C) = 2;
+            a->unk_46c = 2;
             return;
         case 5:
             func_0203e4ac(arg0, 0, 0x165);
             func_0203e4ac(arg0, 3, 0);
             func_02025e44(arg0);
-            *(s32 *) (a + 0x46C) = 6;
+            a->unk_46c = 6;
             return;
         case 6:
             func_0203e4ac(arg0, 0, 0x168);
             func_0203e4ac(arg0, 3, 0);
             func_02026468(arg0);
-            *(s32 *) (a + 0x46C) = 7;
+            a->unk_46c = 7;
             return;
         case 7:
             func_0203e4ac(arg0, 0, 0x169);
             func_0203e4ac(arg0, 3, 0);
             func_02026468(arg0);
-            *(s32 *) (a + 0x46C) = 8;
+            a->unk_46c = 8;
             return;
         default:
             break;

@@ -1,12 +1,13 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
 M2C_UNK func_02027658(s32, s32);                    /* extern */
 s32 func_0203527c(s32);                             /* extern */
 M2C_UNK func_02037050(s32, M2C_UNK);                /* extern */
 M2C_UNK func_0203900c(s32);                         /* extern */
 M2C_UNK func_0203e4ac(s32, M2C_UNK, M2C_UNK);       /* extern */
-extern s32 *data_0214b904;
 
 void func_ov004_02167608(s32 arg0, s32 arg1) {
     s32 n;

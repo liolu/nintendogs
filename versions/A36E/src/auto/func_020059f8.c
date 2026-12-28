@@ -1,36 +1,29 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02005a08 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char func_02005a68[];
-extern char func_02005dc0[];
-extern char func_02005de4[];
-// clang-format off
-asm void func_020059f8(void) {
-    mov r1, #0x1
-    strh r1, [r0, #0x0]
-    strh r1, [r0, #0x4]
-    mov r2, #0x0
-    strh r2, [r0, #0x8]
-    ldr r1, =func_02005a68
-    strh r2, [r0, #0xa]
-    str r1, [r0, #0x10]
-    mov r1, #0x5
-    strh r1, [r0, #0xe]
-    ldrh r1, [r0, #0xc]
-    mov ip, #0x0
-    mov r3, #0x10
-    cmp r1, #0x0
-    ldreq r1, =func_02005de4
-    streq r1, [r0, #0x14]
-    ldrne r1, =func_02005dc0
-    strne r1, [r0, #0x14]
-L_020059dc:
-    add r1, r0, ip
-    add r2, r1, #0x1a
-    add ip, ip, #0x1
-    cmp ip, #0xc0
-    swpb r1, r3, [r2]
-    blt L_020059dc
-    bx lr
+extern void func_02005a68(void);
+extern void func_02005de4(void);
+extern void func_02005dc0(void);
+
+void func_020059f8(u16 *param_1) {
+    s32 i;
+    u8 *t;
+    u8 *pp;
+    param_1[0]             = 1;
+    param_1[2]             = 1;
+    param_1[4]             = 0;
+    param_1[5]             = 0;
+    *(u32 *) (param_1 + 8) = (u32) func_02005a68;
+    param_1[7]             = 5;
+    if (param_1[6] == 0) {
+        *(u32 *) (param_1 + 10) = (u32) func_02005de4;
+    } else {
+        *(u32 *) (param_1 + 10) = (u32) func_02005dc0;
+    }
+    for (i = 0; i < 192; i++) {
+        t   = (u8 *) ((u32) param_1 + (u32) i);
+        pp  = t + 26;
+        *pp = 16;
+    }
 }
-// clang-format on

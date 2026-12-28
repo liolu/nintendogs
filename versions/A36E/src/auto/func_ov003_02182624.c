@@ -1,11 +1,16 @@
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+} Obj;
+
 M2C_UNK func_ov003_0218545c(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-void func_ov003_02182624(void *arg0) {
+void func_ov003_02182624(Obj *arg0) {
     M2C_UNK var_r3;
 
-    if ((u32) M2C_FIELD(arg0, u16 *, 0xFC) > 0x28U) {
+    if ((u32) arg0->unk_fc > 0x28U) {
         var_r3 = 1;
     } else {
         var_r3 = 0;

@@ -1,6 +1,6 @@
-/* func_020a4ab4 from projets/nintendogs-dachshund/src/auto/func_020a4ab4.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef long s32;
+#include "engine.h"
+#include "m2c.h"
+
 s32 func_020a4ab4(s32 arg0) {
     s32 var_r1;
 

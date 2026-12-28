@@ -1,5 +1,5 @@
-/* func_0203f708 from projets/battle-of-giants-dinosaurs/src/auto/func_0203f708.c (same code in another game of this
- * workspace), reused by tools/donor_match.py */
+#include "m2c.h"
+
 void func_0207fa70(void) {
     __asm__ volatile("mov r0, #0\n"
                      "mcr p15, 0, r0, c7, c10, 4\n"

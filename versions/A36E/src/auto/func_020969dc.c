@@ -1,9 +1,13 @@
-/* func_020969dc from projets/nintendogs-dachshund/src/auto/func_020969dc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef unsigned short u16;
-typedef long s32;
-void func_020969dc(s32 arg0) {
-    (*(u16 *) ((s8 *) (arg0) + (2))) = (u16) ((*(u16 *) ((s8 *) (arg0) + (2))) | 8);
-    (*(u16 *) ((s8 *) (arg0) + (4))) = (u16) ((*(u16 *) ((s8 *) (arg0) + (4))) | 1);
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u16 unk_04;
+} Obj;
+
+void func_020969dc(Obj *arg0) {
+    arg0->unk_02 = (u16) (arg0->unk_02 | 8);
+    arg0->unk_04 = (u16) (arg0->unk_04 | 1);
 }

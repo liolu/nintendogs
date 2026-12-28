@@ -1,16 +1,21 @@
-/* func_020db26c from projets/nintendogs-dachshund/src/auto/func_020db26c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-extern void *data_02154940;
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xb0];
+    s32 unk_b0;
+    s32 unk_b4;
+} Obj;
+
 void func_020db26c(s32 arg0) {
-    if ((*(s32 *) ((s8 *) (data_02154940) + (0xB0))) != 0) {
+    if (((Obj *) data_02154940)->unk_b0 != 0) {
         return;
     }
     if (arg0 < 0) {
         return;
     }
     if (arg0 < 0x2B) {
-        (*(s32 *) ((s8 *) (data_02154940) + (0xB4))) = arg0;
+        ((Obj *) data_02154940)->unk_b4 = arg0;
     }
 }

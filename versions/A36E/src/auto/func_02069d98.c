@@ -1,4 +1,4 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
 
@@ -8,6 +8,6 @@ s32 func_02069d98(s32 arg0) {
     if (*(s32 *) 0x04000600 & 0x08000000) {
         return -1;
     }
-    func_0206c354(0x4000640, arg0);
+    func_0206c354(0x04000640, arg0);
     return 0;
 }

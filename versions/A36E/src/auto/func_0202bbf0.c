@@ -1,9 +1,15 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_0204e704();                            /* extern */
+typedef struct {
+    u8 unk_00[0xfa];
+    s16 unk_fa;
+} Obj;
 
-void func_0202bbf0(void *arg0) {
+void func_0204e704(void);
+
+void func_0202bbf0(Obj *arg0) {
     func_0204e704();
-    M2C_FIELD(arg0, s16 *, 0xFA) = 0;
+    arg0->unk_fa = 0;
 }

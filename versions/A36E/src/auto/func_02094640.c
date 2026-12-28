@@ -1,21 +1,36 @@
-/* compiler: 1.2/sp2p3 */
-/* func_02094640 from projets/nintendogs-dachshund/src/auto/func_02094640.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_02094698(M2C_UNK);
-extern void *data_021534c8;
-void func_02094640(void) {
-    void *temp_r0;
-    void *temp_r0_2;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
 
-    temp_r0   = (*(void **) ((s8 *) (data_021534c8) + (0x141C)));
-    temp_r0_2 = temp_r0 + 4;
-    if ((*(s32 *) ((s8 *) (temp_r0) + (4))) != 0) {
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x141c];
+    void *unk_141c;
+} Obj;
+
+void func_02094698(M2C_UNK);
+
+void func_02094640(void) {
+    Unk1 *temp_r0;
+    Unk2 *temp_r0_2;
+
+    temp_r0   = (Unk1 *) (((Obj *) data_021534c8)->unk_141c);
+    temp_r0_2 = (Unk2 *) ((u8 *) temp_r0 + 4);
+    if (temp_r0->unk_04 != 0) {
         return;
     }
-    if ((*(s32 *) ((s8 *) (temp_r0_2) + (4))) != 0) {
+    if (temp_r0_2->unk_04 != 0) {
         return;
     }
     func_02094698((s32) temp_r0_2);

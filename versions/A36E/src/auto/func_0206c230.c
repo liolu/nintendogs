@@ -1,8 +1,5 @@
-/* func_0205a144 from projets/children-of-mana/src/auto/func_0205a144.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
-typedef short s16;
-typedef unsigned short u16;
-typedef long s32;
+#include "m2c.h"
+
 void func_0206c230(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_ip;
 

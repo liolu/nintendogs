@@ -1,25 +1,35 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020a3b78 from projets/nintendogs-shiba-friends/src/donor/func_020a3b78.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef signed long long s64;
-extern u8 data_0212c07c[];
-extern u8 data_021538c0[];
+/* compiler: 1.2/base */
+/* func_020a67e4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 extern u8 data_021538b4[];
 extern u8 data_0213ef68[];
 extern u8 data_0213ef84[];
 extern u8 data_0213ef98[];
 extern u8 data_0213efb8[];
 extern u8 data_0213efcc[];
+
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+    s32 unk_10;
+} Obj;
+extern u8 data_0212c07c[];
+extern u8 data_021538c0[];
 extern s64 func_02080198(void);
 extern u32 func_020a3d44(s32 a);
 extern void func_0205ebd4();
 extern u8 *func_0208a1a8(u8 *p, u8 *q);
 extern void func_0200c4d4(s32 a);
+
+/* b8: b7 with the second truncation inside the r4 expression (c stays u16).
+   b7: b6 with the constant 3 in its own local, assigned after the call (mov r2,#3 before the mul as in the target).
+   b6: b3 with c as u32 and the 16-bit truncation as its own statement (the lsl/lsr pair in c's register).
+   b4: b3 with c as u16 (the first cast lands in c's register) and the product as (u32)c * 3.
+   b3: b2 with the (u16) casts for the mask (lsl/lsr #16, not and 0xffff) and the s16 switch field.
+   b2: b1 with the == arms written as != to other, then goto (target beq to the arm, b to other).
+   b1: the dispatch as the target's compare tree, signed (bgt/bge), with the blocks in address
+   order and gotos between them; the nonzero arm of the param_3 test is written first. */
 void func_020a3b78(u8 *param_1, s32 param_2, s32 param_3) {
     u8 acStack_54[64];
     s32 uVar4;
@@ -32,7 +42,7 @@ void func_020a3b78(u8 *param_1, s32 param_2, s32 param_3) {
 
     iVar5 = param_2 * 28 + (s32) data_0212c07c;
     uVar4 = *(u16 *) (*(u8 **) data_021538c0);
-    uVar2 = *(s32 *) (iVar5 + 0xc);
+    uVar2 = ((Obj *) iVar5)->unk_0c;
     if (uVar4 > 0x10) {
         goto L48;
     }
@@ -98,7 +108,7 @@ L148:
     func_0205ebd4(acStack_54, 64, data_0213ef98, uVar2);
     goto done;
 L15c:
-    uVar2 = *(s32 *) (iVar5 + 0x10);
+    uVar2 = ((Obj *) iVar5)->unk_10;
     func_0205ebd4(acStack_54, 64, data_0213efb8, uVar2);
     goto done;
 other:

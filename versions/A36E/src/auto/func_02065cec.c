@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02051f1c from projets/children-of-mana/src/auto/func_02051f1c.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 struct Pair {
@@ -13,6 +12,9 @@ struct ARMMathState {
     u16 h18;
     u16 h1a;
 };
+
+/* Arm_MathContext_Save from https://github.com/RonyxDumb/mkds src/arm9/02146c24_Arm_MathContext_Save.c (license: none), reused
+ * by tools/donor_match.py */
 void func_02065cec(struct ARMMathState *s) {
     s->p0  = *(struct Pair *) 0x4000290;
     s->p8  = *(struct Pair *) 0x4000298;

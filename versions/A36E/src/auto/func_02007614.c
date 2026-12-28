@@ -1,90 +1,63 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02007624 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020699f0();
-extern char func_020078e4[];
-extern char func_02007c78[];
-extern char func_02007d14[];
-// clang-format off
-asm void func_02007614(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x4
-    mov r6, r0
-    mov r0, #0x1
-    strh r0, [r6, #0x0]
-    strh r0, [r6, #0x4]
-    mov r7, #0x0
-    strh r7, [r6, #0x6]
-    ldr r0, =func_020078e4
-    strh r3, [r6, #0x8]
-    str r0, [r6, #0xc]
-    ldrh r0, [r6, #0xa]
-    mov r5, r1
-    mov r4, r2
-    cmp r0, #0x0
-    streq r7, [r6, #0x10]
-    streq r7, [r6, #0x14]
-    beq L_020076c8
-    mov r2, r7
-    mov ip, #0xff
-L_02007600:
-    add r0, r6, r7, lsl #0x1
-    add r7, r7, #0x1
-    strh r2, [r0, #0x24]
-    add r0, r0, #0x100
-    strh ip, [r0, #0xa4]
-    cmp r7, #0xc0
-    blt L_02007600
-    strh r2, [r6, #0x20]
-    mov r3, #0xc0
-    ldr r7, =0x4001000
-    strh r3, [r6, #0x22]
-    ldr r0, [r7, #0x0]
-    ldr r1, =0x4001048
-    bic r0, r0, #0xe000
-    orr r0, r0, #0x2000
-    str r0, [r7, #0x0]
-    ldrh r0, [r1, #0x0]
-    ldr r10, =0x400104a
-    ldr r8, =0x4001040
-    bic r0, r0, #0x3f
-    orr r0, r0, #0x8
-    orr r0, r0, #0x20
-    strh r0, [r1, #0x0]
-    ldrh r0, [r1, #0x0]
-    ldr r7, =0x4001044
-    add r11, sp, #0x1
-    bic r0, r0, #0x3f00
-    orr r0, r0, #0x800
-    orr r0, r0, #0x2000
-    strh r0, [r1, #0x0]
-    ldrh r9, [r10, #0x0]
-    add lr, sp, #0x0
-    ldr r0, =0x4001050
-    bic r9, r9, #0x3f
-    orr r9, r9, #0x17
-    strh r9, [r10, #0x0]
-    strh ip, [r8, #0x0]
-    strh r3, [r7, #0x0]
-    ldrb r1, [r1, #0x0]
-    swpb r1, r1, [r11]
-    ldrb r1, [sp, #0x1]
-    swpb r1, r1, [lr]
-    ldrb r1, [sp, #0x0]
-    mov r1, r1, lsl #0x1b
-    mov r1, r1, lsr #0x1b
-    bl func_020699f0
-    ldr r1, =func_02007c78
-    ldr r0, =func_02007d14
-    str r1, [r6, #0x10]
-    str r0, [r6, #0x14]
-L_020076c8:
-    mov r0, #0xff000
-    str r0, [r6, #0x18]
-    strh r5, [r6, #0x1c]
-    strh r4, [r6, #0x1e]
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+extern void func_020078e4(void);
+extern void func_02007c78(void);
+extern void func_02007d14(void);
+extern void func_020699f0(u16 *p, u32 a, u32 b);
+
+void func_02007614(u16 *param_1, u16 param_2, u16 param_3, u16 param_4) {
+    int iVar8;
+    s32 r;
+    s32 t;
+    vu8 *p1;
+    vu8 loc[2];
+    u32 v;
+    u16 k2;
+    vu8 *p0;
+    u16 z;
+    s32 k;
+
+    param_1[0]             = 1;
+    param_1[2]             = 1;
+    param_1[3]             = 0;
+    iVar8                  = 0;
+    param_1[4]             = param_4;
+    *(u32 *) (6 + param_1) = (u32) func_020078e4;
+    if (param_1[5] == 0) {
+        *(u32 *) (8 + param_1)  = 0;
+        *(u32 *) (10 + param_1) = 0;
+    } else {
+        z = 0;
+        do {
+            ((u16 *) ((u8 *) (s32) param_1 + 36))[iVar8] = z;
+            k                                            = 255;
+            ((u16 *) ((u8 *) param_1 + 420))[iVar8]      = (s16) k;
+            k2                                           = 192;
+            iVar8                                        = 1 + iVar8;
+        } while (iVar8 < 0xc0);
+        param_1[0x10]        = z;
+        param_1[0x11]        = k2;
+        *(vu32 *) 0x04001000 = (*(vu32 *) 0x04001000 & ~0xe000) | 0x2000;
+        v                    = (*(vu16 *) 0x04001048 & ~0x3f) | 8;
+        *(vu16 *) 0x04001048 = v | 0x20;
+        v                    = (*(vu16 *) 0x04001048 & ~0x3f00) | 0x800;
+        p1                   = &loc[1];
+        p0                   = &loc[0];
+        *(vu16 *) 0x04001048 = 0x2000 | v;
+        *(vu16 *) 0x0400104a = (*(vu16 *) 0x0400104a & ~0x3f) | 0x17;
+        *(vu16 *) 0x04001040 = k;
+        *(vu16 *) 0x04001044 = k2;
+        t                    = *(vu8 *) 0x04001048;
+        *p1                  = t;
+        r                    = loc[1];
+        *p0                  = r;
+        func_020699f0((u16 *) 0x04001050, ((u32) loc[0] << 27) >> 27, z);
+        *(u32 *) (param_1 + 8)  = (u32) func_02007c78;
+        *(u32 *) (10 + param_1) = (u32) func_02007d14;
+    }
+    *(u32 *) (0xc + param_1) = 0xff000;
+    param_1[0xe]             = param_2;
+    param_1[0xf]             = param_3;
 }
-// clang-format on

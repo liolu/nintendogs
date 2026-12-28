@@ -1,6 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov005_02163f18[1] = {
-    0x00000A8F
-};
+u32 data_ov005_02163f18[1] = {0x00000A8F};

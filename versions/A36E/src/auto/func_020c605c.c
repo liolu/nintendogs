@@ -1,10 +1,11 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_0210fe44();
-M2C_UNK func_020c6078(void *);
+void func_0210fe44(M2C_UNK);
+void func_020c6078(M2C_UNK);
 
-void func_020c605c(void *arg0) {
-    func_0210fe44();
+void func_020c605c(s32 arg0) {
+    func_0210fe44(arg0);
     func_020c6078(arg0);
 }

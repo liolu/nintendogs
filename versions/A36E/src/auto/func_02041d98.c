@@ -1,103 +1,79 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_020421b8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0203e5b8();
-extern void func_0203e760();
-extern void func_02091d6c();
-extern void func_02091ed4();
-extern void func_02092a04();
-extern char data_0214b904[];
-// clang-format off
-asm void func_02041d98(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x4
-    movs r10, r0
-    bmi L_02041eb0
-    cmp r10, #0x3
-    blt L_02041eb8
-L_02041eb0:
-    mov r8, #0x0
-    b L_02041ec8
-L_02041eb8:
-    ldr r0, =data_0214b904
-    ldr r0, [r0, #0x0]
-    add r0, r0, r10, lsl #0x2
-    ldr r8, [r0, #0x54]
-L_02041ec8:
-    ldr r0, =data_0214b904
-    ldr r0, [r0, #0x0]
-    add r0, r0, r10
-    ldrsb r0, [r0, #0x1c]
-    cmp r0, #0x0
-    addne sp, sp, #0x4
-    ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxne lr
-    cmp r8, #0x0
-    addeq sp, sp, #0x4
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxeq lr
-    mov r0, r8
-    bl func_0203e760
-    mov r0, r8
-    bl func_0203e5b8
-    ldrb r0, [r8, #0xd2]
-    cmp r0, #0x0
-    beq L_02041f3c
-    ldr r1, =data_0214b904
-    ldr r0, =0x85c
-    ldr r2, [r1, #0x0]
-    mov r1, r10
-    add r2, r2, #0x1a4
-    mla r0, r10, r0, r2
-    bl func_02092a04
-    add r1, r8, #0xd2
-    mov r0, #0x0
-    swpb r0, r0, [r1]
-L_02041f3c:
-    ldr r0, =0x18b0
-    mov r1, #0x500
-    mul r5, r10, r0
-    mov r9, #0x0
-    mul r11, r10, r1
-    mov r7, r9
-    mov r6, r9
-    str r9, [sp, #0x0]
-L_02041f5c:
-    add r4, r8, r9
-    ldrb r0, [r4, #0xd3]
-    cmp r0, #0x0
-    beq L_02041fc0
-    ldr r0, =data_0214b904
-    mov r1, r10
-    ldr r2, [r0, #0x0]
-    ldr r0, =0x1ab8
-    add r0, r2, r0
-    add r0, r0, r5
-    add r0, r0, r7
-    mov r2, r9
-    bl func_02091ed4
-    ldr r0, =data_0214b904
-    mov r1, r10
-    ldr r2, [r0, #0x0]
-    ldr r0, =0x64c8
-    add r0, r2, r0
-    add r0, r0, r11
-    add r0, r0, r6
-    mov r2, r9
-    bl func_02091d6c
-    ldr r0, [sp, #0x0]
-    add r1, r4, #0xd3
-    swpb r0, r0, [r1]
-L_02041fc0:
-    add r0, r9, #0x1
-    mov r0, r0, lsl #0x10
-    mov r9, r0, asr #0x10
-    cmp r9, #0x14
-    add r7, r7, #0x13c
-    add r6, r6, #0x40
-    blt L_02041f5c
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xd3];
+    u8 unk_d3;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xd2];
+    u8 unk_d2;
+} Obj;
+
+extern void func_0203e760(int a);
+extern void func_0203e5b8(int a);
+extern void func_02092a04(int a, int b);
+extern void func_02091ed4(int a, int b, int c);
+extern void func_02091d6c(int a, int b, int c);
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+void func_02041d98(int param_1) {
+    u32 uVar6;
+    int iVar5;
+    int iVar4;
+    int iVar3;
+    int iVar2;
+    int iVar7;
+    u8 *p;
+    u32 vz;
+
+    if (param_1 < 0 || param_1 >= 3) {
+        iVar5 = 0;
+    } else {
+        iVar5 = *(s32 *) ((u8 *) data_0214b904 + param_1 * 4 + 0x54);
+    }
+    if (*(s8 *) ((u8 *) data_0214b904 + param_1 + 0x1c) != 0) {
+        return;
+    }
+    if (iVar5 == 0) {
+        return;
+    }
+    func_0203e760(iVar5);
+    func_0203e5b8(iVar5);
+    if (((Obj *) iVar5)->unk_d2 != 0) {
+        func_02092a04(param_1 * 0x85c + (int) ((u8 *) data_0214b904 + 420), param_1);
+        SwapByte(0, (u8 *) (iVar5 + 210));
+    }
+    iVar2 = param_1 * 0x18b0;
+    iVar7 = param_1 * 0x500;
+    uVar6 = 0;
+    iVar4 = 0;
+    iVar3 = 0;
+    vz    = 0;
+    do {
+        p = (u8 *) iVar5 + uVar6;
+        if (((Unk1 *) p)->unk_d3 != 0) {
+            {
+                s32 t1 = (int) ((u8 *) data_0214b904 + 0x1ab8) + iVar2;
+                func_02091ed4(t1 + iVar4, param_1, uVar6);
+            }
+            {
+                s32 t2 = (int) ((u8 *) data_0214b904 + 0x64c8) + iVar7;
+                func_02091d6c(t2 + iVar3, param_1, uVar6);
+            }
+            SwapByte(vz, (u8 *) (p + 211));
+        }
+        uVar6 = (u32) (s16) (uVar6 + 1);
+        iVar4 = iVar4 + 0x13c;
+        iVar3 = iVar3 + 0x40;
+    } while ((s32) uVar6 < 20);
+}

@@ -1,9 +1,6 @@
-/* compiler: 1.2/sp2p3 */
-/* func_0208d32c from projets/nintendogs-dachshund/src/auto/func_0208d32c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef unsigned short u16;
-typedef long s32;
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
 s32 func_0208d32c(u16 *arg0) {
     s32 var_r2;
     u16 *var_r0;

@@ -1,16 +1,13 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_021169bc from projets/nintendogs-shiba-friends/src/donor/func_021169bc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef signed long long s64;
+/* compiler: 1.2/base */
+/* func_020cd4d8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
 typedef struct {
     s32 w[3];
 } T3;
-extern s32 data_02149504;
-extern s32 data_021493d0;
-extern s32 data_02149500;
+
 extern s32 func_021102a8(void *a);
 extern void func_02006a20(void *a, void *b);
 extern void func_01ff832c(s32 a, void *b, void *c, void *d);
@@ -28,6 +25,7 @@ extern void func_021100bc(s32 a, void *b);
 extern void func_02114670(void *a, void *b, void *c, void *d, void *e);
 extern s16 func_02067ca8(s32 a);
 extern s32 func_0206768c(void *a);
+
 void func_021140dc(s32 *param_1, s32 *param_2, u32 param_3) {
     s32 iVar4;
     s32 iVar10;

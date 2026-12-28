@@ -1,15 +1,8 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020f31f8 from projets/nintendogs-shiba-friends/src/donor/func_020f31f8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed char s8;
-typedef signed int s32;
-#pragma opt_propagation off
-#pragma opt_strength_reduction off
-#pragma opt_loop_invariants off
-#pragma opt_lifetimes off
+/* compiler: 1.2/base -pragma "opt_propagation off" -pragma "opt_strength_reduction off" -pragma "opt_loop_invariants off"
+ * -pragma "opt_lifetimes off" */
+/* func_020db14c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 s32 func_020b8a20(u8 *p0, u16 *p1) {
     u32 uv;
     s32 l80;

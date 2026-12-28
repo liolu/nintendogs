@@ -1,15 +1,16 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020bc968 from projets/nintendogs-dachshund/src/auto/func_020bc968.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef unsigned char u8;
-typedef long s32;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+extern s8 data_0215390c;
+
 extern s32 data_0213f2b0;
 extern s8 data_02153904;
 extern u8 data_02153908;
-extern s8 data_0215390c;
 extern s32 data_0215392c;
-extern s32 data_02153958;
+
 s32 func_020bc968(void) {
     s32 var_r0;
     s32 var_r0_2;

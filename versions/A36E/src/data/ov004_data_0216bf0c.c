@@ -1,0 +1,3 @@
+#include "m2c.h"
+#pragma explicit_zero_data on
+u32 data_ov004_0216bf0c[4] = {0};

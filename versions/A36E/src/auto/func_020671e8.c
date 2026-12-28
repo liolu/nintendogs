@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 */
-/* func_02055d68 from projets/children-of-mana/src/auto/func_02055d68.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* FX_InvAsync from projets/rayman-rr/src/nitro/fx/fx_cp_4.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
 typedef long fx32;
 typedef unsigned short u16;
 typedef unsigned long u32;

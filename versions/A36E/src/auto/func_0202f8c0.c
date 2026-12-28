@@ -1,6 +1,11 @@
 #include "m2c.h"
 
-s32 func_0202f8c0(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0xEA) = 0x257;
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Obj;
+
+s32 func_0202f8c0(Obj *arg0) {
+    arg0->unk_ea = 0x257;
     return 1;
 }

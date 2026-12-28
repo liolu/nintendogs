@@ -1,7 +1,8 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_0206c814(M2C_UNK, s32, M2C_UNK);           /* extern */
+M2C_UNK func_0206c814(M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 func_02001c54(void) {
     if (func_0206c814(9, 0x03004200, 0) >= 0) {

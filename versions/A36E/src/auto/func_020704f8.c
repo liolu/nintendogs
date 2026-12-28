@@ -1,14 +1,19 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x3c];
+    u8 unk_3c;
+} Obj;
 
 M2C_UNK func_02122224(u8);                          /* extern */
 
 void func_020704f8(void **arg0) {
-    void *temp_r0;
+    Obj *temp_r0;
 
-    temp_r0 = *arg0;
+    temp_r0 = (Obj *) (*arg0);
     if (temp_r0 == NULL) {
         return;
     }
-    func_02122224(M2C_FIELD(temp_r0, u8 *, 0x3C));
+    func_02122224(temp_r0->unk_3c);
 }

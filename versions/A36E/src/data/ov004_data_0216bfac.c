@@ -1,16 +1,13 @@
-/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-
-extern u8 data_ov004_0216be00[];
-extern u8 data_ov004_0216be10[];
-extern u8 data_ov004_0216be20[];
-extern u8 data_ov004_0216be38[];
 extern u8 data_ov004_0216be40[];
-extern u8 data_ov004_0216be48[];
-extern u8 data_ov004_0216be60[];
-extern u8 data_ov004_0216be68[];
-
-u32 data_ov004_0216bfac[8] = {
-    (u32)&data_ov004_0216be40, (u32)&data_ov004_0216be38, (u32)&data_ov004_0216be00, (u32)&data_ov004_0216be20,
-    (u32)&data_ov004_0216be68, (u32)&data_ov004_0216be10, (u32)&data_ov004_0216be60, (u32)&data_ov004_0216be48
-};
+extern u8 data_02035d50[];
+extern u8 data_02035d54[];
+extern u8 data_02035d58[];
+extern u8 data_02035d98[];
+extern u8 data_02035e58[];
+extern u8 data_02035e70[];
+extern u8 data_02035e7c[];
+extern u8 data_02035e8c[];
+extern u8 data_02035ee4[];
+extern u8 data_ov004_0216be38[];
+u32 data_ov004_0216bfac[2] = {(u32) &data_ov004_0216be40, (u32) &data_ov004_0216be38};

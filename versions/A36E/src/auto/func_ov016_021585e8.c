@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
 u16 func_02003a00();                                /* extern */
 M2C_UNK func_02003aa0(M2C_UNK (*)(), M2C_UNK *);    /* extern */
 M2C_UNK func_02003cf0(M2C_UNK);                     /* extern */
@@ -14,8 +16,6 @@ M2C_UNK func_0206ae40(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK func_0207fa40(s32, M2C_UNK);                /* extern */
 M2C_UNK func_ov016_021586e4();                      /* extern */
 M2C_UNK func_ov016_02158b44();                      /* extern */
-extern u16 data_0214b47c;
-extern s32 data_ov016_021591a0;
 extern M2C_UNK func_ov016_021586a0;
 
 s32 func_ov016_021585e8(void) {

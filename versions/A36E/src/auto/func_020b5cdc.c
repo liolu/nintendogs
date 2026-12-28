@@ -1,96 +1,75 @@
-/* func_020b5cdc from projets/nintendogs-dachshund/src/auto/func_020b5cdc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern void func_02090844();
-extern void func_02090860();
-extern void func_02091654();
-extern void func_02094fe0();
-extern char data_021538c0[];
-extern char data_021538d8[];
-extern char func_020b5f6c[];
-// clang-format off
-asm void func_020b5cdc(void) {
-    stmfd sp!, {r4, r5, r6, lr}
-    sub sp, sp, #0x8
-    ldr r1, =data_021538c0
-    mov r6, r0
-    ldr r0, [r1, #0x0]
-    mov r4, #0x0
-    ldrh r0, [r0, #0x0]
-    cmp r0, #0x0
-    bne L_02122148
-    bl func_02090860
-    movs r5, r0
-    beq L_02122148
-    bl func_02090844
-    mov r4, r0
-    str r4, [r6, #0x13c]
-    str r5, [r6, #0x140]
-    ldrsb r0, [r5, #0xe]
-    cmp r0, #0x1
-    beq L_02122084
-    cmp r0, #0x2
-    beq L_021220ec
-    b L_02122138
-L_02122084:
-    ldr r0, =data_021538d8
-    ldr r0, [r0, #0x0]
-    ldr r0, [r0, #0x140]
-    bl func_02091654
-    cmp r0, #0x0
-    beq L_02122138
-    ldrsh r0, [r4, #0x0]
-    cmp r0, #0x3
-    beq L_021220b4
-    cmp r0, #0x4
-    beq L_021220d0
-    b L_02122138
-L_021220b4:
-    ldr r1, =0xd23
-    mov r2, #0x0
-    ldr r3, =func_020b5f6c
-    mov r0, #0x2
-    str r2, [sp, #0x0]
-    bl func_02094fe0
-    b L_02122138
-L_021220d0:
-    ldr r1, =0xd22
-    mov r2, #0x0
-    ldr r3, =func_020b5f6c
-    mov r0, #0x2
-    str r2, [sp, #0x0]
-    bl func_02094fe0
-    b L_02122138
-L_021220ec:
-    ldrsh r0, [r4, #0x0]
-    cmp r0, #0x3
-    beq L_02122104
-    cmp r0, #0x4
-    beq L_02122120
-    b L_02122138
-L_02122104:
-    ldr r1, =0xd2b
-    mov r2, #0x0
-    ldr r3, =func_020b5f6c
-    mov r0, #0x2
-    str r2, [sp, #0x0]
-    bl func_02094fe0
-    b L_02122138
-L_02122120:
-    ldr r1, =0xd2a
-    mov r2, #0x0
-    ldr r3, =func_020b5f6c
-    mov r0, #0x2
-    str r2, [sp, #0x0]
-    bl func_02094fe0
-L_02122138:
-    add r1, r5, #0xf
-    mvn r0, #0x0
-    swpb r0, r0, [r1]
-    mov r4, #0x1
-L_02122148:
-    mov r0, r4
-    add sp, sp, #0x8
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
+/* func_020b8b8c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x140];
+    u8 *unk_140;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0xe];
+    s8 unk_0e;
+    s8 unk_0f;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x13c];
+    u16 *unk_13c;
+    u8 *unk_140;
+} Obj;
+
+extern u8 *func_02090860(void);
+extern u16 *func_02090844(u8 *p);
+extern u8 *func_02091654(u8 *p);
+extern void func_02094fe0(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void func_020b5f6c(void);
+
+u32 func_020b5cdc(Obj *param_1) {
+    u32 uVar4;
+    u16 *psVar2;
+    Unk1 *iVar1;
+    u8 *piVar3;
+    u32 pad;
+
+    (void) &pad;
+    uVar4 = 0;
+    if (*(u16 *) data_021538c0 == 0) {
+        iVar1 = (Unk1 *) func_02090860();
+        if ((u8 *) iVar1 != 0) {
+            psVar2           = func_02090844((u8 *) iVar1);
+            param_1->unk_13c = psVar2;
+            param_1->unk_140 = (u8 *) iVar1;
+            switch (iVar1->unk_0e) {
+                case 1:
+                    piVar3 = func_02091654(((Unk2 *) data_021538d8)->unk_140);
+                    if (piVar3 != 0) {
+                        switch (*(s16 *) psVar2) {
+                            case 3:
+                                func_02094fe0(2, 0xd23, 0, (u32) func_020b5f6c, 0);
+                                break;
+                            case 4:
+                                func_02094fe0(2, 0xd22, 0, (u32) func_020b5f6c, 0);
+                                break;
+                        }
+                    }
+                    break;
+                case 2:
+                    switch (*(s16 *) psVar2) {
+                        case 3:
+                            func_02094fe0(2, 0xd2b, 0, (u32) func_020b5f6c, 0);
+                            break;
+                        case 4:
+                            func_02094fe0(2, 0xd2a, 0, (u32) func_020b5f6c, 0);
+                            break;
+                    }
+                    break;
+            }
+            iVar1->unk_0f = -1;
+            uVar4         = 1;
+        }
+    }
+    return uVar4;
 }
-// clang-format on

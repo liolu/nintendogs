@@ -1,10 +1,7 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207ccb8 from projets/nintendogs-shiba-friends/src/donor/func_0207ccb8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int BOOL;
+/* compiler: 1.2/base */
+/* func_0207d394 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef struct MBlockHead {
     u16 signature;
     u16 attribute;
@@ -45,12 +42,14 @@ typedef struct {
     void *start;
     void *end;
 } MemRegion;
+
 extern void func_0207d400(MemRegion *region, MBlockHead *block);
 extern MBlockHead *func_0207d3d8(MBlockList *list, MBlockHead *block);
 extern MBlockHead *func_0207d378(MemRegion *region, u16 signature);
 extern MBlockHead *func_0207d3a8(MBlockList *list, MBlockHead *target, MBlockHead *prev);
 extern void func_0206c24c(u32 data, void *destp, u32 size);
 extern BOOL func_0207cedc(ExpHeapHead *pEHHead, MemRegion *region);
+
 static inline u32 NNSiGetUIntPtr(const void *ptr) {
     return (u32) ptr;
 }
@@ -63,6 +62,7 @@ static inline ExpHeapHead *GetExpHeapHeadPtrFromHandle(HeapHandle heap) {
 static inline MBlockHead *GetMBlockHeadPtr(void *memBlock) {
     return (MBlockHead *) ((u8 *) memBlock - sizeof(MBlockHead));
 }
+
 static inline u32 GetOffsetFromPtr(const void *start, const void *end) {
     return NNSiGetUIntPtr(end) - NNSiGetUIntPtr(start);
 }
@@ -87,6 +87,7 @@ static inline void FillAllocMemory(HeapHandle heap, void *address, u32 size) {
         MI_CpuFill32(address, val, size);
     }
 }
+
 u32 func_0207ccb8(HeapHandle heap, void *memBlock, u32 size) {
     ExpHeapHead *pEHHead;
     MBlockHead *pMBHead;

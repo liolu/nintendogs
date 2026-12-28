@@ -1,0 +1,28 @@
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_0216ee7c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef unsigned char u8;
+typedef struct {
+    u8 pad[0x152];
+    u16 state;
+} Obj;
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
+}
+extern void func_020266e8(u8 *p);
+extern u8 func_02025ba0(u8 *p);
+u8 func_ov003_0216ae24(u8 *param_1) {
+    Obj *o;
+    u8 uVar1;
+    o        = (Obj *) param_1;
+    o->state = 17;
+    SwapByte(5, param_1 + 147);
+    SwapByte(9, param_1 + 152);
+    func_020266e8(param_1);
+    uVar1 = func_02025ba0(param_1);
+    return uVar1;
+}

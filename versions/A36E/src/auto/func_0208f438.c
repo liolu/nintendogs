@@ -1,20 +1,32 @@
-/* func_0208f438 from projets/nintendogs-dachshund/src/auto/func_0208f438.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef unsigned short u16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK data_0212bdc4;
-s32 func_0208f438(void *arg0) {
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x14];
+    s16 unk_14;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+    u8 unk_06[0x2];
+    u16 unk_08;
+    u8 unk_0a[0x4];
+    s16 unk_0e;
+    u8 unk_10[0x34c];
+    s32 unk_35c;
+} Obj;
+
+s32 func_0208f438(Obj *arg0) {
     s32 var_r3;
 
     var_r3 = 0;
-    if (((s32) (*(s16 *) ((s8 *) (arg0) + (0xE))) <= 0) && ((*(s32 *) ((s8 *) (arg0) + (0x35C))) == 0)) {
-        var_r3                             = 1;
-        (*(s16 *) ((s8 *) (arg0) + (4)))   = (s16) (*(s16 *) ((s8 *) (&data_0212bdc4) + (0x14)));
-        (*(s16 *) ((s8 *) (arg0) + (0xE))) = 0x1E;
-        (*(u16 *) ((s8 *) (arg0) + (8)))   = (u16) ((*(u16 *) ((s8 *) (arg0) + (8))) | 2);
+    if (((s32) arg0->unk_0e <= 0) && (arg0->unk_35c == 0)) {
+        var_r3       = 1;
+        arg0->unk_04 = (s16) ((Unk1 *) &data_0212bdc4)->unk_14;
+        arg0->unk_0e = 0x1E;
+        arg0->unk_08 = (u16) (arg0->unk_08 | 2);
     }
     return var_r3;
 }

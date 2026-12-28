@@ -1,11 +1,12 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_0203527c(M2C_UNK);                         /* extern */
-s32 func_02047118(M2C_UNK, M2C_UNK);                /* extern */
-M2C_UNK func_0204f804(M2C_UNK);                     /* extern */
+M2C_UNK func_0203527c(M2C_UNK);
+M2C_UNK func_02047118(M2C_UNK, M2C_UNK);
+void func_0204f804(M2C_UNK);
 
-void func_02046d3c(M2C_UNK arg0) {
+void func_02046d3c(s32 arg0) {
     if (func_02047118(arg0, 1) != 0) {
         return;
     }

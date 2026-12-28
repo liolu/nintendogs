@@ -1,6 +1,17 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4c];
+    s32 unk_4c;
+    u8 unk_50[0x8];
+    s32 unk_58;
+    u8 unk_5c[0x8];
+    s32 unk_64;
+} Obj;
+
 void func_02044698(void *, s32, s32, s32);
 void func_01ff832c(s32, s32 *, void *, void *);
 void func_02039028(void *);
@@ -8,7 +19,6 @@ void func_02037050(void *, s32);
 s32 func_ov003_0217be28(void *, s32, s32);
 s32 func_0203527c(void *);
 void func_0203e4e8(void *, s32);
-extern s32 data_0214ecd8;
 
 void func_ov003_0217bc9c(void *arg0) {
     s32 blk[3];
@@ -17,9 +27,9 @@ void func_ov003_0217bc9c(void *arg0) {
     s32 w58;
     s32 w64;
 
-    w4c    = *(s32 *) ((u8 *) &data_0214ecd8 + 0x4C);
-    w58    = *(s32 *) ((u8 *) &data_0214ecd8 + 0x58);
-    w64    = *(s32 *) ((u8 *) &data_0214ecd8 + 0x64);
+    w4c    = ((Obj *) &data_0214ecd8)->unk_4c;
+    w58    = ((Obj *) &data_0214ecd8)->unk_58;
+    w64    = ((Obj *) &data_0214ecd8)->unk_64;
     blk[0] = w4c;
     blk[1] = w58;
     blk[2] = w64;

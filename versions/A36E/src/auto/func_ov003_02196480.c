@@ -1,33 +1,47 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
+extern u16 data_ov003_021966fc[];
+
+typedef struct {
+    u8 unk_00[0x8d];
+    s8 unk_8d;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x4];
+    s16 unk_96;
+} Obj;
+
 s32 func_02104924(s32, void *);
 s32 func_02027eb8(s32, s32);
-extern u16 data_ov003_021966fc[];
-extern void *data_021538c0;
 
-s32 func_ov003_02196480(u8 *arg0, u8 *arg1, s32 arg2) {
+s32 func_ov003_02196480(Unk1 *arg0, Obj *arg1, s32 arg2) {
     s32 r;
     s32 t;
     s32 flag;
     u16 v;
 
-    if (*(s16 *) (arg1 + 0x90) != 3) {
+    if (arg1->unk_90 != 3) {
         return 0;
     }
-    if (*(s16 *) (arg1 + 0x96) == 6) {
+    if (arg1->unk_96 == 6) {
         return 0;
     }
-    if (*(s16 *) (arg1 + 0x96) == 0x11) {
+    if (arg1->unk_96 == 0x11) {
         return 1;
     }
-    if (*(s16 *) (arg1 + 0x96) == 0xe) {
+    if (arg1->unk_96 == 0xe) {
         return 0;
     }
-    if (func_02104924((s32) arg0, arg1) == 0) {
+    if (func_02104924((s32) (u8 *) arg0, (u8 *) arg1) == 0) {
         return 0;
     }
-    r = func_02027eb8((s32) arg0, 0);
+    r = func_02027eb8((s32) (u8 *) arg0, 0);
     v = *(u16 *) data_021538c0;
     if (v == 10) {
         flag = 1;
@@ -35,11 +49,11 @@ s32 func_ov003_02196480(u8 *arg0, u8 *arg1, s32 arg2) {
         flag = (v == 1);
     }
     if (flag == 0) {
-        t = data_ov003_021966fc[*(s8 *) (arg0 + 0x8d)];
+        t = data_ov003_021966fc[arg0->unk_8d];
         return arg2 >= t;
     }
     if (r < 0x7d0) {
-        t = (1000 - r) * data_ov003_021966fc[*(s8 *) (arg0 + 0x8d)];
+        t = (1000 - r) * data_ov003_021966fc[arg0->unk_8d];
         return arg2 >= t / 1000;
     }
     return 1;

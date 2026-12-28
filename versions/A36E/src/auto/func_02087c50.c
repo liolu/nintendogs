@@ -1,30 +1,49 @@
-/* func_020678e0 from projets/madagascar/src/auto/func_020678e0.c (same code in another game of this workspace), reused by
- * tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-void func_02087c50(s32 arg0, s32 arg1) {
-    s32 var_r1;
-    s32 var_r2;
-    void **temp_r2;
-    void *temp_r3;
+#include "engine.h"
+#include "m2c.h"
 
-    var_r1  = arg1;
-    temp_r3 = (*(void **) ((s8 *) (arg0) + (0)));
-    temp_r2 = (*(void ***) ((s8 *) (arg0) + (4)));
-    if (temp_r3 != ((void *) 0)) {
-        (*(void ***) ((s8 *) (temp_r3) + (4))) = temp_r2;
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4];
+    void **unk_04;
+} Unk1;
+
+typedef struct {
+    void *unk_00;
+    void **unk_04;
+} Obj;
+
+void func_02087c50(Obj *arg0, s32 arg1) {
+    Unk2 *var_r1;
+    Unk3 *var_r2;
+    void **temp_r2;
+    Unk1 *temp_r3;
+
+    var_r1  = (Unk2 *) arg1;
+    temp_r3 = (Unk1 *) (arg0->unk_00);
+    temp_r2 = arg0->unk_04;
+    if (temp_r3 != NULL) {
+        temp_r3->unk_04 = temp_r2;
     }
-    if (temp_r2 != ((void *) 0)) {
+    if (temp_r2 != NULL) {
         *temp_r2 = temp_r3;
     }
-    var_r2 = (*(s32 *) ((s8 *) (var_r1) + (4)));
-    if (var_r2 != 0) {
+    var_r2 = (Unk3 *) (var_r1->unk_04);
+    if ((s32) var_r2 != 0) {
         do {
-            var_r1 = var_r2;
-            var_r2 = (*(s32 *) ((s8 *) (var_r2) + (4)));
-        } while (var_r2 != 0);
+            var_r1 = (Unk2 *) (s32) var_r2;
+            var_r2 = (Unk3 *) (var_r2->unk_04);
+        } while ((s32) var_r2 != 0);
     }
-    (*(s32 *) ((s8 *) (var_r1) + (4)))  = arg0;
-    (*(void **) ((s8 *) (arg0) + (0)))  = (void *) var_r1;
-    (*(void ***) ((s8 *) (arg0) + (4))) = ((void *) 0);
+    var_r1->unk_04 = (s32) arg0;
+    arg0->unk_00   = (void *) (s32) var_r1;
+    arg0->unk_04   = NULL;
 }

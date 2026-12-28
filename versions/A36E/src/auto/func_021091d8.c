@@ -1,26 +1,44 @@
-/* compiler: 1.2/sp2p3 */
-/* func_021091d8 from projets/nintendogs-dachshund/src/auto/func_021091d8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef unsigned short u16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_02103e28(M2C_UNK);
-extern void func_02104ac8(M2C_UNK);
-extern void func_02108fd0(M2C_UNK, M2C_UNK);
-void func_021091d8(s32 arg0) {
-    void **temp_r2;
-    void *temp_r2_2;
-    void *temp_r4;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
 
-    temp_r4                                = (*(void **) ((s8 *) (arg0) + (0x1B0)));
-    (*(s16 *) ((s8 *) (temp_r4) + (0x9C))) = 0;
-    func_02108fd0((s32) temp_r4, (*(s32 *) ((s8 *) (arg0) + (0x28))));
-    temp_r2                                  = (*(void ***) ((s8 *) (temp_r4) + (0x214)));
-    *temp_r2                                 = (*(void **) ((s8 *) (arg0) + (0x1BC)));
-    temp_r2_2                                = *temp_r2;
-    (*(u16 *) ((s8 *) (temp_r2_2) + (0x20))) = (u16) ((*(u16 *) ((s8 *) (temp_r2_2) + (0x20))) | 1);
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x9c];
+    s16 unk_9c;
+    u8 unk_9e[0x176];
+    void **unk_214;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28;
+    u8 unk_2c[0x184];
+    void *unk_1b0;
+    u8 unk_1b4[0x8];
+    void *unk_1bc;
+} Obj;
+
+void func_02103e28(M2C_UNK);
+void func_02104ac8(M2C_UNK);
+void func_02108fd0(M2C_UNK, M2C_UNK);
+
+void func_021091d8(Obj *arg0) {
+    void **temp_r2;
+    Unk2 *temp_r2_2;
+    Unk1 *temp_r4;
+
+    temp_r4         = (Unk1 *) (arg0->unk_1b0);
+    temp_r4->unk_9c = 0;
+    func_02108fd0((s32) temp_r4, arg0->unk_28);
+    temp_r2           = temp_r4->unk_214;
+    *temp_r2          = arg0->unk_1bc;
+    temp_r2_2         = (Unk2 *) (*temp_r2);
+    temp_r2_2->unk_20 = (u16) (temp_r2_2->unk_20 | 1);
     func_02104ac8((s32) temp_r4);
     func_02103e28((s32) temp_r4);
 }

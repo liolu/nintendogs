@@ -1,12 +1,11 @@
-/* func_020999b4 from projets/nintendogs-dachshund/src/auto/func_020999b4.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
+#include "engine.h"
+#include "m2c.h"
+
 void func_020999b4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_r1;
 
-    temp_r1                                = arg0 + (arg1 * 4);
-    (*(s32 *) ((s8 *) (temp_r1) + (0x50))) = arg2;
-    (*(s32 *) ((s8 *) (temp_r1) + (0x68))) = 0x7FFFFFFF;
-    (*(s32 *) ((s8 *) (temp_r1) + (0x74))) = arg3;
+    temp_r1                         = arg0 + (arg1 * 4);
+    M2C_FIELD(temp_r1, s32 *, 0x50) = arg2;
+    M2C_FIELD(temp_r1, s32 *, 0x68) = 0x7FFFFFFF;
+    M2C_FIELD(temp_r1, s32 *, 0x74) = arg3;
 }

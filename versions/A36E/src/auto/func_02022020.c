@@ -1,78 +1,61 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02022030 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02022810();
-extern void func_02022a80();
-extern void func_020672f4();
-extern void func_02080b6c();
-extern void func_02103634();
-extern char data_0214b904[];
-extern char data_0215492c[];
-// clang-format off
-asm void func_02022020(void) {
-    stmfd sp!, {r4, r5, r6, lr}
-    sub sp, sp, #0x10
-    mov r5, r0
-    mov r4, r1
-    bl func_02022a80
-    add r0, sp, #0x0
-    bl func_02022810
-    ldr r0, =data_0215492c
-    ldr r1, =data_0214b904
-    ldr r0, [r0, #0x0]
-    ldr r6, [r1, #0x0]
-    cmp r0, #0x0
-    ldrne r0, [r0, #0x0]
-    add r2, sp, #0x0
-    moveq r0, #0x0
-    mov r1, #0x78
-    bl func_02080b6c
-    add r1, r6, #0x7000
-    ldr r2, =data_0214b904
-    str r0, [r1, #0x3e0]
-    ldr r0, [r2, #0x0]
-    add r0, r0, #0x7000
-    ldr r0, [r0, #0x3e0]
-    cmp r0, #0x0
-    beq L_020220e8
-    bl func_02103634
-    mov r6, r0
-    bl func_02103634
-    mov r1, r0
-    ldrsh r0, [r6, #0x6c]
-    ldrsh r1, [r1, #0x6e]
-    bl func_020672f4
-    mov r1, #0x1c00
-    ldr ip, =data_0214b904
-    mov r3, #0x0
-    umull r6, lr, r0, r1
-    mov r2, #0x800
-    adds r6, r6, r2
-    ldr r2, [ip, #0x0]
-    mla lr, r0, r3, lr
-    mov r0, r0, asr #0x1f
-    mla lr, r0, r1, lr
-    add r1, r2, #0x7000
-    adc r0, lr, #0x0
-    mov r2, r6, lsr #0xc
-    orr r2, r2, r0, lsl #0x14
-    mov r0, r2, lsl #0x10
-    ldr r1, [r1, #0x3e0]
-    mov r0, r0, asr #0x10
-    str r0, [r1, #0x54]
-L_020220e8:
-    ldr r2, =data_0214b904
-    mov r3, #0x3
-    ldr r0, [r2, #0x0]
-    add r1, r0, #0xc
-    swpb r0, r3, [r1]
-    ldr r0, [r2, #0x0]
-    add r1, r0, #0xa
-    swpb r0, r5, [r1]
-    ldr r0, [r2, #0x0]
-    strh r4, [r0, #0x20]
-    add sp, sp, #0x10
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x6e];
+    s16 unk_6e;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x6c];
+    s16 unk_6c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+    u8 unk_22[0x73be];
+    u32 unk_73e0;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x73e0];
+    u32 *unk_73e0;
+} Obj;
+
+extern u32 *data_0215492c;
+extern u8 *data_0214b904;
+extern void func_02022a80(void);
+extern void func_02022810(s32 *p);
+extern u32 *func_02080b6c(s32 a, s32 b, s32 *c);
+extern u8 *func_02103634(void);
+extern s32 func_020672f4(s32 a, s32 b);
+
+void func_02022020(u8 param_1, u16 param_2) {
+    Obj *obj;
+    Unk2 *p1;
+    Unk3 *p2;
+    s32 aiStack_20[4];
+    u32 *piVar1;
+    u32 *piVar3;
+    s32 iVar2;
+    s32 iVar4;
+
+    func_02022a80();
+    func_02022810(aiStack_20);
+    obj           = (Obj *) data_0214b904;
+    piVar1        = data_0215492c;
+    iVar2         = (piVar1 != 0) ? *piVar1 : 0;
+    piVar3        = func_02080b6c(iVar2, 120, aiStack_20);
+    obj->unk_73e0 = piVar3;
+    if (((Unk1 *) data_0214b904)->unk_73e0 != 0) {
+        p1                                                          = (Unk2 *) func_02103634();
+        p2                                                          = (Unk3 *) func_02103634();
+        iVar4                                                       = func_020672f4((s16) p1->unk_6c, (s16) p2->unk_6e);
+        *(s32 *) ((u8 *) ((Unk1 *) data_0214b904)->unk_73e0 + 0x54) = (s16) (((s64) iVar4 * 0x1c00 + 0x800) >> 12);
+    }
+    data_0214b904[12]                = 3;
+    data_0214b904[10]                = param_1;
+    ((Unk1 *) data_0214b904)->unk_20 = param_2;
 }
-// clang-format on

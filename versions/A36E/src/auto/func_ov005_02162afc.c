@@ -1,14 +1,27 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 func_0204486c(s32);
-extern void *data_021538d8;
+#include "globals.h"
 
-s32 func_ov005_02162afc(void *arg0, u32 *arg1, u32 *arg2) {
+typedef struct {
+    u8 unk_00[0x84];
+    u16 unk_84;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x9c];
+    s16 unk_9c;
+    u8 unk_9e[0x176];
+    u32 *unk_214;
+} Obj;
+
+s32 func_0204486c(s32);
+
+s32 func_ov005_02162afc(Obj *arg0, u32 *arg1, u32 *arg2) {
     u32 *p;
 
-    p = *(u32 **) ((u8 *) arg0 + 0x214);
-    if (func_0204486c(M2C_FIELD(arg0, s16 *, 0x9C)) != 0 && (M2C_FIELD(data_021538d8, u16 *, 0x84) & 1) != 0) {
+    p = arg0->unk_214;
+    if (func_0204486c(arg0->unk_9c) != 0 && (((Unk1 *) data_021538d8)->unk_84 & 1) != 0) {
         arg1[0] = p[1];
         arg1[1] = p[2];
         arg1[2] = p[3];

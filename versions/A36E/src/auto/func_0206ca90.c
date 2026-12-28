@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02011db8 from projets/code-lyoko/src/donor/func_02011db8.c (same code in another game of this workspace), reused by
+/* func_0214d964 from https://github.com/RonyxDumb/mkds src/arm9/0214d964_func_0214d964.c (license: none), reused by
  * tools/donor_match.py */
 typedef unsigned long u32;
 typedef signed long s32;

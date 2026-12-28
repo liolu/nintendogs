@@ -1,10 +1,21 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0210a3a4 from projets/nintendogs-shiba-friends/src/donor/func_0210a3a4.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020c0424 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x1c];
+    s32 unk_1c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x98];
+    s16 unk_98;
+    u8 unk_9a[0x2];
+    s16 unk_9c;
+    u8 unk_9e[0x176];
+    u8 *unk_214;
+} Obj;
+
 extern s32 func_0204486c(s32 a);
 extern s32 func_01ffdb08(s32 a);
 extern void func_02106130(u8 *p, s32 a, s32 *b);
@@ -16,8 +27,9 @@ extern s32 func_020a815c(s32 g, s32 *p, s32 v);
 extern u32 func_0210d0a0(u8 *p, u32 a);
 extern u32 func_02033dd8(s32 a);
 extern u32 func_0210d22c(u8 *p);
-u32 func_02107694(u8 *p) {
-    u8 *iv;
+
+u32 func_02107694(Obj *p) {
+    Unk1 *iv;
     s32 A[3];
     s32 B[3];
     s32 C[3];
@@ -26,23 +38,23 @@ u32 func_02107694(u8 *p) {
     s32 g;
     s32 r;
 
-    iv = *(u8 **) (p + 0x214);
-    func_0204486c(*(s16 *) (p + 156));
-    r6 = func_01ffdb08(*(s16 *) (p + 152));
+    iv = (Unk1 *) (p->unk_214);
+    func_0204486c(p->unk_9c);
+    r6 = func_01ffdb08(p->unk_98);
     if (r6 != 0) {
-        func_02106130(p, r6, A);
+        func_02106130((u8 *) p, r6, A);
     }
-    if (*(s32 *) (iv + 0x1c) == 0) {
-        func_02107da4(p, 0, A);
+    if (iv->unk_1c == 0) {
+        func_02107da4((u8 *) p, 0, A);
     } else {
-        func_02107da4(p, A, 0);
+        func_02107da4((u8 *) p, A, 0);
     }
-    func_02107bb8(p);
-    func_021079e8(p);
-    iv = *(u8 **) (p + 0x214);
-    g  = func_0204486c(*(s16 *) (p + 156));
-    func_0211a000(iv, 1, B);
-    func_0211a000(iv, 2, C);
+    func_02107bb8((u8 *) p);
+    func_021079e8((u8 *) p);
+    iv = (Unk1 *) (p->unk_214);
+    g  = func_0204486c(p->unk_9c);
+    func_0211a000((u8 *) iv, 1, B);
+    func_0211a000((u8 *) iv, 2, C);
     r = func_020a815c(g, B, 0xe66);
     if (r != 0) {
         bv = 1;
@@ -51,11 +63,11 @@ u32 func_02107694(u8 *p) {
         bv = (r != 0);
     }
     if (bv) {
-        return func_0210d0a0(p, 0x2ccc);
+        return func_0210d0a0((u8 *) p, 0x2ccc);
     }
     r = func_02033dd8(r6);
     if (r != 0) {
         return r;
     }
-    return func_0210d22c(p);
+    return func_0210d22c((u8 *) p);
 }

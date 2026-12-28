@@ -1,32 +1,41 @@
-/* compiler: 1.2/sp2p3 */
-/* func_0208c9e8 from projets/nintendogs-dachshund/src/auto/func_0208c9e8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef unsigned short u16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void *func_020038a8(M2C_UNK, M2C_UNK);
-extern M2C_UNK func_0200657c(void *);
-extern void *func_02077b08(s32);
-extern M2C_UNK data_0213d494;
-void *func_0208c9e8(M2C_UNK arg0, s32 arg1) {
-    void *temp_r0;
-    void *temp_r0_2;
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
 
-    temp_r0                                  = func_020038a8(arg0, 0x18);
-    (*(M2C_UNK **) ((s8 *) (temp_r0) + (0))) = &data_0213d494;
-    (*(s16 *) ((s8 *) (temp_r0) + (4)))      = 0;
-    (*(s16 *) ((s8 *) (temp_r0) + (6)))      = 0;
-    (*(s32 *) ((s8 *) (temp_r0) + (8)))      = 0;
-    (*(void **) ((s8 *) (temp_r0) + (0xC)))  = ((void *) 0);
-    func_0200657c(temp_r0 + 0x10);
-    (*(s32 *) ((s8 *) (temp_r0) + (8)))     = arg1;
-    (*(void **) ((s8 *) (temp_r0) + (0xC))) = ((void *) 0);
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xe];
+    u16 unk_0e;
+} Unk1;
+
+typedef struct {
+    M2C_UNK *unk_00;
+    s16 unk_04;
+    s16 unk_06;
+    s32 unk_08;
+    void *unk_0c;
+} Obj;
+
+void *func_020038a8(M2C_UNK, M2C_UNK);              /* extern */
+M2C_UNK func_0200657c(void *);                      /* extern */
+void *func_02077b08(s32);                           /* extern */
+
+void *func_0208c9e8(M2C_UNK arg0, s32 arg1) {
+    Obj *temp_r0;
+    Unk1 *temp_r0_2;
+
+    temp_r0         = (Obj *) func_020038a8(arg0, 0x18);
+    temp_r0->unk_00 = &data_0213d494;
+    temp_r0->unk_04 = 0;
+    temp_r0->unk_06 = 0;
+    temp_r0->unk_08 = 0;
+    temp_r0->unk_0c = NULL;
+    func_0200657c((u8 *) temp_r0 + 0x10);
+    temp_r0->unk_08 = arg1;
+    temp_r0->unk_0c = NULL;
     if (arg1 != 0) {
-        temp_r0_2 = func_02077b08(arg1);
-        (*(void **) ((s8 *) (temp_r0) + (0xC))) =
-            (void *) (temp_r0_2 + (*(s32 *) ((s8 *) ((temp_r0_2 + (*(u16 *) ((s8 *) (temp_r0_2) + (0xE))))) + (0xC))));
+        temp_r0_2       = (Unk1 *) func_02077b08(arg1);
+        temp_r0->unk_0c = (void *) ((u8 *) temp_r0_2 + M2C_FIELD(((u8 *) temp_r0_2 + temp_r0_2->unk_0e), s32 *, 0xC));
     }
     return temp_r0;
 }

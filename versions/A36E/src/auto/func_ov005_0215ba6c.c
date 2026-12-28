@@ -1,14 +1,20 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-void func_0203e4e8(void *, s32);
-extern void *data_0214b904;
+#include "globals.h"
 
-void func_ov005_0215ba6c(void *arg0) {
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+} Obj;
+
+void func_0203e4e8(void *, s32);
+
+void func_ov005_0215ba6c(Obj *arg0) {
     s32 *p;
     u32 v;
 
-    if (M2C_FIELD(arg0, u16 *, 0xFC) <= 0x3C) {
+    if (arg0->unk_fc <= 0x3C) {
         return;
     }
     p  = (s32 *) data_0214b904;

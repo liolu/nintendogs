@@ -1,11 +1,28 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02116800 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_02116800.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_02116800 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x640];
+    u32 unk_640;
+    u32 unk_644;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x40];
+    void *unk_40;
+    void *unk_44;
+    void *unk_48;
+    void *unk_4c;
+    void *unk_50;
+    u8 unk_54[0x28];
+    void *unk_7c;
+    void *unk_80;
+    void *unk_84;
+    void *unk_88;
+    void *unk_8c;
+} Obj;
+
 extern s32 func_01ffdb08(s32 v);
 extern u32 *func_0202816c(s32 v);
 extern s32 func_02092848(u32 v);
@@ -21,7 +38,8 @@ extern void func_020f30c0(void);
 extern void func_020f30bc(void);
 extern void func_020f3088(void);
 extern void func_020f3054(void);
-void func_020f2d58(u8 *param_1) {
+
+void func_020f2d58(Obj *param_1) {
     s32 bVar1;
     s32 uInit7;
     s32 uInit6;
@@ -32,37 +50,37 @@ void func_020f2d58(u8 *param_1) {
     s32 uVar6;
     u32 *puVar5;
     u32 *puVar4;
-    s32 iVar3;
+    Unk1 *iVar3;
     s32 t0;
 
-    func_020f3fb0((u32 *) (param_1 + 0x18), 2, 0xffff, 0, 0, 0, 1, 2, 2, 10, 10);
-    *(void **) (param_1 + 0x40) = (void *) func_020f3184;
-    *(void **) (param_1 + 0x44) = (void *) func_020f3164;
-    *(void **) (param_1 + 0x48) = (void *) func_020f3160;
-    *(void **) (param_1 + 0x4c) = (void *) func_020f3144;
-    *(void **) (param_1 + 0x50) = (void *) func_020f3128;
-    func_020f3fb0((u32 *) (param_1 + 0x54), 2, 0xffff, 0, 9, 10, 0, 0, 0, 10, 10);
-    *(void **) (param_1 + 0x7c) = (void *) func_020f30f4;
-    *(void **) (param_1 + 0x80) = (void *) func_020f30c0;
-    *(void **) (param_1 + 0x84) = (void *) func_020f30bc;
-    *(void **) (param_1 + 0x88) = (void *) func_020f3088;
-    *(void **) (param_1 + 0x8c) = (void *) func_020f3054;
-    func_020f3fb0((u32 *) (param_1 + 0x90), 2, 0x13, 1, 9, 10, 1, 2, 2, 3, 0);
+    func_020f3fb0((u32 *) ((u8 *) param_1 + 0x18), 2, 0xffff, 0, 0, 0, 1, 2, 2, 10, 10);
+    param_1->unk_40 = (void *) func_020f3184;
+    param_1->unk_44 = (void *) func_020f3164;
+    param_1->unk_48 = (void *) func_020f3160;
+    param_1->unk_4c = (void *) func_020f3144;
+    param_1->unk_50 = (void *) func_020f3128;
+    func_020f3fb0((u32 *) ((u8 *) param_1 + 0x54), 2, 0xffff, 0, 9, 10, 0, 0, 0, 10, 10);
+    param_1->unk_7c = (void *) func_020f30f4;
+    param_1->unk_80 = (void *) func_020f30c0;
+    param_1->unk_84 = (void *) func_020f30bc;
+    param_1->unk_88 = (void *) func_020f3088;
+    param_1->unk_8c = (void *) func_020f3054;
+    func_020f3fb0((u32 *) ((u8 *) param_1 + 0x90), 2, 0x13, 1, 9, 10, 1, 2, 2, 3, 0);
     iVar8  = 0;
     zC     = 0;
     three  = 3;
     uInit7 = 4;
-    puVar5 = (u32 *) (param_1 + 0xcc);
-    puVar4 = (u32 *) (param_1 + 0x180);
+    puVar5 = (u32 *) ((u8 *) param_1 + 0xcc);
+    puVar4 = (u32 *) ((u8 *) param_1 + 0x180);
     uInit6 = 5;
     do {
         uVar7 = uInit7;
         uVar6 = uInit6;
         bVar1 = zC;
-        iVar3 = func_01ffdb08((s16) iVar8);
-        if (iVar3 != 0) {
-            iVar3 = (s32) func_0202816c(iVar3);
-            if ((*(u32 *) (iVar3 + 0x640) == 0xffff && *(u32 *) (iVar3 + 0x644) == 0xffff) || func_02092848(iVar3) == 0) {
+        iVar3 = (Unk1 *) (func_01ffdb08((s16) iVar8));
+        if ((s32) iVar3 != 0) {
+            iVar3 = (Unk1 *) ((s32) func_0202816c((s32) iVar3));
+            if ((iVar3->unk_640 == 0xffff && iVar3->unk_644 == 0xffff) || func_02092848((s32) iVar3) == 0) {
                 bVar1 = 1;
             }
         }

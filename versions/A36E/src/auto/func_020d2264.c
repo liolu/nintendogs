@@ -1,10 +1,9 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020e260c from projets/nintendogs-shiba-friends/src/donor/func_020e260c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* compiler: 1.2/base */
+/* func_020f4a10 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed char s8;
-typedef volatile unsigned char vu8;
+typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 extern u32 data_0212f2b0;
@@ -21,7 +20,7 @@ void func_020d2264(s32 param_1, s32 param_2, s32 *param_3, u32 *param_4) {
     u16 idx;
     s32 k;
     u32 off;
-    vu8 *pb;
+    u8 *pb;
     count = 0;
     i     = 0;
     p     = (u8 *) &data_0212f2b0 + param_1 * 24 + (param_2 << 3);
@@ -46,8 +45,8 @@ void func_020d2264(s32 param_1, s32 param_2, s32 *param_3, u32 *param_4) {
     if (*param_3 != -1) {
         *param_4 = 0xffffffff;
         k        = 0;
-        if (k < *((vu8 *) &data_0212f268 + param_2)) {
-            pb  = (vu8 *) &data_0212f268 + (u32) param_2;
+        if (k < *((u8 *) &data_0212f268 + param_2)) {
+            pb  = (u8 *) &data_0212f268 + (u32) param_2;
             off = param_2 * 160;
             do {
                 g     = *(u8 **) &data_0215493c;

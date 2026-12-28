@@ -1,27 +1,45 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u16 unk_00;
+    s16 unk_02;
+    s32 unk_04;
+} Unk2;
+
+typedef struct {
+    u16 unk_00;
+    s16 unk_02;
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    void *unk_00;
+    void *unk_04;
+} Obj;
+
 void func_0206c24c(s32, s32, s32);
 void func_020da478(void);
 void func_020cf470(void);
 s32 func_020cf678(void);
-extern void *data_ov000_02158564;
 
 void func_ov000_021581d8(void) {
     volatile s32 sp[3];
-    void *temp_r3;
-    void *temp_r3_2;
+    Unk1 *temp_r3;
+    Unk2 *temp_r3_2;
 
     if (func_020cf678() != 0) {
         func_020cf470();
     }
-    temp_r3                      = M2C_FIELD(data_ov000_02158564, void **, 0);
-    M2C_FIELD(temp_r3, s16 *, 2) = 0;
-    sp[0]                        = 0xC0;
-    func_0206c24c(sp[0], M2C_FIELD(temp_r3, s32 *, 4), M2C_FIELD(temp_r3, u16 *, 0) * 8);
-    temp_r3_2                      = M2C_FIELD(data_ov000_02158564, void **, 4);
-    M2C_FIELD(temp_r3_2, s16 *, 2) = 0;
-    sp[1]                          = 0xC0;
-    func_0206c24c(sp[1], M2C_FIELD(temp_r3_2, s32 *, 4), M2C_FIELD(temp_r3_2, u16 *, 0) * 8);
+    temp_r3         = (Unk1 *) (((Obj *) data_ov000_02158564)->unk_00);
+    temp_r3->unk_02 = 0;
+    sp[0]           = 0xC0;
+    func_0206c24c(sp[0], temp_r3->unk_04, temp_r3->unk_00 * 8);
+    temp_r3_2         = (Unk2 *) (((Obj *) data_ov000_02158564)->unk_04);
+    temp_r3_2->unk_02 = 0;
+    sp[1]             = 0xC0;
+    func_0206c24c(sp[1], temp_r3_2->unk_04, temp_r3_2->unk_00 * 8);
     func_020da478();
 }
