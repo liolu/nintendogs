@@ -1,6 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-const u32 data_02131a8c[1] = {
-    0x17161514
-};
+const u32 data_02131a8c[1] = {0x17161514};

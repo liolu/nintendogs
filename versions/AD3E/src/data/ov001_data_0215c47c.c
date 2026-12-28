@@ -1,4 +1,0 @@
-/* compiler: 2.0/sp1p5 */
-#include "m2c.h"
-
-char data_ov001_0215c47c[20] = "training_bg.NSCR";

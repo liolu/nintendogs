@@ -1,0 +1,76 @@
+/* compiler: 1.2/base */
+/* func_ov004_0215d3ac from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern s8 data_ov004_0216de0c[][2][2];
+
+typedef struct {
+    u32 f0;
+    u16 f4;
+    s16 f6;
+    s16 f8;
+    u16 fa;
+    s32 fc;
+} Blk;
+typedef struct {
+    u8 unk_00[2];
+    s16 s2;
+    s16 s4;
+    u8 pad1[0x2305 - 6];
+    u8 b2305;
+} YT;
+typedef struct {
+    u8 unk_00[0xc];
+    s32 f0c;
+    u8 pad1[0x33b0 - 0x10];
+    u8 a[2][2][2];
+    u8 pad2[0x33d4 - 0x33b8];
+    u32 f33d4;
+    u32 f33d8;
+    u8 pad3[0x36c4 - 0x33dc];
+    YT *y;
+} GT;
+
+typedef struct {
+    u8 unk_00[0x10];
+    u16 *x10;
+} G24;
+
+extern GT *data_ov004_0216e3c0;
+extern Blk data_ov004_0216df8c;
+extern G24 *data_02159e74;
+extern void func_020fbe04(u32 a, u32 b, u16 *c, Blk *d, s32 e, s32 f);
+
+void func_ov004_0215b44c(void) {
+    s32 i, j;
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            GT *w = data_ov004_0216e3c0;
+            if (data_ov004_0216de0c[w->y->b2305][i][j] != -1) {
+                Blk blk = data_ov004_0216df8c;
+                GT *g;
+                u8 b1, b2;
+                s32 kind;
+
+                kind = 5;
+                if (w->f0c != 0) {
+                    kind = 6;
+                }
+                g  = data_ov004_0216e3c0;
+                b1 = g->a[i][j][0];
+                b2 = g->a[i][1 - j][0];
+                if (b1 < b2) {
+                    kind = 7;
+                    if (w->f0c != 0) {
+                        kind = 8;
+                    }
+                }
+                g      = data_ov004_0216e3c0;
+                blk.f6 = b1 * 8 - g->y->s2 + 4;
+                blk.f8 = g->a[i][j][1] * 8 - g->y->s4 + 4;
+                func_020fbe04(g->f33d8, g->f33d4, data_02159e74->x10, &blk, 0, kind);
+            }
+        }
+    }
+}

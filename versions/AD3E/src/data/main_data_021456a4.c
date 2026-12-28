@@ -1,19 +1,64 @@
-/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-
-extern u8 data_0214567c[];
-extern u8 data_02145680[];
-extern u8 data_02145684[];
-extern u8 data_02145688[];
-extern u8 data_0214568c[];
-extern u8 data_02145690[];
-extern u8 data_02145694[];
-extern u8 data_02145698[];
+extern u8 data_ov003_020ada54[];
 extern u8 data_0214569c[];
 extern u8 data_021456a0[];
-
-u32 data_021456a4[10] = {
-    (u32)&data_021456a0, (u32)&data_0214569c, (u32)&data_02145698, (u32)&data_02145694,
-    (u32)&data_02145690, (u32)&data_0214568c, (u32)&data_02145688, (u32)&data_02145684,
-    (u32)&data_02145680, (u32)&data_0214567c
-};
+extern u8 data_02145694[];
+extern u8 data_ov003_020ada94[];
+extern u8 data_0214567c[];
+extern u8 data_ov003_020adabc[];
+extern u8 data_ov003_020adad0[];
+extern u8 data_ov003_020adae4[];
+extern u8 data_ov003_020adaf8[];
+extern u8 data_ov003_020adb0c[];
+extern u8 data_ov003_020adb20[];
+extern u8 data_ov003_020adb34[];
+extern u8 data_ov003_020adb48[];
+extern u8 data_ov003_020adb5c[];
+extern u8 data_ov003_020adb74[];
+extern u8 data_ov003_020adb8c[];
+extern u8 data_02145698[];
+extern u8 data_ov003_020adbbc[];
+extern u8 data_ov003_020adbd4[];
+extern u8 data_ov003_020adbec[];
+extern u8 data_ov003_020adc04[];
+extern u8 data_02145690[];
+extern u8 data_02145688[];
+extern u8 data_ov003_020adc4c[];
+extern u8 data_ov003_020adc64[];
+extern u8 data_ov003_020adc7c[];
+extern u8 data_ov003_020adc94[];
+extern u8 data_ov003_020adcac[];
+extern u8 data_ov003_020adcc4[];
+extern u8 data_ov003_020adcdc[];
+extern u8 data_ov003_020adcf4[];
+extern u8 data_ov003_020add0c[];
+extern u8 data_ov003_020add24[];
+extern u8 data_ov003_020add3c[];
+extern u8 data_ov003_020add54[];
+extern u8 data_0214568c[];
+extern u8 data_ov003_020add84[];
+extern u8 data_02145680[];
+extern u8 data_ov003_020addbc[];
+extern u8 data_ov003_020addd8[];
+extern u8 data_ov003_020addf4[];
+extern u8 data_ov003_020ade10[];
+extern u8 data_ov003_020ade2c[];
+extern u8 data_ov003_020ade48[];
+extern u8 data_ov003_020ade64[];
+extern u8 data_ov003_020ade80[];
+extern u8 data_ov003_020ade9c[];
+extern u8 data_ov003_020adeb8[];
+extern u8 data_ov003_020aded4[];
+extern u8 data_ov003_020adef0[];
+extern u8 data_ov003_020adf0c[];
+extern u8 data_02145684[];
+extern u8 data_ov003_020adf44[];
+extern u8 data_ov003_020adf60[];
+extern u8 data_ov003_020adf7c[];
+extern u8 data_ov003_020adf98[];
+extern u8 data_ov003_020adfb4[];
+extern u8 data_ov003_020adfd4[];
+extern u8 data_ov003_020adff4[];
+u32 data_021456a4[10] = {(u32) &data_021456a0, (u32) &data_0214569c, (u32) &data_02145698, (u32) &data_02145694,
+                         (u32) &data_02145690, (u32) &data_0214568c, (u32) &data_02145688, (u32) &data_02145684,
+                         (u32) &data_02145680, (u32) &data_0214567c};

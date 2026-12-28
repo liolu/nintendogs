@@ -1,0 +1,138 @@
+# NAME  reason. Functions written in assembly by their author; the proof is on the line.
+func_01ff8000  NitroSDK MTX_RotX43_ (`asm void` in fx_mtx43.c, same instructions one by one; mwcc never emits stm with writeback for single stores)
+func_01ff8020  NitroSDK MTX_RotY43_ (`asm void` in fx_mtx43.c, same instructions one by one)
+func_01ff803c  NitroSDK MTX_RotZ43_ (`asm void` in fx_mtx43.c, same instructions one by one)
+func_0206670c  NitroSDK MTX_Scale22_ (`asm void` in fx_mtx22.c, same instructions one by one)
+func_02066818  NitroSDK MTX_RotY33_ (`asm void` in fx_mtx33.c, same instructions one by one)
+func_02066834  NitroSDK MTX_RotZ33_ (`asm void` in fx_mtx33.c, same instructions one by one)
+func_02067010  NitroSDK MTX_Scale43_ (`asm void` in fx_mtx43.c, same instructions one by one)
+func_0206cef0  NitroSDK MI_Zero36B (`asm void` in mi, same instructions one by one)
+func_01ffdcec  NitroSDK OS_IrqHandler_ThreadSwitch (`asm void` in os_irqHandler.c: 80 of 81 instructions identical, the last ldmib only has a writeback mark more; msr/mrs and ldm^ exist in no C)
+func_02000900  NitroSDK INITi_CpuClear32, `asm` in github.com/ntrtwl/NitroSDK/libraries/init/src/crt0.c, same code (fingerprint)
+func_02000914  NitroSDK MIi_UncompressBackward, `asm` in github.com/ntrtwl/NitroSDK/libraries/init/src/crt0.c, same code (fingerprint)
+func_020009b8  NitroSDK do_autoload, `asm` in github.com/ntrtwl/NitroSDK/libraries/init/src/crt0.c, same code (fingerprint)
+func_02000a14  NitroSDK init_cp15, `asm` in github.com/ntrtwl/NitroSDK/libraries/init/src/crt0.c, same code (fingerprint)
+func_02001c2c  NitroSDK RtcWaitBusy, `asm` in github.com/ntrtwl/NitroSDK/libraries/rtc/src/external.c, same code (fingerprint)
+func_020667d8  NitroSDK MTX_Identity33_, `asm` in github.com/ntrtwl/NitroSDK/libraries/fx/src/fx_mtx33.c, same code (fingerprint)
+func_02066f88  NitroSDK MTX_Identity43_, `asm` in github.com/ntrtwl/NitroSDK/libraries/fx/src/fx_mtx43.c, same code (fingerprint)
+func_02066fb0  NitroSDK MTX_Copy43To44_, `asm` in github.com/ntrtwl/NitroSDK/libraries/fx/src/fx_mtx43.c, same code (fingerprint)
+func_020677ac  NitroSDK MTX_Identity44_, `asm` in github.com/ntrtwl/NitroSDK/libraries/fx/src/fx_mtx44.c, same code (fingerprint)
+func_0206a500  NitroSDK GXi_NopClearFifo128_, `asm` in github.com/ntrtwl/NitroSDK/libraries/gx/src/g3x.c, same code (fingerprint)
+func_0206c29c  NitroSDK GX_SendFifo64B, `asm` in github.com/ntrtwl/NitroSDK/libraries/gx/src/gxasm.c, same code (fingerprint)
+func_0206cbf8  NitroSDK INITi_CpuClear32, `asm` in github.com/ntrtwl/NitroSDK/libraries/init/src/crt0.c, same code (fingerprint)
+func_0206cc0c  NitroSDK MIi_CpuCopy32, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_memory.c, same code (fingerprint)
+func_0206cc24  NitroSDK MIi_CpuSend32, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_memory.c, same code (fingerprint)
+func_0206cc3c  NitroSDK MIi_CpuClearFast, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_memory.c, same code (fingerprint)
+func_0206cc88  NitroSDK MIi_CpuCopyFast, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_memory.c, same code (fingerprint)
+func_0206cd2c  NitroSDK MI_CpuFill8, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_memory.c, same code (fingerprint)
+func_0206cdc0  NitroSDK MI_CpuCopy8, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_memory.c, same code (fingerprint)
+func_0206cf08  NitroSDK MI_UncompressLZ16, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_uncompress.c, same code (fingerprint)
+func_0206d414  NitroSDK RtcWaitBusy, `asm` in github.com/ntrtwl/NitroSDK/libraries/rtc/src/external.c, same code (fingerprint)
+func_0207efd0  NitroSDK OS_UnLockCartridge, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_spinLock.c, same code (fingerprint)
+func_0207efdc  NitroSDK OS_GetLockID, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_spinLock.c, same code (fingerprint)
+func_0207fa9c  NitroSDK OS_InitContext, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_context.c, same code (fingerprint)
+func_0207fb00  NitroSDK OS_SaveContext, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_context.c, same code (fingerprint)
+func_0207fb4c  NitroSDK OS_LoadContext, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_context.c, same code (fingerprint)
+func_02080180  NitroSDK DC_StoreAll, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_cache.c, same code (fingerprint)
+func_020806f4  NitroSDK OS_EnableProtectionUnit, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_protectionUnit.c, same code (fingerprint)
+func_02080704  NitroSDK OS_DisableProtectionUnit, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_protectionUnit.c, same code (fingerprint)
+func_0208072c  NitroSDK OSi_ExceptionHandler, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_exception.c, same code (fingerprint)
+func_020807b4  NitroSDK OSi_SetExContext, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_exception.c, same code (fingerprint)
+func_02080c3c  NitroSDK OS_RestoreInterrupts, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_system.c, same code (fingerprint)
+func_02080c68  NitroSDK OS_RestoreInterrupts_IrqAndFiq, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_system.c, same code (fingerprint)
+func_01ffdc94  NitroSDK OS_IrqHandler, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_irqHandler.c, same code (fingerprint)
+Mod  BIOS call, SVC_DivRem in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+CpuFastSet  BIOS call, SVC_CpuSetFast in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+Halt  BIOS call, SVC_Halt in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+Div  BIOS call, SVC_Div in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+RLUnCompReadNormalWrite8bit  BIOS call, SVC_UncompressRL8 in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+Sqrt  BIOS call, SVC_Sqrt in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+SoftReset  BIOS call, SVC_SoftReset in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+RLUnCompReadByCallbackWrite16bit  BIOS call, SVC_UncompressRL16FromDevice in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+GetCRC16  BIOS call, SVC_GetCRC16 in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+BitUnPack  BIOS call, SVC_UnpackBits in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+VBlankIntrWait  BIOS call, SVC_WaitVBlankIntr in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+WaitByLoop  BIOS call, SVC_WaitByLoop in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+LZ77UnCompReadByCallbackWrite16bit  BIOS call, SVC_UncompressLZ16FromDevice in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+CpuSet  BIOS call, SVC_CpuSet in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+LZ77UnCompReadNormalWrite8bit  BIOS call, SVC_UncompressLZ8 in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+HuffUnCompReadByCallback  BIOS call, SVC_UncompressHuffmanFromDevice in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
+func_0206cf00  NitroSDK MI_SwapWord, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_swap.c, same two instructions
+func_02080724  NitroSDK OS_GetProtectionRegion2, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_protectionRegion.c, same two instructions
+func_02080e10  NitroSDK MATH_CountLeadingZerosFunc, `asm` block in github.com/ntrtwl/NitroSDK/libraries/math/src/math.c, same instruction
+FCmp_ThreeWay  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_ThreeWaySignaling  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_fneq  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_feq  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_EqualFlags  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_fls  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_fleq  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_FlagsForLess  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_fgr  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_fgeq  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_FlagsForGreater  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_IsUnordered  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_IsOrdered  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_Invalid  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_InvalidFlagsNe  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_InvalidFlagsHi  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_InvalidFlagsEq  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_NanA  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_NanB  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_NanAFlags  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_NanBFlags  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_ThreeWay  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_ThreeWaySignaling  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_dneq  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_deq  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_EqualFlags  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_dls  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_dleq  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_FlagsForLess  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_dgr  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_dgeq  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_FlagsForGreater  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_IsUnordered  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_IsOrdered  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_Invalid  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_InvalidFlagsNe  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_InvalidFlagsHi  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_InvalidFlagsEq  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_NanA  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_NanB  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_Unordered  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_NanAFlags  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_NanBFlags  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_UnorderedFlags  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+FCmp_CallTrap  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+DCmp_CallTrap  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
+_fadd  Metrowerks runtime, hand-written assembly: software float addition; its entry branches into the body of _fsub; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fadd.c
+__fadd_same_sign  Metrowerks runtime, hand-written assembly: software float addition; its entry branches into the body of _fsub; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fadd.c
+_ffix  Metrowerks runtime, hand-written assembly: float to int, conditional returns with the flags live; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/ffix.c
+_ffltu  Metrowerks runtime, hand-written assembly: int and unsigned to float; the two entries share their tail; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fflt.c, ffltu.c
+_fflt  Metrowerks runtime, hand-written assembly: int and unsigned to float; the two entries share their tail; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fflt.c, ffltu.c
+lbl_0205d3c4  Metrowerks runtime, hand-written assembly: int and unsigned to float; the two entries share their tail; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fflt.c, ffltu.c
+lbl_0205d3cc  Metrowerks runtime, hand-written assembly: int and unsigned to float; the two entries share their tail; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fflt.c, ffltu.c
+lbl_0205d3d8  Metrowerks runtime, hand-written assembly: int and unsigned to float; the two entries share their tail; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fflt.c, ffltu.c
+lbl_0205d3e4  Metrowerks runtime, hand-written assembly: int and unsigned to float; the two entries share their tail; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fflt.c, ffltu.c
+lbl_0205d3f8  Metrowerks runtime, hand-written assembly: int and unsigned to float; the two entries share their tail; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fflt.c, ffltu.c
+_fsub  Metrowerks runtime, hand-written assembly: software float subtraction; its entry branches into the body of _fadd; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fsub.c
+__fsub_same_sign  Metrowerks runtime, hand-written assembly: software float subtraction; its entry branches into the body of _fadd; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fsub.c
+_ll_udiv  Metrowerks runtime, hand-written assembly: 64-bit unsigned division and modulo; branches into the middle of _ll_sdiv; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/ll_udiv.c
+_ull_mod  Metrowerks runtime, hand-written assembly: 64-bit unsigned division and modulo; branches into the middle of _ll_sdiv; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/ll_udiv.c
+_ll_udiv_common  Metrowerks runtime, hand-written assembly: 64-bit unsigned division and modulo; branches into the middle of _ll_sdiv; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/ll_udiv.c
+_ll_sdiv  Metrowerks runtime, hand-written assembly: 64-bit signed division, entered in the middle by _ll_udiv; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/ll_sdiv.c
+_ll_sdiv_common  Metrowerks runtime, hand-written assembly: 64-bit signed division, entered in the middle by _ll_udiv; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/ll_sdiv.c
+_ll_div_core  Metrowerks runtime, hand-written assembly: 64-bit signed division, entered in the middle by _ll_udiv; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/ll_sdiv.c
+_frdiv  Metrowerks runtime, hand-written assembly: three eor swap the two operands in place, then the code falls through into _fdiv without a branch or a return
+_fdiv  Metrowerks runtime, hand-written assembly: software float division; reciprocal byte table stored inside the code and read by sub r0, pc; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fdiv.c
+_dadd  Metrowerks runtime, hand-written assembly: software double addition; its entry branches into the body of _dsub; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/_dadd.c
+__dadd_same_sign  Metrowerks runtime, hand-written assembly: software double addition; its entry branches into the body of _dsub; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/_dadd.c
+_dmul  Metrowerks runtime, hand-written assembly: software double multiplication, flags carried across the special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/_dmul.c
+_drsb  Metrowerks runtime, hand-written assembly: software double multiplication, flags carried across the special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/_dmul.c
+_dsub  Metrowerks runtime, hand-written assembly: software double subtraction; its entry branches into the body of _dadd; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/_dsub.c
+__dsub_same_sign  Metrowerks runtime, hand-written assembly: software double subtraction; its entry branches into the body of _dadd; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/_dsub.c
+_fmul  Metrowerks runtime, hand-written assembly: software float multiplication; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fmul.c
+_frsb  Metrowerks runtime, hand-written assembly: software float multiplication; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fmul.c
+_u32_div_f  Metrowerks runtime, hand-written assembly: 32-bit unsigned division; add pc, pc, r2, lsl #2 jumps into an unrolled ladder; same instructions as in github.com/Sojews/fossil-fighters-decomp (CC0) libs/msl/src/runtime_arm_div.c
+_u32_div_not_0_f  Metrowerks runtime, hand-written assembly: 32-bit unsigned division; add pc, pc, r2, lsl #2 jumps into an unrolled ladder; same instructions as in github.com/Sojews/fossil-fighters-decomp (CC0) libs/msl/src/runtime_arm_div.c

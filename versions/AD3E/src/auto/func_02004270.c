@@ -1,0 +1,42 @@
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xc0];
+    s32 unk_c0;
+} Obj;
+
+void func_02068d40(void);
+void func_02068d68(void);
+void func_02068d90(void);
+void func_02068da4(void);
+void func_02068db8(void);
+void func_02068dcc(void);
+void func_02068de0(void);
+void func_02068df4(void);
+void func_02068e08(void);
+void func_02068e1c(void);
+void func_02068e40(void);
+void func_02068e64(void);
+void func_02068e78(void);
+
+void func_02004270(void) {
+    ((Obj *) data_0214cd98)->unk_c0 = 0;
+    func_02068e78();
+    func_02068e64();
+    func_02068e40();
+    func_02068e1c();
+    func_02068e08();
+    func_02068df4();
+    func_02068de0();
+    func_02068da4();
+    func_02068d90();
+    func_02068d68();
+    func_02068d40();
+    func_02068dcc();
+    func_02068db8();
+    data_0214cd98 = NULL;
+}

@@ -1,0 +1,10 @@
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+void func_020702d4(void) {
+    data_0214fe08 = 0;
+    data_0214fe00 = 0;
+    data_0214fe04 = 0;
+}
