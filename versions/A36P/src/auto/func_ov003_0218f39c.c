@@ -1,0 +1,8 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+M2C_UNK func_ov003_0218f4a8(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+
+void func_ov003_0218f39c(M2C_UNK arg0) {
+    func_ov003_0218f4a8(arg0, 0, -1);
+}

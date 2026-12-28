@@ -1,6 +1,2 @@
-/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-
-u32 data_02142d7c[1] = {
-    0x00007000
-};
+u32 data_02142d7c[1] = {0x00007000};

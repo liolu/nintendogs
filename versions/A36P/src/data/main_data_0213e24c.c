@@ -1,0 +1,14 @@
+#include "m2c.h"
+extern u8 __mbtowc_noconv[];
+extern u8 data_0213e1f0[];
+extern u8 data_0213e1f4[];
+extern u8 data_0213e1f8[];
+extern u8 data_02036198[];
+extern u8 data_0213e208[];
+extern u8 data_0213e220[];
+extern u8 data_0213e22c[];
+extern u8 data_0213e26c[];
+extern u8 data_0213e338[];
+extern u8 func_020211f8[];
+u32 data_0213e24c[8] = {(u32) &data_0213e1f8, (u32) &data_0213e22c, (u32) &data_0213e220, (u32) &data_0213e208,
+                        (u32) &data_0213e1f4, (u32) &data_0213e26c, (u32) &data_0213e338, (u32) &data_0213e1f0};

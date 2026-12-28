@@ -1,0 +1,33 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    s32 f0;
+    s32 f1;
+    s32 f2;
+} M2C_S12;
+
+void func_02006a30(void *arg0, void *arg1);
+void func_01ff832c(M2C_UNK arg0, void *arg1, void *arg2, M2C_UNK arg3);
+
+void func_020cab4c(M2C_S12 *arg0, M2C_S12 *arg1) {
+    M2C_S12 v;
+    M2C_S12 w;
+    s32 e;
+
+    *arg0 = *arg1;
+    v.f0  = -arg0->f0;
+    v.f1  = 0;
+    v.f2  = -arg0->f2;
+    e     = data_02142e44;
+    func_02006a30((void *) &v, (void *) &v);
+    w.f0 = arg0->f0;
+    w.f1 = 0;
+    w.f2 = arg0->f2;
+    func_01ff832c((M2C_UNK) e, (void *) &v, (void *) &w, (M2C_UNK) ((s32 *) arg0 + 3));
+    ((s32 *) arg0)[6] = 0;
+    ((s32 *) arg0)[7] = 0x1000;
+    ((s32 *) arg0)[8] = 0;
+    ((s32 *) arg0)[9] = data_02142cc8;
+}

@@ -2,4 +2,3 @@
 #include "m2c.h"
 
 char data_0213ecd4[4] = "Eng";
-char data_0213ecd8[16] = "/Scene/%s_%s";

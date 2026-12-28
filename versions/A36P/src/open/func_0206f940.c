@@ -1,0 +1,22 @@
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    u16 unk_08;
+} Obj;
+void func_0206c804();
+void func_0206fc6c();
+void func_0206f940(u16 arg0, s32 arg1, M2C_UNK arg2, s32 arg3, M2C_UNK arg4, s32 arg5) {
+    s32 block[7];
+    u8 buf1[0x40];
+    u8 buf2[0x40];
+
+    block[0]                = 4;
+    ((Obj *) block)->unk_08 = arg0;
+    block[4]                = arg5;
+    block[5]                = arg1;
+    block[6]                = arg3;
+    func_0206c804(arg2, buf1, 0x40);
+    func_0206c804(arg4, buf2, 0x40);
+    func_0206fc6c(block);
+}

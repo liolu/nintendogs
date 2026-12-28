@@ -1,0 +1,36 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_01ff9234 from https://github.com/RonyxDumb/mkds src/arm9/01ff9048_func_01ff9048.c (license: none), reused by
+ * tools/donor_match.py */
+typedef unsigned long u32;
+typedef u32 u32;
+typedef u32 REGType32v;
+extern void func_0206c81c(const void *srcp, void *destp, u32 size);
+static inline void MI_CpuSend32(const void *src, void *dest, u32 size) {
+    ((void) 0);
+    ((void) 0);
+    ((void) 0);
+
+    func_0206c81c(src, dest, size);
+}
+typedef struct NNSG3dGeBuffer_ {
+    u32 idx;
+    u32 data[192];
+} NNSG3dGeBuffer;
+extern void func_020778b8(void);
+extern void func_020778d0(void);
+extern int data_02155c44;
+extern NNSG3dGeBuffer *data_02155c40;
+static inline void sendNB(const void *src, void *dst, u32 szByte) {
+    MI_CpuSend32(src, dst, szByte);
+}
+void func_020778d0(void) {
+    if (data_02155c44) {
+        func_020778b8();
+    }
+
+    if (data_02155c40 && data_02155c40->idx > 0) {
+        sendNB(&data_02155c40->data[0], (void *) &(*(REGType32v *) (0x04000000 + 0x400)), data_02155c40->idx << 2);
+        data_02155c40->idx = 0;
+    }
+}
+void func_020778b8(void);

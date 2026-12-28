@@ -1,0 +1,14 @@
+data_0213b842 = 0x0213b842;
+data_0213cde6 = 0x0213cde6;
+data_0213cdee = 0x0213cdee;
+data_02136c7a = 0x02136c7a;
+data_02136aba = 0x02136aba;
+data_0212fdca = 0x0212fdca;
+data_0215b25e = 0x0215b25e;
+data_0213b81e = 0x0213b81e;
+data_00000c00 = 0x00000c00;
+data_00001400 = 0x00001400;
+data_00001d08 = 0x00001d08;
+SDK_AUTOLOAD_DTCM_START = 0x027c0000;
+SDK_OVERLAY_DIGEST_END = 0x0214e58c;
+data_021560e6 = 0x021560e6;

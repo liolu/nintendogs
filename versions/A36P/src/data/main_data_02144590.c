@@ -2,4 +2,3 @@
 #include "m2c.h"
 
 char data_02144590[20] = "WMUT_STATE_MP_CHILD";
-char data_021445a4[24] = "WM_APIID_SET_MP_FREQ";

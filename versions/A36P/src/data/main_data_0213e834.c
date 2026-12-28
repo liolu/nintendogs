@@ -3,6 +3,4 @@
 
 extern u8 func_0207f27c[];
 
-u32 data_0213e834[1] = {
-    (u32)&func_0207f27c
-};
+u32 data_0213e834[1] = {(u32) &func_0207f27c};

@@ -12,9 +12,7 @@ extern u8 func_020fc560[];
 extern u8 func_020fc564[];
 extern u8 func_020fc568[];
 
-u32 data_02147850[13] = {
-    0x00000000, 0x54454D5F, 0x32445F49, (u32)&func_020fc568,
-    (u32)&func_020fc55c, (u32)&func_020fc564, (u32)&func_020fc560, (u32)&func_020fc558,
-    (u32)&func_020fc554, (u32)&func_020fc550, (u32)&func_020fc51c, (u32)&func_020fc518,
-    (u32)&func_020fc4fc
-};
+u32 data_02147850[13] = {0x00000000,           0x54454D5F,           0x32445F49,           (u32) &func_020fc568,
+                         (u32) &func_020fc55c, (u32) &func_020fc564, (u32) &func_020fc560, (u32) &func_020fc558,
+                         (u32) &func_020fc554, (u32) &func_020fc550, (u32) &func_020fc51c, (u32) &func_020fc518,
+                         (u32) &func_020fc4fc};

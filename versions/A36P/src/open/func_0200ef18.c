@@ -1,0 +1,79 @@
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x8b];
+    s8 unk_8b;
+    u8 unk_8c[0x8bc];
+    s32 unk_948;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+} Obj;
+s32 func_02028124(M2C_UNK);
+M2C_UNK func_0202518c(M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK func_0203567c(M2C_UNK);
+M2C_UNK func_02036510(M2C_UNK);
+void func_02027654(M2C_UNK, M2C_UNK);
+M2C_UNK func_0203541c(M2C_UNK);
+void func_0203e8cc(M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK func_ov003_02198298(M2C_UNK);
+void func_020397fc(M2C_UNK);
+void func_0200ef18(Unk1 *arg0) {
+    s16 temp_r0_2;
+    Obj *temp_r0;
+    s32 temp_r4;
+    s32 var_r0;
+    s32 var_r1;
+    s8 temp_r0_3;
+    s8 temp_r0_4;
+
+    temp_r0 = (Obj *) func_02028124((s32) arg0);
+    var_r1  = (s32) (((s64) (s32) temp_r0 * 0x2AA + 0x800) >> 12);
+    if (func_0202518c((s32) arg0, 3, var_r1) == 0) {
+        temp_r0 = (Obj *) func_02028124((s32) arg0);
+        var_r1  = (s32) (((s64) (s32) temp_r0 * 0x1E1 + 0x800) >> 12);
+        if (func_0202518c((s32) arg0, 0x14, var_r1) == 0) {
+            temp_r0 = (Obj *) func_02028124((s32) arg0);
+            var_r1  = (s32) (((s64) (s32) temp_r0 * 0x2AA + 0x800) >> 12);
+            func_0202518c((s32) arg0, 0x26, var_r1);
+        }
+    }
+    temp_r4 = func_0203567c((s32) arg0);
+    temp_r0 = (Obj *) func_02036510((s32) arg0);
+    if ((s32) temp_r0 != 0) {
+        func_02027654((s32) temp_r0, (s32) arg0 + 0x3B4);
+    }
+    temp_r0 = (Obj *) func_0203541c((s32) arg0);
+    if ((s32) temp_r0 != 0) {
+        func_0203e8cc((s32) arg0, 2, 1);
+        temp_r0_2 = temp_r0->unk_90;
+        switch (temp_r0_2) {
+            case 4:
+                temp_r0_3 = arg0->unk_8b;
+                if (temp_r0_3 != 5) {
+                    if (temp_r0_3 != 4) {
+                        arg0->unk_948 = 1;
+                    }
+                }
+                break;
+            case 7:
+                temp_r0_4 = arg0->unk_8b;
+                if ((temp_r0_4 != 5) && (temp_r0_4 != 4)) {
+                    arg0->unk_948 = 8;
+                }
+                break;
+        }
+        var_r0 = func_ov003_02198298((s32) arg0);
+    } else {
+        var_r0 = 0;
+    }
+    if (var_r0 != 0) {
+        return;
+    }
+    if (temp_r4 == 0) {
+        return;
+    }
+    func_020397fc((s32) arg0);
+}

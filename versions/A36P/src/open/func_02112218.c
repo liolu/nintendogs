@@ -1,0 +1,23 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+} Obj;
+
+void func_02112218(void) {
+    s16 *p;
+    s32 i;
+
+    p = (s16 *) ((s32) data_0215be48 + 0x283C) + 0x800;
+    for (i = 0; i < 0x80; i++) {
+        ((Obj *) p)->unk_00 = 0;
+        p[3]                = 0;
+        p[4]                = 0;
+        p[5]                = 0;
+        p[6]                = 0;
+        p[2]                = 0;
+        p += 8;
+    }
+}

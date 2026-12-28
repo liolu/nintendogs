@@ -14,3 +14,35 @@ src/data/ov012_bss_0215c734.c:
 src/data/ov012_data_0215c700.c:
     complete
     .data       start:0x0215c700 end:0x0215c720
+
+src/auto/func_ov012_0215c6f0.c:
+    complete
+    .text       start:0x0215c6f0 end:0x0215c6f4
+
+src/auto/func_ov012_0215c168.c:
+    complete
+    .text       start:0x0215c168 end:0x0215c188
+
+src/auto/func_ov012_0215c4d0.c:
+    complete
+    .text       start:0x0215c4d0 end:0x0215c600
+
+src/auto/func_ov012_0215c268.c:
+    complete
+    .text       start:0x0215c268 end:0x0215c43c
+
+src/auto/func_ov012_0215c000.c:
+    complete
+    .text       start:0x0215c000 end:0x0215c168
+
+src/auto/func_ov012_0215c188.c:
+    complete
+    .text       start:0x0215c188 end:0x0215c268
+
+src/auto/func_ov012_0215c43c.c:
+    complete
+    .text       start:0x0215c43c end:0x0215c4d0
+
+src/auto/func_ov012_0215c600.c:
+    complete
+    .text       start:0x0215c600 end:0x0215c6f0

@@ -4,9 +4,81 @@
     .data       start:0x0215e080 end:0x0215e260 kind:data align:32
     .bss        start:0x0215e260 end:0x0215e280 kind:bss align:32
 
+src/auto/func_ov001_0215c0b4.c:
+    complete
+    .text       start:0x0215c0b4 end:0x0215c0d0
+
+src/auto/func_ov001_0215c394.c:
+    complete
+    .text       start:0x0215c394 end:0x0215c3a8
+
 src/data/ov001_bss_0215e260.c:
     complete
     .bss        start:0x0215e260 end:0x0215e280
+
+src/data/ov001_rodata_0215dfbc.c:
+    complete
+    .rodata     start:0x0215dfbc end:0x0215e024
+
+src/data/ov001_rodata_0215e024.c:
+    complete
+    .rodata     start:0x0215e024 end:0x0215e078
+
+src/auto/func_ov001_0215c390.c:
+    complete
+    .text       start:0x0215c390 end:0x0215c394
+
+src/auto/func_ov001_0215d70c.c:
+    complete
+    .text       start:0x0215d70c end:0x0215d808
+
+src/auto/func_ov001_0215c000.c:
+    complete
+    .text       start:0x0215c000 end:0x0215c090
+
+src/auto/func_ov001_0215c090.c:
+    complete
+    .text       start:0x0215c090 end:0x0215c0b4
+
+src/auto/func_ov001_0215c0d0.c:
+    complete
+    .text       start:0x0215c0d0 end:0x0215c234
+
+src/auto/func_ov001_0215c234.c:
+    complete
+    .text       start:0x0215c234 end:0x0215c390
+
+src/auto/func_ov001_0215d5f0.c:
+    complete
+    .text       start:0x0215d5f0 end:0x0215d70c
+
+src/auto/func_ov001_0215d808.c:
+    complete
+    .text       start:0x0215d808 end:0x0215de94
+
+src/auto/func_ov001_0215c3a8.c:
+    complete
+    .text       start:0x0215c3a8 end:0x0215c5c0
+
+src/auto/func_ov001_0215c5c0.c:
+    complete
+    .text       start:0x0215c5c0 end:0x0215c6a0
+
+src/auto/func_ov001_0215c6a0.c:
+    complete
+    .text       start:0x0215c6a0 end:0x0215c8fc
+
+src/auto/func_ov001_0215c8fc.c:
+    complete
+    .text       start:0x0215c8fc end:0x0215cd7c
+
+src/auto/func_ov001_0215de94.c:
+    complete
+    .text       start:0x0215de94 end:0x0215dfbc
+
+src/auto/func_ov001_0215cd7c.c:
+    complete
+    .text       start:0x0215cd7c end:0x0215d5f0
 
 src/data/ov001_data_0215e080.c:
     complete
@@ -83,11 +155,3 @@ src/data/ov001_data_0215e210.c:
 src/data/ov001_data_0215e228.c:
     complete
     .data       start:0x0215e228 end:0x0215e260
-
-src/data/ov001_rodata_0215dfbc.c:
-    complete
-    .rodata     start:0x0215dfbc end:0x0215e024
-
-src/data/ov001_rodata_0215e024.c:
-    complete
-    .rodata     start:0x0215e024 end:0x0215e078
