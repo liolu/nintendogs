@@ -18,12 +18,9 @@ extern u8 data_ov004_02172d88[];
 extern u8 data_ov004_02172d90[];
 extern u8 data_ov004_02172d98[];
 
-u32 data_ov004_02172ecc[2] = {
-    (u32)&data_ov004_02172d60, (u32)&data_ov004_02172d58
-};
-u32 data_ov004_02172ed4[14] = {
-    (u32)&data_ov004_02172d20, (u32)&data_ov004_02172d40, (u32)&data_ov004_02172d88, (u32)&data_ov004_02172d30,
-    (u32)&data_ov004_02172d80, (u32)&data_ov004_02172d68, (u32)&data_ov004_02172d50, (u32)&data_ov004_02172d90,
-    (u32)&data_ov004_02172d48, (u32)&data_ov004_02172d98, (u32)&data_ov004_02172d38, (u32)&data_ov004_02172d28,
-    (u32)&data_ov004_02172d78, (u32)&data_ov004_02172d70
-};
+u32 data_ov004_02172ecc[2]  = {(u32) &data_ov004_02172d60, (u32) &data_ov004_02172d58};
+u32 data_ov004_02172ed4[14] = {(u32) &data_ov004_02172d20, (u32) &data_ov004_02172d40, (u32) &data_ov004_02172d88,
+                               (u32) &data_ov004_02172d30, (u32) &data_ov004_02172d80, (u32) &data_ov004_02172d68,
+                               (u32) &data_ov004_02172d50, (u32) &data_ov004_02172d90, (u32) &data_ov004_02172d48,
+                               (u32) &data_ov004_02172d98, (u32) &data_ov004_02172d38, (u32) &data_ov004_02172d28,
+                               (u32) &data_ov004_02172d78, (u32) &data_ov004_02172d70};

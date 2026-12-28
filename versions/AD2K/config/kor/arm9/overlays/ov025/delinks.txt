@@ -3,6 +3,34 @@
     .data       start:0x0215f620 end:0x0215f640 kind:data align:32
     .bss        start:0x0215f640 end:0x0215f660 kind:bss align:32
 
+src/auto/func_ov025_0215f3fc.c:
+    complete
+    .text       start:0x0215f3fc end:0x0215f400
+
+src/auto/func_ov025_0215f400.c:
+    complete
+    .text       start:0x0215f400 end:0x0215f430
+
+src/auto/func_ov025_0215f430.c:
+    complete
+    .text       start:0x0215f430 end:0x0215f608
+
+src/auto/func_ov025_0215ef00.c:
+    complete
+    .text       start:0x0215ef00 end:0x0215f0a4
+
+src/auto/func_ov025_0215f0a4.c:
+    complete
+    .text       start:0x0215f0a4 end:0x0215f22c
+
+src/auto/func_ov025_0215f22c.c:
+    complete
+    .text       start:0x0215f22c end:0x0215f330
+
+src/auto/func_ov025_0215f330.c:
+    complete
+    .text       start:0x0215f330 end:0x0215f3fc
+
 src/data/ov025_bss_0215f640.c:
     complete
     .bss        start:0x0215f640 end:0x0215f644

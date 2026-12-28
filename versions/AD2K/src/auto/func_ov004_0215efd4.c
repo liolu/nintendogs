@@ -1,0 +1,16 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Obj;
+
+s32 func_01ffd77c(s16);
+void func_02024360(s32, s32, s32);
+
+void func_ov004_0215efd4(void) {
+    func_02024360(func_01ffd77c(((Obj *) data_0215ca68)->unk_02), 0x51, 1);
+}

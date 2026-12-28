@@ -1,6 +1,3 @@
-/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-
-u32 data_021441f0[1] = {
-    0x0000000F
-};
+extern u8 data_02145ffc[];
+u32 data_021441f0[1] = {0x0000000F};

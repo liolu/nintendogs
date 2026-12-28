@@ -1,0 +1,41 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020247d8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0xf0];
+    s16 unk_f0;
+    u8 unk_f2[0x20];
+    u16 unk_112;
+} Obj;
+
+extern s32 func_02024604(u8 *p, s32 a, s32 b);
+
+void func_0202451c(u8 *p, s32 a, s32 b, s32 c) {
+    s16 v;
+
+    if (c < 0) {
+        return;
+    }
+    if (func_02024604(p, a, b) == 0) {
+        a = (s8) (-a);
+    }
+    v = ((Obj *) p)->unk_f0;
+    if (v > 0 && v < 111) {
+        if (a <= 0) {
+            return;
+        }
+        if (a == v) {
+            return;
+        }
+    }
+    p[0xa8]              = 0;
+    ((Obj *) p)->unk_112 = 0;
+    ((Obj *) p)->unk_f0  = 111;
+    p[0xa5]              = 0;
+    p[0xa3]              = 0;
+    p[0xa8]              = 1;
+    ((Obj *) p)->unk_f0  = a;
+    p[0xa5]              = b;
+    ((Obj *) p)->unk_112 = c;
+}

@@ -1,0 +1,15 @@
+/* compiler: 1.2/base -pragma "avoid_byte all" */
+/* func_0205ef3c_usa from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+s32 func_0205a00c(const void *src1, const void *src2, u32 n) {
+    const u8 *p1 = (const u8 *) src1;
+    const u8 *p2 = (const u8 *) src2;
+
+    for (; n > 0; n--) {
+        if (*p1++ != *p2++) {
+            return (*--p1 < *--p2) ? -1 : +1;
+        }
+    }
+    return 0;
+}

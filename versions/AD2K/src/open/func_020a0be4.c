@@ -1,0 +1,33 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u32 unk_00;
+    u8 unk_04[0x8];
+    u16 unk_0c;
+    u8 unk_0e[0xa];
+    u16 unk_18;
+    u16 unk_1a;
+    u32 unk_1c;
+} Obj;
+void func_0206c294(u8 *, s32, s32);
+s32 func_020a0be4(s32 arg0) {
+    Obj *p   = (Obj *) (data_0215c7a8);
+    s32 diff = 0x1E;
+
+    if (p->unk_00 != 0) {
+        p->unk_0c = arg0;
+        if (p->unk_1c != 0) {
+            u16 a = p->unk_1a;
+            u16 b = p->unk_18;
+
+            p->unk_18 = 0;
+            p->unk_1c = 0;
+            diff      = a - b;
+        }
+        func_0206c294((u8 *) p, arg0, diff);
+        return 1;
+    }
+    return 0;
+}

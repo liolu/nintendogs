@@ -1,0 +1,17 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x10c];
+    u16 unk_10c;
+} Obj;
+void func_0203c238(Obj *arg0) {
+    s32 t;
+    u16 r;
+
+    t              = (*data_02151e84 * 0x10DCD) + 1;
+    r              = (u16) ((u32) ((u16) t * 0x1E) >> 0x10);
+    *data_02151e84 = t;
+    arg0->unk_10c  = r + 0x3C;
+}

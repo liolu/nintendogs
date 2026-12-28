@@ -1,0 +1,87 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov004_02167414 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 v[4][29];
+} Tbl;
+
+typedef struct {
+    u8 unk_00[0x264];
+    u16 screen[1];
+} Scr;
+
+typedef struct {
+    u8 unk_00[0xbe0];
+    u16 pal[29];
+    u16 list[10][72];
+    u8 pad1[0x36c4 - 0x11ba];
+    Scr *scr;
+} Work;
+
+extern Tbl data_ov004_02172f50;
+extern u8 *func_020655bc(void);
+
+static inline s32 TileIdx(u32 x, u32 y) {
+    if (x < 32) {
+        if (y < 32) {
+            return (x + y * 32) * 2;
+        }
+        return (x + (y - 32) * 32) * 2 + 0x1000;
+    }
+    if (y < 32) {
+        return ((x - 32) + y * 32) * 2 + 0x800;
+    }
+    return ((x - 32) + (y - 32) * 32) * 2 + 0x1800;
+}
+
+static inline BOOL NotInList0(u16 tile) {
+    s32 i;
+    for (i = 0; i < data_ov004_02172c48[0]; i++) {
+        if ((tile & 0x3ff) == (((Work *) data_ov004_02173220)->list[0][i] & 0x3ff)) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+s32 func_ov004_021654b4(u32 x, u32 y, s32 n) {
+    Tbl t = data_ov004_02172f50;
+    s32 idx;
+    s32 result;
+    s32 k, j;
+    u16 tile;
+
+    idx    = TileIdx(x, y);
+    tile   = *(u16 *) (func_020655bc() + idx);
+    result = 10;
+    if (!NotInList0(tile)) {
+        return 0;
+    }
+    for (k = 1; k < 10; k++) {
+        u8 cnt = data_ov004_02172c48[k];
+        for (j = 0; j < cnt; j++) {
+            if (((k == 1 || k == 6) && (tile & 0x3ff) == (((Work *) data_ov004_02173220)->list[k][j] & 0x3ff)) ||
+                tile == ((Work *) data_ov004_02173220)->list[k][j]) {
+                result = k;
+                j      = 72;
+            }
+        }
+        if (result != 10) {
+            k = 10;
+        }
+    }
+    if (result == 1) {
+        idx                                                   = TileIdx(x, y);
+        ((Work *) data_ov004_02173220)->scr->screen[idx >> 1] = ((Work *) data_ov004_02173220)->pal[n];
+    } else if (result == 6) {
+        idx                                                   = TileIdx(x, y);
+        ((Work *) data_ov004_02173220)->scr->screen[idx >> 1] = ((Work *) data_ov004_02173220)->pal[28];
+    } else {
+        idx                                                   = TileIdx(x, y);
+        ((Work *) data_ov004_02173220)->scr->screen[idx >> 1] = ((Work *) data_ov004_02173220)->pal[(t.v - 2)[result][n]];
+    }
+    return 1;
+}

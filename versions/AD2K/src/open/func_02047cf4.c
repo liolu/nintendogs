@@ -1,0 +1,184 @@
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+    u8 unk_ec[0x2];
+    s16 unk_ee;
+} Obj;
+
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 z;
+} Blk3;
+
+void *func_02031648(void *);
+void func_02022724(void *, void *);
+void func_020344fc(void *);
+s32 func_02032520(void *, s32);
+s32 func_0202d9fc(void *);
+s32 func_020227d8(void *);
+void func_02030cb8(void *);
+s32 func_02023aa0(void *, s32, s32);
+s32 func_020309fc(void *, s32);
+s32 func_02030898(void *, s32);
+void func_0202ae5c(void *, s32);
+s32 func_01ffd77c(s32);
+void func_02022738(s32, void *);
+void func_0203452c(void *, void *, s32);
+s32 func_020498b4(void *, s32);
+s32 func_020231f4(void *);
+s32 func_0202db7c(void *, s32);
+void func_020517f4(void *, void *);
+void func_020508ac(void *, void *);
+
+void func_02047cf4(Unk1 *arg0, s32 arg1) {
+    s32 var_r9;
+    s32 var_r8;
+    Obj *temp_r5;
+    s32 sp0[3];
+    s32 temp_r4;
+    s32 temp_q;
+    s32 var_r0;
+
+    var_r9  = -1;
+    var_r8  = var_r9;
+    temp_r5 = (Obj *) func_02031648(arg0);
+    if (temp_r5 != NULL) {
+        func_02022724(temp_r5, (u8 *) (u8 *) arg0 + 0x26C);
+        *(Blk3 *) ((u8 *) (u8 *) arg0 + 0x3B4) = *(Blk3 *) ((u8 *) (u8 *) arg0 + 0x26C);
+        func_020344fc(arg0);
+        temp_r4 = func_02032520(arg0, 0x302);
+        var_r9  = func_0202d9fc(arg0);
+        var_r8  = func_020227d8(temp_r5);
+    }
+    func_02030cb8(arg0);
+    if (func_02023aa0(arg0, 0, 1) != 0) {
+        return;
+    }
+    if (func_020309fc(arg0, 0) != 0) {
+        return;
+    }
+    if (func_02030898(arg0, 0) != 0) {
+        return;
+    }
+    if (temp_r5 == NULL) {
+        func_0202ae5c(arg0, 0);
+        return;
+    }
+    if ((var_r9 != -1) && (var_r9 != var_r8)) {
+        temp_q = func_01ffd77c(var_r9);
+        if (temp_q == 0) {
+            return;
+        }
+        func_02022738(temp_q, sp0);
+        func_0203452c(arg0, sp0, var_r9);
+        return;
+    }
+    if (func_020498b4(arg0, arg1) != 0) {
+        return;
+    }
+    if (temp_r5->unk_ea >= 0x270) {
+        if (temp_r5->unk_ea <= 0x273) {
+            var_r0 = 1;
+            goto L_a1;
+        }
+    }
+    var_r0 = 0;
+L_a1:
+    if (var_r0 != 0) {
+        var_r0 = 1;
+        goto L_test1;
+    }
+    if (temp_r5->unk_ea >= 0x259) {
+        if (temp_r5->unk_ea <= 0x25F) {
+            var_r0 = 1;
+            goto L_b1;
+        }
+    }
+    var_r0 = 0;
+L_b1:
+    if (var_r0 != 0) {
+        if (temp_r5->unk_ee >= 0x270) {
+            if (temp_r5->unk_ee <= 0x273) {
+                var_r0 = 1;
+                goto L_c1;
+            }
+        }
+        var_r0 = 0;
+    L_c1:
+        if (var_r0 != 0) {
+            var_r0 = 1;
+            goto L_test1;
+        }
+    }
+    var_r0 = 0;
+L_test1:
+    if (var_r0 != 0) {
+        if (arg0->unk_fc > 0x12C) {
+            if (temp_r4 < func_020231f4(arg0)) {
+                goto L_tail;
+            }
+            if (func_0202db7c(arg0, func_020227d8(temp_r5)) != 0) {
+                goto L_tail;
+            }
+        }
+    }
+    if (temp_r5->unk_ea >= 0x270) {
+        if (temp_r5->unk_ea <= 0x273) {
+            var_r0 = 1;
+            goto L_a2;
+        }
+    }
+    var_r0 = 0;
+L_a2:
+    if (var_r0 != 0) {
+        var_r0 = 1;
+        goto L_test2;
+    }
+    if (temp_r5->unk_ea >= 0x259) {
+        if (temp_r5->unk_ea <= 0x25F) {
+            var_r0 = 1;
+            goto L_b2;
+        }
+    }
+    var_r0 = 0;
+L_b2:
+    if (var_r0 != 0) {
+        if (temp_r5->unk_ee >= 0x270) {
+            if (temp_r5->unk_ee <= 0x273) {
+                var_r0 = 1;
+                goto L_c2;
+            }
+        }
+        var_r0 = 0;
+    L_c2:
+        if (var_r0 != 0) {
+            var_r0 = 1;
+            goto L_test2;
+        }
+    }
+    var_r0 = 0;
+L_test2:
+    if (var_r0 != 0) {
+        return;
+    }
+    if (temp_r4 < func_020231f4(arg0)) {
+        goto L_tail;
+    }
+    if (func_0202db7c(arg0, func_020227d8(temp_r5)) == 0) {
+        return;
+    }
+L_tail:
+    if (arg1 == 3) {
+        func_020517f4(arg0, temp_r5);
+    } else {
+        func_020508ac(arg0, temp_r5);
+    }
+}

@@ -1,0 +1,28 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+} Obj;
+
+M2C_UNK func_ov003_0217e340(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
+
+void func_ov003_0217dc44(Obj *arg0) {
+    s32 var_r2;
+    u32 next;
+    u32 scaled;
+
+    var_r2 = 0;
+    if ((u32) arg0->unk_fc >= 0x3C) {
+        next           = (u32) *data_02151e84 * 0x10DCDU + 1U;
+        scaled         = (u16) next * 0x50U;
+        *data_02151e84 = (s32) next;
+        if ((u16) (scaled >> 0x10) == 0) {
+            var_r2 = 1;
+        }
+    }
+    func_ov003_0217e340(arg0, -1, -1, 0, 1, var_r2, 0x13, 0x17);
+}

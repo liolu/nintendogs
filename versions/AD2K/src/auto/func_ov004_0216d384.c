@@ -1,0 +1,56 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xfc];
+    u16 unk_fc;
+    u8 unk_fe[0x38a];
+    s32 unk_488;
+} Obj;
+
+s32 func_0202ada4();                                /* extern */
+M2C_UNK func_020399d8(void *, s32);                 /* extern */
+M2C_UNK func_ov004_0216e528(void *, s32);           /* extern */
+
+void func_ov004_0216d384(Obj *arg0) {
+    s32 temp_r1;
+    u16 temp_r0;
+    u16 temp_r0_2;
+    u16 temp_r2;
+
+    func_ov004_0216e528(arg0, func_0202ada4());
+    if ((u32) arg0->unk_fc <= 0xC8U) {
+        return;
+    }
+    if ((s32) arg0->unk_488 >= 2) {
+        s32 n          = (*data_02151e84 * 0x10DCD) + 1;
+        *data_02151e84 = n;
+        temp_r2        = (u16) n;
+        temp_r0        = (u16) ((u32) (temp_r2 * 3) >> 0x10);
+        switch (temp_r0) {                          /* switch 1; irregular */
+            case 0:                                     /* switch 1 */
+                func_020399d8(arg0, 0x4CC);
+                return;
+            case 1:                                     /* switch 1 */
+                func_020399d8(arg0, 0x4CD);
+                return;
+            case 2:                                     /* switch 1 */
+                func_020399d8(arg0, 0x4CE);
+                return;
+        }
+    } else {
+        temp_r1        = (*data_02151e84 * 0x10DCD) + 1;
+        *data_02151e84 = temp_r1;
+        temp_r0_2      = (u16) ((u32) (temp_r1 << 0x10) >> 0x1F);
+        switch (temp_r0_2) {                        /* switch 2; irregular */
+            case 0:                                     /* switch 2 */
+                func_020399d8(arg0, 0x4CD);
+                return;
+            case 1:                                     /* switch 2 */
+                func_020399d8(arg0, 0x4CE);
+                return;
+        }
+    }
+}

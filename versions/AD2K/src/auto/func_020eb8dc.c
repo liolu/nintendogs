@@ -1,0 +1,8 @@
+#include "engine.h"
+#include "m2c.h"
+
+void func_0209d9e0(M2C_UNK, M2C_UNK);
+
+void func_020eb8dc(s32 arg0) {
+    func_0209d9e0(arg0 + 0x190, 0);
+}
