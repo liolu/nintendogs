@@ -1,45 +1,36 @@
-/* compiler: 1.2/sp2p3 */
-/* func_0210db8c from projets/nintendogs-dachshund/src/auto/func_0210db8c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef long s32;
-typedef s32 M2C_UNK;
-extern s32 func_02002e48();
-extern M2C_UNK func_02002e50();
-extern M2C_UNK func_020039b8(M2C_UNK, M2C_UNK *);
-extern M2C_UNK func_02006074(s32, M2C_UNK *, M2C_UNK *);
-extern M2C_UNK func_020066b8(M2C_UNK, M2C_UNK *, M2C_UNK);
-extern M2C_UNK func_02006984(s32, M2C_UNK);
-extern M2C_UNK func_020070b0(s32);
-extern M2C_UNK func_02065194(M2C_UNK);
-extern M2C_UNK func_02066578(M2C_UNK *);
-extern M2C_UNK func_020779f4(M2C_UNK);
-extern M2C_UNK func_02089a4c(s32);
-extern M2C_UNK func_020c0e24();
-extern M2C_UNK func_020c67e4(s32);
-extern M2C_UNK func_020c75bc();
-extern M2C_UNK func_020c75d0(s32);
-extern M2C_UNK func_020c8d3c();
-extern M2C_UNK func_020c9060();
-extern M2C_UNK func_020cbdac(s32);
-extern M2C_UNK func_020d12b0(s32);
-extern M2C_UNK func_020d2b80(s32);
-extern M2C_UNK func_020d467c(s32);
-extern M2C_UNK func_020d5610(s32);
-extern M2C_UNK data_0214c778;
-extern M2C_UNK data_0214c780;
-extern M2C_UNK data_0214c788;
-extern M2C_UNK data_0214c790;
-extern M2C_UNK data_0214c798;
-extern M2C_UNK data_0214c7a0;
-extern M2C_UNK data_0214c7a8;
-extern M2C_UNK data_0214c7b0;
-extern M2C_UNK data_0214c7b8;
-extern M2C_UNK data_0214c7d0;
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+#include "globals.h"
+
+s32 func_02002e48();                                /* extern */
+M2C_UNK func_02002e50();                            /* extern */
+M2C_UNK func_020039b8(M2C_UNK, M2C_UNK *);          /* extern */
+M2C_UNK func_02006074(s32, M2C_UNK *, M2C_UNK *);   /* extern */
+M2C_UNK func_020066b8(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK func_02006984(s32, M2C_UNK);                /* extern */
+M2C_UNK func_020070b0(s32);                         /* extern */
+M2C_UNK func_02065194(M2C_UNK);                     /* extern */
+M2C_UNK func_02066578(M2C_UNK *);                   /* extern */
+M2C_UNK func_020779f4(M2C_UNK);                     /* extern */
+M2C_UNK func_02089a4c(s32);                         /* extern */
+M2C_UNK func_020c0e24();                            /* extern */
+M2C_UNK func_020c67e4(s32);                         /* extern */
+M2C_UNK func_020c75bc();                            /* extern */
+M2C_UNK func_020c75d0(s32);                         /* extern */
+M2C_UNK func_020c8d3c();                            /* extern */
+M2C_UNK func_020c9060();                            /* extern */
+M2C_UNK func_020cbdac(s32);                         /* extern */
+M2C_UNK func_020d12b0(s32);                         /* extern */
+M2C_UNK func_020d2b80(s32);                         /* extern */
+M2C_UNK func_020d467c(s32);                         /* extern */
+M2C_UNK func_020d5610(s32);                         /* extern */
 extern M2C_UNK func_020d50a4;
 extern M2C_UNK func_0210dd18;
 extern M2C_UNK func_0210dd24;
 extern M2C_UNK func_0210dd5c;
 extern M2C_UNK func_0210ddcc;
+
 void func_0210db8c(void) {
     s32 temp_r0;
 

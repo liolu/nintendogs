@@ -1,65 +1,68 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02042bec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_0214da84[];
-extern char data_0215a064[];
-// clang-format off
-asm void func_020428cc(void) {
-    ldr r2, =data_0214da84
-    mvn r1, #0x0
-    ldr r3, [r2, #0x0]
-    ldrsb r2, [r3, #0x9]
-    cmp r2, r1
-    bne L_02042990
-    ldr r1, =data_0215a064
-    mov ip, #0x0
-    ldr r2, [r1, #0x0]
-    ldrsh r1, [r2, #0x26]
-    cmp r1, #0x2
-    bne L_02042908
-    ldrsh r1, [r2, #0x2e]
-    cmp r1, #0x1
-    moveq ip, #0x1
-L_02042908:
-    cmp ip, #0x0
-    beq L_02042990
-    cmp r0, #0x0
-    blt L_02042920
-    cmp r0, #0x3
-    blt L_02042928
-L_02042920:
-    mov r1, #0x0
-    b L_02042930
-L_02042928:
-    add r1, r3, r0, lsl #0x2
-    ldr r1, [r1, #0x54]
-L_02042930:
-    cmp r1, #0x0
-    beq L_02042990
-    add r2, r3, #0x9
-    swpb r0, r0, [r2]
-    mov ip, #0x0
-    ldr r0, =data_0214da84
-    add r3, r1, #0x100
-    ldr r2, [r0, #0x0]
-    ldr r0, =0x478
-    str ip, [r2, #0x40]
-    add r2, r1, #0xa4
-    strh r0, [r1, #0xea]
-    swpb r0, ip, [r2]
-    add r2, r1, #0xa6
-    strh ip, [r1, #0xf2]
-    swpb r0, ip, [r2]
-    add r2, r1, #0xa3
-    strh ip, [r3, #0x16]
-    swpb r0, ip, [r2]
-    mvn r0, #0x0
-    strh r0, [r1, #0xf8]
-    strh ip, [r3, #0x18]
-    mov r0, #0x1
-    bx lr
-L_02042990:
-    mov r0, #0x0
-    bx lr
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xea];
+    u16 unk_ea;
+    u8 unk_ec[0x6];
+    u16 unk_f2;
+    u8 unk_f4[0x4];
+    s16 unk_f8;
+    u8 unk_fa[0x1c];
+    u16 unk_116;
+    u16 unk_118;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x40];
+    u32 unk_40;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x26];
+    s16 unk_26;
+    u8 unk_28[0x6];
+    s16 unk_2e;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x9];
+    s8 unk_09;
+} Obj;
+
+u32 func_020428cc(s32 param_1) {
+    u32 flag;
+    u8 *v;
+    u8 *iv;
+    v = ((u8 *) data_0214da84);
+    if (((Obj *) v)->unk_09 == -1) {
+        flag = 0;
+        if (((Unk1 *) data_0215a064)->unk_26 == 2 && ((Unk1 *) data_0215a064)->unk_2e == 1) {
+            flag = 1;
+        }
+        if (flag != 0) {
+            if (param_1 < 0 || param_1 >= 3) {
+                iv = NULL;
+            } else {
+                iv = *(u8 **) (v + param_1 * 4 + 0x54);
+            }
+            if (iv != 0) {
+                v[9]                                      = (u8) param_1;
+                ((Unk2 *) ((u8 *) data_0214da84))->unk_40 = 0;
+                ((Unk3 *) iv)->unk_ea                     = 0x478;
+                iv[164]                                   = 0;
+                ((Unk3 *) iv)->unk_f2                     = 0;
+                iv[166]                                   = 0;
+                ((Unk3 *) iv)->unk_116                    = 0;
+                iv[163]                                   = 0;
+                ((Unk3 *) iv)->unk_f8                     = -1;
+                ((Unk3 *) iv)->unk_118                    = 0;
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
-// clang-format on

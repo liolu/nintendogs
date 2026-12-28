@@ -1,48 +1,36 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02024ff0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_01ff832c();
-// clang-format off
-asm void func_02024fe0(void) {
-    stmfd sp!, {r4, lr}
-    mov ip, r0
-    ldrb r0, [ip, #0xac]
-    cmp r0, #0x0
-    beq L_02025060
-    ldr r2, [ip, #0x18c]
-    mov r0, #0x800
-    smull r4, r3, r2, r1
-    adds r4, r4, r0
-    adc r2, r3, #0x0
-    mov r3, r4, lsr #0xc
-    orr r3, r3, r2, lsl #0x14
-    str r3, [ip, #0x260]
-    ldr r3, [ip, #0x190]
-    add r2, ip, #0xac
-    smull lr, r4, r3, r1
-    adds lr, lr, r0
-    adc r3, r4, #0x0
-    mov r4, lr, lsr #0xc
-    orr r4, r4, r3, lsl #0x14
-    str r4, [ip, #0x264]
-    ldr lr, [ip, #0x194]
-    mov r3, #0x0
-    smull r4, r1, lr, r1
-    adds r4, r4, r0
-    adc r0, r1, #0x0
-    mov r1, r4, lsr #0xc
-    orr r1, r1, r0, lsl #0x14
-    str r1, [ip, #0x268]
-    swpb r0, r3, [r2]
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_02025060:
-    add r2, ip, #0x260
-    mov r0, r1
-    mov r3, r2
-    add r1, ip, #0x18c
-    bl func_01ff832c
-    ldmfd sp!, {r4, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x18c];
+    s32 unk_18c;
+    s32 unk_190;
+    s32 unk_194;
+    u8 unk_198[0xc8];
+    s32 unk_260;
+    s32 unk_264;
+    s32 unk_268;
+} Obj;
+
+extern u32 func_01ff832c(s32 a, void *b, void *c, void *d);
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+void func_02024fe0(u8 *param_1, s32 param_2) {
+    u8 *q;
+    if (param_1[0xac] != 0) {
+        ((Obj *) param_1)->unk_260 = (s32) (((s64) ((Obj *) param_1)->unk_18c * param_2 + 0x800) >> 12);
+        q                          = param_1 + 0xac;
+        ((Obj *) param_1)->unk_264 = (s32) (((s64) ((Obj *) param_1)->unk_190 * param_2 + 0x800) >> 12);
+        ((Obj *) param_1)->unk_268 = (s32) (((s64) ((Obj *) param_1)->unk_194 * param_2 + 0x800) >> 12);
+        SwapByte(0, (u8 *) q);
+        return;
+    }
+    func_01ff832c(param_2, param_1 + 0x18c, param_1 + 0x260, param_1 + 0x260);
+    return;
+}

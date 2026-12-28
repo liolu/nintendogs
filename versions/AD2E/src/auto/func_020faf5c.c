@@ -1,10 +1,16 @@
-/* func_020faf5c from projets/nintendogs-dachshund/src/auto/func_020faf5c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern char data_027c0bb4[];
-// clang-format off
-asm void func_020faf5c(void) {
-    ldr r1, =data_027c0bb4
-    swpb r0, r0, [r1]
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020e9258 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+void func_020faf5c(u8 param_1) {
+    SwapByte(param_1, &data_027c0bb4);
+    return;
+}

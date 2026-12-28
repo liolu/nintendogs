@@ -1,74 +1,79 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020d4ef8 from projets/nintendogs-shiba-friends/src/donor/func_020d4ef8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef signed int s32;
-typedef signed long long s64;
+/* compiler: 1.2/base */
+/* func_020e71ec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef s32 fx32;
 typedef s64 fx64;
+
 typedef struct {
     fx32 x, y, z;
 } VecFx32;
+
 typedef struct {
-    s32 counter;
-    s32 level;
-    fx32 rate;
-    u16 phase;
+    s32 counter;    /* 0x0 */
+    s32 level;      /* 0x4 */
+    fx32 rate;      /* 0x8 */
+    u16 phase;      /* 0xc */
 } Work;
+
 typedef struct {
-    u8 pad0[0x24];
-    VecFx32 scale;
+    u8 unk_00[0x24];
+    VecFx32 scale;  /* 0x24 */
 } Model;
+
 typedef struct {
-    u8 pad0[0x9c];
-    s16 x9c;
-    u16 pad9e;
-    u16 xa0;
+    u8 unk_00[0x9c];
+    s16 x9c;            /* 0x9c */
+    u16 unk_9e;
+    u16 xa0;            /* 0xa0 */
     u8 pada2[0xac - 0xa2];
-    fx32 xac;
-    VecFx32 vel;
-    VecFx32 pos;
-    VecFx32 right;
-    VecFx32 up;
-    VecFx32 front;
+    fx32 xac;           /* 0xac */
+    VecFx32 vel;        /* 0xb0 */
+    VecFx32 pos;        /* 0xbc */
+    VecFx32 right;      /* 0xc8 */
+    VecFx32 up;         /* 0xd4 */
+    VecFx32 front;      /* 0xe0 */
     u8 padec[0xf8 - 0xec];
-    s32 xf8;
-    VecFx32 xfc;
-    VecFx32 x108;
+    s32 xf8;            /* 0xf8 */
+    VecFx32 xfc;        /* 0xfc */
+    VecFx32 x108;       /* 0x108 */
     u8 pad114[0x18c - 0x114];
-    Model *model;
+    Model *model;       /* 0x18c */
     u8 x190[0x214 - 0x190];
-    Work *work;
+    Work *work;         /* 0x214 */
 } Obj;
+
 typedef struct {
     u16 trg;
     u16 cont;
 } Pad;
+
 extern Pad data_0214d5fc;
 extern void func_02044980(s16 a);
-extern fx32 func_02067ca0(fx32 a, fx32 b);
+extern fx32 func_02067ca0(fx32 a, fx32 b);                                   /* FX_Div */
 extern void func_01ff832c(fx32 a, VecFx32 *axis, VecFx32 *v, VecFx32 *out);
-extern void func_02067ef8(const VecFx32 *a, VecFx32 *b);
-extern void func_0206810c(const VecFx32 *a, const VecFx32 *b, VecFx32 *c);
-extern void func_02068270(const VecFx32 *a, const VecFx32 *b, VecFx32 *c);
+extern void func_02067ef8(const VecFx32 *a, VecFx32 *b);                      /* VEC_Normalize */
+extern void func_0206810c(const VecFx32 *a, const VecFx32 *b, VecFx32 *c);    /* VEC_CrossProduct */
+extern void func_02068270(const VecFx32 *a, const VecFx32 *b, VecFx32 *c);    /* VEC_Add */
 extern s32 func_020b1d6c(u16 a, s32 b);
 extern void func_020aff08(Obj *p, s32 a, VecFx32 *b, VecFx32 *c, ...);
-extern fx32 func_02067c34(fx32 a);
+extern fx32 func_02067c34(fx32 a);                                           /* FX_Sqrt */
 extern void func_0208b3dc(void *a, s32 b, fx32 c);
 extern void func_020f96a4(void);
 extern void func_020f95b4(void);
 extern void func_020f95a0(void);
 extern void func_020f9578(void);
+
 static inline u16 KeyHold(u16 key) {
     return data_0214d5fc.cont & key;
 }
+
 static inline void VEC_Set(VecFx32 *a, fx32 x, fx32 y, fx32 z) {
     a->x = x;
     a->y = y;
     a->z = z;
 }
+
 void func_020f8ef0(Obj *p) {
     VecFx32 right;
     VecFx32 up;

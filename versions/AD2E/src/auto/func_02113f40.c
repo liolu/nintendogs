@@ -1,34 +1,34 @@
-/* compiler: 1.2/sp2p3 */
-/* func_02113f40 from projets/nintendogs-dachshund/src/auto/func_02113f40.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_020066f0(M2C_UNK, M2C_UNK *);
-extern s32 func_02118f54();
-extern s32 func_02119444(M2C_UNK, M2C_UNK, M2C_UNK);
-extern s32 func_02119e3c(M2C_UNK, M2C_UNK);
-extern s32 func_0211a14c(M2C_UNK, M2C_UNK);
-extern s32 func_0211a8f4();
-extern s32 func_0211ac80();
-extern s32 func_0211b3a8(M2C_UNK, M2C_UNK, M2C_UNK);
-extern s32 func_0211c5f4(M2C_UNK, M2C_UNK);
-extern s32 func_0211ce78(M2C_UNK, M2C_UNK);
-extern s32 func_0211cfe4();
-extern s32 func_0211d620();
-extern s32 func_0211e554(M2C_UNK, M2C_UNK, M2C_UNK);
-extern s32 func_02120620();
-extern s32 func_021206b8(M2C_UNK, M2C_UNK);
-extern s32 func_021212d8();
-extern s32 func_02122e98();
-extern s32 func_0212484c();
-extern s32 func_02124bf8();
-extern s32 data_0215a05c;
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+#include "globals.h"
+
+M2C_UNK func_020066f0(M2C_UNK, M2C_UNK *);          /* extern */
+s32 func_02118f54();                                /* extern */
+s32 func_02119444(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+s32 func_02119e3c(M2C_UNK, M2C_UNK);                /* extern */
+s32 func_0211a14c(M2C_UNK, M2C_UNK);                /* extern */
+s32 func_0211a8f4();                                /* extern */
+s32 func_0211ac80();                                /* extern */
+s32 func_0211b3a8(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+s32 func_0211c5f4(M2C_UNK, M2C_UNK);                /* extern */
+s32 func_0211ce78(M2C_UNK, M2C_UNK);                /* extern */
+s32 func_0211cfe4();                                /* extern */
+s32 func_0211d620();                                /* extern */
+s32 func_0211e554(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+s32 func_02120620();                                /* extern */
+s32 func_021206b8(M2C_UNK, M2C_UNK);                /* extern */
+s32 func_021212d8();                                /* extern */
+s32 func_02122e98();                                /* extern */
+s32 func_0212484c();                                /* extern */
+s32 func_02124bf8();                                /* extern */
 extern M2C_UNK func_02114158;
+
 s32 func_02113f40(M2C_UNK arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 var_r4;
 
     var_r4 = 0;
-    switch (arg1) {
+    switch (arg1) {                                 /* irregular */
         case 0xC000:
             var_r4 = func_02118f54(arg0);
             break;

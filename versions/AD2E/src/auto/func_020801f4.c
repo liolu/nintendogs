@@ -1,15 +1,12 @@
-#include "m2c.h"
+/* compiler: 1.2/base */
+/* func_020800d4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_020801f4(void) {
-    add r1, r1, r0
-    bic r0, r0, #0x1f
-L_02080828:
-    mcr p15, 0, r0, c7, c6, 1
-    add r0, r0, #0x20
-    cmp r0, r1
-    blt L_02080828
-    bx lr
+void func_020801f4(u32 a, s32 n) {
+    u32 end = n + a;
+    u32 p   = a & 0xffffffe0u;
+    do {
+        asm { mcr p15, 0, p, c7, c6, 1 }
+        p = p + 0x20;
+    } while ((s32) p < (s32) end);
 }
-// clang-format on

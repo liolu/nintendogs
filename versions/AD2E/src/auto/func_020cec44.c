@@ -1,8 +1,12 @@
-/* func_020cec44 from projets/nintendogs-dachshund/src/auto/func_020cec44.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef unsigned char u8;
-extern void *data_02159e38;
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x141c];
+    void *unk_141c;
+} Obj;
+
 u8 func_020cec44(void) {
-    return (*(u8 *) ((s8 *) ((*(void **) ((s8 *) (data_02159e38) + (0x141C)))) + (0x84)));
+    return M2C_FIELD(((Obj *) data_02159e38)->unk_141c, u8 *, 0x84);
 }

@@ -1,8 +1,18 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern s32 data_ov007_0215e808;
-extern u8 *data_ov007_0215e7fc;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x10c];
+    s32 unk_10c;
+    s32 unk_110;
+    u8 unk_114[0x10];
+    s32 unk_124;
+    s32 unk_128;
+    u16 unk_12c;
+} Obj;
+
 void func_0206f6c4(void);
 void func_ov007_0215b924(void *a);
 void func_ov007_0215b938(void *a);
@@ -21,14 +31,14 @@ void func_ov007_0215ceb4(void) {
     for (i = 0; i < 16; i++) {
         (&data_ov007_0215e808)[i] = 0;
     }
-    *(s32 *) (data_ov007_0215e7fc + 0x10C) = 0;
-    *(s32 *) (data_ov007_0215e7fc + 0x110) = 0;
-    *(s32 *) (data_ov007_0215e7fc + 0x124) = 0;
-    *(s32 *) (data_ov007_0215e7fc + 0x128) = 0;
+    ((Obj *) data_ov007_0215e7fc)->unk_10c = 0;
+    ((Obj *) data_ov007_0215e7fc)->unk_110 = 0;
+    ((Obj *) data_ov007_0215e7fc)->unk_124 = 0;
+    ((Obj *) data_ov007_0215e7fc)->unk_128 = 0;
     func_ov007_0215b94c((void *) func_ov007_0215c818);
     func_ov007_0215b960((void *) func_ov007_0215cb40);
     func_ov007_0215b938((void *) func_ov007_0215c7d4);
     func_ov007_0215b924((void *) func_ov007_0215c7b8);
-    *(u16 *) (data_ov007_0215e7fc + 0x12C) = 0;
+    ((Obj *) data_ov007_0215e7fc)->unk_12c = 0;
     func_ov007_0215bcb8();
 }

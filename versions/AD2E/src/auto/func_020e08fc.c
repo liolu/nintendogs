@@ -1,18 +1,21 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020e08fc from projets/nintendogs-dachshund/src/auto/func_020e08fc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-typedef unsigned long u32;
-extern u32 func_020e2918(s16);
-extern void *data_0215a04c;
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xe];
+    s16 unk_0e;
+} Obj;
+
+u32 func_020e2918(s16);                             /* extern */
+
 s32 func_020e08fc(void) {
     s32 var_r4;
     u32 temp_r0;
 
     var_r4  = 0xFFFF;
-    temp_r0 = func_020e2918((*(s16 *) ((s8 *) (data_0215a04c) + (0xE))));
+    temp_r0 = func_020e2918(((Obj *) data_0215a04c)->unk_0e);
     switch (temp_r0) {
         default:
             break;

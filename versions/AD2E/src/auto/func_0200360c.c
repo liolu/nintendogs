@@ -1,11 +1,11 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
 s32 func_0207d42c(s32 *, M2C_UNK);                  /* extern */
 s32 func_0207d6a4(s32 *, s32, M2C_UNK);             /* extern */
+M2C_UNK func_0207d6f4(s32, s32, M2C_UNK);           /* extern */
 s32 func_0207de1c(s32 *, M2C_UNK);                  /* extern */
 s32 func_0207de9c(s32 *, s32, M2C_UNK);             /* extern */
-M2C_UNK func_0207d6f4(s32, s32, M2C_UNK);           /* extern */
 
 void func_0200360c(s32 *arg0) {
     s32 temp_r2;

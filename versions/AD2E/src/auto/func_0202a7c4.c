@@ -1,8 +1,13 @@
 #include "m2c.h"
 
-extern s32 *data_0214da84;
+#include "globals.h"
 
-s32 func_0202a7c4(void *arg0) {
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+} Obj;
+
+s32 func_0202a7c4(Obj *arg0) {
     s32 temp_r2;
     u16 temp_r1;
 
@@ -11,10 +16,10 @@ s32 func_0202a7c4(void *arg0) {
     temp_r1        = (u16) ((u32) (temp_r2 << 0x10) >> 0x1F);
     switch (temp_r1) {                              /* irregular */
         case 0:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0x42A;
+            arg0->unk_ea = 0x42A;
             return 1;
         case 1:
-            M2C_FIELD(arg0, s16 *, 0xEA) = 0x42B;
+            arg0->unk_ea = 0x42B;
             return 1;
         default:
             return 0;

@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02038730 from projets/code-lyoko/src/donor/func_02038730.c (same code in another game of this workspace), reused by
- * tools/donor_match.py */
+/* func_02072720 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/gfd/gfd_vramtransfer.c (license: none),
+ * reused by tools/donor_match.py */
 typedef unsigned int u32;
 extern void func_0208022c(const void *addr, u32 size);
 typedef struct {

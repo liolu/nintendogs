@@ -1,16 +1,21 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020ec2f4 from projets/nintendogs-shiba-friends/src/auto/func_020ec2f4.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-extern s32 data_02159e70;
-void func_020ec2f4(s32 arg0, s32 arg1) {
-    s32 temp_r2;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
 
-    temp_r2 = (arg0 * 0x294) + (data_02159e70 + 0x1DEC);
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Obj;
+
+void func_020ec2f4(s32 arg0, s32 arg1) {
+    Obj *temp_r2;
+
+    temp_r2 = (Obj *) ((arg0 * 0x294) + (data_02159e70 + 0x1DEC));
     if (arg1 == 0) {
-        (*(s32 *) ((s8 *) (temp_r2) + (4))) = 0;
+        temp_r2->unk_04 = 0;
         return;
     }
-    (*(s32 *) ((s8 *) (temp_r2) + (4))) = arg1;
+    temp_r2->unk_04 = arg1;
 }

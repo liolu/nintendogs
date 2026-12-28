@@ -1,21 +1,28 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_ov007_0215da48 from https://github.com/chasmlol/nintendogs-decomp src/overlays/ov007/func_ov007_0215da48.c (license:
- * none), reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-extern u32 data_ov007_0215e7e0;
-extern s16 func_020c07ec(void);
-u32 func_ov007_0215badc(void) {
-    u8 *p = (u8 *) data_ov007_0215e7e0;
-    if (*(s32 *) (p + 0x28) == 2) {
-        s16 s = func_020c07ec();
-        if (s != 0) {
-            return 1;
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28;
+} Obj;
+
+s32 func_020c07ec(void);
+
+s32 func_ov007_0215badc(void) {
+    s32 temp_r0;
+
+    temp_r0 = ((Obj *) data_ov007_0215e7e0)->unk_28;
+    if (temp_r0 == 2) {
+        if (func_020c07ec() == 0) {
+            goto ret0;
         }
-    } else if (*(s32 *) (p + 0x28) == 3) {
         return 1;
     }
+    if (temp_r0 == 3) {
+        return 1;
+    }
+ret0:
     return 0;
 }

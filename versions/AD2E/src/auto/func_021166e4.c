@@ -1,19 +1,27 @@
-/* func_021166e4 from projets/nintendogs-dachshund/src/auto/func_021166e4.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef unsigned short u16;
-typedef long s32;
-extern void *data_0215a044;
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    s16 unk_00;
+    u8 unk_02[0x2];
+    u16 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    void *unk_04;
+} Obj;
+
 s32 func_021166e4(void) {
     s32 var_r0;
     s32 var_r1;
-    void *temp_r2;
+    Unk1 *temp_r2;
 
     var_r0  = 0;
-    temp_r2 = (*(void **) ((s8 *) (data_0215a044) + (4)));
-    if ((*(s16 *) ((s8 *) (temp_r2) + (0))) == 6) {
-        if ((*(u16 *) ((s8 *) (temp_r2) + (4))) == 0x803) {
+    temp_r2 = (Unk1 *) (((Obj *) data_0215a044)->unk_04);
+    if (temp_r2->unk_00 == 6) {
+        if (temp_r2->unk_04 == 0x803) {
             var_r1 = 1;
         } else {
             var_r1 = 0;

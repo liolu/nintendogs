@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020644e8 from projets/children-of-mana/src/auto/func_020644e8.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_0207b094 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/snd/snd_bank.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef int s32;

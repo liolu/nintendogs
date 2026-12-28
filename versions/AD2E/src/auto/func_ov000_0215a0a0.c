@@ -1,6 +1,22 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x1d9c];
+    s32 unk_1d9c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u8 *unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    s32 unk_04;
+} Obj;
+
 void func_ov000_0215a328(void *);
 void func_02003de8(s16);
 void func_0200412c(void);
@@ -39,8 +55,8 @@ s32 func_ov000_0215a0a0(void *arg0) {
     s32 again;
     s32 zero;
     s32 cnt;
-    u8 *s;
-    u8 *q;
+    Unk1 *s;
+    Obj *q;
     void (*fp)(void *);
     volatile s32 c1;
     volatile s32 c2;
@@ -55,28 +71,28 @@ s32 func_ov000_0215a0a0(void *arg0) {
         if (func_02103aec() != 0) {
             func_021038e4();
         }
-        s                = data_ov000_0215a624;
-        q                = *(u8 **) s;
-        *(u16 *) (q + 2) = zero;
-        c1               = cnt;
-        func_0206cbf8(c1, *(s32 *) (q + 4), *(u16 *) q << 3);
-        s                = data_ov000_0215a624;
-        q                = *(u8 **) (s + 4);
-        *(u16 *) (q + 2) = zero;
-        c2               = cnt;
-        func_0206cbf8(c2, *(s32 *) (q + 4), *(u16 *) q << 3);
+        s         = (Unk1 *) data_ov000_0215a624;
+        q         = (Obj *) (*(u8 **) (u8 *) s);
+        q->unk_02 = zero;
+        c1        = cnt;
+        func_0206cbf8(c1, q->unk_04, *(u16 *) (u8 *) q << 3);
+        s         = (Unk1 *) data_ov000_0215a624;
+        q         = (Obj *) (s->unk_04);
+        q->unk_02 = zero;
+        c2        = cnt;
+        func_0206cbf8(c2, q->unk_04, *(u16 *) (u8 *) q << 3);
         func_020d6a50();
         func_020ca618(data_ov000_0215a620);
-        if (*(s32 *) (data_02159e70 + 0x1000 + 0xD9C) != 0) {
+        if (((Unk2 *) data_02159e70)->unk_1d9c != 0) {
             again = 0;
         }
         func_02003fa4();
-        s = data_ov000_0215a624;
-        q = *(u8 **) s;
-        func_0206bb1c(*(s32 *) (q + 4), zero, *(u16 *) q << 3);
-        s = data_ov000_0215a624;
-        q = *(u8 **) (s + 4);
-        func_0206bab4(*(s32 *) (q + 4), zero, *(u16 *) q << 3);
+        s = (Unk1 *) data_ov000_0215a624;
+        q = (Obj *) (*(u8 **) (u8 *) s);
+        func_0206bb1c(q->unk_04, zero, *(u16 *) (u8 *) q << 3);
+        s = (Unk1 *) data_ov000_0215a624;
+        q = (Obj *) (s->unk_04);
+        func_0206bab4(q->unk_04, zero, *(u16 *) (u8 *) q << 3);
         func_020d6688();
         fp = *(void (**)(void *))(data_0214d758 + 0x14);
         if (fp != NULL) {

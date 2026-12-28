@@ -1,5 +1,6 @@
+#include "engine.h"
 #include "m2c.h"
 
 s32 func_020a9a80(void) {
-    return 20480;
+    return 0x5000;
 }

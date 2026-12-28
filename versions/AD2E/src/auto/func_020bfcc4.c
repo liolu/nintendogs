@@ -1,12 +1,17 @@
 #include "engine.h"
 #include "m2c.h"
 
-extern s32 data_02155678;
-extern s32 data_0215567c;
+#include "globals.h"
 
-s32 func_020bfcc4(s32 arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) == 0) {
-        if (M2C_FIELD(arg0, u16 *, 4) == 0xA) {
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u16 unk_04;
+} Obj;
+
+s32 func_020bfcc4(Obj *arg0) {
+    if (arg0->unk_02 == 0) {
+        if (arg0->unk_04 == 0xA) {
             data_0215567c = 0;
             if (data_02155678 == 8) {
                 data_02155678 = 9;

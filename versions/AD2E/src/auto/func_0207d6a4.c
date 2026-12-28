@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207629c from projets/cooking-mama/src/auto/func_0207629c.c (same code in another game of this workspace), reused by
- * tools/donor_match.py */
+/* func_02068618 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/fnd/fnd_expheap.c (license: none),
+ * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct UnkFndLink {
@@ -42,13 +42,13 @@ typedef struct UnkExpHeap {
     UnkFndHeapHead unk_00;
     UnkExpHeapHead unk_24;
 } UnkExpHeap;
-extern void *func_0207d8fc(UnkExpHeap *heap, u32 size, u32 alignment);
-extern void *func_0207d838(UnkExpHeap *heap, u32 size, u32 alignment);
+void *func_0207d8fc(UnkExpHeap *heap, u32 size, u32 alignment);
+void *func_0207d838(UnkExpHeap *heap, u32 size, u32 alignment);
 void *func_0207d6a4(UnkExpHeap *heap, u32 size, int alignment) {
     if (size == 0) {
         size = 1;
     }
-    size = ((((4) - 1) + (u32) (size)) & ~((4) - 1));
+    size = ((((4) - 1) + (u32) size) & ~((4) - 1));
     if (alignment >= 0) {
         return func_0207d8fc(heap, size, alignment);
     } else {

@@ -1,19 +1,26 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+    u8 unk_ec[0x398];
+    s32 unk_484;
+} Obj;
 
 s32 func_02035424(void *, M2C_UNK);                 /* extern */
 s32 func_02035450(void *, M2C_UNK);                 /* extern */
 
-s16 func_02051220(void *arg0) {
+s16 func_02051220(Obj *arg0) {
     s16 temp_r0;
     s16 var_r0;
     s32 var_r0_2;
 
-    temp_r0 = M2C_FIELD(arg0, s16 *, 0xEA);
+    temp_r0 = arg0->unk_ea;
     if (((s32) temp_r0 >= 0x2A1) && ((s32) temp_r0 <= 0x2AC)) {
         return 1;
     }
-    if ((s32) (s8) M2C_FIELD(arg0, s32 *, 0x484) >= 1) {
+    if ((s32) (s8) arg0->unk_484 >= 1) {
         return 4;
     }
     if ((u32) (u16) (s16) (temp_r0 - 0x2B1) <= 1U) {

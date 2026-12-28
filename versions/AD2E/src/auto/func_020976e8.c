@@ -1,5 +1,6 @@
-/* func_020976e8 from projets/nintendogs-dachshund/src/auto/func_020976e8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+#include "m2c.h"
+
+/* Uses instructions the compiler never generates: written in assembly. */
 extern void func_020977a0();
 extern void func_020978b8();
 // clang-format off

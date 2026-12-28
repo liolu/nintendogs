@@ -1,166 +1,182 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200494c from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_0200494c.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-extern void func_0206a3dc(u32 dst, s32 *src, s32 a, s32 b, s32 c, s32 d);
-void func_02004f00(u32 *param_1, s32 param_2) {
-    s32 local_18[4];
-    u16 *p;
+/* compiler: 1.2/base */
+/* func_02004f10 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-    local_18[0] = 0x1000;
-    local_18[1] = 0;
-    local_18[2] = 0;
-    local_18[3] = 0x1000;
-    p           = (u16 *) (param_1 + 1);
-    switch (*param_1) {
+typedef s32 fx32;
+typedef struct {
+    fx32 _00, _01, _10, _11;
+} MtxFx22;
+
+typedef enum {
+    GX_BG_SCRSIZE_TEXT_256x256 = 0
+} GXBGScrSizeText;
+typedef enum {
+    GX_BG_COLORMODE_16 = 0
+} GXBGColorMode;
+typedef enum {
+    GX_BG_SCRBASE_0x0000 = 0
+} GXBGScrBase;
+typedef enum {
+    GX_BG_CHARBASE_0x00000 = 0
+} GXBGCharBase;
+typedef enum {
+    GX_BG_SCRSIZE_AFFINE_128x128 = 0
+} GXBGScrSizeAffine;
+typedef enum {
+    GX_BG_AREAOVER_XLU = 0
+} GXBGAreaOver;
+typedef enum {
+    GX_BG_SCRSIZE_256x16PLTT_128x128 = 0
+} GXBGScrSize256x16Pltt;
+typedef enum {
+    GX_BG_SCRSIZE_256BMP_128x128 = 0
+} GXBGScrSize256Bmp;
+typedef enum {
+    GX_BG_SCRSIZE_DCBMP_128x128 = 0
+} GXBGScrSizeDcBmp;
+typedef enum {
+    GX_BG_BMPSCRBASE_0x00000 = 0
+} GXBGBmpScrBase;
+
+extern void func_0206a3dc(vu16 *reg, const MtxFx22 *mtx, int centerX, int centerY, int x1, int y1);
+
+static inline void G2x_SetBGyPriority_(vu16 *reg, int priority) {
+    *reg = (u16) ((*reg & ~3) | priority);
+}
+
+static inline void G2x_BGyMosaic_(vu16 *reg, BOOL enable) {
+    if (enable) {
+        *reg |= 0x40;
+    } else {
+        *reg &= ~0x40;
+    }
+}
+
+static inline void G2x_SetBGyControlText_(vu16 *reg, GXBGScrSizeText screenSize, GXBGColorMode colorMode,
+                                          GXBGScrBase screenBase, GXBGCharBase charBase) {
+    *reg = (u16) ((*reg & 0x43) | (screenSize << 14) | (colorMode << 7) | (screenBase << 8) | (charBase << 2));
+}
+
+static inline void G2x_SetBGyControlAffine_(vu16 *reg, GXBGScrSizeAffine screenSize, GXBGAreaOver areaOver,
+                                            GXBGScrBase screenBase, GXBGCharBase charBase) {
+    *reg = (u16) ((*reg & 0x43) | (screenSize << 14) | (screenBase << 8) | (charBase << 2) | (areaOver << 13));
+}
+
+static inline void G2x_SetBGyControl256x16Pltt_(vu16 *reg, GXBGScrSize256x16Pltt screenSize, GXBGAreaOver areaOver,
+                                                GXBGScrBase screenBase) {
+    *reg = (u16) ((*reg & 0x43) | (screenSize << 14) | (screenBase << 8) | (areaOver << 13));
+}
+
+static inline void G2x_SetBGyControl256Bmp_(vu16 *reg, GXBGScrSize256Bmp screenSize, GXBGAreaOver areaOver,
+                                            GXBGBmpScrBase screenBase) {
+    *reg = (u16) ((*reg & 0x43) | (screenSize << 14) | 0x80 | (screenBase << 8) | (areaOver << 13));
+}
+
+static inline void G2x_SetBGyControlDCBmp_(vu16 *reg, GXBGScrSizeDcBmp screenSize, GXBGAreaOver areaOver,
+                                           GXBGBmpScrBase screenBase) {
+    *reg = (u16) ((*reg & 0x43) | (screenSize << 14) | 0x84 | (screenBase << 8) | (areaOver << 13));
+}
+
+typedef struct {
+    u16 priority;
+    u16 mosaic;
+    u16 screenSize;
+    u16 areaOver;
+    u16 screenBase;
+    u16 charBase;
+} BGCtl;
+
+typedef struct {
+    s32 mode;
+    BGCtl ctl;
+} BGParam;
+
+void func_02004f00(BGParam *p, BOOL main) {
+    MtxFx22 mtx;
+    BGCtl *c;
+
+    mtx._00 = 0x1000;
+    mtx._01 = 0;
+    mtx._10 = 0;
+    mtx._11 = 0x1000;
+    c       = &p->ctl;
+    switch (p->mode) {
         case 0:
             break;
         case 1:
-            if (param_2 != 0) {
-                *(vu32 *) 0x4000018 = 0;
-                do {
-                    *((vu16 *) 0x400000c) = (*((vu16 *) 0x400000c) & ~3) | p[0];
-                    if (p[1] != 0) {
-                        *((vu16 *) 0x400000c) = *((vu16 *) 0x400000c) | 0x40;
-                    } else {
-                        *((vu16 *) 0x400000c) = *((vu16 *) 0x400000c) & ~0x40;
-                    }
-                } while (0);
-                *(vu16 *) 0x400000c = p[2] << 14 | (*(vu16 *) 0x400000c & 0x43) | p[3] << 7 | p[4] << 8 | p[5] << 2;
-                return;
+            if (main) {
+                *(vu32 *) 0x04000018 = 0;
+                G2x_SetBGyPriority_(&(*(vu16 *) 0x0400000c), c->priority);
+                G2x_BGyMosaic_(&(*(vu16 *) 0x0400000c), c->mosaic);
+                G2x_SetBGyControlText_(&(*(vu16 *) 0x0400000c), (GXBGScrSizeText) c->screenSize, (GXBGColorMode) c->areaOver,
+                                       (GXBGScrBase) c->screenBase, (GXBGCharBase) c->charBase);
+            } else {
+                *(vu32 *) 0x04001018 = 0;
+                G2x_SetBGyPriority_(&(*(vu16 *) 0x0400100c), c->priority);
+                G2x_BGyMosaic_(&(*(vu16 *) 0x0400100c), c->mosaic);
+                G2x_SetBGyControlText_(&(*(vu16 *) 0x0400100c), (GXBGScrSizeText) c->screenSize, (GXBGColorMode) c->areaOver,
+                                       (GXBGScrBase) c->screenBase, (GXBGCharBase) c->charBase);
             }
-            *(vu32 *) 0x4001018 = 0;
-            do {
-                *((vu16 *) 0x400100c) = (*((vu16 *) 0x400100c) & ~3) | p[0];
-                if (p[1] != 0) {
-                    *((vu16 *) 0x400100c) = *((vu16 *) 0x400100c) | 0x40;
-                } else {
-                    *((vu16 *) 0x400100c) = *((vu16 *) 0x400100c) & ~0x40;
-                }
-            } while (0);
-            *(vu16 *) 0x400100c = p[2] << 14 | (*(vu16 *) 0x400100c & 0x43) | p[3] << 7 | p[4] << 8 | p[5] << 2;
-            return;
+            break;
         case 2:
-            if (param_2 != 0) {
-                func_0206a3dc(0x4000020, local_18, 0, 0, 0, 0);
-                do {
-                    *((vu16 *) 0x400000c) = (*((vu16 *) 0x400000c) & ~3) | p[0];
-                    if (p[1] != 0) {
-                        *((vu16 *) 0x400000c) = *((vu16 *) 0x400000c) | 0x40;
-                    } else {
-                        *((vu16 *) 0x400000c) = *((vu16 *) 0x400000c) & ~0x40;
-                    }
-                } while (0);
-                *(vu16 *) 0x400000c = p[2] << 14 | (*(vu16 *) 0x400000c & 0x43) | p[4] << 8 | p[5] << 2 | p[3] << 13;
-                return;
+            if (main) {
+                func_0206a3dc((vu16 *) 0x04000020, &mtx, 0, 0, 0, 0);
+                G2x_SetBGyPriority_(&(*(vu16 *) 0x0400000c), c->priority);
+                G2x_BGyMosaic_(&(*(vu16 *) 0x0400000c), c->mosaic);
+                G2x_SetBGyControlAffine_(&(*(vu16 *) 0x0400000c), (GXBGScrSizeAffine) c->screenSize,
+                                         (GXBGAreaOver) c->areaOver, (GXBGScrBase) c->screenBase, (GXBGCharBase) c->charBase);
+            } else {
+                func_0206a3dc((vu16 *) 0x04001020, &mtx, 0, 0, 0, 0);
+                G2x_SetBGyPriority_(&(*(vu16 *) 0x0400100c), c->priority);
+                G2x_BGyMosaic_(&(*(vu16 *) 0x0400100c), c->mosaic);
+                G2x_SetBGyControlAffine_(&(*(vu16 *) 0x0400100c), (GXBGScrSizeAffine) c->screenSize,
+                                         (GXBGAreaOver) c->areaOver, (GXBGScrBase) c->screenBase, (GXBGCharBase) c->charBase);
             }
-            func_0206a3dc(0x4001020, local_18, 0, 0, 0, 0);
-            do {
-                *((vu16 *) 0x400100c) = (*((vu16 *) 0x400100c) & ~3) | p[0];
-                if (p[1] != 0) {
-                    *((vu16 *) 0x400100c) = *((vu16 *) 0x400100c) | 0x40;
-                } else {
-                    *((vu16 *) 0x400100c) = *((vu16 *) 0x400100c) & ~0x40;
-                }
-            } while (0);
-            *(vu16 *) 0x400100c = p[2] << 14 | (*(vu16 *) 0x400100c & 0x43) | p[4] << 8 | p[5] << 2 | p[3] << 13;
-            return;
+            break;
         case 3:
-            if (param_2 != 0) {
-                func_0206a3dc(0x4000020, local_18, 0, 0, 0, 0);
-                do {
-                    *((vu16 *) 0x400000c) = (*((vu16 *) 0x400000c) & ~3) | p[0];
-                    if (p[1] != 0) {
-                        *((vu16 *) 0x400000c) = *((vu16 *) 0x400000c) | 0x40;
-                    } else {
-                        *((vu16 *) 0x400000c) = *((vu16 *) 0x400000c) & ~0x40;
-                    }
-                } while (0);
-                {
-                    u16 t4              = *(vu16 *) (p + 4);
-                    *(vu16 *) 0x400000c = p[2] << 14 | (*(u16 *) 0x400000c & 0x43) | t4 << 8 | p[3] << 13;
-                }
-                return;
+            if (main) {
+                func_0206a3dc((vu16 *) 0x04000020, &mtx, 0, 0, 0, 0);
+                G2x_SetBGyPriority_(&(*(vu16 *) 0x0400000c), c->priority);
+                G2x_BGyMosaic_(&(*(vu16 *) 0x0400000c), c->mosaic);
+                G2x_SetBGyControl256x16Pltt_(&(*(vu16 *) 0x0400000c), (GXBGScrSize256x16Pltt) c->screenSize,
+                                             (GXBGAreaOver) c->areaOver, (GXBGScrBase) c->screenBase);
+            } else {
+                func_0206a3dc((vu16 *) 0x04001020, &mtx, 0, 0, 0, 0);
+                G2x_SetBGyPriority_(&(*(vu16 *) 0x0400100c), c->priority);
+                G2x_BGyMosaic_(&(*(vu16 *) 0x0400100c), c->mosaic);
+                G2x_SetBGyControl256x16Pltt_(&(*(vu16 *) 0x0400100c), (GXBGScrSize256x16Pltt) c->screenSize,
+                                             (GXBGAreaOver) c->areaOver, (GXBGScrBase) c->screenBase);
             }
-            func_0206a3dc(0x4001020, local_18, 0, 0, 0, 0);
-            do {
-                *((vu16 *) 0x400100c) = (*((vu16 *) 0x400100c) & ~3) | p[0];
-                if (p[1] != 0) {
-                    *((vu16 *) 0x400100c) = *((vu16 *) 0x400100c) | 0x40;
-                } else {
-                    *((vu16 *) 0x400100c) = *((vu16 *) 0x400100c) & ~0x40;
-                }
-            } while (0);
-            {
-                u16 t4              = *(vu16 *) (p + 4);
-                *(vu16 *) 0x400100c = p[2] << 14 | (*(u16 *) 0x400100c & 0x43) | t4 << 8 | p[3] << 13;
-            }
-            return;
+            break;
         case 4:
-            if (param_2 != 0) {
-                func_0206a3dc(0x4000020, local_18, 0, 0, 0, 0);
-                do {
-                    *((vu16 *) 0x400000c) = (*((vu16 *) 0x400000c) & ~3) | p[0];
-                    if (p[1] != 0) {
-                        *((vu16 *) 0x400000c) = *((vu16 *) 0x400000c) | 0x40;
-                    } else {
-                        *((vu16 *) 0x400000c) = *((vu16 *) 0x400000c) & ~0x40;
-                    }
-                } while (0);
-                {
-                    u16 t4              = *(vu16 *) (p + 4);
-                    *(vu16 *) 0x400000c = p[2] << 14 | (*(u16 *) 0x400000c & 0x43) | 0x80 | t4 << 8 | p[3] << 13;
-                }
-                return;
+            if (main) {
+                func_0206a3dc((vu16 *) 0x04000020, &mtx, 0, 0, 0, 0);
+                G2x_SetBGyPriority_(&(*(vu16 *) 0x0400000c), c->priority);
+                G2x_BGyMosaic_(&(*(vu16 *) 0x0400000c), c->mosaic);
+                G2x_SetBGyControl256Bmp_(&(*(vu16 *) 0x0400000c), (GXBGScrSize256Bmp) c->screenSize,
+                                         (GXBGAreaOver) c->areaOver, (GXBGBmpScrBase) c->screenBase);
+            } else {
+                func_0206a3dc((vu16 *) 0x04001020, &mtx, 0, 0, 0, 0);
+                G2x_SetBGyPriority_(&(*(vu16 *) 0x0400100c), c->priority);
+                G2x_BGyMosaic_(&(*(vu16 *) 0x0400100c), c->mosaic);
+                G2x_SetBGyControl256Bmp_(&(*(vu16 *) 0x0400100c), (GXBGScrSize256Bmp) c->screenSize,
+                                         (GXBGAreaOver) c->areaOver, (GXBGBmpScrBase) c->screenBase);
             }
-            func_0206a3dc(0x4001020, local_18, 0, 0, 0, 0);
-            do {
-                *((vu16 *) 0x400100c) = (*((vu16 *) 0x400100c) & ~3) | p[0];
-                if (p[1] != 0) {
-                    *((vu16 *) 0x400100c) = *((vu16 *) 0x400100c) | 0x40;
-                } else {
-                    *((vu16 *) 0x400100c) = *((vu16 *) 0x400100c) & ~0x40;
-                }
-            } while (0);
-            {
-                u16 t4              = *(vu16 *) (p + 4);
-                *(vu16 *) 0x400100c = p[2] << 14 | (*(u16 *) 0x400100c & 0x43) | 0x80 | t4 << 8 | p[3] << 13;
-            }
-            return;
+            break;
         case 5:
-            if (param_2 != 0) {
-                func_0206a3dc(0x4000020, local_18, 0, 0, 0, 0);
-                do {
-                    *((vu16 *) 0x400000c) = (*((vu16 *) 0x400000c) & ~3) | p[0];
-                    if (p[1] != 0) {
-                        *((vu16 *) 0x400000c) = *((vu16 *) 0x400000c) | 0x40;
-                    } else {
-                        *((vu16 *) 0x400000c) = *((vu16 *) 0x400000c) & ~0x40;
-                    }
-                } while (0);
-                {
-                    u16 t4              = *(vu16 *) (p + 4);
-                    *(vu16 *) 0x400000c = p[2] << 14 | (*(u16 *) 0x400000c & 0x43) | 0x84 | t4 << 8 | p[3] << 13;
-                }
-                return;
+            if (main) {
+                func_0206a3dc((vu16 *) 0x04000020, &mtx, 0, 0, 0, 0);
+                G2x_SetBGyPriority_(&(*(vu16 *) 0x0400000c), c->priority);
+                G2x_BGyMosaic_(&(*(vu16 *) 0x0400000c), c->mosaic);
+                G2x_SetBGyControlDCBmp_(&(*(vu16 *) 0x0400000c), (GXBGScrSizeDcBmp) c->screenSize, (GXBGAreaOver) c->areaOver,
+                                        (GXBGBmpScrBase) c->screenBase);
+            } else {
+                func_0206a3dc((vu16 *) 0x04001020, &mtx, 0, 0, 0, 0);
+                G2x_SetBGyPriority_(&(*(vu16 *) 0x0400100c), c->priority);
+                G2x_BGyMosaic_(&(*(vu16 *) 0x0400100c), c->mosaic);
+                G2x_SetBGyControlDCBmp_(&(*(vu16 *) 0x0400100c), (GXBGScrSizeDcBmp) c->screenSize, (GXBGAreaOver) c->areaOver,
+                                        (GXBGBmpScrBase) c->screenBase);
             }
-            func_0206a3dc(0x4001020, local_18, 0, 0, 0, 0);
-            do {
-                *((vu16 *) 0x400100c) = (*((vu16 *) 0x400100c) & ~3) | p[0];
-                if (p[1] != 0) {
-                    *((vu16 *) 0x400100c) = *((vu16 *) 0x400100c) | 0x40;
-                } else {
-                    *((vu16 *) 0x400100c) = *((vu16 *) 0x400100c) & ~0x40;
-                }
-            } while (0);
-            {
-                u16 t4              = *(vu16 *) (p + 4);
-                *(vu16 *) 0x400100c = p[2] << 14 | (*(u16 *) 0x400100c & 0x43) | 0x84 | t4 << 8 | p[3] << 13;
-            }
+            break;
     }
-    return;
 }

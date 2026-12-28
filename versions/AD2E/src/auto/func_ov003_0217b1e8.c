@@ -1,26 +1,32 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u8 data_0215a064[];
+#include "globals.h"
+
 typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-} Triple;
+    u8 unk_00[0x1c];
+    void *unk_1c;
+} Obj;
+
+typedef struct {
+    u32 a;
+    u32 b;
+    u32 c;
+} T3;
 
 s32 func_0200f8d0(void *);
-s32 func_0203535c(void *);
-s32 func_020350fc(void *);
 s32 func_0202cde8(void *, s32, s32, s32);
-void func_ov003_021964c0(void *, s32, s32);
+s32 func_020350fc(void *);
+s32 func_0203535c(void *);
 void func_ov003_0218a480(void *, s32, s32);
+void func_ov003_021964c0(void *, s32, s32);
 
 void func_ov003_0217b1e8(void *arg0) {
     s32 t;
-    u8 *src;
+    void *q;
 
-    src                               = *(u8 **) (*(u8 **) data_0215a064 + 0x1C) + 0x30;
-    *(Triple *) ((u8 *) arg0 + 0x3B4) = *(Triple *) src;
+    q                             = ((Obj *) data_0215a064)->unk_1c;
+    *(T3 *) ((u8 *) arg0 + 0x3B4) = *(T3 *) ((u8 *) q + 0x30);
     if (func_0200f8d0(arg0) != 0) {
         return;
     }

@@ -1,14 +1,15 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020c0840 from projets/nintendogs-dachshund/src/auto/func_020c0840.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef short s16;
-typedef long s32;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+extern s32 data_02155678;
+extern s32 data_0215567c;
+
 extern s16 data_02155664;
 extern s16 data_02155668;
 extern s16 data_0215566c;
 extern s16 data_02155670;
-extern s32 data_02155678;
-extern s32 data_0215567c;
+
 void func_020c0840(void) {
     data_02155678 = 0;
     data_0215567c = 0;

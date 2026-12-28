@@ -1,20 +1,24 @@
 /* compiler: 1.2/sp2p3 */
-#include "engine.h"
 #include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x12c];
+    s16 unk_12c;
+} Obj;
 
 void func_ov007_0215be24(void);
 
-extern void *data_ov007_0215e7fc;
-
 void func_ov007_0215cdf0(void) {
-    s16 temp_r1;
+    s16 temp;
 
     if (data_ov007_0215e7fc == NULL) {
         return;
     }
-    temp_r1 = M2C_FIELD(data_ov007_0215e7fc, s16 *, 0x12C);
-    if ((s32) temp_r1 > 0) {
-        M2C_FIELD(data_ov007_0215e7fc, s16 *, 0x12C) = (s16) (temp_r1 - 1);
+    temp = ((Obj *) data_ov007_0215e7fc)->unk_12c;
+    if (temp > 0) {
+        ((Obj *) data_ov007_0215e7fc)->unk_12c = (s16) (temp - 1);
     }
     func_ov007_0215be24();
 }

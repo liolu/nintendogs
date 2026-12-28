@@ -1,33 +1,52 @@
-/* compiler: 1.2/sp2p3 */
-/* func_021118ec from projets/nintendogs-dachshund/src/auto/func_021118ec.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-void func_021118ec(void *arg0) {
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+} Unk1;
+
+typedef struct {
+    s32 unk_00;
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+    s16 unk_0a;
+    s16 unk_0c;
+    s16 unk_0e;
+    s16 unk_10;
+    s16 unk_12;
+    s16 unk_14;
+    s16 unk_16;
+} Obj;
+
+void func_021118ec(Obj *arg0) {
     s16 var_ip;
     void *var_r3;
 
-    var_ip                              = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0)))    = 0x434D5045;
-    (*(s16 *) ((s8 *) (arg0) + (4)))    = 0;
-    (*(s16 *) ((s8 *) (arg0) + (6)))    = 0;
-    (*(s16 *) ((s8 *) (arg0) + (8)))    = 0;
-    (*(s16 *) ((s8 *) (arg0) + (0xA)))  = 0;
-    (*(s16 *) ((s8 *) (arg0) + (0xC)))  = 0;
-    (*(s16 *) ((s8 *) (arg0) + (0xE)))  = 0;
-    (*(s16 *) ((s8 *) (arg0) + (0x10))) = 0;
-    (*(s16 *) ((s8 *) (arg0) + (0x12))) = 0;
-    (*(s16 *) ((s8 *) (arg0) + (0x14))) = 0;
-    (*(s16 *) ((s8 *) (arg0) + (0x16))) = 0;
-    var_r3                              = arg0 + 0x18;
+    var_ip       = 0;
+    arg0->unk_00 = 0x434D5045;
+    arg0->unk_04 = 0;
+    arg0->unk_06 = 0;
+    arg0->unk_08 = 0;
+    arg0->unk_0a = 0;
+    arg0->unk_0c = 0;
+    arg0->unk_0e = 0;
+    arg0->unk_10 = 0;
+    arg0->unk_12 = 0;
+    arg0->unk_14 = 0;
+    arg0->unk_16 = 0;
+    var_r3       = (u8 *) arg0 + 0x18;
     do {
-        (*(s16 *) ((s8 *) (var_r3) + (0))) = 0;
-        (*(s16 *) ((s8 *) (var_r3) + (2))) = -1;
-        (*(s16 *) ((s8 *) (var_r3) + (4))) = 0;
-        (*(s16 *) ((s8 *) (var_r3) + (6))) = 0;
+        ((Unk1 *) var_r3)->unk_00 = 0;
+        ((Unk1 *) var_r3)->unk_02 = -1;
+        ((Unk1 *) var_r3)->unk_04 = 0;
+        ((Unk1 *) var_r3)->unk_06 = 0;
         var_ip += 1;
-        (*(s16 *) ((s8 *) (var_r3) + (8))) = 0;
+        ((Unk1 *) var_r3)->unk_08 = 0;
         var_r3 += 0xA;
     } while ((s32) var_ip < 4);
 }

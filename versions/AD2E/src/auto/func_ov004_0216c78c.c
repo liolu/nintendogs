@@ -1,16 +1,21 @@
 #include "m2c.h"
 
-extern void **data_ov004_0216e3c4;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+} Obj;
 
 void func_ov004_0216c78c(void) {
-    void *p;
+    Obj *p;
 
-    p                          = data_ov004_0216e3c4[0];
-    *(u16 *) ((u8 *) p + 0x20) = (u16) (*(u16 *) ((u8 *) p + 0x20) | 1);
-    p                          = data_ov004_0216e3c4[1];
-    *(u16 *) ((u8 *) p + 0x20) = (u16) (*(u16 *) ((u8 *) p + 0x20) | 1);
-    p                          = data_ov004_0216e3c4[2];
-    *(u16 *) ((u8 *) p + 0x20) = (u16) (*(u16 *) ((u8 *) p + 0x20) | 1);
-    p                          = data_ov004_0216e3c4[3];
-    *(u16 *) ((u8 *) p + 0x20) = (u16) (*(u16 *) ((u8 *) p + 0x20) | 1);
+    p         = (Obj *) (((void **) data_ov004_0216e3c4)[0]);
+    p->unk_20 = (u16) (p->unk_20 | 1);
+    p         = (Obj *) (((void **) data_ov004_0216e3c4)[1]);
+    p->unk_20 = (u16) (p->unk_20 | 1);
+    p         = (Obj *) (((void **) data_ov004_0216e3c4)[2]);
+    p->unk_20 = (u16) (p->unk_20 | 1);
+    p         = (Obj *) (((void **) data_ov004_0216e3c4)[3]);
+    p->unk_20 = (u16) (p->unk_20 | 1);
 }

@@ -1,334 +1,167 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02075030 from projets/nintendogs-shiba-friends/src/donor/func_02075030.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef int s32;
-typedef short s16;
-typedef volatile u32 vu32;
-typedef s32 BOOL;
-typedef s32 fx32;
-typedef s16 fx16;
+/* compiler: 1.2/base */
+/* func_02074ed8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u32 data_0213cb94[];
+extern u32 data_0213cb90[];
+extern u32 data_0213cbc0[];
+
 typedef struct {
-    fx32 x, y, z;
-} VecFx32;
+    u8 unk_00[0xfc];
+    u32 unk_fc;
+} Unk3;
+
 typedef struct {
-    fx32 _00, _01, _02, _10, _11, _12, _20, _21, _22;
-} MtxFx33;
+    u8 unk_00[0x1e];
+    u16 unk_1e;
+} Unk2;
+
 typedef struct {
-    fx32 _00, _01, _02, _10, _11, _12, _20, _21, _22, _30, _31, _32;
-} MtxFx43;
+    u8 unk_00[0xa];
+    u16 unk_0a;
+} Unk1;
+
 typedef struct {
-    fx32 _00, _01, _02, _03, _10, _11, _12, _13, _20, _21, _22, _23, _30, _31, _32, _33;
-} MtxFx44;
-typedef struct NNSG3dResDict {
-    u8 revision;
-    u8 numEntry;
-    u16 sizeDictBlk;
-    u16 unk_04;
-    u16 ofsEntry;
-} NNSG3dResDict;
-typedef struct UnkResDictEntryHeader {
-    u16 sizeUnit;
-    u16 ofsName;
-    u8 data[4];
-} UnkResDictEntryHeader;
-static inline void *GetResDataByIdx(const NNSG3dResDict *dict, u32 idx) {
-    UnkResDictEntryHeader *p = (UnkResDictEntryHeader *) ((u8 *) dict + dict->ofsEntry);
-    return (void *) ((u8 *) &p->data[0] + p->sizeUnit * idx);
-}
-typedef struct NNSG3dResMdlInfo {
-    u8 sbcType;
-    u8 scalingRule;
-    u8 texMtxMode;
-    u8 numNode;
-    u8 numMat;
-    u8 numShp;
-    u8 unk_06;
-    u8 unk_07;
-    fx32 posScale;
-    fx32 invPosScale;
-    u8 unk_10[0x2c - 0x10];
-} NNSG3dResMdlInfo;
-typedef struct NNSG3dResMdl {
-    u32 size;
-    u32 ofsSbc;
-    u32 ofsMat;
-    u32 ofsShp;
-    u32 ofsEvpMtx;
-    NNSG3dResMdlInfo info;
-    NNSG3dResDict nodeInfo;
-} NNSG3dResMdl;
-typedef struct NNSG3dResMat {
-    u16 unk_00;
-    u16 unk_02;
-    NNSG3dResDict dict;
-} NNSG3dResMat;
-typedef struct NNSG3dResMatData {
-    u16 itemTag;
-    u16 size;
-    u32 diffAmb;
-    u32 specEmi;
-    u32 polyAttr;
-    u32 polyAttrMask;
-    u32 texImageParam;
-    u32 unk_18;
-    u16 texPlttBase;
-    u16 flag;
-    u16 origWidth;
-    u16 origHeight;
-    fx32 magW;
-    fx32 magH;
-    u8 texMtx[4];
-} NNSG3dResMatData;
-typedef struct NNSG3dResShp {
-    NNSG3dResDict dict;
-} NNSG3dResShp;
-typedef struct NNSG3dMatAnmResult {
-    u32 flag;
-    u32 prmMatColor0;
-    u32 prmMatColor1;
-    u32 prmPolygonAttr;
-    u32 prmTexImage;
-    u32 prmTexPltt;
-    fx32 scaleS;
-    fx32 scaleT;
-    fx16 rotSin;
-    fx16 rotCos;
-    fx32 transS;
-    fx32 transT;
-    u16 origWidth;
-    u16 origHeight;
-    fx32 magW;
-    fx32 magH;
-} NNSG3dMatAnmResult;
-typedef struct NNSG3dJntAnmResult {
-    u32 flag;
-    VecFx32 scale;
-    VecFx32 scaleEx0;
-    VecFx32 scaleEx1;
-    MtxFx33 rot;
-    VecFx32 trans;
-} NNSG3dJntAnmResult;
-typedef struct NNSG3dVisAnmResult {
-    BOOL isVisible;
-} NNSG3dVisAnmResult;
-typedef struct NNSG3dAnmObj NNSG3dAnmObj;
-typedef BOOL (*UnkBlendFunc)(void *result, NNSG3dAnmObj *obj, u32 idx);
-struct NNSG3dAnmObj {
-    fx32 frame;
-    fx32 ratio;
-    void *resAnm;
-    void *funcAnm;
-    NNSG3dAnmObj *next;
-    void *resTex;
-    u8 priority;
-    u8 numMapData;
-    u16 mapData[1];
-};
-typedef struct NNSG3dRS NNSG3dRS;
-typedef void (*UnkSbcCallback)(NNSG3dRS *rs);
-typedef struct NNSG3dRenderObj {
-    u32 flag;
-    NNSG3dResMdl *resMdl;
-    NNSG3dAnmObj *anmMat;
-    UnkBlendFunc funcBlendMat;
-    NNSG3dAnmObj *anmJnt;
-    UnkBlendFunc funcBlendJnt;
-    NNSG3dAnmObj *anmVis;
-    UnkBlendFunc funcBlendVis;
-    UnkSbcCallback cbFunc;
-    u8 cbCmd;
-    u8 cbTiming;
-    u16 unk_26;
-    UnkSbcCallback cbInitFunc;
-    void *unk_2c;
-    u8 *ptrUserSbc;
-    NNSG3dJntAnmResult *recJntAnm;
-    NNSG3dMatAnmResult *recMatAnm;
-    u32 hintMatAnmExist[2];
-    u32 hintJntAnmExist[2];
-    u32 hintVisAnmExist[2];
-} NNSG3dRenderObj;
-typedef void (*UnkJntScaleFunc)(NNSG3dJntAnmResult *r, const void *p, const u8 *cmd, u32 flag);
-typedef void (*UnkJntMtxFunc)(const NNSG3dJntAnmResult *r);
-typedef void (*UnkTexMtxFunc)(NNSG3dMatAnmResult *r);
-struct NNSG3dRS {
-    u8 *c;
-    NNSG3dRenderObj *pRenderObj;
-    u32 flag;
-    UnkSbcCallback cbVecFunc[32];
-    u8 cbVecTiming[32];
-    u8 currentNode;
-    u8 currentMat;
-    u8 currentNodeDesc;
-    u8 unk_af;
-    NNSG3dMatAnmResult *pMatAnmResult;
-    NNSG3dJntAnmResult *pJntAnmResult;
-    NNSG3dVisAnmResult *pVisAnmResult;
-    u32 isMatCached[4];
-    u32 isScaleCacheOne[2];
-    NNSG3dResDict *pResNodeInfo;
-    NNSG3dResMat *pResMat;
-    NNSG3dResShp *pResShp;
-    fx32 posScale;
-    fx32 invPosScale;
-    UnkJntScaleFunc funcJntScale;
-    UnkJntMtxFunc funcJntMtx;
-    UnkTexMtxFunc funcTexMtx;
-    NNSG3dMatAnmResult tmpMatAnmResult;
-    NNSG3dJntAnmResult tmpJntAnmResult;
-    NNSG3dVisAnmResult tmpVisAnmResult;
-};
-typedef struct NNSG3dGlb {
-    u32 unk_000[2];
-    MtxFx44 projMtx;
-    u32 unk_048;
-    MtxFx43 cameraMtx;
-    u8 unk_07c[0x94 - 0x7c];
-    u32 prmMatColor0;
-    u32 prmMatColor1;
-    u32 prmPolygonAttr;
-    u8 unk_0a0[0xbc - 0xa0];
-    MtxFx33 prmBaseRot;
-    VecFx32 unk_0e0;
-    u8 unk_0ec[0xfc - 0xec];
-    u32 flag;
-} NNSG3dGlb;
-static inline NNSG3dResMatData *GetMatDataByIdx(const NNSG3dResMat *mat, u32 idx) {
-    const u32 *p = (const u32 *) GetResDataByIdx(&mat->dict, idx);
-    return (NNSG3dResMatData *) ((u8 *) mat + *p);
-}
-static inline u32 CheckCallBack(NNSG3dRS *rs, u32 cmd) {
-    return rs->cbVecFunc[cmd] ? rs->cbVecTiming[cmd] : 0;
-}
-static inline BOOL CallBackCheck_A(NNSG3dRS *rs, u32 cmd, u32 *pTiming) {
-    *pTiming = CheckCallBack(rs, cmd);
-    if (*pTiming == 1) {
-        rs->flag &= ~0x40;
-        rs->cbVecFunc[cmd](rs);
-        *pTiming = CheckCallBack(rs, cmd);
-        return rs->flag & 0x40;
-    }
-    return 0;
-}
-static inline BOOL CallBackCheck_B(NNSG3dRS *rs, u32 cmd, u32 *pTiming) {
-    if (*pTiming == 2) {
-        rs->flag &= ~0x40;
-        rs->cbVecFunc[cmd](rs);
-        *pTiming = CheckCallBack(rs, cmd);
-        return rs->flag & 0x40;
-    }
-    return 0;
-}
-static inline BOOL CallBackCheck_C(NNSG3dRS *rs, u32 cmd, u32 timing) {
-    if (timing == 3) {
-        rs->flag &= ~0x40;
-        rs->cbVecFunc[cmd](rs);
-        return rs->flag & 0x40;
-    }
-    return 0;
-}
-extern BOOL func_0206a744(MtxFx44 *m);
-extern const MtxFx43 *func_020747f8(void);
+    u8 unk_00[0x99];
+    u8 unk_99;
+    u8 unk_9a[0x16];
+    u8 *unk_b0;
+} Obj;
+
+extern u32 data_02150e58[];
+extern u32 data_02150f38[];
+extern u32 data_02150f14[];
+
+extern void func_02077e78(u32 *a, u32 *b);
+extern void func_0207782c(u32 a, void *b, u32 c);
+extern void *func_020747f8(void);
 extern void func_02077a28(void);
-extern void func_0207782c(u32 op, const void *args, u32 num);
-extern void func_02077e78(MtxFx43 *m, MtxFx33 *n);
-extern NNSG3dGlb data_02150e58;
-extern u32 data_0213cb90[2];
-extern MtxFx44 data_0213cbc0;
-static inline u32 PackTexCoord(fx32 s, fx32 t) {
-    return (u16) (fx16) (s >> 8) | ((u16) (fx16) (t >> 8) << 16);
+extern s32 func_0206a744(void *a);
+
+static inline u32 PackTexCoord(s32 s, s32 t) {
+    return (u32) (u16) (s16) (s >> 8) | ((u32) (u16) (s16) (t >> 8) << 16);
 }
-void func_02075030(NNSG3dRS *rs, u32 opt) {
-    if (!(rs->flag & 0x200) && (rs->flag & 1)) {
-        u32 timing;
-        BOOL cbFlag;
-        MtxFx43 m;
-        MtxFx44 texMtx;
 
-        func_02077e78(&m, 0);
-        {
-            u32 arg = 0x1e;
-            func_0207782c(0x13, &arg, 1);
+void func_02075030(s32 *param_1) {
+    u8 cVar7;
+    u32 local_90;
+    u32 local_8c[15];
+    s32 auStack_50[16];
+    u32 uVar4;
+    u32 *puVar2, *piVar3, *puVar6;
+    s32 iVar8;
+    u8 *base;
+    u32 off;
+    u8 *e;
+
+    if (((param_1[2] & 0x200) == 0) && ((param_1[2] & 1) != 0)) {
+        func_02077e78(local_8c + 3, 0);
+        local_90 = 0x1e;
+        func_0207782c(0x13, &local_90, 1);
+        if ((*(u32 *) (((Obj *) param_1)->unk_b0 + 0x10) & 0xc0000000) != 0xc0000000) {
+            *(u32 *) (((Obj *) param_1)->unk_b0 + 0x10) = *(u32 *) (((Obj *) param_1)->unk_b0 + 0x10) & 0x3fffffff;
+            puVar2                                      = data_0213cb94;
+            puVar6                                      = data_0213cb90;
+            *(u32 *) (((Obj *) param_1)->unk_b0 + 0x10) = *(u32 *) (((Obj *) param_1)->unk_b0 + 0x10) | 0xc0000000;
+            puVar6[1]                                   = *(u32 *) (((Obj *) param_1)->unk_b0 + 0x10);
+            func_0207782c(*puVar6, puVar2, 1);
         }
-
-        if ((rs->pMatAnmResult->prmTexImage & 0xc0000000) != 0xc0000000) {
-            rs->pMatAnmResult->prmTexImage &= ~0xc0000000;
-            rs->pMatAnmResult->prmTexImage |= 0xc0000000;
-            data_0213cb90[1] = rs->pMatAnmResult->prmTexImage;
-            func_0207782c(data_0213cb90[0], &data_0213cb90[1], 1);
+        if (!param_1[0x10]) {
+            cVar7 = 0;
+        } else {
+            cVar7 = ((Obj *) param_1)->unk_99;
         }
-
-        cbFlag = CallBackCheck_A(rs, 0xd, &timing);
-        if (!cbFlag) {
-            fx32 w, h;
-
-            h                 = rs->pMatAnmResult->origHeight;
-            w                 = rs->pMatAnmResult->origWidth;
-            data_0213cbc0._00 = w << 15;
-            data_0213cbc0._11 = -h << 15;
-            data_0213cbc0._30 = w << 15;
-            data_0213cbc0._31 = h << 15;
-            func_0207782c(0x16, &data_0213cbc0, 0x10);
-        }
-
-        cbFlag = CallBackCheck_B(rs, 0xd, &timing);
-        if (!cbFlag) {
-            NNSG3dResMatData *mat = GetMatDataByIdx(rs->pResMat, rs->c[1]);
-            if (mat->flag & 0x2000) {
-                const u8 *p = mat->texMtx;
-                if (!(mat->flag & 2)) {
-                    p += 8;
-                }
-                if (!(mat->flag & 4)) {
-                    p += 4;
-                }
-                if (!(mat->flag & 8)) {
-                    p += 8;
-                }
-                func_0207782c(0x18, p, 0x10);
-            }
-        }
-
-        cbFlag = CallBackCheck_C(rs, 0xd, timing);
-        if (!cbFlag) {
-            u32 arg;
-
-            if (data_02150e58.flag & 1) {
-                func_0207782c(0x1c, &data_02150e58.unk_0e0, 3);
-                func_0207782c(0x1a, &data_02150e58.prmBaseRot, 9);
-                func_0207782c(0x19, &m, 0xc);
-            } else if (data_02150e58.flag & 2) {
-                func_0207782c(0x19, &m, 0xc);
+        if (cVar7 == 1) {
+            param_1[2] = param_1[2] & 0xffffffbf;
+            ((void (*)(s32 *)) param_1[0x10])(param_1);
+            if (param_1[0x10] != 0) {
+                cVar7 = ((Obj *) param_1)->unk_99;
             } else {
-                func_0207782c(0x19, func_020747f8(), 0xc);
-                func_0207782c(0x19, &m, 0xc);
+                cVar7 = 0;
             }
-
+            uVar4 = param_1[2] & 0x40;
+        } else {
+            uVar4 = 0;
+        }
+        if (uVar4 == 0) {
+            piVar3     = data_0213cbc0;
+            uVar4      = *(u16 *) (((Obj *) param_1)->unk_b0 + 0x2e);
+            iVar8      = (u32) * (u16 *) (((Obj *) param_1)->unk_b0 + 0x2c) << 15;
+            piVar3[0]  = iVar8;
+            piVar3[5]  = (0 - uVar4) * 0x8000;
+            piVar3[12] = iVar8;
+            piVar3[13] = uVar4 << 15;
+            func_0207782c(0x16, piVar3, 0x10);
+        }
+        if (cVar7 == 2) {
+            param_1[2] = param_1[2] & 0xffffffbf;
+            ((void (*)(s32 *)) param_1[0x10])(param_1);
+            if (param_1[0x10] != 0) {
+                cVar7 = ((Obj *) param_1)->unk_99;
+            } else {
+                cVar7 = 0;
+            }
+            uVar4 = param_1[2] & 0x40;
+        } else {
+            uVar4 = 0;
+        }
+        if (uVar4 == 0) {
+            base  = (u8 *) param_1[0x36];
+            off   = ((Unk1 *) base)->unk_0a;
+            e     = base + 4 + off;
+            iVar8 = (s32) (base + *(u32 *) (e + (*(u16 *) e) * (*(u8 *) ((u8 *) (*param_1) + 1)) + 4));
+            if ((((Unk2 *) iVar8)->unk_1e & 0x2000) != 0) {
+                puVar6 = (u32 *) ((u8 *) iVar8 + 0x2c);
+                if ((((Unk2 *) iVar8)->unk_1e & 2) == 0) {
+                    puVar6 = puVar6 + 2;
+                }
+                if ((((Unk2 *) iVar8)->unk_1e & 4) == 0) {
+                    puVar6 = puVar6 + 1;
+                }
+                if ((((Unk2 *) iVar8)->unk_1e & 8) == 0) {
+                    puVar6 = puVar6 + 2;
+                }
+                func_0207782c(0x18, puVar6, 0x10);
+            }
+        }
+        if (cVar7 == 3) {
+            param_1[2] = param_1[2] & 0xffffffbf;
+            ((void (*)(s32 *)) param_1[0x10])(param_1);
+            uVar4 = param_1[2] & 0x40;
+        } else {
+            uVar4 = 0;
+        }
+        if (uVar4 == 0) {
+            if ((((Unk3 *) data_02150e58)->unk_fc & 1) != 0) {
+                func_0207782c(0x1c, data_02150f38, 3);
+                func_0207782c(0x1a, data_02150f14, 9);
+                func_0207782c(0x19, local_8c + 3, 0xc);
+            } else {
+                if ((((Unk3 *) data_02150e58)->unk_fc & 2) != 0) {
+                    func_0207782c(0x19, local_8c + 3, 0xc);
+                } else {
+                    puVar6 = func_020747f8();
+                    func_0207782c(0x19, puVar6, 0xc);
+                    func_0207782c(0x19, local_8c + 3, 0xc);
+                }
+            }
             func_02077a28();
-            (*(vu32 *) 0x04000440) = 0;
-            (*(vu32 *) 0x04000444) = 0;
-            (*(vu32 *) 0x04000454) = 0;
-            while (func_0206a744(&texMtx)) {
-            }
-            (*(vu32 *) 0x04000448) = 1;
-            (*(vu32 *) 0x04000440) = 3;
-            func_0207782c(0x16, &texMtx, 0x10);
-
-            arg = PackTexCoord(texMtx._30 >> 4, texMtx._31 >> 4);
-            func_0207782c(0x22, &arg, 1);
+            *(vu32 *) 0x04000440 = 0;
+            *(vu32 *) 0x04000444 = 0;
+            *(vu32 *) 0x04000454 = 0;
+            do {
+                iVar8 = func_0206a744(auStack_50);
+            } while (iVar8 != 0);
+            *(vu32 *) 0x04000448 = 1;
+            *(vu32 *) 0x04000440 = 3;
+            func_0207782c(0x16, auStack_50, 0x10);
+            local_8c[0] = PackTexCoord(auStack_50[12] >> 4, auStack_50[13] >> 4);
+            func_0207782c(0x22, local_8c, 1);
         }
-
-        {
-            u32 arg = 2;
-            func_0207782c(0x10, &arg, 1);
-        }
-        {
-            u32 arg = 0x1e;
-            func_0207782c(0x14, &arg, 1);
-        }
+        local_8c[1] = 2;
+        func_0207782c(0x10, local_8c + 1, 1);
+        local_8c[2] = 0x1e;
+        func_0207782c(0x14, local_8c + 2, 1);
     }
-    rs->c += 3;
+    *param_1 = *param_1 + 3;
 }

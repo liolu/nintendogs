@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02057290 from projets/children-of-mana/src/auto/func_02057290.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -23,7 +22,10 @@ typedef struct {
 } UnkGxVramState;
 extern UnkGxVramState data_0214f450;
 extern UnkGxVramState data_0214f450;
-extern void func_02069de4(u32 lcdc);
+void func_02069de4(u32 lcdc);
+
+/* GX_SetBankForObj from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/gx/gx_vramcnt.c (license: none), reused
+ * by tools/donor_match.py */
 void func_020699c0(s32 obj) {
     data_0214f450.lcdc = ~obj & (data_0214f450.lcdc | data_0214f450.obj);
     data_0214f450.obj  = obj;

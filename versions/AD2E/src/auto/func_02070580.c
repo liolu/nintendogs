@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02073e9c from projets/children-of-mana/src/auto/func_02073e9c.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_02073a68 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/snd/snd_player.c (license: none),
+ * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -64,8 +64,8 @@ extern UnkList data_0214fe18;
 extern void func_02070638(UnkSndSeqPlayer *seqPlayer);
 extern void func_020705fc(UnkSndSeqPlayer *seqPlayer);
 extern UnkSndSeqPlayer *func_02070580(int prio);
-extern void func_02070638(UnkSndSeqPlayer *seqPlayer);
-extern void func_020705fc(UnkSndSeqPlayer *seqPlayer);
+void func_02070638(UnkSndSeqPlayer *seqPlayer);
+void func_020705fc(UnkSndSeqPlayer *seqPlayer);
 UnkSndSeqPlayer *func_02070580(int prio) {
     UnkSndSeqPlayer *seqPlayer = func_0207d038(&data_0214fe0c, 0);
 

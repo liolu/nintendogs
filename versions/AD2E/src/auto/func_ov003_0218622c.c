@@ -1,10 +1,9 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 func_0203535c(void);
-void func_ov003_0218758c(void *a, s32 b, s32 c, s32 d);
+extern s32 func_0203535c(void *);
+extern void func_ov003_0218758c(void *, s32, s32, s32);
 
 void func_ov003_0218622c(void *arg0) {
-    s32 t = func_0203535c();
-    func_ov003_0218758c(arg0, 1, 0x1F, t);
+    func_ov003_0218758c(arg0, 1, 0x1F, func_0203535c(arg0));
 }

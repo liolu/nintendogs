@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200aec8 from projets/code-lyoko/src/auto/func_0200aec8.c (same code in another game of this workspace), reused by
- * tools/donor_match.py */
+
 typedef unsigned short int u16;
 typedef unsigned long u32;
 typedef unsigned long long int u64;
@@ -36,6 +35,9 @@ typedef u32 OSIrqMask;
 extern OSIrqMask func_0207ed54(OSIrqMask mask);
 extern u16 data_02154164;
 extern struct OSiAlarmQueue data_02154168;
+
+/* Os_InitializeAlarm from https://github.com/RonyxDumb/mkds src/arm9/0200fb28_Os_InitializeAlarm.c (license: none), reused by
+ * tools/donor_match.py */
 void func_02080b4c(void) {
     if (!data_02154164) {
         data_02154164 = 1;

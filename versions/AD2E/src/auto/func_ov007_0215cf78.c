@@ -1,4 +1,3 @@
-#include "engine.h"
 #include "m2c.h"
 
 extern s32 *data_ov007_0215e7fc;

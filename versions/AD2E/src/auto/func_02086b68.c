@@ -1,184 +1,135 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020533bc from projets/children-of-mana/src/auto/func_020533bc.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef u16 OsThreadQueue;
-typedef struct FsFile FsFile;
-typedef struct FsArchive FsArchive;
-typedef struct FsLink {
-    struct FsLink *previous;
-    struct FsLink *next;
-} FsLink;
-typedef struct FsFileId {
-    FsArchive *archive;
-    u32 id;
-} FsFileId;
-typedef struct FsDirectoryPosition {
-    FsArchive *archive;
-    u16 directory;
+/* compiler: 1.2/base -pragma "unsigned_char on" */
+/* func_02086b3c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef s32 FSResult;
+typedef s32 FSCommandType;
+
+typedef struct FSArchive FSArchive;
+
+typedef struct {
+    FSArchive *arc;
+    u16 own_id;
     u16 index;
-    u32 position;
-} FsDirectoryPosition;
-typedef struct FsGetPathArgs {
-    char *buffer;
-    u32 capacity;
-    u16 length;
-    u16 directory;
-} FsGetPathArgs;
-typedef struct FsDirectoryEntry {
+    u32 pos;
+} FSDirPos;
+
+typedef struct {
+    FSArchive *arc;
+    u32 file_id;
+} FSFileID;
+
+typedef struct {
     union {
-        FsDirectoryPosition directory;
-        FsFileId file;
-    } entry;
-    int is_directory;
-    u32 name_length;
-    char name[128];
-} FsDirectoryEntry;
-typedef int (*FsArchiveIo)(FsArchive *archive, void *buffer, u32 offset, u32 size);
-typedef int (*FsArchiveProc)(FsFile *file, int command);
-struct FsArchive {
-    u32 name;
-    FsArchive *next;
-    FsArchive *previous;
-    OsThreadQueue sync_queue;
-    OsThreadQueue suspend_queue;
-    volatile u32 flags;
-    FsLink commands;
-    u32 base;
-    u32 fat;
-    u32 fat_size;
-    u32 fnt;
-    u32 fnt_size;
-    u32 original_fat;
-    u32 original_fnt;
-    void *table_buffer;
-    FsArchiveIo read;
-    FsArchiveIo write;
-    FsArchiveIo table_read;
-    FsArchiveProc procedure;
-    u32 procedure_mask;
-};
-struct FsFile {
-    FsLink link;
-    FsArchive *archive;
-    volatile u32 flags;
-    int command;
-    volatile int result;
-    OsThreadQueue queue;
-    u16 padding1a;
+        FSFileID file_id;
+        FSDirPos dir_id;
+    };
+    u32 is_directory;
+    u32 name_len;
+    char name[127 + 1];
+} FSDirEntry;
+
+typedef struct FSFile {
+    u8 pad[0x1c];
     union {
         struct {
-            u32 id;
-            s32 top;
-            s32 bottom;
-            s32 position;
-        } file;
-        struct {
-            FsDirectoryPosition position;
-            u32 parent;
-        } directory;
-    } property;
+            FSDirPos pos;   /* 0x1c */
+            u32 parent;     /* 0x28 */
+        } dir;
+    } prop;
     union {
-        u32 words[6];
-        FsFileId file_id;
-        FsDirectoryPosition directory;
         struct {
-            void *buffer;
-            u32 size;
-            u32 length;
-        } io;
+            FSDirEntry *p_entry;   /* 0x2c */
+            BOOL skip_string;      /* 0x30 */
+        } readdir;
         struct {
-            u32 top;
-            u32 bottom;
-            u32 id;
-        } direct;
+            FSDirPos pos;          /* 0x2c */
+        } seekdir;
         struct {
-            FsDirectoryEntry *entry;
-            int skip_name;
-        } read_directory;
-        FsGetPathArgs get_path;
-        struct {
-            FsDirectoryPosition directory;
-            const char *path;
-            int find_directory;
-            void *output;
-        } path;
-    } argument;
-};
-extern int func_020870e4(FsFile *file, int command);
-extern int func_02086b68(FsFile *file);
-extern int func_02087000(FsFile *file, u32 directory);
-extern int func_02086f9c(const u8 *left, const u8 *right, int length);
-extern int func_020870e4(FsFile *file, int command);
-extern int func_02087000(FsFile *file, u32 directory);
-extern int func_02086f9c(const u8 *left, const u8 *right, int length);
-static inline int FSi_IsPathCharacter(u32 character) {
-    int valid = 0;
-    if (character && character != '/' && character != '\\') {
-        valid = 1;
+            FSDirPos pos;          /* 0x2c */
+            const char *path;      /* 0x38 */
+            BOOL find_directory;   /* 0x3c */
+            union {
+                FSFileID *file;
+                FSDirPos *dir;
+            } result;              /* 0x40 */
+        } findpath;
+    } arg;
+} FSFile;
+
+extern FSResult func_020870e4(FSFile *p_file, FSCommandType command);      /* FSi_TranslateCommand */
+extern int func_02086f9c(const char *str1, const char *str2, u32 len);      /* FSi_StrNICmp */
+extern void func_02087000(FSFile *p_dir, u32 id);                           /* FSi_SeekDirDirect */
+
+static inline BOOL FSi_IsNameChar(char c) {
+    BOOL ret = FALSE;
+    if (c != '\0' && c != '/' && c != '\\') {
+        ret = TRUE;
     }
-    return valid;
+    return ret;
 }
-int func_02086b68(FsFile *file) {
-    FsDirectoryEntry entry;
-    int find_directory = file->argument.path.find_directory;
-    const u8 *path     = (const u8 *) file->argument.path.path;
-    func_020870e4(file, 2);
-    while (*path) {
-        int directory;
-        int length;
-        for (length = 0; FSi_IsPathCharacter(directory = path[length]); ++length) {
+
+FSResult func_02086b68(FSFile *p_dir) {
+    const char *path  = p_dir->arg.findpath.path;
+    const BOOL is_dir = p_dir->arg.findpath.find_directory;
+
+    (void) func_020870e4(p_dir, 2);
+    for (; *path; path += *path ? 1 : 0) {
+        BOOL is_directory;
+        char c;
+        int name_len = 0;
+        while (c = path[name_len], FSi_IsNameChar(c)) {
+            ++name_len;
         }
-        if (directory || find_directory) {
-            directory = 1;
+        is_directory = c;
+        if (c || is_dir) {
+            is_directory = TRUE;
         }
-        if (!length) {
+        if (name_len == 0) {
             return 1;
-        }
-        if (*path == '.') {
-            if (length == 1) {
-                ++path;
-                goto advance;
-            }
-            if ((length == 2) & (path[1] == '.')) {
-                if (file->property.directory.position.directory) {
-                    func_02087000(file, file->property.directory.parent);
+        } else if (*path == '.') {
+            if (name_len == 1) {
+                path += 1;
+                continue;
+            } else if ((name_len == 2) & (path[1] == '.')) {
+                if (p_dir->prop.dir.pos.own_id != 0) {
+                    func_02087000(p_dir, p_dir->prop.dir.parent);
                 }
                 path += 2;
-                goto advance;
+                continue;
             }
         }
-        if (length > 127) {
+        if (name_len > 127) {
             return 1;
-        }
-        file->argument.read_directory.entry     = &entry;
-        file->argument.read_directory.skip_name = 0;
-        do {
-            if (func_020870e4(file, 3)) {
-                return 1;
-            }
-        } while (directory != entry.is_directory || length != entry.name_length ||
-                 func_02086f9c(path, (const u8 *) entry.name, length));
-        if (directory) {
-            file->argument.directory = entry.entry.directory;
-            path += length;
-            func_020870e4(file, 2);
         } else {
-            if (find_directory) {
-                return 1;
+            FSDirEntry etr;
+            p_dir->arg.readdir.p_entry     = &etr;
+            p_dir->arg.readdir.skip_string = FALSE;
+            for (;;) {
+                if (func_020870e4(p_dir, 3) != 0) {
+                    return 1;
+                }
+                if (is_directory != etr.is_directory || name_len != etr.name_len ||
+                    func_02086f9c(path, etr.name, (u32) name_len)) {
+                    continue;
+                }
+                if (is_directory) {
+                    path += name_len;
+                    p_dir->arg.seekdir.pos = etr.dir_id;
+                    (void) func_020870e4(p_dir, 2);
+                    break;
+                } else if (is_dir) {
+                    return 1;
+                } else {
+                    *p_dir->arg.findpath.result.file = etr.file_id;
+                    return 0;
+                }
             }
-            *(FsFileId *) file->argument.path.output = entry.entry.file;
-            return 0;
         }
-    advance:
-        path += *path != 0;
     }
-    if (!find_directory) {
+    if (!is_dir) {
         return 1;
     }
-    *(FsDirectoryPosition *) file->argument.path.output = file->property.directory.position;
+    *p_dir->arg.findpath.result.dir = p_dir->prop.dir.pos;
     return 0;
 }

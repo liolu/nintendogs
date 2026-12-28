@@ -1,34 +1,34 @@
-#include "m2c.h"
-
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0205df50();
-extern void func_0206a39c();
-// clang-format off
-asm void func_02007d78(void) {
-    stmfd sp!, {lr}
-    sub sp, sp, #0x4
-    ldr r1, =0x4001048
-    add r2, sp, #0x1
-    ldrb r1, [r1, #0x0]
-    add r3, sp, #0x0
-    swpb r1, r1, [r2]
-    ldrb r1, [sp, #0x1]
-    swpb r1, r1, [r3]
-    ldrsh r2, [r0, #0x6]
-    ldrsh r1, [r0, #0x8]
-    mov r0, r2, lsl #0x3
-    rsb r0, r0, #0x0
-    bl func_0205df50
-    ldrb r1, [sp, #0x0]
-    mov r3, r0
-    mvn r2, #0x7
-    mov r1, r1, lsl #0x1b
-    ldr r0, =0x4001050
-    mov r1, r1, lsr #0x1b
-    sub r2, r2, r3
-    bl func_0206a39c
-    add sp, sp, #0x4
-    ldmfd sp!, {lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02007d88 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef unsigned long long u64;
+typedef unsigned char u8;
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+extern u64 _s32_div_f(u32 a, u32 b);
+extern void func_0206a39c(u32 a, u32 b, u32 c);
+void func_02007d78(u8 *param_1) {
+    u8 buf[2];
+    u8 bVar1;
+    u8 v;
+    s16 sVar2;
+    s16 sVar3;
+    u64 uVar2;
+    u8 *p0 = &buf[0];
+    u8 *p1 = &buf[1];
+    bVar1  = *(u8 *) 0x04001048;
+    SwapByte(bVar1, p1);
+    v = buf[1];
+    SwapByte(v, p0);
+    sVar2 = *(s16 *) (param_1 + 6);
+    sVar3 = *(s16 *) (param_1 + 8);
+    uVar2 = _s32_div_f((u32) (-(sVar2 * 8)), (u32) sVar3);
+    func_0206a39c(0x04001050, (u32) (buf[0] << 27) >> 27, (u32) (-8 - (s32) uVar2));
+}

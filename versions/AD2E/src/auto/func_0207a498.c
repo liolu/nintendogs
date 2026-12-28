@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020710f8 from projets/children-of-mana/src/auto/func_020710f8.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_02015994 from https://github.com/RonyxDumb/mkds src/arm9/02015994_func_02015994.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short int u16;
 typedef unsigned long u32;
@@ -19,7 +19,7 @@ typedef struct NNSG3dResDict_ {
     u8 revision;
     u8 numEntry;
     u16 sizeDictBlk;
-    u16 dummy_;
+    u16 unk_04;
     u16 ofsEntry;
     NNSG3dResDictTreeNode node[1];
 } NNSG3dResDict;

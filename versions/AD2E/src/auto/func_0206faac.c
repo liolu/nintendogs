@@ -1,11 +1,9 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02060368 from projets/children-of-mana/src/auto/func_02060368.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-extern s32 data_0213caec;
+/* compiler: 1.2/base */
+/* func_0206f6a4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
 extern u8 *func_02070118(void);
 extern s32 func_0206e260(u8 *p, s32 x, u16 *a, u32 b);
 extern s32 func_0206e32c(u8 *p, s32 x, u16 *a, u32 b);
@@ -16,6 +14,7 @@ extern s32 func_0206dc00(u8 *p, u16 *a, u32 b);
 extern s32 func_0206e110(u8 *p, s32 x, u16 *a, u32 b);
 extern s32 func_0206dfcc(u8 *p, s32 x, u16 *a, u32 b);
 extern void func_0206f53c(u16 *a, u32 v, s32 z);
+
 s32 func_0206faac(u16 *param_1, u32 param_2) {
     u8 *p5;
     s32 x;

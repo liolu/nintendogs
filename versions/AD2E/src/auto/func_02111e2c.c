@@ -1,44 +1,45 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02111e2c from projets/nintendogs-shiba-friends/src/donor/func_02111e2c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020a8868 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+/* Frame layout from the original code: spill slots (mwcc's) at sp+0..67, then these objects at their
+   target offsets. */
 typedef struct {
-    s32 iStack_10c;
-    s16 local_108;
+    s32 iStack_10c;     /* 68 */
+    s16 local_108;      /* 72 */
     s16 p74;
-    u32 uStack_104;
-    s16 local_100;
+    u32 uStack_104;     /* 76 */
+    s16 local_100;      /* 80 */
     s16 p82;
-    u32 auStack_fc[7];
-    s16 st[6];
-    u32 uStack_d4;
-    s16 local_d0;
-    s16 local_ce;
-    s16 local_cc;
+    u32 auStack_fc[7];  /* 84 */
+    s16 st[6];          /* 112 */
+    u32 uStack_d4;      /* 124 */
+    s16 local_d0;       /* 128 */
+    s16 local_ce;       /* 130 */
+    s16 local_cc;       /* 132 */
     s16 p134;
-    u32 uStack_c8;
+    u32 uStack_c8;      /* 136 */
     s16 p140;
-    s16 local_c2;
+    s16 local_c2;       /* 142 */
     u32 p144;
-    u32 auStack_bc[7];
-    u32 uStack_a0;
+    u32 auStack_bc[7];  /* 148 */
+    u32 uStack_a0;      /* 176 */
     s16 p180;
-    s16 local_9a;
+    s16 local_9a;       /* 182 */
     u32 p184;
-    u32 auStack_94[7];
-    u32 uStack_78;
+    u32 auStack_94[7];  /* 188 */
+    u32 uStack_78;      /* 216 */
     s16 p220;
-    s16 local_72;
+    s16 local_72;       /* 222 */
     u32 p224;
-    u32 auStack_6c[7];
-    u32 auStack_50[7];
-    u32 uStack_34;
+    u32 auStack_6c[7];  /* 228 */
+    u32 auStack_50[7];  /* 256 */
+    u32 uStack_34;      /* 284 */
     s16 p288;
-    s16 local_2e;
-    s32 padEnd[2];
+    s16 local_2e;       /* 290 */
+    s32 unk_e0[2];
 } Frame;
+
 extern s32 func_02002e50(void);
 extern void *func_02002e48(s32 a);
 extern void func_02111b58(void *a);
@@ -59,12 +60,12 @@ extern void func_0211fc88(void);
 extern void func_0211daa0(void);
 extern void func_02120bc8(void);
 extern void func_02122dd4(void);
+
 void func_02111e2c(void) {
     Frame F;
     s32 local_150;
     s32 iVar4;
     s32 uVar6;
-    void *piVar5;
 
     F.st[0] = -1;
     F.st[1] = -1;

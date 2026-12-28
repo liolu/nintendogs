@@ -1,29 +1,32 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020276b4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_0213aa2d[];
-// clang-format off
-asm void func_020276a4(void) {
-    add r2, r0, #0xb3
-    cmp r1, #0x0
-    swpb r1, r1, [r2]
-    bxne lr
-    ldr r2, [r0, #0x9e8]
-    mov r1, #0x64
-    ldrh r3, [r2, #0x0]
-    ldr r2, =data_0213aa2d
-    mul r1, r3, r1
-    ldrsb r1, [r2, r1]
-    cmp r1, #0x1
-    beq L_020276e4
-    cmp r1, #0x2
-    beq L_020276e4
-    cmp r1, #0x3
-    bxne lr
-L_020276e4:
-    add r0, r0, #0x100
-    mov r1, #0x10
-    strh r1, [r0, #0x58]
-    bx lr
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x158];
+    u16 unk_158;
+    u8 unk_15a[0x88e];
+    u8 *unk_9e8;
+} Obj;
+
+void func_020276a4(u8 *p, u32 b) {
+    s8 c;
+    p[179] = b;
+    if (b != 0) {
+        return;
+    }
+    c = data_0213aa2d[(u32) * (u16 *) (((Obj *) p)->unk_9e8) * 100];
+    if (c == 1) {
+        goto body;
+    }
+    if (c == 2) {
+        goto body;
+    }
+    if (c != 3) {
+        return;
+    }
+body:
+    ((Obj *) p)->unk_158 = 16;
 }
-// clang-format on

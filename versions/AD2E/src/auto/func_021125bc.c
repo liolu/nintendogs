@@ -1,27 +1,33 @@
-/* compiler: 1.2/sp2p3 */
-/* func_021125bc from projets/nintendogs-dachshund/src/auto/func_021125bc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_02003aa0(M2C_UNK (*)(), M2C_UNK *);
-extern M2C_UNK func_02003c90(M2C_UNK);
-extern M2C_UNK func_02003de8(M2C_UNK);
-extern M2C_UNK func_02003eec();
-extern M2C_UNK func_02003fa4();
-extern M2C_UNK func_0200412c();
-extern M2C_UNK func_02004270();
-extern M2C_UNK func_02006894();
-extern M2C_UNK func_020075a4();
-extern M2C_UNK func_0207cb18();
-extern M2C_UNK func_020c7740();
-extern M2C_UNK func_020cbd60();
-extern M2C_UNK func_020d0cc8();
-extern M2C_UNK func_020d2c10();
-extern M2C_UNK func_02112674();
-extern M2C_UNK func_02112d40();
-extern void *data_0215a054;
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+    u8 unk_0c[0x1c];
+    s32 unk_28;
+} Obj;
+
+M2C_UNK func_02003aa0(M2C_UNK (*)(), M2C_UNK *);    /* extern */
+M2C_UNK func_02003c90(M2C_UNK);                     /* extern */
+M2C_UNK func_02003de8(M2C_UNK);                     /* extern */
+M2C_UNK func_02003eec();                            /* extern */
+M2C_UNK func_02003fa4();                            /* extern */
+M2C_UNK func_0200412c();                            /* extern */
+M2C_UNK func_02004270();                            /* extern */
+M2C_UNK func_02006894();                            /* extern */
+M2C_UNK func_020075a4();                            /* extern */
+M2C_UNK func_0207cb18();                            /* extern */
+M2C_UNK func_020c7740();                            /* extern */
+M2C_UNK func_020cbd60();                            /* extern */
+M2C_UNK func_020d0cc8();                            /* extern */
+M2C_UNK func_020d2c10();                            /* extern */
+M2C_UNK func_02112674();                            /* extern */
+M2C_UNK func_02112d40();                            /* extern */
 extern M2C_UNK func_02112668;
+
 s32 func_021125bc(s32 *arg0) {
     s32 var_r4;
 
@@ -34,11 +40,11 @@ s32 func_021125bc(s32 *arg0) {
         func_02003fa4();
         func_0207cb18();
         func_02003eec();
-    } while ((*(s32 *) ((s8 *) (data_0215a054) + (8))) == 0);
+    } while (((Obj *) data_0215a054)->unk_08 == 0);
     func_02003c90(0x3C);
     func_02003aa0(func_02112674, &func_02112668);
     var_r4 = 0;
-    if ((*(s32 *) ((s8 *) (data_0215a054) + (0x28))) == 0) {
+    if (((Obj *) data_0215a054)->unk_28 == 0) {
         var_r4 = 1;
     }
     func_020d0cc8();
@@ -48,6 +54,6 @@ s32 func_021125bc(s32 *arg0) {
     func_020c7740();
     func_02004270();
     func_02006894();
-    data_0215a054 = ((void *) 0);
+    data_0215a054 = NULL;
     return var_r4;
 }

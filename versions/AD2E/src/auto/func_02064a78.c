@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02061a70 from projets/children-of-mana/src/auto/func_02061a70.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_0207d268 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/wm/wm_ap.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -53,4 +53,4 @@ u32 func_02064a78(UnkWmCallbackFunc callback, UnkWmParentParam *param) {
     }
     return 2;
 }
-extern BOOL func_02064a28(void *param_);
+BOOL func_02064a28(void *param_);

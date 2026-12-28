@@ -1,36 +1,77 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02107170 from projets/nintendogs-shiba-friends/src/donor/func_02107170.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-extern u32 data_021555f8;
+/* compiler: 1.2/base -pragma "opt_lifetimes off" */
+/* func_020bd1f0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
 extern u32 data_0213e71c;
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Unk6;
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Unk5;
+
+typedef struct {
+    u8 unk_00[0x88];
+    u16 unk_88;
+    u8 unk_8a[0x12];
+    u16 unk_9c;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x28];
+    u32 unk_28;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x1b0];
+    u8 *unk_1b0;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x1ec];
+    u32 unk_1ec;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x22];
+    s16 unk_22;
+    u8 unk_24[0x4];
+    u8 *unk_28;
+    u8 unk_2c[0x8];
+    u32 unk_34;
+} Obj;
+
 extern u32 func_020c8354(u8 *p, u32 i);
 extern void func_020a6ff8(u8 *p, void (*f)(u8 *, u32));
+
 typedef struct {
     u32 w[117];
 } T117;
+
 void func_020a6df8(void) {
-    u8 *base;
+    Unk3 *base;
     void (*pc)(u8 *, u32);
     s16 mode;
     s32 n1;
     s32 i1;
-    u8 *el1;
+    Unk1 *el1;
     s32 off1;
-    u8 *P;
+    Obj *P;
     T117 L;
     s32 bVar2;
     s32 i2;
     s32 n2;
-    u8 *el2;
+    Unk4 *el2;
     u8 *q2;
 
-    P = *(u8 **) &data_021555f8;
-    switch (*(s16 *) (P + 0x22)) {
+    P = (Obj *) (*(u8 **) &data_021555f8);
+    switch (P->unk_22) {
         case 69:
             n1 = 7;
             break;
@@ -42,20 +83,20 @@ void func_020a6df8(void) {
     if (n1 > 0) {
         off1 = i1;
         do {
-            u8 *b1                 = *(u8 **) (*(u8 **) &data_021555f8 + 0x28);
-            el1                    = *(u8 **) (b1 + off1 + 0x1b0);
-            *(u32 *) (el1 + 0x1ec) = func_020c8354(b1, i1);
-            i1                     = (s16) (i1 + 1);
+            u8 *b1       = *(u8 **) (*(u8 **) &data_021555f8 + 0x28);
+            el1          = (Unk1 *) (*(u8 **) (b1 + off1 + 0x1b0));
+            el1->unk_1ec = func_020c8354(b1, i1);
+            i1           = (s16) (i1 + 1);
             off1 += 12;
         } while (i1 < n1);
     }
-    P = *(u8 **) &data_021555f8;
-    if (*(u32 *) (P + 0x34) != 0) {
-        ((void (*)(u8 *)) * (u32 *) (P + 0x34))(*(u8 **) (P + 0x28));
+    P = (Obj *) (*(u8 **) &data_021555f8);
+    if (P->unk_34 != 0) {
+        ((void (*)(u8 *)) P->unk_34)(P->unk_28);
         return;
     }
-    base = *(u8 **) (P + 0x28);
-    mode = *(s16 *) (P + 0x22);
+    base = (Unk3 *) (P->unk_28);
+    mode = P->unk_22;
     L    = *(T117 *) &data_0213e71c;
     pc   = (void (*)(u8 *, u32)) L.w[mode];
     switch (mode) {
@@ -88,7 +129,7 @@ void func_020a6df8(void) {
             break;
     }
     if (bVar2) {
-        func_020a6ff8(base, pc);
+        func_020a6ff8((u8 *) base, pc);
         return;
     }
     switch (mode) {
@@ -103,21 +144,21 @@ void func_020a6df8(void) {
     if (n2 <= 0) {
         return;
     }
-    q2 = base;
+    q2 = (u8 *) base;
     do {
-        el2 = *(u8 **) (q2 + 0x1b0);
-        pc(el2, *(u32 *) (base + 0x28));
-        *(u16 *) (el2 + 0x9c) = 0;
-        *(u16 *) (el2 + 0x88) = *(s16 *) ((*(u8 *volatile *) &data_021555f8) + 0x20);
-        i2                    = (s16) (i2 + 1);
+        el2 = (Unk4 *) (((Unk2 *) q2)->unk_1b0);
+        pc((u8 *) el2, base->unk_28);
+        el2->unk_9c = 0;
+        el2->unk_88 = *(s16 *) ((*(u8 **) &data_021555f8) + 0x20);
+        i2          = (s16) (i2 + 1);
         q2 += 12;
         {
-            u8 *pb                                       = (*(u8 *volatile *) &data_021555f8);
-            *(u32 *) (pb + *(s16 *) (pb + 0x20) * 4 + 4) = (u32) el2;
+            Unk5 *pb                                  = (Unk5 *) ((*(u8 **) &data_021555f8));
+            *(u32 *) ((u8 *) pb + pb->unk_20 * 4 + 4) = (u32) (u8 *) el2;
         }
         {
-            u8 *pq               = (*(u8 *volatile *) &data_021555f8);
-            *(s16 *) (pq + 0x20) = *(s16 *) (pq + 0x20) + 1;
+            Unk6 *pq   = (Unk6 *) ((*(u8 **) &data_021555f8));
+            pq->unk_20 = pq->unk_20 + 1;
         }
     } while (i2 < n2);
 }

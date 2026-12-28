@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02053dd4 from projets/children-of-mana/src/auto/func_02053dd4.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_02060ab0 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fs/fs_archive.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
@@ -155,7 +155,7 @@ extern u32 func_02080c3c(u32 irq_flag);
 extern u32 func_02087da0(const char *name, s32 nameLen);
 extern FS_Record *func_02087cd8(const char *name, s32 nameLen);
 extern FS_Record *data_021541a8;
-extern u32 func_02087da0(const char *name, s32 nameLen);
+u32 func_02087da0(const char *name, s32 nameLen);
 FS_Record *func_02087cd8(const char *name, s32 name_len) {
     u32 pack = func_02087da0(name, name_len);
     FS_Record *record;

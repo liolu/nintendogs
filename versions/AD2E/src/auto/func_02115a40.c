@@ -1,14 +1,7 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02115a40 from projets/nintendogs-shiba-friends/src/donor/func_02115a40.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef signed long long s64;
-typedef volatile u16 vu16;
-typedef int BOOL;
+/* compiler: 1.2/base */
+/* func_020ac41c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef s32 fx32;
 typedef s16 fx16;
 typedef struct {
@@ -25,72 +18,75 @@ typedef struct {
 typedef struct {
     s16 x, y;
 } Pos16;
+
 typedef struct {
-    u8 pad00[0x30];
-    VecFx32 pos;
+    u8 unk_00[0x30];
+    VecFx32 pos;       /* 0x30 */
     u8 pad3c[0x30];
-    s16 f6c;
-    s16 f6e;
+    s16 f6c;           /* 0x6c */
+    s16 f6e;           /* 0x6e */
 } Sub;
+
 typedef struct {
-    u8 pad00[0x1c];
-    Sub *sub;
-    u32 flags;
-    u8 pad24[2];
-    s16 state;
-    u8 pad28[6];
-    s16 f2e;
-    u8 pad30[4];
-    s32 f34;
-    u16 f38;
-    s16 f3a;
-    s32 f3c;
-    u16 f40;
-    s16 f42;
-    u8 pad44[0xc];
-    u8 f50[0x20];
-    s32 f70;
-    s16 f74;
-    u8 pad76[0xc];
-    TouchPos tp;
-    Pos16 cur;
-    Pos16 prev;
-    Pos16 prev2;
+    u8 unk_00[0x1c];
+    Sub *sub;          /* 0x1c */
+    u32 flags;         /* 0x20 */
+    u8 unk_24[2];
+    s16 state;         /* 0x26 */
+    u8 unk_28[6];
+    s16 f2e;           /* 0x2e */
+    u8 unk_30[4];
+    s32 f34;           /* 0x34 */
+    u16 f38;           /* 0x38 */
+    s16 f3a;           /* 0x3a */
+    s32 f3c;           /* 0x3c */
+    u16 f40;           /* 0x40 */
+    s16 f42;           /* 0x42 */
+    u8 unk_44[0xc];
+    u8 f50[0x20];      /* 0x50 */
+    s32 f70;           /* 0x70 */
+    s16 f74;           /* 0x74 */
+    u8 unk_76[0xc];
+    TouchPos tp;       /* 0x82 */
+    Pos16 cur;         /* 0x86 */
+    Pos16 prev;        /* 0x8a */
+    Pos16 prev2;       /* 0x8e */
     u8 pad92[2];
-    s32 f94;
-    s32 f98;
-    VecFx32 pos;
-    VecFx32 prevPos;
-    u16 fb4;
-    s16 fb6;
-    u16 fb8;
+    s32 f94;           /* 0x94 */
+    s32 f98;           /* 0x98 */
+    VecFx32 pos;       /* 0x9c */
+    VecFx32 prevPos;   /* 0xa8 */
+    u16 fb4;           /* 0xb4 */
+    s16 fb6;           /* 0xb6 */
+    u16 fb8;           /* 0xb8 */
     u8 padba[2];
-    s32 fbc;
-    s32 fc0;
-    u16 fc4;
-    s16 slot[3];
-    s16 num;
+    s32 fbc;           /* 0xbc */
+    s32 fc0;           /* 0xc0 */
+    u16 fc4;           /* 0xc4 */
+    s16 slot[3];       /* 0xc6 */
+    s16 num;           /* 0xcc */
     u8 padce[2];
-    VecFx32 vecs[3];
-    VecFx32 ff4;
+    VecFx32 vecs[3];   /* 0xd0 */
+    VecFx32 ff4;       /* 0xf4 */
     u8 pad100[0xe];
-    s16 f10e;
-    s16 f110;
+    s16 f10e;          /* 0x10e */
+    s16 f110;          /* 0x110 */
     u8 pad112[0x1e];
-    s32 f130;
-    s32 f134;
-    s16 f138;
+    s32 f130;          /* 0x130 */
+    s32 f134;          /* 0x134 */
+    s16 f138;          /* 0x138 */
 } Obj;
+
 typedef struct {
-    u8 pad[0x4c];
+    u8 unk_00[0x4c];
     MtxFx33 mtx;
 } Camera;
 typedef struct {
-    u8 pad[0xc];
+    u8 unk_00[0xc];
     fx32 f0c;
 } Glb28;
 typedef struct {
-    u8 pad[0x84];
+    u8 unk_00[0x84];
     u16 f84;
 } Glb44;
 typedef struct {
@@ -98,9 +94,10 @@ typedef struct {
     u16 f2;
 } Pad;
 typedef struct {
-    u8 pad[0xc];
+    u8 unk_00[0xc];
     void *f0c;
 } Glb7c;
+
 extern TouchPos data_0214d624;
 extern Glb44 *data_0215a064;
 extern Pad data_0214d5fc;
@@ -109,6 +106,7 @@ extern Glb7c *data_02158ac4;
 extern Camera data_02150e58;
 extern Glb28 *data_0215a048;
 extern const fx16 data_02124e68[];
+
 extern void func_02114190(Obj *p);
 extern void func_0200669c(TouchPos *tp);
 extern BOOL func_02096ff4(void *o);
@@ -170,12 +168,14 @@ extern void func_0200b634(VecFx32 *out, const VecFx32 *a, const VecFx32 *b, cons
 extern fx32 func_02027528(void *dog);
 extern void func_0206823c(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
 extern void func_020fb9a4(void *a, VecFx32 *b, s32 c, s32 d, s32 e);
+
 static inline fx16 FX_SinIdx(int idx) {
     return data_02124e68[(idx >> 4) << 1];
 }
 static inline fx16 FX_CosIdx(int idx) {
     return data_02124e68[((idx >> 4) << 1) + 1];
 }
+
 void func_02115a40(Obj *p) {
     Pos16 *cur;
     s32 r;
@@ -248,8 +248,8 @@ void func_02115a40(Obj *p) {
         p->fb8 = 120;
         p->fbc = 0;
         p->fc0 = 0;
-        p->f94 = ((u32) (((s64) (s32) ((s32) p->cur.x - (s32) p->prev2.x) * (s64) (s32) (k) + 0x800) >> 12));
-        p->f98 = ((u32) (((s64) (s32) ((s32) p->cur.y - (s32) p->prev2.y) * (s64) (s32) (k) + 0x800) >> 12));
+        p->f94 = ((u32) (((s64) (s32) ((s32) p->cur.x - (s32) p->prev2.x) * (s64) (s32) k + 0x800) >> 12));
+        p->f98 = ((u32) (((s64) (s32) ((s32) p->cur.y - (s32) p->prev2.y) * (s64) (s32) k + 0x800) >> 12));
     } else {
         if (p->fb8 != 0) {
             p->fb8 = p->fb8 - 1;
@@ -473,8 +473,8 @@ void func_02115a40(Obj *p) {
         p->prevPos = p->pos;
         t          = func_01ff8958(sub->f6c, sub->f6e);
         {
-            u32 uT = ((u32) (((s64) (s32) (0x6018) * (s64) (s32) (t) + 0x800) >> 12));
-            t      = ((u32) (((s64) (s32) (uT) * (s64) (s32) (0x2b) + 0x800) >> 12));
+            u32 uT = ((u32) (((s64) (s32) 0x6018 * (s64) (s32) t + 0x800) >> 12));
+            t      = ((u32) (((s64) (s32) uT * (s64) (s32) 0x2b + 0x800) >> 12));
         }
         func_01ff832c(-0x6018, &vC, &p->sub->pos, &p->pos);
         vE = p->pos;

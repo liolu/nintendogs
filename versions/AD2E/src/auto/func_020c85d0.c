@@ -1,54 +1,54 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0208d640 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_0208d640.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef int BOOL;
+/* compiler: 1.2/base */
+/* func_0208d640 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
 typedef struct {
-    u8 pad00[0xc];
-    u32 stat;
-    u8 pad10[0x38];
-} FSFile;
+    u8 unk_00[0xc];
+    u32 stat;          /* 0x0c */
+    u8 unk_10[0x38];
+} FSFile;              /* 0x48 */
+
 typedef struct {
-    FSFile file;
-    void *arc;
-} ArcEnt;
+    FSFile file;       /* 0x00 */
+    void *arc;         /* 0x48 */
+} ArcEnt;              /* 0x4c */
+
 typedef struct {
-    u16 idx;
+    u16 idx;           /* 0x00 */
     u16 pad;
-    const char *name;
-    void *data;
-    void *res;
-} ResEnt;
+    const char *name;  /* 0x04 */
+    void *data;        /* 0x08 */
+    void *res;         /* 0x0c */
+} ResEnt;              /* 0x10 */
+
 typedef struct {
     u16 pad;
-    s16 idx;
-    void *src;
-    void *obj;
-} ObjEnt;
+    s16 idx;           /* 0x02 */
+    void *src;         /* 0x04 */
+    void *obj;         /* 0x08 */
+} ObjEnt;              /* 0x0c */
+
 typedef struct Loader {
-    s16 state;
-    u16 pad02;
-    u8 list[0x24];
-    void *heap;
-    void (*cb)(struct Loader *p, s32 kind, s32 idx);
+    s16 state;         /* 0x00 */
+    u16 unk_02;
+    u8 list[0x24];     /* 0x04 */
+    void *heap;        /* 0x28 */
+    void (*cb)(struct Loader *p, s32 kind, s32 idx);   /* 0x2c */
     u16 pad30;
-    s16 numArc;
-    s16 numRes;
-    s16 numObj;
-    ArcEnt arc[4];
-    ResEnt res[4];
-    ObjEnt obj[16];
-    u32 texKey;
-    u32 texOfs;
-    u32 plttKey;
-    u32 plttOfs;
+    s16 numArc;        /* 0x32 */
+    s16 numRes;        /* 0x34 */
+    s16 numObj;        /* 0x36 */
+    ArcEnt arc[4];     /* 0x38 */
+    ResEnt res[4];     /* 0x168 */
+    ObjEnt obj[16];    /* 0x1a8 */
+    u32 texKey;        /* 0x268 */
+    u32 texOfs;        /* 0x26c */
+    u32 plttKey;       /* 0x270 */
+    u32 plttOfs;       /* 0x274 */
 } Loader;
-extern const char *data_02141080[];
-extern const char data_021410b4[];
+
 extern void func_02087f84(FSFile *file);
 extern BOOL func_0207e154(void *arc, const char *name, void *bin);
 extern void *func_0207832c(void *mdl);
@@ -72,14 +72,17 @@ extern void func_020ca388(void *res);
 extern void func_0207e124(void *arc);
 extern void func_0207dd68(void *heap, u32 id);
 extern void func_0207ddc4(void *heap, u32 id);
+
 static inline BOOL FS_IsFile(volatile const FSFile *file) {
-    return (file->stat & 0x10) ? 1 : 0;
+    return (file->stat & 0x10) ? TRUE : FALSE;
 }
+
 static inline BOOL FS_IsBusy(volatile const FSFile *file) {
-    return (file->stat & 1) ? 1 : 0;
+    return (file->stat & 1) ? TRUE : FALSE;
 }
+
 void func_020c85d0(Loader *p) {
-    BOOL ok = 1;
+    BOOL ok = TRUE;
     s16 i;
     s16 k;
 
@@ -94,7 +97,7 @@ void func_020c85d0(Loader *p) {
                     func_02087f84(&a->file);
                     func_0207e154(a->arc, data_02141080[i], bin);
                 } else {
-                    ok = 0;
+                    ok = FALSE;
                 }
             }
             if (!ok) {
@@ -103,17 +106,17 @@ void func_020c85d0(Loader *p) {
             {
                 char path[68];
                 s16 j;
-                ok = 0;
+                ok = FALSE;
                 for (j = 0; j < p->numRes; j++) {
                     ResEnt *r = &p->res[j];
-                    if (r->name != ((void *) 0)) {
+                    if (r->name != NULL) {
                         func_0205ece8(path, 64, data_021410b4, data_02141080[r->idx], r->name);
                         r->data = func_0207e0d0(path);
                         r->res  = func_020ca23c(p->heap, r->data);
                         func_020ca368(r->res);
-                        ok = 1;
+                        ok = TRUE;
                     } else {
-                        r->res = ((void *) 0);
+                        r->res = NULL;
                     }
                 }
             }
@@ -121,10 +124,10 @@ void func_020c85d0(Loader *p) {
             if (ok) {
                 for (i = 0; i < p->numRes; i++) {
                     void **res = p->res[i].res;
-                    if (res != ((void *) 0)) {
+                    if (res != NULL) {
                         void *mdl = res[2];
                         void *tex = func_0207832c(mdl);
-                        if (tex != ((void *) 0)) {
+                        if (tex != NULL) {
                             u32 texSize = func_020742dc(tex);
                             u32 plttSize;
                             u32 texKey;
@@ -142,7 +145,7 @@ void func_020c85d0(Loader *p) {
                         }
                         {
                             void *set = func_0207836c(mdl);
-                            if (tex != ((void *) 0)) {
+                            if (tex != NULL) {
                                 func_02073dc4(set, tex);
                             }
                         }
@@ -157,12 +160,12 @@ void func_020c85d0(Loader *p) {
             for (k = 0; k < p->numObj; k++) {
                 ObjEnt *o = &p->obj[k];
                 o->obj    = func_020caa6c(p->heap, o->src, p->res[o->idx].res);
-                if (p->cb != ((void *) 0)) {
+                if (p->cb != NULL) {
                     p->cb(p, 0, k);
                 }
                 func_020ca4f4(p->list, o->obj);
             }
-            if (p->cb != ((void *) 0)) {
+            if (p->cb != NULL) {
                 p->cb(p, 1, -1);
             }
             break;
@@ -172,19 +175,19 @@ void func_020c85d0(Loader *p) {
             p->state = 0;
             for (i = 0; i < p->numObj; i++) {
                 ObjEnt *o = &p->obj[i];
-                if (p->cb != ((void *) 0)) {
+                if (p->cb != NULL) {
                     p->cb(p, 2, i);
                 }
                 func_020ca4b8(p->list, o->obj);
-                o->obj = ((void *) 0);
+                o->obj = NULL;
             }
             p->numObj = 0;
-            if (p->cb != ((void *) 0)) {
+            if (p->cb != NULL) {
                 p->cb(p, 3, -1);
             }
             for (i = 0; i < p->numRes; i++) {
                 ResEnt *r = &p->res[i];
-                if (r->res != ((void *) 0)) {
+                if (r->res != NULL) {
                     func_020ca388(r->res);
                 }
             }
@@ -192,7 +195,7 @@ void func_020c85d0(Loader *p) {
             for (i = 0; i < p->numArc; i++) {
                 ArcEnt *a = &p->arc[i];
                 func_0207e124(a->arc);
-                a->arc = ((void *) 0);
+                a->arc = NULL;
             }
             p->numArc = 0;
             func_0207dd68(p->heap, 0x49464348);

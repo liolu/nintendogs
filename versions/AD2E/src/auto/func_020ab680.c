@@ -1,13 +1,12 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0210b9f8 from projets/nintendogs-shiba-friends/src/donor/func_0210b9f8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef signed long long s64;
-extern u32 data_0215a048;
+/* compiler: 1.2/base */
+/* func_020c1a78 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
 extern s32 func_02067c34(s32 a);
 extern s32 func_02067ca0(s32 a, s32 b);
+
 u32 func_020ab680(s32 *param_1, s32 *param_2) {
     s32 iVar4;
     s32 iVar5;
@@ -18,7 +17,7 @@ u32 func_020ab680(s32 *param_1, s32 *param_2) {
     sum   = ((s32) ((((s64) (param_1[0]) * (param_1[0])) + 0x800) >> 12)) +
           ((s32) ((((s64) (param_1[2]) * (param_1[2])) + 0x800) >> 12));
     iVar5 = iVar4 / 3;
-    if (sum > ((s32) ((((s64) (iVar5) * (iVar5)) + 0x800) >> 12))) {
+    if (sum > ((s32) ((((s64) iVar5 * (iVar5)) + 0x800) >> 12))) {
         r          = func_02067c34(sum);
         r          = func_02067ca0(iVar5 - r, r);
         param_2[0] = param_2[0] + ((s32) ((((s64) (param_1[0]) * (r)) + 0x800) >> 12));

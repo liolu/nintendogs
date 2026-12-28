@@ -1,12 +1,11 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 func_0203535c();                                /* extern */
-M2C_UNK func_0203e5e8(M2C_UNK, s32);                /* extern */
+s32 func_0203535c(void *);
+void func_0203e5e8(void *, s32);
 
-void func_ov005_0215dbdc(M2C_UNK arg0) {
-    if (func_0203535c() == 0) {
-        return;
+void func_ov005_0215dbdc(void *arg0) {
+    if (func_0203535c(arg0) != 0) {
+        func_0203e5e8(arg0, 0x453);
     }
-    func_0203e5e8(arg0, 0x453);
 }

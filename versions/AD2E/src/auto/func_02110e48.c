@@ -1,6 +1,6 @@
-/* func_02110e48 from projets/nintendogs-dachshund/src/auto/func_02110e48.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef long s32;
+#include "engine.h"
+#include "m2c.h"
+
 s32 func_02110e48(s32 arg0) {
     s32 var_r1;
 

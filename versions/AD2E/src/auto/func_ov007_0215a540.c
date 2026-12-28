@@ -1,137 +1,128 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0211d234 from projets/nintendogs-shiba-friends/src/donor/func_0211d234.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-extern s32 data_ov007_0215e7e0;
-extern void func_ov007_0215a2dc(void);
-extern void func_ov007_0215a480(void);
-extern s32 func_020bfecc(u16 *);
-extern s32 func_020645f0(s32, void *, s32);
-extern void func_020bfd2c(void *, s32, s32, s32, s32, s32, void *);
-void func_ov007_0215a540(u16 *param_1) {
-    s32 *piVar3;
-    s32 iVar4;
-    u8 *iVar5;
-    u16 asStack_c[2];
-    u16 sVar1;
-    u16 uVar2;
-    void (*cb)(u16 *);
-    s32 r;
-    u8 *pd;
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
 
-    iVar4 = func_020bfecc(param_1);
-    if (iVar4 == 0) {
-        goto ZERO;
-    }
-    iVar5 = (u8 *) data_ov007_0215e7e0;
-    iVar4 = *(s32 *) (iVar5 + 0x2c);
-    if (iVar4 == 1) {
-        goto L48;
-    }
-    if (iVar4 == 2) {
-        goto L48;
-    }
-    if (iVar4 == 3) {
-        goto L64;
-    }
-    return;
-L48:
-    if (*(s16 *) (iVar5 + 0x38) == 0) {
-        *(s16 *) (iVar5 + 0x38) = 1;
-    }
-    return;
-L64:
-    switch (param_1[4]) {
-        case 7:
-            goto C7;
-        case 9:
-            goto C9;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 8:
-            goto END;
-        default:
-            goto END;
-    }
-C7:
-    cb = *(void (**)(u16 *))(iVar5 + 0x18);
-    if (cb != 0) {
-        cb(param_1);
-    }
-    if (*(s32 *) (data_ov007_0215e7e0 + 0x28) == 3) {
-        return;
-    }
-    r            = func_020645f0(5, (void *) func_ov007_0215a2dc, 0);
-    asStack_c[0] = (u16) r;
-    if (asStack_c[0] != 0) {
-        return;
-    }
-    iVar4 = data_ov007_0215e7e0;
-    func_020bfd2c((void *) func_ov007_0215a480, *(s32 *) (iVar4 + 0x10), (u16) * (u32 *) (iVar4 + 0xc), *(s32 *) (iVar4 + 8),
-                  (u16) * (u32 *) (iVar4 + 4), 0, asStack_c);
-    return;
-C9:
-    if (*(s32 *) (iVar5 + 0x34) == 1) {
-        return;
-    }
-    *(s32 *) (iVar5 + 0x34)               = 1;
-    *(u16 *) (data_ov007_0215e7e0 + 0x30) = 20;
-    *(u16 *) (data_ov007_0215e7e0 + 0x32) = 12;
-    return;
-ZERO:
-    piVar3 = &data_ov007_0215e7e0;
-    pd     = (u8 *) *piVar3;
-    if (*(s32 *) (pd + 0x48) == 1) {
-        if (*(s16 *) (pd + 0x38) == 0) {
-            *(s16 *) (pd + 0x38) = 1;
+#include "globals.h"
+
+typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+    u8 unk_04[0x4];
+    u16 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+    u8 unk_14[0x14];
+    s32 unk_28;
+    s32 unk_2c;
+    u16 unk_30;
+    u16 unk_32;
+    s32 unk_34;
+    s16 unk_38;
+    u8 unk_3a[0xe];
+    s32 unk_48;
+} Obj;
+
+u16 func_020645f0(M2C_UNK, M2C_UNK *, M2C_UNK);
+M2C_UNK func_020bfd2c(M2C_UNK *, s32, u16, s32, s32, s32, u16 *);
+s32 func_020bfecc();
+extern M2C_UNK func_ov007_0215a2dc;
+extern M2C_UNK func_ov007_0215a480;
+
+void func_ov007_0215a540(Unk1 *arg0) {
+    u16 spC;
+    void (*cb)(u8 *);
+    u16 h;
+    u16 k;
+    u16 w;
+
+    if (func_020bfecc() != 0) {
+        switch (((Obj *) data_ov007_0215e7e0)->unk_2c) {
+            case 1:
+            case 2:
+                if (((Obj *) data_ov007_0215e7e0)->unk_38 == 0) {
+                    ((Obj *) data_ov007_0215e7e0)->unk_38 = 1;
+                }
+                return;
+            case 3:
+                switch (arg0->unk_08) {
+                    case 7:
+                        cb = *(void (**)(u8 *))(data_ov007_0215e7e0 + 0x18);
+                        if (cb != NULL) {
+                            cb((u8 *) arg0);
+                        }
+                        if (((Obj *) data_ov007_0215e7e0)->unk_28 == 3) {
+                            return;
+                        }
+                        spC = func_020645f0(5, &func_ov007_0215a2dc, 0);
+                        if (spC != 0) {
+                            return;
+                        }
+                        func_020bfd2c(&func_ov007_0215a480, ((Obj *) data_ov007_0215e7e0)->unk_10,
+                                      (u16) ((Obj *) data_ov007_0215e7e0)->unk_0c, ((Obj *) data_ov007_0215e7e0)->unk_08,
+                                      (s32) (u16) ((Obj *) data_ov007_0215e7e0)->unk_04, 0, &spC);
+                        return;
+                    case 9:
+                        if (((Obj *) data_ov007_0215e7e0)->unk_34 == 1) {
+                            return;
+                        }
+                        ((Obj *) data_ov007_0215e7e0)->unk_34 = 1;
+                        ((Obj *) data_ov007_0215e7e0)->unk_30 = 0x14;
+                        ((Obj *) data_ov007_0215e7e0)->unk_32 = 0xC;
+                        return;
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 8:
+                    default:
+                        break;
+                }
+                break;
         }
-        return;
+    } else {
+        if (((Obj *) data_ov007_0215e7e0)->unk_48 == 1) {
+            if (((Obj *) data_ov007_0215e7e0)->unk_38 == 0) {
+                ((Obj *) data_ov007_0215e7e0)->unk_38 = 1;
+            }
+            return;
+        }
+        k = arg0->unk_02;
+        if (k == 11) {
+            w = arg0->unk_00;
+            if (((Obj *) data_ov007_0215e7e0)->unk_34 == 1) {
+                return;
+            }
+            ((Obj *) data_ov007_0215e7e0)->unk_34 = 1;
+            ((Obj *) data_ov007_0215e7e0)->unk_30 = k;
+            ((Obj *) data_ov007_0215e7e0)->unk_32 = w;
+            return;
+        }
+        if (k == 12) {
+            w = arg0->unk_00;
+            if (((Obj *) data_ov007_0215e7e0)->unk_34 == 1) {
+                return;
+            }
+            ((Obj *) data_ov007_0215e7e0)->unk_34 = 1;
+            ((Obj *) data_ov007_0215e7e0)->unk_30 = k;
+            ((Obj *) data_ov007_0215e7e0)->unk_32 = w;
+            return;
+        }
+        if (k == 1) {
+            w = arg0->unk_00;
+            if (((Obj *) data_ov007_0215e7e0)->unk_34 == 1) {
+                return;
+            }
+            ((Obj *) data_ov007_0215e7e0)->unk_34 = 1;
+            ((Obj *) data_ov007_0215e7e0)->unk_30 = k;
+            ((Obj *) data_ov007_0215e7e0)->unk_32 = w;
+        }
     }
-    sVar1 = param_1[1];
-    if (sVar1 != 11) {
-        goto Z12;
-    }
-    uVar2 = param_1[0];
-    if (*(s32 *) (pd + 0x34) == 1) {
-        return;
-    }
-    *(s32 *) (pd + 0x34)      = 1;
-    *(u16 *) (*piVar3 + 0x30) = sVar1;
-    *(u16 *) (*piVar3 + 0x32) = uVar2;
-    return;
-Z12:
-    if (sVar1 != 12) {
-        goto Z1;
-    }
-    uVar2 = param_1[0];
-    if (*(s32 *) (pd + 0x34) == 1) {
-        return;
-    }
-    *(s32 *) (pd + 0x34)      = 1;
-    *(u16 *) (*piVar3 + 0x30) = sVar1;
-    *(u16 *) (*piVar3 + 0x32) = uVar2;
-    return;
-Z1:
-    if (sVar1 != 1) {
-        return;
-    }
-    uVar2 = param_1[0];
-    if (*(s32 *) (pd + 0x34) == 1) {
-        return;
-    }
-    *(s32 *) (pd + 0x34)      = 1;
-    *(u16 *) (*piVar3 + 0x30) = sVar1;
-    *(u16 *) (*piVar3 + 0x32) = uVar2;
-    return;
-END:
-    return;
 }

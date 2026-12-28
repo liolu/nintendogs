@@ -1,10 +1,8 @@
-#include "m2c.h"
-
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_02080c80(void) {
-    mrs r0, cpsr
-    and r0, r0, #0x1f
-    bx lr
+/* compiler: 1.2/base */
+/* func_02080b60 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+u32 func_02080c80(void) {
+    u32 r;
+    asm { mrs r, cpsr }
+    return r & 0x1f;
 }
-// clang-format on

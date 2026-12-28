@@ -1,13 +1,13 @@
-/* func_020a7dc0 from projets/nintendogs-dachshund/src/auto/func_020a7dc0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-extern void *data_021555fc;
+#include "m2c.h"
+
+#include "globals.h"
+
 typedef struct {
     s32 f0;
     s32 f1;
     s32 f2;
 } M2C_S12;
+
 void func_020a7dc0(void *arg0) {
     void *temp_r0;
 

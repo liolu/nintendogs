@@ -1,3 +1,4 @@
+#include "engine.h"
 #include "m2c.h"
 
 s32 func_0208050c(s32 arg0) {

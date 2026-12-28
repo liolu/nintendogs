@@ -1,5 +1,6 @@
-/* func_020e4ed4 from projets/nintendogs-dachshund/src/auto/func_020e4ed4.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+#include "m2c.h"
+
+/* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02006c64();
 extern void func_02085c58();
 extern void func_02085ca0();

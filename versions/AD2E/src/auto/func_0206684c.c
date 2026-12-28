@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200350c from projets/code-lyoko/src/donor/func_0200350c.c (same code in another game of this workspace), reused by
+/* func_02061edc from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fx/fx_mtx33.c (license: none), reused by
  * tools/donor_match.py */
 typedef long long s64;
 typedef int s32;

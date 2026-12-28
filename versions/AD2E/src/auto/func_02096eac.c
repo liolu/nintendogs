@@ -1,5 +1,8 @@
 #include "m2c.h"
 
+extern char data_0215462c[];
+extern char data_02154630[];
+
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02070efc();
 extern void func_0207d6a4();
@@ -16,8 +19,6 @@ extern char data_021545e8[];
 extern char data_02154604[];
 extern char data_02154608[];
 extern char data_0215460c[];
-extern char data_0215462c[];
-extern char data_02154630[];
 extern char data_0215465c[];
 extern char data_02154664[];
 extern char data_0215467c[];

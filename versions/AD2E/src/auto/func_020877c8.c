@@ -1,13 +1,17 @@
-/* compiler: 1.2/sp2p3 */
-/* func_02053e24 from projets/children-of-mana/src/auto/func_02053e24.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_0206cd2c(void *, M2C_UNK, M2C_UNK);
-void func_020877c8(void *arg0) {
-    func_0206cd2c(arg0, 0, 0x50);
-    (*(s16 *) ((s8 *) (arg0) + (0xC))) = 0;
-    (*(s16 *) ((s8 *) (arg0) + (0xE))) = 0;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xc];
+    s16 unk_0c;
+    s16 unk_0e;
+} Obj;
+
+void func_0206cd2c(M2C_UNK, M2C_UNK, M2C_UNK);
+
+void func_020877c8(Obj *arg0) {
+    func_0206cd2c((s32) arg0, 0, 0x50);
+    arg0->unk_0c = 0;
+    arg0->unk_0e = 0;
 }

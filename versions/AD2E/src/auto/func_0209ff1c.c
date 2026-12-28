@@ -1,22 +1,20 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02121170 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_02121170.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef volatile u16 vu16;
+/* compiler: 1.2/base */
+/* func_02121170 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef struct {
     s32 a;
     s32 b;
     s32 c;
     s32 d;
 } Quad;
+
 extern void func_0206cbc4(u16 v, void *dst, u32 n);
-extern s32 func_0205df50(s32 a, s32 b);
+extern s32 _s32_div_f(s32 a, s32 b);
 extern s32 func_020ebe24(s32 a, u16 b);
 extern void func_020ebcb4(s32 a, u16 b, s32 c, s32 d);
 extern void func_020eb9fc(s32 a, u16 b, s32 c);
+
 void func_0209ff1c(s32 *p, s32 p2, Quad *p3, u16 *p4, s32 p5, s32 p6, s32 p7, s32 p8, s32 p9) {
     s32 r9;
     s32 r8;
@@ -57,8 +55,8 @@ void func_0209ff1c(s32 *p, s32 p2, Quad *p3, u16 *p4, s32 p5, s32 p6, s32 p7, s3
     q7 = r5 + 7;
     r8 = (p[17] - p[15]) + 2;
     r7 = p[18];
-    r9 = func_0205df50(p[3] * (r8 - r7), r8);
-    r7 = r9 + func_0205df50(p[4] * r7, r8);
+    r9 = _s32_div_f(p[3] * (r8 - r7), r8);
+    r7 = r9 + _s32_div_f(p[4] * r7, r8);
     r7 = r7 - func_020ebe24(2, q7);
     func_020ebcb4(2, q7, 0, r7);
     func_020ebcb4(2, (u16) (r5 + 8), 0, r7);

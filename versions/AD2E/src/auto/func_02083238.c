@@ -1,13 +1,27 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020831c8 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_020831c8.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef signed long long s64;
-typedef volatile u32 vu32;
+/* compiler: 1.2/base */
+/* func_020831c8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+    u8 unk_20[0x10];
+    u32 unk_30;
+    s16 unk_34;
+    u8 unk_36[0x4];
+    u16 unk_3a;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x30];
+    u32 unk_30;
+} Obj;
+
 typedef struct {
     s32 x, y, z;
 } VecFx32;
@@ -17,6 +31,7 @@ typedef struct {
 typedef struct {
     s32 m[4][3];
 } MtxFx43;
+
 extern void func_0206810c(VecFx32 *, VecFx32 *, VecFx32 *);
 extern void func_02067ef8(VecFx32 *, VecFx32 *);
 extern void func_0206ccc0(MtxFx43 *, MtxFx33 *);
@@ -24,18 +39,21 @@ extern void func_0206684c(VecFx32 *, MtxFx33 *, VecFx32 *);
 extern void func_02067028(VecFx32 *, MtxFx43 *, VecFx32 *);
 extern void func_0206a4ac(MtxFx43 *);
 extern void func_02083de4(u8, u8);
+
 typedef struct {
     u16 a : 5;
     u16 b : 5;
     u16 c : 6;
 } Attr;
+
 typedef struct {
     u32 pad : 24;
     u32 f24 : 2;
     u32 f26 : 2;
     u32 rest : 4;
 } Bits;
-void func_02083238(u8 *param_1, u8 *param_2) {
+
+void func_02083238(Obj *param_1, Unk1 *param_2) {
     VecFx32 vel;
     VecFx32 pos;
     VecFx32 dir;
@@ -50,19 +68,21 @@ void func_02083238(u8 *param_1, u8 *param_2) {
     s32 uVar5;
 
     sVar1 =
-        *(s16 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) (param_1) + (0x34)))) + (0x18)))) + (0))) + 0x30);
-    iTop                 = (s32) (((Attr *) (param_2 + 0x40))->a * (((Attr *) (param_2 + 0x40))->b + 1)) >> 5;
-    piVar8               = (MtxFx43 *) (*(u8 **) ((u8 *) (param_1) + (0x38)));
-    *(vu32 *) 0x040004a4 = ((Attr *) (param_2 + 0x40))->c << 24 | (*(u32 *) (param_1 + 0x30) | 0xc0) | iTop << 16;
+        *(s16 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) + (0x18)))) + (0))) +
+                  0x30);
+    iTop                 = (s32) (((Attr *) ((u8 *) param_2 + 0x40))->a * (((Attr *) ((u8 *) param_2 + 0x40))->b + 1)) >> 5;
+    piVar8               = (MtxFx43 *) (*(u8 **) ((u8 *) ((u8 *) param_1) + (0x38)));
+    *(vu32 *) 0x040004a4 = ((Attr *) ((u8 *) param_2 + 0x40))->c << 24 | (param_1->unk_30 | 0xc0) | iTop << 16;
     (void) *(vu32 *) 0x040004a4;
     if (iTop == 0) {
         return;
     }
-    uVar7 = *(u32 *) (param_2 + 0x30);
+    uVar7 = param_2->unk_30;
     lVar2 = (s64) (s32) uVar7 * (s64) sVar1 + 0x800;
     uVar8 = (u32) (lVar2 >> 12);
     uSel =
-        ((*(u32 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) (param_1) + (0x34)))) + (0x18)))) + (0))) + 0x44))
+        ((*(u32 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) + (0x18)))) + (0))) +
+                    0x44))
          << 1) >>
         29;
     if (uSel == 0) {
@@ -76,24 +96,24 @@ void func_02083238(u8 *param_1, u8 *param_2) {
     }
     goto c2;
 c0:
-    iVar9 = (s32) * (s16 *) (param_2 + 0x34);
+    iVar9 = (s32) param_2->unk_34;
     lVar2 = (s64) (s32) uVar8 * (s64) iVar9 + 0x800;
     uVar8 = (u32) (lVar2 >> 12);
     lVar2 = (s64) (s32) uVar7 * (s64) iVar9 + 0x800;
     uVar7 = (u32) (lVar2 >> 12);
     goto end;
 c1:
-    lVar2 = (s64) (s32) uVar8 * (s64) * (s16 *) (param_2 + 0x34) + 0x800;
+    lVar2 = (s64) (s32) uVar8 * (s64) param_2->unk_34 + 0x800;
     uVar8 = (u32) (lVar2 >> 12);
     goto end;
 c2:
-    lVar2 = (s64) (s32) uVar7 * (s64) * (s16 *) (param_2 + 0x34) + 0x800;
+    lVar2 = (s64) (s32) uVar7 * (s64) param_2->unk_34 + 0x800;
     uVar7 = (u32) (lVar2 >> 12);
 end:
-    pos.x  = *(s32 *) (param_2 + 0x14) + *(s32 *) (param_2 + 8);
-    pos.y  = *(s32 *) (param_2 + 0x18) + *(s32 *) (param_2 + 0xc);
-    pos.z  = *(s32 *) (param_2 + 0x1c) + *(s32 *) (param_2 + 0x10);
-    dir    = *(VecFx32 *) (param_2 + 0x20);
+    pos.x  = param_2->unk_14 + param_2->unk_08;
+    pos.y  = param_2->unk_18 + param_2->unk_0c;
+    pos.z  = param_2->unk_1c + param_2->unk_10;
+    dir    = *(VecFx32 *) ((u8 *) param_2 + 0x20);
     look.x = piVar8->m[0][2];
     look.y = piVar8->m[1][2];
     look.z = piVar8->m[2][2];
@@ -105,7 +125,7 @@ end:
     func_0206ccc0(piVar8, &rot);
     func_0206684c(&dir, &rot, &dir);
     func_02067028(&pos, piVar8, &pos);
-    vel = *(VecFx32 *) (param_2 + 0x20);
+    vel = *(VecFx32 *) ((u8 *) param_2 + 0x20);
     func_02067ef8(&vel, &vel);
     iVar6 = ((s32) (((s64) (vel.z) * (-piVar8->m[2][2]) + 0x800) >> 12)) +
             (((s32) (((s64) (vel.x) * (-piVar8->m[0][2]) + 0x800) >> 12)) +
@@ -115,8 +135,9 @@ end:
     }
     uVar5 =
         ((s32) (((s64) (0x1000 - iVar6) *
-                     ((s32) ((u32) (*(u32 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) (param_1) + (0x34)))) +
-                                                                            (0x18)))) +
+                     ((s32) ((u32) (*(u32 *) ((*(u8 **) ((u8 *) ((
+                                                             *(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) +
+                                                                       (0x18)))) +
                                                          (0))) +
                                               0x44)
                                     << 8) >>
@@ -138,16 +159,18 @@ end:
     mtx.m[3][2]          = pos.z;
     *(vu32 *) 0x04000454 = 0;
     func_0206a4ac(&mtx);
-    *(vu32 *) 0x04000480 = (u16) (((s32) ((*(u16 *) (param_2 + 0x3a) & 0x1f) *
-                                          ((uSel = *(u16 *) ((*(u8 **) ((u8 *) (param_1) + (0x34))) + 0x5a)) & 0x1f)) >>
+    *(vu32 *) 0x04000480 = (u16) (((s32) ((param_2->unk_3a & 0x1f) *
+                                          ((uSel = *(u16 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34))) + 0x5a)) & 0x1f)) >>
                                    5) |
-                                  (((s32) ((*(u16 *) (param_2 + 0x3a) & 0x3e0) * (uSel & 0x3e0)) >> 15) << 5) |
-                                  (((s32) ((*(u16 *) (param_2 + 0x3a) & 0x7c00) * (uSel & 0x7c00)) >> 25) << 10));
+                                  (((s32) ((param_2->unk_3a & 0x3e0) * (uSel & 0x3e0)) >> 15) << 5) |
+                                  (((s32) ((param_2->unk_3a & 0x7c00) * (uSel & 0x7c00)) >> 25) << 10));
     func_02083de4(
-        (u8) ((Bits *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) (param_1) + (0x34)))) + (0x18)))) + (0))) +
+        (u8) ((Bits *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) + (0x18)))) +
+                                   (0))) +
                         0x44))
             ->f24,
-        (u8) ((Bits *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) (param_1) + (0x34)))) + (0x18)))) + (0))) +
+        (u8) ((Bits *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((*(u8 **) ((u8 *) ((u8 *) param_1) + (0x34)))) + (0x18)))) +
+                                   (0))) +
                         0x44))
             ->f26);
 }

@@ -1,11 +1,17 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020a1384 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_020a1384.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020a1384 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x18];
+    u16 unk_18;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x18];
+    u16 unk_18;
+} Obj;
+
 extern u8 data_0215449c[];
 extern u8 data_0215422c[];
 extern u8 data_02154314[];
@@ -14,23 +20,24 @@ extern s32 func_02027530(s32 v);
 extern s32 func_02067cbc(u8 *a, u8 *b);
 extern void func_02073328(u32 *a, u32 b, u32 c);
 extern void func_02070bb4(u32 *a, int b, s32 c);
+
 s32 func_0208f8d0(s32 param_1, s32 param_2, s32 param_3) {
     u32 *piVar5;
     s32 iVar6;
     u16 uVar1;
     s32 iVar2;
-    u8 *base;
+    Obj *base;
     s32 iVar3;
     u8 *piVar7;
     s16 sVar8;
     s16 sVar4;
 
-    base  = data_0215449c;
+    base  = (Obj *) data_0215449c;
     sVar4 = 0;
     do {
         uVar1 = (u16) (1 << sVar4);
-        if ((*(u16 *) (base + 0x18) & uVar1) == 0) {
-            *(u16 *) (base + 0x18) |= uVar1;
+        if ((base->unk_18 & uVar1) == 0) {
+            base->unk_18 |= uVar1;
             goto found;
         }
         sVar4 = (s16) (sVar4 + 1);
@@ -40,7 +47,7 @@ found:
     if (sVar4 == -1) {
         goto done;
     }
-    piVar5 = (u32 *) (base + 0x28) + sVar4;
+    piVar5 = (u32 *) ((u8 *) base + 0x28) + sVar4;
     if (param_1 < 50) {
         goto bad;
     }
@@ -58,7 +65,7 @@ found:
     goto done;
 arm9:
     iVar3 = 10;
-    switch (*(u16 *) (data_0215422c + 0x18)) {
+    switch (((Unk1 *) data_0215422c)->unk_18) {
         case 8:
             iVar3 = 3;
             break;
@@ -84,7 +91,7 @@ arm9:
     goto done;
 arm10:
     iVar3 = 10;
-    switch (*(u16 *) (data_0215422c + 0x18)) {
+    switch (((Unk1 *) data_0215422c)->unk_18) {
         case 8:
             iVar3 = 3;
             break;
@@ -124,7 +131,7 @@ arm8:
     } while (sVar8 < 3);
     iVar3   = func_02067cbc(data_02154314, piVar7);
     param_3 = param_3 - (iVar3 >> 16);
-    switch (*(u16 *) (data_0215422c + 0x18)) {
+    switch (((Unk1 *) data_0215422c)->unk_18) {
         case 8:
             iVar6 = 2;
             break;

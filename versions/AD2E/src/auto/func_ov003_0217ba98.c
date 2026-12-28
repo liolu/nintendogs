@@ -1,21 +1,28 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x95];
+    s8 unk_95;
+    u8 unk_96[0xbc];
+    s16 unk_152;
+} Obj;
+
 void func_0203e5ac(void *, s32, s32);
 void func_ov003_0217bda0(void *, s32, s32);
 
-void func_ov003_0217ba98(void *arg0) {
+void func_ov003_0217ba98(Obj *arg0) {
     s8 st;
     s16 v;
 
     func_ov003_0217bda0(arg0, 0, -1);
-    st = *(s8 *) ((u8 *) arg0 + 0x95);
+    st = arg0->unk_95;
     switch (st) {
         default:
             func_0203e5ac(arg0, 0, 0);
             return;
         case 1:
-            v = *(s16 *) ((u8 *) arg0 + 0x152);
+            v = arg0->unk_152;
             if (v == 0x15E) {
                 return;
             }
@@ -25,7 +32,7 @@ void func_ov003_0217ba98(void *arg0) {
             func_0203e5ac(arg0, 0, 0x15E);
             return;
         case 2:
-            v = *(s16 *) ((u8 *) arg0 + 0x152);
+            v = arg0->unk_152;
             if (v == 0x160) {
                 return;
             }

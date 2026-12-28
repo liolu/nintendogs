@@ -1,11 +1,15 @@
-/* func_020ae274 from projets/nintendogs-dachshund/src/auto/func_020ae274.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef unsigned short u16;
-typedef long s32;
-typedef unsigned long u32;
-s32 func_020ae274(s32 arg0) {
-    if (((u32) (*(u16 *) ((s8 *) (arg0) + (0xA0))) > 0x78U) && ((s32) (*(s32 *) ((s8 *) (arg0) + (0xC0))) > 0xA000)) {
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0xa0];
+    u16 unk_a0;
+    u8 unk_a2[0x1e];
+    s32 unk_c0;
+} Obj;
+
+s32 func_020ae274(Obj *arg0) {
+    if (((u32) arg0->unk_a0 > 0x78U) && ((s32) arg0->unk_c0 > 0xA000)) {
         return 1;
     }
     return 0;

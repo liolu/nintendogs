@@ -1,19 +1,24 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02099de4 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_02099de4.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
+/* compiler: 1.2/base */
+/* func_02099de4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x74];
+    s16 unk_74;
+    u8 unk_76[0x2];
+    u16 unk_78;
+    u8 unk_7a[0x16];
+    s16 unk_90;
+    s16 unk_92;
+} Obj;
+
 extern void func_0206a39c(u32 a, s32 b, s32 c);
-void func_020d4e8c(u8 *param_1) {
+
+void func_020d4e8c(Obj *param_1) {
     s16 sVar1;
     u32 t;
 
-    if ((*(u16 *) (param_1 + 0x78) & 1) != 0) {
+    if ((param_1->unk_78 & 1) != 0) {
         *(vu32 *) 0x04000000 |= 0x800;
         *(vu32 *) 0x04000000 = (*(vu32 *) 0x04000000 & 0xffff1fff) | 0x2000;
         t                    = *(vu16 *) 0x04000048;
@@ -24,12 +29,12 @@ void func_020d4e8c(u8 *param_1) {
         t                    = (t & ~63) | 23;
         t                    = t | 32;
         *(vu16 *) 0x0400004a = t;
-        sVar1                = *(s16 *) (param_1 + 0x92);
+        sVar1                = param_1->unk_92;
         *(vu16 *) 0x04000040 = 0xff;
         *(vu16 *) 0x04000044 = ((-sVar1 << 8) & 0xff00) | 0xc0;
-        *(vu32 *) 0x0400001c = 0x01ff0000 & ((s32) * (s16 *) (param_1 + 0x92) << 16);
+        *(vu32 *) 0x0400001c = 0x01ff0000 & ((s32) param_1->unk_92 << 16);
     }
-    if ((*(u16 *) (param_1 + 0x78) & 2) != 0) {
+    if ((param_1->unk_78 & 2) != 0) {
         *(vu32 *) 0x04001000 |= 0x100;
         *(vu32 *) 0x04001000 = (*(vu32 *) 0x04001000 & 0xffff1fff) | 0x2000;
         t                    = *(vu16 *) 0x04001048;
@@ -40,14 +45,14 @@ void func_020d4e8c(u8 *param_1) {
         t                    = (t & ~63) | 30;
         t                    = t | 32;
         *(vu16 *) 0x0400104a = t;
-        sVar1                = *(s16 *) (param_1 + 0x92);
+        sVar1                = param_1->unk_92;
         *(vu16 *) 0x04001040 = 0xff;
         *(vu16 *) 0x04001044 = ((-sVar1 << 8) & 0xff00) | 0xc0;
-        *(vu32 *) 0x04001010 = 0x01ff0000 & ((s32) * (s16 *) (param_1 + 0x92) << 16);
+        *(vu32 *) 0x04001010 = 0x01ff0000 & ((s32) param_1->unk_92 << 16);
     }
-    if (*(s16 *) (param_1 + 0x74) != 0) {
-        func_0206a39c(0x04000050, 0x37, *(s16 *) (param_1 + 0x90));
+    if (param_1->unk_74 != 0) {
+        func_0206a39c(0x04000050, 0x37, param_1->unk_90);
         return;
     }
-    func_0206a39c(0x04001050, 0x3e, *(s16 *) (param_1 + 0x90));
+    func_0206a39c(0x04001050, 0x3e, param_1->unk_90);
 }

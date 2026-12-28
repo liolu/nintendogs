@@ -1,9 +1,10 @@
-/* func_020ca368 from projets/nintendogs-dachshund/src/auto/func_020ca368.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_0207d050(s32, M2C_UNK);
-extern s32 *data_02159e28;
-void func_020ca388(M2C_UNK arg0) {
-    func_0207d050(*data_02159e28, arg0);
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+void func_0207d050(M2C_UNK, M2C_UNK);
+
+void func_020ca388(s32 arg0) {
+    func_0207d050(*((s32 *) data_02159e28), arg0);
 }

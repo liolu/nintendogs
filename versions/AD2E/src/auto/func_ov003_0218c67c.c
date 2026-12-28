@@ -1,12 +1,17 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0xf0];
+    s16 unk_f0;
+} Obj;
+
 s32 func_020382c4(void *);
 void func_0203e5e8(void *, s32);
 void func_02029248(void *);
 s32 func_02022e04(void *, s32);
 
-s32 func_ov003_0218c67c(void *arg0) {
+s32 func_ov003_0218c67c(Obj *arg0) {
     s32 r;
 
     r = func_020382c4(arg0);
@@ -26,7 +31,7 @@ s32 func_ov003_0218c67c(void *arg0) {
         default:
             break;
     }
-    if (*(s16 *) ((u8 *) arg0 + 0xF0) == 1) {
+    if (arg0->unk_f0 == 1) {
         func_02029248(arg0);
     } else if (func_02022e04(arg0, 1) != 0) {
         func_02029248(arg0);

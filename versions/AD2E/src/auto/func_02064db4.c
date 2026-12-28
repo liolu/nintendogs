@@ -1,5 +1,16 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x50];
+    s32 unk_50;
+    u8 unk_54[0x12a];
+    u16 unk_17e;
+    u8 unk_180[0x4];
+    u16 unk_184;
+    u8 unk_186[0x8];
+    u16 unk_18e;
+} Obj;
 
 s32 func_02063cb0(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 void *func_02063dd0();                              /* extern */
@@ -14,26 +25,26 @@ s32 func_02064db4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4, u16 arg5, u1
     s32 var_r7;
     u16 temp_r6;
     u16 var_r5;
-    void *temp_r4;
+    Obj *temp_r4;
 
     var_r5  = 1;
-    temp_r4 = M2C_FIELD(func_02063dd0(), void **, 4);
+    temp_r4 = (Obj *) (M2C_FIELD(func_02063dd0(), void **, 4));
     temp_r0 = func_02063cb0(2, 9, 0xA);
     if (temp_r0 != 0) {
         return temp_r0;
     }
-    func_020801f4(temp_r4 + 0x18E, 2);
-    temp_r6 = M2C_FIELD(temp_r4, u16 *, 0x18E);
-    func_020801f4(temp_r4 + 0x184, 2);
-    if (M2C_FIELD(temp_r4, u16 *, 0x184) == 0) {
+    func_020801f4((u8 *) temp_r4 + 0x18E, 2);
+    temp_r6 = temp_r4->unk_18e;
+    func_020801f4((u8 *) temp_r4 + 0x184, 2);
+    if (temp_r4->unk_184 == 0) {
         var_r7 = 1;
     } else {
         var_r7 = 0;
     }
     if (var_r7 == 1) {
-        func_020801f4(temp_r4 + 0x17E, 2);
-        var_r5 = M2C_FIELD(temp_r4, u16 *, 0x17E);
-        func_020801f4(temp_r4 + 0x86, 2);
+        func_020801f4((u8 *) temp_r4 + 0x17E, 2);
+        var_r5 = temp_r4->unk_17e;
+        func_020801f4((u8 *) temp_r4 + 0x86, 2);
     }
     if (arg2 == 0) {
         return 6;
@@ -41,8 +52,8 @@ s32 func_02064db4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4, u16 arg5, u1
     if (var_r5 == 0) {
         return 7;
     }
-    func_020801f4(temp_r4 + 0x50, 2);
-    if (arg2 == M2C_FIELD(temp_r4, s32 *, 0x50)) {
+    func_020801f4((u8 *) temp_r4 + 0x50, 2);
+    if (arg2 == temp_r4->unk_50) {
         return 6;
     }
     if (var_r7 != 0) {

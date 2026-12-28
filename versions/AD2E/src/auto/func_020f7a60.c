@@ -1,22 +1,35 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020f79c8 from projets/nintendogs-dachshund/src/auto/func_020f79c8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern s16 data_0215a01c;
-extern M2C_UNK data_0215a020;
-void func_020f7a60(s32 arg0) {
-    if (arg0 == 0) {
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x18];
+    void **unk_18;
+    u8 unk_1c[0x4];
+    s32 unk_20;
+    s32 unk_24;
+    s32 unk_28;
+    u8 unk_2c[0x20];
+    s32 unk_4c;
+    u8 unk_50[0x4];
+    s32 unk_54;
+} Obj;
+
+void func_020f7a60(Obj *arg0) {
+    if ((s32) arg0 == 0) {
         return;
     }
-    (*(s32 *) ((s8 *) (arg0) + (0x20))) = (s32) ((*(s32 *) ((s8 *) (&data_0215a020) + (0))) +
-                                                 (*(s32 *) ((s8 *) (*(*(void ***) ((s8 *) (arg0) + (0x18)))) + (4))));
-    (*(s32 *) ((s8 *) (arg0) + (0x24))) = (s32) ((*(s32 *) ((s8 *) (&data_0215a020) + (4))) +
-                                                 (*(s32 *) ((s8 *) (*(*(void ***) ((s8 *) (arg0) + (0x18)))) + (8))));
-    (*(s32 *) ((s8 *) (arg0) + (0x28))) = (s32) ((*(s32 *) ((s8 *) (&data_0215a020) + (8))) +
-                                                 (*(s32 *) ((s8 *) (*(*(void ***) ((s8 *) (arg0) + (0x18)))) + (0xC))));
-    (*(s32 *) ((s8 *) (arg0) + (0x54))) = (s32) data_0215a01c;
-    (*(s32 *) ((s8 *) (arg0) + (0x4C))) = (s32) (s16) (data_0215a01c * 6);
+    arg0->unk_20 = (s32) (((Unk1 *) &data_0215a020)->unk_00 + M2C_FIELD(*arg0->unk_18, s32 *, 4));
+    arg0->unk_24 = (s32) (((Unk1 *) &data_0215a020)->unk_04 + M2C_FIELD(*arg0->unk_18, s32 *, 8));
+    arg0->unk_28 = (s32) (((Unk1 *) &data_0215a020)->unk_08 + M2C_FIELD(*arg0->unk_18, s32 *, 0xC));
+    arg0->unk_54 = (s32) data_0215a01c;
+    arg0->unk_4c = (s32) (s16) (data_0215a01c * 6);
 }

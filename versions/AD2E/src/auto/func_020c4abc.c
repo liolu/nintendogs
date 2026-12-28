@@ -1,91 +1,80 @@
-/* func_020c4abc from projets/nintendogs-dachshund/src/auto/func_020c4abc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern void func_020038a8();
-extern void func_0205ece8();
-extern void func_02078714();
-extern void func_0207e0d0();
-extern void func_020a7924();
-extern void func_020c93d4();
-extern void func_020c95fc();
-extern void func_020ca970();
-extern void func_020ca9b8();
-extern void func_02102f2c();
-extern void func_02102fd0();
-extern char data_02140c34[];
-extern char data_02140c44[];
-extern char func_020c4408[];
-extern char func_020c4938[];
-extern char func_020c4ab0[];
-// clang-format off
-asm void func_020c4abc(void) {
-    stmfd sp!, {r4, r5, r6, lr}
-    sub sp, sp, #0x80
-    mov r6, r1
-    mov r1, #0x4d
-    mov r4, r0
-    bl func_020a7924
-    ldr r1, =func_020c4938
-    ldr r0, =func_020c4408
-    str r1, [r4, #0x1f4]
-    str r0, [r4, #0x1f8]
-    ldr r1, =func_020c4ab0
-    mov r0, r6
-    str r1, [r4, #0x1f0]
-    mov r1, #0x8
-    bl func_020038a8
-    str r0, [r4, #0x214]
-    ldr r5, [r4, #0x214]
-    mov r0, #0x1f
-    bl func_02102fd0
-    str r0, [r5, #0x0]
-    mov r0, #0x1f
-    mov r1, r4
-    bl func_02102f2c
-    mov r0, r4
-    mov r1, r6
-    mov r2, #0x1
-    bl func_020ca9b8
-    ldr r2, =data_02140c34
-    ldr r3, [r4, #0x1ec]
-    add r0, sp, #0x0
-    mov r1, #0x40
-    bl func_0205ece8
-    add r0, sp, #0x0
-    bl func_0207e0d0
-    mov r1, #0x0
-    bl func_02078714
-    ldr r5, [r4, #0x74]
-    mov r1, r0
-    mov r0, r5
-    bl func_020c95fc
-    mov r3, #0x0
-    add r2, r5, #0x14
-    swpb r0, r3, [r2]
-    mov r1, r6
-    str r3, [r5, #0x1c]
-    mov r0, r4
-    str r3, [r5, #0x20]
-    mov r2, #0x1
-    bl func_020ca970
-    ldr r2, =data_02140c44
-    ldr r3, [r4, #0x1ec]
-    add r0, sp, #0x40
-    mov r1, #0x40
-    bl func_0205ece8
-    add r0, sp, #0x40
-    bl func_0207e0d0
-    mov r1, #0x0
-    bl func_02078714
-    ldr r4, [r4, #0x7c]
-    mov r1, r0
-    mov r0, r4
-    bl func_020c93d4
-    mov r1, #0x0
-    swpb r0, r1, [r4]
-    str r1, [r4, #0x8]
-    str r1, [r4, #0xc]
-    add sp, sp, #0x80
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020daf54 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    u32 unk_08;
+    u32 unk_0c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x74];
+    u32 *unk_74;
+    u8 unk_78[0x4];
+    u8 *unk_7c;
+    u8 unk_80[0x16c];
+    u32 unk_1ec;
+    u32 unk_1f0;
+    u32 unk_1f4;
+    u32 unk_1f8;
+    u8 unk_1fc[0x18];
+    u32 unk_214;
+} Obj;
+
+extern void func_020a7924(u8 *p, s32 a);
+extern u32 func_020038a8(u8 *p, u32 n);
+extern u32 func_02102fd0(u32 a);
+extern void func_02102f2c(u32 a, u8 *p);
+extern void func_020ca9b8(u8 *p, u8 *q, u32 a);
+extern void func_020ca970(u8 *p, u8 *q, u32 a);
+extern void func_0205ece8(u8 *dst, u32 n, u8 *src, u32 v);
+extern s32 func_0207e0d0(u8 *p);
+extern u32 func_02078714(s32 a, u32 b);
+extern void func_020c95fc(u8 *p, u32 q);
+extern void func_020c93d4(u8 *p, u32 q);
+extern void func_020c4938(void);
+extern void func_020c4408(void);
+extern void func_020c4ab0(void);
+
+void func_020c4abc(u8 *param_1, u8 *param_2) {
+    u8 buf1[64];
+    u8 buf2[64];
+    Obj *p1c;
+    u32 *p5;
+    u8 *p2c;
+    Unk1 *p4;
+    u32 z;
+    u32 r;
+
+    p2c = param_2;
+    p1c = (Obj *) param_1;
+    func_020a7924(param_1, 0x4d);
+    p1c->unk_1f4 = (u32) func_020c4938;
+    p1c->unk_1f8 = (u32) func_020c4408;
+    p1c->unk_1f0 = (u32) func_020c4ab0;
+    p1c->unk_214 = func_020038a8(p2c, 8);
+    p5           = (u32 *) p1c->unk_214;
+    *p5          = func_02102fd0(0x1f);
+    func_02102f2c(0x1f, (u8 *) p1c);
+    func_020ca9b8((u8 *) p1c, p2c, 1);
+    func_0205ece8(buf1, 0x40, data_02140c34, p1c->unk_1ec);
+    r  = func_02078714(func_0207e0d0(buf1), 0);
+    p5 = p1c->unk_74;
+    func_020c95fc((u8 *) p5, r);
+    z                   = 0;
+    *((u8 *) p5 + 0x14) = (u8) z;
+    p5[7]               = z;
+    p5[8]               = z;
+    func_020ca970((u8 *) p1c, p2c, 1);
+    func_0205ece8(buf2, 0x40, data_02140c44, p1c->unk_1ec);
+    r  = func_02078714(func_0207e0d0(buf2), 0);
+    p4 = (Unk1 *) (p1c->unk_7c);
+    func_020c93d4((u8 *) p4, r);
+    z          = 0;
+    *(u8 *) p4 = (u8) z;
+    p4->unk_08 = z;
+    p4->unk_0c = z;
 }
-// clang-format on

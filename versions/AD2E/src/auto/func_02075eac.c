@@ -1,310 +1,170 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02075eac from projets/nintendogs-shiba-friends/src/donor/func_02075eac.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef int s32;
-typedef short s16;
-typedef volatile u32 vu32;
-typedef s32 BOOL;
-typedef s32 fx32;
-typedef s16 fx16;
+/* compiler: 1.2/base */
+/* func_02075d54 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u8 data_0213cc78[];
+extern u8 data_0213cc84[];
+extern u8 data_0213cc54[];
+extern u8 data_0213cc4c[];
+extern u8 data_0213cc48[];
+
 typedef struct {
-    fx32 x, y, z;
-} VecFx32;
-typedef struct {
-    fx32 _00, _01, _02, _10, _11, _12, _20, _21, _22;
-} MtxFx33;
-typedef struct {
-    fx32 _00, _01, _02, _10, _11, _12, _20, _21, _22, _30, _31, _32;
-} MtxFx43;
-typedef struct {
-    fx32 _00, _01, _02, _03, _10, _11, _12, _13, _20, _21, _22, _23, _30, _31, _32, _33;
-} MtxFx44;
-typedef struct NNSG3dResDict {
-    u8 revision;
-    u8 numEntry;
-    u16 sizeDictBlk;
-    u16 unk_04;
-    u16 ofsEntry;
-} NNSG3dResDict;
-typedef struct NNSG3dResMdlInfo {
-    u8 sbcType;
-    u8 scalingRule;
-    u8 texMtxMode;
-    u8 numNode;
-    u8 numMat;
-    u8 numShp;
-    u8 unk_06;
-    u8 unk_07;
-    fx32 posScale;
-    fx32 invPosScale;
-    u8 unk_10[0x2c - 0x10];
-} NNSG3dResMdlInfo;
-typedef struct NNSG3dResMdl {
-    u32 size;
-    u32 ofsSbc;
-    u32 ofsMat;
-    u32 ofsShp;
-    u32 ofsEvpMtx;
-    NNSG3dResMdlInfo info;
-    NNSG3dResDict nodeInfo;
-} NNSG3dResMdl;
-typedef struct NNSG3dResMat {
-    u16 unk_00;
-    u16 unk_02;
-    NNSG3dResDict dict;
-} NNSG3dResMat;
-typedef struct NNSG3dResShp {
-    NNSG3dResDict dict;
-} NNSG3dResShp;
-typedef struct NNSG3dMatAnmResult {
-    u32 flag;
-    u32 prmMatColor0;
-    u32 prmMatColor1;
-    u32 prmPolygonAttr;
-    u32 prmTexImage;
-    u32 prmTexPltt;
-    fx32 scaleS;
-    fx32 scaleT;
-    fx16 rotSin;
-    fx16 rotCos;
-    fx32 transS;
-    fx32 transT;
-    u16 origWidth;
-    u16 origHeight;
-    fx32 magW;
-    fx32 magH;
-} NNSG3dMatAnmResult;
-typedef struct NNSG3dJntAnmResult {
-    u32 flag;
-    VecFx32 scale;
-    VecFx32 scaleEx0;
-    VecFx32 scaleEx1;
-    MtxFx33 rot;
-    VecFx32 trans;
-} NNSG3dJntAnmResult;
-typedef struct NNSG3dVisAnmResult {
-    BOOL isVisible;
-} NNSG3dVisAnmResult;
-typedef struct NNSG3dAnmObj NNSG3dAnmObj;
-typedef BOOL (*UnkBlendFunc)(void *result, NNSG3dAnmObj *obj, u32 idx);
-struct NNSG3dAnmObj {
-    fx32 frame;
-    fx32 ratio;
-    void *resAnm;
-    void *funcAnm;
-    NNSG3dAnmObj *next;
-    void *resTex;
-    u8 priority;
-    u8 numMapData;
-    u16 mapData[1];
-};
-typedef struct NNSG3dRS NNSG3dRS;
-typedef void (*UnkSbcCallback)(NNSG3dRS *rs);
-typedef struct NNSG3dRenderObj {
-    u32 flag;
-    NNSG3dResMdl *resMdl;
-    NNSG3dAnmObj *anmMat;
-    UnkBlendFunc funcBlendMat;
-    NNSG3dAnmObj *anmJnt;
-    UnkBlendFunc funcBlendJnt;
-    NNSG3dAnmObj *anmVis;
-    UnkBlendFunc funcBlendVis;
-    UnkSbcCallback cbFunc;
-    u8 cbCmd;
-    u8 cbTiming;
-    u16 unk_26;
-    UnkSbcCallback cbInitFunc;
-    void *unk_2c;
-    u8 *ptrUserSbc;
-    NNSG3dJntAnmResult *recJntAnm;
-    NNSG3dMatAnmResult *recMatAnm;
-    u32 hintMatAnmExist[2];
-    u32 hintJntAnmExist[2];
-    u32 hintVisAnmExist[2];
-} NNSG3dRenderObj;
-typedef void (*UnkJntScaleFunc)(NNSG3dJntAnmResult *r, const void *p, const u8 *cmd, u32 flag);
-typedef void (*UnkJntMtxFunc)(const NNSG3dJntAnmResult *r);
-typedef void (*UnkTexMtxFunc)(NNSG3dMatAnmResult *r);
-struct NNSG3dRS {
-    u8 *c;
-    NNSG3dRenderObj *pRenderObj;
-    u32 flag;
-    UnkSbcCallback cbVecFunc[32];
-    u8 cbVecTiming[32];
-    u8 currentNode;
-    u8 currentMat;
-    u8 currentNodeDesc;
-    u8 unk_af;
-    NNSG3dMatAnmResult *pMatAnmResult;
-    NNSG3dJntAnmResult *pJntAnmResult;
-    NNSG3dVisAnmResult *pVisAnmResult;
-    u32 isMatCached[4];
-    u32 isScaleCacheOne[2];
-    NNSG3dResDict *pResNodeInfo;
-    NNSG3dResMat *pResMat;
-    NNSG3dResShp *pResShp;
-    fx32 posScale;
-    fx32 invPosScale;
-    UnkJntScaleFunc funcJntScale;
-    UnkJntMtxFunc funcJntMtx;
-    UnkTexMtxFunc funcTexMtx;
-    NNSG3dMatAnmResult tmpMatAnmResult;
-    NNSG3dJntAnmResult tmpJntAnmResult;
-    NNSG3dVisAnmResult tmpVisAnmResult;
-};
-typedef struct NNSG3dGlb {
-    u32 unk_000[2];
-    MtxFx44 projMtx;
-    u32 unk_048;
-    MtxFx43 cameraMtx;
-    u8 unk_07c[0x94 - 0x7c];
-    u32 prmMatColor0;
-    u32 prmMatColor1;
-    u32 prmPolygonAttr;
-    u8 unk_0a0[0xbc - 0xa0];
-    MtxFx33 prmBaseRot;
-    VecFx32 unk_0e0;
-    u8 unk_0ec[0xfc - 0xec];
-    u32 flag;
-} NNSG3dGlb;
-static inline u32 CheckCallBack(NNSG3dRS *rs, u32 cmd) {
-    return rs->cbVecFunc[cmd] ? rs->cbVecTiming[cmd] : 0;
-}
-static inline BOOL CallBackCheck_A(NNSG3dRS *rs, u32 cmd, u32 *pTiming) {
-    *pTiming = CheckCallBack(rs, cmd);
-    if (*pTiming == 1) {
-        rs->flag &= ~0x40;
-        rs->cbVecFunc[cmd](rs);
-        *pTiming = CheckCallBack(rs, cmd);
-        return rs->flag & 0x40;
-    }
-    return 0;
-}
-static inline BOOL CallBackCheck_C(NNSG3dRS *rs, u32 cmd, u32 timing) {
-    if (timing == 3) {
-        rs->flag &= ~0x40;
-        rs->cbVecFunc[cmd](rs);
-        return rs->flag & 0x40;
-    }
-    return 0;
-}
-extern void func_0206cc24(const void *src, volatile void *dest, u32 size);
-extern void func_02066fb0(const MtxFx43 *src, MtxFx44 *dst);
-extern void func_0206780c(const MtxFx44 *a, const MtxFx44 *b, MtxFx44 *ab);
-extern fx32 func_02068038(const VecFx32 *v);
-extern void func_02067ef8(const VecFx32 *src, VecFx32 *dst);
-extern BOOL func_0206a744(MtxFx44 *m);
-extern const MtxFx43 *func_020747f8(void);
-extern const MtxFx43 *func_02074750(void);
-extern const MtxFx43 *func_0207470c(void);
+    u8 unk_00[0xfc];
+    u32 unk_fc;
+} Obj;
+
+extern u8 data_02150e58[];
+extern u8 data_02150ea4[];
+
+extern void func_0207782c(s32, void *, s32);
 extern void func_02077a28(void);
-extern void func_0207782c(u32 op, const void *args, u32 num);
-extern NNSG3dGlb data_02150e58;
-typedef struct UnkBBCmd {
-    u32 op;
-    u32 param[2];
-    MtxFx43 mtx;
-    VecFx32 scale;
-} UnkBBCmd;
-extern UnkBBCmd data_0213cc48;
-void func_02075eac(NNSG3dRS *rs, u32 opt) {
-    u32 cmdLen     = 2;
-    VecFx32 *trans = (VecFx32 *) &data_0213cc48.mtx._30;
-    VecFx32 *scale = &data_0213cc48.scale;
-    MtxFx43 *mtx   = &data_0213cc48.mtx;
-    u32 timing;
-    BOOL cbFlag;
+extern s32 func_0206a744(void *);
+extern void *func_02074750(void);
+extern void *func_0207470c(void);
+extern void *func_020747f8(void);
+extern void func_02066fb0(void *, void *);
+extern void func_0206780c(void *, void *, void *);
+extern s32 func_02068038(void *);
+extern void func_02067ef8(void *, void *);
+extern void func_0206cc24(void *, void *, s32);
 
-    if (rs->flag & 0x200) {
-        if (opt == 0x40 || opt == 0x60) {
-            cmdLen++;
-        }
-        if (opt == 0x20 || opt == 0x60) {
-            cmdLen++;
-        }
-        rs->c += cmdLen;
-        return;
+typedef struct {
+    u32 local_f0;
+    u32 local_ec;
+    s32 aiStack_e8[4];
+    u32 uStack_d8;
+    s32 local_d4;
+    s32 local_d0;
+    u32 unk_24;
+    u32 auStack_c8[4];
+    u32 local_b8;
+    u32 local_b4;
+    u32 local_b0;
+    u32 unk_44;
+    u32 auStack_a8[16];
+    u32 auStack_68[17];
+} Locals;
+
+void func_02075eac(s32 *param_1, s32 param_2) {
+    s32 iVar9;
+    u32 *puVar6;
+    s32 *piVar2;
+    u32 *puVar3;
+    s32 iVar4;
+    u32 *puVar5;
+    u32 *puVar7;
+    u32 uVar8;
+    u8 cVar10;
+    Locals L;
+
+    iVar9  = 2;
+    puVar6 = (u32 *) data_0213cc78;
+    piVar2 = (s32 *) data_0213cc84;
+    puVar3 = (u32 *) data_0213cc54;
+    if ((param_1[2] & 0x200) == 0) {
+        goto BIG;
     }
-
-    if (opt == 0x40 || opt == 0x60) {
-        cmdLen++;
-        if (!(rs->flag & 0x100)) {
-            u32 arg;
-            if (opt == 0x40) {
-                arg = rs->c[2];
-            } else {
-                arg = rs->c[3];
-            }
-            func_0207782c(0x14, &arg, 1);
-        }
+    if (param_2 == 0x40 || param_2 == 0x60) {
+        iVar9 = iVar9 + 1;
     }
-
-    cbFlag = CallBackCheck_A(rs, 8, &timing);
-    if (!(rs->flag & 0x100) && !cbFlag) {
-        MtxFx44 m;
-
+    if (param_2 == 0x20 || param_2 == 0x60) {
+        iVar9 = iVar9 + 1;
+    }
+    *param_1 = *param_1 + iVar9;
+    return;
+BIG:
+    if ((param_2 == 0x40 || param_2 == 0x60) && (iVar9 = iVar9 + 1, (param_1[2] & 0x100) == 0)) {
+        if (param_2 == 0x40) {
+            L.local_f0 = *(u8 *) (*param_1 + 2);
+        } else {
+            L.local_f0 = *(u8 *) (*param_1 + 3);
+        }
+        func_0207782c(0x14, &L.local_f0, 1);
+    }
+    if (param_1[0xb] != 0) {
+        cVar10 = *(u8 *) &param_1[0x25];
+    } else {
+        cVar10 = 0;
+    }
+    if (cVar10 == 1) {
+        param_1[2] = param_1[2] & ~0x40;
+        ((void (*)(s32 *)) param_1[0xb])(param_1);
+        if (param_1[0xb] != 0) {
+            cVar10 = *(u8 *) &param_1[0x25];
+        } else {
+            cVar10 = 0;
+        }
+        uVar8 = param_1[2] & 0x40;
+    } else {
+        uVar8 = 0;
+    }
+    if (((param_1[2] & 0x100) == 0) && (uVar8 == 0)) {
         func_02077a28();
-        (*(vu32 *) 0x04000400) = 0x151110;
-        (*(vu32 *) 0x04000400) = 0;
-        (*(vu32 *) 0x04000400) = 0;
-
-        while (func_0206a744(&m)) {
-        }
-
-        if (data_02150e58.flag & 1) {
-            MtxFx44 tmp;
-            func_02066fb0(func_02074750(), &tmp);
-            func_0206780c(&m, &tmp, &m);
-        } else if (data_02150e58.flag & 2) {
-            MtxFx44 tmp;
-            func_02066fb0(&data_02150e58.cameraMtx, &tmp);
-            func_0206780c(&m, &tmp, &m);
-        }
-
-        trans->x = m._30;
-        trans->y = m._31;
-        trans->z = m._32;
-        scale->x = func_02068038((VecFx32 *) &m._00);
-        scale->y = func_02068038((VecFx32 *) &m._10);
-        scale->z = func_02068038((VecFx32 *) &m._20);
-
-        if (m._11 != 0 || m._12 != 0) {
-            func_02067ef8((VecFx32 *) &m._10, (VecFx32 *) &mtx->_10);
-            mtx->_21 = -mtx->_12;
-            mtx->_22 = mtx->_11;
+        puVar5  = (u32 *) 0x04000400;
+        *puVar5 = 0x151110;
+        *puVar5 = 0;
+        *puVar5 = 0;
+        do {
+            iVar4 = func_0206a744(L.aiStack_e8);
+        } while (iVar4 != 0);
+        if ((((Obj *) data_02150e58)->unk_fc & 1) != 0) {
+            puVar5 = (u32 *) func_02074750();
+            func_02066fb0(puVar5, L.auStack_a8);
+            func_0206780c(L.aiStack_e8, L.auStack_a8, L.aiStack_e8);
         } else {
-            func_02067ef8((VecFx32 *) &m._20, (VecFx32 *) &mtx->_20);
-            mtx->_12 = -mtx->_21;
-            mtx->_11 = mtx->_22;
+            if ((((Obj *) data_02150e58)->unk_fc & 2) != 0) {
+                func_02066fb0(data_02150ea4, L.auStack_68);
+                func_0206780c(L.aiStack_e8, L.auStack_68, L.aiStack_e8);
+            }
         }
-
-        if (data_02150e58.flag & 1) {
-            (*(vu32 *) 0x04000400) = 0x171012;
-            func_0206cc24(&data_0213cc48.param[0], &(*(vu32 *) 0x04000400), 8);
-            func_0206cc24(func_0207470c(), &(*(vu32 *) 0x04000400), 0x30);
-            (*(vu32 *) 0x04000400) = 0x1b19;
-            func_0206cc24(&data_0213cc48.mtx, &(*(vu32 *) 0x04000400), 0x3c);
-        } else if (data_02150e58.flag & 2) {
-            (*(vu32 *) 0x04000400) = 0x171012;
-            func_0206cc24(&data_0213cc48.param[0], &(*(vu32 *) 0x04000400), 8);
-            func_0206cc24(func_020747f8(), &(*(vu32 *) 0x04000400), 0x30);
-            (*(vu32 *) 0x04000400) = 0x1b19;
-            func_0206cc24(&data_0213cc48.mtx, &(*(vu32 *) 0x04000400), 0x3c);
+        puVar6[0] = L.local_b8;
+        puVar6[1] = L.local_b4;
+        puVar6[2] = L.local_b0;
+        iVar4     = func_02068038(L.aiStack_e8);
+        piVar2[0] = iVar4;
+        iVar4     = func_02068038(&L.uStack_d8);
+        piVar2[1] = iVar4;
+        iVar4     = func_02068038(L.auStack_c8);
+        piVar2[2] = iVar4;
+        if (L.local_d4 != 0 || L.local_d0 != 0) {
+            func_02067ef8(&L.uStack_d8, puVar3 + 3);
+            puVar3[7] = -puVar3[5];
+            puVar3[8] = puVar3[4];
         } else {
-            func_0206cc24(&data_0213cc48, &(*(vu32 *) 0x04000400), 0x48);
+            func_02067ef8(L.auStack_c8, puVar3 + 6);
+            puVar3[5] = -puVar3[7];
+            puVar3[4] = puVar3[8];
+        }
+        if ((((Obj *) data_02150e58)->unk_fc & 1) != 0) {
+            *(u32 *) 0x04000400 = 0x171012;
+            func_0206cc24(data_0213cc4c, (void *) 0x04000400, 8);
+            puVar7 = (u32 *) func_0207470c();
+            func_0206cc24(puVar7, (void *) 0x04000400, 0x30);
+            *(u32 *) 0x04000400 = 0x1b19;
+            func_0206cc24(data_0213cc54, (void *) 0x04000400, 0x3c);
+        } else {
+            if ((((Obj *) data_02150e58)->unk_fc & 2) != 0) {
+                *(u32 *) 0x04000400 = 0x171012;
+                func_0206cc24(data_0213cc4c, (void *) 0x04000400, 8);
+                puVar7 = (u32 *) func_020747f8();
+                func_0206cc24(puVar7, (void *) 0x04000400, 0x30);
+                *(u32 *) 0x04000400 = 0x1b19;
+                func_0206cc24(data_0213cc54, (void *) 0x04000400, 0x3c);
+            } else {
+                func_0206cc24(data_0213cc48, (void *) 0x04000400, 0x48);
+            }
         }
     }
-
-    cbFlag = CallBackCheck_C(rs, 8, timing);
-    if (opt == 0x20 || opt == 0x60) {
-        cmdLen++;
-        if (!cbFlag && !(rs->flag & 0x100)) {
-            u32 arg = rs->c[2];
-            func_0207782c(0x13, &arg, 1);
-        }
+    if (cVar10 == 3) {
+        param_1[2] = param_1[2] & ~0x40;
+        ((void (*)(s32 *)) param_1[0xb])(param_1);
+        uVar8 = param_1[2] & 0x40;
+    } else {
+        uVar8 = 0;
     }
-    rs->c += cmdLen;
+    if (((param_2 == 0x20 || param_2 == 0x60) && (iVar9 = iVar9 + 1, uVar8 == 0)) && ((param_1[2] & 0x100) == 0)) {
+        L.local_ec = *(u8 *) (*param_1 + 2);
+        func_0207782c(0x13, &L.local_ec, 1);
+    }
+    *param_1 = *param_1 + iVar9;
 }

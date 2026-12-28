@@ -1,13 +1,12 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0211c004 from projets/nintendogs-shiba-friends/src/donor/func_0211c004.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned int u32;
-typedef signed int s32;
-typedef signed long long s64;
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020d2b80 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 extern void func_0206823c(s32 *a, s32 *b, s32 *c);
 extern s32 func_02068038(s32 *a);
 extern s32 func_02067ca0(s32 a, s32 b);
 extern void func_02068270(s32 *a, s32 *b, s32 *c);
+
 void func_020bc788(s32 *param_1) {
     s32 base;
     s32 iVar3;
@@ -35,15 +34,15 @@ void func_020bc788(s32 *param_1) {
                 iVar3 = func_02068038(uStk);
                 if (iVar3 > iVar8) {
                     iVar3   = func_02067ca0(iVar8, iVar3);
-                    uStk[0] = ((u32) ((((s64) (s32) (uStk[0]) * (s64) (s32) (iVar3)) + 0x800) >> 12));
-                    uStk[1] = ((u32) ((((s64) (s32) (uStk[1]) * (s64) (s32) (iVar3)) + 0x800) >> 12));
-                    uStk[2] = ((u32) ((((s64) (s32) (uStk[2]) * (s64) (s32) (iVar3)) + 0x800) >> 12));
+                    uStk[0] = ((u32) ((((s64) (s32) (uStk[0]) * (s64) (s32) iVar3) + 0x800) >> 12));
+                    uStk[1] = ((u32) ((((s64) (s32) (uStk[1]) * (s64) (s32) iVar3) + 0x800) >> 12));
+                    uStk[2] = ((u32) ((((s64) (s32) (uStk[2]) * (s64) (s32) iVar3) + 0x800) >> 12));
                     func_02068270(piVar5, uStk, piVar7);
                 } else if (iVar3 < iVar9) {
                     iVar3   = func_02067ca0(iVar9, iVar3);
-                    uStk[0] = ((u32) ((((s64) (s32) (uStk[0]) * (s64) (s32) (iVar3)) + 0x800) >> 12));
-                    uStk[1] = ((u32) ((((s64) (s32) (uStk[1]) * (s64) (s32) (iVar3)) + 0x800) >> 12));
-                    uStk[2] = ((u32) ((((s64) (s32) (uStk[2]) * (s64) (s32) (iVar3)) + 0x800) >> 12));
+                    uStk[0] = ((u32) ((((s64) (s32) (uStk[0]) * (s64) (s32) iVar3) + 0x800) >> 12));
+                    uStk[1] = ((u32) ((((s64) (s32) (uStk[1]) * (s64) (s32) iVar3) + 0x800) >> 12));
+                    uStk[2] = ((u32) ((((s64) (s32) (uStk[2]) * (s64) (s32) iVar3) + 0x800) >> 12));
                     func_02068270(piVar5, uStk, piVar7);
                 }
             }

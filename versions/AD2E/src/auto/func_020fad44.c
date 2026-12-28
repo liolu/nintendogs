@@ -1,12 +1,13 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020fad44 from projets/nintendogs-dachshund/src/auto/func_020fad44.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_02081380(M2C_UNK);
-extern s32 *data_0215a02c;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+void func_02081380(M2C_UNK);
+
 void func_020fad44(void) {
-    if (data_0215a02c == ((void *) 0)) {
+    if (data_0215a02c == NULL) {
         return;
     }
     func_02081380(*data_0215a02c);

@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* NNSi_G3dAnmObjInitNsBva from projets/blue-dragon-awakened-shadow/src/auto/NNSi_G3dAnmObjInitNsBva.c (same code in another
- * game of this workspace), reused by tools/donor_match.py */
+/* func_0207091c from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g3d/g3d_anm_vis.c (license: none),
+ * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;

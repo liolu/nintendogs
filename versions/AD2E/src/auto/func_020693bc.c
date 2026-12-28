@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020057b4 from projets/code-lyoko/src/donor/func_020057b4.c (same code in another game of this workspace), reused by
- * tools/donor_match.py */
+/* GX_SetBankForClearImage from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/gx/gx_vramcnt.c (license: none),
+ * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -24,7 +24,7 @@ typedef struct {
 } UnkGxVramState;
 extern UnkGxVramState data_0214f450;
 extern UnkGxVramState data_0214f450;
-extern void func_02069de4(u32 lcdc);
+void func_02069de4(u32 lcdc);
 void func_020693bc(s32 clearImage) {
     data_0214f450.lcdc       = ~clearImage & (data_0214f450.lcdc | data_0214f450.clearImage);
     data_0214f450.clearImage = clearImage;

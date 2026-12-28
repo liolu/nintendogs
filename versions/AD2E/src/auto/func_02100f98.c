@@ -1,12 +1,11 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020dcf60 from projets/nintendogs-shiba-friends/src/donor/func_020dcf60.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef signed long long s64;
-typedef int BOOL;
+/* compiler: 1.2/base */
+/* func_020ef2c8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+extern s32 data_02131758[];
+
 typedef s32 fx32;
 typedef s64 fx64;
 typedef struct {
@@ -18,24 +17,27 @@ typedef struct {
 typedef struct {
     fx32 _00, _01, _02, _10, _11, _12, _20, _21, _22, _30, _31, _32;
 } MtxFx43;
+
 typedef struct {
-    u32 hdr;
-    s32 id[6];
-    s32 inited[6];
-    MtxFx43 rec[6];
-    VecFx32 pos[6];
-    VecFx32 vel[6];
-    s16 *len;
+    u32 hdr;            /* 0x000 */
+    s32 id[6];          /* 0x004 */
+    s32 inited[6];      /* 0x01c */
+    MtxFx43 rec[6];     /* 0x034 */
+    VecFx32 pos[6];     /* 0x154 */
+    VecFx32 vel[6];     /* 0x19c */
+    s16 *len;           /* 0x1e4 */
 } JointTbl;
+
 typedef struct {
-    u8 pad00[0x90];
-    s16 mode;
+    u8 unk_00[0x90];
+    s16 mode;           /* 0x090 */
     u8 pad92[0xbc - 0x92];
-    VecFx32 trans;
-    MtxFx33 rot;
+    VecFx32 trans;      /* 0x0bc */
+    MtxFx33 rot;        /* 0x0c8 */
     u8 padec[0x214 - 0xec];
-    JointTbl *tbl;
+    JointTbl *tbl;      /* 0x214 */
 } Model;
+
 typedef struct {
     u8 b0;
     u8 id;
@@ -43,23 +45,57 @@ typedef struct {
 typedef struct {
     Info *info;
 } Node;
-extern Model *data_027c0b64;
-extern s32 data_02131758[];
-extern void func_01ff8058(const VecFx32 *v, const MtxFx33 *m, VecFx32 *out);
-extern void func_02068270(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern void func_0206823c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern void func_0206810c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern void func_02067ef8(const VecFx32 *a, VecFx32 *out);
+
+extern void func_01ff8058(const VecFx32 *v, const MtxFx33 *m, VecFx32 *out);   /* MTX_MultVec33 */
+extern void func_02068270(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);    /* VEC_Add */
+extern void func_0206823c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);    /* VEC_Subtract */
+extern void func_0206810c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);    /* VEC_CrossProduct */
+extern void func_02067ef8(const VecFx32 *a, VecFx32 *out);                     /* VEC_Normalize */
+
 static inline void VEC_Set(VecFx32 *a, fx32 x, fx32 y, fx32 z) {
     a->x = x;
     a->y = y;
     a->z = z;
 }
+
 static inline void VecScale(VecFx32 *v, fx32 s) {
     v->x = ((fx32) (((fx64) (v->x) * (s) + 0x800LL) >> 12));
     v->y = ((fx32) (((fx64) (v->y) * (s) + 0x800LL) >> 12));
     v->z = ((fx32) (((fx64) (v->z) * (s) + 0x800LL) >> 12));
 }
+
+static inline void MtxTranspose33To43(const MtxFx33 *src, MtxFx43 *dst) {
+    dst->_00 = src->_00;
+    dst->_01 = src->_10;
+    dst->_02 = src->_20;
+    dst->_10 = src->_01;
+    dst->_11 = src->_11;
+    dst->_12 = src->_21;
+    dst->_20 = src->_02;
+    dst->_21 = src->_12;
+    dst->_22 = src->_22;
+    dst->_30 = 0;
+    dst->_31 = 0;
+    dst->_32 = 0;
+}
+
+/* (('BOOL big;', 'MtxFx43 *rec;', 's32 i;', 's32 k;', 'JointTbl *t;', 's32 len;', 'Model *obj;'), 0, 0, 1, 0) */
+static inline fx32 ClampLo(fx32 v, fx32 lo) {
+    if (v < lo) {
+        v = lo;
+    }
+    return v;
+}
+static inline fx32 ClampHi(fx32 v, fx32 hi) {
+    if (v > hi) {
+        v = hi;
+    }
+    return v;
+}
+
+/* (('t01 = src->_01;', 't12 = src->_12;', 't02 = src->_02;'), ('dst->_01 = src->_10;', 'dst->_02 = src->_20;', 'dst->_12 =
+ * src->_21;', 'dst->_20 = t02;', 'dst->_21 = t12;', 'dst->_10 = t01;', 'dst->_00 = src->_00;', 'dst->_11 = src->_11;',
+ * 'dst->_22 = src->_22;'), 0, 0) */
 static inline void Tr_1(const MtxFx33 *src, MtxFx43 *dst) {
     fx32 t01;
     fx32 t02;
@@ -80,6 +116,7 @@ static inline void Tr_1(const MtxFx33 *src, MtxFx43 *dst) {
     dst->_31 = 0;
     dst->_32 = 0;
 }
+
 void func_02100f98(Node *node, MtxFx43 *mtx) {
     MtxFx43 m;
     VecFx32 a;
@@ -91,7 +128,7 @@ void func_02100f98(Node *node, MtxFx43 *mtx) {
     VecFx32 w;
     VecFx32 v;
     VecFx32 d;
-    Model *const obj = data_027c0b64;
+    Model *const obj = ((Model *) data_027c0b64);
     JointTbl *t      = obj->tbl;
     BOOL big;
     s32 k;
@@ -210,19 +247,19 @@ void func_02100f98(Node *node, MtxFx43 *mtx) {
         func_02068270(&y, &w, &y);
     }
     if (x.x > 40) {
-        big = 1;
+        big = TRUE;
     } else if (x.x < -40) {
-        big = 1;
+        big = TRUE;
     } else if (x.y > 40) {
-        big = 1;
+        big = TRUE;
     } else if (x.y < -40) {
-        big = 1;
+        big = TRUE;
     } else if (x.z > 40) {
-        big = 1;
+        big = TRUE;
     } else if (x.z < -40) {
-        big = 1;
+        big = TRUE;
     } else {
-        big = 0;
+        big = FALSE;
     }
     if (big) {
         func_02067ef8(&x, &x);

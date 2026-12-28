@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200372c from projets/code-lyoko/src/donor/func_0200372c.c (same code in another game of this workspace), reused by
+/* MTX_Inverse33 from https://github.com/ntrtwl/NitroSDK libraries/fx/src/fx_mtx33.c (license: none), reused by
  * tools/donor_match.py */
 typedef signed long s32;
 typedef signed long long int s64;

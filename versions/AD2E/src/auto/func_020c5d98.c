@@ -1,11 +1,13 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02064108 from projets/children-of-mana/src/auto/func_02064108.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef int s32;
 extern const u8 data_0212c70c[724];
 extern const u8 data_0212c70c[724];
+
+/* func_0207b024 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/snd/snd_util.c (license: none), reused by
+ * tools/donor_match.py */
 u16 func_020c5d98(s32 decibel) {
     u8 volume;
     s32 shift;

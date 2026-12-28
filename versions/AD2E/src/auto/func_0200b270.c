@@ -1,9 +1,6 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200b270 from projets/nintendogs-shiba-friends/src/donor/func_0200b270.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed int s32;
-typedef signed long long s64;
-typedef int BOOL;
+/* compiler: 1.2/base */
+/* func_0200b280 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 typedef s32 fx32;
 typedef s64 fx64;
 typedef struct {

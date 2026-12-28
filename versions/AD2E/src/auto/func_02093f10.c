@@ -1,11 +1,22 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020f46d0 from projets/nintendogs-shiba-friends/src/donor/func_020f46d0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed int s32;
-extern u8 data_027c005c[];
+/* compiler: 1.2/base */
+/* func_020dc624 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+    u8 unk_10[0x64];
+    s32 unk_74;
+    s32 unk_78;
+    s32 unk_7c;
+} Obj;
+
 extern void func_02094204(u32 p);
+
 void func_02093f10(u32 param_1, u32 param_2, u32 *param_3, s32 *param_4) {
     u32 *p3c;
     u32 uVar3;
@@ -27,10 +38,10 @@ void func_02093f10(u32 param_1, u32 param_2, u32 *param_3, s32 *param_4) {
         p = p1c;
         do {
             func_02094204(p);
-            iVar2 = *(s32 *) (w + 0xc);
-            if (((iVar2 >= 30) || (iVar2 + (*(s32 *) (w + 4) + *(s32 *) (w + 8)) >= 50) ||
-                 (*(s32 *) (w + 0x74) + (*(s32 *) (w + 0x7c) + *(s32 *) (w + 0x78)) >= 30)) &&
-                ((*(s32 *) (w + 8) >= 64) || (iVar2 >= 64))) {
+            iVar2 = ((Obj *) w)->unk_0c;
+            if (((iVar2 >= 30) || (iVar2 + (((Obj *) w)->unk_04 + ((Obj *) w)->unk_08) >= 50) ||
+                 (((Obj *) w)->unk_74 + (((Obj *) w)->unk_7c + ((Obj *) w)->unk_78) >= 30)) &&
+                ((((Obj *) w)->unk_08 >= 64) || (iVar2 >= 64))) {
                 *p3c = uVar3;
                 break;
             }

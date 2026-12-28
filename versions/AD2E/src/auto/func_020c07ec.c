@@ -1,7 +1,8 @@
-/* func_02004414 from projets/blue-dragon-awakened-shadow/src/auto/func_02004414.c (same code in another game of this
- * workspace), reused by tools/donor_match.py */
-typedef unsigned short u16;
-extern u16 data_02155664;
-u16 func_020c07ec(void) {
-    return data_02155664;
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+s32 func_020c07ec(void) {
+    return (s32) ((u16) data_02155664);
 }

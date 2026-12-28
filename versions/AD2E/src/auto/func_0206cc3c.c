@@ -1,7 +1,11 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0205a1a4 from projets/children-of-mana/src/auto/func_0205a1a4.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
 typedef unsigned int u32;
+
+// clang-format on
+typedef unsigned char u8;
+
+/* MI_CpuFill from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/mi/cpumem.c (license: none), reused by
+ * tools/donor_match.py */
 // clang-format off
 asm void func_0206cc3c(register u32 value, register void* dest, register u32 count) {
     stmdb   sp!, {r4, r5, r6, r7, r8, r9}
@@ -26,4 +30,3 @@ asm void func_0206cc3c(register u32 value, register void* dest, register u32 cou
     ldmia   sp!, {r4, r5, r6, r7, r8, r9}
     bx      lr
 }
-// clang-format on

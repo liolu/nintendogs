@@ -1,7 +1,8 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-extern s32 data_0214fe04;
+#include "globals.h"
 
 s32 func_02070320(void) {
     s32 var_r0;

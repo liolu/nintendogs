@@ -1,194 +1,171 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0202f344 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_0214da84[];
-extern char data_0215a04c[];
-// clang-format off
-asm void func_0202f024(void) {
-    ldr r2, =data_0215a04c
-    ldr r2, [r2, #0x0]
-    ldrh r2, [r2, #0x0]
-    cmp r2, #0x11
-    bne L_0202f04c
-    ldr r2, [r0, #0x9e8]
-    ldrb r2, [r2, #0x72]
-    cmp r2, #0x4
-    moveq r0, #0x0
-    bxeq lr
-L_0202f04c:
-    cmp r1, #0x8
-    addls pc, pc, r1, lsl #0x2
-    b L_0202f298
-L_0202f058:
-    b L_0202f07c
-    b L_0202f1dc
-    b L_0202f1ec
-    b L_0202f1fc
-    b L_0202f20c
-    b L_0202f268
-    b L_0202f278
-    b L_0202f288
-    b L_0202f290
-L_0202f07c:
-    ldr r2, =data_0214da84
-    ldr r1, =0x10dcd
-    ldr r3, [r2, #0x0]
-    ldr r2, [r3, #0x0]
-    mul r1, r2, r1
-    add r2, r1, #0x1
-    mov r1, r2, lsl #0x10
-    mov r1, r1, lsr #0x1e
-    mov r1, r1, lsl #0x10
-    mov r1, r1, lsr #0x10
-    str r2, [r3, #0x0]
-    cmp r1, #0x3
-    addls pc, pc, r1, lsl #0x2
-    b L_0202f298
-L_0202f0b4:
-    b L_0202f0c4
-    b L_0202f0d4
-    b L_0202f0e4
-    b L_0202f0e4
-L_0202f0c4:
-    ldr r1, =0x225
-    strh r1, [r0, #0xea]
-    mov r0, #0x1
-    bx lr
-L_0202f0d4:
-    ldr r1, =0x226
-    strh r1, [r0, #0xea]
-    mov r0, #0x1
-    bx lr
-L_0202f0e4:
-    mov r1, #0x224
-    strh r1, [r0, #0xea]
-    ldrsh r3, [r0, #0xf0]
-    cmp r3, #0x4
-    blt L_0202f104
-    cmp r3, #0x8
-    movle r1, #0x1
-    ble L_0202f144
-L_0202f104:
-    cmp r3, #0x57
-    moveq r1, #0x1
-    beq L_0202f144
-    ldrsh r2, [r0, #0xea]
-    cmp r2, #0xf
-    blt L_0202f128
-    cmp r2, #0x4b
-    movle r1, #0x1
-    ble L_0202f144
-L_0202f128:
-    ldr r1, =0x119
-    cmp r2, r1
-    blt L_0202f140
-    cmp r2, #0x13c
-    movle r1, #0x1
-    ble L_0202f144
-L_0202f140:
-    mov r1, #0x0
-L_0202f144:
-    cmp r1, #0x0
-    movne r1, #0x0
-    bne L_0202f1a4
-    ldrsh r2, [r0, #0xea]
-    ldr r1, =0x478
-    cmp r2, r1
-    blt L_0202f170
-    ldr r1, =0x47e
-    cmp r2, r1
-    movle r1, #0x0
-    ble L_0202f1a4
-L_0202f170:
-    ldr r1, =0x4c7
-    cmp r2, r1
-    blt L_0202f18c
-    ldr r1, =0x4ca
-    cmp r2, r1
-    movle r1, #0x0
-    ble L_0202f1a4
-L_0202f18c:
-    cmp r3, #0x53
-    moveq r1, #0x0
-    beq L_0202f1a4
-    cmp r3, #0x54
-    moveq r1, #0x0
-    movne r1, #0x1
-L_0202f1a4:
-    cmp r1, #0x0
-    beq L_0202f1d4
-    add r2, r0, #0xa8
-    mov r3, #0x0
-    swpb r1, r3, [r2]
-    add r1, r0, #0x100
-    strh r3, [r1, #0x12]
-    mov r1, #0xb
-    strh r1, [r0, #0xf0]
-    add r1, r0, #0xa5
-    mov r0, #0x3
-    swpb r0, r0, [r1]
-L_0202f1d4:
-    mov r0, #0x1
-    bx lr
-L_0202f1dc:
-    ldr r1, =0x22f
-    strh r1, [r0, #0xea]
-    mov r0, #0x1
-    bx lr
-L_0202f1ec:
-    ldr r1, =0x233
-    strh r1, [r0, #0xea]
-    mov r0, #0x1
-    bx lr
-L_0202f1fc:
-    ldr r1, =0x236
-    strh r1, [r0, #0xea]
-    mov r0, #0x1
-    bx lr
-L_0202f20c:
-    ldr r2, =data_0214da84
-    ldr r1, =0x10dcd
-    ldr r3, [r2, #0x0]
-    ldr r2, [r3, #0x0]
-    mul r1, r2, r1
-    add r2, r1, #0x1
-    mov r1, r2, lsl #0x10
-    mov r1, r1, lsr #0x1f
-    mov r1, r1, lsl #0x10
-    str r2, [r3, #0x0]
-    movs r1, r1, lsr #0x10
-    beq L_0202f248
-    cmp r1, #0x1
-    beq L_0202f258
-    b L_0202f298
-L_0202f248:
-    ldr r1, =0x23b
-    strh r1, [r0, #0xea]
-    mov r0, #0x1
-    bx lr
-L_0202f258:
-    mov r1, #0x23c
-    strh r1, [r0, #0xea]
-    mov r0, #0x1
-    bx lr
-L_0202f268:
-    ldr r1, =0x243
-    strh r1, [r0, #0xea]
-    mov r0, #0x1
-    bx lr
-L_0202f278:
-    mov r1, #0x244
-    strh r1, [r0, #0xea]
-    mov r0, #0x1
-    bx lr
-L_0202f288:
-    mov r0, #0x0
-    bx lr
-L_0202f290:
-    mov r0, #0x0
-    bx lr
-L_0202f298:
-    mov r0, #0x0
-    bx lr
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+    u8 unk_ec[0x4];
+    s16 unk_f0;
+    u8 unk_f2[0x20];
+    u16 unk_112;
+    u8 unk_114[0x8d4];
+    u8 *unk_9e8;
+} Obj;
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+static inline void SwapR1(u8 *p, u32 v) {
+    *(u8 *) p = (u8) v;
+}
+
+u32 func_0202f024(u8 *param_1, u32 param_2) {
+    s32 sVal;
+    s32 hVal;
+    s32 f;
+    s32 act;
+    u32 t;
+    u32 sel;
+
+    if (*data_0215a04c == 0x11 && *(u8 *) (((Obj *) param_1)->unk_9e8 + 0x72) == 4) {
+        return 0;
+    }
+    switch (param_2) {
+        case 0:
+            t              = *data_0214da84 * 0x10dcd + 1;
+            *data_0214da84 = t;
+            sel            = (u16) ((t << 16) >> 30);
+            switch (sel) {
+                case 0:
+                    ((Obj *) param_1)->unk_ea = 0x225;
+                    return 1;
+                case 1:
+                    ((Obj *) param_1)->unk_ea = 0x226;
+                    return 1;
+                case 2:
+                case 3:
+                    break;
+                default:
+                    goto ret0;
+            }
+            ((Obj *) param_1)->unk_ea = 0x224;
+            sVal                      = ((Obj *) param_1)->unk_f0;
+            if (sVal < 4) {
+                goto a2;
+            }
+            if (sVal <= 8) {
+                f = 1;
+                goto j1;
+            }
+        a2:
+            if (sVal == 87) {
+                f = 1;
+                goto j1;
+            }
+            hVal = ((Obj *) param_1)->unk_ea;
+            if (hVal < 15) {
+                goto b2;
+            }
+            if (hVal <= 75) {
+                f = 1;
+                goto j1;
+            }
+        b2:
+            if (hVal < 281) {
+                goto b3;
+            }
+            if (hVal <= 316) {
+                f = 1;
+                goto j1;
+            }
+        b3:
+            f = 0;
+        j1:
+            if (f != 0) {
+                act = 0;
+                goto jt;
+            }
+            hVal = ((Obj *) param_1)->unk_ea;
+            if (hVal < 1144) {
+                goto c2;
+            }
+            if (hVal <= 1150) {
+                act = 0;
+                goto jt;
+            }
+        c2:
+            if (hVal < 1223) {
+                goto c3;
+            }
+            if (hVal <= 1226) {
+                act = 0;
+                goto jt;
+            }
+        c3:
+            if (sVal == 83) {
+                act = 0;
+                goto jt;
+            }
+            if (sVal == 84) {
+                act = 0;
+                goto jt;
+            }
+            act = 1;
+        jt:
+            if (act == 0) {
+                goto ret1;
+            }
+            SwapR1((u8 *) (param_1 + 0xa8), 0);
+            ((Obj *) param_1)->unk_112 = 0;
+            ((Obj *) param_1)->unk_f0  = 11;
+            SwapByte(3, (u8 *) (param_1 + 0xa5));
+        ret1:
+            return 1;
+        case 1:
+            ((Obj *) param_1)->unk_ea = 0x22f;
+            return 1;
+        case 2:
+            ((Obj *) param_1)->unk_ea = 0x233;
+            return 1;
+        case 3:
+            ((Obj *) param_1)->unk_ea = 0x236;
+            return 1;
+        case 4:
+            t              = *data_0214da84 * 0x10dcd + 1;
+            *data_0214da84 = t;
+            sel            = (u16) ((t << 16) >> 31);
+            if (sel == 0) {
+                goto c4a;
+            }
+            if (sel != 1) {
+                goto ret0;
+            }
+            goto c4b;
+        c4a:
+            ((Obj *) param_1)->unk_ea = 0x23b;
+            return 1;
+        c4b:
+            ((Obj *) param_1)->unk_ea = 0x23c;
+            return 1;
+        case 5:
+            ((Obj *) param_1)->unk_ea = 0x243;
+            return 1;
+        case 6:
+            ((Obj *) param_1)->unk_ea = 0x244;
+            return 1;
+        case 7:
+            return 0;
+        case 8:
+            return 0;
+        default:
+            goto ret0;
+    }
+ret0:
+    return 0;
+}

@@ -1,11 +1,13 @@
-#include "m2c.h"
+/* compiler: 1.2/base */
+/* func_020805c0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_020806e0(void) {
-    mrc p15, 0, r0, c9, c1, 0
-    ldr r1, =0xfffff000
-    and r0, r0, r1
-    bx lr
+u32 func_020806e0(void) {
+    u32 m;
+    u32 r;
+    asm {
+        mrc p15, 0, r, c9, c1, 0
+        ldr m, =0xfffff000
+    }
+    return r & m;
 }
-// clang-format on

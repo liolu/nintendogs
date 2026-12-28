@@ -1,9 +1,13 @@
-/* func_020bac9c from projets/nintendogs-dachshund/src/auto/func_020bac9c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-s32 func_020bac9c(void *arg0) {
-    if ((s32) (*(s32 *) ((s8 *) (arg0) + (8))) >= (s32) (*(*(s32 **) ((s8 *) (arg0) + (0))) - 1)) {
+#include "m2c.h"
+
+typedef struct {
+    s32 *unk_00;
+    u8 unk_04[0x4];
+    s32 unk_08;
+} Obj;
+
+s32 func_020bac9c(Obj *arg0) {
+    if ((s32) arg0->unk_08 >= (s32) (*arg0->unk_00 - 1)) {
         return 1;
     }
     return 0;

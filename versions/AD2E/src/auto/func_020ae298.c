@@ -1,52 +1,57 @@
-/* func_020ae298 from projets/nintendogs-dachshund/src/auto/func_020ae298.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern char data_0213eac0[];
-// clang-format off
-asm void func_020ae298(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    ldr r2, =data_0213eac0
-    mov ip, #0x800
-    add r3, r2, r0, lsl #0x4
-    ldr r4, [r3, #0x8]
-    mov r5, #0x29
-    str r4, [r1, #0xf8]
-    ldr r7, [r3, #0x8]
-    ldr r6, [r2, r0, lsl #0x4]
-    mov r4, #0x5000
-    str r7, [r1, #0xfc]
-    str r6, [r1, #0x100]
-    str r7, [r1, #0x104]
-    ldr r7, [r3, #0x8]
-    mov lr, #0x4
-    mov r6, r7, asr #0x1f
-    mov r6, r6, lsl #0xb
-    mov r8, r7, lsl #0xb
-    adds r8, r8, ip
-    orr r6, r6, r7, lsr #0x15
-    adc r6, r6, #0x0
-    mov r7, r8, lsr #0xc
-    orr r7, r7, r6, lsl #0x14
-    str r7, [r1, #0x120]
-    str r5, [r1, #0x108]
-    str r5, [r1, #0x10c]
-    str r5, [r1, #0x110]
-    str r4, [r1, #0x114]
-    str r5, [r1, #0x118]
-    str r5, [r1, #0x11c]
-    ldr r4, [r3, #0xc]
-    add ip, r1, #0x160
-    str r4, [r1, #0x128]
-    ldr r0, [r2, r0, lsl #0x4]
-    mov r2, #0x0
-    str r0, [r1, #0x124]
-    str lr, [r1, #0x12c]
-    swpb r0, r2, [ip]
-    mov r0, #0x2
-    str r2, [r1, #0x168]
-    ldr r2, [r3, #0x4]
-    str r2, [r1, #0xac]
-    strh r0, [r1, #0xa6]
-    ldmfd sp!, {r4, r5, r6, r7, r8, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020c4690 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0xa6];
+    u16 unk_a6;
+    u8 unk_a8[0x4];
+    u32 unk_ac;
+    u8 unk_b0[0x48];
+    u32 unk_f8;
+    u32 unk_fc;
+    u32 unk_100;
+    u32 unk_104;
+    u32 unk_108;
+    u32 unk_10c;
+    u32 unk_110;
+    u32 unk_114;
+    u32 unk_118;
+    u32 unk_11c;
+    u32 unk_120;
+    u32 unk_124;
+    u32 unk_128;
+    u32 unk_12c;
+    u8 unk_130[0x30];
+    u8 unk_160;
+    u8 unk_161[0x7];
+    u32 unk_168;
+} Obj;
+
+extern u32 data_0213eac0[];
+
+void func_020ae298(s32 param_1, Obj *param_2) {
+    u32 *e = (u32 *) ((u8 *) data_0213eac0 + param_1 * 16);
+    u32 t;
+    u32 e0;
+    param_2->unk_f8  = e[2];
+    t                = e[2];
+    e0               = *(u32 *) ((u8 *) data_0213eac0 + param_1 * 16);
+    param_2->unk_fc  = t;
+    param_2->unk_100 = e0;
+    param_2->unk_104 = t;
+    param_2->unk_120 = (u32) (((s64) (s32) e[2] * 2048 + 2048) >> 12);
+    param_2->unk_108 = 41;
+    param_2->unk_10c = 41;
+    param_2->unk_110 = 41;
+    param_2->unk_114 = 20480;
+    param_2->unk_118 = 41;
+    param_2->unk_11c = 41;
+    param_2->unk_128 = e[3];
+    param_2->unk_124 = *(u32 *) ((u8 *) data_0213eac0 + param_1 * 16);
+    param_2->unk_12c = 4;
+    param_2->unk_160 = 0;
+    param_2->unk_168 = 0;
+    param_2->unk_ac  = e[1];
+    param_2->unk_a6  = 2;
 }
-// clang-format on

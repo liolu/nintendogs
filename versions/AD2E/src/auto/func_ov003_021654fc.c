@@ -1,13 +1,19 @@
-/* compiler: 1.2/sp2p3 */
-#include "m2c.h"
+/* compiler: 1.2/base */
+/* func_ov003_0216745c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-void func_02026b9c(void *);
-void func_02025538(void *);
-void func_02020758(void *);
+typedef struct {
+    u8 unk_00[0x152];
+    u16 unk_152;
+} Obj;
 
-void func_ov003_021654fc(void *arg0) {
-    *(s16 *) ((u8 *) arg0 + 0x152) = 0x0;
-    func_02026b9c(arg0);
-    func_02025538(arg0);
-    func_02020758(arg0);
+extern void func_02026b9c(u32 p);
+extern u8 func_02025538(u32 p);
+extern void func_02020758(u32 p);
+
+void func_ov003_021654fc(Obj *param_1) {
+    param_1->unk_152 = 0;
+    func_02026b9c((u32) (u8 *) param_1);
+    func_02025538((u32) (u8 *) param_1);
+    func_02020758((u32) (u8 *) param_1);
 }

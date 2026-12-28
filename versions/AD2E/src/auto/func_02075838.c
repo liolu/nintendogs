@@ -1,14 +1,14 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0206c970 from projets/children-of-mana/src/auto/func_0206c970.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef signed long long s64;
-typedef volatile u8 vu8;
-typedef volatile u32 vu32;
-extern u32 data_021524c0[];
-extern u32 data_02152500[];
+/* compiler: 1.2/base */
+/* func_020756e0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u8 unk_02;
+} Obj;
+
 extern void func_0206cc3c(u32 a, u32 *b, u32 c);
 extern void func_02077a28(void);
 extern void func_0206a4ac(u32 a);
@@ -16,18 +16,22 @@ extern void func_0206a490(u32 a);
 extern u32 func_0206a744(u32 a);
 extern u32 func_0206a6fc(u32 a);
 extern void func_0206a4c8(u32 *a);
+
 typedef struct {
     u8 *c;
     u32 *rs1;
     u8 pad[0xcc - 8];
     u32 isEvpCached[8];
 } RS;
+
 static inline u32 BitVecCheck(const u32 *vec, u32 idx) {
     return vec[idx >> 5] & (1 << (idx & 31));
 }
+
 static inline void BitVecSet(u32 *vec, u32 idx) {
     vec[idx >> 5] |= 1 << (idx & 31);
 }
+
 void func_02075838(u32 *P) {
     s64 K;
     u32 flag;
@@ -90,19 +94,19 @@ void func_02075838(u32 *P) {
             func_0206a490(piv + a * 84 + 48);
         }
         r5w = (u32 *) ((u8 *) data_02152500 + t100);
-        K   = (s32) ((u32) * (vu8 *) (r8 + 2) << 4);
-        acc[0] += (((s64) (s32) (K) * (s32) (r6w[0])) >> 12);
-        acc[1] += (((s64) (s32) (K) * (s32) (r6w[1])) >> 12);
-        acc[2] += (((s64) (s32) (K) * (s32) (r6w[2])) >> 12);
-        acc[3] += (((s64) (s32) (K) * (s32) (r6w[4])) >> 12);
-        acc[4] += (((s64) (s32) (K) * (s32) (r6w[5])) >> 12);
-        acc[5] += (((s64) (s32) (K) * (s32) (r6w[6])) >> 12);
-        acc[6] += (((s64) (s32) (K) * (s32) (r6w[8])) >> 12);
-        acc[7] += (((s64) (s32) (K) * (s32) (r6w[9])) >> 12);
-        acc[8] += (((s64) (s32) (K) * (s32) (r6w[10])) >> 12);
-        acc[9] += (((s64) (s32) (K) * (s32) (r6w[12])) >> 12);
-        acc[10] += (((s64) (s32) (K) * (s32) (r6w[13])) >> 12);
-        acc[11] += (((s64) (s32) (K) * (s32) (r6w[14])) >> 12);
+        K   = (s32) ((u32) ((Obj *) r8)->unk_02 << 4);
+        acc[0] += (((s64) (s32) K * (s32) (r6w[0])) >> 12);
+        acc[1] += (((s64) (s32) K * (s32) (r6w[1])) >> 12);
+        acc[2] += (((s64) (s32) K * (s32) (r6w[2])) >> 12);
+        acc[3] += (((s64) (s32) K * (s32) (r6w[4])) >> 12);
+        acc[4] += (((s64) (s32) K * (s32) (r6w[5])) >> 12);
+        acc[5] += (((s64) (s32) K * (s32) (r6w[6])) >> 12);
+        acc[6] += (((s64) (s32) K * (s32) (r6w[8])) >> 12);
+        acc[7] += (((s64) (s32) K * (s32) (r6w[9])) >> 12);
+        acc[8] += (((s64) (s32) K * (s32) (r6w[10])) >> 12);
+        acc[9] += (((s64) (s32) K * (s32) (r6w[12])) >> 12);
+        acc[10] += (((s64) (s32) K * (s32) (r6w[13])) >> 12);
+        acc[11] += (((s64) (s32) K * (s32) (r6w[14])) >> 12);
         r8 = r8 + 3;
         if (flag == 0) {
             while (func_0206a6fc((u32) r5w) != 0) {

@@ -1,49 +1,62 @@
-/* compiler: 1.2/sp2p3 */
-/* func_021191e8 from projets/nintendogs-dachshund/src/auto/func_021191e8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef unsigned short u16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_0208f350(M2C_UNK);
-extern void func_021106d8(void);
-extern void func_0211371c(void);
-extern void func_021192e8(void);
-extern u16 data_0214d5fc;
-extern M2C_UNK data_0214d624;
-void func_021191e8(s32 arg0) {
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+    s16 unk_06;
+    u8 unk_08[0x14];
+    s16 unk_1c;
+    s16 unk_1e;
+    s16 unk_20;
+    s16 unk_22;
+} Obj;
+
+void func_0208f350(M2C_UNK);
+void func_021106d8(void);
+void func_0211371c(void);
+void func_021192e8(void);
+
+void func_021191e8(Obj *arg0) {
     s16 temp_r0;
 
     if ((u16) (data_0214d5fc & 0xC0B) != 0) {
-        (*(s16 *) ((s8 *) (arg0) + (0x1E))) = 2;
+        arg0->unk_1e = 2;
         func_0208f350(1);
     }
-    if ((s32) (*(s16 *) ((s8 *) (arg0) + (0x1E))) < 2) {
-        (*(s16 *) ((s8 *) (arg0) + (0x1C))) = (s16) ((*(s16 *) ((s8 *) (arg0) + (0x1C))) + 1);
-        temp_r0                             = (*(s16 *) ((s8 *) (arg0) + (0x20)));
+    if ((s32) arg0->unk_1e < 2) {
+        arg0->unk_1c = (s16) (arg0->unk_1c + 1);
+        temp_r0      = arg0->unk_20;
         if ((s32) temp_r0 > 0) {
-            (*(s16 *) ((s8 *) (arg0) + (0x20))) = (s16) (temp_r0 - 1);
+            arg0->unk_20 = (s16) (temp_r0 - 1);
         } else {
-            (*(s16 *) ((s8 *) (arg0) + (0x1E))) = 0;
+            arg0->unk_1e = 0;
         }
-        if (((*(u16 *) ((s8 *) (&data_0214d624) + (2))) & 2) && ((s32) (*(s16 *) ((s8 *) (arg0) + (0x20))) < 0x23)) {
-            (*(s16 *) ((s8 *) (arg0) + (0x1C))) = 0;
-            (*(s16 *) ((s8 *) (arg0) + (0x1E))) = (s16) ((*(s16 *) ((s8 *) (arg0) + (0x1E))) + 1);
-            (*(s16 *) ((s8 *) (arg0) + (0x20))) = 0x2D;
+        if ((((Unk1 *) &data_0214d624)->unk_02 & 2) && ((s32) arg0->unk_20 < 0x23)) {
+            arg0->unk_1c = 0;
+            arg0->unk_1e = (s16) (arg0->unk_1e + 1);
+            arg0->unk_20 = 0x2D;
             func_021192e8();
         }
     } else {
-        (*(s16 *) ((s8 *) (arg0) + (0x22))) = (s16) ((*(s16 *) ((s8 *) (arg0) + (0x22))) + 1);
-        if ((*(u16 *) ((s8 *) (&data_0214d624) + (2))) & 2) {
+        arg0->unk_22 = (s16) (arg0->unk_22 + 1);
+        if (((Unk1 *) &data_0214d624)->unk_02 & 2) {
             func_021192e8();
         }
     }
-    if ((s32) (*(s16 *) ((s8 *) (arg0) + (0x22))) < 0x3C) {
+    if ((s32) arg0->unk_22 < 0x3C) {
         return;
     }
-    (*(s16 *) ((s8 *) (arg0) + (4))) = 0x104;
-    (*(s16 *) ((s8 *) (arg0) + (6))) = 0;
+    arg0->unk_04 = 0x104;
+    arg0->unk_06 = 0;
     func_021106d8();
     func_0211371c();
 }

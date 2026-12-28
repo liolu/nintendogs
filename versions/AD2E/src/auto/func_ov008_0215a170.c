@@ -1,59 +1,67 @@
-/* compiler: 1.2/sp2p3 */
-#include "m2c.h"
+/* compiler: 1.2/base */
+/* func_ov008_0215c0d0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-s32 func_02002e50(void);
-s32 func_02002e48(s32);
-void func_020068b4(s32, void *);
-void func_020068b0(s32, s32);
-void func_020066f0(s32, void *);
-void func_02005e08(void *);
-s32 func_0200562c(s32, void *);
-void func_020055fc(s32, s32, s32, s32, s32, s32, s32, s32);
-void *func_020038a8(s32, s32);
-void func_020042d8(s32);
-s32 func_ov008_0215a2bc(s32);
-void func_020058f0(void);
-extern void func_02006890(void);
-extern void func_020067c8(void);
-extern void func_02006724(void);
-extern void func_ov008_0215a754(void);
-extern s32 *data_ov008_0215a780;
+#include "globals.h"
+
+void func_02006890(void);
+void func_020067c8(void);
+void func_02006724(void);
+void func_ov008_0215a754(void);
+
+u32 func_02002e50(void);
+u8 *func_02002e48(u32 a);
+void func_020068b4(u8 *p, u16 *a);
+void func_020068b0(u8 *p, u32 a);
+void func_020066f0(u32 a, u32 b);
+void func_02005e08(u16 *a);
+u8 *func_0200562c(u8 *p, u16 *a);
+void func_020055fc(u8 *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
+u32 *func_020038a8(u8 *p, u32 n);
+void func_020042d8(u8 *p);
+u8 *func_ov008_0215a2bc(u8 *p);
+void func_020058f0(u8 *a, u32 *b);
 
 void func_ov008_0215a170(void) {
-    s16 hdr[2];
-    s16 blk[17];
-    s32 r4;
-    s32 r5;
-    s32 *p;
+    u8 *piVar2;
+    u8 *puVar3;
+    u32 *puVar4;
+    u8 *puVar5;
+    u32 iVar1;
+    u16 local_38[2];
+    u16 uStack_34[18];
 
-    r4     = func_02002e48(func_02002e50());
-    hdr[0] = 0xff;
-    hdr[1] = 0;
-    func_020068b4(r4, hdr);
-    func_020068b0(r4, 4);
-    func_020066f0(0, func_02006890);
-    func_020066f0(1, func_020067c8);
-    func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov008_0215a754);
-    func_02005e08(blk);
-    blk[1]  = 1;
-    blk[3]  = 1;
-    blk[5]  = 1;
-    blk[4]  = 0;
-    blk[7]  = 0x20;
-    blk[11] = 0xf;
-    blk[12] = 0x10;
-    blk[8]  = 0x40;
-    r5      = func_0200562c(r4, blk);
-    func_020055fc(r5 + 0x2c, 1, 0, 0, 1, 5, 1, 0);
-    p                   = func_020038a8(r4, 0x14);
-    p[0]                = 0;
-    p[1]                = 0;
-    p[2]                = 0;
-    p[3]                = 0;
-    p[4]                = 0;
-    data_ov008_0215a780 = p;
-    func_020042d8(r5);
-    *data_ov008_0215a780 = func_ov008_0215a2bc(r4);
-    func_020058f0();
+    iVar1       = func_02002e50();
+    piVar2      = func_02002e48(iVar1);
+    local_38[0] = 0xff;
+    local_38[1] = 0;
+    func_020068b4(piVar2, local_38);
+    func_020068b0(piVar2, 4);
+    func_020066f0(0, (u32) func_02006890);
+    func_020066f0(1, (u32) func_020067c8);
+    func_020066f0(2, (u32) func_02006724);
+    func_020066f0(3, (u32) func_ov008_0215a754);
+    func_02005e08(uStack_34);
+    uStack_34[1]  = 1;
+    uStack_34[3]  = 1;
+    uStack_34[5]  = 1;
+    uStack_34[4]  = 0;
+    uStack_34[7]  = 0x20;
+    uStack_34[11] = 0xf;
+    uStack_34[12] = 0x10;
+    uStack_34[8]  = 0x40;
+    puVar3        = func_0200562c(piVar2, uStack_34);
+    func_020055fc(puVar3 + 44, 1, 0, 0, 1, 5, 1, 0);
+    puVar4              = func_020038a8(piVar2, 0x14);
+    puVar4[0]           = 0;
+    puVar4[1]           = 0;
+    puVar4[2]           = 0;
+    puVar4[3]           = 0;
+    puVar4[4]           = 0;
+    data_ov008_0215a780 = (u8 *) puVar4;
+    func_020042d8(puVar3);
+    puVar5  = func_ov008_0215a2bc(piVar2);
+    puVar4  = ((u32 *) data_ov008_0215a780);
+    *puVar4 = (u32) puVar5;
+    func_020058f0(puVar5, puVar4);
 }

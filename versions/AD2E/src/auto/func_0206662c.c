@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02051eb0 from projets/children-of-mana/src/auto/func_02051eb0.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned short u16;
 typedef unsigned long long u64;
 struct ARMMathState {
@@ -10,6 +9,9 @@ struct ARMMathState {
     u16 div_mode;
     u16 sqrt_mode;
 };
+
+/* Arm_MathContext_Load from https://github.com/RonyxDumb/mkds src/arm9/02146bb8_Arm_MathContext_Load.c (license: none), reused
+ * by tools/donor_match.py */
 void func_0206662c(const struct ARMMathState *s) {
     *(volatile u64 *) 0x4000290 = s->div_numer;
     *(volatile u64 *) 0x4000298 = s->div_denom;

@@ -1,34 +1,37 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_021100c8 from projets/nintendogs-shiba-friends/src/donor/func_021100c8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef signed int s32;
-typedef signed long long s64;
-typedef int BOOL;
+/* compiler: 1.2/base */
+/* func_020c6578 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
 typedef s32 fx32;
 typedef s64 fx64;
+
 typedef struct {
     fx32 x;
     fx32 y;
     fx32 z;
 } VecFx32;
+
 typedef struct {
     fx32 _00, _01, _02;
     fx32 _10, _11, _12;
     fx32 _20, _21, _22;
 } MtxFx33;
+
 typedef struct {
     fx32 _00, _01, _02;
     fx32 _10, _11, _12;
     fx32 _20, _21, _22;
     fx32 _30, _31, _32;
 } MtxFx43;
+
 typedef struct {
-    u8 pad[0xbc];
+    u8 unk_00[0xbc];
     VecFx32 pos;
     MtxFx43 mtx;
 } Obj;
-extern const fx64 data_02124d28;
+
 extern const VecFx32 data_0213ebe4;
 extern const VecFx32 data_0213ebf0;
 extern void func_01ff8058(const VecFx32 *v, const MtxFx43 *m, VecFx32 *dst);
@@ -38,20 +41,23 @@ extern fx32 func_02068038(const VecFx32 *a);
 extern void func_02067ef8(const VecFx32 *a, VecFx32 *b);
 extern void func_0206810c(const VecFx32 *a, const VecFx32 *b, VecFx32 *c);
 extern BOOL func_02006a20(const VecFx32 *a, VecFx32 *b);
+
 static inline void VecSet(VecFx32 *v, fx32 x, fx32 y, fx32 z) {
     v->x = x;
     v->y = y;
     v->z = z;
 }
+
 static inline BOOL SafeNormalize(VecFx32 *v) {
     BOOL ok;
     if ((fx64) v->x * v->x + (fx64) v->y * v->y + (fx64) v->z * v->z < data_02124d28) {
-        ok = 0;
+        ok = FALSE;
     } else {
         ok = func_02006a20(v, v);
     }
     return ok;
 }
+
 BOOL func_020b0180(Obj *obj, const VecFx32 *ext, const fx32 *size, VecFx32 *move, MtxFx43 *out) {
     VecFx32 pos;
     MtxFx43 mtx;
@@ -94,7 +100,7 @@ BOOL func_020b0180(Obj *obj, const VecFx32 *ext, const fx32 *size, VecFx32 *move
     axes[5].x = -axes[4].x;
     axes[5].y = -axes[4].y;
     axes[5].z = -axes[4].z;
-    if (size != ((void *) 0)) {
+    if (size != NULL) {
         fx32 s;
         s         = size[0];
         offs[0].x = ((fx32) (((fx64) (axes[0].x) * (s) + 0x800) >> 12));
@@ -263,7 +269,7 @@ BOOL func_020b0180(Obj *obj, const VecFx32 *ext, const fx32 *size, VecFx32 *move
         out->_30 = 0;
         out->_31 = 0;
         out->_32 = 0;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

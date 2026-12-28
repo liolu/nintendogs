@@ -1,16 +1,18 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020e5570 from projets/nintendogs-shiba-friends/src/donor/func_020e5570.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-extern u8 *data_02159e70;
+/* compiler: 1.2/base */
+/* func_020f7a28 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xac];
+    s32 unk_ac;
+} Obj;
+
 extern void func_0206a3c0(u32 a, u32 b, u32 c, u32 d, u32 e);
+
 void func_02109674(s32 *param_1) {
-    if (*(s32 *) (data_02159e70 + 0xac) == 1) {
+    if (((Obj *) data_02159e70)->unk_ac == 1) {
         *(vu32 *) 0x04001000 = *(vu32 *) 0x04001000 & ~0x1200;
     } else {
         *(vu32 *) 0x04001000 = *(vu32 *) 0x04001000 | 0x1200;

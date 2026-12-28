@@ -1,12 +1,11 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020d58b0 from projets/nintendogs-shiba-friends/src/donor/func_020d58b0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef signed long long s64;
-typedef int BOOL;
+/* compiler: 1.2/base */
+/* func_020e7ba4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+extern u32 data_021315f0[];
+
 typedef s32 fx32;
 typedef s64 fx64;
 typedef struct {
@@ -18,6 +17,7 @@ typedef struct {
 typedef struct {
     fx32 m[4][3];
 } MtxFx43;
+
 typedef struct {
     u32 unk0;
     u32 id[7];
@@ -26,8 +26,9 @@ typedef struct {
     VecFx32 va[7];
     VecFx32 vb[7];
 } Tbl;
+
 typedef struct {
-    u8 pad0[0x90];
+    u8 unk_00[0x90];
     s16 mode;
     u8 pad92[0xbc - 0x92];
     VecFx32 pos;
@@ -35,43 +36,46 @@ typedef struct {
     u8 padec[0x214 - 0xec];
     Tbl *tbl;
 } Mgr;
+
 typedef struct {
     u8 b0;
     u8 id;
 } Key;
-extern Mgr *data_027c0b64;
-extern u32 data_021315f0[];
+
 extern fx32 data_0213160c[];
+
 extern void func_01ff8058(const VecFx32 *src, const MtxFx33 *m, VecFx32 *dst);
 extern void func_02068270(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 extern void func_0206823c(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 extern void func_02067ef8(const VecFx32 *src, VecFx32 *dst);
 extern void func_0206810c(const VecFx32 *a, const VecFx32 *b, VecFx32 *axb);
+
 static inline void VEC_Set(VecFx32 *a, fx32 x, fx32 y, fx32 z) {
     a->x = x;
     a->y = y;
     a->z = z;
 }
+
 static inline BOOL IsOver_t3(VecFx32 *v) {
     if (v->x > 40) {
-        return 1;
+        return TRUE;
     }
     if (v->x < -40) {
-        return 1;
+        return TRUE;
     }
     if (v->y > 40) {
-        return 1;
+        return TRUE;
     }
     if (v->y < -40) {
-        return 1;
+        return TRUE;
     }
     if (v->z > 40) {
-        return 1;
+        return TRUE;
     }
     if (v->z < -40) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 void func_020f98a8(Key **param_1, MtxFx43 *param_2) {
     u8 *mgr;

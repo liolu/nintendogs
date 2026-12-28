@@ -1,61 +1,92 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020f8c7c from projets/nintendogs-dachshund/src/auto/func_020f8c7c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern s32 func_020038a8(s32 *, M2C_UNK);
-extern void func_020f7e98(s32);
-extern void func_020f8bf4(s32);
-extern M2C_UNK func_020a7924(s32, s16);
-void func_020f8c7c(s32 arg0, s32 arg1, s32 arg2) {
-    s16 temp_r1;
-    s32 temp_r0;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
 
-    func_020a7924(arg0, (s16) arg2);
-    (*(s32 *) ((s8 *) (arg0) + (0x214)))         = func_020038a8((s32 *) arg1, 0x3C);
-    (*(void (**)(s32))((s8 *) (arg0) + (0x1F4))) = func_020f8bf4;
-    (*(void (**)(s32))((s8 *) (arg0) + (0x1F8))) = func_020f7e98;
-    temp_r0                                      = (*(s32 *) ((s8 *) (arg0) + (0x214)));
-    (*(s16 *) ((s8 *) (temp_r0) + (0)))          = 0;
-    (*(s32 *) ((s8 *) (temp_r0) + (4)))          = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0xB0)))          = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0xB4)))          = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0xB8)))          = 0;
-    (*(s32 *) ((s8 *) (temp_r0) + (8)))          = 0;
-    (*(s32 *) ((s8 *) (temp_r0) + (0x24)))       = 0;
-    (*(s32 *) ((s8 *) (temp_r0) + (0x34)))       = 0;
-    temp_r1                                      = (*(s16 *) ((s8 *) (arg0) + (0x94)));
+typedef struct {
+    s16 unk_00;
+    u8 unk_02[0x2];
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+    s32 unk_24;
+    u8 unk_28[0xc];
+    s32 unk_34;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x94];
+    s16 unk_94;
+    u8 unk_96[0x10];
+    s16 unk_a6;
+    u8 unk_a8[0x4];
+    s32 unk_ac;
+    s32 unk_b0;
+    s32 unk_b4;
+    s32 unk_b8;
+    u8 unk_bc[0x3c];
+    s32 unk_f8;
+    u8 unk_fc[0x118];
+    s32 unk_214;
+} Obj;
+
+s32 func_020038a8(s32 *, M2C_UNK);
+void func_020f7e98(s32);
+void func_020f8bf4(s32);
+
+M2C_UNK func_020a7924(s32, s16);                    /* extern */
+
+void func_020f8c7c(Obj *arg0, s32 arg1, s32 arg2) {
+    s16 temp_r1;
+    Unk1 *temp_r0;
+
+    func_020a7924((s32) arg0, (s16) arg2);
+    arg0->unk_214                                = func_020038a8((s32 *) arg1, 0x3C);
+    M2C_FIELD((s32) arg0, void (**)(s32), 0x1F4) = func_020f8bf4;
+    M2C_FIELD((s32) arg0, void (**)(s32), 0x1F8) = func_020f7e98;
+    temp_r0                                      = (Unk1 *) (arg0->unk_214);
+    temp_r0->unk_00                              = 0;
+    temp_r0->unk_04                              = 0;
+    arg0->unk_b0                                 = 0;
+    arg0->unk_b4                                 = 0;
+    arg0->unk_b8                                 = 0;
+    temp_r0->unk_08                              = 0;
+    temp_r0->unk_24                              = 0;
+    temp_r0->unk_34                              = 0;
+    temp_r1                                      = arg0->unk_94;
     switch (temp_r1) {
         case 0x40:
-            (*(s32 *) ((s8 *) (arg0) + (0xF8)))    = 0x333;
-            (*(s16 *) ((s8 *) (arg0) + (0xA6)))    = 1;
-            (*(s32 *) ((s8 *) (arg0) + (0xAC)))    = 0x5DC;
-            (*(s32 *) ((s8 *) (temp_r0) + (0xC)))  = 0x600;
-            (*(s32 *) ((s8 *) (temp_r0) + (0x14))) = 0x10;
-            (*(s32 *) ((s8 *) (temp_r0) + (0x1C))) = 0x1D0;
-            (*(s32 *) ((s8 *) (temp_r0) + (0x20))) = 0xD0;
+            arg0->unk_f8    = 0x333;
+            arg0->unk_a6    = 1;
+            arg0->unk_ac    = 0x5DC;
+            temp_r0->unk_0c = 0x600;
+            temp_r0->unk_14 = 0x10;
+            temp_r0->unk_1c = 0x1D0;
+            temp_r0->unk_20 = 0xD0;
             break;
         case 0x41:
-            (*(s32 *) ((s8 *) (arg0) + (0xF8)))    = 0x333;
-            (*(s16 *) ((s8 *) (arg0) + (0xA6)))    = 0;
-            (*(s32 *) ((s8 *) (arg0) + (0xAC)))    = 0x708;
-            (*(s32 *) ((s8 *) (temp_r0) + (0xC)))  = 0x800;
-            (*(s32 *) ((s8 *) (temp_r0) + (0x14))) = 8;
-            (*(s32 *) ((s8 *) (temp_r0) + (0x1C))) = 0x1D0;
-            (*(s32 *) ((s8 *) (temp_r0) + (0x20))) = 0xD0;
+            arg0->unk_f8    = 0x333;
+            arg0->unk_a6    = 0;
+            arg0->unk_ac    = 0x708;
+            temp_r0->unk_0c = 0x800;
+            temp_r0->unk_14 = 8;
+            temp_r0->unk_1c = 0x1D0;
+            temp_r0->unk_20 = 0xD0;
             break;
         case 0x42:
-            (*(s32 *) ((s8 *) (arg0) + (0xF8)))    = 0x333;
-            (*(s16 *) ((s8 *) (arg0) + (0xA6)))    = 2;
-            (*(s32 *) ((s8 *) (arg0) + (0xAC)))    = 0x5DC;
-            (*(s32 *) ((s8 *) (temp_r0) + (0xC)))  = 0x400;
-            (*(s32 *) ((s8 *) (temp_r0) + (0x14))) = 0x19;
-            (*(s32 *) ((s8 *) (temp_r0) + (0x1C))) = 0x1D0;
-            (*(s32 *) ((s8 *) (temp_r0) + (0x20))) = 0xD0;
+            arg0->unk_f8    = 0x333;
+            arg0->unk_a6    = 2;
+            arg0->unk_ac    = 0x5DC;
+            temp_r0->unk_0c = 0x400;
+            temp_r0->unk_14 = 0x19;
+            temp_r0->unk_1c = 0x1D0;
+            temp_r0->unk_20 = 0xD0;
             break;
     }
-    (*(s32 *) ((s8 *) (temp_r0) + (0x10))) = (s32) (*(s32 *) ((s8 *) (temp_r0) + (0xC)));
-    (*(s32 *) ((s8 *) (temp_r0) + (0x18))) = (s32) (*(s32 *) ((s8 *) (temp_r0) + (0x14)));
+    temp_r0->unk_10 = (s32) temp_r0->unk_0c;
+    temp_r0->unk_18 = (s32) temp_r0->unk_14;
 }

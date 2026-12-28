@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02055e08 from projets/children-of-mana/src/auto/func_02055e08.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* FX_Sqrt from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fx/fx_division.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned long long u64;
 typedef unsigned short u16;
 typedef int s32;
@@ -15,4 +15,4 @@ s32 func_02067c34(s32 value) {
     }
     return 0;
 }
-extern s32 func_02067b68(void);
+s32 func_02067b68(void);

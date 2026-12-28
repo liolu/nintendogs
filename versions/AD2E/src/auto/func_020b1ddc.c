@@ -1,14 +1,12 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02111d24 from projets/nintendogs-shiba-friends/src/donor/func_02111d24.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef signed long long s64;
+/* compiler: 1.2/base */
+/* func_020c81d4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 extern void func_02027630(u8 *p, s32 *out);
 extern s32 func_020274f0(u8 *p);
 extern s32 func_02067c34(s32 a);
 extern s32 func_02067ca0(s32 a, s32 b);
+
 u32 func_020b1ddc(u8 *param_1, s32 *param_2, s32 param_3, s32 *param_4) {
     s32 loc[3];
     s32 iVar10;
@@ -43,19 +41,19 @@ u32 func_020b1ddc(u8 *param_1, s32 *param_2, s32 param_3, s32 *param_4) {
     if (dz <= neg) {
         goto FAIL;
     }
-    sum = ((s32) (((s64) (dx) * (dx) + 0x800) >> 12)) + ((s32) (((s64) (dy) * (dy) + 0x800) >> 12)) +
-          ((s32) (((s64) (dz) * (dz) + 0x800) >> 12));
+    sum = ((s32) (((s64) dx * (dx) + 0x800) >> 12)) + ((s32) (((s64) dy * (dy) + 0x800) >> 12)) +
+          ((s32) (((s64) dz * (dz) + 0x800) >> 12));
     if (sum == 0) {
         goto FAIL;
     }
-    if (sum >= ((s32) (((s64) (iVar10) * (iVar10) + 0x800) >> 12))) {
+    if (sum >= ((s32) (((s64) iVar10 * (iVar10) + 0x800) >> 12))) {
         goto FAIL;
     }
     s          = func_02067c34(sum);
     k          = func_02067ca0(iVar10 - s, s);
-    param_4[0] = param_4[0] + ((s32) (((s64) (dx) * (k) + 0x800) >> 12));
-    param_4[1] = param_4[1] + ((s32) (((s64) (dy) * (k) + 0x800) >> 12));
-    param_4[2] = param_4[2] + ((s32) (((s64) (dz) * (k) + 0x800) >> 12));
+    param_4[0] = param_4[0] + ((s32) (((s64) dx * (k) + 0x800) >> 12));
+    param_4[1] = param_4[1] + ((s32) (((s64) dy * (k) + 0x800) >> 12));
+    param_4[2] = param_4[2] + ((s32) (((s64) dz * (k) + 0x800) >> 12));
     return 1;
 FAIL:
     return 0;

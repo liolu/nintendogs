@@ -1,7 +1,11 @@
-/* func_0202a158 from projets/need-for-speed-underground-2/src/donor/func_0202a158.c (same code in another game of this
- * workspace), reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-void func_020bc574(s32 arg0) {
-    (*(s32 *) ((s8 *) (arg0) + (0x28))) = 0;
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28;
+} Obj;
+
+void func_020bc574(Obj *arg0) {
+    arg0->unk_28 = 0;
 }

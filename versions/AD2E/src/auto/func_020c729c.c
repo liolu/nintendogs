@@ -1,26 +1,19 @@
-/* func_020c729c from projets/nintendogs-dachshund/src/auto/func_020c729c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern void func_0205ece8();
-extern char data_02130388[];
-extern char data_02140f44[];
-// clang-format off
-asm void func_020c729c(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0x4
-    mov ip, #0xc
-    mul ip, r2, ip
-    ldr r2, =data_02130388
-    mov r4, r3
-    ldr r3, [r2, ip]
-    ldr r2, =data_02140f44
-    mov r5, r0
-    bl func_0205ece8
-    ldrb r0, [r5, #0x4]
-    add r1, r5, #0x4
-    add r0, r0, r4
-    swpb r0, r0, [r1]
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0208beec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+void func_0205ece8(u8 *a, u32 b, u8 *c, u32 d);
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+void func_020c729c(u8 *param_1, u32 param_2, u32 param_3, u8 param_4) {
+    func_0205ece8(param_1, param_2, data_02140f44, *(u32 *) (data_02130388 + param_3 * 12));
+    SwapByte(param_1[4] + param_4, (u8 *) (param_1 + 4));
+    return;
+}

@@ -1,20 +1,25 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-M2C_UNK func_ov005_021650cc();                      /* extern */
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x16];
+    s32 unk_a8;
+} Obj;
 
-void func_ov005_02165080(void *arg0) {
-    s16 temp_r1;
+void func_ov005_021650cc(void *);
 
-    temp_r1 = M2C_FIELD(arg0, s16 *, 0x90);
-    switch (temp_r1) {                              /* irregular */
-        case 0:
-            return;
-        case 3:
-            M2C_FIELD(arg0, s32 *, 0xA8) = 0;
-            return;
-        case 2:
-            func_ov005_021650cc();
-            return;
+void func_ov005_02165080(Obj *arg0) {
+    s16 t = arg0->unk_90;
+    if (t == 0) {
+        return;
     }
+    if (t != 2) {
+        if (t == 3) {
+            arg0->unk_a8 = 0;
+        }
+        return;
+    }
+    func_ov005_021650cc(arg0);
 }

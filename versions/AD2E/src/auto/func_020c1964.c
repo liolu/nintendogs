@@ -1,7 +1,8 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_020bef20();                                /* extern */
+M2C_UNK func_020bef20(void);
 
 s32 func_020c1964(void) {
     if (func_020bef20() == 0) {

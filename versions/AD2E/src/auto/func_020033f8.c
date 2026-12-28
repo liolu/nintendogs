@@ -1,10 +1,8 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_0214cd9c;
-extern M2C_UNK data_0214ce78;
-extern M2C_UNK data_0214d758;
-extern M2C_UNK data_027c0000;
+#include "globals.h"
 
 void func_020033f8(void) {
     u16 temp_r4;

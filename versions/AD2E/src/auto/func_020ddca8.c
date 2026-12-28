@@ -1,14 +1,14 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020ddca8 from projets/nintendogs-dachshund/src/auto/func_020ddca8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_0208f350(M2C_UNK);
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+void func_0208f350(M2C_UNK);
+
 void func_020ddca8(s32 arg0) {
     s32 var_r1;
 
     var_r1 = -1;
-    switch (arg0) {
+    switch (arg0) {                                 /* irregular */
         case 3:
             var_r1 = 4;
             break;

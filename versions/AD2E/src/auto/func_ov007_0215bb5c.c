@@ -1,14 +1,12 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_ov007_0215dac8 from https://github.com/chasmlol/nintendogs-decomp src/overlays/ov007/func_ov007_0215dac8.c (license:
- * none), reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-extern u32 data_ov007_0215e7e0;
+/* compiler: 1.2/base */
+/* func_ov007_0215dac8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
 extern void func_020bf8c0(void);
 extern s32 func_020c080c(void);
+
 void func_ov007_0215bb5c(void) {
     s32 s;
     s32 r;
@@ -87,5 +85,4 @@ bodyB:
         *(u16 *) (*(u8 **) &data_ov007_0215e7e0 + 0x38) = 1;
     }
 fin:
-    return;
 }

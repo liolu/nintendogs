@@ -1,12 +1,18 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020d2c38 from projets/nintendogs-dachshund/src/auto/func_020d2c38.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-extern void *data_02159e64;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x6c];
+    s16 unk_6c;
+    s16 unk_6e;
+} Obj;
+
 void func_020d2c38(void) {
-    if ((*(s16 *) ((s8 *) (data_02159e64) + (0x6C))) == 2) {
-        (*(s16 *) ((s8 *) (data_02159e64) + (0x6C))) = 3;
-        (*(s16 *) ((s8 *) (data_02159e64) + (0x6E))) = 0;
+    if (((Obj *) data_02159e64)->unk_6c == 2) {
+        ((Obj *) data_02159e64)->unk_6c = 3;
+        ((Obj *) data_02159e64)->unk_6e = 0;
     }
 }

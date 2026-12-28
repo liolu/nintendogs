@@ -1,32 +1,27 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0201e68c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02025a74();
-extern void func_02026c14();
-extern void func_02034e44();
-// clang-format off
-asm void func_0201e67c(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    ldr r2, =0x162
-    add r1, r4, #0x100
-    strh r2, [r1, #0x52]
-    bl func_02034e44
-    add r1, r4, #0x100
-    strh r0, [r1, #0x58]
-    add r1, r4, #0x93
-    mov r0, #0x5
-    swpb r0, r0, [r1]
-    mov r0, r4
-    add r2, r4, #0x97
-    mov r1, #0x2
-    swpb r1, r1, [r2]
-    bl func_02026c14
-    mov r0, r4
-    bl func_02025a74
-    mov r0, #0x1
-    str r0, [r4, #0x464]
-    ldmfd sp!, {r4, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x152];
+    u16 unk_152;
+    u8 unk_154[0x4];
+    u16 unk_158;
+    u8 unk_15a[0x30a];
+    u32 unk_464;
+} Obj;
+extern u32 func_02034e44(u8 *p);
+extern void func_02026c14(u8 *p);
+extern void func_02025a74(u8 *p);
+
+void func_0201e67c(u8 *param_1) {
+    u32 uVar1;
+    ((Obj *) param_1)->unk_152 = 0x162;
+    uVar1                      = func_02034e44(param_1);
+    ((Obj *) param_1)->unk_158 = (u16) uVar1;
+    param_1[147]               = 5;
+    param_1[151]               = 2;
+    func_02026c14(param_1);
+    func_02025a74(param_1);
+    ((Obj *) param_1)->unk_464 = 1;
 }
-// clang-format on

@@ -1,60 +1,76 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020dffe0 from projets/nintendogs-dachshund/src/auto/func_020dffe0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_01ffdb08(s16);
-extern void *func_0202816c();
-extern M2C_UNK func_020cbbe8(s32, s32, M2C_UNK);
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x68];
+    s16 unk_68;
+    s16 unk_6a;
+    s16 unk_6c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x6];
+    s16 unk_06;
+    u8 unk_08[0x6];
+    s16 unk_0e;
+} Obj;
+
+M2C_UNK func_01ffdb08(s16);                         /* extern */
+void *func_0202816c();                              /* extern */
+M2C_UNK func_020cbbe8(s32, s32, M2C_UNK);           /* extern */
 extern void *data_02159e30;
 extern s16 *data_0215a044;
 extern void *data_0215a04c;
+
 void func_020dffe0(s32 arg0) {
     s16 temp_r1;
     s16 var_r4;
     s32 var_r1;
-    void *temp_r0;
+    Unk1 *temp_r0;
 
     var_r4 = 1;
     if (arg0 == 0) {
         var_r4 = *data_0215a044;
     } else if (arg0 == 1) {
-        func_01ffdb08((*(s16 *) ((s8 *) (data_0215a04c) + (0xE))));
-        temp_r0 = func_0202816c();
-        temp_r1 = (*(s16 *) ((s8 *) (data_0215a04c) + (6)));
-        switch (temp_r1) {
-            case 2:
-                var_r4 = (*(s16 *) ((s8 *) (temp_r0) + (0x6C)));
+        func_01ffdb08(((Obj *) data_0215a04c)->unk_0e);
+        temp_r0 = (Unk1 *) func_0202816c();
+        temp_r1 = ((Obj *) data_0215a04c)->unk_06;
+        switch (temp_r1) {                          /* switch 1; irregular */
+            case 2:                                     /* switch 1 */
+                var_r4 = temp_r0->unk_6c;
                 break;
-            case 0:
-                var_r4 = (*(s16 *) ((s8 *) (temp_r0) + (0x68)));
+            case 0:                                     /* switch 1 */
+                var_r4 = temp_r0->unk_68;
                 break;
-            case 1:
-                var_r4 = (*(s16 *) ((s8 *) (temp_r0) + (0x6A)));
+            case 1:                                     /* switch 1 */
+                var_r4 = temp_r0->unk_6a;
                 break;
         }
     }
     var_r1 = 0;
-    switch (var_r4) {
-        default:
+    switch (var_r4) {                               /* switch 2 */
+        default:                                        /* switch 2 */
             break;
-        case 1:
+        case 1:                                         /* switch 2 */
             var_r1 = 0x57B;
             break;
-        case 2:
+        case 2:                                         /* switch 2 */
             var_r1 = 0x57C;
             break;
-        case 3:
+        case 3:                                         /* switch 2 */
             var_r1 = 0x57D;
             break;
-        case 4:
+        case 4:                                         /* switch 2 */
             var_r1 = 0x57E;
             break;
-        case 5:
+        case 5:                                         /* switch 2 */
             var_r1 = 0x57F;
             break;
     }
-    func_020cbbe8((*(s32 *) ((s8 *) (data_02159e30) + (4))), var_r1, 0);
+    func_020cbbe8(((Unk2 *) data_02159e30)->unk_04, var_r1, 0);
 }

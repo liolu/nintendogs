@@ -1,18 +1,5 @@
-/* func_021000fc from projets/nintendogs-dachshund/src/auto/func_021000fc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern void func_020038a8();
-extern void func_0205df50();
-extern void func_0205ece8();
-extern void func_02073978();
-extern void func_020739e8();
-extern void func_02073a38();
-extern void func_0207e0d0();
-extern void func_02085ca0();
-extern void func_02085d14();
-extern void func_0208c660();
-extern void func_020d2c64();
-extern char data_02131704[];
-extern char data_02131708[];
+#include "m2c.h"
+
 extern char data_02149e30[];
 extern char data_02149e40[];
 extern char data_02149e50[];
@@ -23,6 +10,21 @@ extern char data_02149ea0[];
 extern char data_02149eb0[];
 extern char data_02149ec0[];
 extern char data_02149ed4[];
+extern char data_02131704[];
+
+/* Uses instructions the compiler never generates: written in assembly. */
+extern void func_020038a8();
+extern void _s32_div_f();
+extern void func_0205ece8();
+extern void func_02073978();
+extern void func_020739e8();
+extern void func_02073a38();
+extern void func_0207e0d0();
+extern void func_02085ca0();
+extern void func_02085d14();
+extern void func_0208c660();
+extern void func_020d2c64();
+extern char data_02131708[];
 extern char data_02154350[];
 extern char func_020fe9f4[];
 extern char func_020fea08[];
@@ -294,7 +296,7 @@ L_0210034c:
     mul r0, r2, r0
     str r1, [r4, #0x18]
     ldr r1, [r4, #0x8]
-    bl func_0205df50
+    bl _s32_div_f
     ldr r1, =0xeef
     ldr r2, =0x20b6
     add r0, r0, r1

@@ -1,0 +1,59 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x1d5c];
+    s32 unk_1d5c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2e];
+    s16 unk_2e;
+} Obj;
+s32 func_02116da0(s32);
+s32 func_02114aec(void);
+void func_02116dec(s32, s32);
+void func_02116d20(s32, s32);
+s32 func_02116cb4(s32);
+void func_02116f14(s32);
+
+void func_02120440(Obj *arg0) {
+    switch (arg0->unk_2e) {
+        case 0:
+            func_02116da0((s32) arg0);
+            return;
+        case 1:
+            if (func_02114aec() != 0) {
+                return;
+            }
+            switch (((Unk1 *) data_02159e70)->unk_1d5c + 1) {
+                case 0:
+                    func_02116dec((s32) arg0, 0xC);
+                    func_02116d20((s32) arg0, 0);
+                    return;
+                case 1:
+                    break;
+                case 2:
+                    func_02116dec((s32) arg0, 0xE);
+                    func_02116d20((s32) arg0, 0);
+                    return;
+                case 3:
+                    break;
+                case 4:
+                    func_02116dec((s32) arg0, 0xF);
+                    func_02116d20((s32) arg0, 0);
+                    return;
+            }
+            break;
+        case 2:
+        case 3:
+            break;
+        case 4:
+            if (func_02116cb4((s32) arg0) == 0) {
+                return;
+            }
+            func_02116f14((s32) arg0);
+            return;
+    }
+}

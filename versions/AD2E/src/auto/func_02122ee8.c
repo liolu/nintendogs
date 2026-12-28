@@ -1,34 +1,43 @@
-/* compiler: 1.2/sp2p3 */
-/* func_02122ee8 from projets/nintendogs-dachshund/src/auto/func_02122ee8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef unsigned short u16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_02003a00(void);
-void func_02122ee8(s32 arg0) {
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    s16 unk_06;
+    u8 unk_08[0x4];
+    s32 unk_0c;
+    u8 unk_10[0x8];
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+} Obj;
+
+M2C_UNK func_02003a00(void);
+
+void func_02122ee8(Obj *arg0) {
     u16 temp_r0;
 
-    temp_r0 = (*(u16 *) ((s8 *) (arg0) + (4)));
-    switch (temp_r0) {
+    temp_r0 = arg0->unk_04;
+    switch (temp_r0) {                              /* irregular */
         case 0x0:
             if (func_02003a00() != 0) {
-                (*(u16 *) ((s8 *) (arg0) + (4))) = 0x1000U;
-                (*(s16 *) ((s8 *) (arg0) + (6))) = 0;
+                arg0->unk_04 = 0x1000U;
+                arg0->unk_06 = 0;
             }
             return;
         case 0x1000:
-            if ((*(s32 *) ((s8 *) (arg0) + (0x1C))) != 0) {
-                (*(u16 *) ((s8 *) (arg0) + (4)))    = 1U;
-                (*(s32 *) ((s8 *) (arg0) + (0xC)))  = 1;
-                (*(s32 *) ((s8 *) (arg0) + (0x18))) = 1;
+            if (arg0->unk_1c != 0) {
+                arg0->unk_04 = 1U;
+                arg0->unk_0c = 1;
+                arg0->unk_18 = 1;
                 return;
             }
-            if ((*(s32 *) ((s8 *) (arg0) + (0x20))) != 0) {
-                (*(u16 *) ((s8 *) (arg0) + (4)))    = 1U;
-                (*(s32 *) ((s8 *) (arg0) + (0xC)))  = 1;
-                (*(s32 *) ((s8 *) (arg0) + (0x18))) = 9;
+            if (arg0->unk_20 != 0) {
+                arg0->unk_04 = 1U;
+                arg0->unk_0c = 1;
+                arg0->unk_18 = 9;
             }
             return;
     }

@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200f6ec from projets/code-lyoko/src/donor/func_0200f6ec.c (same code in another game of this workspace), reused by
+/* FS_LoadOverlay from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fs/overlay.c (license: none), reused by
  * tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -20,9 +20,9 @@ typedef struct UnkOverlayInfo {
     u32 filePos;
     u32 fileLen;
 } UnkOverlayInfo;
-extern BOOL func_02088b24(UnkOverlayInfo *info, u32 target, u32 id);
-extern BOOL func_02088a84(UnkOverlayInfo *info);
-extern void func_020888e0(UnkOverlayInfo *info);
+BOOL func_02088b24(UnkOverlayInfo *info, u32 target, u32 id);
+BOOL func_02088a84(UnkOverlayInfo *info);
+void func_020888e0(UnkOverlayInfo *info);
 BOOL func_02088760(u32 target, u32 id) {
     UnkOverlayInfo info;
 

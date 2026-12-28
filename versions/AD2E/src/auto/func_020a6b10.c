@@ -1,7 +1,7 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02106e88 from projets/nintendogs-shiba-friends/src/donor/func_02106e88.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020bcf08 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 s32 func_020a6b10(s32 param_1) {
     switch (param_1) {
         case 0:

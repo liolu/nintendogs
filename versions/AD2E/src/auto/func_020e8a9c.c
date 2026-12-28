@@ -1,0 +1,350 @@
+/* compiler: 1.2/base -pragma "opt_strength_reduction off" */
+/* func_0210f818 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u16 data_021315b8[];
+extern u16 data_021315b0[];
+extern u16 data_021315a8[];
+
+typedef struct {
+    u8 unk_00[0x6c];
+    s16 unk_6c;
+    u8 unk_6e[0x36];
+    s32 unk_a4;
+} Unk5;
+
+typedef struct {
+    u8 unk_00[0x6];
+    u16 unk_06;
+    s32 unk_08;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0xc];
+    s16 unk_0c;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x1c18];
+    u16 unk_1c18;
+    u16 unk_1c1a;
+} Unk2;
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x860];
+    s32 unk_860;
+    u8 unk_864[0x54];
+    s32 unk_8b8;
+    s32 unk_8bc;
+} Obj;
+
+extern u8 *data_02159e70;
+extern u8 data_0214d624[];
+extern u8 *data_02159e64;
+
+extern void func_0209fea8(void *p);
+extern s32 func_020eb5a4(s32 a, s32 b, s32 c);
+extern s32 func_0209fe74(void *p, s32 b);
+extern s32 func_0209fe48(void *p, s32 b);
+extern s32 func_020e9bc0(s32 *p, s32 b);
+extern void func_020ebbdc(s32 a, s32 b, s32 c, s32 d);
+extern void func_020e23fc(s32 a);
+extern void func_0208ff8c(s32 a);
+extern u32 func_020ec050(s32 a, s32 b);
+extern void func_020ec028(s32 a, s32 b, u32 c);
+extern void *func_020d640c(s32 a, s32 b, u32 c, s32 d);
+extern void func_020dab90(s32 a, s32 b, s32 c);
+extern s32 func_020ec078(s32 a);
+extern void func_020da0f4(s32 a, s32 b, s32 c, s32 d, void *e);
+extern void func_020daae8(s32 a, s32 b);
+extern void func_020da98c(s32 a, s32 b, s32 c, s32 d, void *e);
+extern void func_020e8544(s32 a, s32 b, s32 c, s32 d, s32 e);
+extern s32 func_01ffdb08(s16 a);
+extern s32 func_020449c4(s16 a);
+extern s32 func_020280c8(s32 a);
+extern void func_020d2c64(s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void func_020e18a0(void);
+extern void func_020d1bc4(s32 a, s32 b, s32 c);
+extern void func_02041e98(s32 a);
+extern void func_020d08e8(void);
+extern void func_020d0c6c(s32 a, s32 b, s32 c, s32 d);
+extern void func_020d08c8(void);
+extern void func_020d2c38(void);
+
+void func_020e8a9c(s32 *param_1) {
+    int iVar7;
+    s32 sI;
+    s32 bVar2;
+    int iVar9;
+    s32 iVar8;
+    void *pv;
+    Unk3 *pb = (Unk3 *) ((u8 *) param_1 + 0x1c6c);
+
+    switch (param_1[10]) {
+        case 0: {
+            u8 *gb;
+            func_0209fea8(param_1 + 11);
+            gb = data_02159e70;
+            gb = gb + 0x4000;
+            if (((Obj *) gb)->unk_8b8 == 1) {
+                u16 u1                       = ((Unk1 *) data_0214d624)->unk_01;
+                u16 u0                       = *(u8 *) (data_0214d624 + 0);
+                ((Unk2 *) param_1)->unk_1c18 = u0;
+                ((Unk2 *) param_1)->unk_1c1a = u1;
+                param_1[10]                  = 3;
+                return;
+            }
+            if (((Obj *) gb)->unk_860 == 0) {
+                return;
+            }
+        }
+            iVar7      = func_020eb5a4(2, data_0214d624[0], data_0214d624[1]);
+            param_1[4] = -1;
+            param_1[5] = -1;
+            param_1[6] = -1;
+            if ((((Unk1 *) data_0214d624)->unk_02 & 2) == 0) {
+                return;
+            }
+            switch (iVar7) {
+                case 9:
+                    param_1[4] = 0;
+                    param_1[5] = 0;
+                    break;
+                case 10:
+                    param_1[4] = 1;
+                    param_1[5] = 0;
+                    break;
+                case 11:
+                    param_1[4] = 2;
+                    param_1[5] = 0;
+                    break;
+                case 6:
+                    param_1[4] = 0;
+                    param_1[5] = 1;
+                    break;
+                case 7:
+                    param_1[4] = 1;
+                    param_1[5] = 1;
+                    break;
+                case 8:
+                    param_1[4] = 2;
+                    param_1[5] = 1;
+                    break;
+                case 3:
+                    param_1[4] = 0;
+                    param_1[5] = 2;
+                    break;
+                case 4:
+                    param_1[4] = 1;
+                    param_1[5] = 2;
+                    break;
+                case 5:
+                    param_1[4] = 2;
+                    param_1[5] = 2;
+                    break;
+                case 12:
+                    param_1[6] = 0;
+                    break;
+                case 13:
+                    param_1[6] = 1;
+                    break;
+                case 14:
+                    param_1[6] = 2;
+                    break;
+                default:
+                    break;
+            }
+            if (param_1[4] < 0) {
+                goto L2f8;
+            }
+            iVar7      = func_0209fe74(param_1 + 11, param_1[4]);
+            param_1[3] = iVar7;
+            if (0 > param_1[3]) {
+                return;
+            }
+            iVar7 = func_0209fe48(param_1 + 11, param_1[4]);
+            iVar8 = func_020e9bc0(param_1, iVar7);
+            if (iVar8 == 0) {
+                return;
+            }
+            func_020ebbdc(2, (u16) (iVar7 + data_021315b8[param_1[5]]), 1, 1);
+            func_020ebbdc(2, (u16) (iVar7 + data_021315b0[param_1[5]]), 1, 1);
+            func_020ebbdc(2, (u16) (iVar7 + data_021315a8[param_1[5]]), 1, 1);
+            param_1[10] = 1;
+            func_020e23fc(0);
+            pb->unk_0c = (s16) param_1[0x1d];
+            return;
+        L2f8:
+            if (param_1[6] < 0) {
+                return;
+            }
+            iVar7      = func_0209fe74(param_1 + 11, param_1[6]);
+            param_1[3] = iVar7;
+            if (param_1[3] < 0) {
+                return;
+            }
+            iVar7 = func_0209fe48(param_1 + 11, param_1[6]);
+            func_0208ff8c(24);
+            iVar8 = (s32) func_020ec050(2, 17);
+            func_020ec028(2, iVar7 + 12, (u32) iVar8);
+            pb->unk_0c  = (s16) param_1[0x1d];
+            param_1[10] = 1;
+            func_020e23fc(0);
+            return;
+        case 1:
+            param_1[2] = param_1[2] + 1;
+            if (param_1[2] <= 10) {
+                return;
+            }
+            if (0 > param_1[4]) {
+                goto C1B;
+            }
+            iVar9 = func_0209fe48(param_1 + 11, param_1[4]);
+            func_020ebbdc(2, (u16) (iVar9 + data_021315b8[param_1[5]]), 0, 0);
+            func_020ebbdc(2, (u16) (iVar9 + data_021315b0[param_1[5]]), 0, 0);
+            func_020ebbdc(2, (u16) (iVar9 + data_021315a8[param_1[5]]), 0, 0);
+            param_1[2]  = 0;
+            param_1[10] = 0;
+            func_020e23fc(1);
+            return;
+        C1B:
+            if (param_1[6] < 0) {
+                return;
+            }
+            iVar9 = func_0209fe48(param_1 + 11, param_1[6]);
+            iVar8 = (s32) func_020ec050(2, 18);
+            func_020ec028(2, iVar9 + 12, (u32) iVar8);
+            param_1[2]  = 0;
+            param_1[10] = 2;
+            return;
+        case 2:
+            param_1[2] += 1;
+            if (param_1[2] <= 10) {
+                return;
+            }
+            iVar7 = param_1[3];
+            {
+                Unk4 *pe = (Unk4 *) (((u8 *) param_1 + 148) + (iVar7 << 5));
+                pv       = func_020d640c(2, 0, *(u16 *) ((int) (u8 *) pe + 6), 2);
+                func_020dab90(0, param_1[8], 11);
+                iVar8 = func_020ec078(2);
+                func_020da0f4(0, iVar8, param_1[8], 11, pv);
+                pv = func_020d640c(2, 0, pe->unk_06, 0);
+                func_020daae8(0, 24);
+                iVar9 = func_020ec078(2);
+                func_020da98c(0, iVar9, 24, 10, pv);
+                func_020e8544(5, 2, 83, pe->unk_08, 11);
+            }
+            param_1[2]  = 0;
+            param_1[10] = 4;
+            return;
+        case 3: {
+            u8 *gb = data_02159e70;
+            gb += 0x4000;
+            if (((Obj *) gb)->unk_8bc != 1) {
+                return;
+            }
+        }
+            bVar2 = 0;
+            sI    = 0;
+        L5d0:
+            iVar7 = func_01ffdb08(sI);
+            if (iVar7 == 0) {
+                goto L618;
+            }
+            iVar8 = func_020449c4(sI);
+            if (iVar8 != 0) {
+                goto L618;
+            }
+            iVar7 = func_020280c8(iVar7);
+            {
+                s32 v = *(s16 *) ((u8 *) param_1 + sI * 2 + 0x960);
+                if (v != iVar7) {
+                    bVar2 = 1;
+                    goto L624;
+                }
+            }
+        L618:
+            sI = sI + 1;
+            if (sI < 3) {
+                goto L5d0;
+            }
+        L624:
+            if (bVar2 == 0) {
+                goto L658;
+            }
+            param_1[10] = 8;
+            func_020d2c64(0, 0x4b0, 0, 0, 0);
+            return;
+        L658:
+            func_020e18a0();
+            return;
+        case 4:
+            param_1[7] = param_1[7] + 0x20;
+            func_020ebbdc(2, 0x18, (s16) param_1[7], 0);
+            func_020ebbdc(2, 0x52, (s16) param_1[7], 0);
+            func_020ebbdc(2, 0x53, (s16) param_1[7], 0);
+            if (param_1[7] <= 0) {
+                return;
+            }
+            param_1[7]  = 0;
+            param_1[10] = 5;
+            func_020e23fc(1);
+            return;
+        case 5: {
+            u8 *gb = data_02159e70;
+            gb += 0x4000;
+            if (((Obj *) gb)->unk_8bc != 1) {
+                return;
+            }
+        }
+            func_020e23fc(0);
+            param_1[10] = 6;
+            return;
+        case 6:
+            param_1[7] = param_1[7] - 0x20;
+            func_020ebbdc(2, 0x18, (s16) param_1[7], 0);
+            func_020ebbdc(2, 0x52, (s16) param_1[7], 0);
+            func_020ebbdc(2, 0x53, (s16) param_1[7], 0);
+            if (-255 > param_1[7]) {
+                param_1[7]  = -255;
+                param_1[10] = 7;
+            }
+            return;
+        case 7:
+            func_020e23fc(1);
+            param_1[10] = 0;
+            return;
+        case 8:
+            if (((Unk5 *) data_02159e64)->unk_6c != 2) {
+                return;
+            }
+            func_020d1bc4(0, 0, 0);
+            for (iVar9 = 0; iVar9 < 3; iVar9++) {
+                func_02041e98((s8) iVar9);
+                func_020d1bc4(1, (u16) (s16) iVar9, 0);
+            }
+            func_020d08e8();
+            func_020d0c6c(0, 0, 0, 1);
+            for (iVar8 = 0; 3 > iVar8; iVar8++) {
+                func_020d0c6c(1, (u16) (s16) iVar8, 0, 1);
+            }
+            func_020d08c8();
+            param_1[10] = 9;
+            func_020d2c38();
+            return;
+        case 9:
+            if (((Unk5 *) data_02159e64)->unk_a4 == 0) {
+                return;
+            }
+            func_020e18a0();
+        default:
+            return;
+    }
+}

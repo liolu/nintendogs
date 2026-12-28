@@ -1,11 +1,24 @@
-/* compiler: 1.2/sp2p3 */
-#include "m2c.h"
-void func_0207d208(void *arg0, s32 arg1) {
-    u16 temp_ip;
-    temp_ip                                    = M2C_FIELD(arg0, u16 *, 0xA);
-    M2C_FIELD((u8 *) arg1 + temp_ip, s32 *, 4) = 0;
-    *(s32 *) ((u8 *) arg1 + temp_ip)           = 0;
-    M2C_FIELD(arg0, s32 *, 0)                  = arg1;
-    M2C_FIELD(arg0, s32 *, 4)                  = arg1;
-    M2C_FIELD(arg0, u16 *, 8)                  = (u16) (M2C_FIELD(arg0, u16 *, 8) + 1);
+/* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
+/* func_0200cf0c from projets/livly-garden/src/donor/func_0200cf0c.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef struct UnkFndLink {
+    void *unk_00;
+    void *unk_04;
+} UnkFndLink;
+typedef struct UnkFndList {
+    void *unk_00;
+    void *unk_04;
+    u16 unk_08;
+    u16 unk_0a;
+} UnkFndList;
+void func_0207d208(UnkFndList *list, void *obj) {
+    UnkFndLink *link = ((UnkFndLink *) ((u32) obj + (list)->unk_0a));
+
+    link->unk_04 = 0;
+    link->unk_00 = 0;
+    list->unk_00 = obj;
+    list->unk_04 = obj;
+    list->unk_08++;
 }

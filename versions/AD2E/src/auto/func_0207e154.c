@@ -1,24 +1,26 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207e154 from projets/nintendogs-shiba-friends/src/donor/func_0207e154.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+/* compiler: 1.2/base */
+/* func_0207dfcc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef struct {
     u32 blockType;
     u32 blockSize;
 } BlockHeader;
+
 typedef struct {
     BlockHeader blockHeader;
     u16 numFiles;
     u16 reserved;
 } FatBlockHeader;
+
 typedef struct {
     BlockHeader blockHeader;
 } FntBlockHeader;
+
 typedef struct {
     BlockHeader blockHeader;
 } ImgBlockHeader;
+
 typedef struct {
     u32 signature;
     u16 byteOrder;
@@ -27,18 +29,21 @@ typedef struct {
     u16 headerSize;
     u16 dataBlocks;
 } ArchiveHeader;
+
 typedef struct {
     u8 fsArchive[0x50];
     void *arcBinary;
     FatBlockHeader *fatData;
     u32 fileImage;
 } Archive;
+
 extern int func_0207e2b0(void *arcBinary);
 extern void func_020877c8(void *fsArchive);
 extern u32 func_02062294(const char *s);
 extern int func_02087708(void *fsArchive, const char *name, u32 len);
 extern int func_020875f8(void *fsArchive, u32 base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize, void *r, void *w);
 extern void func_02087670(void *fsArchive);
+
 int func_0207e154(Archive *archive, const char *arcName, void *arcBinary) {
     FatBlockHeader *fatBlock = 0;
     FntBlockHeader *fntBlock = 0;

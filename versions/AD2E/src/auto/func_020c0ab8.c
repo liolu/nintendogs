@@ -1,9 +1,9 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020c0ab8 from projets/nintendogs-dachshund/src/auto/func_020c0ab8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef long s32;
-extern s32 data_02156eb8;
-extern s32 data_02156ebc;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
 s32 func_020c0ab8(void) {
     if ((data_02156ebc == 0) && (data_02156eb8 == 0)) {
         return 1;

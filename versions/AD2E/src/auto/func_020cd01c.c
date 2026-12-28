@@ -1,11 +1,12 @@
-/* func_020cd01c from projets/nintendogs-dachshund/src/auto/func_020cd01c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+#include "m2c.h"
+
+#include "globals.h"
+
+/* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02080d64();
 extern void func_02080d78();
 extern void func_02080df4();
 extern void func_020cd418();
-extern char data_02159e40[];
-extern char data_02159e4c[];
 // clang-format off
 asm void func_020cd01c(void) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
