@@ -1,0 +1,7 @@
+#include "m2c.h"
+
+M2C_UNK func_ov003_02196074(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+
+void func_ov003_02196060(M2C_UNK arg0) {
+    func_ov003_02196074(arg0, 0, 0x1);
+}

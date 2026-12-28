@@ -1,0 +1,32 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Obj;
+void func_020fc6e0(s32 a0, void *a1, void *a2, void *a3, void *a4);
+void func_0210b50c(s32 arg0, Obj *arg1) {
+    s32 st;
+
+    arg1->unk_04 = arg0;
+    st           = arg1->unk_04;
+    if (st < 1 || st > 4) {
+        return;
+    }
+    switch (st) {
+        case 1:
+            func_020fc6e0(0, &data_0214805c, &data_0214806c, &data_02148080, &data_02148094);
+            break;
+        case 2:
+            func_020fc6e0(0, &data_021480a8, &data_021480b8, &data_021480cc, &data_021480e0);
+            break;
+        case 3:
+            func_020fc6e0(0, &data_021480f4, &data_02148104, &data_02148118, &data_0214812c);
+            break;
+        case 4:
+            func_020fc6e0(0, &data_02148140, &data_02148150, &data_02148160, &data_02148170);
+            break;
+    }
+}

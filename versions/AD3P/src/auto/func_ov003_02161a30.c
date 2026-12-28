@@ -1,0 +1,73 @@
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_02161bd0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0xc9];
+    u16 unk_152;
+} Obj;
+
+extern u32 *data_0214f384;
+extern u32 *data_0215bc94;
+extern u32 data_02139e80[];
+extern u32 data_02139e68[];
+extern u32 data_02139e50[];
+extern u32 data_0213b770;
+
+extern void func_02026c24(u8 *p);
+extern void func_02025548(u8 *p);
+extern void func_0202da00(u8 *p, u32 a);
+extern void func_0208170c(u32 a, u32 b, u32 c);
+extern void func_02023590(u8 *p);
+extern void func_020a1b40(u32 a);
+
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
+}
+
+void func_ov003_02161a30(u8 *p) {
+    u32 *q;
+    u32 x;
+    u32 *piv;
+    u32 v;
+
+    q                    = data_0214f384;
+    x                    = *q * 0x10dcd + 1;
+    *q                   = x;
+    ((Obj *) p)->unk_152 = (u16) (494 + (u16) ((x << 16) >> 31));
+    SwapByte(4, (u8 *) (p + 151));
+    func_02026c24(p);
+    func_02025548(p);
+    func_0202da00(p, data_0213b770);
+    piv = data_0215bc94;
+    v   = piv != 0 ? *piv : 0;
+    func_0208170c(v, 63, data_02139e80[((Obj *) p)->unk_88]);
+    piv = data_0215bc94;
+    v   = piv != 0 ? *piv : 0;
+    func_0208170c(v, 64, data_02139e80[((Obj *) p)->unk_88]);
+    piv = data_0215bc94;
+    v   = piv != 0 ? *piv : 0;
+    func_0208170c(v, 65, data_02139e80[((Obj *) p)->unk_88]);
+    piv = data_0215bc94;
+    v   = piv != 0 ? *piv : 0;
+    func_0208170c(v, 66, data_02139e68[((Obj *) p)->unk_88]);
+    piv = data_0215bc94;
+    v   = piv != 0 ? *piv : 0;
+    func_0208170c(v, 67, data_02139e68[((Obj *) p)->unk_88]);
+    piv = data_0215bc94;
+    v   = piv != 0 ? *piv : 0;
+    func_0208170c(v, 68, data_02139e68[((Obj *) p)->unk_88]);
+    piv = data_0215bc94;
+    v   = piv != 0 ? *piv : 0;
+    func_0208170c(v, 69, data_02139e50[((Obj *) p)->unk_88]);
+    piv = data_0215bc94;
+    v   = piv != 0 ? *piv : 0;
+    func_0208170c(v, 70, data_02139e50[((Obj *) p)->unk_88]);
+    piv = data_0215bc94;
+    v   = piv != 0 ? *piv : 0;
+    func_0208170c(v, 71, data_02139e50[((Obj *) p)->unk_88]);
+    func_02023590(p);
+    func_020a1b40(81);
+}
