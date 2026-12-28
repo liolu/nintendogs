@@ -34,7 +34,7 @@ typedef struct {
 
 extern void func_020626bc(const decform *f, double x, decimal *d);
 extern double func_020622f4(double x);
-extern int lbl_0205c4d0(double a, double b);
+extern int _deq(double a, double b);
 extern char *func_02062130(char *d, const char *s);
 extern char *func_02060e2c(long num, char *buff, print_format format);
 
@@ -63,7 +63,7 @@ char *func_0206033c(double num, char *buff, print_format format) {
     form.digits = 0x20;
     func_020626bc(&form, num, &dec);
 
-    if (lbl_0205c4d0(0.0, func_020622f4(num))) {
+    if (_deq(0.0, func_020622f4(num))) {
         p = buff - 6;
         func_02062130(p, data_0213c9f8);
         return p;

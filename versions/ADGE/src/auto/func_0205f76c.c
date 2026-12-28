@@ -42,7 +42,7 @@ extern u8 data_0213c9f0[];
 extern u8 data_0213c9f4[];
 
 extern void func_020626bc(L60 *a, u32 b, u32 c, E5 *d);
-extern s32 lbl_0205c5bc(u32 a, u32 b, s32 c, s32 d);
+extern s32 _dls(u32 a, u32 b, s32 c, s32 d);
 extern void func_02062130(u8 *dst, u8 *src);
 extern void func_02060124(E5 *e, s32 n);
 
@@ -81,7 +81,7 @@ u8 *func_0205f76c(u32 lo, u32 hi, u8 *end, u32 flags, u64 p5, u32 p6) {
             c.e.exp = 0;
             break;
         case 'I':
-            nz = lbl_0205c5bc(lo, hi, 0, 0);
+            nz = _dls(lo, hi, 0, 0);
             if (nz != 0) {
                 p = end - 5;
                 if (cv < 0 || cv >= 128) {

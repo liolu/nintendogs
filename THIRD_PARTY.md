@@ -11,11 +11,11 @@ changed or removed, open an issue.
 
 | Source | License | Files |
 |---|---|---|
-| [chasmlol/nintendogs-decomp](https://github.com/chasmlol/nintendogs-decomp) | none stated | A36E 320, AD2E 311, AD2J-rev1 338, AD3J-rev1 750, ADGE 1000, ADGJ-rev1 50, ADGK 286, ADGP 311 |
-| [GoldieLeGenie/DQIV-DECOMP](https://github.com/GoldieLeGenie/DQIV-DECOMP) | none stated | A36E 32, AD2E 34, AD2J-rev1 15, AD3J-rev1 53, ADGE 203, ADGJ-rev1 10, ADGK 29, ADGP 32 |
+| [chasmlol/nintendogs-decomp](https://github.com/chasmlol/nintendogs-decomp) | none stated | A36E 320, AD2E 311, AD2J-rev1 338, AD3J-rev1 750, ADGE 2174, ADGJ-rev1 50, ADGK 286, ADGP 311 |
+| [GoldieLeGenie/DQIV-DECOMP](https://github.com/GoldieLeGenie/DQIV-DECOMP) | none stated | A36E 32, AD2E 34, AD2J-rev1 15, AD3J-rev1 53, ADGE 197, ADGJ-rev1 10, ADGK 29, ADGP 32 |
 | [RonyxDumb/mkds](https://github.com/RonyxDumb/mkds) | none stated | A36E 22, AD2E 23, AD2J-rev1 14, AD3J-rev1 21, ADGE 64, ADGJ-rev1 8, ADGK 22, ADGP 22 |
-| [sturmds/advance-wars-dual-strike-decomp](https://github.com/sturmds/advance-wars-dual-strike-decomp) | CC0-1.0 | A36E 14, AD2E 14, AD2J-rev1 2, AD3J-rev1 15, ADGE 84, ADGJ-rev1 1, ADGK 1, ADGP 13 |
-| [tangosdev/sm64ds-decomp](https://github.com/tangosdev/sm64ds-decomp) | MIT | AD3J-rev1 26, ADGE 34 |
+| [sturmds/advance-wars-dual-strike-decomp](https://github.com/sturmds/advance-wars-dual-strike-decomp) | CC0-1.0 | A36E 14, AD2E 14, AD2J-rev1 2, AD3J-rev1 15, ADGE 96, ADGJ-rev1 1, ADGK 1, ADGP 13 |
+| [tangosdev/sm64ds-decomp](https://github.com/tangosdev/sm64ds-decomp) | MIT | AD3J-rev1 26, ADGE 33 |
 | [ntrtwl/NitroSDK](https://github.com/ntrtwl/NitroSDK) | none stated | A36E 6, AD2E 6, AD2J-rev1 4, AD3J-rev1 3, ADGE 14, ADGJ-rev1 3, ADGK 6, ADGP 6 |
 | [ai-tdd-labs/mkds-decomp](https://github.com/ai-tdd-labs/mkds-decomp) | MIT for its tools and docs only; none stated for the code | A36E 3, AD2E 3, AD2J-rev1 3, ADGJ-rev1 1, ADGK 2, ADGP 3 |
 | [Yokimitsuro/khdays-decomp](https://github.com/Yokimitsuro/khdays-decomp) | CC0-1.0 | A36E 1, AD2E 1, AD2J-rev1 1, AD3J-rev1 1, ADGE 3, ADGJ-rev1 1, ADGK 1, ADGP 1 |
@@ -27,6 +27,7 @@ changed or removed, open an issue.
 | [RushRE/SonicRushAdventure-Decomp](https://github.com/RushRE/SonicRushAdventure-Decomp) | none stated | AD3J-rev1 3 |
 | [pret/pokeplatinum](https://github.com/pret/pokeplatinum) | none stated | ADGE 1 |
 | [ntrtwl/NitroDWC](https://github.com/ntrtwl/NitroDWC) | none stated | ADGE 1 |
+| [Sojews/fossil-fighters-decomp](https://github.com/Sojews/fossil-fighters-decomp) | CC0-1.0 | ADGE 1 |
 
 To list the files of one source:
 

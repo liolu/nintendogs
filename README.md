@@ -15,7 +15,7 @@ Progress is published per version on [ByteMatch](https://bytematch.dev/liolu/nin
 <!-- versions:begin -->
 | ID | Game | Region | Code | Data | Functions |
 |---|---|---|---|---|---|
-| [ADGE](versions/ADGE) | Dachshund & Friends | USA | 96.76% | 100.00% | 8559/8608 |
+| [ADGE](versions/ADGE) | Dachshund & Friends | USA | 99.94% | 100.00% | 8669/8670 |
 | [ADGP](versions/ADGP) | Dachshund & Friends | Europe | 0.00% | 100.00% | 0/8629 |
 | [ADGK](versions/ADGK) | Dachshund & Chingudeul | Korea | 0.00% | 100.00% | 0/8651 |
 | [ADGJ](versions/ADGJ) | Miniature Dachshund & Friends | Japan | 0.00% | 100.00% | 0/8530 |

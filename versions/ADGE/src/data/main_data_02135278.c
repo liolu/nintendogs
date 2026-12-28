@@ -1,9 +1,9 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 data_ov001_0215c1e4[];
-extern u8 data_ov001_0215c368[];
-extern u8 data_ov001_0215c4e8[];
+extern void func_ov003_0215c1e4(void);
+extern void func_ov003_0215c368(void);
+extern void func_ov003_0215c4e8(void);
 extern u8 data_ov002_0215a8e0[];
 extern u8 func_0201d370[];
 extern u8 func_0201d3f0[];
@@ -1404,7 +1404,7 @@ u32 data_02135cc4[1264] = {
     (u32) &func_ov003_02169cd8, (u32) &func_ov003_0215cf28, (u32) &func_ov003_0215ce70, (u32) &func_ov003_0215cdb8,
     (u32) &func_ov003_0215cd00, (u32) &func_ov003_0215cc48, (u32) &func_ov003_0215cb90, (u32) &func_ov003_0215cad8,
     (u32) &func_ov003_0215ca24, (u32) &func_ov003_0215c974, (u32) &func_ov003_0215c7f0, (u32) &func_ov003_0215c66c,
-    (u32) &data_ov001_0215c4e8, (u32) &data_ov001_0215c368, (u32) &data_ov001_0215c1e4, (u32) &func_ov003_0215c064,
+    (u32) &func_ov003_0215c4e8, (u32) &func_ov003_0215c368, (u32) &func_ov003_0215c1e4, (u32) &func_ov003_0215c064,
     (u32) &func_ov003_0215bee4, (u32) &func_ov003_0215bd68, (u32) &func_ov003_0215bbe8, (u32) &func_ov003_0215b9e8,
     (u32) &func_ov003_0215b7e4, (u32) &func_ov003_0215b5e0, (u32) &func_ov003_0215b3e4, (u32) &func_ov003_0215b1e0,
     (u32) &func_ov003_0215afe0, (u32) &func_ov003_0215ade4, (u32) &func_ov003_0215abe4, (u32) &func_ov003_0215a9e8,

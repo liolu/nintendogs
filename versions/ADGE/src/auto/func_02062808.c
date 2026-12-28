@@ -12,8 +12,8 @@ typedef struct {
     u32 hi;
 } D2;
 
-extern s32 lbl_0205c4d0(s32 a, s32 b, u32 c, u32 d);
-extern u64 func_0205b5a0(s32 a, s32 b, u32 c, u32 d);
+extern s32 _deq(s32 a, s32 b, u32 c, u32 d);
+extern u64 _dsub(s32 a, s32 b, u32 c, u32 d);
 extern u64 func_02062318(u32 lo, u32 hi, s32 *e);
 extern s32 func_02063674(u32 a, u64 *b);
 extern void func_02062b50(u8 *a, s32 b);
@@ -69,7 +69,7 @@ void func_02062808(u32 *param_1, D2 x) {
     sign = (x.hi & 0x80000000) != 0;
     lo   = x.lo;
     hi   = *(u32 *) &x.hi;
-    if (lbl_0205c4d0(0, 0, lo, hi)) {
+    if (_deq(0, 0, lo, hi)) {
         PutB((u8 *) param_1, sign);
         ((Obj *) param_1)->unk_02 = 0;
         PutB((u8 *) param_1 + 4, 1);
@@ -88,7 +88,7 @@ void func_02062808(u32 *param_1, D2 x) {
         return;
     }
     if (sign != 0) {
-        r    = func_0205b5a0(0, 0, lo, hi);
+        r    = _dsub(0, 0, lo, hi);
         x.lo = (u32) r;
         x.hi = (u32) (r >> 32);
     }

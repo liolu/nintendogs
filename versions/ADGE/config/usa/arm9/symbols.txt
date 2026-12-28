@@ -1718,28 +1718,95 @@ func_0205a66c kind:function(arm,size=0x54) addr:0x0205a66c
 func_0205a6c0 kind:function(arm,size=0x50) addr:0x0205a6c0
 func_0205a710 kind:function(arm,size=0x40) addr:0x0205a710
 func_0205a750 kind:function(arm,size=0x40) addr:0x0205a750
-func_0205a790 kind:function(arm,size=0x59c) addr:0x0205a790
+_dadd kind:function(arm,size=0x10) addr:0x0205a790
+__dadd_same_sign kind:function(arm,size=0x58c) addr:0x0205a7a0
 func_0205ad2c kind:function(arm,size=0x16c) addr:0x0205ad2c
-func_0205ae98 kind:function(arm,size=0x2dc) addr:0x0205ae98
-func_0205b5a0 kind:function(arm,size=0x568) addr:0x0205b5a0
-func_0205bb08 kind:function(arm,size=0x460) addr:0x0205bb08
-func_0205bf68 kind:function(arm,size=0x9e4) addr:0x0205bf68
-lbl_0205c134 kind:label(arm) addr:0x0205c134
-lbl_0205c4d0 kind:label(arm) addr:0x0205c4d0
-lbl_0205c5bc kind:label(arm) addr:0x0205c5bc
-func_0205cae0 kind:function(arm,size=0x380) addr:0x0205cae0
-func_0205d1d0 kind:function(arm,size=0x9c) addr:0x0205d1d0
-func_0205d26c kind:function(arm,size=0x5c) addr:0x0205d26c
-func_0205d2cc kind:function(arm,size=0x148) addr:0x0205d2cc
-lbl_0205d348 kind:label(arm) addr:0x0205d348
-func_0205d414 kind:function(arm,size=0x1ec) addr:0x0205d414
-func_0205d900 kind:function(arm,size=0x448) addr:0x0205d900
-_ll_udiv kind:function(arm,size=0x58) addr:0x0205dd48
-_ull_mod kind:label(arm) addr:0x0205dd54
-_ll_sdiv kind:function(arm,size=0x1b0) addr:0x0205dda0
+_dmul kind:function(arm,size=0x6f0) addr:0x0205ae98
+.L_0205b574 kind:data(word[5]) addr:0x0205b574 local
+_drsb kind:function(arm,size=0x18,unknown) addr:0x0205b588
+_dsub kind:function(arm,size=0x10) addr:0x0205b5a0
+__dsub_same_sign kind:function(arm,size=0x558) addr:0x0205b5b0
+_fadd kind:function(arm,size=0x14) addr:0x0205bb08
+__fadd_same_sign kind:function(arm,size=0x44c) addr:0x0205bb1c
+FCmp_ThreeWay kind:function(arm,size=0x44) addr:0x0205bf68
+FCmp_ThreeWaySignaling kind:function(arm,size=0x40) addr:0x0205bfac
+_fneq kind:function(arm,size=0x38) addr:0x0205bfec
+_feq kind:function(arm,size=0x38) addr:0x0205c024
+FCmp_EqualFlags kind:function(arm,size=0x28) addr:0x0205c05c
+_fls kind:function(arm,size=0x3c) addr:0x0205c084
+_fleq kind:function(arm,size=0x3c) addr:0x0205c0c0
+FCmp_FlagsForLess kind:function(arm,size=0x38) addr:0x0205c0fc
+_fgr kind:function(arm,size=0x3c) addr:0x0205c134
+_fgeq kind:function(arm,size=0x3c) addr:0x0205c170
+FCmp_FlagsForGreater kind:function(arm,size=0x38) addr:0x0205c1ac
+FCmp_IsUnordered kind:function(arm,size=0x20) addr:0x0205c1e4
+FCmp_IsOrdered kind:function(arm,size=0x20) addr:0x0205c204
+FCmp_Invalid kind:function(arm,size=0x2c) addr:0x0205c224
+FCmp_InvalidFlagsNe kind:function(arm,size=0x2c) addr:0x0205c250
+FCmp_InvalidFlagsHi kind:function(arm,size=0x30) addr:0x0205c27c
+FCmp_InvalidFlagsEq kind:function(arm,size=0x30) addr:0x0205c2ac
+FCmp_NanA kind:function(arm,size=0x14) addr:0x0205c2dc
+FCmp_NanB kind:function(arm,size=0x10) addr:0x0205c2f0
+FCmp_NanAFlags kind:function(arm,size=0x18) addr:0x0205c300
+.L_0205c30c kind:data(word[1]) addr:0x0205c30c local
+lbl_0205c310 kind:label(arm) addr:0x0205c310 local
+FCmp_NanBFlags kind:function(arm,size=0x10) addr:0x0205c318
+DCmp_ThreeWay kind:function(arm,size=0x90) addr:0x0205c328
+DCmp_ThreeWaySignaling kind:function(arm,size=0x90) addr:0x0205c3b8
+_dneq kind:function(arm,size=0x88) addr:0x0205c448
+_deq kind:function(arm,size=0x88) addr:0x0205c4d0
+DCmp_EqualFlags kind:function(arm,size=0x64) addr:0x0205c558
+_dls kind:function(arm,size=0x88) addr:0x0205c5bc
+_dleq kind:function(arm,size=0x88) addr:0x0205c644
+DCmp_FlagsForLess kind:function(arm,size=0x68) addr:0x0205c6cc
+_dgr kind:function(arm,size=0x88) addr:0x0205c734
+_dgeq kind:function(arm,size=0x88) addr:0x0205c7bc
+DCmp_FlagsForGreater kind:function(arm,size=0x68) addr:0x0205c844
+DCmp_IsUnordered kind:function(arm,size=0x50) addr:0x0205c8ac
+DCmp_IsOrdered kind:function(arm,size=0x50) addr:0x0205c8fc
+DCmp_Invalid kind:function(arm,size=0x34) addr:0x0205c94c
+DCmp_InvalidFlagsNe kind:function(arm,size=0x38) addr:0x0205c980
+DCmp_InvalidFlagsHi kind:function(arm,size=0x3c) addr:0x0205c9b8
+DCmp_InvalidFlagsEq kind:function(arm,size=0x3c) addr:0x0205c9f4
+DCmp_NanA kind:function(arm,size=0x28) addr:0x0205ca30
+.L_0205ca4c kind:data(word[1]) addr:0x0205ca4c local
+lbl_0205ca50 kind:label(arm) addr:0x0205ca50 local
+DCmp_NanB kind:function(arm,size=0x8) addr:0x0205ca58
+DCmp_Unordered kind:function(arm,size=0x8) addr:0x0205ca60
+DCmp_NanAFlags kind:function(arm,size=0x28) addr:0x0205ca68
+.L_0205ca84 kind:data(word[1]) addr:0x0205ca84 local
+lbl_0205ca88 kind:label(arm) addr:0x0205ca88 local
+DCmp_NanBFlags kind:function(arm,size=0x8) addr:0x0205ca90
+DCmp_UnorderedFlags kind:function(arm,size=0x8) addr:0x0205ca98
+FCmp_CallTrap kind:function(arm,size=0x14) addr:0x0205caa0
+DCmp_CallTrap kind:function(arm,size=0x20) addr:0x0205cab4
+_frdiv kind:function(arm,size=0xc,unknown) addr:0x0205cad4
+_fdiv kind:function(arm,size=0x6f0) addr:0x0205cae0
+.L_0205d1c8 kind:data(word[2]) addr:0x0205d1c8 local
+_ffix kind:function(arm,size=0xfc) addr:0x0205d1d0
+.L_0205d2c4 kind:data(word[2]) addr:0x0205d2c4 local
+_ffltu kind:function(arm,size=0x7c) addr:0x0205d2cc
+_fflt kind:function(arm,size=0x7c) addr:0x0205d348
+lbl_0205d3c4 kind:function(arm,size=0x8) addr:0x0205d3c4
+lbl_0205d3cc kind:function(arm,size=0xc) addr:0x0205d3cc
+lbl_0205d3d8 kind:function(arm,size=0xc) addr:0x0205d3d8
+lbl_0205d3e4 kind:function(arm,size=0x14) addr:0x0205d3e4
+lbl_0205d3f8 kind:function(arm,size=0x1c) addr:0x0205d3f8
+_fmul kind:function(arm,size=0x4e0) addr:0x0205d414
+_frsb kind:function(arm,size=0xc,unknown) addr:0x0205d8f4
+_fsub kind:function(arm,size=0x14) addr:0x0205d900
+__fsub_same_sign kind:function(arm,size=0x434) addr:0x0205d914
+_ll_udiv kind:function(arm,size=0xc) addr:0x0205dd48
+_ull_mod kind:function(arm,size=0x8) addr:0x0205dd54
+_ll_udiv_common kind:function(arm,size=0x44) addr:0x0205dd5c
+_ll_sdiv kind:function(arm,size=0x10) addr:0x0205dda0
+_ll_sdiv_common kind:function(arm,size=0x64) addr:0x0205ddb0
+.L_0205de08 kind:data(word[1]) addr:0x0205de08 local
+lbl_0205de0c kind:label(arm) addr:0x0205de0c local
+_ll_div_core kind:function(arm,size=0x13c) addr:0x0205de14
 _s32_div_f kind:function(arm,size=0x20c) addr:0x0205df50
-_u32_div_f kind:function(arm,size=0x1e4) addr:0x0205e15c
-lbl_0205e164 kind:label(arm) addr:0x0205e164
+_u32_div_f kind:function(arm,size=0x8) addr:0x0205e15c
+_u32_div_not_0_f kind:function(arm,size=0x1dc) addr:0x0205e164
 func_0205e340 kind:function(arm,size=0x34) addr:0x0205e340
 func_0205e374 kind:function(arm,size=0x28) addr:0x0205e374
 func_0205e39c kind:function(arm,size=0x4c) addr:0x0205e39c

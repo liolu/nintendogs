@@ -3,7 +3,7 @@
 
 extern u8 data_ov000_0215a624[];
 extern u8 data_ov000_0215a630[];
-extern u8 data_ov001_0215c4a4[];
+extern void func_ov006_0215c4a4(void);
 extern u8 data_ov002_0215a818[];
 extern u8 data_ov002_0215a838[];
 extern u8 data_ov002_0215a858[];
@@ -1580,5 +1580,5 @@ u32 data_02137084[1264] = {
     (u32) &func_ov000_0215a0a0, (u32) &func_ov006_0215eac4, (u32) &func_ov006_0215eab8, (u32) &func_ov006_0215eaac,
     (u32) &func_ov006_0215eaa0, (u32) &func_ov006_0215ea94, (u32) &func_ov006_0215ea88, (u32) &func_ov006_0215d798,
     (u32) &func_ov006_0215d0fc, (u32) &func_ov006_0215d070, (u32) &func_ov006_0215cfe4, (u32) &func_ov006_0215cfa8,
-    (u32) &func_ov006_0215cdc8, (u32) &func_ov006_0215c720, (u32) &func_ov006_0215c6ec, (u32) &data_ov001_0215c4a4,
+    (u32) &func_ov006_0215cdc8, (u32) &func_ov006_0215c720, (u32) &func_ov006_0215c6ec, (u32) &func_ov006_0215c4a4,
     (u32) &func_ov006_0215b438, (u32) &func_ov006_0215b404, (u32) &data_ov002_0215a8e8, (u32) &data_ov002_0215a8b4};
