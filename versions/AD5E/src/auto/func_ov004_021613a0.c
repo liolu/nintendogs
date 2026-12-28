@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_ov004_02163300 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov004_021632e0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern s8 data_ov004_0216dde4[];

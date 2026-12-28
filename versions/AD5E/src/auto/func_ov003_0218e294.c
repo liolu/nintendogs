@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "opt_lifetimes off" */
-/* func_ov003_021901f4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov003_021901d4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u32 data_02138470[];

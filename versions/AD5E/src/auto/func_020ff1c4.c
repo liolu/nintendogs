@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_020ed4f4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020f4a10 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed char s8;

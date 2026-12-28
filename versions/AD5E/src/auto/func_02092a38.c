@@ -1,6 +1,6 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" -pragma "opt_strength_reduction off" -pragma "opt_loop_invariants off"
  * -pragma "opt_lifetimes off" */
-/* func_0210bd4c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020db14c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 s32 func_02092a38(u8 *p0, u16 *p1) {

@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0212490c from projets/resident-evil-deadly-silence/src/donor/func_0212490c.c (same code in another game of this
+/* func_020f3d0c from projets/resident-evil-deadly-silence/src/donor/func_020f3d0c.c (same code in another game of this
  * workspace), reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;

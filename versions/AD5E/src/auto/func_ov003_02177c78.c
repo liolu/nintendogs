@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
-/* func_ov003_02179bd8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov003_02179bb8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 data_02139d90[];

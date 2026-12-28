@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_0211a8a0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020e9ca0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 void func_020f4488(s32 *param_1, s32 *param_2, s32 param_3, s32 param_4, s32 param_5) {
     s32 iVar3;

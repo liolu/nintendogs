@@ -1,6 +1,6 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_strength_reduction off" -pragma "opt_propagation off" -pragma
  * "opt_loop_invariants off" */
-/* func_0211bb2c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020eaf2c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 #include "globals.h"

@@ -1,5 +1,5 @@
 /* compiler: 1.2/b56 -pragma "opt_lifetimes off" */
-/* func_02125970 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_02125958 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 #include "globals.h"

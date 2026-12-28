@@ -1,5 +1,5 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" */
-/* func_ov003_0216fa04 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov003_0216f9e4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 static inline u8 SwapByte(u32 v, u8 *p) {

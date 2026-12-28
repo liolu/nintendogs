@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_ov003_021874f4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov003_021874d4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 typedef unsigned int u32;
 extern void func_ov003_02185a40(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j);
 void func_ov003_02185594(u32 param_1) {

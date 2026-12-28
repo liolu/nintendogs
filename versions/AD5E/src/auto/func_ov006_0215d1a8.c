@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_lifetimes off" */
-/* func_ov006_0215f108 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov006_0215f0e8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {

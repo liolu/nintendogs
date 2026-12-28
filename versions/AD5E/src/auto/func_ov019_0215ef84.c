@@ -63,7 +63,7 @@ extern u8 *func_ov019_0215b1fc(u8 *p, s16 a);
 extern u8 *func_020caa6c(u8 *p, s32 a, void *b);
 extern u32 func_01ff8958(u32 a, u32 b);
 
-/* slot i+1 of data_ov019_0215f6dc, addressed as base + i*4 + 4.
+/* slot i+1 of data_ov019_0215f6bc, addressed as base + i*4 + 4.
    The three sites use different operand types so their address trees differ and are not merged. */
 
 u8 *func_ov019_0215ef84(u8 *param_1) {

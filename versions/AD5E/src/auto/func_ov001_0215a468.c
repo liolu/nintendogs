@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" -pragma "opt_loop_invariants off" */
-/* func_ov001_0215c3c8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov001_0215c3a8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 #include "globals.h"

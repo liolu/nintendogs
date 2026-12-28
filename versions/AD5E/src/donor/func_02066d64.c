@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0214a050 from https://github.com/RonyxDumb/mkds src/arm9/02146f98_func_02146f98.c (license: none), reused by
+/* func_02146f98 from https://github.com/RonyxDumb/mkds src/arm9/02146f98_func_02146f98.c (license: none), reused by
  * tools/donor_match.py */
 typedef signed long s32;
 typedef signed long long int s64;

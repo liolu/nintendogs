@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020f43cc from https://github.com/banatic/acww-decomp src/autoload_2/func_020f43cc.c (license: CC0-1.0), reused by
+/* func_020fb8e8 from https://github.com/banatic/acww-decomp src/autoload_2/func_020fb8e8.c (license: CC0-1.0), reused by
  * tools/donor_match.py */
 typedef unsigned short u16;
 typedef unsigned long u32;

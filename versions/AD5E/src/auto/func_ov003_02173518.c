@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
-/* func_ov003_02175478 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov003_02175458 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 #include "globals.h"

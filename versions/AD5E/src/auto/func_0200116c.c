@@ -6,7 +6,7 @@ struct V4 {
     unsigned short a, b, c, d;
 };
 
-/* func_0214e354 from https://github.com/RonyxDumb/mkds src/arm9/0214e334_func_0214e334.c (license: none), reused by
+/* func_0214e334 from https://github.com/RonyxDumb/mkds src/arm9/0214e334_func_0214e334.c (license: none), reused by
  * tools/donor_match.py */
 void func_0200116c(struct V4 *r0, struct V4 *r1) {
     int *p;

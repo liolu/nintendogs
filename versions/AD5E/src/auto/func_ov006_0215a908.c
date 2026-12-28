@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_ov006_0215c868 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov006_0215c848 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef s32 fx32;

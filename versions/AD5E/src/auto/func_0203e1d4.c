@@ -1,6 +1,6 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_lifetimes off" -pragma "opt_propagation off" */
 /* func_0203e4f4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
-/* a127: a93 with the second table read as an array of 100-byte records (data_0213aa78[idx]) instead of base + idx * 100. */
+/* a127: a93 with the second table read as an array of 100-byte records (data_0213aa58[idx]) instead of base + idx * 100. */
 #include "ctx.h"
 
 #include "globals.h"

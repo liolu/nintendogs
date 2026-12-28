@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_02123264 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020f2664 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern void func_0206a3c0(u32 a, u32 b, u32 c, s32 d, s32 e);

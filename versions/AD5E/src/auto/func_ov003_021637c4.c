@@ -1,5 +1,5 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" */
-/* func_ov003_02165724 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov003_02165704 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern void func_02026a9c(int a);

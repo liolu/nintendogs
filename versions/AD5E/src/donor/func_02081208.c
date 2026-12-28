@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020f2be0 from https://github.com/banatic/acww-decomp src/autoload_2/func_020f2be0.c (license: CC0-1.0), reused by
+/* func_020fa0fc from https://github.com/banatic/acww-decomp src/autoload_2/func_020fa0fc.c (license: CC0-1.0), reused by
  * tools/donor_match.py */
 typedef unsigned long u32;
 typedef struct UnkStruct_020f2be0 {

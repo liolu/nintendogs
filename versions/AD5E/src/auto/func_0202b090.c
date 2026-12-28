@@ -12,9 +12,9 @@ typedef struct {
 } Obj;
 
 /* transcribed from the original code: a 3-word copy and two calls, a switch on the result of
-   func_02009c1c with eight arms. Each arm rolls the LCG at data_0214daa4 (a pointer
+   func_02009c1c with eight arms. Each arm rolls the LCG at data_0214da84 (a pointer
    global; the seed is *ptr, new seed = seed * 0x10dcd + 1, stored back) and either stores
-   one halfword at +234 or runs the table roll (data_0213b407 index p[338] * 8). Arms 4..7
+   one halfword at +234 or runs the table roll (data_0213b3e7 index p[338] * 8). Arms 4..7
    test the roll the other way round (zero stores the constant, nonzero runs the table).
    The arm bodies use goto so the out-of-line blocks land after the arm, as in the target. */
 

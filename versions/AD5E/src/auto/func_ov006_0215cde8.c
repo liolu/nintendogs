@@ -1,4 +1,4 @@
-/* from func_ov006_0215ed48 of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
+/* from func_ov006_0215ed28 of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
 #include "ctx.h"
 
 typedef s32 fx32;

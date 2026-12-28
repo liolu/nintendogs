@@ -1,4 +1,4 @@
-/* from func_020e3c70 of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
+/* from func_0211bd8c of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
 #include "ctx.h"
 
 extern void func_0206cbc4(u16 value, void *dst, u32 size);

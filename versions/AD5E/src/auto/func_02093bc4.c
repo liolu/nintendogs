@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "opt_loop_invariants off" */
-/* func_0210ced8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020dc2d8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern s32 _s32_div_f(s32 a, s32 b);

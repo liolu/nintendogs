@@ -1,5 +1,5 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" */
-/* func_ov003_0216e668 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov003_0216e648 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 typedef struct {
     u8 pad[0x93];

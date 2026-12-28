@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_ov019_0215eefc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov019_0215eedc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef s32 fx32;

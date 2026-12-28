@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0212ec1c from https://github.com/RonyxDumb/mkds src/arm9/0212ec04_func_0212ec04.c (license: none), reused by
+/* func_0212ec04 from https://github.com/RonyxDumb/mkds src/arm9/0212ec04_func_0212ec04.c (license: none), reused by
  * tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short int u16;

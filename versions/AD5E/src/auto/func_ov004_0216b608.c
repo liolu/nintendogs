@@ -1,5 +1,5 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" */
-/* func_ov004_0216d568 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov004_0216d548 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

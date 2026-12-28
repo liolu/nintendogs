@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020f838c from https://github.com/banatic/acww-decomp src/autoload_2/func_020f838c.c (license: CC0-1.0), reused by
+/* func_020ff8a8 from https://github.com/banatic/acww-decomp src/autoload_2/func_020ff8a8.c (license: CC0-1.0), reused by
  * tools/donor_match.py */
 typedef struct Node Node;
 typedef struct List List;

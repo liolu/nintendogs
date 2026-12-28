@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02105d00 from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/os/func_02105d00.c (license: CC0-1.0),
+/* func_0210d21c from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/os/func_0210d21c.c (license: CC0-1.0),
  * reused by tools/donor_match.py */
 typedef unsigned short u16;
 typedef unsigned int u32;

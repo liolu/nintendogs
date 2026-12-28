@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
-/* func_ov005_0216429c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov005_0216427c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern s16 data_ov005_02165ed8[];

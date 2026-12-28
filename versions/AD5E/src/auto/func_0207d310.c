@@ -23,7 +23,7 @@ typedef struct UnkFndHeapHead {
 extern UnkFndList data_02153e14;
 extern UnkFndHeapHead *func_0207d33c(UnkFndList *list, const void *memBlock);
 
-/* func_0212358c from projets/resident-evil-deadly-silence/src/donor/func_0212358c.c (same code in another game of this
+/* func_020f298c from projets/resident-evil-deadly-silence/src/donor/func_020f298c.c (same code in another game of this
  * workspace), reused by tools/donor_match.py */
 UnkFndList *func_0207d310(void *heap) {
     UnkFndList *list            = &data_02153e14;

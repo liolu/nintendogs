@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" */
-/* func_ov004_0215d1c0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_ov004_0215d1a0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 data_ov004_0216dfbc[];
