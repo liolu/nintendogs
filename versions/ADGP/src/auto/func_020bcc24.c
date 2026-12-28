@@ -1,11 +1,20 @@
-/* func_020bcc24 from projets/nintendogs-dachshund/src/auto/func_020bcc24.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-extern void *data_021592cc;
-void func_020bcc24(s32 arg0) {
-    (*(s16 *) ((s8 *) (arg0) + (0x88))) = (s16) (*(s16 *) ((s8 *) (data_021592cc) + (0x20)));
-    (*(s32 *) ((s8 *) ((data_021592cc + ((*(s16 *) ((s8 *) (data_021592cc) + (0x20))) * 4))) + (4))) = arg0;
-    (*(s16 *) ((s8 *) (data_021592cc) + (0x20))) = (s16) ((*(s16 *) ((s8 *) (data_021592cc) + (0x20))) + 1);
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s16 unk_88;
+} Obj;
+
+void func_020bcc24(Obj *arg0) {
+    arg0->unk_88                                                                  = (s16) ((Unk1 *) data_021592cc)->unk_20;
+    M2C_FIELD((data_021592cc + (((Unk1 *) data_021592cc)->unk_20 * 4)), s32 *, 4) = (s32) arg0;
+    ((Unk1 *) data_021592cc)->unk_20 = (s16) (((Unk1 *) data_021592cc)->unk_20 + 1);
 }

@@ -1,22 +1,21 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02058824 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020254ec();
-extern void func_02026bac();
-// clang-format off
-asm void func_02058824(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    ldr r2, =0x11d
-    add r1, r4, #0x100
-    strh r2, [r1, #0x52]
-    add r2, r4, #0x93
-    mov r1, #0xa
-    swpb r1, r1, [r2]
-    bl func_02026bac
-    mov r0, r4
-    bl func_020254ec
-    ldmfd sp!, {r4, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x152];
+    u16 unk_152;
+} Obj;
+extern void func_02026bac(u8 *p);
+extern u8 func_020254ec(u8 *p);
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+u8 func_02058824(u8 *p) {
+    ((Obj *) p)->unk_152 = 0x11d;
+    SwapByte(10, p + 147);
+    func_02026bac(p);
+    return func_020254ec(p);
+}

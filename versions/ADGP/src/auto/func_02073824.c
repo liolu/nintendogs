@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020769b8 from projets/children-of-mana/src/auto/func_020769b8.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -17,6 +16,9 @@ extern void *func_02072004(int index);
 extern void func_02071434(int playerNo, int seqMax);
 extern void func_0207141c(int playerNo, u32 allocChBitFlag);
 extern BOOL func_0207137c(int playerNo, void *heap, u32 size);
+
+/* func_02075780 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/snd/snd_arcplayer.c (license: none),
+ * reused by tools/donor_match.py */
 BOOL func_02073824(void *heap) {
     int i;
 

@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205c9c4 from projets/children-of-mana/src/auto/func_0205c9c4.c (same code in another game of this workspace), reused
+/* OS_Terminate from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/os/os_terminate.c (license: none), reused
  * by tools/donor_match.py */
 typedef unsigned int u32;
 extern u32 func_0208112c(void);
@@ -11,4 +11,4 @@ void func_020811a8(void) {
         func_02081190();
     }
 }
-extern void func_02081190(void);
+void func_02081190(void);

@@ -1,4 +1,5 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
 s32 func_020800b0(void) {

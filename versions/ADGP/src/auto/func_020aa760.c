@@ -1,11 +1,17 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020aa760 from projets/nintendogs-shiba-friends/src/donor/func_020aa760.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020aa5f0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    u16 unk_06;
+    s16 unk_08;
+    u16 unk_0a;
+    u16 unk_0c;
+    u8 unk_0e[0x2];
+    s32 unk_10;
+} Obj;
 extern u8 data_02159290[];
 extern u8 data_0215929c[];
 extern u8 *func_020038b8(u8 *p, s32 a);
@@ -21,24 +27,24 @@ extern void func_0209950c(u8 *p);
 extern void func_020054dc(u8 *p, s32 a);
 extern void func_020054d4(u8 *p, s32 a);
 extern void func_020054e4(u8 *p, s32 a);
+
 void func_020aa760(u8 *param_1) {
     u16 buf[20];
-    u8 *puVar3;
+    Obj *puVar3;
     u8 *puVar5;
     u16 uVar1;
     u16 *puVar4;
-    u8 *obj;
 
-    puVar3                 = func_020038b8(param_1, 20);
-    *(u32 *) puVar3        = 0;
-    *(u16 *) (puVar3 + 4)  = 0;
-    *(u16 *) (puVar3 + 6)  = 0;
-    *(s16 *) (puVar3 + 8)  = -1;
-    *(u16 *) (puVar3 + 10) = 0;
-    *(u16 *) (puVar3 + 12) = 0;
-    *(s32 *) (puVar3 + 16) = 3;
+    puVar3                 = (Obj *) func_020038b8(param_1, 20);
+    *(u32 *) (u8 *) puVar3 = 0;
+    puVar3->unk_04         = 0;
+    puVar3->unk_06         = 0;
+    puVar3->unk_08         = -1;
+    puVar3->unk_0a         = 0;
+    puVar3->unk_0c         = 0;
+    puVar3->unk_10         = 3;
     if (**(u16 **) data_02159290 == 0xc002) {
-        *(s32 *) (puVar3 + 16) = 0x13;
+        puVar3->unk_10 = 0x13;
     }
     func_02005e18(buf);
     puVar4 = *(u16 **) data_02159290;
@@ -98,11 +104,11 @@ void func_020aa760(u8 *param_1) {
     if ((*(u16 *) *(u8 **) data_02159290 & 0x8000) != 0 && (*(u16 *) *(u8 **) data_02159290 & 0x4000) != 0) {
         func_020054e4(puVar5, 0x20);
     }
-    *(u8 **) data_0215929c = puVar3;
-    *(u8 **) puVar3        = puVar5;
+    *(u8 **) data_0215929c = (u8 *) puVar3;
+    *(u8 **) (u8 *) puVar3 = puVar5;
     if ((*(u16 *) *(u8 **) data_02159290 & 0x4000) != 0) {
-        *(u16 *) (puVar3 + 4) = (u16) (*(u16 *) (puVar3 + 4) | 1);
+        puVar3->unk_04 = (u16) (puVar3->unk_04 | 1);
     } else {
-        *(u16 *) (puVar3 + 4) = (u16) (*(u16 *) (puVar3 + 4) & ~1);
+        puVar3->unk_04 = (u16) (puVar3->unk_04 & ~1);
     }
 }

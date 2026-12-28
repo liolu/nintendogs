@@ -1,12 +1,9 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200494c from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_0200494c.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-extern void func_0206a7c4(u32 dst, s32 *src, s32 a, s32 b, s32 c, s32 d);
+/* compiler: 1.2/base */
+/* func_0200494c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+void func_0206a7c4(u32 dst, s32 *src, s32 a, s32 b, s32 c, s32 d);
+
 void func_0200494c(u32 *param_1, s32 param_2) {
     s32 local_18[4];
     u16 *p;
@@ -162,5 +159,4 @@ void func_0200494c(u32 *param_1, s32 param_2) {
                 *(vu16 *) 0x0400100e = p[2] << 14 | (*(u16 *) 0x0400100e & 0x43) | 0x84 | t4 << 8 | p[3] << 13;
             }
     }
-    return;
 }

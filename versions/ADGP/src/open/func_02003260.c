@@ -1,0 +1,68 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+void func_02006360(void);
+void func_0207f0a0(s32, s32);
+s32 func_02069118(void);
+void func_02069f14(s32);
+void func_02068be8(void);
+void func_02068b2c(void *, s32);
+void func_02068b74(s32, s32, s32);
+void func_02005e78(s32, s32, void *, s32, ...);
+void func_02006028(void);
+void func_02005f84(void);
+void func_020806a4(void);
+void func_02005fe4(void);
+
+void func_02003260(s32 *arg0) {
+    s32 found;
+    s16 i;
+    u16 v;
+    u16 m;
+    s32 j;
+
+    found = 0;
+    i     = 0;
+    do {
+        func_02006360();
+        v = data_0214eefc;
+        if ((u16) (v & 0xFF3) != 0) {
+            m = data_021266a0[i];
+            if ((u16) (v & m) == m) {
+                i = (s16) (i + 1);
+                if (i >= 10) {
+                    found = 1;
+                }
+            } else {
+                i = 0;
+            }
+        }
+        func_0207f0a0(1, 1);
+    } while (found == 0);
+
+    if (func_02069118() == 0) {
+        func_02069f14(4);
+    }
+    func_02068be8();
+    func_02068b2c((void *) 0x0400006C, 0);
+    func_02068b74(1, 0, 1);
+    *(volatile u32 *) 0x04000000 = (*(volatile u32 *) 0x04000000 & ~0x1F00) | 0x300;
+    *(volatile u16 *) 0x0400000A = (*(volatile u16 *) 0x0400000A & 0x43) | 0x400;
+    *(volatile u16 *) 0x0400000A &= ~3;
+    *(volatile u16 *) 0x0400000A &= ~0x40;
+    func_02006028();
+    func_02005f84();
+
+    for (j = 0; j < 0xD; j++) {
+        func_02005e78(0, (u8) j, &data_021368cc, j, arg0[j + 1]);
+    }
+    func_02005e78(0, 0x12, &data_021368d8, arg0[0xE]);
+    func_02005e78(0, 0x13, &data_021368e4, arg0[0xF]);
+    func_02005e78(0, 0x14, &data_021368f0, arg0[0x10]);
+    func_020806a4();
+
+    for (;;) {
+        func_02005fe4();
+    }
+}

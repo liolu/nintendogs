@@ -1,9 +1,8 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020d600c from projets/nintendogs-dachshund/src/auto/func_020d600c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned short u16;
-typedef unsigned long u32;
-extern u16 data_0215933c;
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+#include "globals.h"
+
 u16 func_020d600c(u16 arg0) {
     u16 var_r0;
 

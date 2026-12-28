@@ -1,17 +1,25 @@
-/* func_020ab630 from projets/nintendogs-dachshund/src/auto/func_020ab630.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-s32 func_020ab630(s32 arg0) {
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x2e];
+    s16 unk_2e;
+    s16 unk_30;
+    u8 unk_32[0x8e];
+    s32 unk_c0;
+    u8 unk_c4[0x3c];
+    s16 unk_100;
+} Obj;
+
+s32 func_020ab630(Obj *arg0) {
     s32 var_r3;
 
     var_r3 = 0;
-    if ((s32) (*(s32 *) ((s8 *) (arg0) + (0xC0))) >= 0x2A30) {
-        (*(s16 *) ((s8 *) (arg0) + (0x2E)))  = 2;
-        (*(s16 *) ((s8 *) (arg0) + (0x30)))  = 0;
-        (*(s16 *) ((s8 *) (arg0) + (0x100))) = 7;
-        var_r3                               = 1;
+    if ((s32) arg0->unk_c0 >= 0x2A30) {
+        arg0->unk_2e  = 2;
+        arg0->unk_30  = 0;
+        arg0->unk_100 = 7;
+        var_r3        = 1;
     }
     return var_r3;
 }

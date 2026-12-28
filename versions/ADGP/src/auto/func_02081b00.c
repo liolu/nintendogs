@@ -1,9 +1,7 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02081b00 from projets/nintendogs-shiba-friends/src/donor/func_02081b00.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+/* compiler: 1.2/base */
+/* func_0208158c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef struct SPLResourceFlags {
     u32 emitterType : 4;
     u32 drawType : 2;
@@ -32,10 +30,12 @@ typedef struct SPLResourceFlags {
     u32 hasFixedPolygonID : 1;
     u32 childHasFixedPolygonID : 1;
 } SPLResourceFlags;
+
 typedef struct SPLResourceHeader {
     SPLResourceFlags flags;
     u8 rest[0x4c - 4];
 } SPLResourceHeader;
+
 typedef struct SPLScaleAnim {
     u8 d[12];
 } SPLScaleAnim;
@@ -51,10 +51,12 @@ typedef struct SPLTexAnim {
 typedef struct SPLChildResource {
     u8 d[20];
 } SPLChildResource;
+
 typedef struct SPLBehavior {
     void (*applyFunc)(void);
     const void *object;
 } SPLBehavior;
+
 typedef struct SPLResource {
     SPLResourceHeader *header;
     SPLScaleAnim *scaleAnim;
@@ -66,6 +68,7 @@ typedef struct SPLResource {
     u16 behaviorCount;
     u16 pad;
 } SPLResource;
+
 typedef struct SPLTextureParam {
     u32 format : 4;
     u32 s : 4;
@@ -77,6 +80,7 @@ typedef struct SPLTextureParam {
     u32 sharedTexID : 8;
     u32 pad : 6;
 } SPLTextureParam;
+
 typedef struct SPLTextureResource {
     u32 id;
     SPLTextureParam param;
@@ -87,6 +91,7 @@ typedef struct SPLTextureResource {
     u32 unk18;
     u32 resourceSize;
 } SPLTextureResource;
+
 typedef struct SPLTexture {
     const SPLTextureResource *resource;
     const void *data;
@@ -95,6 +100,7 @@ typedef struct SPLTexture {
     u16 width;
     u16 height;
 } SPLTexture;
+
 typedef struct SPLManager {
     void *(*alloc)(u32 size);
     u8 pad04[0x18];
@@ -103,6 +109,7 @@ typedef struct SPLManager {
     u16 resCount;
     u16 texCount;
 } SPLManager;
+
 typedef struct SPLFileHeader {
     u32 magic;
     u32 version;
@@ -114,6 +121,7 @@ typedef struct SPLFileHeader {
     u32 texOffset;
     u32 reserved1;
 } SPLFileHeader;
+
 extern void func_0206d114(void *p, u32 v, u32 n);
 extern void func_02085f68(void);
 extern void func_02085ea0(void);
@@ -121,6 +129,7 @@ extern void func_02085e1c(void);
 extern void func_02085d44(void);
 extern void func_02085c40(void);
 extern void func_02085bac(void);
+
 void func_02081b00(SPLManager *mgr, void *data) {
     SPLFileHeader *header = (SPLFileHeader *) data;
     u32 offset            = sizeof(SPLFileHeader);
@@ -143,31 +152,31 @@ void func_02081b00(SPLManager *mgr, void *data) {
             res->scaleAnim = (SPLScaleAnim *) ((u8 *) data + offset);
             offset += sizeof(SPLScaleAnim);
         } else {
-            res->scaleAnim = ((void *) 0);
+            res->scaleAnim = NULL;
         }
         if (flags.hasColorAnim) {
             res->colorAnim = (SPLColorAnim *) ((u8 *) data + offset);
             offset += sizeof(SPLColorAnim);
         } else {
-            res->colorAnim = ((void *) 0);
+            res->colorAnim = NULL;
         }
         if (flags.hasAlphaAnim) {
             res->alphaAnim = (SPLAlphaAnim *) ((u8 *) data + offset);
             offset += sizeof(SPLAlphaAnim);
         } else {
-            res->alphaAnim = ((void *) 0);
+            res->alphaAnim = NULL;
         }
         if (flags.hasTexAnim) {
             res->texAnim = (SPLTexAnim *) ((u8 *) data + offset);
             offset += sizeof(SPLTexAnim);
         } else {
-            res->texAnim = ((void *) 0);
+            res->texAnim = NULL;
         }
         if (flags.hasChildResource) {
             res->childResource = (SPLChildResource *) ((u8 *) data + offset);
             offset += sizeof(SPLChildResource);
         } else {
-            res->childResource = ((void *) 0);
+            res->childResource = NULL;
         }
 
         res->behaviorCount = flags.hasGravityBehavior + flags.hasRandomBehavior + flags.hasMagnetBehavior +
@@ -216,7 +225,7 @@ void func_02081b00(SPLManager *mgr, void *data) {
                 behavior++;
             }
         } else {
-            res->behaviors = ((void *) 0);
+            res->behaviors = NULL;
         }
     }
 

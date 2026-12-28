@@ -1,21 +1,27 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020cb46c from projets/nintendogs-shiba-friends/src/donor/func_020cb46c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_02095dc8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u32 unk_04;
+    u32 unk_08;
+    u32 unk_0c;
+} Obj;
+
 extern u32 data_02158e98;
 extern u32 data_02158e9c;
+
+/* base + c + o, left to right: the target adds the constant to the base first, then the running offset */
 static inline void ResetSlotAt(u32 c, u32 o) {
     u8 *p = (u8 *) data_02158e98 + c + o;
-    if (*(u32 *) (p + 0xc) != data_02158e9c) {
-        *(u16 *) p         = 0xffff;
-        *(u16 *) (p + 2)   = 0;
-        *(u32 *) (p + 4)   = 0;
-        *(u32 *) (p + 8)   = 0;
-        *(u32 *) (p + 0xc) = 0;
+    if (((Obj *) p)->unk_0c != data_02158e9c) {
+        *(u16 *) p          = 0xffff;
+        ((Obj *) p)->unk_02 = 0;
+        ((Obj *) p)->unk_04 = 0;
+        ((Obj *) p)->unk_08 = 0;
+        ((Obj *) p)->unk_0c = 0;
         {
             s16 k = 0;
             do {
@@ -25,6 +31,7 @@ static inline void ResetSlotAt(u32 c, u32 o) {
         }
     }
 }
+
 void func_02095ba4(void) {
     struct {
         u32 off;

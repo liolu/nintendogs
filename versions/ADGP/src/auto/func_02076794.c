@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02076794 from projets/nintendogs-shiba-friends/src/donor/func_02076794.c (same code in another game of this workspace),
+/* G3d_SBCRender_007 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g3d/g3d_sbc.c (license: none),
  * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -191,7 +191,7 @@ static inline BOOL CallBackCheck_C(NNSG3dRS *rs, u32 cmd, u32 timing) {
     }
     return 0;
 }
-extern void func_0206d00c(const void *src, volatile void *dest, u32 size);
+extern void func_0206d00c(const void *src, void *dest, u32 size);
 extern void func_02067398(const MtxFx43 *src, MtxFx44 *dst);
 extern void func_02067bf4(const MtxFx44 *a, const MtxFx44 *b, MtxFx44 *ab);
 extern fx32 func_02068420(const VecFx32 *v);

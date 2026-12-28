@@ -1,14 +1,22 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020bd864 from projets/nintendogs-dachshund/src/auto/func_020bd864.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-void func_020bd864(s32 arg0) {
-    if ((*(s16 *) ((s8 *) (arg0) + (0x8A))) == (*(s16 *) ((s8 *) (arg0) + (0x90)))) {
-        (*(s16 *) ((s8 *) (arg0) + (0x8A))) = 0;
-        (*(s16 *) ((s8 *) (arg0) + (0x8C))) = -1;
-        (*(s16 *) ((s8 *) (arg0) + (0x8E))) = -1;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x8a];
+    s16 unk_8a;
+    s16 unk_8c;
+    s16 unk_8e;
+    s16 unk_90;
+    u8 unk_92[0xc];
+    s16 unk_9e;
+} Obj;
+
+void func_020bd864(Obj *arg0) {
+    if (arg0->unk_8a == arg0->unk_90) {
+        arg0->unk_8a = 0;
+        arg0->unk_8c = -1;
+        arg0->unk_8e = -1;
     }
-    (*(s16 *) ((s8 *) (arg0) + (0x9E))) = 0;
+    arg0->unk_9e = 0;
 }

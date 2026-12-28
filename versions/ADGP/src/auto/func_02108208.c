@@ -1,11 +1,16 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x1d70];
+    s32 unk_1d70;
+} Obj;
+
 void func_02114084(void);
 
-extern void *data_0215bca8;
-
 void func_02108208(void) {
-    M2C_FIELD(data_0215bca8, s32 *, 0x1D70) = -1;
+    ((Obj *) data_0215bca8)->unk_1d70 = -1;
     func_02114084();
 }

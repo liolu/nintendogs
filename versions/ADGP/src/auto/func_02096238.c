@@ -1,11 +1,7 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020cbb00 from projets/nintendogs-shiba-friends/src/donor/func_020cbb00.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_02096434 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 static inline void grp_a(u8 *q) {
     s32 j;
     *(u16 *) ((u8 *) (q + 5120) + 60)    = (u16) 0xffff;
@@ -19,6 +15,7 @@ static inline void grp_a(u8 *q) {
         j                                            = (s16) (j + 1);
     } while (j < 2);
 }
+
 static inline void grp_b(u8 *q) {
     s32 j;
     *(u16 *) ((u8 *) (q + 5120) + 132)   = (u16) 0xffff;
@@ -32,6 +29,7 @@ static inline void grp_b(u8 *q) {
         j                                            = (s16) (j + 1);
     } while (j < 2);
 }
+
 void func_02096238(u8 *param_1) {
     s32 i = 0;
     s32 j;

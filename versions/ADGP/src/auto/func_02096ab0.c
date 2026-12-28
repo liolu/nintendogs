@@ -1,78 +1,80 @@
-/* func_02096ab0 from projets/nintendogs-dachshund/src/auto/func_02096ab0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern void func_02081268();
-extern void func_0208127c();
-extern void func_020812f8();
-extern void func_02096bb8();
-extern void func_020977b4();
-extern char data_0214f050[];
-extern char data_02158e98[];
-// clang-format off
-asm void func_02096ab0(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x5c
-    movs r10, r0
-    str r1, [sp, #0x0]
-    str r2, [sp, #0x4]
-    str r3, [sp, #0x8]
-    bne L_020d1c9c
-    ldr r0, =data_02158e98
-    ldr r1, =data_0214f050
-    ldr r0, [r0, #0x0]
-    ldr r4, [r1, #0x0]
-    add r0, r0, #0x1000
-    ldr r8, [r0, #0x41c]
-    add r6, r4, #0x2c
-    add r5, r4, #0x1c
-    add r7, r8, #0x60
-    bl func_02081268
-    mov r11, r0
-    add r0, sp, #0xc
-    mov r9, r1
-    bl func_0208127c
-    mvn r0, #0x0
-    and r1, r11, r0
-    and r0, r9, r0
-    str r1, [r8, #0x60]
-    str r0, [r7, #0x4]
-    add r0, r7, #0x8
-    bl func_020812f8
-    ldr r0, [r6, #0x8]
-    add r1, r7, #0xe
-    swpb r0, r0, [r1]
-    add r1, r7, #0xf
-    ldr r0, [r6, #0x4]
-    add r2, r7, #0x10
-    swpb r0, r0, [r1]
-    add r1, r7, #0x11
-    ldr r0, [r4, #0x2c]
-    add r3, r7, #0x12
-    swpb r0, r0, [r2]
-    add r2, r7, #0x13
-    ldr r0, [r5, #0x8]
-    add r6, r8, #0x600
-    swpb r0, r0, [r1]
-    ldr r0, [r5, #0x4]
-    swpb r0, r0, [r3]
-    ldr r0, [r4, #0x1c]
-    swpb r0, r0, [r2]
-    ldrh r0, [r6, #0xae]
-    orr r0, r0, #0x1
-    strh r0, [r6, #0xae]
-L_020d1c9c:
-    ldr r1, [sp, #0x0]
-    mov r0, r10
-    bl func_020977b4
-    ldr r1, [r0, #0x10]
-    cmp r1, #0x0
-    addeq sp, sp, #0x5c
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxeq lr
-    ldr r1, [sp, #0x4]
-    ldr r2, [sp, #0x8]
-    bl func_02096bb8
-    add sp, sp, #0x5c
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" */
+/* func_02096c30 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u32 unk_08;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x10];
+    s32 unk_10;
+    u8 unk_14[0x8];
+    u32 unk_1c;
+    u8 unk_20[0xc];
+    u32 unk_2c;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+    u32 unk_08;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x60];
+    u32 unk_60;
+} Obj;
+
+extern u32 data_02158e98;
+extern u32 data_0214f050;
+extern u64 func_02081268(void);
+extern void func_0208127c(u8 *p);
+extern void func_020812f8(u8 *p);
+extern s32 func_020977b4(s32 a, s32 b);
+extern void func_02096bb8(s32 a, s32 b, s32 c);
+
+void func_02096ab0(s32 param_1, s32 param_2, s32 param_3, s32 param_4) {
+    u8 buf[80];
+    Obj *iVar2;
+    u8 *p7;
+    Unk2 *p6;
+    Unk4 *p5;
+    Unk3 *iVar1;
+    u64 uVar3;
+    u16 *t;
+    u32 m;
+
+    if (param_1 == 0) {
+        iVar1 = (Unk3 *) (*(s32 *) &data_0214f050);
+        iVar2 = (Obj *) (*(s32 *) (*(u8 **) &data_02158e98 + 0x141c));
+        p6    = (Unk2 *) ((u8 *) (s32) iVar1 + 0x2c);
+        p5    = (Unk4 *) ((u8 *) (s32) iVar1 + 0x1c);
+        p7    = (u8 *) (s32) iVar2 + 0x60;
+        uVar3 = func_02081268();
+        func_0208127c(buf);
+        m                     = (__typeof__(m)) ~(0);
+        iVar2->unk_60         = (u32) uVar3 & m;
+        ((Unk1 *) p7)->unk_04 = (u32) (uVar3 >> 32) & m;
+        func_020812f8(p7 + 8);
+        p7[14] = p6->unk_08;
+        p7[15] = p6->unk_04;
+        p7[16] = iVar1->unk_2c;
+        p7[17] = p5->unk_08;
+        p7[18] = p5->unk_04;
+        p7[19] = iVar1->unk_1c;
+        t      = (u16 *) ((s32) iVar2 + 0x600);
+        t[87]  = t[87] | 1;
+    }
+    iVar1 = (Unk3 *) func_020977b4(param_1, param_2);
+    if (iVar1->unk_10 != 0) {
+        func_02096bb8((s32) iVar1, param_3, param_4);
+    }
 }
-// clang-format on

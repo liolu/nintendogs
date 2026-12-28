@@ -1,10 +1,16 @@
 #include "m2c.h"
 
-extern M2C_UNK data_0213b55c;
+#include "globals.h"
 
-s32 func_02035a0c(void *arg0) {
-    if ((s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x9E8), s16 *, 0x24) >
-        (s32) (*((u16 *) ((s8 *) &data_0213b55c + (M2C_FIELD(arg0, s8 *, 0x8D) * 2))) + 0xF0)) {
+typedef struct {
+    u8 unk_00[0x8d];
+    s8 unk_8d;
+    u8 unk_8e[0x95a];
+    void *unk_9e8;
+} Obj;
+
+s32 func_02035a0c(Obj *arg0) {
+    if ((s32) M2C_FIELD(arg0->unk_9e8, s16 *, 0x24) > (s32) (*((u16 *) ((s8 *) &data_0213b55c + (arg0->unk_8d * 2))) + 0xF0)) {
         return 1;
     }
     return 0;

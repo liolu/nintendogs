@@ -1,6 +1,7 @@
+#include "m2c.h"
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020608c8 from projets/children-of-mana/src/auto/func_020608c8.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_0207ccb0 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/wm/wm_system.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned short u16;
 extern void func_02063cdc(void);
 void func_02063cdc(void) {

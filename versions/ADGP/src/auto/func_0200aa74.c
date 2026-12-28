@@ -1,18 +1,17 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200aa74 from projets/nintendogs-shiba-friends/src/donor/func_0200aa74.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned short u16;
-typedef signed short s16;
-typedef signed int s32;
-typedef signed long long s64;
-typedef int BOOL;
+/* compiler: 1.2/base */
+/* func_0200aa74 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
 typedef s32 fx32;
 typedef s64 fx64;
 typedef struct {
     fx32 x, y, z;
 } VecFx32;
+
 extern void func_02068658(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern s16 data_021267f4[];
+
 BOOL func_0200aa74(VecFx32 *pos, VecFx32 *prev, fx32 r, VecFx32 *out, VecFx32 *c, u16 ang, fx32 h, fx32 w, fx32 d) {
     VecFx32 p;
     fx32 cs;
@@ -21,7 +20,6 @@ BOOL func_0200aa74(VecFx32 *pos, VecFx32 *prev, fx32 r, VecFx32 *out, VecFx32 *c
     fx32 hw;
     fx32 hd;
     fx32 x7;
-    fx32 t;
     fx32 u;
     fx32 x8;
     fx32 z9;

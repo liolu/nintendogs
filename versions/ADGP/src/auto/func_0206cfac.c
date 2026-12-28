@@ -1,7 +1,5 @@
-/* func_0205a12c from projets/children-of-mana/src/auto/func_0205a12c.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
-typedef short s16;
-typedef long s32;
+#include "m2c.h"
+
 void func_0206cfac(s16 arg0, s32 arg1, s32 arg2) {
     s32 var_r3;
 

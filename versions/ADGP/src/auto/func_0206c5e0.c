@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0214c6a8 from https://github.com/RonyxDumb/mkds src/arm9/0214c6a8_func_0214c6a8.c (license: none), reused by
- * tools/donor_match.py */
+
 typedef unsigned short int u16;
 typedef unsigned long u32;
 typedef signed long s32;
@@ -15,6 +14,9 @@ extern const struct {
     u16 blk2;
     u16 szBlk1;
 } data_0212aa04[16];
+
+/* func_0214c6a8 from https://github.com/RonyxDumb/mkds src/arm9/0214c6a8_func_0214c6a8.c (license: none), reused by
+ * tools/donor_match.py */
 void func_0206c5e0() {
     u32 temp      = func_020693f8();
     data_02150d9c = (s32) temp;

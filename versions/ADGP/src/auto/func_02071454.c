@@ -1,12 +1,21 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_020706e8(s32);                         /* extern */
-M2C_UNK func_0207d570(M2C_UNK *, void *);           /* extern */
-extern M2C_UNK data_02151fe4;
+#include "globals.h"
 
-void func_02071454(void *arg0) {
-    func_020706e8(M2C_FIELD(arg0, s32 *, 0x40));
-    func_0207d570(&data_02151fe4, arg0);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) & ~1);
+typedef struct {
+    u8 unk_00[0x24];
+    s32 unk_24;
+    u8 unk_28[0x18];
+    s32 unk_40;
+} Obj;
+
+void func_020706e8(M2C_UNK);
+void func_0207d570(M2C_UNK, M2C_UNK);
+
+void func_02071454(Obj *arg0) {
+    func_020706e8(arg0->unk_40);
+    func_0207d570((s32) &data_02151fe4, (s32) arg0);
+    arg0->unk_24 = (s32) (arg0->unk_24 & ~1);
 }

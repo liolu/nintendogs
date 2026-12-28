@@ -1,43 +1,53 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020995d4 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_020995d4.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef int BOOL;
+/* compiler: 1.2/base */
+/* func_020995d4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+extern u32 data_021418e4;
+extern u32 data_021418e8;
+extern char data_021419b0[];
+extern char data_02141994[];
+extern char data_021419d0[];
+extern char data_021419b8[];
+extern char data_021419d8[];
+extern char *data_02141900[];
+extern u8 data_0212f690[];
+
 typedef struct {
-    u16 *buf;
-    u8 pad[0xc];
-    u32 size;
+    u16 *buf;           /* 0x00 */
+    u8 unk_04[0xc];
+    u32 size;           /* 0x10 */
 } Plane;
+
 typedef struct {
     u16 screenWidth;
     u16 screenHeight;
     u16 colorMode;
     u16 screenFormat;
-    u32 szByte;
-    u32 rawData[1];
+    u32 szByte;         /* 0x08 */
+    u32 rawData[1];     /* 0x0c */
 } NNSG2dScreenData;
+
 typedef struct {
     u32 fmt;
     BOOL bExtendedPlt;
     u32 szByte;
-    void *pRawData;
+    void *pRawData;     /* 0x0c */
 } NNSG2dPaletteData;
+
 typedef struct {
     u32 x00;
-    NNSG2dScreenData *scr[5];
-    NNSG2dPaletteData *pltt;
-    u16 colors[32];
-    Plane *plane;
-    Plane *planes[2];
-    Plane *plane2;
-    u16 h6c[7];
-    u16 h7a;
-    s32 w7c;
-    s32 w80;
+    NNSG2dScreenData *scr[5];    /* 0x04 */
+    NNSG2dPaletteData *pltt;     /* 0x18 */
+    u16 colors[32];     /* 0x1c */
+    Plane *plane;       /* 0x5c */
+    Plane *planes[2];   /* 0x60 */
+    Plane *plane2;      /* 0x68 */
+    u16 h6c[7];         /* 0x6c */
+    u16 h7a;            /* 0x7a */
+    s32 w7c;            /* 0x7c */
+    s32 w80;            /* 0x80 */
     s32 w84;
     s32 w88;
     s32 w8c;
@@ -54,16 +64,7 @@ typedef struct {
     s32 wa8;
     s32 wac;
 } Scene;
-extern u32 data_021418e4;
-extern u32 data_021418e8;
-extern char data_02141994[];
-extern char data_021419b0[];
-extern char data_021419b8[];
-extern char data_021419d0[];
-extern char data_021419d8[];
-extern char *data_02141900[];
-extern u8 data_0212f690[];
-extern Scene *data_02158ec4;
+
 extern void *func_020038b8(void *heap, u32 size);
 extern void func_0208c4d8(void *heap, u32 a, u32 b);
 extern int func_0205f050(char *buf, u32 n, const char *fmt, ...);
@@ -74,12 +75,19 @@ extern void func_0206cfc4(const void *src, void *dst, u32 size);
 extern void func_02073ed0(void *res, NNSG2dScreenData **out);
 extern Plane *func_020073f4(void *heap, u32 w, u32 h, u32 c);
 extern void func_0206cfac(u16 data, void *dest, u32 size);
+
+static inline void MI_CpuFill16(void *dest, u16 data, u32 size) {
+    func_0206cfac(*(u16 *) &data, dest, size);
+}
+
 static inline void MI_CpuCopy16(const void *src, void *dest, u32 size) {
     func_0206cfc4(src, dest, size);
 }
+
 static inline void FillPlane(Plane *p, u16 data) {
     func_0206cfac(*(u16 *) &data, p->buf, p->size);
 }
+
 void func_0209958c(void *heap) {
     char path1[64];
     char path2[64];

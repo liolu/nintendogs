@@ -1,69 +1,44 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0200d560 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0200da60();
-extern void func_02026578();
-extern void func_02026bac();
-extern void func_02028124();
-extern void func_02035164();
-extern void func_0203567c();
-extern void func_02037450();
-extern void func_0203942c();
-extern void func_0203e8cc();
-// clang-format off
-asm void func_0200d560(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0x4
-    mov r4, r0
-    bl func_0203942c
-    mov r0, r4
-    mov r1, #0x300
-    bl func_02037450
-    mov r5, r0
-    mov r0, r4
-    bl func_02028124
-    mov r1, #0x9
-    mul r1, r0, r1
-    cmp r5, r1
-    bge L_0200d5b0
-    mov r0, r4
-    mov r1, #0x0
-    mov r2, #0x90
-    bl func_0203e8cc
-    mov r0, r4
-    bl func_02026578
-    add r1, r4, #0x93
-    mov r0, #0x2
-    swpb r0, r0, [r1]
-    b L_0200d600
-L_0200d5b0:
-    ldr r2, =0x111
-    mov r0, r4
-    mov r1, #0x0
-    bl func_0203e8cc
-    mov r0, r4
-    bl func_02035164
-    mov r2, r0
-    mov r0, r4
-    mov r1, #0x3
-    bl func_0203e8cc
-    mov r0, r4
-    bl func_02026bac
-    add r2, r4, #0x93
-    mov r1, #0x0
-    swpb r1, r1, [r2]
-    mov r0, r4
-    bl func_0203567c
-    cmp r0, #0x0
-    movne r0, #0x1
-    strne r0, [r4, #0x464]
-L_0200d600:
-    ldr r2, [r4, #0x464]
-    mov r0, r4
-    mov r1, #0x0
-    bl func_0200da60
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x93];
+    u8 unk_93;
+    u8 unk_94[0x3d0];
+    u32 unk_464;
+} Obj;
+
+extern void func_0203942c(u8 *p);
+extern s32 func_02037450(u8 *p, u32 v);
+extern s32 func_02028124(u8 *p);
+extern void func_0203e8cc(u8 *p, u32 a, u32 b);
+extern void func_02026578(u8 *p);
+extern u32 func_02035164(u8 *p);
+extern void func_02026bac(u8 *p);
+extern s32 func_0203567c(u8 *p);
+extern void func_0200da60(u8 *p, u32 a, u32 b);
+
+void func_0200d560(Obj *param_1) {
+    s32 iVar1;
+    s32 iVar2;
+    u32 r;
+    func_0203942c((u8 *) param_1);
+    iVar1 = func_02037450((u8 *) param_1, 0x300);
+    iVar2 = func_02028124((u8 *) param_1);
+    if (iVar1 < iVar2 * 9) {
+        func_0203e8cc((u8 *) param_1, 0, 0x90);
+        func_02026578((u8 *) param_1);
+        param_1->unk_93 = 2;
+    } else {
+        func_0203e8cc((u8 *) param_1, 0, 0x111);
+        r = func_02035164((u8 *) param_1);
+        func_0203e8cc((u8 *) param_1, 3, r);
+        func_02026bac((u8 *) param_1);
+        param_1->unk_93 = 0;
+        if (func_0203567c((u8 *) param_1) != 0) {
+            param_1->unk_464 = 1;
+        }
+    }
+    func_0200da60((u8 *) param_1, 0, param_1->unk_464);
 }
-// clang-format on

@@ -1,11 +1,12 @@
-/* func_02091ef8 from projets/nintendogs-dachshund/src/auto/func_02091ef8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+#include "m2c.h"
+
+#include "globals.h"
+
+/* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02081268();
 extern void func_0208127c();
 extern void func_020812f8();
 extern void func_020922f4();
-extern char data_02158ea0[];
-extern char data_02158eac[];
 // clang-format off
 asm void func_02091ef8(void) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
@@ -18,22 +19,22 @@ asm void func_02091ef8(void) {
     add r2, sp, #0x8
     mov r4, #0x1
     mov r3, #0x0
-L_020cd044:
+L_02091f20:
     add r0, r10, r3
     ldrb r1, [r2, #0x0]
     ldrb r0, [r0, #0x8]
     cmp r1, r0
     movne r4, #0x0
-    bne L_020cd074
+    bne L_02091f50
     add r0, r3, #0x1
     mov r0, r0, lsl #0x10
     mov r3, r0, asr #0x10
     cmp r3, #0x6
     add r2, r2, #0x1
-    blt L_020cd044
-L_020cd074:
+    blt L_02091f20
+L_02091f50:
     cmp r4, #0x0
-    beq L_020cd240
+    beq L_0209211c
     bl func_02081268
     ldr r4, [r10, #0x4]
     ldr r2, [r10, #0x0]
@@ -51,7 +52,7 @@ L_020cd074:
     ldrb r6, [r10, #0x10]
     ldrb r5, [r10, #0xf]
     ldrb r4, [r10, #0xe]
-    bne L_020cd154
+    bne L_02092030
     ldr r0, [r9, #0x0]
     mov lr, #0x180
     mul r1, r0, lr
@@ -68,7 +69,7 @@ L_020cd074:
     add r0, r11, r1
     cmp r2, r0
     movlt r5, r7
-    blt L_020cd368
+    blt L_02092244
     add r0, sp, #0x10
     mov r1, r9
     bl func_020922f4
@@ -87,8 +88,8 @@ L_020cd074:
     sub r2, r5, r2
     mla r7, r0, r1, r2
     mov r5, r7, asr #0x1f
-    b L_020cd368
-L_020cd154:
+    b L_02092244
+L_02092030:
     subs r0, r0, lr
     str r0, [sp, #0x0]
     sbc r0, r1, ip
@@ -119,7 +120,7 @@ L_020cd154:
     cmp r1, r0
     movlt r1, #0x0
     movlt r2, r1
-    blt L_020cd218
+    blt L_020920f4
     add r0, sp, #0x10
     mov r1, r9
     bl func_020922f4
@@ -138,7 +139,7 @@ L_020cd154:
     sub r2, r5, r2
     mla r1, r0, r1, r2
     mov r2, r1, asr #0x1f
-L_020cd218:
+L_020920f4:
     ldr r0, [sp, #0x0]
     subs r7, r1, r0
     ldr r0, [sp, #0x4]
@@ -148,8 +149,8 @@ L_020cd218:
     sbcs r0, r5, r1
     movlt r7, r1
     movlt r5, r1
-    b L_020cd368
-L_020cd240:
+    b L_02092244
+L_0209211c:
     bl func_02081268
     mov r4, r0
     add r0, sp, #0x20
@@ -202,7 +203,7 @@ L_020cd240:
     cmp r2, r1
     movlt r7, #0x0
     movlt r5, r7
-    blt L_020cd368
+    blt L_02092244
     mov r1, r9
     bl func_020922f4
     ldr r2, =data_02158ea0
@@ -224,11 +225,11 @@ L_020cd240:
     sub r2, r3, r2
     mla r7, r0, r1, r2
     mov r5, r7, asr #0x1f
-L_020cd368:
+L_02092244:
     mov r1, #0x0
     subs r0, r1, r7
     sbcs r0, r1, r5
-    blt L_020cd3f8
+    blt L_020922d4
     mov r7, r1
     mov r5, r1
     bl func_02081268
@@ -261,7 +262,7 @@ L_020cd368:
     swpb r0, r0, [r3]
     ldr r0, [r9, #0x0]
     swpb r0, r0, [r2]
-L_020cd3f8:
+L_020922d4:
     mov r0, r7
     mov r1, r5
     add sp, sp, #0xc4

@@ -1,67 +1,60 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02024e40 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_01ff832c();
-// clang-format off
-asm void func_02024e40(void) {
-    stmfd sp!, {r4, lr}
-    mov ip, r0
-    add r0, ip, #0x100
-    ldrsh r4, [r0, #0x62]
-    ldrsh r3, [r0, #0x52]
-    cmp r4, r3
-    bne L_02024e5c
-    ldrsh r0, [r0, #0x4e]
-    cmp r0, r1
-    movle r0, #0x1
-    ble L_02024e60
-L_02024e5c:
-    mov r0, #0x0
-L_02024e60:
-    cmp r0, #0x0
-    beq L_02024efc
-    ldrb r0, [ip, #0xac]
-    cmp r0, #0x0
-    beq L_02024edc
-    ldr r1, [ip, #0x18c]
-    mov r0, #0x800
-    smull r4, r3, r1, r2
-    adds r4, r4, r0
-    adc r1, r3, #0x0
-    mov r3, r4, lsr #0xc
-    orr r3, r3, r1, lsl #0x14
-    str r3, [ip, #0x260]
-    ldr r3, [ip, #0x190]
-    add r1, ip, #0xac
-    smull lr, r4, r3, r2
-    adds lr, lr, r0
-    adc r3, r4, #0x0
-    mov r4, lr, lsr #0xc
-    orr r4, r4, r3, lsl #0x14
-    str r4, [ip, #0x264]
-    ldr lr, [ip, #0x194]
-    mov r3, #0x0
-    smull r4, r2, lr, r2
-    adds r4, r4, r0
-    adc r0, r2, #0x0
-    mov r2, r4, lsr #0xc
-    orr r2, r2, r0, lsl #0x14
-    str r2, [ip, #0x268]
-    swpb r0, r3, [r1]
-    b L_02024ef0
-L_02024edc:
-    mov r0, r2
-    add r2, ip, #0x260
-    mov r3, r2
-    add r1, ip, #0x18c
-    bl func_01ff832c
-L_02024ef0:
-    mov r0, #0x1
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_02024efc:
-    mov r0, #0x0
-    ldmfd sp!, {r4, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0xac];
+    u8 unk_ac;
+    u8 unk_ad[0xa1];
+    s16 unk_14e;
+    u8 unk_150[0x2];
+    s16 unk_152;
+    u8 unk_154[0xe];
+    s16 unk_162;
+    u8 unk_164[0x28];
+    s32 unk_18c;
+    s32 unk_190;
+    s32 unk_194;
+    u8 unk_198[0xc8];
+    s32 unk_260;
+    s32 unk_264;
+    s32 unk_268;
+} Obj;
+
+extern void func_01ff832c(s32 a, u8 *b, u8 *c, u8 *d);
+
+static inline u8 SwapP(u8 *p, u32 v) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+u32 func_02024e40(u8 *param_1, s32 param_2, s32 param_3) {
+    s32 ok;
+    if (((Obj *) param_1)->unk_162 != ((Obj *) param_1)->unk_152) {
+        goto zero;
+    }
+    if (((Obj *) param_1)->unk_14e > param_2) {
+        goto zero;
+    }
+    ok = 1;
+    goto have;
+zero:
+    ok = 0;
+have:
+    if (ok == 0) {
+        goto fail;
+    }
+    if (((Obj *) param_1)->unk_ac != 0) {
+        ((Obj *) param_1)->unk_260 = ((s32) (((s64) (((Obj *) param_1)->unk_18c) * (param_3) + 0x800) >> 12));
+        ((Obj *) param_1)->unk_264 = ((s32) (((s64) (((Obj *) param_1)->unk_190) * (param_3) + 0x800) >> 12));
+        ((Obj *) param_1)->unk_268 = ((s32) (((s64) (((Obj *) param_1)->unk_194) * (param_3) + 0x800) >> 12));
+        SwapP((u8 *) (param_1 + 0xac), 0);
+        goto done;
+    }
+    func_01ff832c(param_3, param_1 + 0x18c, param_1 + 0x260, param_1 + 0x260);
+done:
+    return 1;
+fail:
+    return 0;
+}

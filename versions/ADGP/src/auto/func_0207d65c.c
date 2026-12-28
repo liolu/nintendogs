@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020646dc from projets/children-of-mana/src/auto/func_020646dc.c (same code in another game of this workspace), reused
+/* func_02067e84 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/fnd/fnd_list.c (license: none), reused
  * by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -13,12 +13,12 @@ typedef struct UnkFndList {
     u16 unk_08;
     u16 unk_0a;
 } UnkFndList;
-extern void func_0207d728(UnkFndList *list, void *obj);
+void func_0207d728(UnkFndList *list, void *obj);
 void func_0207d65c(UnkFndList *list, void *obj) {
     if (list->unk_00 == 0) {
         func_0207d728(list, obj);
     } else {
-        UnkFndLink *link = ((UnkFndLink *) ((u32) (obj) + (list)->unk_0a));
+        UnkFndLink *link = ((UnkFndLink *) ((u32) obj + (list)->unk_0a));
 
         link->unk_00                                                     = 0;
         link->unk_04                                                     = list->unk_00;

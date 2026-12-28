@@ -1,12 +1,11 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02055e90 from projets/children-of-mana/src/auto/func_02055e90.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned long long u64;
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef long long s64;
 typedef int s32;
-typedef volatile u64 vu64;
+typedef u64 vu64;
 typedef volatile u32 vu32;
 typedef volatile u16 vu16;
 typedef struct {
@@ -15,6 +14,9 @@ typedef struct {
     s32 z;
 } Vec;
 extern void func_020682e0(const Vec *src, Vec *dst);
+
+/* func_020630ec from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fx/fx_vec.c (license: none), reused by
+ * tools/donor_match.py */
 void func_020682e0(const Vec *src, Vec *dst) {
     s64 t = (s64) src->x * src->x;
     s32 sqrt;

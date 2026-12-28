@@ -1,21 +1,30 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-extern M2C_UNK data_0213b430;
-extern u16 *data_02159290;
+#include "globals.h"
 
-void func_020362f8(void *arg0) {
+typedef struct {
+    u8 unk_00[0x13e];
+    s16 unk_13e;
+    s16 unk_140;
+    s16 unk_142;
+    s16 unk_144;
+    s16 unk_146;
+    u8 unk_148[0x8a0];
+    void *unk_9e8;
+} Obj;
+
+void func_020362f8(Obj *arg0) {
     if (*data_02159290 == 0xC) {
         return;
     }
-    M2C_FIELD(arg0, s16 *, 0x142) = (s16) M2C_FIELD(arg0, s16 *, 0x140);
-    M2C_FIELD(arg0, s16 *, 0x146) = (s16) M2C_FIELD(arg0, s16 *, 0x144);
-    M2C_FIELD(arg0, s16 *, 0x140) = (s16) M2C_FIELD(arg0, s16 *, 0x13E);
+    arg0->unk_142 = (s16) arg0->unk_140;
+    arg0->unk_146 = (s16) arg0->unk_144;
+    arg0->unk_140 = (s16) arg0->unk_13e;
     if (*data_02159290 == 3) {
-        M2C_FIELD(arg0, s16 *, 0x144) = 0x14;
+        arg0->unk_144 = 0x14;
     } else {
-        M2C_FIELD(arg0, s16 *, 0x144) =
-            (s16) ((s16 *) &data_0213b430)[(M2C_FIELD(M2C_FIELD(arg0, void **, 0x9E8), u8 *, 0x12) - 1)];
+        arg0->unk_144 = (s16) ((s16 *) &data_0213b430)[(M2C_FIELD(arg0->unk_9e8, u8 *, 0x12) - 1)];
     }
-    M2C_FIELD(arg0, s16 *, 0x13E) = -1;
+    arg0->unk_13e = -1;
 }

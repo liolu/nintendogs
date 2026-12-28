@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02060c84 from projets/children-of-mana/src/auto/func_02060c84.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_0207c870 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/wm/wm_system.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -52,7 +52,7 @@ typedef struct UnkWmArm9Buf {
 extern u32 func_0206419c(void);
 extern u32 func_02064098(s32 paramNum, ...);
 extern UnkWmArm9Buf *data_0214f8d4;
-extern u32 func_0206419c(void);
+u32 func_0206419c(void);
 u32 func_02064098(s32 paramNum, ...) {
     u32 result;
     u16 now;

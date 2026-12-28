@@ -1,25 +1,24 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_02077d7c(M2C_UNK, void *, M2C_UNK);        /* extern */
+void func_02077d7c(M2C_UNK, M2C_UNK, M2C_UNK);
 
-s32 func_0207af18(s32 *arg0) {
-    s32 temp_r0;
+void func_0207af18(s32 arg0) {
     s32 temp_r1;
 
-    temp_r1 = *arg0;
+    temp_r1 = *(M2C_UNK *) arg0;
     if (!(temp_r1 & 4)) {
         if (!(temp_r1 & 2)) {
-            func_02077d7c(0x19, ((s8 *) arg0 + 0x28), 0xC);
+            func_02077d7c(0x19, arg0 + 0x28, 0xC);
         } else {
-            func_02077d7c(0x1C, ((s8 *) arg0 + 0x4C), 3);
+            func_02077d7c(0x1C, arg0 + 0x4C, 3);
         }
     } else if (!(temp_r1 & 2)) {
-        func_02077d7c(0x1A, ((s8 *) arg0 + 0x28), 9);
+        func_02077d7c(0x1A, arg0 + 0x28, 9);
     }
-    temp_r0 = *arg0 & 1;
-    if (temp_r0 != 0) {
-        return temp_r0;
+    if (*(M2C_UNK *) arg0 & 1) {
+        return;
     }
-    return func_02077d7c(0x1B, ((s8 *) arg0 + 4), 3);
+    func_02077d7c(0x1B, arg0 + 4, 3);
 }

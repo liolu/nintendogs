@@ -1,11 +1,8 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
 
-extern s32 data_02144188;
-extern M2C_UNK data_0214423c;
-extern M2C_UNK data_021447b0;
-extern M2C_UNK data_02144854;
+#include "globals.h"
 
 s32 func_020d5d84(s32 arg0) {
     if ((u32) arg0 < 0x29U) {

@@ -1,19 +1,25 @@
-/* compiler: 1.2/sp2p3 */
-/* func_02054008 from projets/children-of-mana/src/auto/func_02054008.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern s32 func_0208762c(void *, s32);
-extern M2C_UNK func_020877bc(void *, s32);
-extern M2C_UNK func_02087fa0();
-extern s32 func_02088044(s32);
-s32 func_02087f58(void *arg0) {
-    func_020877bc(arg0, func_0208762c(arg0, (*(s32 *) ((s8 *) (arg0) + (0x10)))));
-    if (func_02088044((*(s32 *) ((s8 *) (arg0) + (8)))) != 0) {
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+    u8 unk_0c[0x4];
+    s32 unk_10;
+    s32 unk_14;
+} Obj;
+
+s32 func_0208762c(void *, s32);                     /* extern */
+M2C_UNK func_020877bc(void *, s32);                 /* extern */
+M2C_UNK func_02087fa0();                            /* extern */
+s32 func_02088044(s32);                             /* extern */
+
+s32 func_02087f58(Obj *arg0) {
+    func_020877bc(arg0, func_0208762c(arg0, arg0->unk_10));
+    if (func_02088044(arg0->unk_08) != 0) {
         func_02087fa0();
     }
-    if ((*(s32 *) ((s8 *) (arg0) + (0x14))) == 0) {
+    if (arg0->unk_14 == 0) {
         return 1;
     }
     return 0;

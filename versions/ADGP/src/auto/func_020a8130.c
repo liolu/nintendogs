@@ -1,18 +1,24 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020a8130 from projets/nintendogs-dachshund/src/auto/func_020a8130.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_020a86cc(M2C_UNK, M2C_UNK);
-extern s32 data_02159290;
-void func_020a8130(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r4;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
 
-    temp_r4 = data_02159290;
-    func_020a86cc(temp_r4, 0xC002);
-    (*(s16 *) ((s8 *) (temp_r4) + (4))) = (s16) arg0;
-    (*(s16 *) ((s8 *) (temp_r4) + (6))) = (s16) arg1;
-    (*(s16 *) ((s8 *) (temp_r4) + (8))) = (s16) arg2;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+} Obj;
+
+void func_020a86cc(M2C_UNK, M2C_UNK);
+
+void func_020a8130(s32 arg0, s32 arg1, s32 arg2) {
+    Obj *temp_r4;
+
+    temp_r4 = (Obj *) data_02159290;
+    func_020a86cc((s32) temp_r4, 0xC002);
+    temp_r4->unk_04 = (s16) arg0;
+    temp_r4->unk_06 = (s16) arg1;
+    temp_r4->unk_08 = (s16) arg2;
 }

@@ -1,10 +1,12 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_020800b0();                                /* extern */
-s32 func_020800e4();                                /* extern */
-s32 func_02080230();                                /* extern */
-extern s32 data_0213e7d4;
+#include "globals.h"
+
+M2C_UNK func_020800b0(void);
+M2C_UNK func_020800e4(void);
+M2C_UNK func_02080230(void);
 
 s32 func_020801b8(void) {
     s32 temp_r4;

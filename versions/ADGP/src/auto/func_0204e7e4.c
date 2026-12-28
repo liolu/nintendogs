@@ -1,171 +1,117 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0204e7e4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0202707c();
-extern void func_02027708();
-extern void func_02027710();
-extern void func_0202fcc0();
-extern void func_0202fd7c();
-extern void func_020362ec();
-extern void func_020362f8();
-extern void func_02036578();
-extern void func_02039588();
-extern void func_0203e908();
-extern void func_020449bc();
-extern char data_0214f384[];
-// clang-format off
-asm void func_0204e7e4(void) {
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r4, r0
-    mov r6, r1
-    bl func_02036578
-    ldrh r1, [r4, #0xfc]
-    mov r5, r0
-    cmp r1, #0x1f4
-    bls L_0204e4fc
-    mov r0, r4
-    bl func_020362f8
-    mov r0, r4
-    bl func_0202fd7c
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0204e4fc:
-    cmp r5, #0x0
-    bne L_0204e51c
-    mov r0, r4
-    bl func_020362f8
-    mov r0, r4
-    bl func_0202fcc0
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0204e51c:
-    cmp r1, #0x1f4
-    bne L_0204e6e4
-    cmp r6, #0x2
-    bgt L_0204e580
-    mov r0, r4
-    bl func_020362f8
-    mov r0, r4
-    bl func_02039588
-    cmp r0, #0x0
-    bne L_0204e574
-    cmp r5, #0x0
-    beq L_0204e574
-    mov r0, r5
-    bl func_02027708
-    add r1, r4, #0x8a
-    swpb r0, r0, [r1]
-    ldr r1, =0x303
-    mov r0, r4
-    bl func_0203e908
-    mov r0, #0x1
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0204e574:
-    mov r0, #0x0
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0204e580:
-    mov r0, r4
-    mov r1, r5
-    bl func_02027710
-    mvn r1, #0x0
-    cmp r0, r1
-    beq L_0204e6ac
-    cmp r0, #0x0
-    beq L_0204e658
-    cmp r0, #0x1
-    bne L_0204e6d8
-    mov r0, r4
-    bl func_02036578
-    mov r5, r0
-    bl func_020449bc
-    ands r0, r0, #0x20
-    bne L_0204e5d0
-    mov r0, r4
-    bl func_0202fd7c
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0204e5d0:
-    cmp r5, #0x0
-    moveq r0, #0x0
-    ldmeqfd sp!, {r4, r5, r6, lr}
-    bxeq lr
-    ldr r1, =data_0214f384
-    ldr r0, =0x10dcd
-    ldr r2, [r1, #0x0]
-    ldr r1, [r2, #0x0]
-    mul r0, r1, r0
-    add r1, r0, #0x1
-    mov r0, r1, lsl #0x10
-    mov r0, r0, lsr #0x1f
-    mov r0, r0, lsl #0x10
-    str r1, [r2, #0x0]
-    movs r0, r0, lsr #0x10
-    beq L_0204e61c
-    cmp r0, #0x1
-    beq L_0204e634
-    b L_0204e64c
-L_0204e61c:
-    ldr r1, =0x2cd
-    mov r0, r4
-    bl func_0203e908
-    mov r0, #0x1
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0204e634:
-    ldr r1, =0x2ce
-    mov r0, r4
-    bl func_0203e908
-    mov r0, #0x1
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0204e64c:
-    mov r0, #0x0
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0204e658:
-    mov r0, r4
-    bl func_020362f8
-    mov r0, r4
-    bl func_02039588
-    cmp r0, #0x0
-    bne L_0204e6a0
-    cmp r5, #0x0
-    beq L_0204e6a0
-    mov r0, r5
-    bl func_02027708
-    add r1, r4, #0x8a
-    swpb r0, r0, [r1]
-    ldr r1, =0x303
-    mov r0, r4
-    bl func_0203e908
-    mov r0, #0x1
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0204e6a0:
-    mov r0, #0x0
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0204e6ac:
-    ldrsb r1, [r4, #0x88]
-    mov r0, r5
-    mov r1, r1, lsl #0x10
-    mov r1, r1, asr #0x10
-    bl func_020362ec
-    mov r0, r5
-    mov r1, #0x11
-    bl func_0202707c
-    mov r0, #0x1
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0204e6d8:
-    mov r0, #0x0
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
-L_0204e6e4:
-    mov r0, #0x0
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x73];
+    u16 unk_fc;
+} Obj;
+
+extern s32 func_02036578(u8 *p);
+extern void func_020362f8(u8 *p);
+extern s32 func_0202fd7c(u8 *p);
+extern s32 func_0202fcc0(u8 *p);
+extern s32 func_02039588(u8 *p);
+extern s32 func_02027708(s32 a);
+extern s32 func_02027710(u8 *p, s32 a);
+extern void func_0203e908(u8 *p, s32 a);
+extern void func_020362ec(s32 a, s32 b);
+extern void func_0202707c(s32 a, s32 b);
+extern u32 func_020449bc(void);
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+s32 func_0204e7e4(u8 *param_1, s32 param_2) {
+    s32 iVar1;
+    s32 iVar3;
+    u32 uVar4;
+    u16 x;
+    u16 bit;
+
+    iVar1 = func_02036578(param_1);
+    x     = ((Obj *) param_1)->unk_fc;
+    if (x > 500) {
+        func_020362f8(param_1);
+        return func_0202fd7c(param_1);
+    }
+    if (iVar1 == 0) {
+        func_020362f8(param_1);
+        return func_0202fcc0(param_1);
+    }
+    if (x != 500) {
+        goto Lret0;
+    }
+    if (param_2 <= 2) {
+        func_020362f8(param_1);
+        iVar3 = func_02039588(param_1);
+        if (iVar3 == 0 && iVar1 != 0) {
+            iVar1 = func_02027708(iVar1);
+            SwapByte(iVar1, (u8 *) (param_1 + 0x8a));
+            func_0203e908(param_1, 0x303);
+            return 1;
+        }
+        return 0;
+    }
+    iVar3 = func_02027710(param_1, iVar1);
+    if (iVar3 == -1) {
+        goto LA;
+    }
+    if (iVar3 == 0) {
+        goto LB;
+    }
+    if (iVar3 != 1) {
+        goto L2;
+    }
+    iVar1 = func_02036578(param_1);
+    uVar4 = func_020449bc();
+    if ((uVar4 & 0x20) == 0) {
+        return func_0202fd7c(param_1);
+    }
+    if (iVar1 == 0) {
+        return 0;
+    }
+    iVar3                  = *(s32 *) data_0214f384 * 0x10dcd + 1;
+    *(s32 *) data_0214f384 = iVar3;
+    bit                    = (u16) (((u32) iVar3 << 16) >> 31);
+    if (bit == 0) {
+        goto L2cd;
+    }
+    if (bit != 1) {
+        goto L2d;
+    }
+    goto L2ce;
+L2cd:
+    func_0203e908(param_1, 0x2cd);
+    return 1;
+L2ce:
+    func_0203e908(param_1, 0x2ce);
+    return 1;
+L2d:
+    return 0;
+LB:
+    func_020362f8(param_1);
+    iVar3 = func_02039588(param_1);
+    if (iVar3 == 0 && iVar1 != 0) {
+        iVar1 = func_02027708(iVar1);
+        SwapByte(iVar1, (u8 *) (param_1 + 0x8a));
+        func_0203e908(param_1, 0x303);
+        return 1;
+    }
+    return 0;
+LA:
+    func_020362ec(iVar1, (s16) (s32) ((Obj *) param_1)->unk_88);
+    func_0202707c(iVar1, 17);
+    return 1;
+L2:
+    return 0;
+Lret0:
+    return 0;
+}

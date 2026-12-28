@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02038560 from projets/code-lyoko/src/donor/func_02038560.c (same code in another game of this workspace), reused by
- * tools/donor_match.py */
+/* func_02072884 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/gfd/gfd_vramtransfer.c (license: none),
+ * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
@@ -20,9 +20,9 @@ typedef struct {
     u32 totalSize;
 } UnkVramTransferManager;
 extern UnkVramTransferManager data_02155b7c;
-extern BOOL func_0207d4b0(UnkVramTransferManager *mgr);
-extern BOOL func_0207d128(UnkVramTransferManager *mgr);
-extern UnkVramTransferTask *func_0207d108(UnkVramTransferManager *mgr);
+BOOL func_0207d4b0(UnkVramTransferManager *mgr);
+BOOL func_0207d128(UnkVramTransferManager *mgr);
+UnkVramTransferTask *func_0207d108(UnkVramTransferManager *mgr);
 BOOL func_0207cfb8(u32 type, u32 dstAddr, const void *pSrc, u32 szByte) {
     UnkVramTransferManager *mgr = &data_02155b7c;
     UnkVramTransferTask *task;

@@ -1,75 +1,77 @@
-/* func_0208e56c from projets/nintendogs-dachshund/src/auto/func_0208e56c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern void func_020038b8();
-extern void func_0206cfe0();
-extern char data_02140800[];
-// clang-format off
-asm void func_0208e56c(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x14
-    mov r6, r1
-    mov r1, #0x24
-    mul r1, r6, r1
-    str r0, [sp, #0x0]
-    mov r5, r2
-    bl func_020038b8
-    str r0, [sp, #0x4]
-    cmp r6, #0x0
-    mov r4, #0x0
-    ble L_020c980c
-    mov r9, r0
-    mov r11, r4
-    mov r8, r4
-    str r4, [sp, #0x8]
-    mov r7, #0x1000
-L_020c9764:
-    ldr r0, [r5, #0x4]
-    ldr r10, [sp, #0x8]
-    cmp r0, #0x0
-    beq L_020c97a8
-    ldrb r1, [r0, #0x17]
-    ldr r0, [sp, #0x0]
-    mov r1, r1, lsl #0x1
-    add r1, r1, #0x1c
-    bic r10, r1, #0x3
-    mov r1, r10
-    bl func_020038b8
-    mov r2, r10
-    mov r10, r0
-    str r11, [sp, #0xc]
-    ldr r0, [sp, #0xc]
-    mov r1, r10
-    bl func_0206cfe0
-L_020c97a8:
-    ldr r0, =data_02140800
-    str r8, [r9, #0x0]
-    ldrsh r2, [r0, #0x0]
-    add r0, r4, #0x1
-    mov r1, r0, lsl #0x10
-    ldr r0, =data_02140800
-    strh r2, [r9, #0x4]
-    ldrsh r0, [r0, #0x0]
-    mov r4, r1, asr #0x10
-    add r1, r9, #0x14
-    strh r0, [r9, #0x6]
-    str r7, [r9, #0x8]
-    str r5, [r9, #0xc]
-    str r10, [r9, #0x10]
-    swpb r0, r8, [r1]
-    add r1, r9, #0x15
-    swpb r0, r8, [r1]
-    cmp r4, r6
-    strh r8, [r9, #0x16]
-    strh r8, [r9, #0x18]
-    strh r8, [r9, #0x1a]
-    str r7, [r9, #0x1c]
-    str r8, [r9, #0x20]
-    add r9, r9, #0x24
-    blt L_020c9764
-L_020c980c:
-    ldr r0, [sp, #0x4]
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0208e7b4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u8 *unk_04;
+} Obj;
+
+typedef struct {
+    u32 w0;
+    s16 h4;
+    s16 h6;
+    u32 w8;
+    u32 wc;
+    u32 w10;
+    u8 b14;
+    u8 b15;
+    u16 h16;
+    u16 h18;
+    u16 h1a;
+    u32 w1c;
+    u32 w20;
+} Ent;
+
+extern void *func_020038b8(u8 *p, u32 n);
+extern void func_0206cfe0(u32 a, void *p, u32 n);
+
+static inline void SwapZero(u16 z, u8 *p) {
+    *(u8 *) p = (u8) z;
 }
-// clang-format on
+
+Ent *func_0208e56c(u8 *param_1, s32 param_2, u8 *param_3) {
+    Ent *puVar3;
+    s32 iVar5;
+    void *puVar4;
+    u32 uVar7;
+    Ent *puVar6;
+    u16 zero;
+    u32 z2;
+    vu32 a0;
+
+    puVar3 = (Ent *) func_020038b8(param_1, param_2 * 36);
+    iVar5  = 0;
+    if (param_2 > 0) {
+        puVar6 = puVar3;
+        z2     = 0;
+        zero   = 0;
+        do {
+            puVar4 = 0;
+            if (((Obj *) param_3)->unk_04 != 0) {
+                uVar7  = (*(((Obj *) param_3)->unk_04 + 0x17) * 2 + 0x1c) & 0xfffffffc;
+                puVar4 = func_020038b8(param_1, uVar7);
+                a0     = z2;
+                func_0206cfe0(a0, puVar4, uVar7);
+            }
+            puVar6->w0  = zero;
+            puVar6->h4  = data_02140800;
+            puVar6->h6  = data_02140800;
+            iVar5       = (s16) (iVar5 + 1);
+            puVar6->w8  = 0x1000;
+            puVar6->wc  = (u32) param_3;
+            puVar6->w10 = (u32) puVar4;
+            SwapZero(zero, (u8 *) &puVar6->b14);
+            SwapZero(zero, (u8 *) &puVar6->b15);
+            puVar6->h16 = zero;
+            puVar6->h18 = zero;
+            puVar6->h1a = zero;
+            puVar6->w1c = 0x1000;
+            puVar6->w20 = zero;
+            puVar6      = puVar6 + 1;
+        } while (iVar5 < param_2);
+    }
+    return puVar3;
+}

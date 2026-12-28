@@ -1,21 +1,29 @@
-/* compiler: 1.2/sp2p3 */
-/* func_0208604c from projets/nintendogs-dachshund/src/auto/func_0208604c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-void func_0208604c(void *arg0, void *arg1) {
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+typedef struct {
+    void *unk_00;
+    void *unk_04;
+} Unk1;
+
+typedef struct {
+    void *unk_00;
+    s32 unk_04;
+} Obj;
+
+void func_0208604c(Obj *arg0, Unk1 *arg1) {
     void *temp_r2;
 
-    temp_r2 = (*(void **) ((s8 *) (arg0) + (0)));
-    if (temp_r2 == ((void *) 0)) {
-        (*(void **) ((s8 *) (arg0) + (0))) = arg1;
-        (*(void **) ((s8 *) (arg1) + (0))) = ((void *) 0);
-        (*(void **) ((s8 *) (arg1) + (4))) = (void *) (*(void **) ((s8 *) (arg1) + (0)));
+    temp_r2 = arg0->unk_00;
+    if (temp_r2 == NULL) {
+        arg0->unk_00 = arg1;
+        arg1->unk_00 = NULL;
+        arg1->unk_04 = (void *) arg1->unk_00;
     } else {
-        (*(void **) ((s8 *) (arg1) + (0)))                               = temp_r2;
-        (*(void **) ((s8 *) (arg1) + (4)))                               = ((void *) 0);
-        (*(void **) ((s8 *) ((*(void **) ((s8 *) (arg0) + (0)))) + (4))) = arg1;
-        (*(void **) ((s8 *) (arg0) + (0)))                               = arg1;
+        arg1->unk_00                        = temp_r2;
+        arg1->unk_04                        = NULL;
+        M2C_FIELD(arg0->unk_00, void **, 4) = arg1;
+        arg0->unk_00                        = arg1;
     }
-    (*(s32 *) ((s8 *) (arg0) + (4))) = (s32) ((*(s32 *) ((s8 *) (arg0) + (4))) + 1);
+    arg0->unk_04 = (s32) (arg0->unk_04 + 1);
 }

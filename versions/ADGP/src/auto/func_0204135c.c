@@ -1,53 +1,51 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0204135c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02041408();
-// clang-format off
-asm void func_0204135c(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    mov r1, #0x0
-    str r1, [r4, #0x488]
-    bl func_02041408
-    cmp r0, #0x0
-    beq L_02041084
-    cmp r0, #0x1
-    beq L_02041074
-    cmp r0, #0x2
-    ldreq r0, [r4, #0x488]
-    addeq r0, r0, #0x1
-    streq r0, [r4, #0x488]
-    b L_02041090
-L_02041074:
-    ldr r0, [r4, #0x488]
-    add r0, r0, #0x2
-    str r0, [r4, #0x488]
-    b L_02041090
-L_02041084:
-    ldr r0, [r4, #0x488]
-    add r0, r0, #0x3
-    str r0, [r4, #0x488]
-L_02041090:
-    add r1, r4, #0xd2
-    mov ip, #0x1
-    swpb r0, ip, [r1]
-    ldr r3, =0x2710
-    ldr r0, [r4, #0x9e8]
-    mov r2, #0x0
-    strh r3, [r0, #0x18]
-    swpb r0, ip, [r1]
-    ldr r0, [r4, #0x9e8]
-    strh r2, [r0, #0x1c]
-    swpb r0, ip, [r1]
-    ldr r0, [r4, #0x9e8]
-    strh r2, [r0, #0x24]
-    swpb r0, ip, [r1]
-    ldr r0, [r4, #0x9e8]
-    strh r2, [r0, #0x1a]
-    swpb r0, ip, [r1]
-    ldr r0, [r4, #0x9e8]
-    strh r2, [r0, #0x22]
-    ldmfd sp!, {r4, lr}
-    bx lr
+typedef struct Sub {
+    u8 unk_00[0x18];
+    s16 f18;
+    u16 f1a;
+    u16 f1c;
+    u8 unk_1e[4];
+    u16 f22;
+    u16 f24;
+} Sub;
+
+typedef struct Obj {
+    u8 unk_00[0xd2];
+    u8 lock;
+    u8 pad1[0x488 - 0xd3];
+    s32 counter;
+    u8 pad2[0x9e8 - 0x48c];
+    Sub *sub;
+} Obj;
+
+extern s32 func_02041408(Obj *p);
+
+void func_0204135c(Obj *param_1) {
+    s32 iVar1;
+    param_1->counter = 0;
+    iVar1            = func_02041408(param_1);
+    switch (iVar1) {
+        case 1:
+            param_1->counter = param_1->counter + 2;
+            break;
+        case 0:
+            param_1->counter = param_1->counter + 3;
+            break;
+        case 2:
+            param_1->counter = param_1->counter + 1;
+            break;
+    }
+    param_1->lock     = 1;
+    param_1->sub->f18 = 10000;
+    param_1->lock     = 1;
+    param_1->sub->f1c = 0;
+    param_1->lock     = 1;
+    param_1->sub->f24 = 0;
+    param_1->lock     = 1;
+    param_1->sub->f1a = 0;
+    param_1->lock     = 1;
+    param_1->sub->f22 = 0;
 }
-// clang-format on

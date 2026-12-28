@@ -1,23 +1,30 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_02069128();                            /* extern */
-M2C_UNK func_02069150();                            /* extern */
-M2C_UNK func_02069178();                            /* extern */
-M2C_UNK func_0206918c();                            /* extern */
-M2C_UNK func_020691a0();                            /* extern */
-M2C_UNK func_020691b4();                            /* extern */
-M2C_UNK func_020691c8();                            /* extern */
-M2C_UNK func_020691dc();                            /* extern */
-M2C_UNK func_020691f0();                            /* extern */
-M2C_UNK func_02069204();                            /* extern */
-M2C_UNK func_02069228();                            /* extern */
-M2C_UNK func_0206924c();                            /* extern */
-M2C_UNK func_02069260();                            /* extern */
-extern void *data_0214e698;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xc0];
+    s32 unk_c0;
+} Obj;
+
+void func_02069128(void);
+void func_02069150(void);
+void func_02069178(void);
+void func_0206918c(void);
+void func_020691a0(void);
+void func_020691b4(void);
+void func_020691c8(void);
+void func_020691dc(void);
+void func_020691f0(void);
+void func_02069204(void);
+void func_02069228(void);
+void func_0206924c(void);
+void func_02069260(void);
 
 void func_02004280(void) {
-    M2C_FIELD(data_0214e698, s32 *, 0xC0) = 0;
+    ((Obj *) data_0214e698)->unk_c0 = 0;
     func_02069260();
     func_0206924c();
     func_02069228();

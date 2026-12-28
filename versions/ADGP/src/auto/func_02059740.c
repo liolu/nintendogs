@@ -1,40 +1,34 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02059740 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02023654();
-extern void func_020256a0();
-extern void func_02026478();
-extern char data_0214f384[];
-// clang-format off
-asm void func_02059740(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    add r1, r4, #0x100
-    mov r2, #0xeb
-    strh r2, [r1, #0x52]
-    add r2, r4, #0x97
-    mov r1, #0x1
-    swpb r1, r1, [r2]
-    bl func_02026478
-    mov r0, r4
-    bl func_020256a0
-    ldr r0, =data_0214f384
-    ldr r2, =0x10dcd
-    ldr ip, [r0, #0x0]
-    mov r0, r4
-    ldr r3, [ip, #0x0]
-    mov r1, #0x3b
-    mul r2, r3, r2
-    add r3, r2, #0x1
-    mov r2, r3, lsl #0x10
-    mov r2, r2, lsr #0x1f
-    mov r2, r2, lsl #0x10
-    str r3, [ip, #0x0]
-    mov r3, r2, lsr #0x10
-    mov r2, #0x1
-    str r3, [r4, #0x464]
-    bl func_02023654
-    ldmfd sp!, {r4, lr}
-    bx lr
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x152];
+    u16 unk_152;
+    u8 unk_154[0x310];
+    u32 unk_464;
+} Obj;
+
+extern void func_02026478(void *p);
+extern void func_020256a0(void *p);
+extern void func_02023654(void *p, u32 a, u32 b);
+
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
 }
-// clang-format on
+
+void func_02059740(u8 *p) {
+    u32 *pp;
+    u32 iv;
+    ((Obj *) p)->unk_152 = 235;
+    SwapByte(1, (u8 *) (p + 151));
+    func_02026478(p);
+    func_020256a0(p);
+    pp                   = *(u32 **) &data_0214f384;
+    iv                   = *pp * 0x10dcd + 1;
+    *pp                  = iv;
+    ((Obj *) p)->unk_464 = (u16) ((iv << 16) >> 31);
+    func_02023654(p, 59, 1);
+}

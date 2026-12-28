@@ -1,4 +1,4 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
 s32 func_02071ef4(M2C_UNK, s32, s32, M2C_UNK);      /* extern */

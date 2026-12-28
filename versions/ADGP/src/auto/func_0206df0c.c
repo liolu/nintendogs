@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0201247c from projets/code-lyoko/src/donor/func_0201247c.c (same code in another game of this workspace), reused by
+/* RTC_Init from https://github.com/ntrtwl/NitroSDK libraries/rtc/src/external.c (license: none), reused by
  * tools/donor_match.py */
 typedef unsigned short int u16;
 typedef unsigned long u32;
@@ -83,4 +83,4 @@ void func_0206df0c(void) {
 
     func_0206d684(PXI_FIFO_TAG_RTC, func_0206d8a8);
 }
-extern void func_0206d8a8(PXIFifoTag tag, u32 data, BOOL err);
+void func_0206d8a8(PXIFifoTag tag, u32 data, BOOL err);

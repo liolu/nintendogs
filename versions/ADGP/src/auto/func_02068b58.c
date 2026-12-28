@@ -1,3 +1,4 @@
+#include "engine.h"
 #include "m2c.h"
 
 void func_02068b58(s32 arg0) {

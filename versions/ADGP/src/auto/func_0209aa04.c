@@ -1,22 +1,33 @@
-/* compiler: 1.2/sp2p3 */
-/* func_0209aa04 from projets/nintendogs-dachshund/src/auto/func_0209aa04.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_0206d114(M2C_UNK, M2C_UNK, M2C_UNK);
-extern void func_020e1d74(void);
-extern s32 data_02158ed4;
-extern M2C_UNK data_02158ed8;
-void func_0209aa04(void) {
-    s32 temp_r4;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
 
-    temp_r4 = data_02158ed4;
-    func_0206d114(temp_r4, 0, 0x4E30);
-    (*(s16 *) ((s8 *) (temp_r4) + (0x4E30)))      = 0;
-    (*(s32 *) ((s8 *) (&data_02158ed8) + (0x28))) = 0;
-    (*(s32 *) ((s8 *) (&data_02158ed8) + (0x2C))) = 0;
-    (*(s32 *) ((s8 *) (&data_02158ed8) + (0x34))) = 1;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28;
+    s32 unk_2c;
+    u8 unk_30[0x4];
+    s32 unk_34;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4e30];
+    s16 unk_4e30;
+} Obj;
+
+void func_0206d114(M2C_UNK, M2C_UNK, M2C_UNK);
+void func_020e1d74(void);
+
+void func_0209aa04(void) {
+    Obj *temp_r4;
+
+    temp_r4 = (Obj *) data_02158ed4;
+    func_0206d114((s32) temp_r4, 0, 0x4E30);
+    temp_r4->unk_4e30                 = 0;
+    ((Unk1 *) &data_02158ed8)->unk_28 = 0;
+    ((Unk1 *) &data_02158ed8)->unk_2c = 0;
+    ((Unk1 *) &data_02158ed8)->unk_34 = 1;
     func_020e1d74();
 }

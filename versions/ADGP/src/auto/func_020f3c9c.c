@@ -1,11 +1,10 @@
-/* func_020f3c9c from projets/nintendogs-dachshund/src/auto/func_020f3c9c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+#include "m2c.h"
+
+#include "globals.h"
+
+/* Uses instructions the compiler never generates: written in assembly. */
 extern void func_0208f304();
 extern void func_0208f340();
-extern char data_02133058[];
-extern char data_021330a0[];
-extern char data_021330b0[];
-extern char data_0215bca4[];
 // clang-format off
 asm void func_020f3c9c(void) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
@@ -36,94 +35,94 @@ asm void func_020f3c9c(void) {
     ldrb r9, [r2, #0x2]
     mov r6, r8
     mov r5, r8
-L_02105980:
+L_020f3d0c:
     mov r7, r5
     cmp r9, #0x0
-    ble L_021059b8
-L_0210598c:
+    ble L_020f3d44
+L_020f3d18:
     ldr r2, [r4, #0x0]
     add r0, r6, r2
     add r0, r0, r7, lsl #0x2
     ldr r1, [r0, #0x190]
     cmp r1, #0x0
-    beq L_021059ac
+    beq L_020f3d38
     add r0, r2, #0x230
     bl func_0208f304
-L_021059ac:
+L_020f3d38:
     add r7, r7, #0x1
     cmp r7, r9
-    blt L_0210598c
-L_021059b8:
+    blt L_020f3d18
+L_020f3d44:
     add r8, r8, #0x1
     cmp r8, #0x8
     add r6, r6, #0x14
-    blt L_02105980
+    blt L_020f3d0c
     mov r8, #0x0
     mov r10, r8
     ldr r5, =data_0215bca4
     ldr r6, =data_021330a0
     mov r11, r8
     mov r4, #0x18
-L_021059e0:
+L_020f3d6c:
     mov r7, r11
     cmp r9, #0x0
-    ble L_02105a2c
-L_021059ec:
+    ble L_020f3db8
+L_020f3d78:
     ldr r0, [r5, #0x0]
     ldr r2, [r0, #0x14]
     mla r1, r2, r4, r6
     ldrsb r1, [r1, #0x10]
     cmp r8, r1
-    bne L_02105a20
+    bne L_020f3dac
     add r1, r10, r0
     add r1, r1, r7, lsl #0x2
     ldr r1, [r1, #0x190]
     cmp r1, #0x0
-    beq L_02105a20
+    beq L_020f3dac
     add r0, r0, #0x230
     bl func_0208f340
-L_02105a20:
+L_020f3dac:
     add r7, r7, #0x1
     cmp r7, r9
-    blt L_021059ec
-L_02105a2c:
+    blt L_020f3d78
+L_020f3db8:
     add r8, r8, #0x1
     cmp r8, #0x8
     add r10, r10, #0x14
-    blt L_021059e0
+    blt L_020f3d6c
     mov r8, #0x0
     mov r10, r8
     ldr r5, =data_0215bca4
     ldr r6, =data_021330a0
     mov r11, r8
     mov r4, #0x18
-L_02105a54:
+L_020f3de0:
     mov r7, r11
     cmp r9, #0x0
-    ble L_02105aa0
-L_02105a60:
+    ble L_020f3e2c
+L_020f3dec:
     ldr r0, [r5, #0x0]
     ldr r2, [r0, #0x14]
     mla r1, r2, r4, r6
     ldrsb r1, [r1, #0x10]
     cmp r8, r1
-    beq L_02105a94
+    beq L_020f3e20
     add r1, r10, r0
     add r1, r1, r7, lsl #0x2
     ldr r1, [r1, #0x190]
     cmp r1, #0x0
-    beq L_02105a94
+    beq L_020f3e20
     add r0, r0, #0x230
     bl func_0208f340
-L_02105a94:
+L_020f3e20:
     add r7, r7, #0x1
     cmp r7, r9
-    blt L_02105a60
-L_02105aa0:
+    blt L_020f3dec
+L_020f3e2c:
     add r8, r8, #0x1
     cmp r8, #0x8
     add r10, r10, #0x14
-    blt L_02105a54
+    blt L_020f3de0
     add sp, sp, #0x4
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
     bx lr

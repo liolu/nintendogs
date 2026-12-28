@@ -1,67 +1,51 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02024f18 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_01ff832c();
-// clang-format off
-asm void func_02024f18(void) {
-    stmfd sp!, {r4, lr}
-    mov ip, r0
-    add r0, ip, #0x100
-    ldrsh r4, [r0, #0x62]
-    ldrsh r3, [r0, #0x52]
-    cmp r4, r3
-    bne L_02024f34
-    ldrsh r0, [r0, #0x4e]
-    cmp r0, r1
-    movge r0, #0x1
-    bge L_02024f38
-L_02024f34:
-    mov r0, #0x0
-L_02024f38:
-    cmp r0, #0x0
-    beq L_02024fd4
-    ldrb r0, [ip, #0xac]
-    cmp r0, #0x0
-    beq L_02024fb4
-    ldr r1, [ip, #0x18c]
-    mov r0, #0x800
-    smull r4, r3, r1, r2
-    adds r4, r4, r0
-    adc r1, r3, #0x0
-    mov r3, r4, lsr #0xc
-    orr r3, r3, r1, lsl #0x14
-    str r3, [ip, #0x260]
-    ldr r3, [ip, #0x190]
-    add r1, ip, #0xac
-    smull lr, r4, r3, r2
-    adds lr, lr, r0
-    adc r3, r4, #0x0
-    mov r4, lr, lsr #0xc
-    orr r4, r4, r3, lsl #0x14
-    str r4, [ip, #0x264]
-    ldr lr, [ip, #0x194]
-    mov r3, #0x0
-    smull r4, r2, lr, r2
-    adds r4, r4, r0
-    adc r0, r2, #0x0
-    mov r2, r4, lsr #0xc
-    orr r2, r2, r0, lsl #0x14
-    str r2, [ip, #0x268]
-    swpb r0, r3, [r1]
-    b L_02024fc8
-L_02024fb4:
-    mov r0, r2
-    add r2, ip, #0x260
-    mov r3, r2
-    add r1, ip, #0x18c
-    bl func_01ff832c
-L_02024fc8:
-    mov r0, #0x1
-    ldmfd sp!, {r4, lr}
-    bx lr
-L_02024fd4:
-    mov r0, #0x0
-    ldmfd sp!, {r4, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x14e];
+    s16 unk_14e;
+    u8 unk_150[0x12];
+    s16 unk_162;
+    u8 unk_164[0x28];
+    s32 unk_18c;
+    u8 unk_190[0x4];
+    s32 unk_194;
+    u8 unk_198[0xc8];
+    s32 unk_260;
+    s32 unk_264;
+    s32 unk_268;
+} Obj;
+
+extern u32 func_01ff832c(s32 a, u8 *b, u8 *c, u8 *d);
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+u32 func_02024f18(u8 *param_1, s32 param_2, s32 param_3) {
+    int bVar2;
+    s32 zero;
+    if (((Obj *) param_1)->unk_162 == *(s16 *) (0x152 + param_1) && ((Obj *) param_1)->unk_14e >= param_2) {
+        bVar2 = 1;
+    } else {
+        bVar2 = 0;
+    }
+    if (bVar2 == 0) {
+        goto zero_ret;
+    }
+    if (param_1[0xac] != 0) {
+        ((Obj *) param_1)->unk_260 = (((s64) ((Obj *) param_1)->unk_18c * param_3 + 0x800) >> 12);
+        ((Obj *) param_1)->unk_264 = (((s64) * (s32 *) (0x190 + param_1) * param_3 + 0x800) >> 12);
+        ((Obj *) param_1)->unk_268 = (((s64) ((Obj *) param_1)->unk_194 * param_3 + 0x800) >> 12);
+        zero                       = 0;
+        SwapByte(zero, (u8 *) (172 + param_1));
+    } else {
+        func_01ff832c(param_3, param_1 + 0x18c, param_1 + 0x260, param_1 + 0x260);
+    }
+    return 1;
+zero_ret:
+    return 0;
+}

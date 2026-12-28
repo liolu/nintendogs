@@ -1,213 +1,114 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0203eb80 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0203ee90();
-extern char data_02159288[];
-extern char data_02159290[];
-// clang-format off
-asm void func_0203eb80(void) {
-    stmfd sp!, {lr}
-    sub sp, sp, #0x4
-    ldr r1, =data_02159290
-    ldr r1, [r1, #0x0]
-    ldrh r1, [r1, #0x0]
-    cmp r1, #0x10
-    addls pc, pc, r1, lsl #0x2
-    b L_0203eb54
-L_0203e880:
-    b L_0203eb54
-    b L_0203e918
-    b L_0203eb54
-    b L_0203e8c4
-    b L_0203e928
-    b L_0203eb54
-    b L_0203eb54
-    b L_0203eb54
-    b L_0203ea28
-    b L_0203eb54
-    b L_0203ead4
-    b L_0203eb04
-    b L_0203eaa4
-    b L_0203eb54
-    b L_0203eb54
-    b L_0203eb54
-    b L_0203ea74
-L_0203e8c4:
-    ldr r1, =data_02159288
-    ldr r1, [r1, #0x0]
-    ldrsh r1, [r1, #0x0]
-    cmp r1, #0x0
-    bne L_0203e908
-    add r2, r0, #0xd2
-    mov ip, #0x1
-    swpb r1, ip, [r2]
-    mov r3, #0x0
-    ldr r1, [r0, #0x9e8]
-    add sp, sp, #0x4
-    strh r3, [r1, #0x1a]
-    swpb r1, ip, [r2]
-    ldr r0, [r0, #0x9e8]
-    strh r3, [r0, #0x22]
-    ldmfd sp!, {lr}
-    bx lr
-L_0203e908:
-    bl func_0203ee90
-    add sp, sp, #0x4
-    ldmfd sp!, {lr}
-    bx lr
-L_0203e918:
-    bl func_0203ee90
-    add sp, sp, #0x4
-    ldmfd sp!, {lr}
-    bx lr
-L_0203e928:
-    add r2, r0, #0xd2
-    mov lr, #0x1
-    swpb r1, lr, [r2]
-    ldr ip, =0x1388
-    ldr r1, [r0, #0x9e8]
-    mov r3, #0x7d0
-    strh ip, [r1, #0x18]
-    swpb r1, lr, [r2]
-    add sp, sp, #0x4
-    ldr r1, [r0, #0x9e8]
-    strh r3, [r1, #0x1c]
-    ldr r1, [r0, #0x9e8]
-    ldrsh r1, [r1, #0x1e]
-    add r1, r1, #0x64
-    mov r1, r1, lsl #0x10
-    movs r3, r1, asr #0x10
-    swpb r1, lr, [r2]
-    movmi r3, #0x0
-    ldr r1, =0x2710
-    add r2, r0, #0xd2
-    cmp r3, r1
-    movgt r3, r1
-    ldr r1, [r0, #0x9e8]
-    ldr lr, =0x2710
-    strh r3, [r1, #0x1e]
-    ldr r1, [r0, #0x9e8]
-    mov r3, #0x1
-    ldrsh r1, [r1, #0x20]
-    add r1, r1, #0x64
-    mov r1, r1, lsl #0x10
-    movs ip, r1, asr #0x10
-    swpb r1, r3, [r2]
-    movmi ip, #0x0
-    ldr r1, =0x2710
-    add r3, r0, #0xd2
-    cmp ip, r1
-    movgt ip, r1
-    ldr r1, [r0, #0x9e8]
-    strh ip, [r1, #0x20]
-    mov r1, #0x1
-    swpb r2, r1, [r3]
-    mov ip, #0x0
-    ldr r2, [r0, #0x9e8]
-    strh lr, [r2, #0x1a]
-    swpb r2, r1, [r3]
-    ldr r2, [r0, #0x9e8]
-    strh ip, [r2, #0x22]
-    swpb r2, r1, [r3]
-    ldr r2, [r0, #0x9e8]
-    strh ip, [r2, #0x24]
-    ldr r2, [r0, #0x9e8]
-    ldrsh r2, [r2, #0x26]
-    swpb r1, r1, [r3]
-    sub r2, r2, #0xc8
-    mov r2, r2, lsl #0x10
-    movs r2, r2, asr #0x10
-    ldr r1, =0x2710
-    movmi r2, ip
-    cmp r2, r1
-    ldr r0, [r0, #0x9e8]
-    movgt r2, r1
-    strh r2, [r0, #0x26]
-    ldmfd sp!, {lr}
-    bx lr
-L_0203ea28:
-    add r2, r0, #0xd2
-    mov lr, #0x1
-    swpb r1, lr, [r2]
-    ldr ip, =0x2710
-    ldr r1, [r0, #0x9e8]
-    mov r3, #0x0
-    strh ip, [r1, #0x18]
-    swpb r1, lr, [r2]
-    add sp, sp, #0x4
-    ldr r1, [r0, #0x9e8]
-    strh r3, [r1, #0x1a]
-    swpb r1, lr, [r2]
-    ldr r1, [r0, #0x9e8]
-    strh r3, [r1, #0x22]
-    swpb r1, lr, [r2]
-    ldr r0, [r0, #0x9e8]
-    strh r3, [r0, #0x24]
-    ldmfd sp!, {lr}
-    bx lr
-L_0203ea74:
-    add r2, r0, #0xd2
-    mov ip, #0x1
-    swpb r1, ip, [r2]
-    mov r3, #0x0
-    ldr r1, [r0, #0x9e8]
-    add sp, sp, #0x4
-    strh r3, [r1, #0x1a]
-    swpb r1, ip, [r2]
-    ldr r0, [r0, #0x9e8]
-    strh r3, [r0, #0x22]
-    ldmfd sp!, {lr}
-    bx lr
-L_0203eaa4:
-    add r2, r0, #0xd2
-    mov ip, #0x1
-    swpb r1, ip, [r2]
-    mov r3, #0x0
-    ldr r1, [r0, #0x9e8]
-    add sp, sp, #0x4
-    strh r3, [r1, #0x1a]
-    swpb r1, ip, [r2]
-    ldr r0, [r0, #0x9e8]
-    strh r3, [r0, #0x22]
-    ldmfd sp!, {lr}
-    bx lr
-L_0203ead4:
-    add r2, r0, #0xd2
-    mov ip, #0x1
-    swpb r1, ip, [r2]
-    mov r3, #0x0
-    ldr r1, [r0, #0x9e8]
-    add sp, sp, #0x4
-    strh r3, [r1, #0x1a]
-    swpb r1, ip, [r2]
-    ldr r0, [r0, #0x9e8]
-    strh r3, [r0, #0x22]
-    ldmfd sp!, {lr}
-    bx lr
-L_0203eb04:
-    add r2, r0, #0xd2
-    mov lr, #0x1
-    swpb r1, lr, [r2]
-    ldr r3, =0x1388
-    ldr r1, [r0, #0x9e8]
-    mov ip, #0x7d0
-    strh r3, [r1, #0x18]
-    swpb r1, lr, [r2]
-    mov r3, #0x0
-    ldr r1, [r0, #0x9e8]
-    strh ip, [r1, #0x1c]
-    swpb r1, lr, [r2]
-    ldr r1, [r0, #0x9e8]
-    strh r3, [r1, #0x1a]
-    swpb r1, lr, [r2]
-    ldr r1, [r0, #0x9e8]
-    strh r3, [r1, #0x22]
-    swpb r1, lr, [r2]
-    ldr r0, [r0, #0x9e8]
-    strh r3, [r0, #0x24]
-L_0203eb54:
-    add sp, sp, #0x4
-    ldmfd sp!, {lr}
-    bx lr
+extern u8 *data_02159290;
+extern u8 *data_02159288;
+extern void func_0203ee90(u8 *p);
+
+static inline u32 SwapByte(u8 *p, u32 v) {
+    u32 r;
+    *(u8 *) p = (u8) v;
+    return r;
 }
-// clang-format on
+
+void func_0203eb80(u8 *param_1) {
+    s32 t;
+
+    switch (*(u16 *) data_02159290) {
+        case 3:
+            if (*(s16 *) data_02159288 != 0) {
+                goto c3call;
+            }
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x1a) = 0;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x22) = 0;
+            return;
+        c3call:
+            func_0203ee90(param_1);
+            return;
+        case 1:
+            func_0203ee90(param_1);
+            return;
+        case 4:
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x18) = 5000;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x1c) = 2000;
+            t                                                = (s16) (*(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x1e) + 100);
+            SwapByte(param_1 + 0xd2, 1);
+            if (t < 0) {
+                t = 0;
+            }
+            if (t > 10000) {
+                t = 10000;
+            }
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x1e) = (s16) t;
+            t                                                = (s16) (*(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x20) + 100);
+            SwapByte(param_1 + 0xd2, 1);
+            if (t < 0) {
+                t = 0;
+            }
+            if (t > 10000) {
+                t = 10000;
+            }
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x20) = (s16) t;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x1a) = 10000;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x22) = 0;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x24) = 0;
+            t                                                = (s16) (*(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x26) - 200);
+            SwapByte(param_1 + 0xd2, 1);
+            if (t < 0) {
+                t = 0;
+            }
+            if (t > 10000) {
+                t = 10000;
+            }
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x26) = (s16) t;
+            return;
+        case 8:
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x18) = 10000;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x1a) = 0;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x22) = 0;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x24) = 0;
+            return;
+        case 16:
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x1a) = 0;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x22) = 0;
+            return;
+        case 12:
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x1a) = 0;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x22) = 0;
+            return;
+        case 10:
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x1a) = 0;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x22) = 0;
+            return;
+        case 11:
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x18) = 5000;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x1c) = 2000;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x1a) = 0;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x22) = 0;
+            SwapByte(param_1 + 0xd2, 1);
+            *(s16 *) ((*(u8 **) ((param_1) + 0x9e8)) + 0x24) = 0;
+            return;
+    }
+}

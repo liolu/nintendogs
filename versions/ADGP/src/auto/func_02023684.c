@@ -1,77 +1,74 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02023684 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_0213a874[];
-// clang-format off
-asm void func_02023684(void) {
-    stmfd sp!, {r4, lr}
-    ldrh lr, [r0, #0xf2]
-    ldrb r4, [r0, #0xa6]
-    cmp lr, #0x4f
-    blo L_020236a0
-    cmp lr, #0x63
-    ldrlo ip, =data_0213a874
-    movlo r3, #0xa
-    ldrlo ip, [ip, #0x13c]
-    mlalo r3, r4, r3, ip
-    blo L_020236b0
-L_020236a0:
-    ldr ip, =data_0213a874
-    mov r3, #0xa
-    ldr ip, [ip, lr, lsl #0x2]
-    mla r3, r4, r3, ip
-L_020236b0:
-    cmp r1, #0x4f
-    blo L_020236d0
-    cmp r1, #0x63
-    ldrlo lr, =data_0213a874
-    movlo ip, #0xa
-    ldrlo lr, [lr, #0x13c]
-    mlalo r4, r2, ip, lr
-    blo L_020236e0
-L_020236d0:
-    ldr lr, =data_0213a874
-    mov ip, #0xa
-    ldr lr, [lr, r1, lsl #0x2]
-    mla r4, r2, ip, lr
-L_020236e0:
-    ldrsh ip, [r0, #0xee]
-    cmp ip, #0x3d
-    blt L_020236f8
-    cmp ip, #0x4b
-    ldmlefd sp!, {r4, lr}
-    bxle lr
-L_020236f8:
-    cmp ip, #0x134
-    blt L_0202370c
-    cmp ip, #0x13c
-    ldmlefd sp!, {r4, lr}
-    bxle lr
-L_0202370c:
-    ldrb lr, [r3, #0x4]
-    ldrb ip, [r4, #0x4]
-    cmp lr, ip
-    bne L_02023740
-    ldrb lr, [r3, #0x5]
-    ldrb ip, [r4, #0x5]
-    cmp lr, ip
-    bne L_02023740
-    ldrb ip, [r3, #0x3]
-    ldrb r3, [r4, #0x3]
-    cmp ip, r3
-    ldmhifd sp!, {r4, lr}
-    bxhi lr
-L_02023740:
-    add ip, r0, #0xa4
-    mov r3, #0x1
-    swpb r3, r3, [ip]
-    add r3, r0, #0xa6
-    strh r1, [r0, #0xf2]
-    swpb r1, r2, [r3]
-    add r0, r0, #0x100
-    mov r1, #0xb4
-    strh r1, [r0, #0x16]
-    ldmfd sp!, {r4, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0xa6];
+    u8 unk_a6;
+    u8 unk_a7[0x47];
+    s16 unk_ee;
+    u8 unk_f0[0x2];
+    u16 unk_f2;
+    u8 unk_f4[0x22];
+    u16 unk_116;
+} Obj;
+
+extern u32 data_0213a874[];
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+void func_02023684(u8 *param_1, u32 param_2, s32 param_3) {
+    u32 uVar4;
+    u32 a6;
+    u32 t1;
+    u32 t3;
+    u8 *iv2;
+    u8 *iv3;
+    s16 sv;
+    uVar4 = ((Obj *) param_1)->unk_f2;
+    a6    = ((Obj *) param_1)->unk_a6;
+    if (uVar4 < 79) {
+        goto E1;
+    }
+    if (uVar4 >= 99) {
+        goto E1;
+    }
+    t1  = data_0213a874[79];
+    iv2 = (u8 *) (a6 * 10 + t1);
+    goto D1;
+E1:
+    t1  = data_0213a874[uVar4];
+    iv2 = (u8 *) (a6 * 10 + t1);
+D1:
+    if (param_2 < 79) {
+        goto E2;
+    }
+    if (param_2 >= 99) {
+        goto E2;
+    }
+    t3  = data_0213a874[79];
+    iv3 = (u8 *) (param_3 * 10 + t3);
+    goto D2;
+E2:
+    t3  = data_0213a874[param_2];
+    iv3 = (u8 *) (param_3 * 10 + t3);
+D2:
+    sv = ((Obj *) param_1)->unk_ee;
+    if (sv >= 61 && sv <= 75) {
+        return;
+    }
+    if (sv >= 308 && sv <= 316) {
+        return;
+    }
+    if (iv2[4] == iv3[4] && iv2[5] == iv3[5] && iv2[3] > iv3[3]) {
+        return;
+    }
+    SwapByte(1, (u8 *) (param_1 + 164));
+    ((Obj *) param_1)->unk_f2 = (u16) param_2;
+    SwapByte((u32) param_3, (u8 *) (param_1 + 166));
+    ((Obj *) param_1)->unk_116 = 180;
+}

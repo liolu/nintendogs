@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205456c from projets/children-of-mana/src/auto/func_0205456c.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_020610e4 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fs/fs_file.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
@@ -153,8 +153,8 @@ typedef struct FS_File {
 extern BOOL func_020886ac(FS_FileIdentifier *iden, const char *path);
 extern BOOL func_020885d8(FS_File *file, FS_FileIdentifier iden);
 extern BOOL func_02088588(FS_File *file, const char *path);
-extern BOOL func_020886ac(FS_FileIdentifier *iden, const char *path);
-extern BOOL func_020885d8(FS_File *file, FS_FileIdentifier iden);
+BOOL func_020886ac(FS_FileIdentifier *iden, const char *path);
+BOOL func_020885d8(FS_File *file, FS_FileIdentifier iden);
 BOOL func_02088588(FS_File *file, const char *path) {
     FS_FileIdentifier iden;
 

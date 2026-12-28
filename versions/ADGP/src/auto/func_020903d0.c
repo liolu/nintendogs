@@ -1,14 +1,15 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020c5f4c from projets/nintendogs-shiba-friends/src/donor/func_020c5f4c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* compiler: 1.2/base */
+/* func_02090618 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
+
 typedef struct {
     u16 n;
     s32 a[3];
 } Stk;
+
 u32 func_020903d0(u8 *param_1, u32 param_2, u32 param_3, s32 (*param_4)(u32, u32), s32 param_5) {
     u32 bVar2;
     u32 bVar1;
@@ -46,7 +47,7 @@ u32 func_020903d0(u8 *param_1, u32 param_2, u32 param_3, s32 (*param_4)(u32, u32
         uVar11 = *puVar7;
         switch ((s32) uVar11) {
             case 10:
-                if (*(volatile s32 *) &param_5 != 0) {
+                if (*(s32 *) &param_5 != 0) {
                     if (uVar10 != 10) {
                         sum = sum + (param_3 + param_1[0x17]);
                     }

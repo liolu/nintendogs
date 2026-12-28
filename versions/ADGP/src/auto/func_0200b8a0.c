@@ -1,14 +1,15 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200b8a0 from projets/nintendogs-shiba-friends/src/donor/func_0200b8a0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed int s32;
-typedef signed long long s64;
+/* compiler: 1.2/base */
+/* func_0200b8a0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef s32 fx32;
 typedef s64 fx64;
 typedef struct {
     fx32 x, y, z;
 } VecFx32;
+
 extern fx32 func_02068088(fx32 numer, fx32 denom);
+
 fx32 func_0200b8a0(const VecFx32 *p, const VecFx32 *a, const VecFx32 *b) {
     fx32 px, py, pz;
     fx32 ax, ay, az, dx, dy, dz, vx, vy, vz, len, t;

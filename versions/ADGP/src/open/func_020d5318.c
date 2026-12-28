@@ -1,0 +1,21 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x20];
+    s32 unk_20;
+} Obj;
+s32 func_020d6cf0(void);
+s32 func_020d5318(void) {
+    s32 x = ((Obj *) data_02159334)->unk_20;
+
+    if (x == 2) {
+        if (func_020d6cf0() != 0) {
+            return 1;
+        }
+    } else if (x == 3) {
+        return 1;
+    }
+    return 0;
+}

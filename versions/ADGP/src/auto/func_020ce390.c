@@ -1,13 +1,41 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020ce390 from projets/nintendogs-dachshund/src/auto/func_020ce390.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-extern s32 func_020ce63c(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_020ce390(s32 *arg0, void *arg1, void *arg2, s32 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8,
-                   void *arg9) {
-    s32 *sp18;
-    s32 *sp14;
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    s32 unk_08;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    s32 unk_08;
+} Unk3;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+} Unk2;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+} Unk1;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+} Obj;
+
+s32 func_020ce63c(s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+
+void func_020ce390(s32 *arg0, Unk1 *arg1, Obj *arg2, s32 *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, Unk2 *arg9) {
+    Unk3 *sp18;
+    Unk4 *sp14;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
@@ -21,52 +49,39 @@ void func_020ce390(s32 *arg0, void *arg1, void *arg2, s32 *arg3, s32 arg4, s32 a
     s32 temp_r2_5;
     s32 temp_r2_6;
 
-    sp14 = arg0;
-    sp18 = arg3;
+    sp14 = (Unk4 *) arg0;
+    sp18 = (Unk3 *) arg3;
     if (arg5 == arg4) {
         if (arg6 == arg7) {
-            temp_r2                          = (*(s32 *) ((s8 *) (arg2) + (0)));
-            temp_r0                          = (*(s32 *) ((s8 *) (arg1) + (0)));
-            (*(s32 *) ((s8 *) (arg9) + (0))) = func_020ce63c(temp_r0, temp_r0, temp_r2, temp_r2, arg5, arg5, arg6, arg6, arg8);
-            temp_r2_2                        = (*(s32 *) ((s8 *) (arg2) + (4)));
-            temp_r0_2                        = (*(s32 *) ((s8 *) (arg1) + (4)));
-            (*(s32 *) ((s8 *) (arg9) + (4))) =
-                func_020ce63c(temp_r0_2, temp_r0_2, temp_r2_2, temp_r2_2, arg5, arg5, arg6, arg6, arg8);
-            temp_r2_3 = (*(s32 *) ((s8 *) (arg2) + (8)));
-            temp_r0_3 = (*(s32 *) ((s8 *) (arg1) + (8)));
-            (*(s32 *) ((s8 *) (arg9) + (8))) =
-                func_020ce63c(temp_r0_3, temp_r0_3, temp_r2_3, temp_r2_3, arg5, arg5, arg6, arg6, arg8);
+            temp_r2      = arg2->unk_00;
+            temp_r0      = arg1->unk_00;
+            arg9->unk_00 = func_020ce63c(temp_r0, temp_r0, temp_r2, temp_r2, arg5, arg5, arg6, arg6, arg8);
+            temp_r2_2    = arg2->unk_04;
+            temp_r0_2    = arg1->unk_04;
+            arg9->unk_04 = func_020ce63c(temp_r0_2, temp_r0_2, temp_r2_2, temp_r2_2, arg5, arg5, arg6, arg6, arg8);
+            temp_r2_3    = arg2->unk_08;
+            temp_r0_3    = arg1->unk_08;
+            arg9->unk_08 = func_020ce63c(temp_r0_3, temp_r0_3, temp_r2_3, temp_r2_3, arg5, arg5, arg6, arg6, arg8);
             return;
         }
-        temp_r0_4 = (*(s32 *) ((s8 *) (arg1) + (0)));
-        (*(s32 *) ((s8 *) (arg9) + (0))) =
-            func_020ce63c(temp_r0_4, temp_r0_4, (*(s32 *) ((s8 *) (arg2) + (0))), *arg3, arg5, arg5, arg6, arg7, arg8);
-        temp_r0_5                        = (*(s32 *) ((s8 *) (arg1) + (4)));
-        (*(s32 *) ((s8 *) (arg9) + (4))) = func_020ce63c(temp_r0_5, temp_r0_5, (*(s32 *) ((s8 *) (arg2) + (4))),
-                                                         (*(s32 *) ((s8 *) (sp18) + (4))), arg5, arg5, arg6, arg7, arg8);
-        temp_r0_6                        = (*(s32 *) ((s8 *) (arg1) + (8)));
-        (*(s32 *) ((s8 *) (arg9) + (8))) = func_020ce63c(temp_r0_6, temp_r0_6, (*(s32 *) ((s8 *) (arg2) + (8))),
-                                                         (*(s32 *) ((s8 *) (sp18) + (8))), arg5, arg5, arg6, arg7, arg8);
+        temp_r0_4    = arg1->unk_00;
+        arg9->unk_00 = func_020ce63c(temp_r0_4, temp_r0_4, arg2->unk_00, *arg3, arg5, arg5, arg6, arg7, arg8);
+        temp_r0_5    = arg1->unk_04;
+        arg9->unk_04 = func_020ce63c(temp_r0_5, temp_r0_5, arg2->unk_04, sp18->unk_04, arg5, arg5, arg6, arg7, arg8);
+        temp_r0_6    = arg1->unk_08;
+        arg9->unk_08 = func_020ce63c(temp_r0_6, temp_r0_6, arg2->unk_08, sp18->unk_08, arg5, arg5, arg6, arg7, arg8);
         return;
     }
     if (arg6 == arg7) {
-        temp_r2_4 = (*(s32 *) ((s8 *) (arg2) + (0)));
-        (*(s32 *) ((s8 *) (arg9) + (0))) =
-            func_020ce63c(*arg0, (*(s32 *) ((s8 *) (arg1) + (0))), temp_r2_4, temp_r2_4, arg4, arg5, arg6, arg6, arg8);
-        temp_r2_5                        = (*(s32 *) ((s8 *) (arg2) + (4)));
-        (*(s32 *) ((s8 *) (arg9) + (4))) = func_020ce63c((*(s32 *) ((s8 *) (sp14) + (4))), (*(s32 *) ((s8 *) (arg1) + (4))),
-                                                         temp_r2_5, temp_r2_5, arg4, arg5, arg6, arg6, arg8);
-        temp_r2_6                        = (*(s32 *) ((s8 *) (arg2) + (8)));
-        (*(s32 *) ((s8 *) (arg9) + (8))) = func_020ce63c((*(s32 *) ((s8 *) (sp14) + (8))), (*(s32 *) ((s8 *) (arg1) + (8))),
-                                                         temp_r2_6, temp_r2_6, arg4, arg5, arg6, arg6, arg8);
+        temp_r2_4    = arg2->unk_00;
+        arg9->unk_00 = func_020ce63c(*arg0, arg1->unk_00, temp_r2_4, temp_r2_4, arg4, arg5, arg6, arg6, arg8);
+        temp_r2_5    = arg2->unk_04;
+        arg9->unk_04 = func_020ce63c(sp14->unk_04, arg1->unk_04, temp_r2_5, temp_r2_5, arg4, arg5, arg6, arg6, arg8);
+        temp_r2_6    = arg2->unk_08;
+        arg9->unk_08 = func_020ce63c(sp14->unk_08, arg1->unk_08, temp_r2_6, temp_r2_6, arg4, arg5, arg6, arg6, arg8);
         return;
     }
-    (*(s32 *) ((s8 *) (arg9) + (0))) = func_020ce63c(*arg0, (*(s32 *) ((s8 *) (arg1) + (0))), (*(s32 *) ((s8 *) (arg2) + (0))),
-                                                     *arg3, arg4, arg5, arg6, arg7, arg8);
-    (*(s32 *) ((s8 *) (arg9) + (4))) =
-        func_020ce63c((*(s32 *) ((s8 *) (sp14) + (4))), (*(s32 *) ((s8 *) (arg1) + (4))), (*(s32 *) ((s8 *) (arg2) + (4))),
-                      (*(s32 *) ((s8 *) (sp18) + (4))), arg4, arg5, arg6, arg7, arg8);
-    (*(s32 *) ((s8 *) (arg9) + (8))) =
-        func_020ce63c((*(s32 *) ((s8 *) (sp14) + (8))), (*(s32 *) ((s8 *) (arg1) + (8))), (*(s32 *) ((s8 *) (arg2) + (8))),
-                      (*(s32 *) ((s8 *) (sp18) + (8))), arg4, arg5, arg6, arg7, arg8);
+    arg9->unk_00 = func_020ce63c(*arg0, arg1->unk_00, arg2->unk_00, *arg3, arg4, arg5, arg6, arg7, arg8);
+    arg9->unk_04 = func_020ce63c(sp14->unk_04, arg1->unk_04, arg2->unk_04, sp18->unk_04, arg4, arg5, arg6, arg7, arg8);
+    arg9->unk_08 = func_020ce63c(sp14->unk_08, arg1->unk_08, arg2->unk_08, sp18->unk_08, arg4, arg5, arg6, arg7, arg8);
 }

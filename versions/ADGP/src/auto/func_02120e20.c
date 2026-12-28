@@ -1,13 +1,12 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02120e94 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_02120e94.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-extern s32 func_02112a90(s32 a, u16 b);
-extern s32 func_02112ac0(s32 a, u16 b);
-extern void func_02112884(s32 a, u16 b, s32 c, s32 d);
-extern void func_021210fc(u32 *p, u32 a, u32 *b, u16 *c, s32 d, s32 e, s32 f, s32 g, s32 h);
+/* compiler: 1.2/base */
+/* func_02120e94 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+s32 func_02112a90(s32 a, u16 b);
+s32 func_02112ac0(s32 a, u16 b);
+void func_02112884(s32 a, u16 b, s32 c, s32 d);
+void func_021210fc(u32 *p, u32 a, u32 *b, u16 *c, s32 d, s32 e, s32 f, s32 g, s32 h);
+
 void func_02120e20(u32 *param_1, s32 param_2) {
     u16 local_48[16] = {0};
     s32 local_4c;

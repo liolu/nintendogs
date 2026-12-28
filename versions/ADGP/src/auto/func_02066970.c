@@ -1,8 +1,10 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_02066910();                            /* extern */
-M2C_UNK func_020811a8();                            /* extern */
+void func_02066910(void);
+void func_020811a8(void);
+
 extern s32 data_02150d40;
 extern s32 (*data_02150d44)();
 

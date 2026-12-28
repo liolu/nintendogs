@@ -1,13 +1,12 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020c59e4 from projets/eyeshield-21/src/auto/func_020c59e4.c (same code in another game of this workspace), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_0206d0b8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 extern u32 data_02150e50[];
 extern s32 func_0206d824(u32 a);
 extern s32 func_0206dfc8(void);
+
+/* Bit fields of the three game words: fields are read with lsl/lsr pairs. */
 typedef struct {
     u32 : 8;
     u32 f : 5;
@@ -57,6 +56,7 @@ typedef struct {
     u16 : 6;
     u16 f : 1;
 } TB6_1;
+
 void func_0206d8a8(u32 param_1, u32 param_2, s32 param_3) {
     u32 *q;
     u32 uVar8;
@@ -74,7 +74,7 @@ void func_0206d8a8(u32 param_1, u32 param_2, s32 param_3) {
             data_02150e50[0] = 0;
         }
         pcVar5 = (void (*)(u32, u32)) data_02150e50[1];
-        if (pcVar5 == ((void *) 0)) {
+        if (pcVar5 == NULL) {
             return;
         }
         t                = data_02150e50[4];
@@ -85,7 +85,7 @@ void func_0206d8a8(u32 param_1, u32 param_2, s32 param_3) {
     lo = param_2 & 0xff;
     if ((u8) ((param_2 & 0x7f00) >> 8) == 0x30) {
         fp = (void (*)(void)) data_02150e50[7];
-        if (fp == ((void *) 0)) {
+        if (fp == NULL) {
             return;
         }
         fp();
@@ -244,7 +244,7 @@ void func_0206d8a8(u32 param_1, u32 param_2, s32 param_3) {
         data_02150e50[0] = 0;
     }
     pcVar5 = (void (*)(u32, u32)) data_02150e50[1];
-    if (pcVar5 == ((void *) 0)) {
+    if (pcVar5 == NULL) {
         return;
     }
     t                = data_02150e50[4];

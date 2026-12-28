@@ -1,36 +1,52 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020e4e78 from projets/nintendogs-dachshund/src/auto/func_020e4e78.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void *func_020038b8(M2C_UNK, M2C_UNK);
-extern M2C_UNK func_020bdd88(void *, M2C_UNK);
-extern s32 *data_0215bc94;
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x10];
+    s16 unk_10;
+    u8 unk_12[0x6];
+    s32 unk_18;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x1f0];
+    M2C_UNK *unk_1f0;
+    M2C_UNK *unk_1f4;
+    M2C_UNK *unk_1f8;
+    u8 unk_1fc[0x4];
+    M2C_UNK *unk_200;
+    u8 unk_204[0x10];
+    void *unk_214;
+} Obj;
+
+void *func_020038b8(M2C_UNK, M2C_UNK);              /* extern */
+M2C_UNK func_020bdd88(void *, M2C_UNK);             /* extern */
 extern M2C_UNK func_020e3a30;
 extern M2C_UNK func_020e3a7c;
 extern M2C_UNK func_020e4c90;
 extern M2C_UNK func_020e4e6c;
-void func_020e4e78(void *arg0, M2C_UNK arg1) {
+
+void func_020e4e78(Obj *arg0, M2C_UNK arg1) {
     s32 var_r0;
-    void *temp_r1;
+    Unk1 *temp_r1;
 
     func_020bdd88(arg0, 0x31);
-    (*(M2C_UNK **) ((s8 *) (arg0) + (0x1F4))) = &func_020e4c90;
-    (*(M2C_UNK **) ((s8 *) (arg0) + (0x1F8))) = &func_020e3a7c;
-    (*(M2C_UNK **) ((s8 *) (arg0) + (0x1F0))) = &func_020e4e6c;
-    (*(M2C_UNK **) ((s8 *) (arg0) + (0x200))) = &func_020e3a30;
-    (*(void **) ((s8 *) (arg0) + (0x214)))    = func_020038b8(arg1, 0x1C);
-    temp_r1                                   = (*(void **) ((s8 *) (arg0) + (0x214)));
-    if (temp_r1 == ((void *) 0)) {
+    arg0->unk_1f4 = &func_020e4c90;
+    arg0->unk_1f8 = &func_020e3a7c;
+    arg0->unk_1f0 = &func_020e4e6c;
+    arg0->unk_200 = &func_020e3a30;
+    arg0->unk_214 = func_020038b8(arg1, 0x1C);
+    temp_r1       = (Unk1 *) (arg0->unk_214);
+    if (temp_r1 == NULL) {
         return;
     }
-    if (data_0215bc94 != ((void *) 0)) {
+    if (data_0215bc94 != NULL) {
         var_r0 = *data_0215bc94;
     } else {
         var_r0 = 0;
     }
-    (*(s32 *) ((s8 *) (temp_r1) + (0x18))) = var_r0;
-    (*(s16 *) ((s8 *) (temp_r1) + (0x10))) = 0;
+    temp_r1->unk_18 = var_r0;
+    temp_r1->unk_10 = 0;
 }

@@ -1,40 +1,50 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020aa2fc from projets/nintendogs-dachshund/src/auto/func_020aa2fc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef unsigned short u16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_020695a4(M2C_UNK);
-extern M2C_UNK func_020bc430(void);
-extern void func_020aa45c(M2C_UNK);
-extern void *data_0215929c;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x26];
+    u16 unk_26;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s16 unk_08;
+    u16 unk_0a;
+    s16 unk_0c;
+} Obj;
+
+void func_020695a4(M2C_UNK);
+M2C_UNK func_020bc430(void);
+void func_020aa45c(M2C_UNK);
+
 void func_020aa2fc(void) {
     s16 temp_r0_2;
     s16 temp_r1;
-    void *temp_r0;
+    Unk1 *temp_r0;
 
-    if ((*(s16 *) ((s8 *) (data_0215929c) + (8))) != 0) {
+    if (((Obj *) data_0215929c)->unk_08 != 0) {
         func_020aa45c((s32) data_0215929c);
-        temp_r1 = (*(s16 *) ((s8 *) (data_0215929c) + (8)));
+        temp_r1 = ((Obj *) data_0215929c)->unk_08;
         if ((s32) temp_r1 <= 0) {
             return;
         }
-        (*(s16 *) ((s8 *) (data_0215929c) + (8))) = (s16) (temp_r1 - 1);
-        if ((*(s16 *) ((s8 *) (data_0215929c) + (8))) != 0) {
+        ((Obj *) data_0215929c)->unk_08 = (s16) (temp_r1 - 1);
+        if (((Obj *) data_0215929c)->unk_08 != 0) {
             return;
         }
-        temp_r0                                = (void *) func_020bc430();
-        (*(u16 *) ((s8 *) (temp_r0) + (0x26))) = (u16) ((*(u16 *) ((s8 *) (temp_r0) + (0x26))) ^ 1);
+        temp_r0         = (Unk1 *) ((void *) func_020bc430());
+        temp_r0->unk_26 = (u16) (temp_r0->unk_26 ^ 1);
         return;
     }
-    if ((*(u16 *) ((s8 *) (data_0215929c) + (0xA))) == 0) {
+    if (((Obj *) data_0215929c)->unk_0a == 0) {
         return;
     }
     func_020695a4(8);
-    temp_r0_2 = (*(s16 *) ((s8 *) (data_0215929c) + (0xC)));
-    switch (temp_r0_2) {
+    temp_r0_2 = ((Obj *) data_0215929c)->unk_0c;
+    switch (temp_r0_2) {                            /* irregular */
         case 1:
             *(M2C_UNK *) 0x04000000 = (s32) ((*(M2C_UNK *) 0x04000000 & ~0x1F00) | 0x1300);
             *(M2C_UNK *) 0x04001000 = (s32) ((*(M2C_UNK *) 0x04001000 & ~0x1F00) | 0xC00);
@@ -46,6 +56,6 @@ void func_020aa2fc(void) {
     }
     *(u16 *) 0x0400100C = (*(u16 *) 0x0400100C & ~3) | 2;
     *(u16 *) 0x0400100C &= ~0x40;
-    *(u16 *) 0x0400100C                         = (*(u16 *) 0x0400100C & 0x43) | 0xF00;
-    (*(u16 *) ((s8 *) (data_0215929c) + (0xA))) = 0U;
+    *(u16 *) 0x0400100C             = (*(u16 *) 0x0400100C & 0x43) | 0xF00;
+    ((Obj *) data_0215929c)->unk_0a = 0U;
 }

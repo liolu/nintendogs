@@ -1,10 +1,16 @@
-/* func_0209a6e4 from projets/nintendogs-dachshund/src/auto/func_0209a6e4.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-extern void *data_02158ecc;
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x6];
+    s16 unk_06;
+    s16 unk_08;
+} Obj;
+
 void func_0209a6e4(void) {
-    if ((*(s16 *) ((s8 *) (data_02158ecc) + (6))) != 5) {
-        (*(s16 *) ((s8 *) (data_02158ecc) + (8))) = 1;
+    if (((Obj *) data_02158ecc)->unk_06 != 5) {
+        ((Obj *) data_02158ecc)->unk_08 = 1;
     }
 }

@@ -1,60 +1,57 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0201dea4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02025bb0();
-extern void func_02026bac();
-extern void func_0202c0ec();
-extern char data_0214f384[];
-// clang-format off
-asm void func_0201dea4(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    ldr r1, =0x111
-    add r0, r4, #0x100
-    strh r1, [r0, #0x52]
-    ldrsh r0, [r0, #0x64]
-    cmp r0, #0x11
-    beq L_0201dec0
-    cmp r0, #0x12
-    beq L_0201dec8
-    b L_0201ded0
-L_0201dec0:
-    mov r1, #0x12
-    b L_0201df08
-L_0201dec8:
-    mov r1, #0x11
-    b L_0201df08
-L_0201ded0:
-    ldr r1, =data_0214f384
-    ldr r0, =0x10dcd
-    ldr r2, [r1, #0x0]
-    ldr r1, [r2, #0x0]
-    mul r0, r1, r0
-    add r1, r0, #0x1
-    mov r0, r1, lsl #0x10
-    mov r0, r0, lsr #0x1f
-    mov r0, r0, lsl #0x10
-    mov r0, r0, lsr #0x10
-    add r0, r0, #0x11
-    mov r0, r0, lsl #0x10
-    str r1, [r2, #0x0]
-    mov r1, r0, asr #0x10
-L_0201df08:
-    add r0, r4, #0x100
-    strh r1, [r0, #0x54]
-    add r1, r4, #0x97
-    mov r0, #0x4
-    swpb r0, r0, [r1]
-    mov r0, r4
-    add r2, r4, #0x98
-    mov r1, #0x6
-    swpb r1, r1, [r2]
-    bl func_02026bac
-    mov r0, r4
-    bl func_02025bb0
-    mov r0, r4
-    bl func_0202c0ec
-    ldmfd sp!, {r4, lr}
-    bx lr
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x97];
+    u8 unk_97;
+    u8 unk_98;
+    u8 unk_99[0xcb];
+    s16 unk_164;
+} Unk1;
+
+extern void func_02026bac(u8 *p);
+extern void func_02025bb0(u8 *p);
+extern void func_0202c0ec(u8 *p);
+
+typedef struct {
+    u8 pad[0x152];
+    u16 s0;
+    u16 s1;
+} Obj;
+
+void func_0201dea4(Unk1 *p) {
+    s32 s;
+    s16 uVar1;
+    int *q;
+    s32 iVar2;
+    ((Obj *) (u8 *) p)->s0 = 0x111;
+    s                      = p->unk_164;
+    if (s == 0x11) {
+        goto c17;
+    }
+    if (s != 0x12) {
+        goto def;
+    }
+    goto c18;
+c17:
+    uVar1 = 18;
+    goto join;
+c18:
+    uVar1 = 17;
+    goto join;
+def:
+    q     = (int *) data_0214f384;
+    iVar2 = *q * 0x10dcd + 1;
+    *q    = iVar2;
+    uVar1 = (s16) (0x11 + (u16) ((u32) (iVar2 << 16) >> 31));
+join:
+    ((Obj *) (u8 *) p)->s1 = uVar1;
+    p->unk_97              = 4;
+    p->unk_98              = 6;
+    func_02026bac((u8 *) p);
+    func_02025bb0((u8 *) p);
+    func_0202c0ec((u8 *) p);
 }
-// clang-format on

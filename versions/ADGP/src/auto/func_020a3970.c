@@ -1,11 +1,23 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020f24dc from projets/nintendogs-shiba-friends/src/donor/func_020f24dc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020a37d0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x26];
+    u16 unk_26;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x6];
+    s16 unk_06;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x3e];
+    s16 unk_3e;
+    s32 unk_40;
+} Obj;
+
 extern u8 data_02158ed8[];
 extern u8 data_02158fac[];
 extern s32 func_020df130(void);
@@ -13,11 +25,12 @@ extern u8 *func_01ffdb08(s32 i);
 extern u8 *func_02027540(u8 *p);
 extern void func_020292c4(u8 *p, s16 a, u32 b);
 extern void func_02029180(u8 *p, s16 a, u32 b);
+
 void func_020a3970(s16 param_1, u8 param_2, s32 param_3) {
     s32 bVar1;
     s32 iVar2;
     u8 *uVar3;
-    u8 *iVar4;
+    Unk2 *iVar4;
     s32 base;
     u8 pc2;
     s32 pc3;
@@ -30,19 +43,19 @@ void func_020a3970(s16 param_1, u8 param_2, s32 param_3) {
     if (iVar2 == -11) {
         goto zero;
     }
-    if (*(s32 *) (data_02158ed8 + 0x40) != 0) {
+    if (((Obj *) data_02158ed8)->unk_40 != 0) {
         goto zero;
     }
-    if (*(s16 *) (data_02158ed8 + 0x3e) == 1) {
+    if (((Obj *) data_02158ed8)->unk_3e == 1) {
         goto zero;
     }
-    if (*(s16 *) (data_02158ed8 + 0x3e) == 2) {
+    if (((Obj *) data_02158ed8)->unk_3e == 2) {
         goto zero;
     }
-    if (*(s16 *) (data_02158fac + 6) == 0x3e) {
+    if (((Unk1 *) data_02158fac)->unk_06 == 0x3e) {
         goto zero;
     }
-    if (*(s16 *) (data_02158fac + 6) == 0x3f) {
+    if (((Unk1 *) data_02158fac)->unk_06 == 0x3f) {
         goto zero;
     }
     bVar1 = 1;
@@ -55,9 +68,9 @@ join:
         pc1  = 0;
         do {
             uVar3 = func_01ffdb08(pc1);
-            if (uVar3 != ((void *) 0)) {
-                iVar4 = func_02027540(uVar3);
-                if (*(u16 *) (iVar4 + 0x26) < 5) {
+            if (uVar3 != NULL) {
+                iVar4 = (Unk2 *) func_02027540(uVar3);
+                if (iVar4->unk_26 < 5) {
                     if (pc3 != 0) {
                         func_02029180(uVar3, base, pc2);
                     } else {

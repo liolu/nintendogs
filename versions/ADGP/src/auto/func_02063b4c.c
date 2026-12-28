@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0203a2fc from projets/battle-of-giants-dinosaurs/src/auto/func_0203a2fc.c (same code in another game of this
- * workspace), reused by tools/donor_match.py */
+/* sys_Exit from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/Runtime/src/console_io.c (license: none), reused by
+ * tools/donor_match.py */
 extern void func_02063b4c(void);
 // clang-format off
 asm void func_02063b4c(void) {

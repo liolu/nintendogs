@@ -1,164 +1,105 @@
-/* func_020e42bc from projets/nintendogs-dachshund/src/auto/func_020e42bc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern void func_02044ca0();
-extern void func_02068088();
-extern void func_0209cf90();
-extern void func_0209d178();
-extern void func_020e4b2c();
-extern char data_021592cc[];
-extern char data_021592a8[];
-// clang-format off
-asm void func_020e42bc(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
-    sub sp, sp, #0x4
-    mov r5, r0
-    ldrsh r0, [r5, #0x9c]
-    ldr r4, [r5, #0x214]
-    bl func_02044ca0
-    ldr r0, =data_021592a8
-    ldr r0, [r0, #0x0]
-    ldrh r0, [r0, #0xc4]
-    ands r0, r0, #0x2
-    beq L_020f60d0
-    ldr r0, [r4, #0x4]
-    cmp r0, #0x0
-    beq L_020f5fd4
-    ldr r1, [r5, #0x24]
-    ldr r0, =0x17b4
-    sub r1, r1, #0x29
-    str r1, [r5, #0x24]
-    ldr r1, [r5, #0x24]
-    cmp r1, r0
-    bge L_020f60b8
-    mov r0, #0x0
-    str r0, [r4, #0x4]
-    ldrb r0, [r4, #0x8]
-    add r1, r4, #0x8
-    add r0, r0, #0x1
-    swpb r0, r0, [r1]
-    b L_020f60b8
-L_020f5fd4:
-    ldr r0, [r5, #0x24]
-    ldr r1, =0x1806
-    cmp r0, r1
-    bge L_020f609c
-    bl func_02068088
-    ldr r1, =data_021592cc
-    ldr r2, =0x10dcd
-    ldr ip, [r1, #0x0]
-    ldr r1, =0x10f6
-    ldr r3, [ip, #0x0]
-    sub lr, r1, r0
-    mul r0, r3, r2
-    mov r6, #0xa4
-    add r3, r0, #0x1
-    ldr r7, =0xfff
-    mov r0, #0x0
-    umull r2, r1, lr, r6
-    and r7, r3, r7
-    mov r7, r7, lsl #0x10
-    mov r7, r7, lsr #0x10
-    mov r7, r7, lsl #0x10
-    mov r8, r7, asr #0x10
-    mov r7, r8, asr #0x1f
-    mov r9, r7, lsl #0xc
-    mov r7, #0x800
-    adds r2, r2, r7
-    str r3, [ip, #0x0]
-    mla r1, lr, r0, r1
-    mov r0, lr, asr #0x1f
-    mla r1, r0, r6, r1
-    mov r0, r8, lsl #0xc
-    adc r3, r1, #0x0
-    adds r1, r0, r7
-    orr r9, r9, r8, lsr #0x14
-    mov r2, r2, lsr #0xc
-    adc r0, r9, #0x0
-    mov r1, r1, lsr #0xc
-    orr r2, r2, r3, lsl #0x14
-    orr r1, r1, r0, lsl #0x14
-    ldr r0, [r5, #0x24]
-    add r1, r2, r1, asr #0xa
-    add r0, r0, r1
-    str r0, [r5, #0x24]
-    ldr r0, [r5, #0x28]
-    add r0, r0, r1
-    str r0, [r5, #0x28]
-    ldr r0, [r5, #0x2c]
-    add r0, r0, r1
-    str r0, [r5, #0x2c]
-    b L_020f60b8
-L_020f609c:
-    ldrb r0, [r4, #0x8]
-    cmp r0, #0x3
-    movls r0, #0x1
-    strls r0, [r4, #0x4]
-    bls L_020f60b8
-    mov r0, r5
-    bl func_020e4b2c
-L_020f60b8:
-    add r0, r5, #0x190
-    mov r1, #0x7
-    bl func_0209d178
-    mov r0, #0x0
-    str r0, [r4, #0xc]
-    b L_020f6140
-L_020f60d0:
-    ldr r0, [r4, #0xc]
-    add r0, r0, #0x1
-    str r0, [r4, #0xc]
-    ldr r0, [r4, #0xc]
-    cmp r0, #0xa
-    blt L_020f6140
-    mov r0, #0xa
-    str r0, [r4, #0xc]
-    ldrsh r0, [r5, #0x90]
-    cmp r0, #0x3
-    beq L_020f6128
-    ldr r1, [r5, #0x24]
-    ldr r0, =0x4ce
-    sub r1, r1, #0x29
-    str r1, [r5, #0x24]
-    ldr r2, [r5, #0x24]
-    cmp r2, r0
-    strlt r0, [r5, #0x24]
-    blt L_020f6128
-    add r0, r5, #0x190
-    mov r1, #0x8
-    bl func_0209cf90
-L_020f6128:
-    mov r0, #0x0
-    str r0, [r4, #0x4]
-    ldrb r0, [r4, #0x8]
-    add r1, r4, #0x8
-    add r0, r0, #0x1
-    swpb r0, r0, [r1]
-L_020f6140:
-    ldr r0, [r5, #0x24]
-    mov r2, #0x0
-    str r0, [r5, #0x28]
-    ldr r1, [r5, #0x24]
-    mov r0, #0xb00
-    str r1, [r5, #0x2c]
-    ldr r3, [r5, #0x24]
-    mov r1, #0x800
-    umull r6, r4, r3, r0
-    mla r4, r3, r2, r4
-    mov r2, r3, asr #0x1f
-    adds r1, r6, r1
-    mla r4, r2, r0, r4
-    adc r0, r4, #0x0
-    mov r1, r1, lsr #0xc
-    orr r1, r1, r0, lsl #0x14
-    str r1, [r5, #0xac]
-    ldr r0, [r5, #0x18c]
-    ldr r2, [r5, #0xac]
-    add r1, r0, #0x24
-    str r2, [r0, #0x24]
-    str r2, [r1, #0x4]
-    str r2, [r1, #0x8]
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020e4260 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    s32 x, y, z;
+} VecFx32;
+
+typedef struct {
+    u8 unk_00[4];
+    s32 mode;
+    u8 count;
+    u8 unk_09[3];
+    s32 timer;
+} State;
+
+typedef struct Obj Obj;
+struct Obj {
+    u8 unk_00[0x24];
+    VecFx32 scale;
+    u8 pad30[0x60];
+    s16 f90;
+    u8 pad92[0xa];
+    s16 f9c;
+    u8 pad9e[0xe];
+    s32 fac;
+    u8 padb0[0xdc];
+    Obj *child;
+    u8 anim[0x84];
+    State *state;
+};
+
+typedef struct {
+    u8 unk_00[0xc4];
+    u16 flags;
+} Sys;
+
+extern Sys *data_021592a8;
+extern u32 *data_021592cc;
+
+extern void func_02044ca0(s32 a);
+extern s32 func_02068088(s32 a, s32 b);
+extern void func_0209cf90(void *p, s32 a, s32 b);
+extern void func_020e4b2c(Obj *p);
+extern void func_0209d178(void *p, s32 a);
+
+static inline u16 RandM(u16 mask) {
+    u32 s          = *data_021592cc * 0x10dcd + 1;
+    *data_021592cc = s;
+    return (u16) (s & mask);
 }
-// clang-format on
+
+static inline void VEC_Set(VecFx32 *a, s32 x, s32 y, s32 z) {
+    a->x = x;
+    a->y = y;
+    a->z = z;
+}
+
+void func_020e42bc(Obj *p) {
+    State *st = p->state;
+
+    func_02044ca0(p->f9c);
+    if (data_021592a8->flags & 2) {
+        if (st->mode != 0) {
+            p->scale.x -= 41;
+            if (p->scale.x < 0x17b4) {
+                st->mode = 0;
+                st->count++;
+            }
+        } else if (p->scale.x < 0x1806) {
+            s32 r = func_02068088(p->scale.x, 0x1806);
+            s32 d = 0x10f6 - r;
+            d     = ((s32) (((s64) d * (164) + 0x800) >> 12)) +
+                (((s32) (((s64) ((s16) RandM(0xfff)) * (0x1000) + 0x800) >> 12)) >> 10);
+            p->scale.x += d;
+            p->scale.y += d;
+            p->scale.z += d;
+        } else if (st->count <= 3) {
+            st->mode = 1;
+        } else {
+            func_020e4b2c(p);
+        }
+        func_0209d178(p->anim, 7);
+        st->timer = 0;
+    } else {
+        st->timer++;
+        if (st->timer >= 10) {
+            st->timer = 10;
+            if (p->f90 != 3) {
+                p->scale.x -= 41;
+                if (p->scale.x < 0x4ce) {
+                    p->scale.x = 0x4ce;
+                } else {
+                    func_0209cf90(p->anim, 8, p->scale.x);
+                }
+            }
+            st->mode = 0;
+            st->count++;
+        }
+    }
+    p->scale.y = p->scale.x;
+    p->scale.z = p->scale.x;
+    p->fac     = ((s32) (((s64) (p->scale.x) * (0xb00) + 0x800) >> 12));
+    VEC_Set(&p->child->scale, p->fac, p->fac, p->fac);
+}

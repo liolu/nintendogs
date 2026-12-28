@@ -1,30 +1,23 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02027ee0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_02027ee0(void) {
-    stmfd sp!, {lr}
-    sub sp, sp, #0x4
-    ldr ip, [r0, #0x9e8]
-    mov r3, r1, lsl #0x10
-    add r3, ip, r3, asr #0xf
-    ldrsh lr, [r3, #0x18]
-    add r3, r0, #0xd2
-    mov ip, #0x1
-    add r2, r2, lr
-    mov r2, r2, lsl #0x10
-    movs lr, r2, asr #0x10
-    swpb r2, ip, [r3]
-    movmi lr, #0x0
-    ldr r2, =0x2710
-    cmp lr, r2
-    movgt lr, r2
-    ldr r2, [r0, #0x9e8]
-    mov r0, r1, lsl #0x10
-    add r0, r2, r0, asr #0xf
-    strh lr, [r0, #0x18]
-    add sp, sp, #0x4
-    ldmfd sp!, {lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0xd2];
+    u8 unk_d2;
+    u8 unk_d3[0x915];
+    u8 *unk_9e8;
+} Obj;
+
+void func_02027ee0(Obj *param_1, s32 param_2, s32 param_3) {
+    s16 v;
+    v               = (s16) (param_3 + *(s16 *) (param_1->unk_9e8 + (((s32) param_2 << 16) >> 15) + 0x18));
+    param_1->unk_d2 = 1;
+    if (v < 0) {
+        v = 0;
+    }
+    if (v > 10000) {
+        v = 10000;
+    }
+    *(s16 *) (param_1->unk_9e8 + (((s32) ((u32) param_2 << 16)) >> 15) + 0x18) = v;
 }
-// clang-format on

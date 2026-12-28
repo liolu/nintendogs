@@ -1,7 +1,9 @@
-#include "m2c.h"
+/* compiler: 1.2/base */
+/* func_020fc210 from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-M2C_UNK func_020fc27c(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+extern void func_020fc27c(u32 a, u32 b, u32 c, u32 d);
 
-void func_020fc26c(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    func_020fc27c(arg0, arg1, arg2, 46);
+void func_020fc26c(u32 a, u32 b, u32 c) {
+    func_020fc27c(a, b, c, 46);
 }

@@ -1,32 +1,29 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0209edc4 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_0209edc4.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef volatile u32 vu32;
+/* compiler: 1.2/base */
+/* func_0209edc4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef struct {
     u32 w0;
-    u8 pad4[8];
+    u8 unk_04[8];
     s16 s0c;
     s16 s0e;
-    u8 pad10[2];
+    u8 unk_10[2];
     s16 arr[3];
     u16 u18;
     u16 u1a;
     u32 w1c;
-    u8 pad20[6];
+    u8 unk_20[6];
     s16 s26;
     s16 s28;
     u32 w2c;
 } G;
+
 extern G data_02158ffc;
 extern u8 *data_02159000;
 extern u32 func_02071068(u8 **p);
 extern void func_0207136c(u8 **p, u32 zero);
 extern void func_02071260(G *obj, s32 a, s32 b);
+
 u32 func_0209eec4(u32 param) {
     G *b;
     s16 i;
@@ -51,7 +48,7 @@ u32 func_0209eec4(u32 param) {
     func_0207136c(pp, 0);
     goto RET0;
 INIT:
-    if (*(vu32 *) &b->w2c != 0) {
+    if (*(u32 *) &b->w2c != 0) {
         goto RET0;
     }
     i = 0;

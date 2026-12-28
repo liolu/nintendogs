@@ -1,6 +1,7 @@
+#include "engine.h"
 #include "m2c.h"
 
-extern s32 data_021592d0;
+#include "globals.h"
 
 void func_020be2c8(void) {
     data_021592d0 = 0;

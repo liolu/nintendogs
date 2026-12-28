@@ -1,20 +1,21 @@
-/* compiler: 1.2/sp2p3 */
-/* func_02039f5c from projets/code-lyoko/src/auto/func_02039f5c.c (same code in another game of this workspace), reused by
- * tools/donor_match.py */
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_02089824(u8, M2C_UNK, s16);
-extern M2C_UNK data_0212ad04;
-void func_020711c0(void **arg0, M2C_UNK arg1, s32 arg2) {
-    void *temp_r0;
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
 
-    temp_r0 = *arg0;
-    if (temp_r0 == ((void *) 0)) {
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x3c];
+    u8 unk_3c;
+} Obj;
+
+M2C_UNK func_02089824(u8, M2C_UNK, s16);            /* extern */
+
+void func_020711c0(void **arg0, M2C_UNK arg1, s32 arg2) {
+    Obj *temp_r0;
+
+    temp_r0 = (Obj *) (*arg0);
+    if (temp_r0 == NULL) {
         return;
     }
-    func_02089824((*(u8 *) ((s8 *) (temp_r0) + (0x3C))), arg1, *((u16 *) ((s8 *) &data_0212ad04 + (arg2 * 2))));
+    func_02089824(temp_r0->unk_3c, arg1, *((u16 *) ((s8 *) &data_0212ad04 + (arg2 * 2))));
 }

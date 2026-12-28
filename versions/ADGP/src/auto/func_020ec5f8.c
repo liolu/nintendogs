@@ -1,46 +1,45 @@
-/* func_020ec5f8 from projets/nintendogs-dachshund/src/auto/func_020ec5f8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern void func_01ffdb08();
-extern void func_02028118();
-extern void func_020eb8fc();
-extern char data_02132f2c[];
-extern char data_0215bc9c[];
-// clang-format off
-asm void func_020ec5f8(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0xc
-    mov r4, r0
-    mov r5, r1
-    bl func_01ffdb08
-    cmp r0, #0x0
-    addeq sp, sp, #0xc
-    moveq r0, #0x0
-    ldmeqfd sp!, {r4, r5, lr}
-    bxeq lr
-    add r2, sp, #0x2
-    swpb r1, r4, [r2]
-    strh r5, [sp, #0x0]
-    bl func_02028118
-    ldr r2, =data_02132f2c
-    mov r1, #0x94
-    ldr r3, [r2, r0, lsl #0x2]
-    add r2, sp, #0x3
-    str r1, [sp, #0x4]
-    swpb r1, r3, [r2]
-    add r0, sp, #0x0
-    bl func_020eb8fc
-    cmp r0, #0x0
-    addeq sp, sp, #0xc
-    moveq r0, #0x0
-    ldmeqfd sp!, {r4, r5, lr}
-    bxeq lr
-    ldr r0, =data_0215bc9c
-    mov r1, r4, lsl #0x1
-    ldr r2, [r0, #0x0]
-    mov r0, #0x1
-    strh r0, [r2, r1]
-    add sp, sp, #0xc
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020ec59c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u16 h0;
+    u8 b2;
+    u8 b3;
+    u32 w4;
+} Loc;
+
+extern u32 data_02132f2c;
+extern u32 data_0215bc9c;
+extern s32 func_01ffdb08(s32 a);
+extern u32 func_02028118(s32 a);
+extern s32 func_020eb8fc(void *p);
+
+static inline void SwapStore(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
 }
-// clang-format on
+
+s32 func_020ec5f8(s32 param_1, u16 param_2) {
+    Loc loc;
+    s32 r;
+    u32 tv;
+    u32 t;
+    u16 *q;
+
+    r = func_01ffdb08(param_1);
+    if (r == 0) {
+        return 0;
+    }
+    SwapStore(param_1, (u8 *) &loc.b2);
+    loc.h0 = param_2;
+    t      = func_02028118(r);
+    tv     = ((u32 *) &data_02132f2c)[t];
+    loc.w4 = 0x94;
+    SwapStore(tv, (u8 *) ((u8 *) &loc + 3));
+    if (func_020eb8fc(&loc) != 0) {
+        q          = *(u16 **) &data_0215bc9c;
+        q[param_1] = 1;
+        return 1;
+    }
+    return 0;
+}

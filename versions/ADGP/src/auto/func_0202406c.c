@@ -1,39 +1,31 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0202406c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02095544();
-// clang-format off
-asm void func_0202406c(void) {
-    stmfd sp!, {r4, lr}
-    add r2, r0, #0xd2
-    mov r0, #0x1
-    swpb r0, r0, [r2]
-    mov r4, r1
-    mov r2, #0x0
-    strh r2, [r4, #0x2]
-    strh r2, [r4, #0x0]
-    mov r3, r2
-L_02024080:
-    add r1, r4, r2
-    add r0, r2, #0x1
-    add r1, r1, #0x28
-    and r2, r0, #0xff
-    cmp r2, #0x14
-    swpb r0, r3, [r1]
-    blo L_02024080
-    mov r2, #0x0
-L_020240a0:
-    add r0, r3, #0x1
-    add r1, r4, r3, lsl #0x1
-    and r3, r0, #0xff
-    strh r2, [r1, #0x12]
-    cmp r3, #0xb
-    blo L_020240a0
-    add r0, r4, #0x8
-    bl func_02095544
-    mov r0, #0x0
-    strh r0, [r4, #0x4]
-    ldmfd sp!, {r4, lr}
-    bx lr
+void func_02095544(u16 *p);
+
+void func_0202406c(u8 *param_1, u16 *param_2) {
+    u32 v;
+    u32 i;
+    u32 j;
+    u8 *a;
+    u16 *q;
+    param_1[210] = 1;
+    q            = param_2;
+    q[1]         = 0;
+    q[0]         = 0;
+    i            = 0;
+    v            = i;
+    do {
+        a  = (u8 *) q + i + 40;
+        *a = v;
+        i  = (i + 1) & 255;
+    } while (i < 20);
+    j = v;
+    do {
+        *(u16 *) ((u8 *) q + (j << 1) + 18) = 0;
+        j                                   = (j + 1) & 255;
+    } while (j < 11);
+    func_02095544(q + 4);
+    q[2] = 0;
 }
-// clang-format on

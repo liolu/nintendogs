@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020551e8 from projets/children-of-mana/src/auto/func_020551e8.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* FS_ClearOverlayImage from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fs/overlay.c (license: none),
+ * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef void (*UnkOverlayCtor)(void);

@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020559e0 from projets/children-of-mana/src/auto/func_020559e0.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_020627a0 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fx/fx_mtx44.c (license: none), reused by
+ * tools/donor_match.py */
 typedef long long s64;
 typedef int s32;
 typedef struct {

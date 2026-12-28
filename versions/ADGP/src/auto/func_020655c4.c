@@ -1,3 +1,4 @@
+#include "engine.h"
 #include "m2c.h"
 
 extern s32 *data_02150520;

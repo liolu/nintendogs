@@ -1,38 +1,40 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02027f8c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_02027f8c(void) {
-    stmfd sp!, {r4, lr}
-    add r1, r1, #0x5
-    mov r1, r1, lsl #0x10
-    ldr r3, [r0, #0x9e8]
-    mov r1, r1, asr #0x10
-    add r3, r3, r1, lsl #0x1
-    ldrsh lr, [r3, #0x50]
-    add ip, r0, #0xd2
-    mov r3, #0x1
-    swpb r3, r3, [ip]
-    add lr, r2, lr
-    ldr r4, [r0, #0x9e8]
-    ldr r3, =0xffffec78
-    add ip, r4, r1, lsl #0x1
-    ldrsh ip, [ip, #0x3c]
-    ldr r0, =0x1388
-    add r2, ip, r3
-    cmp lr, r2
-    add r0, ip, r0
-    movlt lr, r2
-    cmp lr, r0
-    movgt lr, r0
-    cmp lr, #0x0
-    ldr r0, =0x2710
-    movlt lr, #0x0
-    cmp lr, r0
-    movgt lr, r0
-    add r0, r4, r1, lsl #0x1
-    strh lr, [r0, #0x50]
-    ldmfd sp!, {r4, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x9e8];
+    u8 *unk_9e8;
+} Obj;
+
+void func_02027f8c(u8 *param_1, s32 param_2, s32 param_3) {
+    s32 iVar1;
+    s32 sVar2;
+    s32 v;
+    s32 lo;
+    s32 hi;
+    s32 a;
+    u8 *base;
+    iVar1        = (s16) (param_2 + 5);
+    base         = ((Obj *) param_1)->unk_9e8;
+    sVar2        = *(s16 *) (base + iVar1 * 2 + 0x50);
+    param_1[210] = 1;
+    base         = ((Obj *) param_1)->unk_9e8;
+    v            = param_3 + sVar2;
+    a            = *(s16 *) (base + iVar1 * 2 + 0x3c);
+    lo           = a - 5000;
+    hi           = a + 5000;
+    if (v < lo) {
+        v = lo;
+    }
+    if (v > hi) {
+        v = hi;
+    }
+    if (v < 0) {
+        v = 0;
+    }
+    if (v > 10000) {
+        v = 10000;
+    }
+    *(s16 *) ((u8 *) base + (u32) iVar1 * 2 + 0x50) = v;
 }
-// clang-format on

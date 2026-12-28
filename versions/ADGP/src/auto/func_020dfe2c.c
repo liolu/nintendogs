@@ -1,5 +1,6 @@
-/* func_020dfe2c from projets/nintendogs-dachshund/src/auto/func_020dfe2c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+#include "m2c.h"
+
+/* Uses instructions the compiler never generates: written in assembly. */
 extern void func_020dfee4();
 extern void func_020dfffc();
 // clang-format off
@@ -18,7 +19,7 @@ asm void func_020dfe2c(void) {
     add r5, sp, #0xe
     mov r6, #0x2
     add r4, sp, #0x10
-L_02097720:
+L_020dfe64:
     swpb r0, r8, [r4]
     mov r1, r7
     add r0, sp, #0x6
@@ -42,7 +43,7 @@ L_02097720:
     movlt r11, r8
     mov r8, r0, asr #0x18
     cmp r8, #0x59
-    blt L_02097720
+    blt L_020dfe64
     ldr r0, [sp, #0x0]
     mov r1, #0x0
     strh r1, [r0, #0x0]

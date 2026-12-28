@@ -1,159 +1,106 @@
-/* func_020e94c8 from projets/nintendogs-dachshund/src/auto/func_020e94c8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern char data_02132ea8[];
-extern char data_027c0bb8[];
-extern char data_027c0bbc[];
-extern char data_027c0bc0[];
-extern char data_027c0bc4[];
-// clang-format off
-asm void func_020e94c8(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0xc
-    ldr r0, =data_027c0bb8
-    ldrsb r2, [r0, #0x0]
-    cmp r2, #0x3
-    beq L_020fb190
-    cmp r2, #0x1
-    bne L_020fb1d0
-L_020fb190:
-    mov r0, #0x3
-    mul r1, r2, r0
-    ldr r3, =data_02132ea8
-    ldr r2, =data_027c0bbc
-    ldrb r0, [r3, r1]
-    add r3, r3, r1
-    add r1, r2, #0x1
-    swpb r0, r0, [r2]
-    add r2, r2, #0x2
-    ldrb r0, [r3, #0x1]
-    add sp, sp, #0xc
-    swpb r0, r0, [r1]
-    ldrb r0, [r3, #0x2]
-    swpb r0, r0, [r2]
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
-L_020fb1d0:
-    ldr r0, =data_027c0bc0
-    ldr r1, [r0, #0x0]
-    cmp r1, #0x1e
-    mov r2, r1, lsl #0x7
-    subhs r0, r1, #0x1e
-    movhs r2, r0, lsl #0x7
-    ldr r0, =data_027c0bc4
-    ldr r0, [r0, #0x0]
-    cmp r0, #0x6
-    bne L_020fb29c
-    cmp r1, #0x1e
-    bhs L_020fb250
-    ldr r11, =data_02132ea8
-    add r3, sp, #0x1
-    ldrb r10, [r11, #0xa]
-    ldrb r9, [r11, #0xb]
-    add r4, sp, #0x2
-    swpb r10, r10, [r3]
-    ldrb r6, [r11, #0x9]
-    add lr, sp, #0x0
-    ldrb r8, [r11, #0x0]
-    swpb r6, r6, [lr]
-    swpb r3, r9, [r4]
-    add r5, sp, #0x3
-    ldrb r7, [r11, #0x1]
-    swpb r3, r8, [r5]
-    add ip, sp, #0x4
-    ldrb r6, [r11, #0x2]
-    swpb r3, r7, [ip]
-    add lr, sp, #0x5
-    swpb r3, r6, [lr]
-    b L_020fb29c
-L_020fb250:
-    ldr r11, =data_02132ea8
-    add r3, sp, #0x1
-    ldrb r10, [r11, #0x1]
-    ldrb r9, [r11, #0x2]
-    add ip, sp, #0x2
-    swpb r10, r10, [r3]
-    ldrb r8, [r11, #0x3]
-    swpb r3, r9, [ip]
-    add lr, sp, #0x3
-    ldrb r5, [r11, #0x0]
-    add r6, sp, #0x0
-    ldrb r7, [r11, #0x4]
-    swpb r5, r5, [r6]
-    swpb r3, r8, [lr]
-    add r4, sp, #0x4
-    ldrb r6, [r11, #0x5]
-    swpb r3, r7, [r4]
-    add r5, sp, #0x5
-    swpb r3, r6, [r5]
-L_020fb29c:
-    cmp r0, #0x12
-    bne L_020fb348
-    cmp r1, #0x1e
-    bhs L_020fb2fc
-    ldr r0, =data_02132ea8
-    add r1, sp, #0x0
-    ldrb lr, [r0, #0x3]
-    ldrb ip, [r0, #0x4]
-    ldrb r11, [r0, #0x5]
-    ldrb r10, [r0, #0x6]
-    ldrb r9, [r0, #0x7]
-    ldrb r8, [r0, #0x8]
-    swpb r0, lr, [r1]
-    add r3, sp, #0x1
-    swpb r0, ip, [r3]
-    add r4, sp, #0x2
-    swpb r0, r11, [r4]
-    add r5, sp, #0x3
-    swpb r0, r10, [r5]
-    add r6, sp, #0x4
-    swpb r0, r9, [r6]
-    add r7, sp, #0x5
-    swpb r0, r8, [r7]
-    b L_020fb348
-L_020fb2fc:
-    ldr r0, =data_02132ea8
-    add r1, sp, #0x0
-    ldrb lr, [r0, #0x6]
-    ldrb ip, [r0, #0x7]
-    ldrb r11, [r0, #0x8]
-    ldrb r10, [r0, #0x9]
-    ldrb r9, [r0, #0xa]
-    ldrb r8, [r0, #0xb]
-    swpb r0, lr, [r1]
-    add r3, sp, #0x1
-    swpb r0, ip, [r3]
-    add r4, sp, #0x2
-    swpb r0, r11, [r4]
-    add r5, sp, #0x3
-    swpb r0, r10, [r5]
-    add r6, sp, #0x4
-    swpb r0, r9, [r6]
-    add r7, sp, #0x5
-    swpb r0, r8, [r7]
-L_020fb348:
-    ldr r6, =data_027c0bbc
-    add r8, sp, #0x3
-    add r7, sp, #0x0
-    rsb r5, r2, #0x1000
-    mov r9, #0x0
-    mov r1, #0x1f
-L_020fb360:
-    ldrb r0, [r8, #0x0]
-    ldrb r4, [r7, #0x0]
-    add r9, r9, #0x1
-    mul r3, r0, r2
-    mla r0, r4, r5, r3
-    mov r0, r0, asr #0xc
-    cmp r0, #0x1f
-    movgt r0, r1
-    swpb r0, r0, [r6]
-    cmp r9, #0x3
-    add r8, r8, #0x1
-    add r7, r7, #0x1
-    add r6, r6, #0x1
-    blt L_020fb360
-    add sp, sp, #0xc
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020e946c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u8 data_027c0bbc[];
+extern u8 data_02132ea8[];
+
+extern s8 data_027c0bb8[];
+extern u32 data_027c0bc0[];
+extern u32 data_027c0bc4[];
+
+void func_020e94c8(void) {
+    u8 loc[6];
+    s32 mode;
+    u32 x;
+    u32 u;
+    u32 sel;
+    u8 *tb;
+    u8 *p;
+    s32 idx;
+
+    mode = data_027c0bb8[0];
+    if (mode == 3) {
+        goto blkA;
+    }
+    if (mode != 1) {
+        goto blkB;
+    }
+blkA:
+    idx              = mode * 3;
+    data_027c0bbc[0] = data_02132ea8[idx];
+    p                = data_02132ea8 + idx;
+    data_027c0bbc[1] = p[1];
+    data_027c0bbc[2] = p[2];
+    return;
+blkB:
+    x = data_027c0bc0[0];
+    u = x << 7;
+    if (x >= 30) {
+        u = (x - 30) << 7;
+    }
+    sel = data_027c0bc4[0];
+    if (sel != 6) {
+        goto chk18;
+    }
+    if (x >= 30) {
+        goto blkD;
+    }
+    tb     = data_02132ea8;
+    loc[0] = tb[9];
+    loc[1] = tb[10];
+    loc[2] = tb[11];
+    loc[3] = tb[0];
+    loc[4] = tb[1];
+    loc[5] = tb[2];
+    goto chk18;
+blkD:
+    tb     = data_02132ea8;
+    loc[0] = tb[0];
+    loc[1] = tb[1];
+    loc[2] = tb[2];
+    loc[3] = tb[3];
+    loc[4] = tb[4];
+    loc[5] = tb[5];
+chk18:
+    if (sel != 18) {
+        goto tail;
+    }
+    if (x >= 30) {
+        goto blkF;
+    }
+    tb     = data_02132ea8;
+    loc[0] = tb[3];
+    loc[1] = tb[4];
+    loc[2] = tb[5];
+    loc[3] = tb[6];
+    loc[4] = tb[7];
+    loc[5] = tb[8];
+    goto tail;
+blkF:
+    tb     = data_02132ea8;
+    loc[0] = tb[6];
+    loc[1] = tb[7];
+    loc[2] = tb[8];
+    loc[3] = tb[9];
+    loc[4] = tb[10];
+    loc[5] = tb[11];
+tail: {
+    s32 cnt = 0;
+    u8 *p8  = loc + 3;
+    u8 *p4  = loc;
+    u8 *ob2 = data_027c0bbc;
+    u32 w5  = 4096 - u;
+    do {
+        s32 v = (s32) ((u32) *p4 * w5 + (u32) *p8 * u) >> 12;
+        if (v > 31) {
+            v = 31;
+        }
+        *ob2 = (u8) v;
+        p8++;
+        p4++;
+        ob2++;
+        cnt++;
+    } while (cnt < 3);
 }
-// clang-format on
+}

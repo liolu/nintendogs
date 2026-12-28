@@ -1,272 +1,230 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02096e0c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0200719c();
-extern void func_0206cfac();
-extern void func_02081268();
-extern void func_0208127c();
-extern void func_020812f8();
-extern void func_02094078();
-extern char data_0212fbd0[];
-extern char data_0212fbd8[];
-extern char data_0212fbdc[];
-extern char data_0212fbe8[];
-extern char data_0212fbec[];
-extern char data_0212fbf4[];
-// clang-format off
-asm void func_02096c8c(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    sub sp, sp, #0x78
-    mov r5, r0
-    ldr r6, [r5, #0x4]
-    ldr r2, [r5, #0x10]
-    mov r0, #0x0
-    mla r4, r6, r1, r2
-    strh r0, [sp, #0x0]
-    ldrh r0, [sp, #0x0]
-    mov r1, r4
-    mov r2, r6
-    bl func_0206cfac
-    add r0, r4, r6
-    sub r1, r0, #0x8
-    ldrh r0, [r1, #0x6]
-    orr r0, r0, #0x1
-    strh r0, [r1, #0x6]
-    ldrh r0, [r5, #0x0]
-    cmp r0, #0x6
-    addls pc, pc, r0, lsl #0x2
-    b L_020d215c
-L_020d1e04:
-    b L_020d1e4c
-    b L_020d1e20
-    b L_020d215c
-    b L_020d215c
-    b L_020d213c
-    b L_020d215c
-    b L_020d215c
-L_020d1e20:
-    mov r0, #0x0
-    strh r0, [sp, #0x2]
-    ldrh r0, [sp, #0x2]
-    ldr r2, =0x85c
-    add r1, r4, #0x4
-    bl func_0206cfac
-    ldr r0, =0xffff
-    add sp, sp, #0x78
-    strh r0, [r4, #0x4]
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    bx lr
-L_020d1e4c:
-    add r0, sp, #0xc
-    add r1, sp, #0x1c
-    add r6, r4, #0x60
-    bl func_0200719c
-    bl func_02081268
-    mov r5, r0
-    add r0, sp, #0x28
-    mov r7, r1
-    bl func_0208127c
-    mvn r0, #0x0
-    and r1, r5, r0
-    str r1, [r4, #0x60]
-    and r0, r7, r0
-    str r0, [r6, #0x4]
-    add r0, r6, #0x8
-    bl func_020812f8
-    ldr r0, [sp, #0x24]
-    add r1, r6, #0xe
-    swpb r0, r0, [r1]
-    add r1, r6, #0xf
-    ldr r0, [sp, #0x20]
-    add r2, r6, #0x10
-    swpb r0, r0, [r1]
-    add r3, r6, #0x11
-    ldr r0, [sp, #0x1c]
-    add r5, r6, #0x12
-    swpb r0, r0, [r2]
-    add r7, r6, #0x13
-    ldr r1, [sp, #0x14]
-    ldr r0, =data_0212fbe8
-    swpb r1, r1, [r3]
-    ldr r8, =data_0212fbdc
-    ldr r1, [sp, #0x10]
-    mvn r2, #0x0
-    swpb r1, r1, [r5]
-    ldr r5, [sp, #0xc]
-    ldr r1, =0xffff
-    swpb r5, r5, [r7]
-    mov r3, #0x0
-    ldr r5, [r0, #0x0]
-    add r7, r6, #0x24
-    str r5, [r6, #0x18]
-    ldrh r5, [r8, #0x0]
-    mov r0, #0x3
-    add r8, r6, #0x25
-    strh r5, [r6, #0x1c]
-    strh r2, [r6, #0x1e]
-    strh r1, [r6, #0x20]
-    strh r3, [r6, #0x22]
-    swpb r0, r0, [r7]
-    add r9, r6, #0x26
-    swpb r0, r3, [r8]
-    mov r7, #0x1
-    swpb r0, r7, [r9]
-    add r1, r6, #0x27
-    swpb r0, r3, [r1]
-    add r7, r6, #0x28
-    swpb r0, r3, [r7]
-    add r1, r6, #0x29
-    swpb r0, r3, [r1]
-    add r6, r6, #0x2b
-    swpb r0, r3, [r6]
-    add r7, r4, #0xb4
-L_020d1f48:
-    add r0, r3, #0x1
-    mov r0, r0, lsl #0x10
-    add r1, r7, r3
-    mov r3, r0, asr #0x10
-    cmp r3, #0x4
-    swpb r0, r2, [r1]
-    blt L_020d1f48
-    add r3, r7, #0x4
-    mov r1, #0x0
-    mov r0, r1
-    mvn r2, #0x0
-L_020d1f74:
-    add r1, r1, #0x1
-    strh r2, [r3, #0x0]
-    mov r1, r1, lsl #0x10
-    strh r0, [r3, #0x2]
-    mov r1, r1, asr #0x10
-    str r0, [r3, #0x4]
-    cmp r1, #0x8
-    add r3, r3, #0x8
-    blt L_020d1f74
-    ldr r2, =0xffff
-    mov r7, r4
-    mov r3, #0x0
-L_020d1fa4:
-    mov r1, r3
-    mov r6, r7
-L_020d1fac:
-    add r1, r1, #0x1
-    mov r1, r1, lsl #0x10
-    mov r1, r1, asr #0x10
-    strh r2, [r6, #0xf8]
-    cmp r1, #0x4
-    add r6, r6, #0x1c
-    blt L_020d1fac
-    add r0, r0, #0x1
-    mov r0, r0, lsl #0x10
-    mov r0, r0, asr #0x10
-    cmp r0, #0x3
-    add r7, r7, #0x70
-    blt L_020d1fa4
-    add r8, r4, #0x248
-    mov r3, #0x0
-    mov r6, r3
-    mvn r7, #0x0
-L_020d1ff0:
-    strh r7, [r8, #0x0]
-    add r1, r8, #0x2
-    add r0, r3, #0x1
-    mov r3, r0, lsl #0x10
-    add r2, r8, #0x3
-    swpb r0, r7, [r1]
-    mov r3, r3, asr #0x10
-    cmp r3, #0xc8
-    swpb r0, r6, [r2]
-    add r8, r8, #0x4
-    blt L_020d1ff0
-    mov r2, #0x2
-    add r0, sp, #0x6
-    mov r1, #0x1
-    strh r2, [sp, #0x6]
-    strh r6, [sp, #0x8]
-    bl func_02094078
-    mov r2, #0x3
-    add r0, sp, #0x6
-    mov r1, #0x2
-    strh r2, [sp, #0x6]
-    strh r5, [sp, #0x8]
-    bl func_02094078
-    ldr r0, =data_0212fbd8
-    mov r10, #0x0
-    ldrsh r9, [r0, #0x0]
-    cmp r9, #0x0
-    ble L_020d20a0
-    ldr r7, =data_0212fbec
-    add r6, sp, #0x6
-    mov r8, #0x3
-    mov r5, #0x1
-L_020d2070:
-    mov r0, r10, lsl #0x1
-    ldrh r2, [r7, r0]
-    mov r0, r6
-    mov r1, r5
-    strh r8, [sp, #0x6]
-    strh r2, [sp, #0x8]
-    bl func_02094078
-    add r0, r10, #0x1
-    mov r0, r0, lsl #0x10
-    mov r10, r0, asr #0x10
-    cmp r10, r9
-    blt L_020d2070
-L_020d20a0:
-    ldr r0, =data_0212fbd0
-    mov r10, #0x0
-    ldrsh r9, [r0, #0x0]
-    cmp r9, #0x0
-    ble L_020d20f4
-    ldr r7, =data_0212fbf4
-    add r6, sp, #0x6
-    mov r8, #0x4
-    mov r5, #0x1
-L_020d20c4:
-    mov r0, r10, lsl #0x1
-    ldrh r2, [r7, r0]
-    mov r0, r6
-    mov r1, r5
-    strh r8, [sp, #0x6]
-    strh r2, [sp, #0x8]
-    bl func_02094078
-    add r0, r10, #0x1
-    mov r0, r0, lsl #0x10
-    mov r10, r0, asr #0x10
-    cmp r10, r9
-    blt L_020d20c4
-L_020d20f4:
-    ldr r0, =0x568
-    mov r3, #0x0
-    add r6, r4, r0
-    mov r5, r3
-    mvn r4, #0x0
-L_020d2108:
-    add r1, r6, #0xe
-    add r0, r3, #0x1
-    mov r3, r0, lsl #0x10
-    add r2, r6, #0xf
-    swpb r0, r5, [r1]
-    mov r3, r3, asr #0x10
-    cmp r3, #0x14
-    swpb r0, r4, [r2]
-    add r6, r6, #0x10
-    blt L_020d2108
-    add sp, sp, #0x78
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    bx lr
-L_020d213c:
-    mov r0, #0x0
-    strh r0, [sp, #0x4]
-    ldrh r0, [sp, #0x4]
-    ldr r2, =0x85c
-    add r1, r4, #0x4
-    bl func_0206cfac
-    ldr r0, =0xffff
-    strh r0, [r4, #0x4]
-L_020d215c:
-    add sp, sp, #0x78
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    bx lr
+extern const u16 data_0212fbdc;
+extern const u16 data_0212fbec[];
+extern const s16 data_0212fbd8;
+extern const u16 data_0212fbf4[];
+extern const s16 data_0212fbd0;
+
+typedef struct {
+    u32 year, month, day, week;
+} RTCDate;
+typedef struct {
+    u32 hour, minute, second;
+} RTCTime;
+typedef struct {
+    u8 language;
+    u8 favoriteColor;
+    u8 month;
+    u8 day;
+    u16 nickName[10];
+    u16 nickNameLength;
+    u16 comment[26];
+    u16 commentLength;
+} OSOwnerInfo;
+
+typedef struct {
+    u32 rtcOffset[2];   /* 0x00 */
+    u8 mac[6];          /* 0x08 */
+    u8 stamp[8];        /* 0x0e */
+    u32 f18;            /* 0x18 */
+    u16 f1c;            /* 0x1c */
+    s16 f1e;            /* 0x1e */
+    u16 f20;            /* 0x20 */
+    u16 f22;            /* 0x22 */
+    u8 f24;
+    u8 f25;
+    u8 f26;
+    u8 f27;
+    u8 f28;
+    u8 f29;
+    u8 f2a;
+    u8 f2b;
+    u8 unk_2c[0x28];
+} Header;               /* 0x54 */
+
+typedef struct {
+    s16 a;
+    u16 b;
+    u32 c;
+} E8;
+typedef struct {
+    u16 id;
+    u8 pad[26];
+} E28;
+typedef struct {
+    s16 a;
+    s8 b;
+    u8 c;
+} E4;
+typedef struct {
+    u8 pad[14];
+    u8 a;
+    s8 b;
+} E16;
+typedef struct {
+    s8 a[4];
+    E8 e[8];
+} SubB4;
+
+typedef struct {
+    u32 f0;
+    u16 f4;
+    u8 unk_06[0x5a];
+    Header hdr;         /* 0x060 */
+    SubB4 sb4;          /* 0x0b4 */
+    E28 ff8[3][4];      /* 0x0f8 */
+    E4 f248[200];       /* 0x248 */
+    E16 f568[20];       /* 0x568 */
+} Block;
+
+typedef struct {
+    u16 type;
+    u16 unk_02;
+    u32 blockSize;      /* 0x04 */
+    u8 unk_08[8];
+    u8 *blocks;         /* 0x10 */
+} SaveMgr;
+
+typedef struct {
+    u32 magic;
+    u16 sum;
+    u16 flags;
+} Footer;
+typedef struct {
+    s16 type;
+    s16 value;
+} Req;
+
+extern const u32 data_0212fbe8;
+
+extern void func_0206cfac(u16 data, void *dest, u32 size);
+extern void func_0200719c(RTCDate *date, RTCTime *time);
+extern s64 func_02081268(void);
+extern void func_0208127c(OSOwnerInfo *info);
+extern void func_020812f8(u8 *mac);
+extern void func_02094078(Req *req, s32 n);
+
+static inline void MI_CpuFill16(void *dest, u16 data, u32 size) {
+    func_0206cfac(*(u16 *) &data, dest, size);
 }
-// clang-format on
+
+static inline void MI_CpuClear16(void *dest, u32 size) {
+    MI_CpuFill16(dest, 0, size);
+}
+
+static inline void AddList(Req *req, s16 type, const u16 *tbl, s16 n) {
+    s16 i;
+
+    for (i = 0; i < n; i++) {
+        req->type  = type;
+        req->value = tbl[i];
+        func_02094078(req, 1);
+    }
+}
+void func_02096c8c(SaveMgr *mgr, s32 index) {
+    u32 size;
+    Block *block;
+    Footer *footer;
+    Req req;
+    RTCDate date;
+    RTCTime time;
+    OSOwnerInfo info;
+
+    size  = mgr->blockSize;
+    block = (Block *) (mgr->blocks + size * index);
+    MI_CpuClear16(block, size);
+    footer = (Footer *) ((u8 *) block + size) - 1;
+    footer->flags |= 1;
+    switch (mgr->type) {
+        case 1:
+            MI_CpuClear16(&block->f4, 0x85c);
+            block->f4 = 0xffff;
+            return;
+        case 0: {
+            Header *hdr = &block->hdr;
+            s64 rtc;
+            s16 i;
+            s16 j;
+            s16 k;
+            SubB4 *sb;
+            E4 *e4;
+            E16 *e16;
+            E8 *e8;
+
+            func_0200719c(&date, &time);
+            rtc = func_02081268();
+            func_0208127c(&info);
+            hdr->rtcOffset[0] = (u32) (rtc & 0xffffffff);
+            hdr->rtcOffset[1] = (u32) ((rtc >> 32) & 0xffffffff);
+            func_020812f8(hdr->mac);
+            hdr->stamp[0] = (u8) time.second;
+            hdr->stamp[1] = (u8) time.minute;
+            hdr->stamp[2] = (u8) time.hour;
+            hdr->stamp[3] = (u8) date.day;
+            hdr->stamp[4] = (u8) date.month;
+            hdr->stamp[5] = (u8) date.year;
+            hdr->f18      = data_0212fbe8;
+            hdr->f1c      = data_0212fbdc;
+            hdr->f1e      = -1;
+            hdr->f20      = 0xffff;
+            hdr->f22      = 0;
+            hdr->f24      = 3;
+            hdr->f25      = 0;
+            hdr->f26      = 1;
+            hdr->f27      = 0;
+            hdr->f28      = 0;
+            hdr->f29      = 0;
+            hdr->f2b      = 0;
+            sb            = &block->sb4;
+            for (i = 0; i < 4; i++) {
+                sb->a[i] = -1;
+            }
+            e8 = sb->e;
+            for (i = 0; i < 8; i++) {
+                e8->a = -1;
+                e8->b = 0;
+                e8->c = 0;
+                e8++;
+            }
+            for (j = 0; j < 3; j++) {
+                for (k = 0; k < 4; k++) {
+                    block->ff8[j][k].id = 0xffff;
+                }
+            }
+            e4 = block->f248;
+            for (i = 0; i < 200; i++) {
+                e4->a = -1;
+                e4->b = -1;
+                e4->c = 0;
+                e4++;
+            }
+            req.type  = 2;
+            req.value = 0;
+            func_02094078(&req, 1);
+            req.type  = 3;
+            req.value = data_0212fbdc;
+            func_02094078(&req, 2);
+            AddList(&req, 3, data_0212fbec, data_0212fbd8);
+            AddList(&req, 4, data_0212fbf4, data_0212fbd0);
+            e16 = block->f568;
+            for (i = 0; i < 20; i++) {
+                e16->a = 0;
+                e16->b = -1;
+                e16++;
+            }
+            return;
+        }
+        case 4:
+            MI_CpuClear16(&block->f4, 0x85c);
+            block->f4 = 0xffff;
+            break;
+        case 2:
+        case 3:
+        case 5:
+        case 6:
+            break;
+    }
+}

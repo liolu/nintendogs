@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* NNS_G3dGetMdlSet from projets/blue-dragon-awakened-shadow/src/auto/NNS_G3dGetMdlSet.c (same code in another game of this
- * workspace), reused by tools/donor_match.py */
+/* func_0206e8c0 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g3d/g3d_res_struct.c (license: none),
+ * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;

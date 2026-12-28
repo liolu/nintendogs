@@ -1,23 +1,36 @@
-/* func_020eaf48 from projets/nintendogs-dachshund/src/auto/func_020eaf48.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-// clang-format off
-asm void func_020eaf48(void) {
-    ldrsh r1, [r0, #0x90]
-    cmp r1, #0x3
-    addls pc, pc, r1, lsl #0x2
-    bx lr
-L_020fcc00:
-    bx lr
-    bx lr
-    b L_020fcc10
-    bx lr
-L_020fcc10:
-    ldr r1, [r0, #0x214]
-    mvn r0, #0x0
-    str r0, [r1, #0x4]
-    add r1, r1, #0x9
-    mov r0, #0x14
-    swpb r0, r0, [r1]
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020eaeec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x182];
+    u8 *unk_214;
+} Obj;
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+void func_020eaf48(u8 *o) {
+    u8 *q;
+    switch (((Obj *) o)->unk_90) {
+        case 2:
+            q                    = ((Obj *) o)->unk_214;
+            ((Unk1 *) q)->unk_04 = 0xffffffff;
+            SwapByte(0x14, q + 9);
+            return;
+        case 0:
+        case 1:
+        case 3:
+        default:
+            (u32) o;
+            return;
+    }
+}

@@ -1,12 +1,14 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02056940 from projets/children-of-mana/src/auto/func_02056940.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef int s32;
 typedef volatile u8 vu8;
 extern u16 data_02150d48;
 extern void func_0208131c(u16 bank, u16 lockId);
+
+/* DisableBank from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/gx/gx_vramcnt.c (license: none), reused by
+ * tools/donor_match.py */
 s32 func_02069274(u16 *bank) {
     s32 vram = *bank;
     *bank    = 0;

@@ -1,8 +1,9 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_0206ad8c();                            /* extern */
-M2C_UNK func_02074fd0();                            /* extern */
+void func_0206ad8c(void);
+void func_02074fd0(void);
 
 void func_02078394(void) {
     func_0206ad8c();

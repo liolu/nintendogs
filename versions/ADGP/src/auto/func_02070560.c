@@ -1,7 +1,8 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-extern u8 data_02150e78;
+#include "globals.h"
 
 void func_02070560(void) {
     data_02150e78 += 1;

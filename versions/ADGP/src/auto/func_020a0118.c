@@ -1,21 +1,20 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020a0018 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_020a0018.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020a0018 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
 typedef struct {
-    u8 pad0[0x5c];
+    u8 unk_00[0x5c];
     s32 a[16];
     u32 b[16];
     u16 c[16];
     u16 flags;
 } Glob;
-extern Glob data_02158ffc;
+
 extern void func_020711c0(s32 *, u32, s32);
-extern u32 func_0205e270(s32, u32);
+extern u32 _s32_div_f(s32, u32);
+
 void func_020a0118(s32 *p1, u32 mask, s32 p3, u32 p4) {
     Glob *g;
     s16 i;
@@ -24,7 +23,7 @@ void func_020a0118(s32 *p1, u32 mask, s32 p3, u32 p4) {
     s32 cur;
     u32 z;
 
-    g = &data_02158ffc;
+    g = (Glob *) data_02158ffc;
     if (p4 == 0) {
         func_020711c0(p1, mask, p3);
         return;
@@ -44,7 +43,7 @@ void func_020a0118(s32 *p1, u32 mask, s32 p3, u32 p4) {
                 func_020711c0(p1, m, p3);
             } else {
                 g->flags |= m;
-                g->b[i] = func_0205e270((p3 - cur) * 0x1000, p4);
+                g->b[i] = _s32_div_f((p3 - cur) * 0x1000, p4);
                 g->c[i] = p3;
             }
         }

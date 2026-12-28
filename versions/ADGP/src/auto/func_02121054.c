@@ -1,18 +1,24 @@
-/* compiler: 1.2/sp2p3 */
-/* func_02121054 from projets/nintendogs-dachshund/src/auto/func_02121054.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-s32 func_02121054(void *arg0, s32 arg1) {
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x38];
+    s32 unk_38;
+    u8 unk_3c[0x8];
+    s32 unk_44;
+    s32 unk_48;
+} Obj;
+
+s32 func_02121054(Obj *arg0, s32 arg1) {
     s32 temp_r1;
     s32 temp_r2;
     s32 var_r3;
 
-    temp_r2 = (*(s32 *) ((s8 *) (arg0) + (0x38)));
+    temp_r2 = arg0->unk_38;
     var_r3  = -1;
     if ((temp_r2 == 0) || (temp_r2 == 4)) {
-        temp_r1 = (*(s32 *) ((s8 *) (arg0) + (0x48))) + arg1;
-        if (temp_r1 < (s32) (*(s32 *) ((s8 *) (arg0) + (0x44)))) {
+        temp_r1 = arg0->unk_48 + arg1;
+        if (temp_r1 < (s32) arg0->unk_44) {
             var_r3 = temp_r1;
         }
     }

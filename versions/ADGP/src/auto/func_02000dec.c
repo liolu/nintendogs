@@ -1,5 +1,10 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Obj;
 
 M2C_UNK CpuSet(s32 *, M2C_UNK *, s32);              /* extern */
 s16 func_0207f4fc();                                /* extern */
@@ -10,5 +15,5 @@ void func_02000dec(void) {
 
     sp0 = 0;
     CpuSet(&sp0, &data_0214e4c0, 0x05000001);
-    M2C_FIELD(&data_0214e4c0, s16 *, 2) = func_0207f4fc();
+    ((Obj *) &data_0214e4c0)->unk_02 = func_0207f4fc();
 }

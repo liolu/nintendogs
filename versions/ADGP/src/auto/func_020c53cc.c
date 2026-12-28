@@ -1,21 +1,29 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0210f134 from projets/nintendogs-shiba-friends/src/donor/func_0210f134.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-extern s32 data_02142a68;
-extern s32 data_02142a6c;
+/* compiler: 1.2/base -pragma "opt_propagation off" -pragma "opt_common_subs off" */
+/* func_020c5360 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x98];
+    s16 unk_98;
+} Obj;
+
 extern s32 func_01ffdb08(s32 i);
 extern s32 func_02068420(u8 *p);
 extern void func_0202707c(s32 v, u32 w);
+
 typedef struct {
     s32 x0;
     s32 x4;
 } A;
 typedef struct {
-    u8 pad[0x18];
+    u8 unk_00[0x18];
     s32 f18;
 } B;
 typedef struct {
@@ -28,11 +36,10 @@ typedef struct {
     s32 arr[3];
     s32 arr2[3];
 } Q;
-#pragma opt_propagation off
-#pragma opt_common_subs off
+
 void func_020c53cc(u8 *param_1) {
     Q *iVar4;
-    u8 *pa;
+    Unk1 *pa;
     B *pb;
     s32 iVar1;
     s32 iVar2;
@@ -42,12 +49,12 @@ void func_020c53cc(u8 *param_1) {
     u8 *pf;
 
     iVar4 = *(Q **) (param_1 + 0x214);
-    pa    = (u8 *) &iVar4->a;
+    pa    = (Unk1 *) ((u8 *) &iVar4->a);
     pl    = &data_02142a68;
     pb    = &iVar4->b;
     pf    = (u8 *) &pb->f18;
     iVar3 = 0;
-    if (*(s32 *) (pa + 4) <= *pl) {
+    if (pa->unk_04 <= *pl) {
         iVar1 = func_02068420(pf);
         if (iVar1 > data_02142a6c) {
             iVar3 = 1;
@@ -57,7 +64,7 @@ void func_020c53cc(u8 *param_1) {
         i = 0;
         do {
             iVar2 = func_01ffdb08(i);
-            if (i != *(s16 *) (param_1 + 0x98) && iVar2 != 0) {
+            if (i != ((Obj *) param_1)->unk_98 && iVar2 != 0) {
                 func_0202707c(iVar2, 0x20);
                 iVar4->arr[i]  = 0;
                 iVar4->arr2[i] = 0;

@@ -1,13 +1,35 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020d7aa0 from projets/nintendogs-shiba-friends/src/donor/func_020d7aa0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned int u32;
-typedef signed short s16;
-extern u32 data_02144b10[];
+/* compiler: 1.2/base */
+/* func_020e9d94 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    int unk_04;
+    u8 unk_08[0x10];
+    int *unk_18;
+    u8 unk_1c[0x4];
+    int unk_20;
+    int unk_24;
+    int unk_28;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x42];
+    int unk_d4;
+    u32 unk_d8;
+    u32 unk_dc;
+    u8 unk_e0[0x134];
+    int unk_214;
+} Obj;
 extern void func_020e9f14(void);
 extern void func_020e9f88(int p);
 extern void func_020c8858(int p, void *a, void *b);
 extern void func_01ff832c(int a, void *b, void *c, void *d);
+
 typedef struct {
     u32 a[6];
 } Arr6;
@@ -20,16 +42,17 @@ typedef struct {
     u32 uStack_2c;
     Arr6 local_28;
 } Frame;
-void func_020e9df0(int param_1) {
-    int iVar1;
+
+void func_020e9df0(Obj *param_1) {
+    Unk1 *iVar1;
     Frame f;
 
-    iVar1 = *(int *) (param_1 + 0x214);
-    switch (*(s16 *) (param_1 + 0x90)) {
+    iVar1 = (Unk1 *) (param_1->unk_214);
+    switch (param_1->unk_90) {
         case 0:
             break;
         case 1:
-            func_020e9f88(param_1);
+            func_020e9f88((int) param_1);
             break;
         case 2:
             break;
@@ -37,7 +60,7 @@ void func_020e9df0(int param_1) {
             break;
         case 4:
             f.local_28 = *(Arr6 *) data_02144b10;
-            func_020c8858(param_1, (void *) func_020e9f14, &f.local_28);
+            func_020c8858((int) param_1, (void *) func_020e9f14, &f.local_28);
             break;
         case 5:
             break;
@@ -48,20 +71,20 @@ void func_020e9df0(int param_1) {
         case 8:
             break;
     }
-    if ((*(s16 *) (param_1 + 0x90) != 1) && (*(s16 *) (param_1 + 0x90) != 4)) {
+    if ((param_1->unk_90 != 1) && (param_1->unk_90 != 4)) {
         return;
     }
     {
-        u32 t0      = *(u32 *) (param_1 + 0xdc);
-        u32 t1      = *(u32 *) (param_1 + 0xd8);
-        int t2      = *(int *) (param_1 + 0xd4);
+        u32 t0      = param_1->unk_dc;
+        u32 t1      = param_1->unk_d8;
+        int t2      = param_1->unk_d4;
         f.iStack_34 = t2;
         f.uStack_30 = t1;
         f.uStack_2c = t0;
     }
-    func_01ff832c(0xc03, &f.iStack_34, (void *) (param_1 + 0xbc), &f.iStack_40);
-    iVar1                   = *(int *) (iVar1 + 4);
-    *(int *) (iVar1 + 0x20) = f.iStack_40 + *(int *) (**(int **) (iVar1 + 0x18) + 4);
-    *(int *) (iVar1 + 0x24) = f.iStack_3c + *(int *) (**(int **) (iVar1 + 0x18) + 8);
-    *(int *) (iVar1 + 0x28) = f.iStack_38 + *(int *) (**(int **) (iVar1 + 0x18) + 0xc);
+    func_01ff832c(0xc03, &f.iStack_34, (void *) ((int) param_1 + 0xbc), &f.iStack_40);
+    iVar1         = (Unk1 *) (iVar1->unk_04);
+    iVar1->unk_20 = f.iStack_40 + *(int *) (*iVar1->unk_18 + 4);
+    iVar1->unk_24 = f.iStack_3c + *(int *) (*iVar1->unk_18 + 8);
+    iVar1->unk_28 = f.iStack_38 + *(int *) (*iVar1->unk_18 + 0xc);
 }

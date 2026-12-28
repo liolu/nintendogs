@@ -1,29 +1,18 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_020254ec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_020254ec(void) {
-    stmfd sp!, {lr}
-    sub sp, sp, #0x4
-    ldr r2, [r0, #0x9e8]
-    ldr r1, =0x233c
-    ldr r3, [r2, #0x8]
-    mov r2, #0x0
-    umull lr, ip, r3, r1
-    mla ip, r3, r2, ip
-    mov r3, r3, asr #0x1f
-    mov r2, #0x800
-    adds r2, lr, r2
-    mla ip, r3, r1, ip
-    adc r1, ip, #0x0
-    mov r2, r2, lsr #0xc
-    orr r2, r2, r1, lsl #0x14
-    str r2, [r0, #0x920]
-    add r1, r0, #0xaf
-    mov r0, #0x2
-    swpb r0, r0, [r1]
-    add sp, sp, #0x4
-    ldmfd sp!, {lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x920];
+    u32 unk_920;
+    u8 unk_924[0xc4];
+    u8 *unk_9e8;
+} Obj;
+void func_020254ec(Obj *param_1) {
+    s32 x = *(s32 *) (param_1->unk_9e8 + 8);
+    u32 v;
+    u8 *t            = (u8 *) param_1 + 175;
+    param_1->unk_920 = (u32) (((s64) x * 0x233c + 0x800) >> 12);
+    v                = 2;
+    *(u8 *) t        = (u8) v;
 }
-// clang-format on

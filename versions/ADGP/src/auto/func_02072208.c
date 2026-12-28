@@ -1,6 +1,7 @@
+#include "engine.h"
 #include "m2c.h"
 
-extern s32 data_02152180;
+#include "globals.h"
 
 s32 func_02072208(s32 arg0) {
     s32 temp_r2;

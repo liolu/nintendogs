@@ -1,117 +1,91 @@
-/* func_020b6c38 from projets/nintendogs-dachshund/src/auto/func_020b6c38.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern void func_02002e58();
-extern void func_02002e60();
-extern void func_020038b8();
-extern void func_020042e8();
-extern void func_02005900();
-extern void func_02006700();
-extern void func_020068c0();
-extern void func_020068c4();
-extern void func_020075c8();
-extern void func_0209aac4();
-extern void func_020a1b40();
-extern void func_0208c3bc();
-extern void func_02090cf8();
-extern void func_02096040();
-extern void func_02096168();
-extern void func_02097b4c();
-extern void func_02099404();
-extern void func_020b6da8();
-extern char data_021326d8[];
-extern char data_021592c0[];
-extern char func_02006734[];
-extern char func_020067d8[];
-extern char func_020068a0[];
-// clang-format off
-asm void func_020b6c38(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0xc
-    bl func_02002e60
-    bl func_02002e58
-    mov r3, #0xff
-    mov r2, #0x0
-    add r1, sp, #0x4
-    mov r5, r0
-    strh r3, [sp, #0x4]
-    strh r2, [sp, #0x6]
-    bl func_020068c4
-    mov r0, r5
-    mov r1, #0x4
-    bl func_020068c0
-    ldr r1, =func_020068a0
-    mov r0, #0x0
-    bl func_02006700
-    ldr r1, =func_020067d8
-    mov r0, #0x1
-    bl func_02006700
-    ldr r1, =func_02006734
-    mov r0, #0x2
-    bl func_02006700
-    mov r0, r5
-    mov r1, #0x0
-    bl func_0208c3bc
-    mov r0, r5
-    mov r1, #0x1
-    bl func_02090cf8
-    bl func_0209aac4
-    cmp r0, #0x0
-    beq L_021200b8
-    mov r0, r5
-    mov r1, #0x3
-    mov r2, #0x0
-    bl func_02096040
-L_021200b8:
-    mov r0, r5
-    bl func_020b6da8
-    mov r4, r0
-    mov r0, r5
-    bl func_020075c8
-    mov r0, r5
-    mov r1, #0x10
-    bl func_020038b8
-    mov r2, #0x0
-    strh r2, [r0, #0x0]
-    strh r2, [r0, #0x2]
-    str r2, [r0, #0x4]
-    ldr r1, =data_021326d8
-    str r2, [r0, #0x8]
-    ldrb r1, [r1, #0x0]
-    add r2, r0, #0xc
-    ldr r3, =data_021592c0
-    swpb r1, r1, [r2]
-    str r0, [r3, #0x0]
-    mov r0, r4
-    bl func_020042e8
-    bl func_02099404
-    bl func_02096168
-    cmp r0, #0x0
-    beq L_02120140
-    mov r0, #0x0
-    ldr r1, =0x4b1
-    mov r2, r0
-    mov r3, r0
-    str r0, [sp, #0x0]
-    bl func_02097b4c
-    mov r0, #0x43
-    bl func_020a1b40
-    b L_0212016c
-L_02120140:
-    ldr r1, =data_021592c0
-    mov r2, #0x0
-    ldr r3, [r1, #0x0]
-    mov r0, #0x1
-    strh r0, [r3, #0x0]
-    ldr r3, [r1, #0x0]
-    ldr r1, =0x838
-    strh r2, [r3, #0x2]
-    mov r3, r2
-    str r2, [sp, #0x0]
-    bl func_02097b4c
-L_0212016c:
-    bl func_02005900
-    add sp, sp, #0xc
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_020b6b70 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u8 data_021326d8;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u32 unk_04;
+    u32 unk_08;
+} Obj;
+
+extern u8 *data_021592c0;
+extern void func_020068a0(void);
+extern void func_020067d8(void);
+extern void func_02006734(void);
+extern s32 func_02002e60(void);
+extern u8 *func_02002e58(s32 a);
+extern void func_020068c4(u8 *a, u16 *b);
+extern void func_020068c0(u8 *a, s32 b);
+extern void func_02006700(s32 a, void *b);
+extern void func_0208c3bc(u8 *a, s32 b);
+extern void func_02090cf8(u8 *a, s32 b);
+extern s32 func_0209aac4(void);
+extern void func_02096040(u8 *a, s32 b, s32 c);
+extern u8 *func_020b6da8(u8 *a);
+extern void func_020075c8(u8 *a);
+extern u8 *func_020038b8(u8 *a, s32 b);
+extern void func_020042e8(u8 *a);
+extern void func_02099404(void);
+extern s32 func_02096168(void);
+extern void func_02097b4c(int a, int b, int c, int d, int e);
+extern u32 func_020a1b40(u32 a);
+extern void func_02005900(void);
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+void func_020b6c38(void) {
+    u16 loc[2];
+    u8 *p4;
+    u8 *p5;
+    s32 iv;
+    u8 *pp;
+    u8 **pslot;
+
+    iv     = func_02002e60();
+    pp     = func_02002e58(iv);
+    loc[0] = 0xff;
+    loc[1] = 0;
+    func_020068c4(pp, loc);
+    func_020068c0(pp, 4);
+    func_02006700(0, func_020068a0);
+    func_02006700(1, func_020067d8);
+    func_02006700(2, func_02006734);
+    func_0208c3bc(pp, 0);
+    func_02090cf8(pp, 1);
+    if (func_0209aac4() != 0) {
+        func_02096040(pp, 3, 0);
+    }
+    p4 = func_020b6da8(pp);
+    func_020075c8(pp);
+    p5                   = func_020038b8(pp, 16);
+    *(u16 *) p5          = 0;
+    ((Obj *) p5)->unk_02 = 0;
+    ((Obj *) p5)->unk_04 = 0;
+    ((Obj *) p5)->unk_08 = 0;
+    pslot                = &data_021592c0;
+    (void) SwapByte(data_021326d8, (u8 *) (p5 + 12));
+    *pslot = p5;
+    func_020042e8(p4);
+    func_02099404();
+    if (func_02096168() != 0) {
+        func_02097b4c(0, 0x4b1, 0, 0, 0);
+        func_020a1b40(0x43);
+    } else {
+        *(u16 *) data_021592c0           = 1;
+        ((Unk1 *) data_021592c0)->unk_02 = 0;
+        func_02097b4c(1, 0x838, 0, 0, 0);
+    }
+    func_02005900();
+}

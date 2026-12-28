@@ -1,14 +1,16 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0209c084 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_0209c084.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-extern s32 func_020df130(s32 *p);
-extern void func_0207136c(s32 *p, s32 v);
-extern s32 func_0209b914(s32 *p);
+/* compiler: 1.2/base */
+/* func_0209c084 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x2a];
+    u16 unk_2a;
+} Obj;
+
+s32 func_020df130(s32 *p);
+void func_0207136c(s32 *p, s32 v);
+s32 func_0209b914(s32 *p);
+
 u32 func_0209c120(s32 *param_1, s32 param_2) {
     s32 iVar2;
     u32 uVar3;
@@ -42,7 +44,7 @@ body:
         *(u16 *) (param_1 + 2)                       = *(u16 *) (param_1 + 2) | uVar1;
         (param_1 + uVar4)[11]                        = 0;
         (param_1 + uVar4)[14]                        = 0;
-        *(u16 *) ((u8 *) param_1 + 0x2a)             = *(u16 *) ((u8 *) param_1 + 0x2a) & ~uVar1;
+        ((Obj *) param_1)->unk_2a                    = ((Obj *) param_1)->unk_2a & ~uVar1;
     }
     return uVar4;
 fail:

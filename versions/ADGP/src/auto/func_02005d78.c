@@ -1,30 +1,42 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02005d78 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_02005d78(void) {
-    mov ip, #0x0
-    strh ip, [r0, #0x0]
-    strh ip, [r0, #0x2]
-    strh ip, [r0, #0x4]
-    mov r2, #0x1
-    strh r2, [r0, #0x6]
-    strh ip, [r0, #0x8]
-    strh ip, [r0, #0xa]
-    strh r1, [r0, #0xc]
-    strh ip, [r0, #0xe]
-    str ip, [r0, #0x10]
-    str ip, [r0, #0x14]
-    mov r1, #0x10
-    strh r1, [r0, #0x18]
-    mov r3, ip
-L_02005d40:
-    add r1, r0, ip
-    add r2, r1, #0x1a
-    add ip, ip, #0x1
-    cmp ip, #0xc0
-    swpb r1, r3, [r2]
-    blt L_02005d40
-    bx lr
+typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+    u16 unk_04;
+    u16 unk_06;
+    u16 unk_08;
+    u16 unk_0a;
+    u16 unk_0c;
+    u16 unk_0e;
+    u32 unk_10;
+    u32 unk_14;
+    u16 unk_18;
+} Obj;
+
+void func_02005d78(u8 *p, u16 w) {
+    u16 z = 0;
+    s32 i;
+    u8 v;
+    u8 *t;
+    ((Obj *) p)->unk_00 = z;
+    ((Obj *) p)->unk_02 = z;
+    ((Obj *) p)->unk_04 = z;
+    ((Obj *) p)->unk_06 = 1;
+    ((Obj *) p)->unk_08 = z;
+    ((Obj *) p)->unk_0a = z;
+    ((Obj *) p)->unk_0c = w;
+    ((Obj *) p)->unk_0e = z;
+    ((Obj *) p)->unk_10 = z;
+    ((Obj *) p)->unk_14 = z;
+    ((Obj *) p)->unk_18 = 16;
+    i                   = z;
+    v                   = (u8) i;
+    do {
+        t  = p + i + 26;
+        *t = v;
+        i  = i + 1;
+    } while (i < 192);
 }
-// clang-format on

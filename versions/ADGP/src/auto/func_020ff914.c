@@ -1,12 +1,24 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-M2C_UNK func_02111ab4(M2C_UNK, s16, s16);           /* extern */
-extern void *data_0215bca8;
+#include "globals.h"
 
-void func_020ff914(void *arg0) {
-    if (M2C_FIELD(data_0215bca8, s32 *, 0xBC) != 0xB) {
+typedef struct {
+    u8 unk_00[0x1c18];
+    s16 unk_1c18;
+    s16 unk_1c1a;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xbc];
+    s32 unk_bc;
+} Obj;
+
+M2C_UNK func_02111ab4(M2C_UNK, s16, s16);           /* extern */
+
+void func_020ff914(Unk1 *arg0) {
+    if (((Obj *) data_0215bca8)->unk_bc != 0xB) {
         return;
     }
-    func_02111ab4(0x14, M2C_FIELD(arg0, s16 *, 0x1C18), M2C_FIELD(arg0, s16 *, 0x1C1A));
+    func_02111ab4(0x14, arg0->unk_1c18, arg0->unk_1c1a);
 }

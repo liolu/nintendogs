@@ -1,8 +1,7 @@
-/* compiler: 1.2/sp2p3 */
-#include "m2c.h"
-
-M2C_UNK func_0208938c(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-
-void func_02089920(M2C_UNK arg0) {
-    func_0208938c(3, arg0, 0, 0, 0);
+/* compiler: 1.2/base */
+/* func_02089b68 from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+extern void func_0208938c(u32 a, u32 b, u32 c, u32 d, u32 e);
+void func_02089920(u32 p0) {
+    func_0208938c(3, p0, 0, 0, 0);
 }

@@ -1,28 +1,49 @@
-/* func_02117970 from projets/nintendogs-dachshund/src/auto/func_02117970.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef unsigned short u16;
-typedef long s32;
-void func_02117970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4, u16 arg5, s32 arg6, s16 arg7, s16 arg8, s16 arg9,
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    s32 unk_00;
+    s16 unk_04;
+    u8 unk_06[0x2];
+    s32 unk_08;
+    u16 unk_0c;
+    u16 unk_0e;
+    s32 unk_10;
+    s16 unk_14;
+    s16 unk_16;
+    s16 unk_18;
+    s16 unk_1a;
+    s32 unk_1c;
+    s16 unk_20;
+    s16 unk_22;
+    s16 unk_24;
+    u8 unk_26[0x2];
+    s32 unk_28;
+    s32 unk_2c;
+    s32 unk_30;
+    s32 unk_34;
+    s32 unk_38;
+} Obj;
+
+void func_02117970(Obj *arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4, u16 arg5, s32 arg6, s16 arg7, s16 arg8, s16 arg9,
                    s16 argA) {
-    (*(s32 *) ((s8 *) (arg0) + (0)))    = arg1;
-    (*(s16 *) ((s8 *) (arg0) + (4)))    = (s16) arg2;
-    (*(s32 *) ((s8 *) (arg0) + (8)))    = arg3;
-    (*(u16 *) ((s8 *) (arg0) + (0xC)))  = arg4;
-    (*(u16 *) ((s8 *) (arg0) + (0xE)))  = arg5;
-    (*(s32 *) ((s8 *) (arg0) + (0x10))) = arg6;
-    (*(s16 *) ((s8 *) (arg0) + (0x14))) = arg7;
-    (*(s16 *) ((s8 *) (arg0) + (0x16))) = arg8;
-    (*(s16 *) ((s8 *) (arg0) + (0x18))) = arg9;
-    (*(s16 *) ((s8 *) (arg0) + (0x1A))) = argA;
-    (*(s32 *) ((s8 *) (arg0) + (0x1C))) = 0;
-    (*(s16 *) ((s8 *) (arg0) + (0x20))) = 0;
-    (*(s16 *) ((s8 *) (arg0) + (0x22))) = 0;
-    (*(s16 *) ((s8 *) (arg0) + (0x24))) = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0x28))) = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0x2C))) = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0x30))) = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0x34))) = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0x38))) = 0;
+    arg0->unk_00 = arg1;
+    arg0->unk_04 = (s16) arg2;
+    arg0->unk_08 = arg3;
+    arg0->unk_0c = arg4;
+    arg0->unk_0e = arg5;
+    arg0->unk_10 = arg6;
+    arg0->unk_14 = arg7;
+    arg0->unk_16 = arg8;
+    arg0->unk_18 = arg9;
+    arg0->unk_1a = argA;
+    arg0->unk_1c = 0;
+    arg0->unk_20 = 0;
+    arg0->unk_22 = 0;
+    arg0->unk_24 = 0;
+    arg0->unk_28 = 0;
+    arg0->unk_2c = 0;
+    arg0->unk_30 = 0;
+    arg0->unk_34 = 0;
+    arg0->unk_38 = 0;
 }

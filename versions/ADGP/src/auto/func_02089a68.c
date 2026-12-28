@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02063760 from projets/children-of-mana/src/auto/func_02063760.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned int u32;
 typedef int s32;
 extern u32 func_0208112c(void);
@@ -13,6 +12,9 @@ typedef struct UnkSndCommand {
 extern UnkSndCommand *func_02089a68(void);
 extern UnkSndCommand *data_02155fec;
 extern UnkSndCommand *data_02155fdc;
+
+/* func_0207adcc from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/snd/snd_command.c (license: none), reused
+ * by tools/donor_match.py */
 UnkSndCommand *func_02089a68(void) {
     UnkSndCommand *cmd;
     u32 enabled = func_0208112c();

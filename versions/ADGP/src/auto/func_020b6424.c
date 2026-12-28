@@ -1,66 +1,81 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020b6424 from projets/nintendogs-shiba-friends/src/donor/func_020b6424.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-extern u32 data_021326b8[];
-extern u32 data_02159288;
+/* compiler: 1.2/base */
+/* func_020b635c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+    u8 unk_04[0x1c];
+    s16 unk_20;
+    s16 unk_22;
+    s16 unk_24;
+    s16 unk_26;
+    s16 unk_28;
+    s16 unk_2a;
+    s16 unk_2c;
+    u8 unk_2e[0xe];
+    s16 unk_3c;
+    s16 unk_3e;
+    s16 unk_40;
+} Obj;
+
 extern void func_020b6700(int p, int a, int b);
 extern void func_0210875c(void *a, int b);
 extern void func_020b65d0(int p, int a, int b);
 extern void func_02108680(int a, int b);
 extern void func_021085b4(void);
 extern void func_02107fd4(int a);
-void func_020b6424(int param_1) {
+
+void func_020b6424(Obj *param_1) {
     s32 iVar1;
     s16 *tab;
 
-    tab                       = (s16 *) data_021326b8;
-    *(s16 *) (param_1 + 2)    = *(s16 *) ((u8 *) tab + *(s16 *) (param_1 + 0x20) * 6 + 4);
-    *(s16 *) (param_1 + 0x22) = 0;
-    *(s16 *) (param_1 + 0x24) = 0;
-    *(s16 *) (param_1 + 0x26) = 0;
-    *(s16 *) (param_1 + 0x28) = 0;
-    *(s16 *) (param_1 + 0x2a) = 0;
-    switch (*(s16 *) (param_1 + 0x20)) {
+    tab             = (s16 *) data_021326b8;
+    param_1->unk_02 = *(s16 *) ((u8 *) tab + param_1->unk_20 * 6 + 4);
+    param_1->unk_22 = 0;
+    param_1->unk_24 = 0;
+    param_1->unk_26 = 0;
+    param_1->unk_28 = 0;
+    param_1->unk_2a = 0;
+    switch (param_1->unk_20) {
         case 0:
-            func_020b6700(param_1, 2, *(s16 *) data_02159288);
-            func_0210875c((void *) (param_1 + 0x30), *(s16 *) (param_1 + 0x2c));
+            func_020b6700((int) param_1, 2, *(s16 *) data_02159288);
+            func_0210875c((void *) ((int) param_1 + 0x30), param_1->unk_2c);
             break;
         case 1:
-            func_020b65d0(param_1, 0, *(s16 *) data_02159288);
-            iVar1 = *(s16 *) (param_1 + 0x3c);
-            func_02108680(*(s16 *) (param_1 + 0x3e), (s16) (iVar1 / 60));
+            func_020b65d0((int) param_1, 0, *(s16 *) data_02159288);
+            iVar1 = param_1->unk_3c;
+            func_02108680(param_1->unk_3e, (s16) (iVar1 / 60));
             break;
         case 2:
-            func_020b6700(param_1, 3, *(s16 *) data_02159288);
-            func_0210875c((void *) (param_1 + 0x30), *(s16 *) (param_1 + 0x2c));
+            func_020b6700((int) param_1, 3, *(s16 *) data_02159288);
+            func_0210875c((void *) ((int) param_1 + 0x30), param_1->unk_2c);
             break;
         case 3:
-            func_020b65d0(param_1, 1, *(s16 *) data_02159288);
-            iVar1 = *(s16 *) (param_1 + 0x3c);
-            func_02108680(*(s16 *) (param_1 + 0x3e), (s16) (iVar1 / 60));
+            func_020b65d0((int) param_1, 1, *(s16 *) data_02159288);
+            iVar1 = param_1->unk_3c;
+            func_02108680(param_1->unk_3e, (s16) (iVar1 / 60));
             break;
         case 4:
             switch (*(s16 *) data_02159288) {
                 case 0:
                     break;
                 case 1:
-                    *(s16 *) (param_1 + 0x40) = 3;
+                    param_1->unk_40 = 3;
                     break;
                 case 2:
-                    *(s16 *) (param_1 + 0x40) = 6;
+                    param_1->unk_40 = 6;
                     break;
                 case 3:
-                    *(s16 *) (param_1 + 0x40) = 9;
+                    param_1->unk_40 = 9;
                     break;
                 case 4:
-                    *(s16 *) (param_1 + 0x40) = 11;
+                    param_1->unk_40 = 11;
                     break;
                 case 5:
-                    *(s16 *) (param_1 + 0x40) = 13;
+                    param_1->unk_40 = 13;
                     break;
             }
             func_021085b4();

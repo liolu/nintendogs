@@ -1,10 +1,7 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020cf77c from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_020cf77c.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef signed long long s64;
+/* compiler: 1.2/base */
+/* func_020cf77c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 extern u8 data_02142d94[];
 extern u8 data_021266b4[];
 extern s32 func_020c8dd4(void);

@@ -1,13 +1,38 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020042e8 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_020042e8.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-extern u8 *data_0214e698;
+/* compiler: 1.2/base */
+/* func_020042e8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u16 unk_04;
+    u16 unk_06;
+    u16 unk_08;
+    u16 unk_0a;
+    u16 unk_0c;
+    u8 unk_0e[0x66];
+    u8 *unk_74;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xe];
+    u16 unk_0e;
+    u16 unk_10;
+    u16 unk_12;
+    u16 unk_14;
+    u16 unk_16;
+    u16 unk_18;
+    u16 unk_1a;
+    u16 unk_1c;
+    u16 unk_1e;
+    u16 unk_20;
+    u16 unk_22;
+    u16 unk_24;
+    u16 unk_26;
+} Obj;
+
 extern void func_020696cc(u32 a);
 extern void func_0206d024(u32 a, u32 b, u32 c);
 extern void func_020691a0(void);
@@ -31,6 +56,7 @@ extern void func_0206aa9c(u16 a, u8 b, s16 c, u32 d, u32 e);
 extern void func_0206a97c(u32 a);
 extern void func_02004f10(void *p, u32 a);
 extern void func_0200494c(void *p, u32 a);
+
 typedef enum {
     GX_OBJVRAMMODE_CHAR_2D      = 0,
     GX_OBJVRAMMODE_CHAR_1D_32K  = 0x00000010,
@@ -56,9 +82,8 @@ static inline void GXS_SetOBJVRamModeChar(GXOBJVRamModeChar mode) {
 static inline void GXS_SetOBJVRamModeBmp(GXOBJVRamModeBmp mode) {
     (*(vu32 *) 0x04001000) = (u32) ((*(vu32 *) 0x04001000) & ~(0x00000060) | mode);
 }
+
 void func_020042e8(u8 *param_1) {
-    u32 rv;
-    u32 rv2;
     vu32 z4;
     vu32 z8;
     vu32 zC;
@@ -80,50 +105,50 @@ void func_020042e8(u8 *param_1) {
     z14 = 0;
     func_0206d024(z14, 0x5000400, 0x400);
     func_02005fd0();
-    if (*(u16 *) (data_0214e698 + 14) != 0) {
-        func_02069f14(*(u16 *) (data_0214e698 + 14));
+    if (((Obj *) data_0214e698)->unk_0e != 0) {
+        func_02069f14(((Obj *) data_0214e698)->unk_0e);
     }
-    if (*(u16 *) (data_0214e698 + 16) != 0) {
-        func_02069da8(*(u16 *) (data_0214e698 + 16));
+    if (((Obj *) data_0214e698)->unk_10 != 0) {
+        func_02069da8(((Obj *) data_0214e698)->unk_10);
     }
-    if (*(u16 *) (data_0214e698 + 18) != 0) {
-        func_02069c94(*(u16 *) (data_0214e698 + 18));
+    if (((Obj *) data_0214e698)->unk_12 != 0) {
+        func_02069c94(((Obj *) data_0214e698)->unk_12);
     }
-    if (*(u16 *) (data_0214e698 + 20) != 0) {
-        func_02069bdc(*(u16 *) (data_0214e698 + 20));
+    if (((Obj *) data_0214e698)->unk_14 != 0) {
+        func_02069bdc(((Obj *) data_0214e698)->unk_14);
     }
-    if (*(u16 *) (data_0214e698 + 22) != 0) {
-        func_020699d8(*(u16 *) (data_0214e698 + 22));
+    if (((Obj *) data_0214e698)->unk_16 != 0) {
+        func_020699d8(((Obj *) data_0214e698)->unk_16);
     }
-    if (*(u16 *) (data_0214e698 + 24) != 0) {
-        func_020698e4(*(u16 *) (data_0214e698 + 24));
+    if (((Obj *) data_0214e698)->unk_18 != 0) {
+        func_020698e4(((Obj *) data_0214e698)->unk_18);
     }
-    if (*(u16 *) (data_0214e698 + 26) != 0) {
-        func_020697a4(*(u16 *) (data_0214e698 + 26));
+    if (((Obj *) data_0214e698)->unk_1a != 0) {
+        func_020697a4(((Obj *) data_0214e698)->unk_1a);
     }
-    if (*(u16 *) (data_0214e698 + 28) != 0) {
-        func_02069620(*(u16 *) (data_0214e698 + 28));
+    if (((Obj *) data_0214e698)->unk_1c != 0) {
+        func_02069620(((Obj *) data_0214e698)->unk_1c);
     }
-    if (*(u16 *) (data_0214e698 + 30) != 0) {
-        func_020695a4(*(u16 *) (data_0214e698 + 30));
+    if (((Obj *) data_0214e698)->unk_1e != 0) {
+        func_020695a4(((Obj *) data_0214e698)->unk_1e);
     }
-    if (*(u16 *) (data_0214e698 + 32) != 0) {
-        func_02069518(*(u16 *) (data_0214e698 + 32));
+    if (((Obj *) data_0214e698)->unk_20 != 0) {
+        func_02069518(((Obj *) data_0214e698)->unk_20);
     }
-    if (*(u16 *) (data_0214e698 + 34) != 0) {
-        func_0206948c(*(u16 *) (data_0214e698 + 34));
+    if (((Obj *) data_0214e698)->unk_22 != 0) {
+        func_0206948c(((Obj *) data_0214e698)->unk_22);
     }
-    if (*(u16 *) (data_0214e698 + 36) != 0) {
-        func_020696ec(*(u16 *) (data_0214e698 + 36));
+    if (((Obj *) data_0214e698)->unk_24 != 0) {
+        func_020696ec(((Obj *) data_0214e698)->unk_24);
     }
-    if (*(u16 *) (data_0214e698 + 38) != 0) {
-        func_020696cc(*(u16 *) (data_0214e698 + 38));
+    if (((Obj *) data_0214e698)->unk_26 != 0) {
+        func_020696cc(((Obj *) data_0214e698)->unk_26);
     }
-    func_02068b74(*(u16 *) (param_1 + 6), *(u16 *) (param_1 + 8), *(u16 *) (param_1 + 10));
-    (*(vu32 *) (0x04000000)) = ((*(vu32 *) (0x04000000)) & 0xffffe0ff) | ((u32) * (u16 *) (param_1 + 2) << 8);
-    func_02068b58(*(u16 *) (param_1 + 12));
-    (*(vu32 *) (0x04001000)) = ((*(vu32 *) (0x04001000)) & 0xffffe0ff) | ((u32) * (u16 *) (param_1 + 4) << 8);
-    if (*(u16 *) (param_1 + 10) == 1) {
+    func_02068b74(((Unk1 *) param_1)->unk_06, ((Unk1 *) param_1)->unk_08, ((Unk1 *) param_1)->unk_0a);
+    (*(vu32 *) (0x04000000)) = ((*(vu32 *) (0x04000000)) & 0xffffe0ff) | ((u32) ((Unk1 *) param_1)->unk_02 << 8);
+    func_02068b58(((Unk1 *) param_1)->unk_0c);
+    (*(vu32 *) (0x04001000)) = ((*(vu32 *) (0x04001000)) & 0xffffe0ff) | ((u32) ((Unk1 *) param_1)->unk_04 << 8);
+    if (((Unk1 *) param_1)->unk_0a == 1) {
         func_02078394();
         (*(vu16 *) (0x04000060)) = (*(vu16 *) (0x04000060)) & 0xffffcffd;
         (*(vu16 *) (0x04000060)) = ((*(vu16 *) (0x04000060)) & 0xffffcfff) | 0x10;
@@ -133,10 +158,11 @@ void func_020042e8(u8 *param_1) {
         (*(vu16 *) (0x04000060)) = ((*(vu16 *) (0x04000060)) & 0xffffcfff) | 8;
         (*(vu16 *) (0x04000050)) = 0;
         (*(vu32 *) (0x04000540)) =
-            ((u32) * (u8 *) (*(u8 **) (param_1 + 0x74) + 3) << 1) | (u32) * (u8 *) (*(u8 **) (param_1 + 0x74) + 2);
-        func_0206aa9c(**(u16 **) (param_1 + 0x74) & uVar6, (**(u16 **) (param_1 + 0x74) & 0x8000) >> 15, uVar6, 0x3f, 0);
+            ((u32) * (u8 *) (((Unk1 *) param_1)->unk_74 + 3) << 1) | (u32) * (u8 *) (((Unk1 *) param_1)->unk_74 + 2);
+        func_0206aa9c(*(u16 *) ((Unk1 *) param_1)->unk_74 & uVar6, (*(u16 *) ((Unk1 *) param_1)->unk_74 & 0x8000) >> 15, uVar6,
+                      0x3f, 0);
     }
-    if ((*(u16 *) (param_1 + 2) & 1) != 0) {
+    if ((((Unk1 *) param_1)->unk_02 & 1) != 0) {
         u16 *pf                  = (u16 *) (param_1 + 44);
         (*(vu16 *) (0x04000008)) = ((*(vu16 *) (0x04000008)) & 0xfffffffc) | pf[0];
         if (pf[1] != 0) {
@@ -144,7 +170,7 @@ void func_020042e8(u8 *param_1) {
         } else {
             (*(vu16 *) (0x04000008)) = (*(vu16 *) (0x04000008)) & 0xffffffbf;
         }
-        if (*(u16 *) (param_1 + 10) == 1) {
+        if (((Unk1 *) param_1)->unk_0a == 1) {
             func_0206a97c(0);
         } else {
             (*(vu32 *) (0x04000010)) = 0;
@@ -152,7 +178,7 @@ void func_020042e8(u8 *param_1) {
                                        ((u32) pf[4] << 8) | ((u32) pf[5] << 2) | ((u32) pf[6] << 13);
         }
     }
-    if ((*(u16 *) (param_1 + 4) & 1) != 0) {
+    if ((((Unk1 *) param_1)->unk_04 & 1) != 0) {
         u16 *pf = (u16 *) (param_1 + 120);
         vu16 *puVar3;
         vu16 *puVar7;
@@ -168,7 +194,7 @@ void func_020042e8(u8 *param_1) {
         *puVar7 = (((u32) pf[2] << 14) | (*puVar7 & 0x43)) | ((u32) pf[3] << 7) | ((u32) pf[4] << 8) | ((u32) pf[5] << 2) |
                   ((u32) pf[6] << 13);
     }
-    if ((*(u16 *) (param_1 + 2) & 2) != 0) {
+    if ((((Unk1 *) param_1)->unk_02 & 2) != 0) {
         u16 *pf = (u16 *) (param_1 + 60);
         vu16 *puVar3;
         vu16 *puVar7;
@@ -184,7 +210,7 @@ void func_020042e8(u8 *param_1) {
         *puVar7 = (((u32) pf[2] << 14) | (*puVar7 & 0x43)) | ((u32) pf[3] << 7) | ((u32) pf[4] << 8) | ((u32) pf[5] << 2) |
                   ((u32) pf[6] << 13);
     }
-    if ((*(u16 *) (param_1 + 4) & 2) != 0) {
+    if ((((Unk1 *) param_1)->unk_04 & 2) != 0) {
         u16 *pf = (u16 *) (param_1 + 136);
         vu16 *puVar3;
         vu16 *puVar7;
@@ -200,23 +226,23 @@ void func_020042e8(u8 *param_1) {
         *puVar7 = (((u32) pf[2] << 14) | (*puVar7 & 0x43)) | ((u32) pf[3] << 7) | ((u32) pf[4] << 8) | ((u32) pf[5] << 2) |
                   ((u32) pf[6] << 13);
     }
-    if ((*(u16 *) (param_1 + 2) & 4) != 0) {
+    if ((((Unk1 *) param_1)->unk_02 & 4) != 0) {
         func_02004f10(param_1 + 76, 1);
     }
-    if ((*(u16 *) (param_1 + 4) & 4) != 0) {
+    if ((((Unk1 *) param_1)->unk_04 & 4) != 0) {
         func_02004f10(param_1 + 152, 0);
     }
-    if ((*(u16 *) (param_1 + 2) & 8) != 0) {
+    if ((((Unk1 *) param_1)->unk_02 & 8) != 0) {
         func_0200494c(param_1 + 92, 1);
     }
-    if ((*(u16 *) (param_1 + 4) & 8) != 0) {
+    if ((((Unk1 *) param_1)->unk_04 & 8) != 0) {
         func_0200494c(param_1 + 168, 0);
     }
-    if ((*(u16 *) (param_1 + 2) & 0x10) != 0) {
+    if ((((Unk1 *) param_1)->unk_02 & 0x10) != 0) {
         GX_SetOBJVRamModeChar(*(GXOBJVRamModeChar *) (param_1 + 0x6c));
         GX_SetOBJVRamModeBmp(*(GXOBJVRamModeBmp *) (param_1 + 0x70));
     }
-    if ((*(u16 *) (param_1 + 4) & 0x10) != 0) {
+    if ((((Unk1 *) param_1)->unk_04 & 0x10) != 0) {
         GXS_SetOBJVRamModeChar(*(GXOBJVRamModeChar *) (param_1 + 0xb8));
         GXS_SetOBJVRamModeBmp(*(GXOBJVRamModeBmp *) (param_1 + 0xbc));
     }

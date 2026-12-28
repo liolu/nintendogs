@@ -1,18 +1,29 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020aac68 from projets/nintendogs-dachshund/src/auto/func_020aac68.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-void func_020aac68(s32 arg0) {
-    (*(s16 *) ((s8 *) (arg0) + (0)))    = 0;
-    (*(s16 *) ((s8 *) (arg0) + (2)))    = 0;
-    (*(s16 *) ((s8 *) (arg0) + (4)))    = 0;
-    (*(s16 *) ((s8 *) (arg0) + (6)))    = 0;
-    (*(s16 *) ((s8 *) (arg0) + (8)))    = 0;
-    (*(s16 *) ((s8 *) (arg0) + (0xA)))  = -1;
-    (*(s32 *) ((s8 *) (arg0) + (0xC)))  = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0x18))) = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0x10))) = 0;
-    (*(s32 *) ((s8 *) (arg0) + (0x14))) = 0;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+    s16 unk_0a;
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+} Obj;
+
+void func_020aac68(Obj *arg0) {
+    arg0->unk_00 = 0;
+    arg0->unk_02 = 0;
+    arg0->unk_04 = 0;
+    arg0->unk_06 = 0;
+    arg0->unk_08 = 0;
+    arg0->unk_0a = -1;
+    arg0->unk_0c = 0;
+    arg0->unk_18 = 0;
+    arg0->unk_10 = 0;
+    arg0->unk_14 = 0;
 }

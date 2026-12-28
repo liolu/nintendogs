@@ -1,22 +1,35 @@
-/* func_02093550 from projets/nintendogs-dachshund/src/auto/func_02093550.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern char data_02158e98[];
-// clang-format off
-asm void func_02093550(void) {
-    ldr r1, =data_02158e98
-    ldr r1, [r1, #0x0]
-    add r1, r1, #0x1000
-    ldr r3, [r1, #0x41c]
-    add r2, r3, #0x60
-    ldrsb r1, [r2, #0x2a]
-    cmp r0, r1
-    bxle lr
-    add r1, r2, #0x2a
-    swpb r0, r0, [r1]
-    add r0, r3, #0x600
-    ldrh r1, [r0, #0xae]
-    orr r1, r1, #0x1
-    strh r1, [r0, #0xae]
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02093798 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x6ae];
+    u16 unk_6ae;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x2a];
+    s8 unk_2a;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x141c];
+    u8 *unk_141c;
+} Obj;
+
+void func_02093550(s32 param_1) {
+    Unk2 *b;
+    Unk1 *q;
+    u8 *t;
+
+    b = (Unk2 *) (((Obj *) data_02158e98)->unk_141c);
+    q = (Unk1 *) ((u8 *) b + 96);
+    if (param_1 <= q->unk_2a) {
+        return;
+    }
+    t          = (u8 *) q + 42;
+    *(u8 *) t  = (u8) param_1;
+    b->unk_6ae = b->unk_6ae | 1;
 }
-// clang-format on

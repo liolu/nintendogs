@@ -1,12 +1,12 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0211ba44 from projets/nintendogs-shiba-friends/src/donor/func_0211ba44.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-typedef volatile u16 vu16;
+/* compiler: 1.2/base */
+/* func_020d25c0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x6c];
+    s32 unk_6c;
+} Obj;
+
 extern s32 func_02044ca0(u32 a);
 extern void func_020be244(u32 a);
 extern s32 func_020bc97c(void);
@@ -15,6 +15,7 @@ extern void func_020d2164(u8 *p);
 extern void func_020cfa34(u8 *p, u32 a, s32 b, u32 c);
 extern void func_020d1f14(u8 *p);
 extern void func_020cfa04(u8 *p, u32 a);
+
 void func_020d262c(u8 *param_1) {
     s16 *psVar3;
     s32 iVar2;
@@ -25,8 +26,8 @@ void func_020d262c(u8 *param_1) {
     iVar2 = func_020bc97c();
     if (iVar2 != 0) {
         *psVar3                   = 1;
-        *(s32 *) (param_1 + 0x6c) = 0;
-    } else if (*(s32 *) (param_1 + 0x6c) == 1) {
+        ((Obj *) param_1)->unk_6c = 0;
+    } else if (((Obj *) param_1)->unk_6c == 1) {
         *psVar3 = 0;
     } else {
         iVar2 = func_020bc9fc();

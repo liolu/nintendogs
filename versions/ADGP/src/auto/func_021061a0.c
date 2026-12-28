@@ -1,47 +1,54 @@
-/* compiler: 1.2/sp2p3 */
-/* func_021061a0 from projets/nintendogs-dachshund/src/auto/func_021061a0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_02112848(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-void func_021061a0(s32 arg0) {
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+} Obj;
+
+void func_02112848(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+
+void func_021061a0(Obj *arg0) {
     s32 temp_r1;
 
-    temp_r1 = (*(s32 *) ((s8 *) (arg0) + (0x10)));
-    switch (temp_r1) {
+    temp_r1 = arg0->unk_10;
+    switch (temp_r1) {                              /* irregular */
         case 0:
-            (*(s32 *) ((s8 *) (arg0) + (0))) = (s32) ((*(s32 *) ((s8 *) (arg0) + (0))) + 1);
-            if ((*(s32 *) ((s8 *) (arg0) + (0))) == 0x4B) {
-                (*(s32 *) ((s8 *) (arg0) + (0xC)))  = -0x1000;
-                (*(s32 *) ((s8 *) (arg0) + (0)))    = 0;
-                (*(s32 *) ((s8 *) (arg0) + (0x10))) = 1;
+            arg0->unk_00 = (s32) (arg0->unk_00 + 1);
+            if (arg0->unk_00 == 0x4B) {
+                arg0->unk_0c = -0x1000;
+                arg0->unk_00 = 0;
+                arg0->unk_10 = 1;
             }
             break;
         case 1:
-            (*(s32 *) ((s8 *) (arg0) + (0xC))) = (s32) ((*(s32 *) ((s8 *) (arg0) + (0xC))) + 0x80);
-            (*(s32 *) ((s8 *) (arg0) + (8)))   = (s32) ((*(s32 *) ((s8 *) (arg0) + (8))) + (*(s32 *) ((s8 *) (arg0) + (0xC))));
-            if ((s32) (*(s32 *) ((s8 *) (arg0) + (0xC))) > 0) {
-                (*(s32 *) ((s8 *) (arg0) + (0x10))) = 2;
-                (*(s32 *) ((s8 *) (arg0) + (0xC)))  = 0;
+            arg0->unk_0c = (s32) (arg0->unk_0c + 0x80);
+            arg0->unk_08 = (s32) (arg0->unk_08 + arg0->unk_0c);
+            if ((s32) arg0->unk_0c > 0) {
+                arg0->unk_10 = 2;
+                arg0->unk_0c = 0;
             }
             break;
         case 2:
-            (*(s32 *) ((s8 *) (arg0) + (0xC))) = (s32) ((*(s32 *) ((s8 *) (arg0) + (0xC))) + 0x800);
-            (*(s32 *) ((s8 *) (arg0) + (8)))   = (s32) ((*(s32 *) ((s8 *) (arg0) + (8))) + (*(s32 *) ((s8 *) (arg0) + (0xC))));
-            if ((s32) (*(s32 *) ((s8 *) (arg0) + (8))) > 0) {
-                if ((*(s32 *) ((s8 *) (arg0) + (4))) != 0) {
-                    (*(s32 *) ((s8 *) (arg0) + (0xC)))  = 0;
-                    (*(s32 *) ((s8 *) (arg0) + (8)))    = 0;
-                    (*(s32 *) ((s8 *) (arg0) + (4)))    = 0;
-                    (*(s32 *) ((s8 *) (arg0) + (0x10))) = 0;
+            arg0->unk_0c = (s32) (arg0->unk_0c + 0x800);
+            arg0->unk_08 = (s32) (arg0->unk_08 + arg0->unk_0c);
+            if ((s32) arg0->unk_08 > 0) {
+                if (arg0->unk_04 != 0) {
+                    arg0->unk_0c = 0;
+                    arg0->unk_08 = 0;
+                    arg0->unk_04 = 0;
+                    arg0->unk_10 = 0;
                 } else {
-                    (*(s32 *) ((s8 *) (arg0) + (0xC))) = -0x3000;
-                    (*(s32 *) ((s8 *) (arg0) + (8)))   = 0;
-                    (*(s32 *) ((s8 *) (arg0) + (4)))   = (s32) ((*(s32 *) ((s8 *) (arg0) + (4))) + 1);
+                    arg0->unk_0c = -0x3000;
+                    arg0->unk_08 = 0;
+                    arg0->unk_04 = (s32) (arg0->unk_04 + 1);
                 }
             }
             break;
     }
-    func_02112848(0, 0, 0, (s32) ((*(s32 *) ((s8 *) (arg0) + (8))) * 0x10) >> 0x10);
+    func_02112848(0, 0, 0, (s32) (arg0->unk_08 * 0x10) >> 0x10);
 }

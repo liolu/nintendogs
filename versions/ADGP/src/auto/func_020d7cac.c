@@ -1,23 +1,29 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020d7cac from projets/nintendogs-dachshund/src/auto/func_020d7cac.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef unsigned short u16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_020701d0(M2C_UNK, M2C_UNK);
-extern M2C_UNK func_020d5318(void);
-extern void func_020d752c(M2C_UNK);
-extern void *data_0215aba0;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    u8 unk_08[0x102];
+    u16 unk_10a;
+} Obj;
+
+M2C_UNK func_020701d0(M2C_UNK, M2C_UNK);
+M2C_UNK func_020d5318(void);
+void func_020d752c(M2C_UNK);
+
 s32 func_020d7cac(void) {
     if (func_020d5318() == 0) {
         return 0;
     }
-    if ((*(s32 *) ((s8 *) (data_0215aba0) + (4))) != 0) {
+    if (((Obj *) data_0215aba0)->unk_04 != 0) {
         return 0;
     }
-    if (func_020701d0((s32) (*(u16 *) ((s8 *) (data_0215aba0) + (0x10A))), (s32) func_020d752c) != 0) {
-        (*(s32 *) ((s8 *) (data_0215aba0) + (4))) = 1;
+    if (func_020701d0((s32) ((Obj *) data_0215aba0)->unk_10a, (s32) func_020d752c) != 0) {
+        ((Obj *) data_0215aba0)->unk_04 = 1;
         return 1;
     }
     return 0;

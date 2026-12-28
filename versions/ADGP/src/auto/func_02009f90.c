@@ -1,28 +1,32 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02009f90 from projets/nintendogs-shiba-friends/src/donor/func_02009f90.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed int s32;
-typedef signed long long s64;
+/* compiler: 1.2/base */
+/* func_02009f90 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+
+#include "ctx.h"
+
 typedef s32 fx32;
 typedef s64 fx64;
 typedef struct {
     fx32 x, y, z;
 } VecFx32;
+
 typedef struct {
     VecFx32 nx;
     VecFx32 ny;
     VecFx32 nz;
     VecFx32 org;
 } Path;
+
 static inline void VEC_Set(VecFx32 *a, fx32 x, fx32 y, fx32 z) {
     a->x = x;
     a->y = y;
     a->z = z;
 }
+
 extern void func_02068658(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 extern void func_01ff832c(fx32 a, const VecFx32 *v1, const VecFx32 *v2, VecFx32 *out);
 extern void func_02068624(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 extern fx32 func_020685e0(const VecFx32 *a, const VecFx32 *b);
+
 s32 func_02009f90(VecFx32 *pos, VecFx32 *prev, fx32 r, VecFx32 *out, Path *path, fx32 h, fx32 w, fx32 d, s32 f) {
     VecFx32 p;
     VecFx32 org;

@@ -1,10 +1,15 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
 
-void func_020fc170(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+#include "globals.h"
 
-extern void *data_0215bca8;
+typedef struct {
+    u8 unk_00[0x4868];
+    s32 unk_4868;
+} Obj;
+
+void func_020fc170(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 void func_02109610(s32 arg0) {
     s32 temp_r2;
@@ -12,7 +17,7 @@ void func_02109610(s32 arg0) {
     *(M2C_UNK *) arg0 = (s32) (*(M2C_UNK *) arg0 - 1);
     temp_r2           = *(M2C_UNK *) arg0;
     if (temp_r2 < 0) {
-        M2C_FIELD(data_0215bca8, s32 *, 0x4868) = 1;
+        ((Obj *) data_0215bca8)->unk_4868 = 1;
         return;
     }
     func_020fc170(2, arg0 + 0xF0, temp_r2, 0x10);

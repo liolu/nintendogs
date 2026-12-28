@@ -1,6 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205c8c4 from projets/children-of-mana/src/auto/func_0205c8c4.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+
 typedef unsigned short int u16;
 typedef unsigned long u32;
 typedef signed short int s16;
@@ -31,6 +30,9 @@ extern struct OSiVAlarmQueue {
 extern u16 data_02155f10;
 extern s32 data_02155f18;
 extern s32 data_02155f14;
+
+/* Os_InitializeVAlarm from https://github.com/RonyxDumb/mkds src/arm9/0200fc1c_Os_InitializeVAlarm.c (license: none), reused
+ * by tools/donor_match.py */
 void func_020810a8(void) {
     if (!data_02155f10) {
         data_02155f10 = 1;

@@ -2,4 +2,3 @@
 #include "m2c.h"
 
 u32 data_0215be44[1];
-u32 data_0215be48[6];

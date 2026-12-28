@@ -1,138 +1,106 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_loop_invariants off" -pragma "opt_common_subs off" */
+/* func_02044478 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_02136964[];
-extern char data_02136e04[];
-// clang-format off
-asm void func_02044478(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    mov r4, #0x0
-    ldr r5, [sp, #0x20]
-    mov lr, r4
-    mov r8, r4
-    mov ip, r4
-L_02044170:
-    add r6, r8, #0x1
-    mov r6, r6, lsl #0x10
-    mov r7, r8, lsl #0x1
-    mov r8, r6, asr #0x10
-    strh ip, [r3, r7]
-    cmp r8, #0xa
-    blt L_02044170
-    ldr r7, =data_02136e04
-    mov r6, #0x1b8
-    mla r6, r2, r6, r7
-    add r9, r6, r1, lsl #0x1
-    ldr r2, =0x10dcd
-    mov r1, #0x58
-L_020441a4:
-    ldr r6, [r0, #0x0]
-    mul r8, ip, r1
-    mul r7, r6, r2
-    add r10, r9, r8
-    add r6, r7, #0x1
-    ldrh r7, [r10, #0x2c]
-    mov r10, r6, lsl #0x10
-    mov r10, r10, lsr #0x10
-    mul r10, r7, r10
-    str r6, [r0, #0x0]
-    mov r6, r10, lsr #0x10
-    ldrh r8, [r9, r8]
-    mov r6, r6, lsl #0x10
-    mov r7, ip, lsl #0x1
-    add r6, r8, r6, lsr #0x10
-    strh r6, [r3, r7]
-    ldrsh r6, [r3, r7]
-    cmp r6, lr
-    movgt lr, r6
-    add r6, ip, #0x1
-    movgt r4, ip, lsl #0x10
-    mov r6, r6, lsl #0x10
-    mov ip, r6, asr #0x10
-    movgt r4, r4, asr #0x10
-    cmp ip, #0x5
-    blt L_020441a4
-    ldr r1, =data_02136964
-    ldr r7, =0x10dcd
-    mov r6, #0x5
-    add r2, r1, r4, lsl #0x4
-L_0204421c:
-    ldr r1, [r0, #0x0]
-    sub ip, r6, #0x5
-    mul r8, r1, r7
-    add r9, r2, ip, lsl #0x1
-    add r1, r8, #0x1
-    ldrh r9, [r9, #0x8]
-    mov r8, r1, lsl #0x10
-    mov r8, r8, lsr #0x10
-    mul r8, r9, r8
-    mov r9, r8, lsr #0x10
-    add r8, r6, #0x1
-    str r1, [r0, #0x0]
-    mov r1, ip, lsl #0x1
-    ldrh r10, [r1, r2]
-    mov r1, r9, lsl #0x10
-    mov r8, r8, lsl #0x10
-    mov r9, r6, lsl #0x1
-    add r1, r10, r1, lsr #0x10
-    mov r6, r8, asr #0x10
-    strh r1, [r3, r9]
-    cmp r6, #0x9
-    blt L_0204421c
-    cmp r4, #0x4
-    addls pc, pc, r4, lsl #0x2
-    b L_0204431c
-L_02044280:
-    b L_02044294
-    b L_020442b0
-    b L_020442c8
-    b L_020442e4
-    b L_02044300
-L_02044294:
-    add r1, r5, #0x1
-    mov r0, #0x1
-    swpb r0, r0, [r1]
-    mov r0, #0x0
-    swpb r0, r0, [r5]
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    bx lr
-L_020442b0:
-    add r1, r5, #0x1
-    mov r2, #0x0
-    swpb r0, r2, [r1]
-    swpb r0, r2, [r5]
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    bx lr
-L_020442c8:
-    add r1, r5, #0x1
-    mov r0, #0x17
-    swpb r0, r0, [r1]
-    mov r0, #0x0
-    swpb r0, r0, [r5]
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    bx lr
-L_020442e4:
-    add r1, r5, #0x1
-    mov r0, #0x16
-    swpb r0, r0, [r1]
-    mov r0, #0x0
-    swpb r0, r0, [r5]
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    bx lr
-L_02044300:
-    add r1, r5, #0x1
-    mov r0, #0x15
-    swpb r0, r0, [r1]
-    mov r0, #0x0
-    swpb r0, r0, [r5]
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    bx lr
-L_0204431c:
-    add r1, r5, #0x1
-    mov r2, #0x0
-    swpb r0, r2, [r1]
-    swpb r0, r2, [r5]
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, lr}
-    bx lr
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2c];
+    u16 unk_2c;
+} Obj;
+
+void func_02044478(u32 *param_1, s32 param_2, s32 param_3, u16 *param_4, u8 *param_5) {
+    Unk1 *pb;
+    s16 idx;
+    s16 mx;
+    s16 i;
+    s16 z;
+    s32 j;
+    s32 k;
+    u8 *base;
+    Obj *ent;
+    u32 uVar8;
+    u16 uVar2;
+    s16 v;
+
+    pb  = (Unk1 *) param_5;
+    idx = 0;
+    mx  = idx;
+    i   = idx;
+    z   = idx;
+    do {
+        ((s16 *) param_4)[i] = z;
+        i                    = (s16) (i + 1);
+    } while (i < 10);
+    base = data_02136e04 + param_3 * 440 + param_2 * 2;
+    j    = z;
+    do {
+        ent        = (Obj *) (base + j * 88);
+        uVar2      = ent->unk_2c;
+        uVar8      = *param_1 * 0x10dcd + 1;
+        *param_1   = uVar8;
+        param_4[j] = (u16) (*(u16 *) (base + j * 88) + (u16) (((u32) uVar2 * (u16) uVar8) >> 16));
+        v          = ((s16 *) param_4)[j];
+        if (v > mx) {
+            mx  = v;
+            idx = (s16) j;
+        }
+        j = (s16) (j + 1);
+    } while (j < 5);
+    k = 5;
+    do {
+        s32 t      = k - 5;
+        uVar2      = *(u16 *) (data_02136964 + idx * 16 + t * 2 + 8);
+        uVar8      = *param_1 * 0x10dcd + 1;
+        *param_1   = uVar8;
+        param_4[k] = (u16) (*(u16 *) (data_02136964 + idx * 16 + t * 2) + (u16) (((u32) uVar2 * (u16) uVar8) >> 16));
+        k          = (s16) (k + 1);
+    } while (k < 9);
+    switch (idx) {
+        case 0:
+            pb->unk_01 = (u8) 1;
+            {
+                *(u8 *) (u8 *) pb = (u8) 0;
+                return;
+            }
+        case 1: {
+            u32 zz     = 0;
+            pb->unk_01 = (u8) zz;
+            {
+                *(u8 *) (u8 *) pb = (u8) zz;
+                return;
+            }
+        }
+        case 2:
+            pb->unk_01 = (u8) 23;
+            {
+                *(u8 *) (u8 *) pb = (u8) 0;
+                return;
+            }
+        case 3:
+            pb->unk_01 = (u8) 22;
+            {
+                *(u8 *) (u8 *) pb = (u8) 0;
+                return;
+            }
+        case 4:
+            pb->unk_01 = (u8) 21;
+            {
+                *(u8 *) (u8 *) pb = (u8) 0;
+                return;
+            }
+        default: {
+            u32 zz     = 0;
+            pb->unk_01 = (u8) zz;
+            {
+                *(u8 *) (u8 *) pb = (u8) zz;
+                return;
+            }
+        }
+    }
 }
-// clang-format on

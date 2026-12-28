@@ -1,11 +1,12 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_02005a08(M2C_UNK *);                   /* extern */
-extern M2C_UNK data_0214e69c;
-extern M2C_UNK data_0214e778;
+#include "globals.h"
+
+void func_02005a08(M2C_UNK);
 
 void func_02003d64(void) {
-    func_02005a08(&data_0214e778);
-    func_02005a08(&data_0214e69c);
+    func_02005a08((s32) &data_0214e778);
+    func_02005a08((s32) &data_0214e69c);
 }

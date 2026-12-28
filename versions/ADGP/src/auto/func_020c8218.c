@@ -1,14 +1,22 @@
-/* func_020c8218 from projets/nintendogs-dachshund/src/auto/func_020c8218.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-s32 func_020c8218(void *arg0, s32 arg1, void *arg2) {
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Obj;
+
+s32 func_020c8218(Obj *arg0, s32 arg1, Unk1 *arg2) {
     s32 temp_r0;
 
-    temp_r0 = (*(s32 *) ((s8 *) (arg0) + (4)));
+    temp_r0 = arg0->unk_04;
     if (temp_r0 >= arg1) {
         return 0;
     }
-    (*(s32 *) ((s8 *) (arg2) + (4))) = (s32) ((*(s32 *) ((s8 *) (arg2) + (4))) + (arg1 - temp_r0));
+    arg2->unk_04 = (s32) (arg2->unk_04 + (arg1 - temp_r0));
     return 1;
 }

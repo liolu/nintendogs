@@ -1,31 +1,32 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02086728 from projets/nintendogs-shiba-friends/src/donor/func_02086728.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020861b4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef struct {
     u8 w;
     u8 h;
 } GlyphSize;
+
 typedef struct {
-    u16 *data;
-    u8 pad[0x10];
-    s16 stride;
-    GlyphSize size;
+    u16 *data;      /* 0x00 */
+    u8 unk_04[0x10];   /* 0x04 */
+    s16 stride;     /* 0x14 */
+    GlyphSize size; /* 0x16 */
 } Font;
+
 typedef struct {
-    u32 pad0;
-    u16 width;
-    u16 height;
+    u32 unk_00;       /* 0x00 */
+    u16 width;      /* 0x04 */
+    u16 height;     /* 0x06 */
 } Canvas;
+
 static inline void GetCanvasSize(const Canvas *cv, s32 *w, s32 *h) {
     *w = cv->width;
     *h = cv->height;
 }
+
 extern u32 *func_020868bc(Canvas *cv, s32 x, s32 y);
+
 void func_02086728(Font *font, Canvas *cv, s32 x, s32 y, u16 code, u32 color) {
     s32 cvw;
     s32 cvh;

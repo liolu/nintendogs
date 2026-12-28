@@ -1,28 +1,29 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020a4d28 from projets/nintendogs-shiba-friends/src/donor/func_020a4d28.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
+/* compiler: 1.2/base */
+/* func_020a4b88 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
 typedef struct {
     u8 data[0x13c];
 } SubA;
 typedef struct {
     u8 data[0x40];
 } SubB;
+
 typedef struct {
-    u8 pad0[6];
+    u8 unk_00[6];
     s16 f6;
     u8 pad8[0x85c - 8];
-    SubA a;
-    SubB b;
+    SubA a;          /* 0x85c */
+    SubB b;          /* 0x998 */
 } Obj;
+
 typedef struct {
-    u8 pad[0x30];
+    u8 unk_00[0x30];
     Obj *obj;
 } Mgr;
-extern Mgr *data_02159288;
+
 extern s16 func_02092e0c(void);
 extern void func_0209539c(Obj *p, s16 a);
 extern void func_02092f18(Obj *p, s16 a);
@@ -35,19 +36,22 @@ extern void func_02094800(SubA *p, s16 a, s16 b);
 extern void func_0209474c(SubB *p, s16 a, s16 b);
 extern void func_0209463c(SubB *p, s16 a, s16 b);
 extern void func_02094698(SubB *p, s16 a, s16 b);
+
 static inline void MI_CpuFill16(void *dest, u16 data, u32 size) {
     func_0206cfac(*(u16 *) &data, dest, size);
 }
+
 static inline void MI_CpuClear16(void *dest, u32 size) {
     MI_CpuFill16(dest, 0, size);
 }
+
 void func_020a4d28(s16 param) {
     s16 idx;
     Obj *obj;
     s16 i;
 
     idx = func_02092e0c();
-    obj = data_02159288->obj;
+    obj = ((Mgr *) data_02159288)->obj;
     func_0209539c(obj, param);
     obj->f6 = -1;
     func_02092f18(obj, idx);

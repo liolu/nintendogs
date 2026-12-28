@@ -1,35 +1,18 @@
-/* func_0208bc34 from projets/nintendogs-dachshund/src/auto/func_0208bc34.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-extern void func_0205f050();
-extern char data_0212ea80[];
-extern char data_0213eb0c[];
-extern char data_0213eb10[];
-// clang-format off
-asm void func_0208bc34(void) {
-    stmfd sp!, {r4, r5, r6, lr}
-    sub sp, sp, #0x10
-    mov r4, #0xc
-    mul ip, r2, r4
-    mov r5, r0
-    mov r4, r1
-    ldr r0, =data_0212ea80
-    mov r6, r3
-    ldr r3, [r0, ip]
-    ldr r2, =data_0213eb0c
-    add r0, sp, #0x0
-    mov r1, #0x10
-    bl func_0205f050
-    ldrb r0, [sp, #0x4]
-    add r1, sp, #0x4
-    ldr r2, =data_0213eb10
-    add r0, r0, r6
-    swpb r0, r0, [r1]
-    add r3, sp, #0x0
-    mov r0, r5
-    mov r1, r4
-    bl func_0205f050
-    add sp, sp, #0x10
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" -pragma "opt_common_subs off" */
+/* func_0208be7c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+extern void func_0205f050(u32 a, u32 b, u32 c, u32 d);
+void func_0208bc34(u32 param_1, u32 param_2, u32 param_3, u32 param_4) {
+    u32 auStack_20[4];
+    func_0205f050((u32) auStack_20, 16, (u32) data_0213eb0c, *(u32 *) (data_0212ea80 + param_3 * 12));
+    {
+        u32 v     = *(u8 *) &auStack_20[1] + param_4;
+        u8 *q     = (u8 *) &auStack_20[1];
+        u32 c2    = (u32) data_0213eb10;
+        *(u8 *) q = (u8) v;
+        func_0205f050(param_1, param_2, c2, (u32) auStack_20);
+        return;
+    }
 }
-// clang-format on

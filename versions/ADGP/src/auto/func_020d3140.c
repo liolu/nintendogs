@@ -1,15 +1,27 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0211c558 from projets/nintendogs-shiba-friends/src/donor/func_0211c558.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef signed long long s64;
+/* compiler: 1.2/base */
+/* func_020d30d4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u32 unk_00;
+    s32 unk_04;
+    u32 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u8 *unk_04;
+    u8 *unk_08;
+    u8 *unk_0c;
+} Obj;
+
 extern void func_02068658(u8 *a, u8 *b, u8 *c);
+
 static inline u32 FX(s32 a, s32 b) {
     s64 v = (s64) a * (s64) b + 0x800;
     return (u32) (v >> 12);
 }
+
 void func_020d3140(s32 *param_1, u32 param_2, s32 param_3) {
     s32 i;
     u32 off;
@@ -23,15 +35,14 @@ void func_020d3140(s32 *param_1, u32 param_2, s32 param_3) {
     p2  = (s32) param_2;
     off = 0;
     do {
-        if (((s32 *) (*(u8 **) ((u8 *) param_1 + 12)))[i] != 1) {
-            a2                = *(u8 **) ((u8 *) param_1 + 8) + off;
-            *(u32 *) (a2 + 0) = FX(*(s32 *) (a2 + 0), p2);
-            *(u32 *) (a2 + 4) = FX(*(s32 *) (a2 + 4), p2);
-            *(u32 *) (a2 + 8) = FX(*(s32 *) (a2 + 8), p2);
-            a2                = *(u8 **) ((u8 *) param_1 + 8) + off;
-            *(s32 *) (a2 + 4) = *(s32 *) (a2 + 4) - param_3;
-            func_02068658(*(u8 **) ((u8 *) param_1 + 4) + off, *(u8 **) ((u8 *) param_1 + 8) + off,
-                          *(u8 **) ((u8 *) param_1 + 4) + off);
+        if (((s32 *) (((Obj *) param_1)->unk_0c))[i] != 1) {
+            a2                    = ((Obj *) param_1)->unk_08 + off;
+            ((Unk1 *) a2)->unk_00 = FX((s32) ((Unk1 *) a2)->unk_00, p2);
+            ((Unk1 *) a2)->unk_04 = FX(((Unk1 *) a2)->unk_04, p2);
+            ((Unk1 *) a2)->unk_08 = FX((s32) ((Unk1 *) a2)->unk_08, p2);
+            a2                    = ((Obj *) param_1)->unk_08 + off;
+            ((Unk1 *) a2)->unk_04 = ((Unk1 *) a2)->unk_04 - param_3;
+            func_02068658(((Obj *) param_1)->unk_04 + off, ((Obj *) param_1)->unk_08 + off, ((Obj *) param_1)->unk_04 + off);
         }
         i   = i + 1;
         off = off + 12;

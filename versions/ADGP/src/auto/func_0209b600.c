@@ -1,17 +1,46 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0209b564 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_0209b564.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-extern s32 data_02158ed8[];
-extern u8 data_02141e90[];
+/* compiler: 1.2/base */
+/* func_0209b564 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 extern u8 data_02158f1c[];
+extern u8 data_02141e90[];
 extern u8 data_02141ea8[];
+
+typedef struct {
+    u8 unk_00[0x18];
+    s16 unk_18;
+    s16 unk_1a;
+    s32 unk_1c;
+    u8 unk_20[0x4];
+    s16 unk_24;
+    u8 unk_26[0x2];
+    s32 unk_28;
+    s32 unk_2c;
+    s32 unk_30;
+    s32 unk_34;
+    s32 unk_38;
+    s16 unk_3c;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s16 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x14];
+    s16 unk_14;
+    s16 unk_16;
+    u8 unk_18[0x26];
+    s16 unk_3e;
+    s32 unk_40;
+} Obj;
+
+extern s32 data_02158ed8[];
 extern u32 data_02158ed4;
 extern u32 data_02158ed0;
 extern s16 data_02158ee0[];
+
 extern s32 *func_020038b8(s32 *a, s32 b);
 extern void func_02070614(void);
 extern s32 func_02072818(s32 *a, s32 b);
@@ -28,17 +57,16 @@ extern void func_020a31e4(void);
 extern void func_020a37a0(void);
 extern void func_020a4434(void);
 extern void func_0207347c(s32 a, s32 b);
+
 void func_0209b600(s32 *param_1) {
     s32 *p1;
     s32 *p2;
     s32 i;
-    s32 iVar1;
-    u8 *r4;
-    u8 *pp;
-    u8 *puVar3;
+    Unk2 *r4;
+    Unk1 *pp;
     s16 *puVar4;
 
-    r4 = (u8 *) data_02158ed8;
+    r4 = (Unk2 *) ((u8 *) data_02158ed8);
     p1 = func_020038b8(param_1, 0xa0000);
     p2 = func_020038b8(param_1, 0x1b800);
     func_02070614();
@@ -51,34 +79,34 @@ void func_0209b600(s32 *param_1) {
     func_0207273c(data_02158ed8[1]);
     func_0207243c((s32) (u32) (void *) data_02158f1c, (s32) data_02141ea8, data_02158ed8[1], 0);
     func_02073824(data_02158ed8[1]);
-    *(s16 *) ((u8 *) data_02158ed8 + 20) = (s16) func_02072674(data_02158ed8[1]);
-    *(s16 *) ((u8 *) data_02158ed8 + 22) = -1;
-    i                                    = 0;
+    ((Obj *) data_02158ed8)->unk_14 = (s16) func_02072674(data_02158ed8[1]);
+    ((Obj *) data_02158ed8)->unk_16 = -1;
+    i                               = 0;
     do {
-        pp                = r4 + i * 2;
-        i                 = (s16) (i + 1);
-        *(s16 *) (pp + 8) = -1;
+        pp         = (Unk1 *) ((u8 *) r4 + i * 2);
+        i          = (s16) (i + 1);
+        pp->unk_08 = -1;
     } while (i < 5);
-    *(s16 *) (r4 + 24)   = 0;
-    *(s16 *) (r4 + 26)   = 0;
-    *(s32 *) (r4 + 0x1c) = 0;
-    func_020712e0((s32 *) (r4 + 32));
-    *(s16 *) (r4 + 36)                     = 0;
-    *(s32 *) (r4 + 0x28)                   = 0;
-    *(s32 *) (r4 + 0x2c)                   = 0;
-    *(s32 *) (r4 + 0x30)                   = 0;
-    *(s32 *) (r4 + 0x34)                   = 0;
-    *(s32 *) (r4 + 0x38)                   = 0;
-    *(s16 *) (r4 + 60)                     = 0;
-    *(s16 *) ((u8 *) data_02158ed8 + 62)   = -1;
-    *(s32 *) ((u8 *) data_02158ed8 + 0x40) = 0;
+    r4->unk_18 = 0;
+    r4->unk_1a = 0;
+    r4->unk_1c = 0;
+    func_020712e0((s32 *) ((u8 *) r4 + 32));
+    r4->unk_24                      = 0;
+    r4->unk_28                      = 0;
+    r4->unk_2c                      = 0;
+    r4->unk_30                      = 0;
+    r4->unk_34                      = 0;
+    r4->unk_38                      = 0;
+    r4->unk_3c                      = 0;
+    ((Obj *) data_02158ed8)->unk_3e = -1;
+    ((Obj *) data_02158ed8)->unk_40 = 0;
     func_0209ffbc();
     func_020a2870();
     func_0209dce4();
     func_020a31e4();
     func_020a37a0();
     func_020a4434();
-    func_0207347c(27, *(s32 *) r4);
+    func_0207347c(27, *(s32 *) (u8 *) r4);
     puVar4    = (s16 *) data_02158ee0;
     *puVar4   = (s16) func_02072674(data_02158ed8[0]);
     puVar4[5] = 0;

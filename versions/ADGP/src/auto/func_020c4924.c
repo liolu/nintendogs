@@ -1,31 +1,36 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0210e68c from projets/nintendogs-shiba-friends/src/donor/func_0210e68c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020c48b8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x182];
+    s32 unk_214;
+} Obj;
+
 extern u32 func_020c4a18(u8 *p);
 extern s32 func_01ffdb08(s32 a);
 extern s32 func_02034808(s32 a);
 extern s32 func_020c8240(s32 a, void *b, u32 c, s32 *d);
 extern s32 func_020bd890(u8 *p, s32 a, s32 b, s32 c);
-u32 func_020c4924(u8 *param_1) {
+
+u32 func_020c4924(Obj *param_1) {
     s32 local_28[3];
     s32 iVar4;
     s32 iVar5;
     u32 uVar2;
     s32 iVar3;
 
-    switch (*(s16 *) (param_1 + 0x90)) {
+    switch (param_1->unk_90) {
         case 0:
         case 1:
             break;
         case 2:
-            return func_020c4a18(param_1);
+            return func_020c4a18((u8 *) param_1);
         case 3:
-            func_020c4a18(param_1);
-            iVar3       = *(s32 *) (param_1 + 0x214);
+            func_020c4a18((u8 *) param_1);
+            iVar3       = param_1->unk_214;
             iVar5       = 0;
             local_28[0] = 0;
             local_28[1] = 0;
@@ -35,7 +40,7 @@ u32 func_020c4924(u8 *param_1) {
                 if (iVar4 != 0) {
                     if (func_02034808(iVar4) != 0) {
                         if (func_020c8240(iVar4, (u8 *) iVar3 + 0x78, 0x4000, local_28) != 0) {
-                            return (u32) func_020bd890(param_1, 6, iVar5, -1);
+                            return (u32) func_020bd890((u8 *) param_1, 6, iVar5, -1);
                         }
                     }
                 }
@@ -47,10 +52,9 @@ u32 func_020c4924(u8 *param_1) {
         case 5:
             break;
         case 6:
-            func_020c4a18(param_1);
+            func_020c4a18((u8 *) param_1);
             break;
         default:
             break;
     }
-    return;
 }

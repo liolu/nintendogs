@@ -1,216 +1,273 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02043444 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_0214f384[];
-extern char data_02159290[];
-// clang-format off
-asm void func_02043444(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x4
-    ldr r0, =data_02159290
-    ldr r0, [r0, #0x0]
-    ldrh r0, [r0, #0x0]
-    cmp r0, #0x0
-    bne L_020433dc
-    ldr r0, =data_0214f384
-    mov r10, #0x0
-    ldr r9, [r0, #0x0]
-    mov lr, r10
-    mov r6, r10
-    mov r1, r10
-    mov r2, r10
-    mov r3, r10
-    mov r4, r10
-    mov r5, r10
-    mov ip, #0x1
-    ldr r0, =0x119
-L_02043170:
-    cmp r10, #0x0
-    blt L_02043180
-    cmp r10, #0x3
-    blt L_02043188
-L_02043180:
-    mov r7, lr
-    b L_02043190
-L_02043188:
-    add r7, r9, r10, lsl #0x2
-    ldr r7, [r7, #0x54]
-L_02043190:
-    cmp r7, #0x0
-    beq L_02043258
-    ldrsh r8, [r7, #0xf0]
-    cmp r8, #0x4
-    blt L_020431b0
-    cmp r8, #0x8
-    movle r11, ip
-    ble L_020431ec
-L_020431b0:
-    cmp r8, #0x57
-    moveq r11, ip
-    beq L_020431ec
-    ldrsh r11, [r7, #0xea]
-    cmp r11, #0xf
-    blt L_020431d4
-    cmp r11, #0x4b
-    movle r11, ip
-    ble L_020431ec
-L_020431d4:
-    cmp r11, r0
-    blt L_020431e8
-    cmp r11, #0x13c
-    movle r11, ip
-    ble L_020431ec
-L_020431e8:
-    mov r11, r6
-L_020431ec:
-    cmp r11, #0x0
-    movne r7, r5
-    bne L_0204324c
-    ldrsh r7, [r7, #0xea]
-    ldr r11, =0x478
-    cmp r7, r11
-    blt L_02043218
-    ldr r11, =0x47e
-    cmp r7, r11
-    movle r7, r4
-    ble L_0204324c
-L_02043218:
-    ldr r11, =0x4c7
-    cmp r7, r11
-    blt L_02043234
-    ldr r11, =0x4ca
-    cmp r7, r11
-    movle r7, r3
-    ble L_0204324c
-L_02043234:
-    cmp r8, #0x53
-    moveq r7, r2
-    beq L_0204324c
-    cmp r8, #0x54
-    moveq r7, r1
-    movne r7, ip
-L_0204324c:
-    cmp r7, #0x0
-    moveq r0, #0x0
-    beq L_02043270
-L_02043258:
-    add r7, r10, #0x1
-    mov r7, r7, lsl #0x18
-    mov r10, r7, asr #0x18
-    cmp r10, #0x3
-    blt L_02043170
-    mov r0, #0x1
-L_02043270:
-    cmp r0, #0x0
-    beq L_020433dc
-    mov r10, #0x0
-    mov r6, r10
-    mov r4, r10
-    mov r1, r10
-    mov r2, r10
-    mov r3, r10
-    mov ip, r10
-    mov lr, r10
-    mov r0, r10
-    mov r5, #0x1
-L_020432a0:
-    cmp r10, #0x0
-    blt L_020432b0
-    cmp r10, #0x3
-    blt L_020432b8
-L_020432b0:
-    mov r9, r6
-    b L_020432c8
-L_020432b8:
-    ldr r7, =data_0214f384
-    ldr r7, [r7, #0x0]
-    add r7, r7, r10, lsl #0x2
-    ldr r9, [r7, #0x54]
-L_020432c8:
-    cmp r9, #0x0
-    beq L_020433c8
-    add r8, r9, #0xaa
-    swpb r7, r5, [r8]
-    add r8, r9, #0xd2
-    swpb r7, r5, [r8]
-    ldr r8, [r9, #0x9e8]
-    ldr r7, =0x2710
-    strh r7, [r8, #0x24]
-    ldrsh r8, [r9, #0xf0]
-    cmp r8, #0x4
-    blt L_02043304
-    cmp r8, #0x8
-    movle r7, r5
-    ble L_02043344
-L_02043304:
-    cmp r8, #0x57
-    moveq r7, r5
-    beq L_02043344
-    ldrsh r11, [r9, #0xea]
-    cmp r11, #0xf
-    blt L_02043328
-    cmp r11, #0x4b
-    movle r7, r5
-    ble L_02043344
-L_02043328:
-    ldr r7, =0x119
-    cmp r11, r7
-    blt L_02043340
-    cmp r11, #0x13c
-    movle r7, r5
-    ble L_02043344
-L_02043340:
-    mov r7, r4
-L_02043344:
-    cmp r7, #0x0
-    movne r7, lr
-    bne L_020433a4
-    ldrsh r7, [r9, #0xea]
-    ldr r11, =0x478
-    cmp r7, r11
-    blt L_02043370
-    ldr r11, =0x47e
-    cmp r7, r11
-    movle r7, ip
-    ble L_020433a4
-L_02043370:
-    ldr r11, =0x4c7
-    cmp r7, r11
-    blt L_0204338c
-    ldr r11, =0x4ca
-    cmp r7, r11
-    movle r7, r3
-    ble L_020433a4
-L_0204338c:
-    cmp r8, #0x53
-    moveq r7, r2
-    beq L_020433a4
-    cmp r8, #0x54
-    moveq r7, r1
-    movne r7, r5
-L_020433a4:
-    cmp r7, #0x0
-    beq L_020433c8
-    add r8, r9, #0xa8
-    swpb r7, r5, [r8]
-    add r7, r9, #0x100
-    strh r0, [r7, #0x12]
-    strh r5, [r9, #0xf0]
-    add r8, r9, #0xa5
-    swpb r7, r0, [r8]
-L_020433c8:
-    add r7, r10, #0x1
-    mov r7, r7, lsl #0x18
-    mov r10, r7, asr #0x18
-    cmp r10, #0x3
-    blt L_020432a0
-L_020433dc:
-    ldr r0, =data_0214f384
-    mov r1, #0x0
-    ldr r0, [r0, #0x0]
-    strh r1, [r0, #0x26]
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+    u8 unk_ec[0x4];
+    s16 unk_f0;
+    u8 unk_f2[0x20];
+    u16 unk_112;
+    u8 unk_114[0x8d4];
+    u8 *unk_9e8;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xea];
+    s16 unk_ea;
+    u8 unk_ec[0x4];
+    s16 unk_f0;
+} Obj;
+
+extern u8 data_02159290[];
+extern u8 data_0214f384[];
+
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
 }
-// clang-format on
+
+void func_02043444(void) {
+    s32 ok;
+    s32 px;
+    s32 pi;
+    u8 *pobj;
+    s32 psv;
+    s32 psel;
+    s32 pa;
+    s32 a;
+    s32 x;
+    s32 i;
+    u8 *tab;
+    s32 sv;
+    s32 x2;
+    u8 *obj;
+    s32 zn;
+    s32 one;
+    s32 za;
+    s32 zs5;
+    s32 zs4;
+    s32 pzn;
+    s32 pone;
+    s32 pza;
+    s32 pz5;
+    s32 pz4;
+    s32 zst;
+    s32 zs3;
+    s32 zs2;
+    s32 zs1;
+
+    if (*(u16 *) *(u8 **) data_02159290 != 0) {
+        goto END;
+    }
+    i   = 0;
+    tab = *(u8 **) data_0214f384;
+    zn  = 0;
+    za  = 0;
+    zs1 = 0;
+    zs2 = 0;
+    zs3 = 0;
+    zs4 = 0;
+    zs5 = 0;
+    one = 1;
+P1:
+    if (i < 0) {
+        goto P1n;
+    }
+    if (i < 3) {
+        goto P1ld;
+    }
+P1n:
+    obj = (u8 *) zn;
+    goto P1c;
+P1ld:
+    obj = *(u8 **) (tab + i * 4 + 0x54);
+P1c:
+    if (obj == 0) {
+        goto P1next;
+    }
+    sv = ((Obj *) obj)->unk_f0;
+    if (sv < 4) {
+        goto P1a;
+    }
+    if (sv <= 8) {
+        a = one;
+        goto P1c8;
+    }
+P1a:
+    if (sv == 87) {
+        a = one;
+        goto P1c8;
+    }
+    x = ((Obj *) obj)->unk_ea;
+    if (x < 15) {
+        goto P1b;
+    }
+    if (x <= 75) {
+        a = one;
+        goto P1c8;
+    }
+P1b:
+    if (x < 0x119) {
+        goto P1c4;
+    }
+    if (x <= 316) {
+        a = one;
+        goto P1c8;
+    }
+P1c4:
+    a = za;
+P1c8:
+    if (a != 0) {
+        x2 = zs5;
+        goto P1sel;
+    }
+    x2 = ((Obj *) obj)->unk_ea;
+    if (x2 < 0x478) {
+        goto P1f4;
+    }
+    if (x2 <= 0x47e) {
+        x2 = zs4;
+        goto P1sel;
+    }
+P1f4:
+    if (x2 < 0x4c7) {
+        goto P1h;
+    }
+    if (x2 <= 0x4ca) {
+        x2 = zs3;
+        goto P1sel;
+    }
+P1h:
+    if (sv == 83) {
+        x2 = zs2;
+        goto P1sel;
+    }
+    if (sv == 84) {
+        x2 = zs1;
+    } else {
+        x2 = one;
+    }
+P1sel:
+    if (x2 == 0) {
+        ok = 0;
+        goto DONE1;
+    }
+P1next:
+    i = (s8) (i + 1);
+    if (i < 3) {
+        goto P1;
+    }
+    ok = 1;
+DONE1:
+    if (ok == 0) {
+        goto END;
+    }
+    pi  = 0;
+    pzn = 0;
+    pza = 0;
+    zs1 = 0;
+    zs2 = 0;
+    zs3 = 0;
+    pz4 = 0;
+    pz5 = 0;
+    zst = 0;
+P2:
+    pone = 1;
+P2X:
+    if (pi < 0) {
+        goto P2n;
+    }
+    if (pi < 3) {
+        goto P2ld;
+    }
+P2n:
+    pobj = (u8 *) pzn;
+    goto P2c;
+P2ld:
+    pobj = *(u8 **) (*(u8 **) data_0214f384 + pi * 4 + 0x54);
+P2c:
+    if (pobj == 0) {
+        goto P2next;
+    }
+    SwapByte(1, (u8 *) (pobj + 0xaa));
+    SwapByte(1, (u8 *) (pobj + 0xd2));
+    *(u16 *) (((Unk1 *) pobj)->unk_9e8 + 0x24) = 0x2710;
+    psv                                        = ((Unk1 *) pobj)->unk_f0;
+    if (psv < 4) {
+        goto P2a;
+    }
+    if (psv <= 8) {
+        pa = pone;
+        goto P2c8;
+    }
+P2a:
+    if (psv == 87) {
+        pa = pone;
+        goto P2c8;
+    }
+    px = ((Unk1 *) pobj)->unk_ea;
+    if (px < 15) {
+        goto P2b;
+    }
+    if (px <= 75) {
+        pa = pone;
+        goto P2c8;
+    }
+P2b:
+    if (px < 0x119) {
+        goto P2c4;
+    }
+    if (px <= 316) {
+        pa = pone;
+        goto P2c8;
+    }
+P2c4:
+    pa = pza;
+P2c8:
+    if (pa != 0) {
+        psel = pz5;
+        goto P2sel;
+    }
+    psel = ((Unk1 *) pobj)->unk_ea;
+    if (psel < 0x478) {
+        goto P2f4;
+    }
+    if (psel <= 0x47e) {
+        psel = pz4;
+        goto P2sel;
+    }
+P2f4:
+    if (psel < 0x4c7) {
+        goto P2h;
+    }
+    if (psel <= 0x4ca) {
+        psel = zs3;
+        goto P2sel;
+    }
+P2h:
+    if (psv == 83) {
+        psel = zs2;
+        goto P2sel;
+    }
+    if (psv == 84) {
+        psel = zs1;
+    } else {
+        psel = pone;
+    }
+P2sel:
+    if (psel == 0) {
+        goto P2next;
+    }
+    SwapByte(1, (u8 *) (pobj + 0xa8));
+    ((Unk1 *) pobj)->unk_112 = 0;
+    ((Unk1 *) pobj)->unk_f0  = 1;
+    SwapByte(0, (u8 *) (pobj + 0xa5));
+P2next:
+    pi = (s8) (pi + 1);
+    if (pi < 3) {
+        goto P2;
+    }
+END:
+    *(u16 *) (*(u8 **) data_0214f384 + 0x26) = 0;
+}

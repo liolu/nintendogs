@@ -1,17 +1,23 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020f1f44 from projets/nintendogs-shiba-friends/src/donor/func_020f1f44.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed short s16;
-typedef signed int s32;
-extern s32 data_02159224[];
+/* compiler: 1.2/base */
+/* func_020a3238 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
 extern u8 data_0212fd48[];
+
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+    u8 unk_06[0x32];
+    int unk_38;
+} Obj;
+
 extern void func_02073738(int a, int b, int c);
 extern void func_020712b8(int a, int b);
 extern void func_02070f98(int a, int b, int c);
 extern void func_02071160(int a, int b, int c);
+
 void func_020a33d8(int param_1) {
     u8 bVar1;
     int *piVar10;
@@ -22,28 +28,28 @@ void func_020a33d8(int param_1) {
     s16 *psVar4;
     int *piVar3;
     int iVar6;
-    u8 *G;
+    Obj *G;
     int *a12;
     int *a32;
 
     if (param_1 == 0) {
         return;
     }
-    G     = (u8 *) data_02159224;
-    iVar6 = *(s16 *) (G + 4);
-    a12   = (int *) (G + 12);
-    a32   = (int *) (G + 32);
+    G     = (Obj *) ((u8 *) data_02159224);
+    iVar6 = G->unk_04;
+    a12   = (int *) ((u8 *) G + 12);
+    a32   = (int *) ((u8 *) G + 32);
     if (iVar6 == 3) {
-        *(int *) (G + 0x38) = 1;
+        G->unk_38 = 1;
     }
     bVar1      = data_0212fd48[iVar6];
-    piVar10    = *(int **) G;
+    piVar10    = *(int **) (u8 *) G;
     a12[iVar6] = a12[iVar6] + param_1;
     piVar8     = a12 + iVar6;
-    piVar5     = (int *) (G + 8);
+    piVar5     = (int *) ((u8 *) G + 8);
     piVar7     = a32 + iVar6;
-    psVar4     = (s16 *) (G + 60);
-    piVar3     = (int *) (G + 64);
+    psVar4     = (s16 *) ((u8 *) G + 60);
+    piVar3     = (int *) ((u8 *) G + 64);
     if (param_1 > 0) {
         iVar6 = *piVar7;
         if (*piVar8 >= (s32) (*(u16 *) ((u8 *) piVar10 + 4 + (u32) iVar6 * 8) * 0x20)) {

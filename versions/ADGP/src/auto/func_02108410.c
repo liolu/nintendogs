@@ -1,14 +1,27 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
 
-extern void *data_0215bca8;
-extern void *data_0215bdfc;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x48];
+    s32 unk_48;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xb8];
+    s32 unk_b8;
+    u8 unk_bc[0x1c60];
+    s32 unk_1d1c;
+    u8 unk_1d20[0xf448];
+    s32 unk_11168;
+} Obj;
 
 void func_02108410(s32 arg0) {
-    M2C_FIELD(data_0215bca8, s32 *, 0x1D1C) = 2;
-    if (M2C_FIELD(data_0215bca8, s32 *, 0xB8) == 2) {
-        M2C_FIELD(data_0215bdfc, s32 *, 0x48) = 1;
+    ((Obj *) data_0215bca8)->unk_1d1c = 2;
+    if (((Obj *) data_0215bca8)->unk_b8 == 2) {
+        ((Unk1 *) data_0215bdfc)->unk_48 = 1;
     }
-    M2C_FIELD(data_0215bca8, s32 *, 0x11168) = arg0;
+    ((Obj *) data_0215bca8)->unk_11168 = arg0;
 }

@@ -1,26 +1,41 @@
-/* compiler: 1.2/sp2p3 */
-/* func_0209dce4 from projets/nintendogs-dachshund/src/auto/func_0209dce4.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_020712e0(M2C_UNK);
-extern M2C_UNK data_02158fac;
-extern M2C_UNK data_02158fb4;
-extern M2C_UNK data_02158fb8;
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+extern s32 data_02158fb4;
+
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+    u8 unk_08[0x8];
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+    u8 unk_20[0x4];
+    s32 unk_24;
+    s32 unk_28;
+    s32 unk_2c;
+} Obj;
+
+void func_020712e0(M2C_UNK);
+
 void func_0209dce4(void) {
     func_020712e0((s32) &data_02158fb4);
     func_020712e0((s32) &data_02158fb8);
-    (*(s16 *) ((s8 *) (&data_02158fac) + (0)))    = -1;
-    (*(s16 *) ((s8 *) (&data_02158fac) + (2)))    = 0;
-    (*(s16 *) ((s8 *) (&data_02158fac) + (4)))    = -1;
-    (*(s16 *) ((s8 *) (&data_02158fac) + (6)))    = -1;
-    (*(s32 *) ((s8 *) (&data_02158fac) + (0x10))) = 0;
-    (*(s32 *) ((s8 *) (&data_02158fac) + (0x14))) = 0;
-    (*(s32 *) ((s8 *) (&data_02158fac) + (0x18))) = 0;
-    (*(s32 *) ((s8 *) (&data_02158fac) + (0x1C))) = 0;
-    (*(s32 *) ((s8 *) (&data_02158fac) + (0x24))) = 0;
-    (*(s32 *) ((s8 *) (&data_02158fac) + (0x28))) = 0;
-    (*(s32 *) ((s8 *) (&data_02158fac) + (0x2C))) = 0;
+    ((Obj *) &data_02158fac)->unk_00 = -1;
+    ((Obj *) &data_02158fac)->unk_02 = 0;
+    ((Obj *) &data_02158fac)->unk_04 = -1;
+    ((Obj *) &data_02158fac)->unk_06 = -1;
+    ((Obj *) &data_02158fac)->unk_10 = 0;
+    ((Obj *) &data_02158fac)->unk_14 = 0;
+    ((Obj *) &data_02158fac)->unk_18 = 0;
+    ((Obj *) &data_02158fac)->unk_1c = 0;
+    ((Obj *) &data_02158fac)->unk_24 = 0;
+    ((Obj *) &data_02158fac)->unk_28 = 0;
+    ((Obj *) &data_02158fac)->unk_2c = 0;
 }

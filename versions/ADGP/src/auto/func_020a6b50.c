@@ -1,17 +1,12 @@
-/* func_020a6b50 from projets/nintendogs-dachshund/src/auto/func_020a6b50.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK data_02142300;
-extern M2C_UNK data_02142308;
-extern M2C_UNK data_02142310;
-extern M2C_UNK data_02142318;
-extern M2C_UNK data_02142320;
-extern M2C_UNK data_02142328;
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
 s32 func_020a6b50(s32 arg0) {
     M2C_UNK *var_r1;
 
-    var_r1 = ((void *) 0);
+    var_r1 = NULL;
     switch (arg0) {
         default:
             break;

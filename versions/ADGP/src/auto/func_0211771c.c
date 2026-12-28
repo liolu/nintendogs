@@ -1,7 +1,11 @@
-/* func_0211771c from projets/nintendogs-dachshund/src/auto/func_0211771c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef long s32;
-void func_0211771c(s32 arg0) {
-    (*(s32 *) ((s8 *) (arg0) + (0x1C))) = 4;
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x1c];
+    s32 unk_1c;
+} Obj;
+
+void func_0211771c(Obj *arg0) {
+    arg0->unk_1c = 4;
 }

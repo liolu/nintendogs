@@ -1,50 +1,56 @@
-/* compiler: 1.2/sp2p3 */
-/* func_020d3938 from projets/nintendogs-dachshund/src/auto/func_020d3938.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern M2C_UNK func_020bc230(void);
-extern M2C_UNK func_020c8e20(M2C_UNK);
-extern void func_020c992c(M2C_UNK, M2C_UNK);
-void func_020d3938(s32 arg0) {
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    s32 unk_00;
+    s16 unk_04;
+    u8 unk_06[0x52];
+    s32 unk_58;
+    s16 unk_5c;
+} Obj;
+
+M2C_UNK func_020bc230(void);
+M2C_UNK func_020c8e20(M2C_UNK);
+void func_020c992c(M2C_UNK, M2C_UNK);
+
+void func_020d3938(Obj *arg0) {
     s32 temp_r0;
     s32 temp_r0_2;
 
     if (func_020bc230() == 0xA) {
-        (*(s32 *) ((s8 *) (arg0) + (0))) = 0;
-        temp_r0                          = (*(s32 *) ((s8 *) (arg0) + (0)));
-        switch (temp_r0) {
-            case 0:
-                (*(s16 *) ((s8 *) (arg0) + (4))) = 0;
+        arg0->unk_00 = 0;
+        temp_r0      = arg0->unk_00;
+        switch (temp_r0) {                          /* switch 1; irregular */
+            case 0:                                     /* switch 1 */
+                arg0->unk_04 = 0;
                 return;
-            case 1:
-                (*(s16 *) ((s8 *) (arg0) + (0x5C))) = (s16) func_020c8e20(-1);
+            case 1:                                     /* switch 1 */
+                arg0->unk_5c = (s16) func_020c8e20(-1);
                 return;
-            case 2:
-                (*(s16 *) ((s8 *) (arg0) + (0x5C))) = (s16) func_020c8e20(-1);
-                func_020c992c(arg0 + 8, (s32) (*(s16 *) ((s8 *) (arg0) + (0x5C))));
-                (*(s32 *) ((s8 *) (arg0) + (0x58))) = 0;
+            case 2:                                     /* switch 1 */
+                arg0->unk_5c = (s16) func_020c8e20(-1);
+                func_020c992c((s32) arg0 + 8, (s32) arg0->unk_5c);
+                arg0->unk_58 = 0;
                 return;
         }
     } else {
         if (func_020bc230() != 0xB) {
             return;
         }
-        (*(s32 *) ((s8 *) (arg0) + (0))) = 2;
-        temp_r0_2                        = (*(s32 *) ((s8 *) (arg0) + (0)));
-        switch (temp_r0_2) {
-            case 0:
-                (*(s16 *) ((s8 *) (arg0) + (4))) = 0;
+        arg0->unk_00 = 2;
+        temp_r0_2    = arg0->unk_00;
+        switch (temp_r0_2) {                        /* switch 2; irregular */
+            case 0:                                     /* switch 2 */
+                arg0->unk_04 = 0;
                 return;
-            case 1:
-                (*(s16 *) ((s8 *) (arg0) + (0x5C))) = (s16) func_020c8e20(-1);
+            case 1:                                     /* switch 2 */
+                arg0->unk_5c = (s16) func_020c8e20(-1);
                 return;
-            case 2:
-                (*(s16 *) ((s8 *) (arg0) + (0x5C))) = (s16) func_020c8e20(-1);
-                func_020c992c(arg0 + 8, (s32) (*(s16 *) ((s8 *) (arg0) + (0x5C))));
-                (*(s32 *) ((s8 *) (arg0) + (0x58))) = 0;
+            case 2:                                     /* switch 2 */
+                arg0->unk_5c = (s16) func_020c8e20(-1);
+                func_020c992c((s32) arg0 + 8, (s32) arg0->unk_5c);
+                arg0->unk_58 = 0;
                 return;
         }
     }

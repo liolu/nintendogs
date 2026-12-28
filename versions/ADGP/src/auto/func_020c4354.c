@@ -1,23 +1,32 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0210e0f8 from projets/nintendogs-shiba-friends/src/donor/func_0210e0f8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef signed int s32;
-extern s32 data_021428e0;
-extern s32 data_021428b8;
-extern s32 data_021428d4;
-extern s32 data_021428d8;
-extern s32 data_021428c4;
-extern s32 data_021428c0;
-extern s32 data_021428dc;
-extern s32 data_021428bc;
-extern s32 data_0214295c;
-extern s32 data_021428d0;
-extern s32 data_021428c8;
-extern s32 data_02142924;
-void func_020c4354(u8 *param_1, u8 *param_2, u8 *param_3, s32 param_4) {
-    s32 a   = *(s32 *) (param_2 + 8);
-    u8 *iv3 = *(u8 **) (param_1 + 0x214);
+/* compiler: 1.2/base */
+/* func_020c42e8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x10];
+    s32 unk_10;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x214];
+    u8 *unk_214;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+} Obj;
+
+void func_020c4354(Unk1 *param_1, Obj *param_2, Unk2 *param_3, s32 param_4) {
+    s32 a     = param_2->unk_08;
+    Unk3 *iv3 = (Unk3 *) (param_1->unk_214);
     s32 r;
     s32 t;
     if (a <= 0) {
@@ -31,7 +40,7 @@ void func_020c4354(u8 *param_1, u8 *param_2, u8 *param_3, s32 param_4) {
     } else if (param_4 > data_021428b8) {
         r = 12;
     } else {
-        t = *(s32 *) (param_3 + 4);
+        t = param_3->unk_04;
         if (t < data_021428d4) {
             r = 11;
         } else if (t < data_021428d8) {
@@ -62,43 +71,43 @@ void func_020c4354(u8 *param_1, u8 *param_2, u8 *param_3, s32 param_4) {
     }
     switch (r) {
         case 0:
-            *(s32 *) (iv3 + 0x10) = 0;
+            iv3->unk_10 = 0;
             return;
         case 1:
-            *(s32 *) (iv3 + 0x10) = 3;
+            iv3->unk_10 = 3;
             return;
         case 2:
-            *(s32 *) (iv3 + 0x10) = 5;
+            iv3->unk_10 = 5;
             return;
         case 3:
-            *(s32 *) (iv3 + 0x10) = 6;
+            iv3->unk_10 = 6;
             return;
         case 4:
-            *(s32 *) (iv3 + 0x10) = 5;
+            iv3->unk_10 = 5;
             return;
         case 5:
-            *(s32 *) (iv3 + 0x10) = 7;
+            iv3->unk_10 = 7;
             return;
         case 6:
-            *(s32 *) (iv3 + 0x10) = 4;
+            iv3->unk_10 = 4;
             return;
         case 7:
-            *(s32 *) (iv3 + 0x10) = 2;
+            iv3->unk_10 = 2;
             return;
         case 8:
-            *(s32 *) (iv3 + 0x10) = 8;
+            iv3->unk_10 = 8;
             return;
         case 9:
-            *(s32 *) (iv3 + 0x10) = 9;
+            iv3->unk_10 = 9;
             return;
         case 10:
-            *(s32 *) (iv3 + 0x10) = 2;
+            iv3->unk_10 = 2;
             return;
         case 11:
-            *(s32 *) (iv3 + 0x10) = 1;
+            iv3->unk_10 = 1;
             return;
         case 12:
-            *(s32 *) (iv3 + 0x10) = 2;
+            iv3->unk_10 = 2;
             return;
         default:
             return;

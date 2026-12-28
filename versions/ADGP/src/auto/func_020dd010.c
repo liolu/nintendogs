@@ -1,18 +1,18 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020f5050 from projets/nintendogs-shiba-friends/src/donor/func_020f5050.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
+/* compiler: 1.2/base */
+/* func_020dcfa4 from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef struct {
     s32 w[4];
 } Slot;
 typedef struct {
     s32 w[6];
 } Ent;
+typedef volatile s32 vs32;
+
 extern s32 func_020dc314(u8 *p, Ent *e);
 extern s32 func_020db678(u8 *p, Ent *e);
+
 u8 *func_020dd010(u8 *param_1, u8 *param_2) {
     s32 k;
     s32 pos;

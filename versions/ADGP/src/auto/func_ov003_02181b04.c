@@ -1,0 +1,72 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_02181ca4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x11c];
+    u16 unk_11c;
+    u16 unk_11e;
+} Obj;
+
+extern s32 func_02028130(u8 *p);
+extern s32 func_020ab0a8(u8 *a, u8 *b, s32 c);
+extern s32 func_0202dddc(u8 *p);
+extern void func_ov003_0218ba68(u8 *p, s32 a);
+extern void func_0202f9b4(u8 *p);
+extern s32 func_0203567c(u8 *p);
+extern void func_0203e908(u8 *p, s32 a);
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
+}
+
+void func_ov003_02181b04(u8 *param_1) {
+    s32 iVar2;
+    s32 iVar3;
+
+    iVar2 = func_02028130(param_1);
+    iVar3 = func_02028130(param_1);
+    iVar2 = func_020ab0a8(((u8 *) data_0214f380), param_1 + 0x378,
+                          ((s32) (((s64) (((s32) (((s64) iVar3 * (iVar2) + 0x800) >> 12))) * (0x1004) + 0x800) >> 12)));
+    if (iVar2 != 0) {
+        goto L14c;
+    }
+    iVar2 = func_02028130(param_1);
+    iVar3 = func_02028130(param_1);
+    iVar2 = func_020ab0a8(((u8 *) data_0214f380), param_1 + 900,
+                          ((s32) (((s64) (((s32) (((s64) iVar3 * (iVar2) + 0x800) >> 12))) * (0x14d2) + 0x800) >> 12)));
+    if (iVar2 != 0) {
+        goto L14c;
+    }
+    iVar2 = func_02028130(param_1);
+    iVar3 = func_02028130(param_1);
+    iVar2 = func_020ab0a8(((u8 *) data_0214f380), param_1 + 0x348,
+                          ((s32) (((s64) (((s32) (((s64) iVar3 * (iVar2) + 0x800) >> 12))) * (0x14d2) + 0x800) >> 12)));
+    if (iVar2 == 0) {
+        goto L164;
+    }
+L14c:
+    ((Obj *) param_1)->unk_11c = 0;
+    ((Obj *) param_1)->unk_11e = 1;
+    goto after;
+L164:
+    ((Obj *) param_1)->unk_11c = 1;
+    ((Obj *) param_1)->unk_11e = 0;
+after:
+    if (((Obj *) param_1)->unk_11c == 0) {
+        SwapByte(1, param_1 + 0xb9);
+    } else {
+        SwapByte(0, param_1 + 0xb9);
+    }
+    iVar2 = func_0202dddc(param_1);
+    func_ov003_0218ba68(param_1, iVar2);
+    func_0202f9b4(param_1);
+    iVar2 = func_0203567c(param_1);
+    if (iVar2 != 0) {
+        func_0203e908(param_1, 0xec);
+    }
+}
