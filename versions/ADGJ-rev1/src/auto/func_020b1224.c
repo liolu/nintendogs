@@ -1,34 +1,41 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_020b8b0c(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-extern void *data_02153894;
+#include "globals.h"
 
-void func_020b1224(s32 *arg0) {
-    M2C_UNK var_r2;
-    M2C_UNK var_r2_2;
-    M2C_UNK var_r2_3;
-    M2C_UNK var_r2_4;
+typedef struct {
+    u8 unk_00[0x19c];
+    s32 unk_19c;
+} Obj;
 
-    var_r2                                 = 1;
-    M2C_FIELD(data_02153894, s32 *, 0x19C) = 1;
-    if (*arg0 != 1) {
+void func_020b8b0c(M2C_UNK, M2C_UNK, M2C_UNK);
+
+void func_020b1224(s32 arg0) {
+    s32 var_r2;
+    s32 var_r2_2;
+    s32 var_r2_3;
+    s32 var_r2_4;
+
+    var_r2                           = 1;
+    ((Obj *) data_02153894)->unk_19c = 1;
+    if (*(M2C_UNK *) arg0 != 1) {
         var_r2 = 0;
     }
     func_020b8b0c(0, 2, var_r2);
-    if (*arg0 == 2) {
+    if (*(M2C_UNK *) arg0 == 2) {
         var_r2_2 = 1;
     } else {
         var_r2_2 = 0;
     }
     func_020b8b0c(0, 1, var_r2_2);
-    if (*arg0 == 3) {
+    if (*(M2C_UNK *) arg0 == 3) {
         var_r2_3 = 1;
     } else {
         var_r2_3 = 0;
     }
     func_020b8b0c(0, 0, var_r2_3);
-    if (*arg0 == 4) {
+    if (*(M2C_UNK *) arg0 == 4) {
         var_r2_4 = 1;
     } else {
         var_r2_4 = 0;

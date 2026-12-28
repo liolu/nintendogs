@@ -1,12 +1,12 @@
 #include "m2c.h"
 
+#include "globals.h"
+
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02081348();
 extern void func_0208135c();
 extern void func_020813d8();
 extern void func_020c7cd8();
-extern char data_02154c4c[];
-extern char data_02154c58[];
 // clang-format off
 asm void func_020c78dc(void) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}

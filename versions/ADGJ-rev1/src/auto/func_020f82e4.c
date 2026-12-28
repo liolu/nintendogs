@@ -1,83 +1,62 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020e0240 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void _u32_div_f();
-extern void func_020f7f2c();
-extern char data_02147400[];
-extern char data_021558d8[];
-// clang-format off
-asm void func_020f82e4(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0xc
-    ldr r4, =data_02147400
-    ldr r6, =0xcccccccd
-    ldr r5, [r4, #0x0]
-    mov r4, r2
-    umull r2, r8, r5, r6
-    add r10, r0, #0xc
-    mov r8, r8, lsr #0x5
-    add r6, r1, #0xc
-    mov r0, r4
-    mov r1, r8
-    mov r7, r3
-    bl _u32_div_f
-    cmp r4, r7
-    mul r9, r0, r8
-    addhs sp, sp, #0xc
-    ldmhsfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxhs lr
-    cmp r4, r5
-    addhs sp, sp, #0xc
-    ldmhsfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxhs lr
-    cmp r7, r5
-    addhi sp, sp, #0xc
-    ldmhifd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxhi lr
-    ldr r1, =data_021558d8
-    mov r2, r0, lsl #0x2
-    add r0, r1, r0, lsl #0x2
-    ldrh r3, [r1, r2]
-    ldrh r2, [r0, #0x2]
-    mov r1, r9, lsr #0x1
-    ldr r0, [sp, #0x30]
-    add r1, r1, #0x4
-    bic r7, r7, #0x1
-    strh r3, [sp, #0x0]
-    strh r2, [sp, #0x2]
-    cmp r9, r7
-    add r5, sp, #0x0
-    add r10, r10, r1
-    add r6, r6, r0
-    addhs sp, sp, #0xc
-    ldmhsfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxhs lr
-    bic r8, r4, #0x1
-    add r11, sp, #0x4
-    mov r4, #0x2
-L_020f83a4:
-    mov r0, r10
-    mov r1, r11
-    mov r2, r4
-    mov r3, r5
-    bl func_020f7f2c
-    cmp r9, r8
-    add r10, r10, #0x1
-    blo L_020f83e4
-    ldrsh r0, [sp, #0x4]
-    add r1, r6, #0x1
-    mov r0, r0, asr #0x8
-    swpb r0, r0, [r6]
-    add r6, r6, #0x2
-    ldrsh r0, [sp, #0x6]
-    mov r0, r0, asr #0x8
-    swpb r0, r0, [r1]
-L_020f83e4:
-    add r9, r9, #0x2
-    cmp r9, r7
-    blo L_020f83a4
-    add sp, sp, #0xc
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+#include "globals.h"
+
+extern u32 data_02147400;
+
+typedef struct {
+    s16 a;
+    s8 b;
+    s8 c;
+} Ent;
+
+extern void func_020f7f2c(u8 *dst, s16 *buf, u32 n, Ent *cur);
+
+void func_020f82e4(u8 *param_1, u8 *param_2, u32 from, u32 to, s32 param_5) {
+    u8 *o;
+    u32 i;
+    u32 n;
+    u32 total;
+    u32 idx;
+    Ent cur;
+    s16 v[2];
+    u32 f2;
+    u32 m;
+    u8 *dst;
+
+    o     = param_1 + 12;
+    dst   = param_2 + 12;
+    total = data_02147400;
+    n     = total / 40;
+    idx   = from / n;
+    i     = idx * n;
+    if (from >= to) {
+        return;
+    }
+    if (from >= total) {
+        return;
+    }
+    if (to > total) {
+        return;
+    }
+    cur = ((Ent *) data_021558d8)[idx];
+    o += (i >> 1) + 4;
+    dst += param_5;
+    m = to & ~1;
+    if (i >= m) {
+        return;
+    }
+    f2 = from & ~1;
+    do {
+        func_020f7f2c(o, v, 2, &cur);
+        o++;
+        if (i >= f2) {
+            dst[0] = (u8) (v[0] >> 8);
+            dst[1] = (u8) (v[1] >> 8);
+            dst += 2;
+        }
+        i += 2;
+    } while (i < m);
 }
-// clang-format on

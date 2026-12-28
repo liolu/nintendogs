@@ -1,8 +1,10 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_02121eb4(s32, M2C_UNK);                /* extern */
-extern s32 data_0215607c;
+#include "globals.h"
+
+void func_02121eb4(M2C_UNK, M2C_UNK);
 
 void func_02105d08(s32 arg0) {
     switch (arg0) {                                 /* irregular */

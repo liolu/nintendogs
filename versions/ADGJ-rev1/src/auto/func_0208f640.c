@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+s32 func_020c9538();                                /* extern */
 s32 func_0208f708(M2C_UNK);                         /* extern */
 s32 func_0208f768(M2C_UNK);                         /* extern */
 s32 func_0208f7c8(M2C_UNK);                         /* extern */
-s32 func_020c9538();                                /* extern */
 
 s32 func_0208f640(u32 arg0, M2C_UNK arg1) {
     s32 var_r2;

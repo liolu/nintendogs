@@ -1,3 +1,4 @@
+#include "engine.h"
 #include "m2c.h"
 
 s32 func_0206b6a4(void) {

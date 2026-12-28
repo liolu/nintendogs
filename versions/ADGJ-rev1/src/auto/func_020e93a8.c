@@ -1,12 +1,18 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_ov003_02157d50();                      /* extern */
+typedef struct {
+    u8 unk_00[0x214];
+    s32 *unk_214;
+} Obj;
 
-void func_020e93a8(void *arg0) {
+void func_ov003_02157d50(void);
+
+void func_020e93a8(Obj *arg0) {
     s32 *temp_r1;
 
-    temp_r1 = M2C_FIELD(arg0, s32 **, 0x214);
+    temp_r1 = arg0->unk_214;
     if (*temp_r1 != 0) {
         return;
     }

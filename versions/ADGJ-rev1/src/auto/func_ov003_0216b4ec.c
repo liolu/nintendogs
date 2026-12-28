@@ -1,7 +1,12 @@
 #include "m2c.h"
 
-s32 func_ov003_0216b4ec(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0xA4) != 0) {
+typedef struct {
+    u8 unk_00[0xa4];
+    u8 unk_a4;
+} Obj;
+
+s32 func_ov003_0216b4ec(Obj *arg0) {
+    if (arg0->unk_a4 != 0) {
         return 1;
     }
     return 0;

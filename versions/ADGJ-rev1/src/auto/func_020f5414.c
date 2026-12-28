@@ -1,7 +1,8 @@
+#include "engine.h"
 #include "m2c.h"
 
-void func_020f5414(s32 *arg0) {
-    if (arg0 != NULL) {
-        *arg0 = 0;
+void func_020f5414(s32 arg0) {
+    if (arg0 != 0) {
+        *(M2C_UNK *) arg0 = 0;
     }
 }

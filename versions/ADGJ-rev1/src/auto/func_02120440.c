@@ -1,14 +1,16 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_02120180();                            /* extern */
-extern s16 data_02157b40;
-extern s16 data_02157b44;
-extern s16 data_02157b48;
-extern s32 data_02157b4c;
-extern s32 data_02157b50;
+#include "globals.h"
+
 extern s32 data_02157b54;
+extern s32 data_02157b50;
 extern s32 data_02157b5c;
+extern s32 data_02157b4c;
+extern s16 data_02157b48;
+
+void func_02120180(void);
 
 void func_02120440(void) {
     func_02120180();

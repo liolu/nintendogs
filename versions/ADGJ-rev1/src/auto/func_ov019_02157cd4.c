@@ -1,10 +1,9 @@
-#include "engine.h"
 #include "m2c.h"
 
-void func_020c5014(M2C_UNK);
+#include "globals.h"
 
-extern void *data_ov019_02158180;
+M2C_UNK func_020c5014(s32);                         /* extern */
 
 void func_ov019_02157cd4(void) {
-    func_020c5014(M2C_FIELD(data_ov019_02158180, s32 *, 0x0));
+    func_020c5014(*data_ov019_02158180);
 }

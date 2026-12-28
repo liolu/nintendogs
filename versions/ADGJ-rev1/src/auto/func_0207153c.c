@@ -1,7 +1,8 @@
+#include "engine.h"
 #include "m2c.h"
 
-extern s16 data_0214eae0;
+#include "globals.h"
 
-s16 func_0207153c(void) {
-    return data_0214eae0;
+s32 func_0207153c(void) {
+    return (s32) data_0214eae0;
 }

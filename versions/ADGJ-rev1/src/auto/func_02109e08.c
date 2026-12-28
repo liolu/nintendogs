@@ -1,32 +1,46 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_020bfe80 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02068380();
-// clang-format off
-asm void func_02109e08(void) {
-    stmfd sp!, {r4, lr}
-    movs r4, r0
-    beq L_02109e2c
-    mov r1, #0x0
-    str r1, [r4, #0x30]
-    str r1, [r4, #0x34]
-    add r0, r4, #0x3c
-    str r1, [r4, #0x38]
-    bl func_02068380
-L_02109e2c:
-    ldr r1, [r4, #0x18c]
-    cmp r1, #0x0
-    ldmeqfd sp!, {r4, lr}
-    bxeq lr
-    ldrh r0, [r1, #0x20]
-    orr r0, r0, #0x1
-    strh r0, [r1, #0x20]
-    ldr r1, [r4, #0x18c]
-    ldrb r0, [r1, #0x1]
-    add r1, r1, #0x1
-    orr r0, r0, #0x1
-    swpb r0, r0, [r1]
-    ldmfd sp!, {r4, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x30];
+    u32 unk_30;
+    u32 unk_34;
+    u32 unk_38;
+    u8 unk_3c[0x150];
+    u8 *unk_18c;
+} Obj;
+
+extern u32 *func_02068380(u32 *p);
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) (p) = (u8) (v);
+    return old;
 }
-// clang-format on
+
+void func_02109e08(u8 *param_1) {
+    u32 *puVar2;
+    u8 *iv;
+    if ((u32) param_1 == 0) {
+        puVar2 = (u32 *) param_1;
+    } else {
+        ((Obj *) param_1)->unk_30 = 0;
+        ((Obj *) param_1)->unk_34 = 0;
+        ((Obj *) param_1)->unk_38 = 0;
+        puVar2                    = func_02068380((u32 *) (param_1 + 0x3c));
+    }
+    iv = ((Obj *) param_1)->unk_18c;
+    if (iv == NULL) {
+        return;
+    }
+    ((Unk1 *) iv)->unk_20 = ((Unk1 *) iv)->unk_20 | 1;
+    iv                    = ((Obj *) param_1)->unk_18c;
+    (u32 *) (u32) SwapByte((u32) (iv[1] | 1), (u8 *) (iv + 1));
+    return;
+}

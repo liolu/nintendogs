@@ -1,18 +1,36 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_01ffec9c(void *);                      /* extern */
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk2;
 
-void func_0208f828(void *arg0) {
-    void *temp_r1;
-    void *temp_r2;
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
 
-    if (M2C_FIELD(arg0, s32 *, 0x88) != 0) {
-        temp_r1                      = M2C_FIELD(arg0, void **, 0x1C);
-        M2C_FIELD(temp_r1, s32 *, 4) = (s32) (M2C_FIELD(temp_r1, s32 *, 4) | 1);
+typedef struct {
+    u8 unk_00[0x1c];
+    void *unk_1c;
+    u8 unk_20[0x68];
+    s32 unk_88;
+} Obj;
+
+void func_01ffec9c(M2C_UNK);
+
+void func_0208f828(Obj *arg0) {
+    Unk1 *temp_r1;
+    Unk2 *temp_r2;
+
+    if (arg0->unk_88 != 0) {
+        temp_r1         = (Unk1 *) (arg0->unk_1c);
+        temp_r1->unk_04 = (s32) (temp_r1->unk_04 | 1);
     }
-    func_01ffec9c(arg0);
-    temp_r2                      = M2C_FIELD(arg0, void **, 0x1C);
-    M2C_FIELD(temp_r2, s32 *, 4) = (s32) (M2C_FIELD(temp_r2, s32 *, 4) & ~1);
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    func_01ffec9c((s32) arg0);
+    temp_r2         = (Unk2 *) (arg0->unk_1c);
+    temp_r2->unk_04 = (s32) (temp_r2->unk_04 & ~1);
+    arg0->unk_88    = 0;
 }

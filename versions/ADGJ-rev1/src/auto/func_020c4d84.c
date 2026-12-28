@@ -1,8 +1,10 @@
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_0207d698(s32, M2C_UNK);                /* extern */
-extern s32 *data_02154c34;
+#include "globals.h"
 
-void func_020c4d84(M2C_UNK arg0) {
-    func_0207d698(*data_02154c34, arg0);
+void func_0207d698(M2C_UNK, M2C_UNK);
+
+void func_020c4d84(s32 arg0) {
+    func_0207d698(*((s32 *) data_02154c34), arg0);
 }

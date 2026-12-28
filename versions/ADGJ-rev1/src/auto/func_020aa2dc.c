@@ -1,7 +1,14 @@
+#include "engine.h"
 #include "m2c.h"
 
-void func_020aa2dc(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x64) = 0;
+typedef struct {
+    s32 unk_00;
+    u8 unk_04[0x60];
+    s32 unk_64;
+} Obj;
+
+void func_020aa2dc(Obj *arg0) {
+    if (arg0->unk_00 != 0) {
+        arg0->unk_64 = 0;
     }
 }

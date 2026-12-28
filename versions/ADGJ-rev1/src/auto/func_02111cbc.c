@@ -1,18 +1,24 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-extern void *data_02153704;
+#include "globals.h"
 
-s32 func_02111cbc(u32 arg0, s32 arg1) {
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+} Obj;
+
+s32 func_02111cbc(s32 arg0, s32 arg1) {
+    s32 var_r0;
     s32 var_r3;
-    u32 var_r0;
 
     var_r0 = arg0;
-    var_r3 = M2C_FIELD(data_02153704, s32 *, 0xC) + 0x1B34;
+    var_r3 = ((Obj *) data_02153704)->unk_0c + 0x1B34;
     if (arg1 < 0x800) {
         var_r3 -= 0x1000 - (arg1 * 2);
     }
-    if (var_r0 > 0x3CU) {
+    if ((u32) var_r0 > 0x3CU) {
         var_r0 = 0x3C;
     }
     return ((0x3C - var_r0) * 0x199) + var_r3;

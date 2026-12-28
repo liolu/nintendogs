@@ -1,48 +1,57 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_020e0114 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void _s32_div_f();
-extern void func_02080858();
-// clang-format off
-asm void func_020f81b8(void) {
-    stmfd sp!, {r4, r5, r6, lr}
-    mov r5, r0
-    cmp r1, #0x0
-    ldr r6, [sp, #0x10]
-    ldr r4, [sp, #0x14]
-    beq L_020f81ec
-    cmp r1, #0x1
-    beq L_020f81fc
-    cmp r1, #0x2
-    moveq r0, r6, lsl #0xd
-    moveq r6, r0, lsr #0x10
-    moveq r4, r4, lsr #0x3
-    b L_020f8208
-L_020f81ec:
-    mov r0, r6, lsl #0xe
-    mov r6, r0, lsr #0x10
-    mov r4, r4, lsr #0x2
-    b L_020f8208
-L_020f81fc:
-    mov r0, r6, lsl #0xf
-    mov r6, r0, lsr #0x10
-    mov r4, r4, lsr #0x1
-L_020f8208:
-    swpb r0, r1, [r5]
-    add r1, r5, #0x1
-    swpb r0, r2, [r1]
-    ldr r0, =0xffb0ff
-    mov r1, r3
-    strh r3, [r5, #0x2]
-    bl _s32_div_f
-    strh r0, [r5, #0x4]
-    mov r1, r4, lsl #0x2
-    strh r6, [r5, #0x6]
-    mov r0, r5
-    add r1, r1, #0xc
-    str r4, [r5, #0x8]
-    bl func_02080858
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u16 unk_04;
+    u16 unk_06;
+    u32 unk_08;
+} Obj;
+
+extern u32 _s32_div_f(u32 a, u32 b);
+extern void func_02080858(void *p, u32 size);
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+static inline void SwapR0(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
+}
+
+void func_020f81b8(u8 *param_1, s32 param_2, u8 param_3, u32 param_4, u32 param_5, u32 param_6) {
+    u32 uVar2;
+    u32 r;
+    u32 kk;
+
+    switch (param_2) {
+        case 0:
+            uVar2   = (param_5 << 14) >> 16;
+            param_6 = param_6 >> 2;
+            break;
+        case 1:
+            uVar2   = (param_5 << 15) >> 16;
+            param_6 = param_6 >> 1;
+            break;
+        case 2:
+            uVar2   = (param_5 << 13) >> 16;
+            param_6 = param_6 >> 3;
+            break;
+        default:
+            uVar2 = param_5;
+            break;
+    }
+    SwapByte((u32) param_2, (u8 *) param_1);
+    SwapR0(param_3, (u8 *) (param_1 + 1));
+    kk                        = (__typeof__(kk)) (0x00ffb0ff);
+    ((Obj *) param_1)->unk_02 = (u16) param_4;
+    r                         = _s32_div_f(kk, param_4);
+    ((Obj *) param_1)->unk_04 = (u16) r;
+    ((Obj *) param_1)->unk_06 = (u16) uVar2;
+    ((Obj *) param_1)->unk_08 = param_6;
+    func_02080858(param_1, param_6 * 4 + 0xc);
+}

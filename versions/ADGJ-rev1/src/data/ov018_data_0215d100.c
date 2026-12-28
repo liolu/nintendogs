@@ -1,14 +1,14 @@
 #include "m2c.h"
 extern u8 func_ov018_0215b73c[];
-extern u8 data_02078a38[];
-extern u8 data_02078b40[];
-extern u8 data_02078bc4[];
-extern u8 data_02078c48[];
-extern u8 data_02078ccc[];
-extern u8 data_02078d50[];
-extern u8 data_02078dd4[];
-extern u8 data_02078e58[];
-extern u8 data_02078f60[];
+extern u8 data_020792b0[];
+extern u8 data_020793b8[];
+extern u8 data_0207943c[];
+extern u8 data_020794c0[];
+extern u8 data_02079544[];
+extern u8 data_020795c8[];
+extern u8 data_0207964c[];
+extern u8 data_020796d0[];
+extern u8 data_020797d8[];
 extern u8 func_ov018_02159404[];
 extern u8 func_ov018_0215c874[];
 extern u8 func_ov018_02158fe4[];

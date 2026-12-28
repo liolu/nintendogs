@@ -13,7 +13,7 @@ data_ov008_021588a0 kind:data(any) addr:0x021588a0
 data_ov008_021588ac kind:data(any) addr:0x021588ac
 data_ov008_021588bc kind:data(any) addr:0x021588bc
 data_ov008_021588cc kind:data(any) addr:0x021588cc
+data_ov008_021588dc kind:data(any) addr:0x021588dc ambiguous
 data_ov008_021588e0 kind:data(any) addr:0x021588e0
 data_ov008_021588f0 kind:data(any) addr:0x021588f0
 data_ov008_02158900 kind:bss addr:0x02158900
-data_ov008_02158908 kind:bss addr:0x02158908 ambiguous

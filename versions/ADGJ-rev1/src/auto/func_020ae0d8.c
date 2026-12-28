@@ -1,15 +1,21 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xe];
+    s16 unk_0e;
+} Obj;
+
 u32 func_020afc44(s16);                             /* extern */
-extern void *data_02153708;
 
 s32 func_020ae0d8(void) {
     s32 var_r4;
     u32 temp_r0;
 
     var_r4  = 0xFFFF;
-    temp_r0 = func_020afc44(M2C_FIELD(data_02153708, s16 *, 0xE));
+    temp_r0 = func_020afc44(((Obj *) data_02153708)->unk_0e);
     switch (temp_r0) {
         default:
             break;

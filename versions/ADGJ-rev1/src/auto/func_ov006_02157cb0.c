@@ -1,62 +1,83 @@
 /* compiler: 1.2/sp2p3 */
-#include "engine.h"
 #include "m2c.h"
 
-extern void *data_ov006_0215bb60;
+#include "globals.h"
 
-void func_ov006_02157cb0(s32 arg0) {
-    M2C_UNK (*temp_r3)(u16, s32, u16);
-    M2C_UNK (*temp_r3_2)(u16, s32, u16);
-    M2C_UNK (*temp_r3_3)(u16, s32, u16);
-    M2C_UNK (*temp_r3_4)(u16, s32, u16);
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    u16 temp_r0;
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28;
+} Unk1;
 
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u16 unk_04;
+    u8 unk_06[0x6];
+    s32 unk_0c;
+    u16 unk_10;
+    u16 unk_12;
+} Obj;
+
+typedef void (*FnCb)(s32, s32, s32);
+
+void func_ov006_02157cb0(Obj *arg0) {
+    Unk1 *g;
+    FnCb fn;
+
+    if (arg0->unk_02 != 0) {
         return;
     }
-    temp_r0 = M2C_FIELD(arg0, u16 *, 4);
-    switch (temp_r0) {                              /* switch 1; irregular */
-        case 7:                                         /* switch 1 */
-            return;
-        case 21:                                        /* switch 1 */
-            temp_r0_2 = M2C_FIELD(data_ov006_0215bb60, s32 *, 0x28);
-            switch (temp_r0_2) {                        /* switch 2; irregular */
-                case 2:                                     /* switch 2 */
-                    temp_r3 = M2C_FIELD(data_ov006_0215bb60, M2C_UNK(**)(u16, s32, u16), 0x14);
-                    if (temp_r3 == NULL) {
-                        return;
-                    }
-                    temp_r3(M2C_FIELD(arg0, u16 *, 0x12), M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, u16 *, 0x10));
-                    return;
-                case 3:                                     /* switch 2 */
-                    temp_r3_2 = M2C_FIELD(data_ov006_0215bb60, M2C_UNK(**)(u16, s32, u16), 0x14);
-                    if (temp_r3_2 == NULL) {
-                        return;
-                    }
-                    temp_r3_2(0U, M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, u16 *, 0x10));
-                    return;
-            }
-            break;
-        case 9:                                         /* switch 1 */
-            temp_r0_3 = M2C_FIELD(data_ov006_0215bb60, s32 *, 0x28);
-            switch (temp_r0_3) {                        /* switch 3; irregular */
-                case 2:                                     /* switch 3 */
-                    temp_r3_3 = M2C_FIELD(data_ov006_0215bb60, M2C_UNK(**)(u16, s32, u16), 0x14);
-                    if (temp_r3_3 == NULL) {
-                        return;
-                    }
-                    temp_r3_3(M2C_FIELD(arg0, u16 *, 0x12), 0, 0U);
-                    return;
-                case 3:                                     /* switch 3 */
-                    temp_r3_4 = M2C_FIELD(data_ov006_0215bb60, M2C_UNK(**)(u16, s32, u16), 0x14);
-                    if (temp_r3_4 == NULL) {
-                        return;
-                    }
-                    temp_r3_4(0U, 0, 0U);
-                    return;
-            }
-            break;
+    if (arg0->unk_04 == 7) {
+        return;
     }
+    if (arg0->unk_04 == 9) {
+        goto case9;
+    }
+    if (arg0->unk_04 != 21) {
+        return;
+    }
+    g = (Unk1 *) data_ov006_0215bb60;
+    if (g->unk_28 == 2) {
+        goto a1;
+    }
+    if (g->unk_28 == 3) {
+        goto a2;
+    }
+    return;
+a1:
+    fn = *(FnCb *) ((u8 *) g + 20);
+    if (fn == 0) {
+        return;
+    }
+    fn(arg0->unk_12, arg0->unk_0c, arg0->unk_10);
+    return;
+a2:
+    fn = *(FnCb *) ((u8 *) g + 20);
+    if (fn == 0) {
+        return;
+    }
+    fn(0, arg0->unk_0c, arg0->unk_10);
+    return;
+case9:
+    g = (Unk1 *) data_ov006_0215bb60;
+    if (g->unk_28 == 2) {
+        goto b1;
+    }
+    if (g->unk_28 == 3) {
+        goto b2;
+    }
+    return;
+b1:
+    fn = *(FnCb *) ((u8 *) g + 20);
+    if (fn == 0) {
+        return;
+    }
+    fn(arg0->unk_12, 0, 0);
+    return;
+b2:
+    fn = *(FnCb *) ((u8 *) g + 20);
+    if (fn == 0) {
+        return;
+    }
+    fn(0, 0, 0);
 }

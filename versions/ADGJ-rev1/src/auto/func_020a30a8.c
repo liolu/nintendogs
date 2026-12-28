@@ -1,24 +1,39 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_0200399c();                                /* extern */
-extern void *data_02153720;
+#include "globals.h"
 
-void func_020a30a8(void *arg0) {
+typedef struct {
+    u8 unk_00[0x100];
+    s16 unk_100;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    s16 unk_06;
+    u8 unk_08[0x4];
+    s32 unk_0c;
+} Obj;
+
+M2C_UNK func_0200399c(void);
+
+void func_020a30a8(Obj *arg0) {
     u16 temp_r0;
 
-    temp_r0 = M2C_FIELD(arg0, u16 *, 4);
+    temp_r0 = arg0->unk_04;
     switch (temp_r0) {                              /* irregular */
         case 0x0:
             if (func_0200399c() != 0) {
-                M2C_FIELD(arg0, u16 *, 4) = 0x1100U;
-                M2C_FIELD(arg0, s16 *, 6) = 0;
+                arg0->unk_04 = 0x1100U;
+                arg0->unk_06 = 0;
             }
             return;
         case 0x1100:
-            if (M2C_FIELD(data_02153720, s16 *, 0x100) == 2) {
-                M2C_FIELD(arg0, u16 *, 4)   = 1U;
-                M2C_FIELD(arg0, s32 *, 0xC) = 1;
+            if (((Unk1 *) data_02153720)->unk_100 == 2) {
+                arg0->unk_04 = 1U;
+                arg0->unk_0c = 1;
             }
             return;
     }

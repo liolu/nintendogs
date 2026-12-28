@@ -1,25 +1,34 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s16 func_0211290c(M2C_UNK);                         /* extern */
-M2C_UNK func_02113418(void *, s16);                 /* extern */
+typedef struct {
+    s32 unk_00;
+    s16 unk_04;
+    u8 unk_06[0x52];
+    s32 unk_58;
+    s16 unk_5c;
+} Obj;
 
-void func_0211cecc(void *arg0, s32 arg1) {
+M2C_UNK func_0211290c(M2C_UNK);
+void func_02113418(M2C_UNK, M2C_UNK);
+
+void func_0211cecc(Obj *arg0, s32 arg1) {
     s32 temp_r0;
 
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    temp_r0                   = M2C_FIELD(arg0, s32 *, 0);
+    arg0->unk_00 = arg1;
+    temp_r0      = arg0->unk_00;
     switch (temp_r0) {                              /* irregular */
         case 0:
-            M2C_FIELD(arg0, s16 *, 4) = 0;
+            arg0->unk_04 = 0;
             return;
         case 1:
-            M2C_FIELD(arg0, s16 *, 0x5C) = func_0211290c(-1);
+            arg0->unk_5c = (s16) func_0211290c(-1);
             return;
         case 2:
-            M2C_FIELD(arg0, s16 *, 0x5C) = func_0211290c(-1);
-            func_02113418(arg0 + 8, M2C_FIELD(arg0, s16 *, 0x5C));
-            M2C_FIELD(arg0, s32 *, 0x58) = 0;
+            arg0->unk_5c = (s16) func_0211290c(-1);
+            func_02113418((s32) arg0 + 8, (s32) arg0->unk_5c);
+            arg0->unk_58 = 0;
             return;
     }
 }

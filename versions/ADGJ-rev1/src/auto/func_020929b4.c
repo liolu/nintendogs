@@ -1,15 +1,29 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-void func_020929b4(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0)    = 0;
-    M2C_FIELD(arg0, s16 *, 2)    = 0;
-    M2C_FIELD(arg0, s16 *, 4)    = 0;
-    M2C_FIELD(arg0, s16 *, 6)    = 0;
-    M2C_FIELD(arg0, s16 *, 8)    = 0;
-    M2C_FIELD(arg0, s16 *, 0xA)  = -1;
-    M2C_FIELD(arg0, s32 *, 0xC)  = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+    s16 unk_0a;
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+} Obj;
+
+void func_020929b4(Obj *arg0) {
+    arg0->unk_00 = 0;
+    arg0->unk_02 = 0;
+    arg0->unk_04 = 0;
+    arg0->unk_06 = 0;
+    arg0->unk_08 = 0;
+    arg0->unk_0a = -1;
+    arg0->unk_0c = 0;
+    arg0->unk_18 = 0;
+    arg0->unk_10 = 0;
+    arg0->unk_14 = 0;
 }

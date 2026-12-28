@@ -1,9 +1,15 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_020c9114();                                /* extern */
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+} Obj;
 
-void func_020c08b4(void *arg0) {
+M2C_UNK func_020c9114(void);
+
+void func_020c08b4(Obj *arg0) {
     s16 var_r0;
     s32 temp_r0;
 
@@ -19,5 +25,5 @@ void func_020c08b4(void *arg0) {
     } else {
         var_r0 = 4;
     }
-    M2C_FIELD(arg0, s16 *, 2) = var_r0;
+    arg0->unk_02 = var_r0;
 }

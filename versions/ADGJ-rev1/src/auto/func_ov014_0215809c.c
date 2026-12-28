@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
 s32 func_02002dec(void);
 s32 func_02002de4(s32);
 void func_02006850(s32, void *);
@@ -19,7 +21,6 @@ extern void func_0200682c(void);
 extern void func_02006764(void);
 extern void func_020066c0(void);
 extern void func_ov014_021585bc(void);
-extern s32 *data_ov014_0215870c;
 
 void func_ov014_0215809c(void) {
     s16 hdr[2];

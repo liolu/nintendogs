@@ -1,16 +1,19 @@
 /* compiler: 1.2/sp2p3 */
-#include "engine.h"
 #include "m2c.h"
 
-extern void *data_ov027_02159bb0;
+#include "globals.h"
 
-void func_ov027_02158c08(s32 arg0) {
-    M2C_UNK (*temp_r1)(arg0);
+typedef struct {
+    u8 unk_00[0x30];
+    s32 unk_30;
+} Obj;
 
-    M2C_FIELD(data_ov027_02159bb0, s32 *, 0x30) = 1;
-    temp_r1                                     = M2C_FIELD(data_ov027_02159bb0, M2C_UNK(**)(), 0x18);
-    if (temp_r1 == NULL) {
-        return;
+void func_ov027_02158c08(void *arg0) {
+    void (*fn)(void *);
+
+    ((Obj *) data_ov027_02159bb0)->unk_30 = 1;
+    fn                                    = *(void (**)(void *))(data_ov027_02159bb0 + 0x18);
+    if (fn != 0) {
+        fn(arg0);
     }
-    temp_r1(arg0);
 }

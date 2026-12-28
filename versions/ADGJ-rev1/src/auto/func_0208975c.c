@@ -1,8 +1,14 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_02089b88();                                /* extern */
+typedef struct {
+    u8 unk_00[0xc];
+    s32 unk_0c;
+} Obj;
 
-u8 func_0208975c(void *arg0) {
-    return M2C_FIELD((M2C_FIELD(arg0, s32 *, 0xC) + (func_02089b88() * 2)), u8 *, 1);
+M2C_UNK func_02089b88(M2C_UNK);
+
+s32 func_0208975c(Obj *arg0) {
+    return (s32) M2C_FIELD((arg0->unk_0c + (func_02089b88((s32) arg0) * 2)), u8 *, 1);
 }

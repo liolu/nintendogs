@@ -1,37 +1,43 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02068380();
-extern void func_ov018_021588f8();
-// clang-format off
-asm void func_ov018_0215c5b4(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    bl func_ov018_021588f8
-    cmp r0, #0x0
-    ldrne r1, =0xb36
-    strne r1, [r0, #0x24]
-    strne r1, [r0, #0x28]
-    strne r1, [r0, #0x2c]
-    mov r0, r4
-    bl func_ov018_021588f8
-    cmp r0, #0x0
-    beq L_0215ea80
-    ldrh r2, [r0, #0x20]
-    add r1, r0, #0x1
-    bic r2, r2, #0x1
-    strh r2, [r0, #0x20]
-    ldrb r0, [r0, #0x1]
-    bic r0, r0, #0x1
-    swpb r0, r0, [r1]
-L_0215ea80:
-    add r0, r4, #0x48
-    bl func_02068380
-    ldr r0, [r4, #0xac]
-    mov r1, #0x0
-    str r1, [r0, #0x0]
-    ldr r0, [r4, #0xac]
-    str r1, [r0, #0x4]
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov018_02160994 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0xac];
+    u32 *unk_ac;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+    u8 unk_22[0x2];
+    u32 unk_24;
+    u32 unk_28;
+    u32 unk_2c;
+} Obj;
+
+extern void *func_ov018_021588f8(u8 *p);
+extern void func_02068380(u8 *p);
+
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
 }
-// clang-format on
+
+void func_ov018_0215c5b4(u8 *param_1) {
+    u8 *iVar2;
+
+    iVar2 = (u8 *) func_ov018_021588f8(param_1);
+    if (iVar2 != NULL) {
+        ((Obj *) iVar2)->unk_24 = 0xb36;
+        ((Obj *) iVar2)->unk_28 = 0xb36;
+        ((Obj *) iVar2)->unk_2c = 0xb36;
+    }
+    iVar2 = (u8 *) func_ov018_021588f8(param_1);
+    if (iVar2 != NULL) {
+        ((Obj *) iVar2)->unk_20 = ((Obj *) iVar2)->unk_20 & ~1;
+        SwapByte(*(iVar2 + 1) & ~1, iVar2 + 1);
+    }
+    func_02068380(param_1 + 0x48);
+    *((Unk1 *) param_1)->unk_ac       = 0;
+    *(((Unk1 *) param_1)->unk_ac + 1) = 0;
+}

@@ -1,6 +1,7 @@
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_020b57c0(u32 arg0) {
+s32 func_020b57c0(s32 arg0) {
     s32 var_r1;
 
     var_r1 = 0;

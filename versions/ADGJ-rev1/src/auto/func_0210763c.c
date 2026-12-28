@@ -1,11 +1,17 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-s32 func_020280f8();                                /* extern */
-extern M2C_UNK data_021332dc;
+#include "globals.h"
 
-s32 func_0210763c(s32 arg0, void *arg1) {
-    if (func_020280f8() > (s32) * ((s16 *) ((s8 *) &data_021332dc + (M2C_FIELD(arg1, s16 *, 0x94) * 2)))) {
+typedef struct {
+    u8 unk_00[0x94];
+    s16 unk_94;
+} Obj;
+
+s32 func_020280f8();                                /* extern */
+
+s32 func_0210763c(s32 arg0, Obj *arg1) {
+    if (func_020280f8() > (s32) * ((s16 *) ((s8 *) &data_021332dc + (arg1->unk_94 * 2)))) {
         return 1;
     }
     return 0;

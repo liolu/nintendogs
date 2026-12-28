@@ -1,11 +1,22 @@
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_021077e0();                            /* extern */
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+} Unk1;
 
-void func_0210bcc8(void *arg0) {
-    void *temp_r2;
+typedef struct {
+    u8 unk_00[0x214];
+    void **unk_214;
+} Obj;
 
-    temp_r2                         = *M2C_FIELD(arg0, void ***, 0x214);
-    M2C_FIELD(temp_r2, u16 *, 0x20) = (u16) (M2C_FIELD(temp_r2, u16 *, 0x20) | 1);
-    func_021077e0(arg0);
+void func_021077e0(M2C_UNK);
+
+void func_0210bcc8(Obj *arg0) {
+    Unk1 *temp_r2;
+
+    temp_r2         = (Unk1 *) (*arg0->unk_214);
+    temp_r2->unk_20 = (u16) (temp_r2->unk_20 | 1);
+    func_021077e0((s32) arg0);
 }

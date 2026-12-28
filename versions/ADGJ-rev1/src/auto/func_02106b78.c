@@ -1,8 +1,15 @@
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_020c34a0(s32, M2C_UNK);                /* extern */
-extern void *data_02156080;
+#include "globals.h"
 
-void func_02106b78(M2C_UNK arg0) {
-    func_020c34a0(M2C_FIELD(data_02156080, s32 *, 0x28), arg0);
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28;
+} Obj;
+
+void func_020c34a0(M2C_UNK, M2C_UNK);
+
+void func_02106b78(s32 arg0) {
+    func_020c34a0(((Obj *) data_02156080)->unk_28, arg0);
 }

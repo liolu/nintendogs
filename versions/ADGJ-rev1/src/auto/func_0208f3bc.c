@@ -1,0 +1,44 @@
+/* compiler: 1.2/base */
+/* func_020a73cc from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u8 *data_02153704;
+extern u32 func_020c1fb0(u8 *a, u32 b, u32 c, u32 d);
+extern void func_020c4a6c(u32 a, u8 *b);
+extern u32 func_020c4da4(u8 *a, u32 b);
+extern u32 func_020c1f0c(u8 *a, u32 b);
+extern u32 func_020c1e70(u8 *a, u32 b);
+extern u32 func_020c1dbc(u8 *a, u32 b);
+
+void func_0208f3bc(u8 *param_1, u32 param_2, u32 param_3, u32 param_4) {
+    u32 puVar1;
+    u32 r;
+    u8 *base;
+
+    puVar1 = func_020c1fb0(param_1, *(u16 *) (data_02153704 + 6), param_3, param_4);
+    if (puVar1 != 0) {
+        func_020c4a6c(puVar1, param_1);
+        base                   = data_02153704;
+        r                      = func_020c4da4(param_1, puVar1);
+        *(u32 *) (base + 0x18) = r;
+        *(u16 *) (*(u8 **) (data_02153704 + 0x18) + 4) |= 2;
+    } else {
+        *(u32 *) (data_02153704 + 0x18) = 0;
+    }
+    puVar1 = func_020c1f0c(param_1, *(u16 *) (data_02153704 + 6));
+    if (puVar1 != 0) {
+        func_020c4a6c(puVar1, param_1);
+        base                   = data_02153704;
+        r                      = func_020c4da4(param_1, puVar1);
+        *(u32 *) (base + 0x1c) = r;
+        *(u16 *) (*(u8 **) (data_02153704 + 0x1c) + 4) |= 2;
+    } else {
+        *(u32 *) (data_02153704 + 0x1c) = 0;
+    }
+    base                   = data_02153704;
+    r                      = func_020c1e70(param_1, *(u16 *) (base + 6));
+    *(u32 *) (base + 0x20) = r;
+    base                   = data_02153704;
+    r                      = func_020c1dbc(param_1, *(u16 *) (base + 6));
+    *(u32 *) (base + 0x24) = r;
+}

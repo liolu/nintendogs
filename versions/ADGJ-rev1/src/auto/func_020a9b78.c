@@ -1,9 +1,18 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_020a9a90();                            /* extern */
+typedef struct {
+    s32 unk_00;
+    u8 unk_04[0x10];
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+} Obj;
 
-void func_020a9b78(void *arg0) {
+void func_020a9a90(M2C_UNK);
+
+void func_020a9b78(Obj *arg0) {
     s32 temp_r2;
     s32 var_r1;
 
@@ -12,16 +21,16 @@ void func_020a9b78(void *arg0) {
     } else {
         var_r1 = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x14) = var_r1;
-    temp_r2                      = M2C_FIELD(arg0, s32 *, 0x14);
-    if (temp_r2 != M2C_FIELD(arg0, s32 *, 0x18)) {
-        M2C_FIELD(arg0, s32 *, 0x18) = temp_r2;
-        M2C_FIELD(arg0, s32 *, 0x1C) = 1;
+    arg0->unk_14 = var_r1;
+    temp_r2      = arg0->unk_14;
+    if (temp_r2 != arg0->unk_18) {
+        arg0->unk_18 = temp_r2;
+        arg0->unk_1c = 1;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+        arg0->unk_1c = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0) == 0) {
+    if (arg0->unk_00 == 0) {
         return;
     }
-    func_020a9a90(arg0);
+    func_020a9a90((s32) arg0);
 }

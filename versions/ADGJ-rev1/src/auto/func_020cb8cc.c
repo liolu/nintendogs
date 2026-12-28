@@ -1,8 +1,10 @@
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_020cb90c(s32, M2C_UNK, M2C_UNK);       /* extern */
-extern s32 data_02154c44;
+#include "globals.h"
 
-void func_020cb8cc(void) {
-    func_020cb90c(data_02154c44, 6, 0);
+M2C_UNK func_020cb90c(M2C_UNK, M2C_UNK, M2C_UNK);
+
+s32 func_020cb8cc(void) {
+    return func_020cb90c(data_02154c44, 6, 0);
 }

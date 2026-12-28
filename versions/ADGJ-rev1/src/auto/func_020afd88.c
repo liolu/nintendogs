@@ -1,9 +1,15 @@
+#include "engine.h"
 #include "m2c.h"
 
-extern void *data_02153740;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xb8];
+    s32 unk_b8;
+} Obj;
 
 s32 func_020afd88(void) {
-    if (M2C_FIELD(data_02153740, s32 *, 0xB8) == 0xA) {
+    if (((Obj *) data_02153740)->unk_b8 == 0xA) {
         return 1;
     }
     return 0;

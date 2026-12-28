@@ -1,20 +1,30 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+typedef struct {
+    s16 unk_00;
+    u8 unk_02[0xe];
+    M2C_UNK *unk_10;
+    M2C_UNK *unk_14;
+    u8 unk_18[0x4];
+    s32 unk_1c;
+    s32 unk_20;
+} Obj;
+
 void *func_02003844(M2C_UNK, M2C_UNK);              /* extern */
 M2C_UNK func_020929b4();                            /* extern */
 extern M2C_UNK func_0209b73c;
 extern M2C_UNK func_0209b84c;
 
 void *func_0209b6e4(M2C_UNK arg0, s32 arg1) {
-    void *temp_r4;
+    Obj *temp_r4;
 
-    temp_r4 = func_02003844(arg0, 0x24);
+    temp_r4 = (Obj *) func_02003844(arg0, 0x24);
     func_020929b4();
-    M2C_FIELD(temp_r4, s16 *, 0)         = 9;
-    M2C_FIELD(temp_r4, M2C_UNK **, 0x14) = &func_0209b84c;
-    M2C_FIELD(temp_r4, M2C_UNK **, 0x10) = &func_0209b73c;
-    M2C_FIELD(temp_r4, s32 *, 0x1C)      = arg1;
-    M2C_FIELD(temp_r4, s32 *, 0x20)      = -1;
+    temp_r4->unk_00 = 9;
+    temp_r4->unk_14 = &func_0209b84c;
+    temp_r4->unk_10 = &func_0209b73c;
+    temp_r4->unk_1c = arg1;
+    temp_r4->unk_20 = -1;
     return temp_r4;
 }

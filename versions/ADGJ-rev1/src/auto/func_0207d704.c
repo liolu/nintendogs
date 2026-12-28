@@ -1,36 +1,35 @@
-/* compiler: 1.2/sp2p3 */
-#include "m2c.h"
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_02067ed4 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/fnd/fnd_list.c (license: none), reused
+ * by tools/donor_match.py */
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef struct UnkFndLink {
+    void *unk_00;
+    void *unk_04;
+} UnkFndLink;
+typedef struct UnkFndList {
+    void *unk_00;
+    void *unk_04;
+    u16 unk_08;
+    u16 unk_0a;
+} UnkFndList;
+extern void func_0207d7e8(UnkFndList *list, void *obj);
+void func_0207d7e8(UnkFndList *list, void *obj);
+void func_0207d784(UnkFndList *list, void *obj);
+void func_0207d704(UnkFndList *list, void *target, void *obj) {
+    if (target == 0) {
+        func_0207d7e8(list, obj);
+    } else if (target == list->unk_00) {
+        func_0207d784(list, obj);
+    } else {
+        UnkFndLink *link     = ((UnkFndLink *) ((u32) obj + (list)->unk_0a));
+        void *prev           = ((UnkFndLink *) ((u32) target + (list)->unk_0a))->unk_00;
+        UnkFndLink *prevLink = ((UnkFndLink *) ((u32) prev + (list)->unk_0a));
 
-typedef struct L {
-    s32 head;
-    s32 tail;
-    u16 cnt;
-    u16 off;
-} L;
-
-void func_0207d7e8(L *l, s32 n);
-void func_0207d784(L *l, s32 n);
-
-void func_0207d704(L *l, s32 prev, s32 n) {
-    if (prev == 0) {
-        func_0207d7e8(l, n);
-        return;
-    }
-    if (prev == l->head) {
-        func_0207d784(l, n);
-        return;
-    }
-    {
-        s32 off                  = l->off;
-        s32 *np                  = (s32 *) (n + off);
-        s32 nx                   = *(s32 *) (prev + off);
-        *np                      = nx;
-        np[1]                    = prev;
-        *(s32 *) (nx + off + 4)  = n;
-        *(s32 *) (prev + l->off) = n;
-        {
-            u16 *c = &l->cnt;
-            *c     = *c + 1;
-        }
+        link->unk_00                                             = prev;
+        link->unk_04                                             = target;
+        prevLink->unk_04                                         = obj;
+        ((UnkFndLink *) ((u32) target + (list)->unk_0a))->unk_00 = obj;
+        list->unk_08++;
     }
 }

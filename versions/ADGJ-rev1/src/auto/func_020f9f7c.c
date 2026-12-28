@@ -1,10 +1,8 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-extern s32 data_02155978;
-extern s32 data_0215597c;
-extern s32 data_02155980;
-extern s32 data_02155984;
+#include "globals.h"
 
 void func_020f9f7c(s32 arg0) {
     if (arg0 == 0) {

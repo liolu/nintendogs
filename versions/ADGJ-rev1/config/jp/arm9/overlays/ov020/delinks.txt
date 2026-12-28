@@ -22,3 +22,23 @@ src/auto/func_ov020_02157d04.c:
 src/auto/func_ov020_0215826c.c:
     complete
     .text       start:0x0215826c end:0x02158270
+
+src/auto/func_ov020_02157d30.c:
+    complete
+    .text       start:0x02157d30 end:0x02157f3c
+
+src/auto/func_ov020_02157f3c.c:
+    complete
+    .text       start:0x02157f3c end:0x02158034
+
+src/auto/func_ov020_02158034.c:
+    complete
+    .text       start:0x02158034 end:0x021581a4
+
+src/auto/func_ov020_021581a4.c:
+    complete
+    .text       start:0x021581a4 end:0x0215826c
+
+src/auto/func_ov020_02157c20.c:
+    complete
+    .text       start:0x02157c20 end:0x02157d04

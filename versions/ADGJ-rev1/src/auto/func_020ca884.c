@@ -1,15 +1,22 @@
 #include "m2c.h"
 
-void func_020ca884(void *arg0, s32 arg1, s16 arg2) {
+typedef struct {
+    u8 unk_00[0x68];
+    s16 unk_68;
+    s16 unk_6a;
+    s16 unk_6c;
+} Obj;
+
+void func_020ca884(Obj *arg0, s32 arg1, s16 arg2) {
     switch (arg1) {                                 /* irregular */
         case 2:
-            M2C_FIELD(arg0, s16 *, 0x6C) = arg2;
+            arg0->unk_6c = arg2;
             return;
         case 0:
-            M2C_FIELD(arg0, s16 *, 0x68) = arg2;
+            arg0->unk_68 = arg2;
             return;
         case 1:
-            M2C_FIELD(arg0, s16 *, 0x6A) = arg2;
+            arg0->unk_6a = arg2;
             return;
     }
 }

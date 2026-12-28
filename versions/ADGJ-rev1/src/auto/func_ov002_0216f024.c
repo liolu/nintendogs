@@ -1,35 +1,38 @@
-/* compiler: 1.2/sp2p3 */
-#include "m2c.h"
+/* compiler: 1.2/base */
+/* func_ov003_02173440 from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-s32 func_02039764(void *a);
-void func_0203e2b8(void *a, s32 b);
-void func_02105dc4(s32 a, s8 b);
-u8 *func_0210634c(void);
-s32 func_ov002_02170528(void *a, s32 b, s32 c, s32 d);
+extern s32 func_ov002_02170528(void *obj, s32 a, s32 b, s32 c);
+extern s32 func_02039764(void *obj);
+extern void *func_0210634c(void);
+extern void func_02105dc4(s32 a, s32 b);
+extern void func_0203e2b8(void *obj, s32 b);
 
-void func_ov002_0216f024(u8 *arg0) {
-    s32 temp_r0;
-    s16 temp_r1;
-    u16 temp_r0_2;
-    u8 *p;
+typedef struct {
+    u8 pad[0x6c];
+    u32 f;
+} SubA;
 
-    temp_r0 = func_ov002_02170528(arg0, 0x1C, -1, 0x2000);
-    temp_r1 = *(s16 *) (arg0 + 0xE8);
-    if (temp_r1 >= 0x10 && temp_r1 <= 0x1E) {
+void func_ov002_0216f024(void *param_1) {
+    s32 iVar1;
+    u8 *p = (u8 *) param_1;
+    SubA *sa;
+
+    iVar1 = func_ov002_02170528(param_1, 0x1c, -1, 0x2000);
+    if (*(s16 *) (p + 0xe8) >= 16 && *(s16 *) (p + 0xe8) <= 30) {
         return;
     }
-    if (temp_r0 == 0) {
+    if (iVar1 == 0) {
         return;
     }
-    if (func_02039764(arg0) != 0) {
-        p                   = func_0210634c() + 0x88;
-        *(s32 *) (p + 0x6C) = 0;
-        func_02105dc4(2, *(s8 *) (arg0 + 0x88));
+    if (func_02039764(param_1) != 0) {
+        sa    = (SubA *) ((u8 *) func_0210634c() + 0x88);
+        sa->f = 0;
+        func_02105dc4(2, (s8) p[0x88]);
     }
-    temp_r0_2 = *(u16 *) (arg0 + 0xF4);
-    if (temp_r0_2 >= 0x4F && temp_r0_2 < 0x63) {
-        func_0203e2b8(arg0, 0x437);
+    if (*(u16 *) (p + 0xf4) >= 79 && *(u16 *) (p + 0xf4) < 99) {
+        func_0203e2b8(param_1, 0x437);
         return;
     }
-    func_0203e2b8(arg0, 12);
+    func_0203e2b8(param_1, 12);
 }

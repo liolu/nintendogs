@@ -1,12 +1,19 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_020efb80(M2C_UNK);                     /* extern */
-M2C_UNK func_020f0f98(M2C_UNK, M2C_UNK);            /* extern */
-extern void *data_02153740;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xa8];
+    s32 unk_a8;
+} Obj;
+
+void func_020efb80(M2C_UNK);
+void func_020f0f98(M2C_UNK, M2C_UNK);
 
 void func_020ab2c0(void) {
-    if (M2C_FIELD(data_02153740, s32 *, 0xA8) == 7) {
+    if (((Obj *) data_02153740)->unk_a8 == 7) {
         func_020efb80(8);
         return;
     }

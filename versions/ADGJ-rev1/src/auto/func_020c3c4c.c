@@ -1,43 +1,41 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0208e2e4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02003844();
-extern char data_02154c34[];
-// clang-format off
-asm void func_020c3c4c(void) {
-    stmfd sp!, {r4, r5, r6, lr}
-    ldr r2, =data_02154c34
-    mov r4, r1
-    ldr r2, [r2, #0x0]
-    mov r1, r4, lsl #0x2
-    str r4, [r2, #0x4]
-    bl func_02003844
-    ldr ip, =data_02154c34
-    cmp r4, #0x0
-    ldr r2, [ip, #0x0]
-    mov r1, #0x0
-    str r0, [r2, #0x8]
-    ldmlefd sp!, {r4, r5, r6, lr}
-    bxle lr
-    mov r0, r1
-    mov lr, r1
-    mov r5, #0xff
-L_020c3c90:
-    ldr r2, [ip, #0x0]
-    add r1, r1, #0x1
-    ldr r2, [r2, #0x8]
-    cmp r1, r4
-    add r6, r2, r0
-    swpb r2, r5, [r6]
-    add r3, r6, #0x1
-    swpb r2, lr, [r3]
-    add r3, r6, #0x2
-    swpb r2, lr, [r3]
-    add r3, r6, #0x3
-    swpb r2, lr, [r3]
-    add r0, r0, #0x4
-    blt L_020c3c90
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    int unk_04;
+    u32 unk_08;
+} Obj;
+
+extern u32 func_02003844(int *a, int b);
+
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
 }
-// clang-format on
+
+void func_020c3c4c(int *param_1, int param_2) {
+    int iVar4;
+    int iVar3;
+    u32 uVar2;
+    u8 *puVar5;
+
+    ((Obj *) data_02154c34)->unk_04 = param_2;
+    uVar2                           = func_02003844(param_1, param_2 << 2);
+    iVar4                           = 0;
+    ((Obj *) data_02154c34)->unk_08 = uVar2;
+    if (0 < param_2) {
+        iVar3 = 0;
+        do {
+            iVar4  = iVar4 + 1;
+            puVar5 = (u8 *) ((int) ((Obj *) data_02154c34)->unk_08 + iVar3);
+            SwapByte(0xff, puVar5);
+            SwapByte(0, puVar5 + 1);
+            SwapByte(0, puVar5 + 2);
+            SwapByte(0, puVar5 + 3);
+            iVar3 = iVar3 + 4;
+        } while (iVar4 < param_2);
+    }
+}

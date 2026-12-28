@@ -1,7 +1,8 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_021503b0;
+#include "globals.h"
 
 void func_02075c8c(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *((M2C_UNK *) ((s8 *) &data_021503b0 + (arg0 * 4))) =

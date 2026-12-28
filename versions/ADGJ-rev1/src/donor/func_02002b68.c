@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02002bcc from projets/nintendogs-dachshund/src/donor/func_02002bcc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* Fifo8Handler from https://github.com/RonyxDumb/mkds src/arm9/0214ffb4_Fifo8Handler.c (license: none), reused by
+ * tools/donor_match.py */
 extern void func_02002d18(int a);
 typedef struct {
     short *ptr;

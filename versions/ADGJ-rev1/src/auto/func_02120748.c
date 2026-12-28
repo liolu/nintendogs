@@ -1,6 +1,7 @@
+#include "engine.h"
 #include "m2c.h"
 
-extern u16 data_02157b40;
+#include "globals.h"
 
 s32 func_02120748(void) {
     if (data_02157b40 != 0) {

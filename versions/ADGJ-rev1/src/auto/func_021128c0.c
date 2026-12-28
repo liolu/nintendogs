@@ -1,19 +1,22 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_01ffda04(s16);                             /* extern */
-s32 func_0202746c();                                /* extern */
+M2C_UNK func_01ffda04(M2C_UNK);
+M2C_UNK func_0202746c(M2C_UNK);
 
 s32 func_021128c0(void) {
-    s16 var_r4;
+    s32 temp_r0;
+    s32 var_r4;
 
     var_r4 = 0;
 loop_1:
-    if ((func_01ffda04(var_r4) != 0) && (func_0202746c() == 1)) {
+    temp_r0 = func_01ffda04(var_r4);
+    if ((temp_r0 != 0) && (func_0202746c(temp_r0) == 1)) {
         return 1;
     }
-    var_r4 += 1;
-    if ((s32) var_r4 >= 3) {
+    var_r4 = (s32) (s16) (var_r4 + 1);
+    if (var_r4 >= 3) {
         return 0;
     }
     goto loop_1;

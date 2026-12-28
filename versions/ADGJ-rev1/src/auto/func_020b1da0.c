@@ -1,13 +1,18 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-void func_020b1da0(void *arg0, s32 *arg1, s32 arg2) {
+typedef struct {
+    u8 unk_00[0x6];
+    u16 unk_06;
+} Obj;
+
+void func_020b1da0(Obj *arg0, s32 *arg1, s32 arg2) {
     s32 *var_r1;
     s32 var_r3;
     u16 temp_r0;
 
     var_r1  = arg1;
-    temp_r0 = M2C_FIELD(arg0, u16 *, 6);
+    temp_r0 = arg0->unk_06;
     var_r3  = 0;
     if ((s32) temp_r0 <= 0) {
         return;

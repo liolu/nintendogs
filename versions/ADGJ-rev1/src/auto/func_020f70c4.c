@@ -1,12 +1,15 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
+
+#include "globals.h"
+
+extern s8 data_02155074;
 
 extern s32 data_021473cc;
 extern s8 data_0215506c;
 extern u8 data_02155070;
-extern s8 data_02155074;
 extern s32 data_02155094;
-extern s32 data_021550c0;
 
 s32 func_020f70c4(void) {
     s32 var_r0;

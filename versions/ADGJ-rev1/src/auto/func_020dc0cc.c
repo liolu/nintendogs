@@ -1,19 +1,5 @@
 #include "m2c.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void _s32_div_f();
-extern void func_02003844();
-extern void func_0205e950();
-extern void func_02074d7c();
-extern void func_02074dec();
-extern void func_02074e3c();
-extern void func_0207e718();
-extern void func_02089418();
-extern void func_0208948c();
-extern void func_020cd3d8();
-extern void func_020ecf20();
-extern char data_0212dbcc[];
-extern char data_0212dbd0[];
 extern char data_021449f8[];
 extern char data_02144a08[];
 extern char data_02144a18[];
@@ -24,6 +10,21 @@ extern char data_02144a68[];
 extern char data_02144a78[];
 extern char data_02144a88[];
 extern char data_02144a9c[];
+extern char data_0212dbcc[];
+
+/* Uses instructions the compiler never generates: written in assembly. */
+extern void func_02003844();
+extern void _s32_div_f();
+extern void func_0205e950();
+extern void func_02074d7c();
+extern void func_02074dec();
+extern void func_02074e3c();
+extern void func_0207e718();
+extern void func_02089418();
+extern void func_0208948c();
+extern void func_020ecf20();
+extern void func_020cd3d8();
+extern char data_0212dbd0[];
 extern char data_02154dd8[];
 extern char func_020da9c4[];
 extern char func_020da9d8[];

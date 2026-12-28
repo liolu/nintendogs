@@ -1,9 +1,16 @@
+#include "engine.h"
 #include "m2c.h"
 
-extern void *data_02154c78;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x6];
+    s16 unk_06;
+    s16 unk_08;
+} Obj;
 
 void func_020cff48(void) {
-    if (M2C_FIELD(data_02154c78, s16 *, 6) != 5) {
-        M2C_FIELD(data_02154c78, s16 *, 8) = 1;
+    if (((Obj *) data_02154c78)->unk_06 != 5) {
+        ((Obj *) data_02154c78)->unk_08 = 1;
     }
 }

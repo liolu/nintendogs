@@ -1,49 +1,68 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_0208fb74 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02068380();
-extern void func_020c4f2c();
-extern char func_01ffec9c[];
-extern char func_01ffee18[];
-// clang-format off
-asm void func_020c54dc(void) {
-    stmfd sp!, {r4, lr}
-    mov r1, #0x5
-    mov r4, r0
-    bl func_020c4f2c
-    ldr r1, =func_01ffee18
-    ldr r0, =func_01ffec9c
-    str r1, [r4, #0x14]
-    str r0, [r4, #0x18]
-    mov r2, #0x0
-    str r2, [r4, #0x1c]
-    strh r2, [r4, #0x20]
-    add r1, r4, #0x22
-    swpb r0, r2, [r1]
-    add r1, r4, #0x23
-    mov r0, #0x1f
-    swpb r0, r0, [r1]
-    mov r0, #0x1000
-    str r0, [r4, #0x24]
-    str r0, [r4, #0x28]
-    str r0, [r4, #0x2c]
-    str r2, [r4, #0x30]
-    str r2, [r4, #0x34]
-    add r0, r4, #0x3c
-    str r2, [r4, #0x38]
-    bl func_02068380
-    mov r0, #0x0
-    strh r0, [r4, #0x6c]
-    strh r0, [r4, #0x6e]
-    strh r0, [r4, #0x70]
-    strh r0, [r4, #0x72]
-    str r0, [r4, #0x74]
-    str r0, [r4, #0x78]
-    str r0, [r4, #0x7c]
-    str r0, [r4, #0x80]
-    strh r0, [r4, #0x84]
-    strh r0, [r4, #0x86]
-    ldmfd sp!, {r4, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x14];
+    u32 unk_14;
+    u32 unk_18;
+    u32 unk_1c;
+    u16 unk_20;
+    u8 unk_22[0x2];
+    u32 unk_24;
+    u32 unk_28;
+    u32 unk_2c;
+    u32 unk_30;
+    u32 unk_34;
+    u32 unk_38;
+    u8 unk_3c[0x30];
+    u16 unk_6c;
+    u16 unk_6e;
+    u16 unk_70;
+    u16 unk_72;
+    u32 unk_74;
+    u32 unk_78;
+    u32 unk_7c;
+    u32 unk_80;
+    u16 unk_84;
+    u16 unk_86;
+} Obj;
+extern void func_020c4f2c(u8 *p, u32 n);
+extern void func_02068380(u32 *p);
+extern void func_01ffee18(void);
+extern void func_01ffec9c(void);
+void func_020c54dc(Obj *param_1) {
+    func_020c4f2c((u8 *) param_1, 5);
+    param_1->unk_14 = (u32) func_01ffee18;
+    param_1->unk_18 = (u32) func_01ffec9c;
+    param_1->unk_1c = 0;
+    param_1->unk_20 = 0;
+    {
+        u8 *q;
+        u32 zero  = 0;
+        q         = (__typeof__(q)) ((u32) (u8 *) param_1 + (34));
+        *(u8 *) q = (u8) zero;
+    }
+    {
+        u8 *q     = (u8 *) param_1 + 0x23;
+        u32 v     = 31;
+        *(u8 *) q = (u8) v;
+    }
+    param_1->unk_24 = 0x1000;
+    param_1->unk_28 = 0x1000;
+    param_1->unk_2c = 0x1000;
+    param_1->unk_30 = 0;
+    param_1->unk_34 = 0;
+    param_1->unk_38 = 0;
+    func_02068380((u32 *) ((u8 *) param_1 + 0x3c));
+    param_1->unk_6c = 0;
+    param_1->unk_6e = 0;
+    param_1->unk_70 = 0;
+    param_1->unk_72 = 0;
+    param_1->unk_74 = 0;
+    param_1->unk_78 = 0;
+    param_1->unk_7c = 0;
+    param_1->unk_80 = 0;
+    param_1->unk_84 = 0;
+    param_1->unk_86 = 0;
 }
-// clang-format on

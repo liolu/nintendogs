@@ -1,7 +1,8 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_020efb80(s32);                         /* extern */
+void func_020efb80(M2C_UNK);
 
 void func_020ab49c(s32 arg0) {
     s32 var_r1;

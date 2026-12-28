@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+#include "globals.h"
+
 s32 func_02002de4();                                /* extern */
 M2C_UNK func_02002dec();                            /* extern */
 M2C_UNK func_02003954(M2C_UNK, M2C_UNK *);          /* extern */
@@ -11,6 +13,8 @@ M2C_UNK func_0200704c(s32);                         /* extern */
 M2C_UNK func_020665e8(M2C_UNK);                     /* extern */
 M2C_UNK func_02067970(M2C_UNK *);                   /* extern */
 M2C_UNK func_02078330(M2C_UNK);                     /* extern */
+M2C_UNK func_020ea354(s32);                         /* extern */
+M2C_UNK func_02120764();                            /* extern */
 M2C_UNK func_020c12b8(s32);                         /* extern */
 M2C_UNK func_020c2054();                            /* extern */
 M2C_UNK func_020c2068(s32);                         /* extern */
@@ -21,23 +25,11 @@ M2C_UNK func_020cba58(s32);                         /* extern */
 M2C_UNK func_020cd2f4(s32);                         /* extern */
 M2C_UNK func_020cedf0(s32);                         /* extern */
 M2C_UNK func_020cfd84(s32);                         /* extern */
-M2C_UNK func_020ea354(s32);                         /* extern */
-M2C_UNK func_02120764();                            /* extern */
-extern M2C_UNK data_0213b938;
-extern M2C_UNK data_0213b940;
-extern M2C_UNK data_0213b948;
-extern M2C_UNK data_0213b950;
-extern M2C_UNK data_0213b958;
-extern M2C_UNK data_0213b960;
-extern M2C_UNK data_0213b968;
-extern M2C_UNK data_0213b970;
-extern M2C_UNK data_0213b978;
-extern M2C_UNK data_0213b990;
+extern M2C_UNK func_020cf818;
 extern M2C_UNK func_0208c79c;
 extern M2C_UNK func_0208c7a8;
 extern M2C_UNK func_0208c7e0;
 extern M2C_UNK func_0208c850;
-extern M2C_UNK func_020cf818;
 
 void func_0208c610(void) {
     s32 temp_r0;

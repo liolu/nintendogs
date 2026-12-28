@@ -1,47 +1,45 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020ec59c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_01ffda04();
-extern void func_020280e0();
-extern void func_020d95b4();
-extern char data_0212db80[];
-extern char data_02154ca4[];
-// clang-format off
-asm void func_020da298(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0xc
-    mov r4, r0
-    mov r5, r1
-    bl func_01ffda04
-    cmp r0, #0x0
-    addeq sp, sp, #0xc
-    moveq r0, #0x0
-    ldmeqfd sp!, {r4, r5, lr}
-    bxeq lr
-    add r2, sp, #0x2
-    swpb r1, r4, [r2]
-    strh r5, [sp, #0x0]
-    bl func_020280e0
-    ldr r2, =data_0212db80
-    mov r1, #0x94
-    ldr r3, [r2, r0, lsl #0x2]
-    add r2, sp, #0x3
-    str r1, [sp, #0x4]
-    swpb r1, r3, [r2]
-    add r0, sp, #0x0
-    bl func_020d95b4
-    cmp r0, #0x0
-    addeq sp, sp, #0xc
-    moveq r0, #0x0
-    ldmeqfd sp!, {r4, r5, lr}
-    bxeq lr
-    ldr r0, =data_02154ca4
-    mov r1, r4, lsl #0x1
-    ldr r2, [r0, #0x0]
-    mov r0, #0x1
-    strh r0, [r2, r1]
-    add sp, sp, #0xc
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+typedef struct {
+    u16 h0;
+    u8 b2;
+    u8 b3;
+    u32 w4;
+} Loc;
+
+extern u32 data_0212db80;
+extern u32 data_02154ca4;
+extern s32 func_01ffda04(s32 a);
+extern u32 func_020280e0(s32 a);
+extern s32 func_020d95b4(void *p);
+
+static inline void SwapStore(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
 }
-// clang-format on
+
+s32 func_020da298(s32 param_1, u16 param_2) {
+    Loc loc;
+    s32 r;
+    u32 tv;
+    u32 t;
+    u16 *q;
+
+    r = func_01ffda04(param_1);
+    if (r == 0) {
+        return 0;
+    }
+    SwapStore(param_1, (u8 *) &loc.b2);
+    loc.h0 = param_2;
+    t      = func_020280e0(r);
+    tv     = ((u32 *) &data_0212db80)[t];
+    loc.w4 = 0x94;
+    SwapStore(tv, (u8 *) ((u8 *) &loc + 3));
+    if (func_020d95b4(&loc) != 0) {
+        q          = *(u16 **) &data_02154ca4;
+        q[param_1] = 1;
+        return 1;
+    }
+    return 0;
+}

@@ -1,16 +1,13 @@
-#include "m2c.h"
-
-extern void *data_0214b484;
+/* compiler: 1.2/base */
+/* func_ov006_021620ec from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
 typedef struct {
-    s32 f0;
-    s32 f1;
-    s32 f2;
-} M2C_S12;
+    u32 w[3];
+} Vec3u;
 
-void func_ov005_0215dd08(void *arg0) {
-    void *temp_r0;
+extern u8 *data_0214b484;
 
-    temp_r0                        = data_0214b484 + 0x70;
-    *(M2C_S12 *) ((s8 *) arg0 + 0) = *(M2C_S12 *) ((s8 *) data_0214b484 + 112);
+void func_ov005_0215dd08(Vec3u *dst) {
+    *dst = *(Vec3u *) (data_0214b484 + 0x70);
 }

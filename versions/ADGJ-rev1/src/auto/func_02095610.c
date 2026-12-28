@@ -1,16 +1,23 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_0200399c();                                /* extern */
+typedef struct {
+    u8 unk_00[0x2e];
+    s16 unk_2e;
+    s16 unk_30;
+} Obj;
 
-s32 func_02095610(void *arg0) {
+M2C_UNK func_0200399c(void);
+
+s32 func_02095610(Obj *arg0) {
     s32 var_r4;
 
     var_r4 = 0;
     if (func_0200399c() != 0) {
-        var_r4                       = 1;
-        M2C_FIELD(arg0, s16 *, 0x2E) = 1;
-        M2C_FIELD(arg0, s16 *, 0x30) = 0;
+        var_r4       = 1;
+        arg0->unk_2e = 1;
+        arg0->unk_30 = 0;
     }
     return var_r4;
 }

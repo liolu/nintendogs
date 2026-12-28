@@ -1,9 +1,6 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-extern u8 data_ov001_02159a7c[];
-extern u8 data_ov001_02159bfc[];
-extern u8 data_ov001_02159d7c[];
 extern u8 func_0201d3a4[];
 extern u8 func_0201d424[];
 extern u8 func_0201d458[];
@@ -385,7 +382,7 @@ extern u8 func_0205a2d4[];
 extern u8 func_0205a328[];
 extern u8 func_0205a378[];
 extern u8 func_0205a3b8[];
-extern u8 func_ov000_02157c20[];
+extern u8 func_ov002_02157c20[];
 extern u8 func_ov002_02157d28[];
 extern u8 func_ov002_02157e30[];
 extern u8 func_ov002_02157f38[];
@@ -405,6 +402,9 @@ extern u8 func_ov002_0215937c[];
 extern u8 func_ov002_02159580[];
 extern u8 func_ov002_02159780[];
 extern u8 func_ov002_021598fc[];
+extern u8 func_ov002_02159a7c[];
+extern u8 func_ov002_02159bfc[];
+extern u8 func_ov002_02159d7c[];
 extern u8 func_ov002_02159f00[];
 extern u8 func_ov002_0215a07c[];
 extern u8 func_ov002_0215a200[];
@@ -1106,8 +1106,6 @@ extern u8 func_ov002_0216c1d0[];
 extern u8 func_ov002_0216c248[];
 extern u8 func_ov002_0216c2c0[];
 extern u8 func_ov002_0216c2f4[];
-extern u8 func_ov003_02161024[];
-extern u8 func_ov003_021613bc[];
 extern u8 func_ov003_02168ae0[];
 extern u8 func_ov003_02168b28[];
 extern u8 func_ov003_02168b68[];
@@ -1131,6 +1129,7 @@ extern u8 func_ov003_02169000[];
 extern u8 func_ov003_02169054[];
 extern u8 func_ov003_0216909c[];
 extern u8 func_ov003_021690d4[];
+extern u8 func_ov003_0216910c[];
 extern u8 func_ov003_02169140[];
 extern u8 func_ov003_02169178[];
 extern u8 func_ov003_021691b4[];
@@ -1150,12 +1149,15 @@ extern u8 func_ov003_02169420[];
 extern u8 func_ov003_02169448[];
 extern u8 func_ov003_02169470[];
 extern u8 func_ov003_02169498[];
+extern u8 func_ov003_021694c4[];
 extern u8 func_ov003_021694f8[];
 extern u8 func_ov003_0216953c[];
 extern u8 func_ov003_02169578[];
 extern u8 func_ov003_021695a0[];
 extern u8 func_ov003_021695d0[];
+extern u8 func_ov003_02169604[];
 extern u8 func_ov003_0216962c[];
+extern u8 func_ov003_02169654[];
 extern u8 func_ov003_0216967c[];
 extern u8 func_ov003_021696a4[];
 extern u8 func_ov003_021696e0[];
@@ -1185,6 +1187,7 @@ extern u8 func_ov003_02169ba4[];
 extern u8 func_ov003_02169bd0[];
 extern u8 func_ov003_02169bfc[];
 extern u8 func_ov003_02169c28[];
+extern u8 func_ov003_02169c54[];
 extern u8 func_ov003_02169c80[];
 extern u8 func_ov004_02160d98[];
 extern u8 func_ov004_02160de8[];
@@ -1197,6 +1200,7 @@ extern u8 func_ov004_02160f24[];
 extern u8 func_ov004_02160f50[];
 extern u8 func_ov004_02160f98[];
 extern u8 func_ov004_02160fdc[];
+extern u8 func_ov004_02161024[];
 extern u8 func_ov004_02161068[];
 extern u8 func_ov004_021610a8[];
 extern u8 func_ov004_021610f0[];
@@ -1210,6 +1214,7 @@ extern u8 func_ov004_021612a4[];
 extern u8 func_ov004_021612f4[];
 extern u8 func_ov004_02161334[];
 extern u8 func_ov004_02161378[];
+extern u8 func_ov004_021613bc[];
 extern u8 func_ov004_02161404[];
 extern u8 func_ov004_02161454[];
 extern u8 func_ov004_02161488[];
@@ -1231,17 +1236,19 @@ extern u8 func_ov004_0216171c[];
 extern u8 func_ov004_02161750[];
 extern u8 func_ov004_02161784[];
 extern u8 func_ov004_02161810[];
-extern u8 func_ov005_02161170[];
 extern u8 func_ov005_021611a4[];
 extern u8 func_ov005_021611e8[];
 extern u8 func_ov005_02161228[];
+extern u8 func_ov005_02161284[];
 extern u8 func_ov005_021612b8[];
 extern u8 func_ov005_021612ec[];
 extern u8 func_ov005_02161338[];
 extern u8 func_ov005_0216136c[];
 extern u8 func_ov005_021613a0[];
 extern u8 func_ov005_02161448[];
+extern u8 func_ov005_021614f0[];
 extern u8 func_ov005_02161598[];
+extern u8 func_ov005_021615cc[];
 extern u8 func_ov005_02161600[];
 extern u8 func_ov005_02161634[];
 extern u8 func_ov005_02161668[];
@@ -1323,7 +1330,7 @@ u32 data_021340c4[316] = {
     0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D,
     0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x3D3D3D3D, 0x01013D3D, 0x06050403,
     0x1D1C1C1C, 0x06050403, 0x23040606, 0x01010B0B, 0x03010103, 0x00010301};
-u32 data_021345b4[1263] = {
+u32 data_021345b4[1262] = {
     (u32) &func_02020754,       (u32) &func_02020720,       (u32) &func_020206ec,       (u32) &func_020206b8,
     (u32) &func_02020684,       (u32) &func_02020650,       (u32) &func_0202061c,       (u32) &func_020205e8,
     (u32) &func_020205b4,       (u32) &func_02020580,       (u32) &func_0202054c,       (u32) &func_02020518,
@@ -1397,13 +1404,13 @@ u32 data_021345b4[1263] = {
     (u32) &func_ov002_02167880, (u32) &func_ov002_0215aac0, (u32) &func_ov002_0215aa08, (u32) &func_ov002_0215a950,
     (u32) &func_ov002_0215a898, (u32) &func_ov002_0215a7e0, (u32) &func_ov002_0215a728, (u32) &func_ov002_0215a670,
     (u32) &func_ov002_0215a5bc, (u32) &func_ov002_0215a508, (u32) &func_ov002_0215a384, (u32) &func_ov002_0215a200,
-    (u32) &func_ov002_0215a07c, (u32) &func_ov002_02159f00, (u32) &data_ov001_02159d7c, (u32) &data_ov001_02159bfc,
-    (u32) &data_ov001_02159a7c, (u32) &func_ov002_021598fc, (u32) &func_ov002_02159780, (u32) &func_ov002_02159580,
+    (u32) &func_ov002_0215a07c, (u32) &func_ov002_02159f00, (u32) &func_ov002_02159d7c, (u32) &func_ov002_02159bfc,
+    (u32) &func_ov002_02159a7c, (u32) &func_ov002_021598fc, (u32) &func_ov002_02159780, (u32) &func_ov002_02159580,
     (u32) &func_ov002_0215937c, (u32) &func_ov002_02159178, (u32) &func_ov002_02158f78, (u32) &func_ov002_02158d74,
     (u32) &func_ov002_02158b74, (u32) &func_ov002_02158974, (u32) &func_ov002_02158774, (u32) &func_ov002_02158574,
     (u32) &func_ov002_0215846c, (u32) &func_ov002_02158360, (u32) &func_ov002_02158254, (u32) &func_ov002_0215814c,
     (u32) &func_ov002_02158040, (u32) &func_ov002_02157f38, (u32) &func_ov002_02157e30, (u32) &func_ov002_02157d28,
-    (u32) &func_ov000_02157c20, (u32) &func_ov002_02167830, (u32) &func_ov002_021677e0, (u32) &func_ov002_02167790,
+    (u32) &func_ov002_02157c20, (u32) &func_ov002_02167830, (u32) &func_ov002_021677e0, (u32) &func_ov002_02167790,
     (u32) &func_ov002_02167740, (u32) &func_ov002_021676f0, (u32) &func_ov002_021676a0, (u32) &func_ov002_02167650,
     (u32) &func_ov002_02167604, (u32) &func_ov002_021675b8, (u32) &func_ov002_02167558, (u32) &func_ov002_02167508,
     (u32) &func_ov002_021674b8, (u32) &func_ov002_02167458, (u32) &func_ov002_021673f8, (u32) &func_ov002_02167398,
@@ -1597,7 +1604,7 @@ u32 data_021345b4[1263] = {
     (u32) &func_ov002_02169d70, (u32) &func_ov002_02169d48, (u32) &func_ov002_02169d14, (u32) &func_ov002_02169c54,
     (u32) &func_ov004_02161220, (u32) &func_ov004_021611f8, (u32) &func_ov004_021611c4, (u32) &func_ov004_02161180,
     (u32) &func_ov004_02161138, (u32) &func_ov004_021610f0, (u32) &func_ov004_021610a8, (u32) &func_ov004_02161068,
-    (u32) &func_ov003_02161024, (u32) &func_ov004_02160fdc, (u32) &func_ov004_02160f98, (u32) &func_ov004_02160f50,
+    (u32) &func_ov004_02161024, (u32) &func_ov004_02160fdc, (u32) &func_ov004_02160f98, (u32) &func_ov004_02160f50,
     (u32) &func_ov004_02160f24, (u32) &func_ov004_02160efc, (u32) &func_ov004_02160ed0, (u32) &func_ov004_02160ea8,
     (u32) &func_ov004_02160e70, (u32) &func_ov004_02160e2c, (u32) &func_ov004_02160de8, (u32) &func_ov004_02160d98,
     (u32) &func_ov004_02161784, (u32) &func_ov004_02161750, (u32) &func_ov004_0216171c, (u32) &func_ov004_021616f0,
@@ -1605,28 +1612,28 @@ u32 data_021345b4[1263] = {
     (u32) &func_ov004_0216160c, (u32) &func_ov004_021615e0, (u32) &func_ov004_021615b8, (u32) &func_ov004_02161590,
     (u32) &func_ov004_02161568, (u32) &func_ov004_02161540, (u32) &func_ov004_02161518, (u32) &func_ov004_021614f0,
     (u32) &func_ov004_021614bc, (u32) &func_ov004_02161488, (u32) &func_ov004_02161454, (u32) &func_ov004_02161378,
-    (u32) &func_ov004_02161334, (u32) &func_ov004_02161404, (u32) &func_ov003_021613bc, (u32) &func_ov004_021612a4,
+    (u32) &func_ov004_02161334, (u32) &func_ov004_02161404, (u32) &func_ov004_021613bc, (u32) &func_ov004_021612a4,
     (u32) &func_ov004_02161254, (u32) &func_ov004_021612f4, (u32) &func_0201da10,       (u32) &func_0201d9dc,
     (u32) &func_0201d9a8,       (u32) &func_0201d974,       (u32) &func_0201d93c,       (u32) &func_0201d904,
     (u32) &func_0201d8dc,       (u32) &func_0201d8a4,       (u32) &func_0201d86c,       (u32) &func_0201d83c,
     (u32) &func_0201d80c,       (u32) &func_0201d7bc,       (u32) &func_0201d6a8,       (u32) &func_0201d664,
     (u32) &func_0201d5b4,       (u32) &func_0201d55c,       (u32) &func_0201d4f8,       (u32) &func_0201d4a8,
     (u32) &func_0201d458,       (u32) &func_0201d424,       (u32) &func_0201d3a4,       (u32) &func_ov003_02169c80,
-    (u32) &func_ov002_02169c54, (u32) &func_ov003_02169c28, (u32) &func_ov003_02169bfc, (u32) &func_ov003_02169bd0,
+    (u32) &func_ov003_02169c54, (u32) &func_ov003_02169c28, (u32) &func_ov003_02169bfc, (u32) &func_ov003_02169bd0,
     (u32) &func_ov003_02169ba4, (u32) &func_ov003_02169b7c, (u32) &func_ov003_02169b50, (u32) &func_ov003_02169b28,
     (u32) &func_ov003_02169afc, (u32) &func_ov003_02169ad0, (u32) &func_ov003_02169aa4, (u32) &func_ov003_02169974,
     (u32) &func_ov003_02169948, (u32) &func_ov003_02169920, (u32) &func_ov003_021698f8, (u32) &func_ov003_021698d0,
     (u32) &func_ov003_021698a8, (u32) &func_ov003_02169880, (u32) &func_ov003_02169858, (u32) &func_ov003_02169830,
     (u32) &func_ov003_02169808, (u32) &func_ov003_021697e0, (u32) &func_ov003_021697b4, (u32) &func_ov003_02169788,
     (u32) &func_ov003_0216975c, (u32) &func_ov003_02169734, (u32) &func_ov003_02169708, (u32) &func_ov003_021696e0,
-    (u32) &func_ov003_021696a4, (u32) &func_ov003_0216967c, (u32) &func_ov002_02169654, (u32) &func_ov003_0216962c,
-    (u32) &func_ov002_02169604, (u32) &func_ov003_021695d0, (u32) &func_ov003_02169578, (u32) &func_ov003_021695a0,
-    (u32) &func_ov003_0216953c, (u32) &func_ov003_021694f8, (u32) &func_ov002_021694c4, (u32) &func_ov003_02169498,
+    (u32) &func_ov003_021696a4, (u32) &func_ov003_0216967c, (u32) &func_ov003_02169654, (u32) &func_ov003_0216962c,
+    (u32) &func_ov003_02169604, (u32) &func_ov003_021695d0, (u32) &func_ov003_02169578, (u32) &func_ov003_021695a0,
+    (u32) &func_ov003_0216953c, (u32) &func_ov003_021694f8, (u32) &func_ov003_021694c4, (u32) &func_ov003_02169498,
     (u32) &func_ov003_02169470, (u32) &func_ov003_02169448, (u32) &func_ov003_02169420, (u32) &func_ov003_021693f8,
     (u32) &func_ov003_021693d0, (u32) &func_ov003_021693a4, (u32) &func_ov003_0216937c, (u32) &func_ov003_02169350,
     (u32) &func_ov003_02169328, (u32) &func_ov003_02169300, (u32) &func_ov003_021692d8, (u32) &func_ov003_021692ac,
     (u32) &func_ov003_02169270, (u32) &func_ov003_021691f0, (u32) &func_ov003_021691b4, (u32) &func_ov003_02169178,
-    (u32) &func_ov003_02169140, (u32) &func_ov002_0216910c, (u32) &func_ov003_021690d4, (u32) &func_ov003_0216909c,
+    (u32) &func_ov003_02169140, (u32) &func_ov003_0216910c, (u32) &func_ov003_021690d4, (u32) &func_ov003_0216909c,
     (u32) &func_ov003_02169054, (u32) &func_ov003_02169000, (u32) &func_ov003_02168fc0, (u32) &func_ov003_02168f38,
     (u32) &func_ov003_02168ef8, (u32) &func_ov003_02168f7c, (u32) &func_ov003_02168ec4, (u32) &func_ov003_02168de4,
     (u32) &func_ov003_02168db0, (u32) &func_ov003_0216922c, (u32) &func_ov003_02168d78, (u32) &func_ov003_02168d44,
@@ -1636,7 +1643,7 @@ u32 data_021345b4[1263] = {
     (u32) &func_ov005_02161844, (u32) &func_ov004_02161810, (u32) &func_ov005_021617dc, (u32) &func_ov005_021617a4,
     (u32) &func_ov005_0216177c, (u32) &func_ov005_02161754, (u32) &func_ov002_0216172c, (u32) &func_ov005_02161704,
     (u32) &func_ov005_021616d0, (u32) &func_ov005_0216169c, (u32) &func_ov005_02161668, (u32) &func_ov005_02161634,
-    (u32) &func_ov005_02161600, (u32) &func_ov002_021615cc, (u32) &func_ov005_02161598, (u32) &func_ov004_021614f0,
+    (u32) &func_ov005_02161600, (u32) &func_ov005_021615cc, (u32) &func_ov005_02161598, (u32) &func_ov005_021614f0,
     (u32) &func_ov005_02161448, (u32) &func_ov005_021613a0, (u32) &func_ov005_0216136c, (u32) &func_ov005_02161338,
-    (u32) &func_ov005_021612ec, (u32) &func_ov005_021612b8, (u32) &func_ov002_02161284, (u32) &func_ov005_02161228,
-    (u32) &func_ov005_021611e8, (u32) &func_ov005_021611a4, (u32) &func_ov005_02161170};
+    (u32) &func_ov005_021612ec, (u32) &func_ov005_021612b8, (u32) &func_ov005_02161284, (u32) &func_ov005_02161228,
+    (u32) &func_ov005_021611e8, (u32) &func_ov005_021611a4};

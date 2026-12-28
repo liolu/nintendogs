@@ -1,22 +1,35 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_021077e0();                            /* extern */
-M2C_UNK func_0210bb84();                            /* extern */
+typedef struct {
+    u8 unk_00[0x20];
+    u16 unk_20;
+} Unk1;
 
-void func_0210bb28(void *arg0) {
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0x182];
+    void **unk_214;
+} Obj;
+
+void func_021077e0(M2C_UNK);
+void func_0210bb84(M2C_UNK);
+
+void func_0210bb28(Obj *arg0) {
     s16 temp_r1;
-    void *temp_r2;
+    Unk1 *temp_r2;
 
-    temp_r1 = M2C_FIELD(arg0, s16 *, 0x90);
-    switch (temp_r1) {                              /* irregular */
+    temp_r1 = arg0->unk_90;
+    switch (temp_r1) {
         case 0:
-            temp_r2                         = *M2C_FIELD(arg0, void ***, 0x214);
-            M2C_FIELD(temp_r2, u16 *, 0x20) = (u16) (M2C_FIELD(temp_r2, u16 *, 0x20) | 1);
-            func_021077e0(arg0);
+            temp_r2         = (Unk1 *) (*arg0->unk_214);
+            temp_r2->unk_20 = (u16) (temp_r2->unk_20 | 1);
+            func_021077e0((s32) arg0);
             return;
         case 1:
-            func_0210bb84(arg0);
+            func_0210bb84((s32) arg0);
             return;
     }
 }

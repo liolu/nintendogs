@@ -1,8 +1,15 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_0210775c();                                /* extern */
-extern void *data_02156080;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x20];
+    s16 unk_20;
+} Obj;
+
+M2C_UNK func_0210775c(M2C_UNK);
 
 s32 func_02106918(void) {
     s32 var_r0;
@@ -10,12 +17,12 @@ s32 func_02106918(void) {
 
     var_r6 = 0;
 loop_1:
-    if ((var_r6 < 0) || ((s32) M2C_FIELD(data_02156080, s16 *, 0x20) <= var_r6)) {
+    if ((var_r6 < 0) || ((s32) ((Obj *) data_02156080)->unk_20 <= var_r6)) {
         var_r0 = 0;
     } else {
         var_r0 = M2C_FIELD((data_02156080 + (var_r6 * 4)), s32 *, 4);
     }
-    if ((var_r0 != 0) && (func_0210775c() == 0)) {
+    if ((var_r0 != 0) && (func_0210775c(var_r0) == 0)) {
         return 1;
     }
     var_r6 = (s32) (s16) (var_r6 + 1);

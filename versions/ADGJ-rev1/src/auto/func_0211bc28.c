@@ -1,27 +1,31 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_020c2228(M2C_UNK *);                       /* extern */
-s32 func_0210614c();                                /* extern */
-M2C_UNK func_0211a6a8(void *);                      /* extern */
-M2C_UNK func_0211a6b8(void *, s32);                 /* extern */
-M2C_UNK func_0211a6c0();                            /* extern */
-extern M2C_UNK data_021490e4;
-extern M2C_UNK data_021490fc;
-extern M2C_UNK data_02149114;
-extern M2C_UNK data_0214912c;
+#include "globals.h"
 
-void func_0211bc28(void *arg0) {
-    func_0211a6c0();
+typedef struct {
+    u8 unk_00[0x38];
+    s32 unk_38;
+} Obj;
+
+M2C_UNK func_0210614c(void);
+void func_0211a6a8(M2C_UNK);
+void func_0211a6b8(M2C_UNK, M2C_UNK);
+void func_0211a6c0(M2C_UNK);
+M2C_UNK func_020c2228(M2C_UNK);
+
+void func_0211bc28(Obj *arg0) {
+    func_0211a6c0((s32) arg0);
     if (func_0210614c() == 6) {
-        M2C_FIELD(arg0, s32 *, 0x38) = func_020c2228(&data_021490e4);
+        arg0->unk_38 = func_020c2228((s32) &data_021490e4);
     } else if (func_0210614c() == 9) {
-        M2C_FIELD(arg0, s32 *, 0x38) = func_020c2228(&data_021490fc);
+        arg0->unk_38 = func_020c2228((s32) &data_021490fc);
     } else if (func_0210614c() == 0xC) {
-        M2C_FIELD(arg0, s32 *, 0x38) = func_020c2228(&data_02149114);
+        arg0->unk_38 = func_020c2228((s32) &data_02149114);
     } else if (func_0210614c() == 0xD) {
-        M2C_FIELD(arg0, s32 *, 0x38) = func_020c2228(&data_0214912c);
+        arg0->unk_38 = func_020c2228((s32) &data_0214912c);
     }
-    func_0211a6b8(arg0, M2C_FIELD(arg0, s32 *, 0x38));
-    func_0211a6a8(arg0);
+    func_0211a6b8((s32) arg0, arg0->unk_38);
+    func_0211a6a8((s32) arg0);
 }

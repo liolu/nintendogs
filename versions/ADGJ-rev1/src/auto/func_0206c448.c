@@ -2,12 +2,10 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
 void func_0206abec(M2C_UNK);
 void func_0206d868(M2C_UNK);
-
-extern s32 data_0213b3c4;
-extern s32 data_0214e9d0;
-extern s32 data_0214e9d4;
 
 void func_0206c448(void) {
     if (data_0213b3c4 != -1) {

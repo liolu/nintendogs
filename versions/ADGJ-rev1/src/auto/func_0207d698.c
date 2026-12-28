@@ -1,33 +1,35 @@
-/* compiler: 1.2/sp2p3 */
-#include "m2c.h"
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
 
-typedef struct L {
-    s32 head;
-    s32 tail;
-    u16 cnt;
-    u16 off;
-} L;
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef struct UnkFndLink {
+    void *unk_00;
+    void *unk_04;
+} UnkFndLink;
+typedef struct UnkFndList {
+    void *unk_00;
+    void *unk_04;
+    u16 unk_08;
+    u16 unk_0a;
+} UnkFndList;
+extern void func_0207d698(UnkFndList *list, void *obj);
 
-typedef struct N {
-    s32 prev;
-    s32 next;
-} N;
+/* func_020f27c8 from projets/resident-evil-deadly-silence/src/donor/func_020f27c8.c (same code in another game of this
+ * workspace), reused by tools/donor_match.py */
+void func_0207d698(UnkFndList *list, void *obj) {
+    UnkFndLink *link = ((UnkFndLink *) ((u32) obj + (list)->unk_0a));
 
-void func_0207d698(L *l, u8 *obj) {
-    N *n  = (N *) (obj + l->off);
-    s32 p = n->prev;
-    if (p == 0) {
-        l->head = n->next;
+    if (link->unk_00 == 0) {
+        list->unk_00 = link->unk_04;
     } else {
-        ((N *) (p + l->off))->next = n->next;
+        ((UnkFndLink *) ((u32) (link->unk_00) + (list)->unk_0a))->unk_04 = link->unk_04;
     }
-    p = n->next;
-    if (p == 0) {
-        l->tail = n->prev;
+    if (link->unk_04 == 0) {
+        list->unk_04 = link->unk_00;
     } else {
-        *(s32 *) (p + l->off) = n->prev;
+        ((UnkFndLink *) ((u32) (link->unk_04) + (list)->unk_0a))->unk_00 = link->unk_00;
     }
-    n->prev = 0;
-    n->next = 0;
-    l->cnt  = l->cnt - 1;
+    link->unk_00 = 0;
+    link->unk_04 = 0;
+    list->unk_08--;
 }

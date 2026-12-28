@@ -2,38 +2,62 @@
 #include "engine.h"
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+    s16 unk_04;
+    s16 unk_06;
+    s32 unk_08;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x4];
+    void *unk_04;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x8];
+    void *unk_08;
+} Unk1;
+
+typedef struct {
+    s32 unk_00;
+    void *unk_04;
+    void *unk_08;
+    u8 unk_0c[0x4];
+    s32 unk_10;
+} Obj;
+
 M2C_UNK func_0208120c(void);
 void func_02081220(M2C_UNK);
 
-extern s32 data_02153680;
-extern M2C_UNK data_02153684;
-
-void func_0208ade8(s32 arg0) {
+void func_0208ade8(Obj *arg0) {
     s32 temp_r0;
-    void *temp_r2;
-    void *temp_r2_2;
+    Unk1 *temp_r2;
+    Unk2 *temp_r2_2;
 
-    if (M2C_FIELD(arg0, s32 *, 0) == 0) {
+    if (arg0->unk_00 == 0) {
         return;
     }
     temp_r0 = func_0208120c();
-    temp_r2 = M2C_FIELD(arg0, void **, 4);
+    temp_r2 = (Unk1 *) (arg0->unk_04);
     if (temp_r2 != NULL) {
-        M2C_FIELD(temp_r2, void **, 8) = (void *) M2C_FIELD(arg0, void **, 8);
+        temp_r2->unk_08 = (void *) arg0->unk_08;
     }
-    temp_r2_2 = M2C_FIELD(arg0, void **, 8);
+    temp_r2_2 = (Unk2 *) (arg0->unk_08);
     if (temp_r2_2 != NULL) {
-        M2C_FIELD(temp_r2_2, void **, 4) = (void *) M2C_FIELD(arg0, void **, 4);
+        temp_r2_2->unk_04 = (void *) arg0->unk_04;
     }
-    M2C_FIELD(arg0, s32 *, 0)    = 0;
-    M2C_FIELD(arg0, void **, 8)  = NULL;
-    M2C_FIELD(arg0, void **, 4)  = (void *) M2C_FIELD(arg0, void **, 8);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) & ~1);
-    if (M2C_FIELD(&data_02153684, s32 *, 0) == arg0) {
-        M2C_FIELD(&data_02153684, s32 *, 8) = 0;
-        M2C_FIELD(&data_02153684, s16 *, 6) = 0;
-        M2C_FIELD(&data_02153684, s32 *, 0) = (s32) data_02153680;
-        M2C_FIELD(&data_02153684, s16 *, 4) = 0;
+    arg0->unk_00 = 0;
+    arg0->unk_08 = NULL;
+    arg0->unk_04 = (void *) arg0->unk_08;
+    arg0->unk_10 = (s32) (arg0->unk_10 & ~1);
+    if (((Unk3 *) &data_02153684)->unk_00 == (s32) arg0) {
+        ((Unk3 *) &data_02153684)->unk_08 = 0;
+        ((Unk3 *) &data_02153684)->unk_06 = 0;
+        ((Unk3 *) &data_02153684)->unk_00 = (s32) data_02153680;
+        ((Unk3 *) &data_02153684)->unk_04 = 0;
     }
     func_02081220(temp_r0);
 }

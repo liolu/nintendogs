@@ -1,12 +1,18 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_0206601c(M2C_UNK *);                   /* extern */
-extern M2C_UNK func_0211f258;
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Obj;
 
-void func_0211f1f0(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
+M2C_UNK func_0206601c(M2C_UNK);
+void func_0211f258(M2C_UNK);
+
+void func_0211f1f0(Obj *arg0) {
+    if (arg0->unk_02 != 0) {
         return;
     }
-    func_0206601c(&func_0211f258);
+    func_0206601c((s32) func_0211f258);
 }

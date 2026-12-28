@@ -1,35 +1,54 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x68];
+    s16 unk_68;
+    s16 unk_6a;
+    s16 unk_6c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x6];
+    s16 unk_06;
+    u8 unk_08[0x6];
+    s16 unk_0e;
+} Obj;
+
 M2C_UNK func_01ffda04(s16);                         /* extern */
 void *func_02028144();                              /* extern */
 M2C_UNK func_020c6534(s32, s32, M2C_UNK);           /* extern */
+extern void *data_02154c3c;
 extern s16 *data_02153700;
 extern void *data_02153708;
-extern void *data_02154c3c;
 
 void func_020ad7bc(s32 arg0) {
     s16 temp_r1;
     s16 var_r4;
     s32 var_r1;
-    void *temp_r0;
+    Unk1 *temp_r0;
 
     var_r4 = 1;
     if (arg0 == 0) {
         var_r4 = *data_02153700;
     } else if (arg0 == 1) {
-        func_01ffda04(M2C_FIELD(data_02153708, s16 *, 0xE));
-        temp_r0 = func_02028144();
-        temp_r1 = M2C_FIELD(data_02153708, s16 *, 6);
+        func_01ffda04(((Obj *) data_02153708)->unk_0e);
+        temp_r0 = (Unk1 *) func_02028144();
+        temp_r1 = ((Obj *) data_02153708)->unk_06;
         switch (temp_r1) {                          /* switch 1; irregular */
             case 2:                                     /* switch 1 */
-                var_r4 = M2C_FIELD(temp_r0, s16 *, 0x6C);
+                var_r4 = temp_r0->unk_6c;
                 break;
             case 0:                                     /* switch 1 */
-                var_r4 = M2C_FIELD(temp_r0, s16 *, 0x68);
+                var_r4 = temp_r0->unk_68;
                 break;
             case 1:                                     /* switch 1 */
-                var_r4 = M2C_FIELD(temp_r0, s16 *, 0x6A);
+                var_r4 = temp_r0->unk_6a;
                 break;
         }
     }
@@ -53,5 +72,5 @@ void func_020ad7bc(s32 arg0) {
             var_r1 = 0x57F;
             break;
     }
-    func_020c6534(M2C_FIELD(data_02154c3c, s32 *, 4), var_r1, 0);
+    func_020c6534(((Unk2 *) data_02154c3c)->unk_04, var_r1, 0);
 }

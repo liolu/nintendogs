@@ -1,17 +1,23 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-s32 func_0211f530();                                /* extern */
-M2C_UNK func_0211fb3c(M2C_UNK *, M2C_UNK *);        /* extern */
-extern void *data_ov006_0215bb60;
-extern M2C_UNK func_ov006_02158808;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x58];
+    s16 unk_58;
+} Obj;
+
+s32 func_0211f530(void);
+void func_0211fb3c(void *, void *);
+extern u8 func_ov006_02158808;
 
 void func_ov006_02158aa0(void) {
-    M2C_UNK sp0;
+    s32 sp0;
 
     if (func_0211f530() == 0) {
         return;
     }
-    M2C_FIELD(data_ov006_0215bb60, s16 *, 0x58) = 0x384;
+    ((Obj *) data_ov006_0215bb60)->unk_58 = 0x384;
     func_0211fb3c(&func_ov006_02158808, &sp0);
 }

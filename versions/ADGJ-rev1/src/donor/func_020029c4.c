@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* PMi_ReadRegisterAsync from https://github.com/RonyxDumb/mkds src/arm9/0214f630_func_0214f630.c (license: none), reused by
+/* func_02011950 from projets/code-lyoko/src/donor/func_02011950.c (same code in another game of this workspace), reused by
  * tools/donor_match.py */
 typedef unsigned short int u16;
 typedef unsigned long u32;
@@ -7,7 +7,7 @@ typedef int BOOL;
 typedef void (*PMCallback)(u32 result, void *arg);
 typedef struct {
     u16 flag;
-    u16 padding;
+    u16 unk_02;
     u16 *buffer;
 } PMData16;
 extern void func_02002630(u32 data);
@@ -25,7 +25,7 @@ inline u32 PMi_MakeData1(u32 bit, u32 seq, u32 command, u32 data) {
 extern BOOL func_02002d8c(void);
 extern PMiWork data_0214a714;
 extern PMData16 data_0214a738[5];
-BOOL func_02002d8c(void);
+extern BOOL func_02002d8c(void);
 u32 func_020029c4(u16 registerAddr, u16 *buffer, PMCallback callback, void *arg) {
     u32 pxi_send_data;
 
@@ -46,4 +46,4 @@ u32 func_020029c4(u16 registerAddr, u16 *buffer, PMCallback callback, void *arg)
 
     return 0;
 }
-void func_02002630(u32 data);
+extern void func_02002630(u32 data);

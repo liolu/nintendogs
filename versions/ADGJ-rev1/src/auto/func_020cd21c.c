@@ -1,9 +1,10 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-M2C_UNK func_0208be84(M2C_UNK, s32);                /* extern */
-extern M2C_UNK data_0212d490;
-extern s32 data_021440d4;
+#include "globals.h"
+
+void func_0208be84(M2C_UNK, M2C_UNK);
 
 void func_020cd21c(void) {
     if (data_021440d4 == -1) {

@@ -1,17 +1,31 @@
+#include "engine.h"
 #include "m2c.h"
 
-extern s16 data_02154c7c;
-extern M2C_UNK data_02154c80;
+#include "globals.h"
 
-void func_020d28ec(void *arg0) {
-    if (arg0 == NULL) {
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x18];
+    void **unk_18;
+    u8 unk_1c[0x4];
+    s32 unk_20;
+    s32 unk_24;
+    s32 unk_28;
+    u8 unk_2c[0x28];
+    s32 unk_54;
+} Obj;
+
+void func_020d28ec(Obj *arg0) {
+    if ((s32) arg0 == 0) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x20) =
-        (s32) (M2C_FIELD(&data_02154c80, s32 *, 0) + M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x18), s32 *, 4));
-    M2C_FIELD(arg0, s32 *, 0x24) =
-        (s32) (M2C_FIELD(&data_02154c80, s32 *, 4) + M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x18), s32 *, 8));
-    M2C_FIELD(arg0, s32 *, 0x28) =
-        (s32) (M2C_FIELD(&data_02154c80, s32 *, 8) + M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x18), s32 *, 0xC));
-    M2C_FIELD(arg0, s32 *, 0x54) = (s32) data_02154c7c;
+    arg0->unk_20 = (s32) (((Unk1 *) &data_02154c80)->unk_00 + M2C_FIELD(*arg0->unk_18, s32 *, 4));
+    arg0->unk_24 = (s32) (((Unk1 *) &data_02154c80)->unk_04 + M2C_FIELD(*arg0->unk_18, s32 *, 8));
+    arg0->unk_28 = (s32) (((Unk1 *) &data_02154c80)->unk_08 + M2C_FIELD(*arg0->unk_18, s32 *, 0xC));
+    arg0->unk_54 = (s32) data_02154c7c;
 }

@@ -1,4 +1,4 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
 
 typedef unsigned char u8;
 typedef int s32;
