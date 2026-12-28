@@ -1,6 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_02147ee0[4] = {
-    0x006D006D, 0x006D006D, 0x006D006D, 0x0000006D
-};
+u32 data_02147ee0[4] = {0x006D006D, 0x006D006D, 0x006D006D, 0x0000006D};

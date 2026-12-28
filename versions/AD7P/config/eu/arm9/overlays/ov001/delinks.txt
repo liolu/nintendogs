@@ -4,9 +4,77 @@
     .data       start:0x0215dfa0 end:0x0215e180 kind:data align:32
     .bss        start:0x0215e180 end:0x0215e1a0 kind:bss align:32
 
+src/auto/func_ov001_0215bfd4.c:
+    complete
+    .text       start:0x0215bfd4 end:0x0215bff0
+
+src/auto/func_ov001_0215c2b4.c:
+    complete
+    .text       start:0x0215c2b4 end:0x0215c2c8
+
 src/data/ov001_bss_0215e180.c:
     complete
     .bss        start:0x0215e180 end:0x0215e1a0
+
+src/data/ov001_rodata_0215dedc.c:
+    complete
+    .rodata     start:0x0215dedc end:0x0215df44
+
+src/data/ov001_rodata_0215df44.c:
+    complete
+    .rodata     start:0x0215df44 end:0x0215df98
+
+src/auto/func_ov001_0215c2b0.c:
+    complete
+    .text       start:0x0215c2b0 end:0x0215c2b4
+
+src/auto/func_ov001_0215d62c.c:
+    complete
+    .text       start:0x0215d62c end:0x0215d728
+
+src/auto/func_ov001_0215bf20.c:
+    complete
+    .text       start:0x0215bf20 end:0x0215bfb0
+
+src/auto/func_ov001_0215bfb0.c:
+    complete
+    .text       start:0x0215bfb0 end:0x0215bfd4
+
+src/auto/func_ov001_0215bff0.c:
+    complete
+    .text       start:0x0215bff0 end:0x0215c154
+
+src/auto/func_ov001_0215c154.c:
+    complete
+    .text       start:0x0215c154 end:0x0215c2b0
+
+src/auto/func_ov001_0215d510.c:
+    complete
+    .text       start:0x0215d510 end:0x0215d62c
+
+src/auto/func_ov001_0215d728.c:
+    complete
+    .text       start:0x0215d728 end:0x0215ddb4
+
+src/auto/func_ov001_0215c2c8.c:
+    complete
+    .text       start:0x0215c2c8 end:0x0215c4e0
+
+src/auto/func_ov001_0215c4e0.c:
+    complete
+    .text       start:0x0215c4e0 end:0x0215c5c0
+
+src/auto/func_ov001_0215c5c0.c:
+    complete
+    .text       start:0x0215c5c0 end:0x0215c81c
+
+src/auto/func_ov001_0215c81c.c:
+    complete
+    .text       start:0x0215c81c end:0x0215cc9c
+
+src/auto/func_ov001_0215ddb4.c:
+    complete
+    .text       start:0x0215ddb4 end:0x0215dedc
 
 src/data/ov001_data_0215dfa0.c:
     complete
@@ -83,11 +151,3 @@ src/data/ov001_data_0215e130.c:
 src/data/ov001_data_0215e148.c:
     complete
     .data       start:0x0215e148 end:0x0215e180
-
-src/data/ov001_rodata_0215dedc.c:
-    complete
-    .rodata     start:0x0215dedc end:0x0215df44
-
-src/data/ov001_rodata_0215df44.c:
-    complete
-    .rodata     start:0x0215df44 end:0x0215df98

@@ -22,3 +22,39 @@ src/data/ov016_rodata_0215cfcc.c:
 src/data/ov016_rodata_0215d060.c:
     complete
     .rodata     start:0x0215d060 end:0x0215d0dc
+
+src/auto/func_ov016_0215bf20.c:
+    complete
+    .text       start:0x0215bf20 end:0x0215c2a8
+
+src/auto/func_ov016_0215c2a8.c:
+    complete
+    .text       start:0x0215c2a8 end:0x0215c370
+
+src/auto/func_ov016_0215c624.c:
+    complete
+    .text       start:0x0215c624 end:0x0215ca84
+
+src/auto/func_ov016_0215ccc0.c:
+    complete
+    .text       start:0x0215ccc0 end:0x0215ccc4
+
+src/auto/func_ov016_0215c5e0.c:
+    complete
+    .text       start:0x0215c5e0 end:0x0215c624
+
+src/auto/func_ov016_0215c528.c:
+    complete
+    .text       start:0x0215c528 end:0x0215c5e0
+
+src/auto/func_ov016_0215c370.c:
+    complete
+    .text       start:0x0215c370 end:0x0215c528
+
+src/auto/func_ov016_0215ca84.c:
+    complete
+    .text       start:0x0215ca84 end:0x0215cb88
+
+src/auto/func_ov016_0215cb88.c:
+    complete
+    .text       start:0x0215cb88 end:0x0215ccc0

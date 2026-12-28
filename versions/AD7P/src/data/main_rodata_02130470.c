@@ -1,6 +1,3 @@
-/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-
-const u32 data_02130470[1] = {
-    0x00000006
-};
+extern u8 data_ov001_0221c314_eu_usa[];
+const u32 data_02130470[1] = {0x00000006};

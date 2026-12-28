@@ -1,0 +1,18 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+s32 func_02028194(void *);
+void func_ov003_021839bc(void *, s32, s32, s32, s32, s32);
+
+void func_ov003_0218126c(void *arg0) {
+    s32 x;
+    s64 p;
+    u64 y;
+    s32 v;
+
+    x = func_02028194(arg0);
+    p = (s64) x * 0xA3;
+    y = (u64) p + 0x800;
+    v = (s32) (y >> 12);
+    func_ov003_021839bc(arg0, 1, 0xEF, 0x14, 0x32, -v);
+}

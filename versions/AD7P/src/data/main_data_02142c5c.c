@@ -3,6 +3,3 @@
 
 #pragma explicit_zero_data on
 u32 data_02142c5c[1] = {0};
-u32 data_02142c60[3] = {
-    0x00000000, 0x0000C000, 0x00000000
-};

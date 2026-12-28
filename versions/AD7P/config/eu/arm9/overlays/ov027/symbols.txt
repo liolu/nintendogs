@@ -9,4 +9,5 @@ data_ov027_0215c49c kind:data(any) addr:0x0215c49c
 data_ov027_0215c4c0 kind:data(any) addr:0x0215c4c0
 data_ov027_0215c4c4 kind:data(any) addr:0x0215c4c4
 data_ov027_0215c4c8 kind:data(any) addr:0x0215c4c8
+data_ov027_0215c4d0 kind:data(any) addr:0x0215c4d0 ambiguous
 data_ov027_0215c500 kind:bss addr:0x0215c500

@@ -1,0 +1,34 @@
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_02059740 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x152];
+    u16 unk_152;
+    u8 unk_154[0x310];
+    u32 unk_464;
+} Obj;
+
+extern void func_020264e8(void *p);
+extern void func_02025710(void *p);
+extern void func_020236c4(void *p, u32 a, u32 b);
+
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
+}
+
+void func_020597b0(u8 *p) {
+    u32 *pp;
+    u32 iv;
+    ((Obj *) p)->unk_152 = 235;
+    SwapByte(1, (u8 *) (p + 151));
+    func_020264e8(p);
+    func_02025710(p);
+    pp                   = *(u32 **) &data_0214fc88;
+    iv                   = *pp * 0x10dcd + 1;
+    *pp                  = iv;
+    ((Obj *) p)->unk_464 = (u16) ((iv << 16) >> 31);
+    func_020236c4(p, 59, 1);
+}

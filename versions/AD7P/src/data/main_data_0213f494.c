@@ -2,4 +2,3 @@
 #include "m2c.h"
 
 char data_0213f494[4] = "Eng";
-char data_0213f498[16] = "/Scene/%s_%s";

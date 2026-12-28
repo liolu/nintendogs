@@ -1,0 +1,11 @@
+/* compiler: 1.2/base -pragma "avoid_byte all" */
+/* func_0205eec8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+u32 func_0205ef38(u8 *param_1, u32 param_2) {
+    if (param_1 == 0) {
+        return 0;
+    }
+    *param_1 = param_2;
+    return 1;
+}

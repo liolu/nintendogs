@@ -337,7 +337,6 @@ data_ov004_0216ffe4 kind:data(any) addr:0x0216ffe4
 data_ov004_02170028 kind:data(any) addr:0x02170028 ambiguous
 data_ov004_02170058 kind:data(any) addr:0x02170058
 data_ov004_0217005c kind:data(any) addr:0x0217005c ambiguous
-data_ov004_0217006c kind:data(any) addr:0x0217006c
 data_ov004_0217007c kind:data(any) addr:0x0217007c
 data_ov004_02170090 kind:data(any) addr:0x02170090 ambiguous
 data_ov004_021700a0 kind:data(any) addr:0x021700a0
