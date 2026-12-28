@@ -1,0 +1,44 @@
+/* compiler: 1.2/base */
+/* func_ov003_02199f9c_usa from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+static inline s32 FXM(s32 a, s32 b) {
+    s64 v = (s64) a * b + 0x800;
+    return (s32) (v >> 12);
+}
+
+s32 func_020231f4(u8 *p);
+
+s32 func_ov003_0219cea0(u8 *param_1, s32 param_2, s32 param_3) {
+    s32 iVar4;
+    s32 f;
+
+    f     = FXM((func_020231f4(param_1)), (0x7cec));
+    iVar4 = param_3 * 50 + param_2;
+    if (iVar4 > f) {
+        return 0;
+    }
+    f = FXM((func_020231f4(param_1)), (0x701c));
+    if (iVar4 > f) {
+        return 1;
+    }
+    f     = FXM((func_020231f4(param_1)), (0x5014));
+    iVar4 = param_3 * 30 + param_2;
+    if (iVar4 > f) {
+        return 2;
+    }
+    f = FXM((func_020231f4(param_1)), (0x4010));
+    if (iVar4 > f) {
+        return 3;
+    }
+    f     = FXM((func_020231f4(param_1)), (0x280a));
+    iVar4 = param_3 * 20 + param_2;
+    if (iVar4 > f) {
+        return 4;
+    }
+    f = FXM((func_020231f4(param_1)), (0x1806));
+    if (iVar4 > f) {
+        return 5;
+    }
+    return 6;
+}

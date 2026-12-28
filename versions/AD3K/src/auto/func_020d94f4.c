@@ -1,0 +1,22 @@
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x64];
+    s16 unk_64;
+    u8 unk_66[0x6];
+    s32 unk_6c;
+} Obj;
+
+void func_020bf2a0(M2C_UNK);
+void func_020d0a84(M2C_UNK);
+void func_020d0a90(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+
+void func_020d94f4(Obj *arg0) {
+    func_020d0a90((s32) arg0, 2, -1, 0);
+    func_020d0a84((s32) arg0);
+    func_020bf2a0(1);
+    arg0->unk_6c = 0;
+    arg0->unk_64 = 0;
+}

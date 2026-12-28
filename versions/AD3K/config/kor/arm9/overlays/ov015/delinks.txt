@@ -4,6 +4,38 @@
     .data       start:0x0215f9a0 end:0x0215f9e0 kind:data align:32
     .bss        start:0x0215f9e0 end:0x0215fa20 kind:bss align:32
 
+src/auto/func_ov015_0215efa0.c:
+    complete
+    .text       start:0x0215efa0 end:0x0215efa4
+
+src/auto/func_ov015_0215f89c.c:
+    complete
+    .text       start:0x0215f89c end:0x0215f8a0
+
+src/auto/func_ov015_0215ef00.c:
+    complete
+    .text       start:0x0215ef00 end:0x0215efa0
+
+src/auto/func_ov015_0215f37c.c:
+    complete
+    .text       start:0x0215f37c end:0x0215f4d8
+
+src/auto/func_ov015_0215f4d8.c:
+    complete
+    .text       start:0x0215f4d8 end:0x0215f718
+
+src/auto/func_ov015_0215efa4.c:
+    complete
+    .text       start:0x0215efa4 end:0x0215f37c
+
+src/auto/func_ov015_0215f718.c:
+    complete
+    .text       start:0x0215f718 end:0x0215f89c
+
+src/auto/func_ov015_0215f8a0.c:
+    complete
+    .text       start:0x0215f8a0 end:0x0215f988
+
 src/data/ov015_bss_0215f9e0.c:
     complete
     .bss        start:0x0215f9e0 end:0x0215f9e4

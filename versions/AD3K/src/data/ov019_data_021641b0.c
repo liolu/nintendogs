@@ -8,7 +8,5 @@ extern u8 func_ov019_02162b34[];
 extern u8 func_ov019_02162b38[];
 extern u8 func_ov019_02162b3c[];
 
-u32 data_ov019_021641b0[6] = {
-    (u32)&func_ov019_02162b3c, (u32)&func_ov019_02162b38, (u32)&func_ov019_02162b34, (u32)&func_ov019_02162b30,
-    (u32)&func_ov019_02162b2c, (u32)&func_ov019_02162b28
-};
+u32 data_ov019_021641b0[6] = {(u32) &func_ov019_02162b3c, (u32) &func_ov019_02162b38, (u32) &func_ov019_02162b34,
+                              (u32) &func_ov019_02162b30, (u32) &func_ov019_02162b2c, (u32) &func_ov019_02162b28};

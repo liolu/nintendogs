@@ -1,0 +1,21 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_02003108 from projets/code-lyoko/src/donor/func_02003108.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
+typedef unsigned long u32;
+extern void func_02068028(register const void *srcp, register void *destp, register u32 size);
+typedef void (*MIDmaCallback)(void *);
+extern void func_020678fc(u32 dmaNo, const void *src, void *dest, u32 size, MIDmaCallback callback, void *arg);
+extern void func_02067180(void *src, u32 size);
+static inline void GXi_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, MIDmaCallback callback, void *arg) {
+    if (dmaNo != -1) {
+        func_020678fc(dmaNo, src, dest, size, callback, arg);
+    } else {
+        func_02068028(src, dest, size);
+    }
+}
+extern u32 data_02153778;
+extern u32 data_02140754;
+#pragma thumb off
+void func_02067180(void *src, u32 size) {
+    GXi_DmaCopy32Async(data_02140754, src, (void *) (data_02153778 + 0x20000), size, ((void *) 0), ((void *) 0));
+}

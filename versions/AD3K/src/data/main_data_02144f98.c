@@ -1,6 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_02144f98[1] = {
-    0x00001E66
-};
+u32 data_02144f98[1] = {0x00001E66};

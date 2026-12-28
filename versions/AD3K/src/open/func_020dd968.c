@@ -1,0 +1,30 @@
+#include "m2c.h"
+
+#include "globals.h"
+extern void func_0207c490(void);
+void func_020dd968(void) {
+    s32 i;
+    s32 v;
+    s32 step;
+
+    v = 0;
+    i = 0;
+    for (;;) {
+        data_027c0534[i] = v;
+        i++;
+        if (i >= 0x80) {
+            return;
+        }
+        step = 0x40;
+        if (v >= 0x40) {
+            do {
+                if (step == 0) {
+                    func_0207c490();
+                }
+                v -= step;
+                step /= 2;
+            } while (step <= v);
+        }
+        v += step;
+    }
+}

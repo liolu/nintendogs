@@ -3,6 +3,4 @@
 
 extern u8 data_ov006_02168db8[];
 
-u32 data_ov006_02168db4[1] = {
-    (u32)&data_ov006_02168db8
-};
+u32 data_ov006_02168db4[1] = {(u32) &data_ov006_02168db8};

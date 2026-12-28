@@ -1,0 +1,21 @@
+/* compiler: 1.2/base */
+/* func_020e7140 from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u32 data_027c0364;
+extern s16 data_02128a88[];
+extern void func_01ffdadc(s32 *buf, s32 a, s32 b);
+extern void func_01ffdbc8(s32 *buf, u32 *x, u32 *y);
+
+void func_020e81e8(u32 param_1, u32 *param_2) {
+    s32 buf[12];
+    s32 k;
+    s32 iVar1;
+    u8 *p;
+
+    p     = *(u8 **) &data_027c0364;
+    iVar1 = (s32) * (u16 *) (*(u8 **) (p + 0x214) + 0xc) >> 4;
+    k     = iVar1 * 2;
+    func_01ffdadc(buf, data_02128a88[k], data_02128a88[k + 1]);
+    func_01ffdbc8(buf, param_2, param_2);
+}
