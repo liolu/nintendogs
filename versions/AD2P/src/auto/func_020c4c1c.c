@@ -1,0 +1,196 @@
+/* compiler: 1.2/base */
+/* func_020db0b4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern s32 data_02142a70[];
+
+typedef struct {
+    u8 unk_00[0x90];
+    s16 unk_90;
+    u8 unk_92[0xa];
+    s16 unk_9c;
+} Obj;
+
+extern u8 data_021592a8[];
+
+typedef struct {
+    s32 v[3];
+} Vec3;
+
+void func_02044ca0(s32 a);
+void func_02068658(Vec3 *a, Vec3 *b, Vec3 *c);
+void func_02068624(Vec3 *a, Vec3 *b, Vec3 *c);
+s32 func_0206801c(s32 a);
+s32 func_02068088(s32 a, s32 b);
+
+void func_020c4c1c(u8 *param_1) {
+    Vec3 *piVar13;
+    Vec3 *puVar12;
+    Vec3 *piVar10;
+    Vec3 *puVar11;
+    Vec3 *piVar9;
+    s32 iVar16;
+    s32 iVar6;
+    Vec3 aCopy[11];
+
+    piVar13 = *(Vec3 **) (param_1 + 0x214);
+    func_02044ca0(((Obj *) param_1)->unk_9c);
+    puVar12 = piVar13 + 11;
+    puVar12 = puVar12 + 1;
+    piVar10 = piVar13 + 1;
+    iVar16  = 1;
+    puVar11 = puVar12;
+    piVar9  = piVar10;
+    do {
+        piVar10[11].v[0] = ((s32) ((((s64) (puVar12->v[0])) * (s64) 0x1000 + 0x800) >> 12));
+        piVar10[11].v[1] = ((s32) ((((s64) (puVar12->v[1])) * (s64) 0x1000 + 0x800) >> 12));
+        piVar10[11].v[2] = ((s32) ((((s64) (puVar12->v[2])) * (s64) 0x1000 + 0x800) >> 12));
+        piVar10[11].v[1] = piVar10[11].v[1] - 66;
+        func_02068658(piVar9, puVar11, piVar10);
+        if (piVar10->v[1] < 0) {
+            piVar10->v[1] = 0;
+            if (piVar10[11].v[1] < 0) {
+                piVar10[11].v[1] = 0;
+            }
+            piVar10[11].v[0] = ((s32) ((((s64) (piVar10[11].v[0])) * (s64) 3686 + 0x800) >> 12));
+            piVar10[11].v[2] = ((s32) ((((s64) (piVar10[11].v[2])) * (s64) 3686 + 0x800) >> 12));
+        }
+        iVar16  = (iVar16 + 1) * 0x10000 >> 0x10;
+        puVar12 = puVar12 + 1;
+        piVar10 = piVar10 + 1;
+        puVar11 = puVar11 + 1;
+        piVar9  = piVar9 + 1;
+    } while (iVar16 < 10);
+
+    {
+        Vec3 *t6 = piVar13;
+        Vec3 *t5 = aCopy;
+        iVar16   = 0;
+        do {
+            iVar16 = (iVar16 + 1) * 0x10000 >> 0x10;
+            *t5    = *t6;
+            t6++;
+            t5++;
+        } while (iVar16 < 11);
+    }
+
+    {
+        Vec3 *q9;
+        Vec3 *q10;
+        s32 i3;
+        s32 L3[3];
+        i3  = 1;
+        q10 = piVar13 + 1;
+        do {
+            q9 = piVar13 + (i3 - 1);
+            func_02068624(q10, q9, (Vec3 *) L3);
+            {
+                s32 x1 = *(volatile s32 *) &L3[1];
+                s32 x2 = *(volatile s32 *) &L3[2];
+                s32 x0 = *(s32 *) &L3[0];
+                s32 sa = ((s32) ((((s64) x2) * (s64) x2 + 0x800) >> 12));
+                s32 sb = ((s32) ((((s64) x0) * (s64) x0 + 0x800) >> 12));
+                s32 sc = ((s32) ((((s64) x1) * (s64) x1 + 0x800) >> 12));
+                iVar6  = sa + (sb + sc);
+            }
+            if (iVar6 > 0x585e) {
+                iVar6 = func_02068088(0x259a, func_0206801c(iVar6));
+                L3[0] = ((s32) ((((s64) (L3[0])) * (s64) iVar6 + 0x800) >> 12));
+                L3[1] = ((s32) ((((s64) (L3[1])) * (s64) iVar6 + 0x800) >> 12));
+                L3[2] = ((s32) ((((s64) (L3[2])) * (s64) iVar6 + 0x800) >> 12));
+                func_02068658(q9, (Vec3 *) L3, q10);
+            } else if (iVar6 < 0x4792) {
+                iVar6 = func_02068088(0x21d7, func_0206801c(iVar6));
+                L3[0] = ((s32) ((((s64) (L3[0])) * (s64) iVar6 + 0x800) >> 12));
+                L3[1] = ((s32) ((((s64) (L3[1])) * (s64) iVar6 + 0x800) >> 12));
+                L3[2] = ((s32) ((((s64) (L3[2])) * (s64) iVar6 + 0x800) >> 12));
+                func_02068658(q9, (Vec3 *) L3, q10);
+            }
+            i3  = (i3 + 1) * 0x10000 >> 0x10;
+            q10 = q10 + 1;
+        } while (i3 < 10);
+    }
+
+    {
+        Vec3 *q9;
+        Vec3 *q10;
+        s32 i4;
+        s32 L4[3];
+        q10 = piVar13 + 9;
+        i4  = 9;
+        do {
+            q9 = piVar13 + (i4 + 1);
+            func_02068624(q10, q9, (Vec3 *) L4);
+            {
+                s32 x1 = *(volatile s32 *) &L4[1];
+                s32 x2 = *(volatile s32 *) &L4[2];
+                s32 x0 = *(s32 *) &L4[0];
+                s32 sa = ((s32) ((((s64) x2) * (s64) x2 + 0x800) >> 12));
+                s32 sb = ((s32) ((((s64) x0) * (s64) x0 + 0x800) >> 12));
+                s32 sc = ((s32) ((((s64) x1) * (s64) x1 + 0x800) >> 12));
+                iVar6  = sa + (sb + sc);
+            }
+            if (iVar6 > 0x585e) {
+                iVar6 = func_02068088(0x259a, func_0206801c(iVar6));
+                L4[0] = ((s32) ((((s64) (L4[0])) * (s64) iVar6 + 0x800) >> 12));
+                L4[1] = ((s32) ((((s64) (L4[1])) * (s64) iVar6 + 0x800) >> 12));
+                L4[2] = ((s32) ((((s64) (L4[2])) * (s64) iVar6 + 0x800) >> 12));
+                func_02068658(q9, (Vec3 *) L4, q10);
+            } else if (iVar6 < 0x4792) {
+                iVar6 = func_02068088(0x21d7, func_0206801c(iVar6));
+                L4[0] = ((s32) ((((s64) (L4[0])) * (s64) iVar6 + 0x800) >> 12));
+                L4[1] = ((s32) ((((s64) (L4[1])) * (s64) iVar6 + 0x800) >> 12));
+                L4[2] = ((s32) ((((s64) (L4[2])) * (s64) iVar6 + 0x800) >> 12));
+                func_02068658(q9, (Vec3 *) L4, q10);
+            }
+            i4  = (s16) (i4 - 1);
+            q10 = q10 - 1;
+        } while (i4 >= 1);
+    }
+
+    {
+        Vec3 *p6;
+        Vec3 *p5;
+        Vec3 *q10;
+        Vec3 *q9;
+        s32 i5;
+        s32 k;
+        s32 r2;
+        s32 w;
+        s32 V;
+        s32 L5[3];
+        q10 = piVar13 + 11;
+        q10 = q10 + 1;
+        q9  = q10;
+        p5  = piVar13 + 1;
+        p6  = aCopy + 1;
+        i5  = 1;
+        do {
+            V  = *(s32 *) ((u8 *) *(s32 **) data_021592a8 + 0x98);
+            r2 = *(s32 *) ((u8 *) *(s32 **) data_021592a8 + 0x94);
+            V  = V <= 0 ? -V : V;
+            w  = (r2 <= 0 ? -r2 : r2) + 2;
+            w += V;
+            if (w > 16) {
+                w = 16;
+            }
+            if (((Obj *) param_1)->unk_90 == 2) {
+                k = data_02142a70[i5];
+                k = ((s32) ((((s64) k) * (s64) (w << 6) + 0x800) >> 12));
+            } else {
+                k = data_02142a70[i5];
+                k = ((s32) ((((s64) k) * (s64) (w << 8) + 0x800) >> 12));
+            }
+            func_02068624(p5, p6, (Vec3 *) L5);
+            L5[0] = ((s32) ((((s64) (L5[0])) * (s64) k + 0x800) >> 12));
+            L5[1] = ((s32) ((((s64) (L5[1])) * (s64) k + 0x800) >> 12));
+            L5[2] = ((s32) ((((s64) (L5[2])) * (s64) k + 0x800) >> 12));
+            func_02068658(q9, (Vec3 *) L5, q10);
+            p6  = p6 + 1;
+            p5  = p5 + 1;
+            q10 = q10 + 1;
+            q9  = q9 + 1;
+            i5  = (i5 + 1) * 0x10000 >> 0x10;
+        } while (i5 < 10);
+    }
+}

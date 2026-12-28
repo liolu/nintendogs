@@ -1,0 +1,297 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+/* Uses instructions the compiler never generates: written in assembly. */
+extern void func_02092eb0();
+extern void func_02092f60();
+extern void func_02093dd4();
+extern void func_02093e40();
+extern void func_02094464();
+extern void func_020950d4();
+extern void func_02095290();
+extern void func_020952c8();
+extern void func_02095378();
+extern void func_02095fb8();
+extern void func_02095fdc();
+extern void func_02096000();
+extern void func_02096020();
+extern void func_02096040();
+// clang-format off
+asm void func_020a9e68(void) {
+    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
+    sub sp, sp, #0x14
+    mov r9, #0x1
+    mov r10, r0
+    bl func_02096020
+    cmp r0, #0x1
+    moveq r0, r9
+    streq r0, [r10, #0xc]
+    addeq sp, sp, #0x14
+    moveq r0, #0x0
+    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
+    bxeq lr
+    bl func_02096000
+    cmp r0, #0x1
+    ldr r0, [r10, #0x2c]
+    mov r1, #0x3
+    mov r2, #0x0
+    moveq r9, #0x0
+    bl func_02096040
+    mov r5, #0x0
+    cmp r0, #0x1
+    moveq r9, #0x0
+    mov r4, r5
+L_020a9ec4:
+    mov r0, r5
+    bl func_02095fdc
+    cmp r0, #0x1
+    add r0, r5, #0x1
+    mov r0, r0, lsl #0x10
+    mov r5, r0, asr #0x10
+    moveq r9, r4
+    cmp r5, #0x3
+    blt L_020a9ec4
+    mov r7, #0x0
+    ldr r4, =0xffff
+    mov r5, r7
+L_020a9ef4:
+    mov r0, r7
+    bl func_02095378
+    mov r6, r0
+    mov r0, r7
+    bl func_02095fb8
+    ldrh r1, [r6, #0x0]
+    cmp r1, r4
+    beq L_020a9f28
+    cmp r0, #0x1
+    bne L_020a9f28
+    mov r0, r7
+    bl func_020952c8
+    mov r9, r5
+L_020a9f28:
+    add r0, r7, #0x1
+    mov r0, r0, lsl #0x10
+    mov r7, r0, asr #0x10
+    cmp r7, #0x3
+    blt L_020a9ef4
+    mov r4, #0x0
+    add r5, sp, #0x4
+    mov r8, r4
+    mov r3, #0x1
+    mvn r2, #0x0
+L_020a9f50:
+    add r1, r5, #0x2
+    swpb r0, r3, [r1]
+    add r0, r4, #0x1
+    mov r0, r0, lsl #0x10
+    mov r4, r0, asr #0x10
+    strh r2, [r5, #0x0]
+    add r1, r5, #0x3
+    cmp r4, #0x3
+    swpb r0, r8, [r1]
+    add r5, r5, #0x4
+    blt L_020a9f50
+    ldr r11, =0xffff
+    add r5, sp, #0x4
+    mvn r7, #0x0
+    mov r6, #0x0
+    mov r4, #0x1
+L_020a9f90:
+    mov r0, r8
+    bl func_02095378
+    ldrh r1, [r0, #0x0]
+    cmp r1, r11
+    beq L_020aa048
+    ldrsh r0, [r0, #0x6]
+    cmp r0, #0x0
+    blt L_020aa048
+    mov r1, r7
+    mov r3, r6
+L_020a9fb8:
+    mov r2, r3, lsl #0x2
+    ldrsh r2, [r5, r2]
+    cmp r0, r2
+    moveq r1, r3
+    beq L_020a9fe0
+    add r2, r3, #0x1
+    mov r2, r2, lsl #0x10
+    mov r3, r2, asr #0x10
+    cmp r3, #0x3
+    blt L_020a9fb8
+L_020a9fe0:
+    cmp r1, #0x0
+    bge L_020aa034
+    mov r2, r7
+    mov r1, r6
+L_020a9ff0:
+    mov r3, r1, lsl #0x2
+    ldrsh ip, [r5, r3]
+    mvn r3, #0x0
+    cmp ip, r3
+    moveq r2, r1
+    beq L_020aa01c
+    add r1, r1, #0x1
+    mov r1, r1, lsl #0x10
+    mov r1, r1, asr #0x10
+    cmp r1, #0x3
+    blt L_020a9ff0
+L_020aa01c:
+    mov r3, r2, lsl #0x2
+    add r1, r5, r2, lsl #0x2
+    strh r0, [r5, r3]
+    add r1, r1, #0x3
+    swpb r0, r4, [r1]
+    b L_020aa048
+L_020aa034:
+    add r1, r5, r1, lsl #0x2
+    ldrsb r0, [r1, #0x3]
+    add r1, r1, #0x3
+    add r0, r0, #0x1
+    swpb r0, r0, [r1]
+L_020aa048:
+    add r0, r8, #0x1
+    mov r0, r0, lsl #0x10
+    mov r8, r0, asr #0x10
+    cmp r8, #0x3
+    blt L_020a9f90
+    mov r8, #0x0
+    ldr r4, =0xffff
+    add r7, sp, #0x4
+    mov r11, r8
+    mov r5, #0x1
+L_020aa070:
+    ldrsh r1, [r7, #0x0]
+    cmp r1, #0x0
+    blt L_020aa0d4
+    mov r0, r5
+    bl func_02094464
+    ldrsb r1, [r7, #0x3]
+    cmp r1, r0
+    ble L_020aa0d4
+    mov r6, r11
+L_020aa094:
+    mov r0, r6
+    bl func_02095378
+    ldrh r1, [r0, #0x0]
+    cmp r1, r4
+    beq L_020aa0c0
+    ldrsh r1, [r0, #0x6]
+    ldrsh r0, [r7, #0x0]
+    cmp r1, r0
+    bne L_020aa0c0
+    mov r0, r6
+    bl func_02095290
+L_020aa0c0:
+    add r0, r6, #0x1
+    mov r0, r0, lsl #0x10
+    mov r6, r0, asr #0x10
+    cmp r6, #0x3
+    blt L_020aa094
+L_020aa0d4:
+    add r0, r8, #0x1
+    mov r0, r0, lsl #0x10
+    mov r8, r0, asr #0x10
+    cmp r8, #0x3
+    add r7, r7, #0x4
+    blt L_020aa070
+    mov r8, #0x0
+    mov r4, r8
+    mov r11, r8
+    str r8, [sp, #0x0]
+    mov r5, #0x4
+L_020aa100:
+    mov r2, r8, lsl #0x10
+    ldr r0, [r10, #0x2c]
+    mov r1, r5
+    mov r2, r2, lsr #0x10
+    bl func_02096040
+    cmp r0, #0x1
+    mov r0, r8
+    moveq r9, r11
+    bl func_02092f60
+    mov r7, r0
+    ldrh r1, [r7, #0x0]
+    ldr r0, =0xffff
+    cmp r1, r0
+    beq L_020aa1ac
+    ldr r6, [sp, #0x0]
+L_020aa13c:
+    mov r0, r6
+    bl func_02095378
+    ldr r2, [r7, #0x640]
+    ldr r1, [r0, #0x640]
+    cmp r2, r1
+    bne L_020aa198
+    ldr r2, [r7, #0x644]
+    ldr r1, [r0, #0x644]
+    cmp r2, r1
+    bne L_020aa198
+    add r1, r7, #0x600
+    add r0, r0, #0x600
+    ldrh r3, [r1, #0x48]
+    ldrh r2, [r0, #0x48]
+    cmp r3, r2
+    bne L_020aa198
+    ldrh r1, [r1, #0x4a]
+    ldrh r0, [r0, #0x4a]
+    cmp r1, r0
+    bne L_020aa198
+    mov r0, r8
+    bl func_02092eb0
+    mov r9, r4
+L_020aa198:
+    add r0, r6, #0x1
+    mov r0, r0, lsl #0x10
+    mov r6, r0, asr #0x10
+    cmp r6, #0x3
+    blt L_020aa13c
+L_020aa1ac:
+    add r0, r8, #0x1
+    mov r0, r0, lsl #0x10
+    mov r8, r0, asr #0x10
+    cmp r8, #0x5
+    blt L_020aa100
+    mov r8, #0x0
+    ldr r4, =0xffff
+    mov r5, r8
+    mov r6, #0x5
+L_020aa1d0:
+    mov r0, r8
+    bl func_02092f60
+    mov r7, r0
+    mov r2, r8, lsl #0x10
+    ldr r0, [r10, #0x2c]
+    mov r1, r6
+    mov r2, r2, lsr #0x10
+    bl func_02096040
+    ldrh r1, [r7, #0x0]
+    cmp r1, r4
+    beq L_020aa210
+    cmp r0, #0x1
+    bne L_020aa210
+    mov r0, r8
+    bl func_02092eb0
+    mov r9, r5
+L_020aa210:
+    add r0, r8, #0x1
+    mov r0, r0, lsl #0x10
+    mov r8, r0, asr #0x10
+    cmp r8, #0x5
+    blt L_020aa1d0
+    bl func_020950d4
+    cmp r0, #0x0
+    bne L_020aa248
+    bl func_02093e40
+    cmp r0, #0x0
+    beq L_020aa248
+    ldr r0, =data_0212fbe8
+    ldr r0, [r0, #0x0]
+    bl func_02093dd4
+L_020aa248:
+    mov r0, r9
+    add sp, sp, #0x14
+    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
+    bx lr
+}
+// clang-format on

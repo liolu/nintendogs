@@ -5,3 +5,19 @@
 src/data/ov024_bss_0215c1c0.c:
     complete
     .bss        start:0x0215c1c0 end:0x0215c1e0
+
+src/auto/func_ov024_0215bf80.c:
+    complete
+    .text       start:0x0215bf80 end:0x0215bf84
+
+src/auto/func_ov024_0215bf84.c:
+    complete
+    .text       start:0x0215bf84 end:0x0215c018
+
+src/auto/func_ov024_0215be60.c:
+    complete
+    .text       start:0x0215be60 end:0x0215bf80
+
+src/auto/func_ov024_0215c018.c:
+    complete
+    .text       start:0x0215c018 end:0x0215c1b0
