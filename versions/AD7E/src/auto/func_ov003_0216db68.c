@@ -1,0 +1,43 @@
+/* compiler: 1.2/base */
+/* func_ov003_0216fac8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x4c];
+    u32 unk_4c;
+    u8 unk_50[0x4];
+    u32 unk_54;
+    u32 unk_58;
+    u8 unk_5c[0x4];
+    u32 unk_60;
+    u32 unk_64;
+    u8 unk_68[0x4];
+    u32 unk_6c;
+} Obj;
+extern u8 data_0214fb88[];
+extern u8 data_02153368[];
+extern void func_020394b8(u8 *p);
+extern void func_01ff832c(s32 a, u32 *b, u32 *c, u32 *d);
+void func_ov003_0216db68(u8 *param_1) {
+    u32 loc[6];
+    u32 uVar2;
+    s32 iVar3;
+    s32 iVar4;
+    uVar2                    = **(u32 **) data_0214fb88 * 0x10dcdu + 1;
+    **(u32 **) data_0214fb88 = uVar2;
+    iVar4                    = (s32) (u16) (((u32) (u16) uVar2 * 0x78u) >> 16) + 0x1e;
+    iVar3                    = **(s32 **) data_0214fb88 * 0x10dcd + 1;
+    **(s32 **) data_0214fb88 = iVar3;
+    if ((u16) (((u32) iVar3 << 16) >> 31)) {
+        iVar4 = -iVar4;
+    }
+    loc[0] = ((Obj *) data_02153368)->unk_4c;
+    loc[1] = ((Obj *) data_02153368)->unk_58;
+    loc[2] = ((Obj *) data_02153368)->unk_64;
+    loc[3] = ((Obj *) data_02153368)->unk_54;
+    loc[4] = ((Obj *) data_02153368)->unk_60;
+    loc[5] = ((Obj *) data_02153368)->unk_6c;
+    func_020394b8(param_1);
+    func_01ff832c(iVar4 * 0x19a, loc, (u32 *) (param_1 + 0x2a0), (u32 *) (param_1 + 0x278));
+    func_01ff832c(0xf03c, &loc[3], (u32 *) (param_1 + 0x278), (u32 *) (param_1 + 0x278));
+}

@@ -1,0 +1,27 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x3c];
+    s32 unk_3c;
+    s32 unk_40;
+    s32 unk_44;
+    u8 unk_48[0x34];
+    s32 unk_7c;
+} Obj;
+
+void *func_020b550c();                              /* extern */
+M2C_UNK func_020b602c(void *, M2C_UNK *);           /* extern */
+extern M2C_UNK func_ov008_0215c45c;
+
+void *func_ov008_0215c41c(void) {
+    Obj *temp_r0;
+
+    temp_r0         = (Obj *) func_020b550c();
+    temp_r0->unk_3c = 0;
+    temp_r0->unk_40 = 0x2000;
+    temp_r0->unk_44 = 0;
+    func_020b602c(temp_r0, &func_ov008_0215c45c);
+    temp_r0->unk_7c = 0x6000;
+    return temp_r0;
+}

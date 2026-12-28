@@ -1,0 +1,41 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+extern u8 data_02144d74[];
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x13c];
+    void *unk_13c;
+    s32 unk_140;
+} Obj;
+s32 func_020bac38(s32);
+s32 func_020b67b4(s32);
+s32 func_020b7794(s32, s32, s32);
+s32 func_020d5f60(s32 arg0) {
+    s32 r4 = (s32) data_02144d74;
+    s32 v;
+    s32 idx;
+
+    switch (arg0) {
+        case 0x30000:
+            v = func_020bac38(((Obj *) data_0215b894)->unk_140);
+            if (v != 0) {
+                r4 = v + 0xC;
+            }
+            break;
+        case 0x30003:
+            r4 = func_020b67b4(M2C_FIELD(((Obj *) data_0215b894)->unk_13c, u16 *, 2));
+            break;
+        case 0x30006:
+            idx = M2C_FIELD(((Obj *) data_0215b894)->unk_13c, u16 *, 2);
+            r4  = func_020b7794(((Unk1 *) data_0215b830)->unk_04, M2C_FIELD(data_021305b8, s32 *, idx * 0x1C), 0);
+            break;
+    }
+    return r4;
+}

@@ -1,0 +1,25 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+s32 func_020eb9b4(s32, s32);
+s32 func_02073ed0(s32, s32 *);
+
+s32 func_020d90f0(s32 arg0, s32 arg1, s32 arg2) {
+    u8 *base;
+    u8 *p;
+    s32 v;
+    s32 r;
+
+    base = (u8 *) data_0215b8b4 + 0x1df0;
+    p    = (u8 *) ((u32) base + 0x528);
+    p    = (u8 *) ((u32) p + 0x24);
+    r    = func_02073ed0(func_020eb9b4(arg0, arg1), &v);
+    if (r != 0) {
+        *(s32 *) (p + 0x10 + arg2 * 4) = v + 0xC;
+    } else {
+        *(s32 *) (p + 0x10 + arg2 * 4) = 0;
+    }
+    *(s32 *) p = 1;
+    return 1;
+}

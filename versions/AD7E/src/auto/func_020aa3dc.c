@@ -1,0 +1,43 @@
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x20];
+    s32 unk_20;
+    s32 unk_24;
+    u8 unk_28[0x18];
+    s32 unk_40;
+    s16 unk_44;
+    s16 unk_46;
+    s16 unk_48;
+    s16 unk_4a;
+    s16 unk_4c;
+    s16 unk_4e;
+    u8 unk_50[0x4];
+    s32 unk_54;
+} Obj;
+
+M2C_UNK func_020ab8cc(M2C_UNK *, M2C_UNK *);        /* extern */
+extern M2C_UNK func_020a9c9c;
+
+s32 func_020aa3dc(void) {
+    M2C_UNK sp0;
+
+    if (((Obj *) data_02157828)->unk_20 != 1) {
+        return 0;
+    }
+    ((Obj *) data_02157828)->unk_40 = 1;
+    ((Obj *) data_02157828)->unk_44 = 0;
+    ((Obj *) data_02157828)->unk_48 = 0;
+    ((Obj *) data_02157828)->unk_4e = 0;
+    ((Obj *) data_02157828)->unk_4c = 0;
+    ((Obj *) data_02157828)->unk_46 = 0xA;
+    ((Obj *) data_02157828)->unk_4a = 6;
+    ((Obj *) data_02157828)->unk_24 = 2;
+    ((Obj *) data_02157828)->unk_20 = 4;
+    func_020ab8cc(&func_020a9c9c, &sp0);
+    ((Obj *) data_02157828)->unk_54 = 0;
+    return 1;
+}

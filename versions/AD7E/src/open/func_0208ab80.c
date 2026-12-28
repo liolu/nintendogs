@@ -1,0 +1,31 @@
+#include "m2c.h"
+s32 func_0208a8e0(s32, s32, s32, s16);
+void func_0208a9f0(s32, s32, s32 *, u32 *);
+s32 func_0208ab80(s32 arg0, s32 *arg1, s32 arg2, s16 arg3) {
+    s32 a;
+    u32 b;
+    u32 i;
+    s32 t;
+
+    if ((u32) *arg1 < 0x3E8) {
+        return -2;
+    }
+    if (arg3 != 0x7FFF) {
+        t = func_0208a8e0(arg0, *arg1, 0, arg3);
+        if (t >= 0x6000) {
+            return -3;
+        }
+        if (t < 0x1000) {
+            return -4;
+        }
+    }
+    func_0208a9f0(arg0, *arg1, &a, &b);
+    if (b <= 0x3E8) {
+        return -2;
+    }
+    for (i = 0; i < b; i++) {
+        ((s16 *) arg0)[i] = ((s16 *) arg0)[a + i];
+    }
+    *arg1 = b;
+    return 0;
+}

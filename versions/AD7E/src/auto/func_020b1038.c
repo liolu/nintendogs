@@ -1,0 +1,46 @@
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef int s32;
+typedef short s16;
+typedef u32 u32;
+typedef u16 u16;
+typedef s16 s16;
+extern void func_0208096c(void *ptr, u32 size);
+typedef struct UnkSndPlayerWork {
+    s16 variable[16];
+    u32 tickCounter;
+} UnkSndPlayerWork;
+typedef struct UnkSndSharedWork {
+    u32 finishCommandTag;
+    u32 playerStatus;
+    u16 channelStatus;
+    u16 captureStatus;
+    u32 unk_0c[5];
+    UnkSndPlayerWork player[16];
+    s16 globalVariable[16];
+} UnkSndSharedWork;
+extern void func_020b1038(UnkSndSharedWork *work);
+
+/* func_0207b510 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/snd/snd_work.c (license: none), reused by
+ * tools/donor_match.py */
+void func_020b1038(UnkSndSharedWork *work) {
+    s32 i;
+    s32 j;
+
+    work->playerStatus     = 0;
+    work->channelStatus    = 0;
+    work->captureStatus    = 0;
+    work->finishCommandTag = 0;
+    for (i = 0; i < 16; i++) {
+        work->player[i].tickCounter = 0;
+        for (j = 0; j < 16; j++) {
+            work->player[i].variable[j] = -1;
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        work->globalVariable[i] = -1;
+    }
+    func_0208096c(work, sizeof(UnkSndSharedWork));
+}

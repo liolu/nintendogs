@@ -1,0 +1,60 @@
+/* compiler: 1.2/base */
+/* func_020d2988 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u8 *data_0215b8b4;
+extern u8 *data_0215b864;
+extern s32 func_020eea30(void);
+extern void func_020d9a28(void);
+extern void func_020eea14(void);
+extern u8 func_02003a64(void);
+
+void func_0211f3f4(void) {
+    u8 bVar1;
+    s32 iVar2;
+
+    switch (*(s32 *) (*(u8 **) &data_0215b8b4 + 0xbc)) {
+        case 0x18:
+            iVar2 = func_020eea30();
+            if (iVar2 == 0) {
+                return;
+            }
+            func_020d9a28();
+            func_020eea14();
+            return;
+        case 0x1a:
+            iVar2 = func_020eea30();
+            if (iVar2 == 0) {
+                return;
+            }
+            bVar1 = 1;
+            if (*(s16 *) (*(u8 **) &data_0215b864 + 0x6c) != 1 && *(s16 *) (*(u8 **) &data_0215b864 + 0x6c) != 8) {
+                bVar1 = 0;
+            }
+            if (bVar1) {
+                return;
+            }
+            func_020d9a28();
+            func_020eea14();
+            return;
+        case 0x19:
+        case 0x1b:
+            break;
+        default:
+            goto LAB_def;
+    }
+    iVar2 = func_020eea30();
+    if (iVar2 == 0) {
+        return;
+    }
+    bVar1 = func_02003a64();
+    if (bVar1 == 0) {
+        return;
+    }
+    func_020d9a28();
+    func_020eea14();
+    return;
+LAB_def:
+    func_020d9a28();
+    func_020eea14();
+}

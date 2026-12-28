@@ -1,0 +1,8 @@
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+void func_020703c4(s32 arg0) {
+    data_0213ec30 = arg0;
+}

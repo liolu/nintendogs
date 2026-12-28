@@ -1,0 +1,22 @@
+/* compiler: 1.2/sp2p3  */
+#include "globals.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x486c];
+    s32 unk_4868;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x64];
+    s8 unk_64;
+} Obj;
+
+M2C_UNK func_020bad6c(void *);                      /* extern */
+
+void func_0210d318(Obj *arg0) {
+    if (arg0->unk_64 == 0) {
+        func_020bad6c((u8 *) arg0 + 0xB8);
+    }
+    ((Unk1 *) data_0215b8b4)->unk_4868 = 1;
+}

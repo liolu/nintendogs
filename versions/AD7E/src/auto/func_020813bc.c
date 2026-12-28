@@ -1,0 +1,12 @@
+/* compiler: 1.2/base */
+/* func_0208129c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+u32 func_020813bc(u32 x) {
+    asm {
+        loop:
+        subs x, x, #4
+        bhs loop
+    }
+    return x;
+}

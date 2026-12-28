@@ -12,15 +12,13 @@ extern u8 func_0207f1c8[];
 extern u8 func_0207f274[];
 
 #pragma explicit_zero_data on
-u32 data_027c0000[2] = {0};
-u32 data_027c0008[22] = {
-    (u32)&func_0207f274, (u32)&func_0207f274, (u32)&func_0207f274, (u32)&func_0207f188,
-    (u32)&func_0207f178, (u32)&func_0207f168, (u32)&func_0207f158, (u32)&func_0207f274,
-    (u32)&func_0207f1c8, (u32)&func_0207f1b8, (u32)&func_0207f1a8, (u32)&func_0207f198,
-    (u32)&func_0207f274, (u32)&func_0207f274, (u32)&func_0207f274, (u32)&func_0207f274,
-    (u32)&func_0207f274, (u32)&func_0207f274, (u32)&func_0207f274, (u32)&func_0207f274,
-    (u32)&func_0207f274, (u32)&func_0207f274
-};
+u32 data_027c0000[2]  = {0};
+u32 data_027c0008[22] = {(u32) &func_0207f274, (u32) &func_0207f274, (u32) &func_0207f274, (u32) &func_0207f188,
+                         (u32) &func_0207f178, (u32) &func_0207f168, (u32) &func_0207f158, (u32) &func_0207f274,
+                         (u32) &func_0207f1c8, (u32) &func_0207f1b8, (u32) &func_0207f1a8, (u32) &func_0207f198,
+                         (u32) &func_0207f274, (u32) &func_0207f274, (u32) &func_0207f274, (u32) &func_0207f274,
+                         (u32) &func_0207f274, (u32) &func_0207f274, (u32) &func_0207f274, (u32) &func_0207f274,
+                         (u32) &func_0207f274, (u32) &func_0207f274};
 #pragma explicit_zero_data on
 u32 data_027c0060[32] = {0};
 #pragma explicit_zero_data on

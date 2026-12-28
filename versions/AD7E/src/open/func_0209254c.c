@@ -1,0 +1,25 @@
+#include "engine.h"
+#include "globals.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x94];
+    s16 unk_94;
+} Obj;
+M2C_UNK func_020ca884(M2C_UNK);
+M2C_UNK func_020ca970(M2C_UNK);
+void func_020caae4(M2C_UNK);
+s32 func_0209254c(s32 arg0, Obj *arg1) {
+    s32 v;
+    s32 i;
+    s32 result;
+
+    result = 0;
+    v      = func_020281a0(arg0);
+    for (i = 0; i < 4; i++) {
+        if (v > ((s16(*)[4]) data_0212b778)[arg1->unk_94][i]) {
+            result += 1 << i;
+        }
+    }
+    return result;
+}

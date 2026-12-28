@@ -4,9 +4,69 @@
     .data       start:0x0215dee0 end:0x0215e0c0 kind:data align:32
     .bss        start:0x0215e0c0 end:0x0215e0e0 kind:bss align:32
 
+src/auto/func_ov001_0215bf14.c:
+    complete
+    .text       start:0x0215bf14 end:0x0215bf30
+
 src/data/ov001_bss_0215e0c0.c:
     complete
     .bss        start:0x0215e0c0 end:0x0215e0e0
+
+src/data/ov001_rodata_0215de1c.c:
+    complete
+    .rodata     start:0x0215de1c end:0x0215de84
+
+src/data/ov001_rodata_0215de84.c:
+    complete
+    .rodata     start:0x0215de84 end:0x0215ded8
+
+src/auto/func_ov001_0215c1f0.c:
+    complete
+    .text       start:0x0215c1f0 end:0x0215c1f4
+
+src/auto/func_ov001_0215be60.c:
+    complete
+    .text       start:0x0215be60 end:0x0215bef0
+
+src/auto/func_ov001_0215bef0.c:
+    complete
+    .text       start:0x0215bef0 end:0x0215bf14
+
+src/auto/func_ov001_0215bf30.c:
+    complete
+    .text       start:0x0215bf30 end:0x0215c094
+
+src/auto/func_ov001_0215c094.c:
+    complete
+    .text       start:0x0215c094 end:0x0215c1f0
+
+src/auto/func_ov001_0215d450.c:
+    complete
+    .text       start:0x0215d450 end:0x0215d56c
+
+src/auto/func_ov001_0215c500.c:
+    complete
+    .text       start:0x0215c500 end:0x0215c75c
+
+src/auto/func_ov001_0215c208.c:
+    complete
+    .text       start:0x0215c208 end:0x0215c420
+
+src/auto/func_ov001_0215c420.c:
+    complete
+    .text       start:0x0215c420 end:0x0215c500
+
+src/auto/func_ov001_0215c75c.c:
+    complete
+    .text       start:0x0215c75c end:0x0215cbdc
+
+src/auto/func_ov001_0215d668.c:
+    complete
+    .text       start:0x0215d668 end:0x0215dcf4
+
+src/auto/func_ov001_0215dcf4.c:
+    complete
+    .text       start:0x0215dcf4 end:0x0215de1c
 
 src/data/ov001_data_0215dee0.c:
     complete
@@ -84,10 +144,13 @@ src/data/ov001_data_0215e088.c:
     complete
     .data       start:0x0215e088 end:0x0215e0c0
 
-src/data/ov001_rodata_0215de1c.c:
+src/auto/func_ov001_0215c1f4.c:
     complete
-    .rodata     start:0x0215de1c end:0x0215de84
+    .text       start:0x0215c1f4 end:0x0215c208
 
-src/data/ov001_rodata_0215de84.c:
+src/auto/func_ov001_0215cbdc.c:
+    .text       start:0x0215cbdc end:0x0215d450
+
+src/auto/func_ov001_0215d56c.c:
     complete
-    .rodata     start:0x0215de84 end:0x0215ded8
+    .text       start:0x0215d56c end:0x0215d668
