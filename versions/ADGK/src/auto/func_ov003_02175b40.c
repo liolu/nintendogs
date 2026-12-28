@@ -1,0 +1,40 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x6b];
+    u16 unk_f4;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x6c];
+    s32 unk_6c;
+} Obj;
+
+s32 func_02034d94(void *);
+void func_020399d8(void *, s32);
+void func_020bcedc(s32, s8);
+void *func_020bd48c(void);
+s32 func_ov003_02177744(void *, s32, s32, s32, s32, s32, s32);
+
+void func_ov003_02175b40(Unk1 *arg0) {
+    u16 f4;
+    Obj *q;
+
+    if (func_ov003_02177744(arg0, 0, 0x1F4, 0x1F5, 0x200, 0x201, 0x64) == 0) {
+        return;
+    }
+    if (func_02034d94(arg0) != 0) {
+        q         = (Obj *) ((u8 *) func_020bd48c() + 0x88);
+        q->unk_6c = 0;
+        func_020bcedc(2, arg0->unk_88);
+    }
+    f4 = arg0->unk_f4;
+    if ((u32) f4 >= 0x4F && (u32) f4 < 0x63) {
+        func_020399d8(arg0, 0x438);
+        return;
+    }
+    func_020399d8(arg0, 8);
+}

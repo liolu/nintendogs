@@ -1,0 +1,57 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02018f84 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x97];
+    u8 unk_97;
+    u8 unk_98;
+    u8 unk_99[0xcb];
+    s16 unk_164;
+} Unk1;
+
+extern void func_02021c7c(u8 *p);
+extern void func_02020c80(u8 *p);
+extern void func_020271bc(u8 *p);
+
+typedef struct {
+    u8 pad[0x152];
+    u16 s0;
+    u16 s1;
+} Obj;
+
+void func_02018f74(Unk1 *p) {
+    s32 s;
+    s16 uVar1;
+    int *q;
+    s32 iVar2;
+    ((Obj *) (u8 *) p)->s0 = 0x111;
+    s                      = p->unk_164;
+    if (s == 0x11) {
+        goto c17;
+    }
+    if (s != 0x12) {
+        goto def;
+    }
+    goto c18;
+c17:
+    uVar1 = 18;
+    goto join;
+c18:
+    uVar1 = 17;
+    goto join;
+def:
+    q     = (int *) data_02151e84;
+    iVar2 = *q * 0x10dcd + 1;
+    *q    = iVar2;
+    uVar1 = (s16) (0x11 + (u16) ((u32) (iVar2 << 16) >> 31));
+join:
+    ((Obj *) (u8 *) p)->s1 = uVar1;
+    p->unk_97              = 4;
+    p->unk_98              = 6;
+    func_02021c7c((u8 *) p);
+    func_02020c80((u8 *) p);
+    func_020271bc((u8 *) p);
+}

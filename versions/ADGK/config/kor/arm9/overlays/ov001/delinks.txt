@@ -4,6 +4,74 @@
     .data       start:0x02161120 end:0x021613c0 kind:data align:32
     .bss        start:0x021613c0 end:0x021613e0 kind:bss align:32
 
+src/auto/func_ov001_0215efb4.c:
+    complete
+    .text       start:0x0215efb4 end:0x0215efd0
+
+src/auto/func_ov001_0215f294.c:
+    complete
+    .text       start:0x0215f294 end:0x0215f2a8
+
+src/data/ov001_rodata_0215ebcc.c:
+    complete
+    .rodata     start:0x0216105c end:0x021610c4
+
+src/data/ov001_rodata_0215ec34.c:
+    complete
+    .rodata     start:0x021610c4 end:0x02161118
+
+src/auto/func_ov001_0215f290.c:
+    complete
+    .text       start:0x0215f290 end:0x0215f294
+
+src/auto/func_ov001_021608d4.c:
+    complete
+    .text       start:0x021608d4 end:0x021609d0
+
+src/auto/func_ov001_0215ef00.c:
+    complete
+    .text       start:0x0215ef00 end:0x0215ef90
+
+src/auto/func_ov001_0215ef90.c:
+    complete
+    .text       start:0x0215ef90 end:0x0215efb4
+
+src/auto/func_ov001_0215efd0.c:
+    complete
+    .text       start:0x0215efd0 end:0x0215f134
+
+src/auto/func_ov001_0215f134.c:
+    complete
+    .text       start:0x0215f134 end:0x0215f290
+
+src/auto/func_ov001_021607b8.c:
+    complete
+    .text       start:0x021607b8 end:0x021608d4
+
+src/auto/func_ov001_021609d0.c:
+    complete
+    .text       start:0x021609d0 end:0x0216105c
+
+src/auto/func_ov001_0215f2a8.c:
+    complete
+    .text       start:0x0215f2a8 end:0x0215f4c0
+
+src/auto/func_ov001_0215f4c0.c:
+    complete
+    .text       start:0x0215f4c0 end:0x0215f5a0
+
+src/auto/func_ov001_0215f5a0.c:
+    complete
+    .text       start:0x0215f5a0 end:0x0215f7fc
+
+src/auto/func_ov001_0215f7fc.c:
+    complete
+    .text       start:0x0215f7fc end:0x0215fc7c
+
+src/auto/func_ov001_0215fc7c.c:
+    .text       start:0x0215fc7c end:0x021607b8
+    .data       start:0x02161180 end:0x021613c0
+
 src/data/ov001_bss_021613c0.c:
     complete
     .bss        start:0x021613c0 end:0x021613e0
@@ -31,115 +99,3 @@ src/data/ov001_data_0216114c.c:
 src/data/ov001_data_02161158.c:
     complete
     .data       start:0x02161158 end:0x02161180
-
-src/data/ov001_data_02161180.c:
-    complete
-    .data       start:0x02161180 end:0x02161190
-
-src/data/ov001_data_02161190.c:
-    complete
-    .data       start:0x02161190 end:0x021611ac
-
-src/data/ov001_data_021611ac.c:
-    complete
-    .data       start:0x021611ac end:0x021611bc
-
-src/data/ov001_data_021611bc.c:
-    complete
-    .data       start:0x021611bc end:0x021611c4
-
-src/data/ov001_data_021611c4.c:
-    complete
-    .data       start:0x021611c4 end:0x021611c8
-
-src/data/ov001_data_021611c8.c:
-    complete
-    .data       start:0x021611c8 end:0x021611f0
-
-src/data/ov001_data_021611f0.c:
-    complete
-    .data       start:0x021611f0 end:0x0216120c
-
-src/data/ov001_data_0216120c.c:
-    complete
-    .data       start:0x0216120c end:0x0216121c
-
-src/data/ov001_data_0216121c.c:
-    complete
-    .data       start:0x0216121c end:0x02161238
-
-src/data/ov001_data_02161238.c:
-    complete
-    .data       start:0x02161238 end:0x0216124c
-
-src/data/ov001_data_0216124c.c:
-    complete
-    .data       start:0x0216124c end:0x02161268
-
-src/data/ov001_data_02161268.c:
-    complete
-    .data       start:0x02161268 end:0x0216127c
-
-src/data/ov001_data_0216127c.c:
-    complete
-    .data       start:0x0216127c end:0x02161298
-
-src/data/ov001_data_02161298.c:
-    complete
-    .data       start:0x02161298 end:0x021612ac
-
-src/data/ov001_data_021612ac.c:
-    complete
-    .data       start:0x021612ac end:0x021612e0
-
-src/data/ov001_data_021612e0.c:
-    complete
-    .data       start:0x021612e0 end:0x021612fc
-
-src/data/ov001_data_021612fc.c:
-    complete
-    .data       start:0x021612fc end:0x02161304
-
-src/data/ov001_data_02161304.c:
-    complete
-    .data       start:0x02161304 end:0x02161310
-
-src/data/ov001_data_02161310.c:
-    complete
-    .data       start:0x02161310 end:0x02161344
-
-src/data/ov001_data_02161344.c:
-    complete
-    .data       start:0x02161344 end:0x02161348
-
-src/data/ov001_data_02161348.c:
-    complete
-    .data       start:0x02161348 end:0x0216134c
-
-src/data/ov001_data_0216134c.c:
-    complete
-    .data       start:0x0216134c end:0x02161360
-
-src/data/ov001_data_02161360.c:
-    complete
-    .data       start:0x02161360 end:0x02161374
-
-src/data/ov001_data_02161374.c:
-    complete
-    .data       start:0x02161374 end:0x02161390
-
-src/data/ov001_data_02161390.c:
-    complete
-    .data       start:0x02161390 end:0x021613a4
-
-src/data/ov001_data_021613a4.c:
-    complete
-    .data       start:0x021613a4 end:0x021613c0
-
-src/data/ov001_rodata_0216105c.c:
-    complete
-    .rodata     start:0x0216105c end:0x021610c4
-
-src/data/ov001_rodata_021610c4.c:
-    complete
-    .rodata     start:0x021610c4 end:0x02161118

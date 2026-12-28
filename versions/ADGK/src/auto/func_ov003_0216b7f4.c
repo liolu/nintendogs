@@ -1,0 +1,26 @@
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_0216d754 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+void func_020215c4(int p);
+void func_02020674(int p);
+void func_02028bf4(int p, int v);
+
+void func_ov003_0216b7f4(int param_1) {
+    u8 *base;
+    u16 *q;
+    u8 *p;
+    u32 one;
+    u32 v;
+
+    base      = (u8 *) param_1;
+    v         = 0x33;
+    q         = (u16 *) (base + 0x100);
+    q[41]     = v;
+    p         = base + 0x97;
+    one       = 1;
+    *(u8 *) p = (u8) one;
+    func_020215c4(param_1);
+    func_02020674(param_1);
+    func_02028bf4(param_1, 3);
+}

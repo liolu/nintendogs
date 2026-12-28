@@ -1,0 +1,16 @@
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+void func_02067a7c(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void func_02067ff8(M2C_UNK, M2C_UNK, M2C_UNK);
+
+void func_02066f94(s32 arg0, s32 arg1, s32 arg2) {
+    if ((data_02140754 != -1) && ((u32) arg2 > 0x1CU)) {
+        func_02067a7c(data_02140754, arg0, arg1 + 0x05000600, arg2);
+        return;
+    }
+    func_02067ff8(arg0, arg1 + 0x05000600, arg2);
+}

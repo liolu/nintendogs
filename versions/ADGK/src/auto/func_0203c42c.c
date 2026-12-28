@@ -1,0 +1,51 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0203c74c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct Sub {
+    u8 unk_00[0x18];
+    s16 f18;
+    u16 f1a;
+    u16 f1c;
+    u8 unk_1e[4];
+    u16 f22;
+    u16 f24;
+} Sub;
+
+typedef struct Obj {
+    u8 unk_00[0xd2];
+    u8 lock;
+    u8 pad1[0x488 - 0xd3];
+    s32 counter;
+    u8 pad2[0x9e8 - 0x48c];
+    Sub *sub;
+} Obj;
+
+extern s32 func_0203c4d8(Obj *p);
+
+void func_0203c42c(Obj *param_1) {
+    s32 iVar1;
+    param_1->counter = 0;
+    iVar1            = func_0203c4d8(param_1);
+    switch (iVar1) {
+        case 1:
+            param_1->counter = param_1->counter + 2;
+            break;
+        case 0:
+            param_1->counter = param_1->counter + 3;
+            break;
+        case 2:
+            param_1->counter = param_1->counter + 1;
+            break;
+    }
+    param_1->lock     = 1;
+    param_1->sub->f18 = 10000;
+    param_1->lock     = 1;
+    param_1->sub->f1c = 0;
+    param_1->lock     = 1;
+    param_1->sub->f24 = 0;
+    param_1->lock     = 1;
+    param_1->sub->f1a = 0;
+    param_1->lock     = 1;
+    param_1->sub->f22 = 0;
+}

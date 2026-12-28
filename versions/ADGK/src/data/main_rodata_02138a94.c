@@ -5,6 +5,4 @@ extern u8 data_02151000[];
 extern u8 data_02151020[];
 extern u8 data_02151040[];
 
-const u32 data_02138a94[3] = {
-    (u32)&data_02151000, (u32)&data_02151020, (u32)&data_02151040
-};
+const u32 data_02138a94[3] = {(u32) &data_02151000, (u32) &data_02151020, (u32) &data_02151040};

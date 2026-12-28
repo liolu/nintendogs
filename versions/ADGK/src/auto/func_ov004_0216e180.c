@@ -1,0 +1,61 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x46c];
+    s32 unk_46c;
+} Obj;
+
+void func_0203999c(void *, s32, s32);
+s32 func_02030234(void *);
+void func_02021548(void *);
+void func_02020f24(void *);
+
+void func_ov004_0216e180(void *arg0) {
+    Obj *a;
+    u32 v;
+    u16 idx;
+    s32 t;
+
+    a              = (Obj *) arg0;
+    v              = *data_02151e84 * 0x10DCD + 1;
+    idx            = (u16) (((u32) (v << 16)) >> 29);
+    *data_02151e84 = v;
+    switch (idx) {
+        case 0:
+            func_0203999c(arg0, 0, 0x111);
+            t = func_02030234(arg0);
+            func_0203999c(arg0, 3, t);
+            func_02021548(arg0);
+            a->unk_46c = 1;
+            return;
+        case 1:
+            func_0203999c(arg0, 0, 0x180);
+            func_0203999c(arg0, 3, 0);
+            func_02021548(arg0);
+            a->unk_46c = 2;
+            return;
+        case 5:
+            func_0203999c(arg0, 0, 0x165);
+            func_0203999c(arg0, 3, 0);
+            func_02020f24(arg0);
+            a->unk_46c = 6;
+            return;
+        case 6:
+            func_0203999c(arg0, 0, 0x168);
+            func_0203999c(arg0, 3, 0);
+            func_02021548(arg0);
+            a->unk_46c = 7;
+            return;
+        case 7:
+            func_0203999c(arg0, 0, 0x169);
+            func_0203999c(arg0, 3, 0);
+            func_02021548(arg0);
+            a->unk_46c = 8;
+            return;
+        default:
+            break;
+    }
+}
