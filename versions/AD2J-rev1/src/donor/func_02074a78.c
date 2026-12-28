@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02073674 from projets/nintendogs-dachshund/src/donor/func_02073674.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* SoundStream_UpdateAll from https://github.com/sturmds/advance-wars-dual-strike-decomp
+ * src/game/main/sound/sound_stream_update_all.c (license: CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -165,7 +165,7 @@ typedef struct SoundStreamFlags {
 typedef struct AdpcmState {
     s16 sample;
     u8 stepIndex;
-    u8 pad_03;
+    u8 unk_03;
 } AdpcmState;
 typedef struct SoundNextStreamParam {
     u32 slotNo;

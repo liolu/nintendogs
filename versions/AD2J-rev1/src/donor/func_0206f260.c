@@ -1,21 +1,21 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205e724 from projets/children-of-mana/src/auto/func_0205e724.c (same code in another game of this workspace), reused
+/* func_02063980 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0206/func_02063980.c (license: MIT), reused
  * by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct Sub {
-    u8 pad[0x68];
+    u8 unk_00[0x68];
 } Sub;
 typedef struct S {
     int f0;
-    int pad04;
+    int unk_04;
     u16 f8;
-    u16 padA;
+    u16 unk_0a;
     u8 fC;
-    u8 padD[7];
+    u8 unk_0d[7];
     u32 f14;
-    u8 pad18[5];
+    u8 unk_18[5];
     u8 f1d;
     u8 pad1e[0x1f8 - 0x1e];
     Sub elems[16];

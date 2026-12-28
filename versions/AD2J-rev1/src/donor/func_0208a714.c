@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205d69c from projets/need-for-speed-underground-2/src/donor/func_0205d69c.c (same code in another game of this
- * workspace), reused by tools/donor_match.py */
+/* FSi_StrNICmp from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/fs/fs_strnicmp.c (license: CC0-1.0),
+ * reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned int u32;
 int func_0208a714(const char *a, const char *b, int length) {

@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205f800 from projets/children-of-mana/src/auto/func_0205f800.c (same code in another game of this workspace), reused
+/* func_02064a28 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0206/func_02064a28.c (license: MIT), reused
  * by tools/donor_match.py */
 extern void func_0206e1b8(const void *src, int off, int size);
 int func_0207033c(int off, short v, char b) {

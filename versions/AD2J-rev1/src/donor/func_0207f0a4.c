@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207ea5c from projets/nintendogs-dachshund/src/donor/func_0207ea5c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_0205e7e0 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0205/func_0205e7e0.c (license: MIT), reused
+ * by tools/donor_match.py */
 extern int func_0207eb6c(char *c);
 int func_0207f0a4(unsigned int *thiz, unsigned char *out) {
     int i;

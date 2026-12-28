@@ -1,9 +1,15 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x58];
+    s16 unk_58;
+} Obj;
+
 s32 func_0211f530(void);
 void func_0211fb3c(void *, void *);
-extern void *data_ov006_0215bb60;
 extern u8 func_ov006_02158808;
 
 void func_ov006_02158aa0(void) {
@@ -12,6 +18,6 @@ void func_ov006_02158aa0(void) {
     if (func_0211f530() == 0) {
         return;
     }
-    *(s16 *) ((u8 *) data_ov006_0215bb60 + 0x58) = 0x384;
+    ((Obj *) data_ov006_0215bb60)->unk_58 = 0x384;
     func_0211fb3c(&func_ov006_02158808, &sp0);
 }

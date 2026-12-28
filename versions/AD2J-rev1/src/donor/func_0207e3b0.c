@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02064934 from projets/children-of-mana/src/auto/func_02064934.c (same code in another game of this workspace), reused
+/* func_020586b0 from projets/club-house-games/src/donor/func_020586b0.c (same code in another game of this workspace), reused
  * by tools/donor_match.py */
 typedef unsigned short int u16;
 typedef unsigned long u32;

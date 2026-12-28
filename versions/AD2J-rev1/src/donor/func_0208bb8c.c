@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020c30dc from projets/eyeshield-21/src/auto/func_020c30dc.c (same code in another game of this workspace), reused by
+/* FS_SetDefaultDMA from https://github.com/ntrtwl/NitroSDK libraries/fs/src/fs_rom.c (license: none), reused by
  * tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short int u16;

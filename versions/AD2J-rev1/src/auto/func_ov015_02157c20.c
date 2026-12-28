@@ -1,6 +1,7 @@
 #include "m2c.h"
+
+#include "globals.h"
 /* Uses instructions the compiler never generates: written in assembly. */
-extern char data_ov015_02158de0[];
 // clang-format off
 asm void func_ov015_02157c20(void) {
     stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
@@ -17,16 +18,16 @@ asm void func_ov015_02157c20(void) {
     mov r11, r2, asr #0x1
     cmp r11, #0x0
     mov r8, r1, asr #0x1
-    ble L_0215a128
+    ble L_021537e4
     mov r2, r6
     mov r4, r6
     ldr r9, =0xd0c
-L_0215a0e8:
+L_021537a4:
     mov r7, r4
     cmp r5, #0x0
-    ble L_0215a11c
+    ble L_021537d8
     mov r1, r6, lsl #0x4
-L_0215a0f8:
+L_021537b4:
     add r3, r1, r3
     add r3, r7, r3
     add r5, r3, r9
@@ -35,26 +36,26 @@ L_0215a0f8:
     ldr r3, [r0, #0x0]
     ldr r5, [r3, #0xd04]
     cmp r7, r5
-    blt L_0215a0f8
-L_0215a11c:
+    blt L_021537b4
+L_021537d8:
     add r6, r6, #0x1
     cmp r6, r11
-    blt L_0215a0e8
-L_0215a128:
+    blt L_021537a4
+L_021537e4:
     ldr r0, [r3, #0xd08]
     mov r4, #0x0
     cmp r0, #0x0
-    ble L_0215a18c
+    ble L_02153848
     ldr r9, =data_ov015_02158de0
     mov r1, r4
     mov r2, r4
     ldr r5, =0xd8c
-L_0215a148:
+L_02153804:
     mov r3, r2
     cmp r8, #0x0
-    ble L_0215a178
+    ble L_02153834
     mov r0, r4, lsl #0x3
-L_0215a158:
+L_02153814:
     ldr r6, [r9, #0x0]
     add r6, r0, r6
     add r6, r3, r6
@@ -62,94 +63,94 @@ L_0215a158:
     add r3, r3, #0x1
     cmp r3, r8
     swpb r6, r1, [r7]
-    blt L_0215a158
-L_0215a178:
+    blt L_02153814
+L_02153834:
     ldr r3, [r9, #0x0]
     add r4, r4, #0x1
     ldr r0, [r3, #0xd08]
     cmp r4, r0
-    blt L_0215a148
-L_0215a18c:
+    blt L_02153804
+L_02153848:
     ldr r0, [r3, #0xd04]
     mov r6, #0x0
     cmp r0, #0x0
-    ble L_0215a24c
+    ble L_02153908
     ldr r1, =data_ov015_02158de0
     mov r4, r6
     mov lr, r6
     mov r2, #0x1
     ldr r0, =0xd0c
-L_0215a1b0:
+L_0215386c:
     ldr r3, [r3, #0xd08]
     mov r9, lr
     mov r7, lr
     sub r10, r11, #0x1
     subs r5, r3, #0x1
-    bmi L_0215a238
-L_0215a1c8:
+    bmi L_021538f4
+L_02153884:
     ldr r3, [r1, #0x0]
     add r3, r6, r3
     add ip, r3, r5, lsl #0x4
     ldrb ip, [ip, #0xc04]
     cmp ip, #0x0
-    bne L_0215a200
+    bne L_021538bc
     cmp r7, #0x0
-    beq L_0215a200
+    beq L_021538bc
     add r3, r3, r10, lsl #0x4
     add r7, r3, r0
     swpb r3, r9, [r7]
     mov r9, r4
     mov r7, r4
     sub r10, r10, #0x1
-L_0215a200:
+L_021538bc:
     ldr r3, [r1, #0x0]
     add r3, r6, r3
     add ip, r3, r5, lsl #0x4
     ldrb ip, [ip, #0xc04]
     cmp ip, #0x1
-    bne L_0215a230
+    bne L_021538ec
     cmp r5, #0x0
     addeq r3, r3, r10, lsl #0x4
     add r9, r9, #0x1
     addeq ip, r3, r0
     swpeqb r3, r9, [ip]
     mov r7, r2
-L_0215a230:
+L_021538ec:
     subs r5, r5, #0x1
-    bpl L_0215a1c8
-L_0215a238:
+    bpl L_02153884
+L_021538f4:
     ldr r3, [r1, #0x0]
     add r6, r6, #0x1
     ldr r5, [r3, #0xd04]
     cmp r6, r5
-    blt L_0215a1b0
-L_0215a24c:
+    blt L_0215386c
+L_02153908:
     ldr r0, [r3, #0xd08]
     mov r7, #0x0
     cmp r0, #0x0
-    ble L_0215a318
+    ble L_021539d4
     ldr r1, =data_ov015_02158de0
     ldr r0, =0xd8c
     mov ip, r7
     str r7, [sp, #0x0]
     mov r2, #0x1
-L_0215a270:
+L_0215392c:
     ldr r3, [r3, #0xd04]
     ldr r5, [sp, #0x0]
     sub r9, r8, #0x1
     mov r4, r5
     subs r6, r3, #0x1
-    bmi L_0215a304
+    bmi L_021539c0
     mov lr, r7, lsl #0x3
-L_0215a28c:
+L_02153948:
     ldr r3, [r1, #0x0]
     add r10, r3, r7, lsl #0x4
     add r10, r6, r10
     ldrb r10, [r10, #0xc04]
     cmp r10, #0x0
-    bne L_0215a2c8
+    bne L_02153984
     cmp r4, #0x0
-    beq L_0215a2c8
+    beq L_02153984
     add r3, lr, r3
     add r3, r9, r3
     add r4, r3, r0
@@ -157,13 +158,13 @@ L_0215a28c:
     mov r5, ip
     mov r4, ip
     sub r9, r9, #0x1
-L_0215a2c8:
+L_02153984:
     ldr r3, [r1, #0x0]
     add r10, r3, r7, lsl #0x4
     add r10, r6, r10
     ldrb r10, [r10, #0xc04]
     cmp r10, #0x1
-    bne L_0215a2fc
+    bne L_021539b8
     cmp r6, #0x0
     addeq r3, r3, r7, lsl #0x3
     addeq r3, r9, r3
@@ -171,31 +172,31 @@ L_0215a2c8:
     addeq r10, r3, r0
     swpeqb r3, r5, [r10]
     mov r4, r2
-L_0215a2fc:
+L_021539b8:
     subs r6, r6, #0x1
-    bpl L_0215a28c
-L_0215a304:
+    bpl L_02153948
+L_021539c0:
     ldr r3, [r1, #0x0]
     add r7, r7, #0x1
     ldr r4, [r3, #0xd08]
     cmp r7, r4
-    blt L_0215a270
-L_0215a318:
+    blt L_0215392c
+L_021539d4:
     cmp r11, #0x0
     mov r4, #0x0
-    ble L_0215a390
+    ble L_02153a4c
     ldr r6, =data_ov015_02158de0
     mov r1, r4
-L_0215a32c:
+L_021539e8:
     ldr r0, [r3, #0xd04]
     mov r2, r1
     cmp r0, #0x0
-    ble L_0215a384
+    ble L_02153a40
     sub r0, r4, r11
     add r0, r0, #0x8
     mov r5, r0, lsl #0x5
     mov r0, r4, lsl #0x4
-L_0215a34c:
+L_02153a08:
     ldr r9, [r6, #0x0]
     add r3, r5, #0x8
     add r7, r0, r9
@@ -209,12 +210,12 @@ L_0215a34c:
     add r5, r5, #0x1
     ldr r7, [r3, #0xd04]
     cmp r2, r7
-    blt L_0215a34c
-L_0215a384:
+    blt L_02153a08
+L_02153a40:
     add r4, r4, #0x1
     cmp r4, r11
-    blt L_0215a32c
-L_0215a390:
+    blt L_021539e8
+L_02153a4c:
     ldr r0, [r3, #0xd08]
     mov r2, #0x0
     cmp r0, #0x0
@@ -223,14 +224,14 @@ L_0215a390:
     bxle lr
     ldr r4, =data_ov015_02158de0
     mov r0, r2
-L_0215a3b0:
+L_02153a6c:
     mov r1, r0
     cmp r8, #0x0
-    ble L_0215a3fc
+    ble L_02153ab8
     add r3, r2, #0x8
     mov r3, r3, lsl #0x5
     mov r7, r2, lsl #0x3
-L_0215a3c8:
+L_02153a84:
     ldr r9, [r4, #0x0]
     sub r5, r3, r8
     add r6, r7, r9
@@ -243,13 +244,13 @@ L_0215a3c8:
     strh r6, [r5, #0x4]
     cmp r1, r8
     add r3, r3, #0x1
-    blt L_0215a3c8
-L_0215a3fc:
+    blt L_02153a84
+L_02153ab8:
     ldr r1, [r4, #0x0]
     add r2, r2, #0x1
     ldr r1, [r1, #0xd08]
     cmp r2, r1
-    blt L_0215a3b0
+    blt L_02153a6c
     add sp, sp, #0x4
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
     bx lr

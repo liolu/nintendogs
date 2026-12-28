@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200145c from projets/children-of-mana/src/donor/func_0200145c.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* __flush_all from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/ansi_files.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned short wchar_t;
 typedef unsigned long __file_handle;
 typedef struct _FILE _FILE, *P_FILE;

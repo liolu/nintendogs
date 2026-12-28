@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020721a0 from projets/nintendogs-dachshund/src/donor/func_020721a0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* NNS_SndHeapLoadState from https://github.com/sturmds/advance-wars-dual-strike-decomp
+ * src/game/main/sound/nns_snd_heap_load_state.c (license: CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -15,7 +15,7 @@ extern void *func_0207d66c(LinkList *list, void *object);
 extern void func_0207d698(LinkList *list, void *object);
 extern void func_02073508(void *heap, int level);
 typedef struct SoundHeapItem {
-    u8 pad_00[8];
+    u8 unk_00[8];
     u32 unk_08;
     void (*onUnload)(void *payload, u32 arg1, u32 arg2, u32 arg3);
     u32 unk_10;

@@ -1,31 +1,30 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_ov003_0216b870[];
-extern char data_ov003_0216be20[];
-// clang-format off
-asm void func_ov003_02158624(void) {
-    stmfd sp!, {lr}
-    sub sp, sp, #0x4
-    ldr ip, =data_ov003_0216be20
-    ldr lr, =data_ov003_0216b870
-    ldr r2, [ip, #0x0]
-    add r2, r2, #0x3000
-    ldr r3, [r2, #0x6c4]
-    add r2, r3, #0x2000
-    add r3, r3, #0x2200
-    ldrb r2, [r2, #0x305]
-    ldrsb r3, [r3, #0xa2]
-    add r2, lr, r2, lsl #0x2
-    ldrsb r2, [r3, r2]
-    swpb r2, r2, [r0]
-    ldr r0, [ip, #0x0]
-    add r0, r0, #0x3000
-    ldr r0, [r0, #0x6c4]
-    add r0, r0, #0x2200
-    ldrsb r0, [r0, #0xa3]
-    str r0, [r1, #0x0]
-    add sp, sp, #0x4
-    ldmfd sp!, {lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov003_0215ca04 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0xa2];
+    s8 unk_a2;
+} Obj;
+
+extern u32 data_ov003_0216be20;
+extern u8 data_ov003_0216b870[];
+
+void func_ov003_02158624(u8 *param_1, s32 *param_2) {
+    u8 *tbl = data_ov003_0216b870;
+    u32 *gp = &data_ov003_0216be20;
+    u8 *A;
+    u8 *B;
+    Obj *C;
+    u32 idx;
+    s32 sv;
+    s8 val;
+    A               = *(u8 **) (*gp + 0x36c4);
+    B               = A + 0x2000;
+    C               = (Obj *) (A + 0x2200);
+    idx             = B[0x305];
+    sv              = C->unk_a2;
+    val             = *(s8 *) (tbl + idx * 4 + sv);
+    *(u8 *) param_1 = (u8) val;
+    *param_2        = *(s8 *) (*(u8 **) (*gp + 0x36c4) + 0x2200 + 0xa3);
 }
-// clang-format on

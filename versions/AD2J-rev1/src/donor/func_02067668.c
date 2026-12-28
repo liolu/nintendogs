@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02066270 from projets/nintendogs-dachshund/src/donor/func_02066270.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_02060e38 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0206/func_02060e38.c (license: MIT), reused
+ * by tools/donor_match.py */
 typedef unsigned short u16;
 typedef unsigned int u32;
 struct Obj {
-    char pad[0x64];
+    char unk_00[0x64];
     u32 unk64;
 };
 typedef struct {
     u32 *f0;
-    char pad4[0x24];
+    char unk_04[0x24];
     void (*cb)(void *);
     void *cb_arg;
     char pad30[4];

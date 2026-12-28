@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02081174 from projets/nintendogs-dachshund/src/donor/func_02081174.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_02049d78 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0204/func_02049d78.c (license: MIT), reused
+ * by tools/donor_match.py */
 typedef unsigned char u8;
 extern int func_0208927c(void *p);
 extern void func_020892c0(void *p, int r);

@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02072d90 from projets/children-of-mana/src/auto/func_02072d90.c (same code in another game of this workspace), reused
+/* func_020720b8 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g3d/g3d_xsi.c (license: none), reused
  * by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -45,11 +45,11 @@ void func_0207c778(UnkMtxFx44 *m, const UnkMatAnmResult *anm) {
     ss         = anm->scaleS;
     st         = anm->scaleT;
     sinR       = anm->sinR;
-    ssSin      = ((fx32) (((s64) (ss) * (sinR)) >> 12));
-    stCos      = ((fx32) (((s64) (st) * (cosR)) >> 12));
-    m->m[0][0] = ((fx32) (((s64) (ss) * (cosR)) >> 12));
+    ssSin      = ((fx32) (((s64) ss * (sinR)) >> 12));
+    stCos      = ((fx32) (((s64) st * (cosR)) >> 12));
+    m->m[0][0] = ((fx32) (((s64) ss * (cosR)) >> 12));
     m->m[1][1] = stCos;
-    m->m[0][1] = (((fx32) (((s64) (st) * (sinR)) >> 12)) * func_02068fc8()) >> 12;
+    m->m[0][1] = (((fx32) (((s64) st * (sinR)) >> 12)) * func_02068fc8()) >> 12;
     func_02068f28(w, h);
     m->m[3][0] = (anm->origW * ssSin) << 4;
     m->m[3][1] = (-anm->origH * (stCos - 0x1000)) << 4;

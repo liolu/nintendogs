@@ -1,75 +1,83 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_ov007_0215c248 from https://github.com/chasmlol/nintendogs-decomp src/overlays/ov007/func_ov007_0215c248.c (license:
- * none), reused by tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-extern u8 *data_ov006_0215bb60;
-typedef void (*FP3)(u32, u32, u32);
-void func_ov006_02157cb0(u8 *p) {
-    u8 *iv;
-    FP3 fp;
-    s32 sel;
-    u16 s;
-    if (*(u16 *) (p + 2) != 0) {
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u16 unk_04;
+    u8 unk_06[0x6];
+    s32 unk_0c;
+    u16 unk_10;
+    u16 unk_12;
+} Obj;
+
+typedef void (*FnCb)(s32, s32, s32);
+
+void func_ov006_02157cb0(Obj *arg0) {
+    Unk1 *g;
+    FnCb fn;
+
+    if (arg0->unk_02 != 0) {
         return;
     }
-    s = *(u16 *) (p + 4);
-    if (s == 7) {
+    if (arg0->unk_04 == 7) {
         return;
     }
-    if (s == 9) {
-        goto nine;
+    if (arg0->unk_04 == 9) {
+        goto case9;
     }
-    if (s != 0x15) {
+    if (arg0->unk_04 != 21) {
         return;
     }
-    iv  = data_ov006_0215bb60;
-    sel = *(s32 *) (iv + 0x28);
-    if (sel == 2) {
-        goto c2a;
+    g = (Unk1 *) data_ov006_0215bb60;
+    if (g->unk_28 == 2) {
+        goto a1;
     }
-    if (sel == 3) {
-        goto c3a;
+    if (g->unk_28 == 3) {
+        goto a2;
     }
     return;
-c2a:
-    fp = *(FP3 *) (iv + 0x14);
-    if (fp == 0) {
+a1:
+    fn = *(FnCb *) ((u8 *) g + 20);
+    if (fn == 0) {
         return;
     }
-    fp(*(u16 *) (p + 0x12), *(u32 *) (p + 0xc), *(u16 *) (p + 0x10));
+    fn(arg0->unk_12, arg0->unk_0c, arg0->unk_10);
     return;
-c3a:
-    fp = *(FP3 *) (iv + 0x14);
-    if (fp == 0) {
+a2:
+    fn = *(FnCb *) ((u8 *) g + 20);
+    if (fn == 0) {
         return;
     }
-    fp(0, *(u32 *) (p + 0xc), *(u16 *) (p + 0x10));
+    fn(0, arg0->unk_0c, arg0->unk_10);
     return;
-nine:
-    iv  = data_ov006_0215bb60;
-    sel = *(s32 *) (iv + 0x28);
-    if (sel == 2) {
-        goto c2b;
+case9:
+    g = (Unk1 *) data_ov006_0215bb60;
+    if (g->unk_28 == 2) {
+        goto b1;
     }
-    if (sel == 3) {
-        goto c3b;
+    if (g->unk_28 == 3) {
+        goto b2;
     }
     return;
-c2b:
-    fp = *(FP3 *) (iv + 0x14);
-    if (fp == 0) {
+b1:
+    fn = *(FnCb *) ((u8 *) g + 20);
+    if (fn == 0) {
         return;
     }
-    fp(*(u16 *) (p + 0x12), 0, 0);
+    fn(arg0->unk_12, 0, 0);
     return;
-c3b:
-    fp = *(FP3 *) (iv + 0x14);
-    if (fp == 0) {
+b2:
+    fn = *(FnCb *) ((u8 *) g + 20);
+    if (fn == 0) {
         return;
     }
-    fp(0, 0, 0);
-    return;
+    fn(0, 0, 0);
 }

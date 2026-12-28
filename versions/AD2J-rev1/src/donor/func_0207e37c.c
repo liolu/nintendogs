@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207dd34 from projets/nintendogs-dachshund/src/donor/func_0207dd34.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* Mem_Frame_SomeFn4 from https://github.com/RonyxDumb/mkds src/arm9/02017f24_Mem_Frame_SomeFn4.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned short int u16;
 typedef unsigned long u32;
 extern const u16(*ctrdgi_fl_maxtime);

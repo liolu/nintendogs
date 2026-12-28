@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020535d8 from projets/children-of-mana/src/auto/func_020535d8.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* Archive_CmdNextDirEntry from https://github.com/sturmds/advance-wars-dual-strike-decomp
+ * src/sdk/fs/archive_cmd_next_dir_entry.c (license: CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

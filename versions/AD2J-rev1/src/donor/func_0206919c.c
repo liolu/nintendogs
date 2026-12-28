@@ -1,13 +1,13 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02067da4 from projets/nintendogs-dachshund/src/donor/func_02067da4.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_02063204 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fx/fx_vec.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned long long u64;
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef long long s64;
 typedef int s32;
 typedef short s16;
-typedef volatile u64 vu64;
+typedef u64 vu64;
 typedef volatile u32 vu32;
 typedef volatile u16 vu16;
 typedef struct {

@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02085288 from projets/nintendogs-dachshund/src/donor/func_02085288.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_0204d0b8 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0204/func_0204d0b8.c (license: MIT), reused
+ * by tools/donor_match.py */
 typedef unsigned short u16;
 void func_02088a00(void *p, int a, int b) {
     u16 *c = (u16 *) ((char *) p + 0x40);

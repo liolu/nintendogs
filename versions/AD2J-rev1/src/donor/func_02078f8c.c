@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0206f3a4 from projets/children-of-mana/src/auto/func_0206f3a4.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_020b02f8 from projets/code-lyoko/src/donor/func_020b02f8.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;

@@ -1,15 +1,15 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0206a3dc from projets/nintendogs-dachshund/src/donor/func_0206a3dc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_02064f40 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/gx/g2.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef int s32;
 typedef short s16;
-typedef volatile u32 vu32;
+typedef u32 u32;
 typedef struct {
     s32 _00, _01, _10, _11;
 } UnkMtx22;
-void func_0206b7d4(vu32 *reg, const UnkMtx22 *mtx, s32 centerX, s32 centerY, s32 x1, s32 y1) {
+void func_0206b7d4(u32 *reg, const UnkMtx22 *mtx, s32 centerX, s32 centerY, s32 x1, s32 y1) {
     s32 dx, dy, x, y;
 
     reg[0] = (u16) (s16) (mtx->_00 >> 4) | ((u16) (s16) (mtx->_01 >> 4) << 16);

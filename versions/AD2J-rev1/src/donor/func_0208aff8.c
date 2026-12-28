@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02087880 from projets/nintendogs-dachshund/src/donor/func_02087880.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* FSi_SendCommand from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/fs/fs_send_command.c (license:
+ * CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -130,7 +130,7 @@ static inline BOOL Archive_IsPaused(FSArchive *arc) {
     return (arc->flags & 0x8) ? 1 : 0;
 }
 static inline BOOL Archive_IsBusy(FSArchive *arc) {
-    return (*(volatile u32 *) &arc->flags & 0x10) ? 1 : 0;
+    return (*(u32 *) &arc->flags & 0x10) ? 1 : 0;
 }
 BOOL func_0208aff8(FSFile *file, u32 command) {
     FSArchive *arc = file->arc;

@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02081130 from projets/nintendogs-dachshund/src/donor/func_02081130.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* SPLManager_DeleteAllEmitters from https://github.com/pret/pokeplatinum lib/spl/src/spl_manager.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short int u16;
 typedef unsigned long u32;
@@ -388,7 +388,7 @@ typedef struct SPLManager {
 extern void func_020848ec(SPLManager *mgr, SPLEmitter *emtr);
 extern void func_020848a8(SPLManager *mgr);
 extern const u16(*ctrdgi_fl_maxtime);
-extern void func_020848ec(SPLManager *mgr, SPLEmitter *emtr);
+void func_020848ec(SPLManager *mgr, SPLEmitter *emtr);
 void func_020848a8(SPLManager *mgr) {
     SPLEmitter *emtr = mgr->activeEmitters.first;
     while (emtr != 0) {

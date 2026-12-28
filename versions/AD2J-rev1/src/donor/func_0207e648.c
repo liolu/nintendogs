@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02064b8c from projets/children-of-mana/src/auto/func_02064b8c.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* FrameHeap_AllocFromHead from https://github.com/sturmds/advance-wars-dual-strike-decomp
+ * src/game/main/mem/frame_heap_alloc_from_head.c (license: CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct ListLink {

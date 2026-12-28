@@ -1,0 +1,29 @@
+/* compiler: 1.2/base */
+/* func_02103430 from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern void func_0206dfbc(u32, u32 *, u32);
+extern void func_020bdd48(u32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+void func_020aa480(u32 *p, u32 p2) {
+    volatile u16 z = 0;
+
+    func_0206dfbc(z, p, 0x22c);
+    p[0]                = p2;
+    p[1]                = 1;
+    p[5]                = ((s32) (*(u16 *) 0x04000304 & 0x8000) >> 15) == 0;
+    p[0x12]             = 0;
+    *(u16 *) (p + 0x13) = 0;
+    p[0x14]             = 0;
+    p[0x15]             = 0;
+    p[0x16]             = 0;
+    p[0x17]             = 0;
+    p[0x18]             = 0;
+    p[0x19]             = 1;
+    p[0x1a]             = 0;
+    func_020bdd48(p + 0x1b, 3, 0x16, 0, 0, 0, 1, 2, 2, 10, 10);
+    func_020bdd48(p + 0x2a, 1, 0x16, 0, 0, 0, 1, 2, 2, 10, 10);
+    func_020bdd48(p + 0x39, 3, 0x1b, 0, 0, 0, 1, 2, 2, 10, 10);
+    func_020bdd48(p + 0x48, 1, 0x1b, 0, 0, 0, 1, 2, 2, 10, 10);
+    func_020bdd48(p + 0x57, 1, 0x1d, 0, 0, 0, 1, 2, 2, 10, 10);
+}

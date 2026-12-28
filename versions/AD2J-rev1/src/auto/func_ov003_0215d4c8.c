@@ -1,83 +1,49 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_ov003_0215d5f8();
-extern void func_ov003_0215d830();
-extern char data_ov003_0216be20[];
-// clang-format off
-asm void func_ov003_0215d4c8(void) {
-    stmfd sp!, {r4, r5, r6, lr}
-    ldr r2, =data_ov003_0216be20
-    mov r5, r0
-    ldr r0, [r2, #0x0]
-    mov r4, r1
-    add r0, r0, #0x3000
-    ldr r0, [r0, #0x6c4]
-    ldr r1, [r0, #0x8]
-    add r0, r0, r1, lsl #0x1
-    cmp r1, #0x1
-    ldrb r1, [r0, #0x8]
-    ldrb r2, [r0, #0x9]
-    ble L_0215fa54
-    sub r0, r1, #0x1
-    cmp r5, r0
-    beq L_0215fa38
-    add r0, r1, #0x1
-    cmp r5, r0
-    bne L_0215fa54
-L_0215fa38:
-    sub r0, r2, #0x1
-    cmp r4, r0
-    beq L_0215fa50
-    add r0, r2, #0x1
-    cmp r4, r0
-    bne L_0215fa54
-L_0215fa50:
-    bl func_ov003_0215d5f8
-L_0215fa54:
-    mov r0, r5
-    mov r1, r4
-    bl func_ov003_0215d830
-    ldr r0, =data_ov003_0216be20
-    ldr r2, =0x3bb
-    ldr r6, [r0, #0x0]
-    mov lr, #0x30
-    add r1, r6, #0x3000
-    ldrb r1, [r1, #0x3ba]
-    ldr r3, =0x3c1
-    ldr ip, =0x3c2
-    add r1, r6, r1
-    add r1, r1, #0x3000
-    add r2, r1, r2
-    swpb r1, lr, [r2]
-    ldr r2, [r0, #0x0]
-    ldr lr, =0x3ba
-    add r1, r2, #0x3000
-    ldrb r1, [r1, #0x3ba]
-    add r1, r2, r1, lsl #0x1
-    add r1, r1, #0x3000
-    add r2, r1, r3
-    swpb r1, r5, [r2]
-    ldr r2, [r0, #0x0]
-    add r1, r2, #0x3000
-    ldrb r1, [r1, #0x3ba]
-    add r1, r2, r1, lsl #0x1
-    add r1, r1, #0x3000
-    add r2, r1, ip
-    swpb r1, r4, [r2]
-    ldr r1, [r0, #0x0]
-    add r1, r1, #0x3000
-    ldrb r3, [r1, #0x3ba]
-    add r2, r1, lr
-    add r1, r3, #0x1
-    swpb r1, r1, [r2]
-    ldr r0, [r0, #0x0]
-    add r0, r0, #0x3000
-    ldrb r1, [r0, #0x3ba]
-    cmp r1, #0x6
-    addhs r1, r0, lr
-    movhs r0, #0x0
-    swphsb r0, r0, [r1]
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" */
+/* func_ov003_0216194c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x36c4];
+    u8 *unk_36c4;
+} Obj;
+
+extern void func_ov003_0215d5f8(void);
+extern void func_ov003_0215d830(u32 a, u32 b);
+
+void func_ov003_0215d4c8(u32 param_1, u32 param_2) {
+    Unk1 *P;
+    u8 *X;
+    s32 iVar5;
+    u32 uVar6;
+    u32 uVar8;
+    u8 *q;
+
+    P     = (Unk1 *) (((Obj *) data_ov003_0216be20)->unk_36c4);
+    iVar5 = P->unk_08;
+    q     = (u8 *) P + iVar5 * 2;
+    uVar6 = q[8];
+    uVar8 = q[9];
+    if (iVar5 > 1) {
+        if (param_1 == uVar6 - 1 || param_1 == uVar6 + 1) {
+            if (param_2 == uVar8 - 1 || param_2 == uVar8 + 1) {
+                func_ov003_0215d5f8();
+            }
+        }
+    }
+    func_ov003_0215d830(param_1, param_2);
+    X                                     = (u8 *) data_ov003_0216be20;
+    *(X + *(X + 0x33ba) + 0x3000 + 0x3bb) = 0x30;
+    *((u8 *) data_ov003_0216be20 + (u32) * ((u8 *) data_ov003_0216be20 + 0x33ba) * 2 + 0x3000 + 0x3c1) = (u8) param_1;
+    *((u8 *) data_ov003_0216be20 + (u32) * ((u8 *) data_ov003_0216be20 + 0x33ba) * 2 + 0x3000 + 0x3c2) = (u8) param_2;
+    *((u8 *) data_ov003_0216be20 + 0x3000 + 0x3ba) = *((u8 *) data_ov003_0216be20 + 0x33ba) + 1;
+    if (*((u8 *) data_ov003_0216be20 + 0x33ba) >= 6) {
+        *((u8 *) data_ov003_0216be20 + 0x33ba) = 0;
+    }
 }
-// clang-format on

@@ -1,43 +1,34 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020e1758();
-extern void func_ov003_021586ac();
-extern char data_ov003_0216be20[];
-// clang-format off
-asm void func_ov003_0215819c(void) {
-    stmfd sp!, {r4, r5, lr}
-    sub sp, sp, #0x4
-    ldr r1, =data_ov003_0216be20
-    ldr ip, =0x29e
-    ldr r0, [r1, #0x0]
-    mov r3, #0x0
-    add r0, r0, #0x3000
-    ldr r5, [r0, #0x6c4]
-    ldr r4, =0x2a2
-    add r0, r5, #0x2200
-    ldrsb lr, [r0, #0xa2]
-    mvn r2, #0x0
-    ldr r0, =0x315
-    add lr, r5, lr
-    add lr, lr, #0x2000
-    add lr, lr, ip
-    swpb ip, r3, [lr]
-    ldr ip, [r1, #0x0]
-    add ip, ip, #0x3000
-    ldr ip, [ip, #0x6c4]
-    add ip, ip, #0x2000
-    add r4, ip, r4
-    swpb r2, r2, [r4]
-    ldr r1, [r1, #0x0]
-    add r1, r1, #0x3000
-    ldr r1, [r1, #0x6c4]
-    add r1, r1, #0x2000
-    add r1, r1, r0
-    swpb r0, r3, [r1]
-    bl func_020e1758
-    bl func_ov003_021586ac
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_0215c57c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x22a2];
+    s8 unk_22a2;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x36c4];
+    u8 *unk_36c4;
+} Obj;
+
+extern void func_020e1758(void);
+extern void func_ov003_021586ac(void);
+
+void func_ov003_0215819c(void) {
+    u32 iVar2 = 0x2a2;
+    Unk1 *y;
+    u32 c1    = 0x29e;
+    u32 iVar3 = 0x315;
+
+    y                                                = (Unk1 *) (((Obj *) data_ov003_0216be20)->unk_36c4);
+    *(u8 *) ((u8 *) y + (y->unk_22a2) + 0x2000 + c1) = 0;
+    y                                                = (Unk1 *) (((Obj *) data_ov003_0216be20)->unk_36c4);
+    *(s8 *) ((u8 *) y + 0x2000 + iVar2)              = -1;
+    y                                                = (Unk1 *) (((Obj *) data_ov003_0216be20)->unk_36c4);
+    *(u8 *) ((u8 *) y + 0x2000 + iVar3)              = 0;
+    func_020e1758();
+    func_ov003_021586ac();
 }
-// clang-format on

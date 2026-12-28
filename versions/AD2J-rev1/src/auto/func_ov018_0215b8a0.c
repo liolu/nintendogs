@@ -1,48 +1,64 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_ov018_021588f8();
-// clang-format off
-asm void func_ov018_0215b8a0(void) {
-    stmfd sp!, {r4, lr}
-    mov r4, r0
-    bl func_ov018_021588f8
-    cmp r0, #0x0
-    ldrne r2, =0xe07
-    movne r1, #0x29
-    strne r2, [r0, #0x24]
-    strne r1, [r0, #0x28]
-    strne r2, [r0, #0x2c]
-    mov r0, r4
-    bl func_ov018_021588f8
-    cmp r0, #0x0
-    beq L_0215dd70
-    ldrh r2, [r0, #0x20]
-    add r1, r0, #0x1
-    bic r2, r2, #0x1
-    strh r2, [r0, #0x20]
-    ldrb r0, [r0, #0x1]
-    bic r0, r0, #0x1
-    swpb r0, r0, [r1]
-L_0215dd70:
-    mov r3, #0x0
-    mov r0, #0x20000
-    ldr r2, =0x6e07
-    str r3, [r4, #0x3c]
-    mov r1, #0x1000
-    str r2, [r4, #0x40]
-    rsb r0, r0, #0x0
-    str r0, [r4, #0x44]
-    str r1, [r4, #0x48]
-    str r3, [r4, #0x4c]
-    str r3, [r4, #0x50]
-    str r3, [r4, #0x54]
-    str r3, [r4, #0x58]
-    str r1, [r4, #0x5c]
-    str r3, [r4, #0x60]
-    rsb r0, r1, #0x0
-    str r0, [r4, #0x64]
-    str r3, [r4, #0x68]
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_ov018_0215fc80 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0x3c];
+    u32 unk_3c;
+    u32 unk_40;
+    u32 unk_44;
+    u32 unk_48;
+    u32 unk_4c;
+    u32 unk_50;
+    u32 unk_54;
+    u32 unk_58;
+    u32 unk_5c;
+    u32 unk_60;
+    u32 unk_64;
+    u32 unk_68;
+} Unk1;
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u8 unk_02[0x1e];
+    u16 unk_20;
+    u8 unk_22[0x2];
+    u32 unk_24;
+    u32 unk_28;
+    u32 unk_2c;
+} Obj;
+
+extern u8 *func_ov018_021588f8(u8 *p);
+
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) p = (u8) v;
 }
-// clang-format on
+
+void func_ov018_0215b8a0(u8 *param_1) {
+    u8 *iVar2;
+
+    iVar2 = func_ov018_021588f8(param_1);
+    if (iVar2 != NULL) {
+        ((Obj *) iVar2)->unk_24 = 0xe07;
+        ((Obj *) iVar2)->unk_28 = 41;
+        ((Obj *) iVar2)->unk_2c = 0xe07;
+    }
+    iVar2 = func_ov018_021588f8(param_1);
+    if (iVar2 != NULL) {
+        ((Obj *) iVar2)->unk_20 = ((Obj *) iVar2)->unk_20 & ~1;
+        SwapByte(((Obj *) iVar2)->unk_01 & ~1, iVar2 + 1);
+    }
+    ((Unk1 *) param_1)->unk_3c = 0;
+    ((Unk1 *) param_1)->unk_40 = 0x6e07;
+    ((Unk1 *) param_1)->unk_44 = 0xfffe0000;
+    ((Unk1 *) param_1)->unk_48 = 0x1000;
+    ((Unk1 *) param_1)->unk_4c = 0;
+    ((Unk1 *) param_1)->unk_50 = 0;
+    ((Unk1 *) param_1)->unk_54 = 0;
+    ((Unk1 *) param_1)->unk_58 = 0;
+    ((Unk1 *) param_1)->unk_5c = 0x1000;
+    ((Unk1 *) param_1)->unk_60 = 0;
+    ((Unk1 *) param_1)->unk_64 = 0xfffff000;
+    ((Unk1 *) param_1)->unk_68 = 0;
+}

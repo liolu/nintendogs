@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02060b84 from projets/need-for-speed-underground-2/src/donor/func_02060b84.c (same code in another game of this
- * workspace), reused by tools/donor_match.py */
+/* CARD_Init from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/card/card_init.c (license: CC0-1.0),
+ * reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -80,8 +80,8 @@ typedef void (*GameCardTaskStep)(CARDiCommon *common);
 struct CARDiCommon {
     CARDiCommandArg *cmd;
     u32 unk_04;
-    volatile int lockOwner;
-    volatile int lockCount;
+    int lockOwner;
+    int lockCount;
     OSThreadQueue lockQueue;
     u32 lockTarget;
     u32 src;
@@ -104,7 +104,6 @@ extern CARDiCommon data_0214e180;
 extern CARDiRomPage data_0214e780;
 extern u32 data_0214e760;
 extern u32 data_0214e760;
-extern __attribute__((aligned(32))) CARDiRomPage data_0214e780;
 extern void func_02066708(void);
 extern void func_020672a8(CARDiRomPage *page);
 extern void func_020679ec(void);

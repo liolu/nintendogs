@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207232c from projets/children-of-mana/src/auto/func_0207232c.c (same code in another game of this workspace), reused
+/* func_02071254 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g3d/g3d_si3d.c (license: none), reused
  * by tools/donor_match.py */
 typedef unsigned int u32;
 typedef long long s64;

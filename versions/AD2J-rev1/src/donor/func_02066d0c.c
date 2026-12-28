@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02065914 from projets/nintendogs-dachshund/src/donor/func_02065914.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_02060484 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0206/func_02060484.c (license: MIT), reused
+ * by tools/donor_match.py */
 typedef unsigned int u32;
 extern char data_0214e180[];
 extern int data_02153348[];

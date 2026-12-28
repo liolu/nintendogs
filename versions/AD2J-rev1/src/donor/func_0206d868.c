@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02059a68 from projets/children-of-mana/src/auto/func_02059a68.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_0200b4b8 from projets/code-lyoko/src/donor/func_0200b4b8.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
 typedef unsigned int u32;
 typedef volatile u32 vu32;
 extern void func_0206d868(u32 dmaNo);
@@ -9,6 +9,8 @@ static inline void UnkWaitDmaBusy(u32 dmaNo) {
     while (*cnt & 0x80000000) {
     }
 }
+extern u32 func_0208120c(void);
+extern void func_02081220(u32);
 void func_0206d868(u32 dmaNo) {
     u32 e = func_0208120c();
     UnkWaitDmaBusy(dmaNo);

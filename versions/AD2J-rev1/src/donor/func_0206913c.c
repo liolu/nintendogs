@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020b7b6c from projets/eyeshield-21/src/auto/func_020b7b6c.c (same code in another game of this workspace), reused by
+/* func_02063330 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fx/fx_vec.c (license: none), reused by
  * tools/donor_match.py */
 typedef long long s64;
 typedef int s32;

@@ -1,8 +1,7 @@
-#include "m2c.h"
+/* compiler: 1.2/base */
+/* func_02027060 from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-s32 func_ov004_0215a228(void *arg0) {
-    if (M2C_FIELD(arg0, s16 *, 0xE8) == 0x43F) {
-        return 1;
-    }
-    return 0;
+BOOL func_ov004_0215a228(u8 *p) {
+    return *(s16 *) (p + 0xe8) == 0x43f;
 }

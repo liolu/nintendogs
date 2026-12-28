@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_020543c8 from projets/children-of-mana/src/auto/func_020543c8.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* FS_SeekFile from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/fs/fs_seek_file.c (license: CC0-1.0),
+ * reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

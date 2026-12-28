@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205890c from projets/children-of-mana/src/auto/func_0205890c.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_020074b4 from projets/code-lyoko/src/donor/func_020074b4.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
 typedef unsigned long u32;
 extern void func_0206e004(register const void *srcp, register void *destp, register u32 size);
 typedef void (*MIDmaCallback)(void *);

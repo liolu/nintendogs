@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205ce58 from projets/children-of-mana/src/auto/func_0205ce58.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_0200d704 from projets/code-lyoko/src/donor/func_0200d704.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -11,7 +11,7 @@ extern u32 func_0208120c(void);
 extern u32 func_02081220(u32 state);
 extern void func_0207f368(u32 mask);
 extern void func_0207f574(u32 mask, void *handler);
-extern u32 _Z24EnableSpecificInterruptsj(u32 mask);
+extern u32 func_0207f3e4(u32 mask);
 typedef void (*PxiCallback)(u32 tag, u32 data, BOOL err);
 extern void func_0206e700(void);
 extern void func_0206e494(void);
@@ -37,7 +37,7 @@ void func_0206e700(void) {
         (*(vu16 *) 0x04000184) = 0xc408;
         func_0207f368(0x40000);
         func_0207f574(0x40000, func_0206e494);
-        _Z24EnableSpecificInterruptsj(0x40000);
+        func_0207f3e4(0x40000);
 
         for (i = 0;; i++) {
             s32 timeout;

@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020b6374 from projets/eyeshield-21/src/auto/func_020b6374.c (same code in another game of this workspace), reused by
+/* func_0212ec04 from https://github.com/RonyxDumb/mkds src/arm9/0212ec04_func_0212ec04.c (license: none), reused by
  * tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short int u16;
@@ -9,23 +9,23 @@ typedef signed char s8;
 typedef signed short int s16;
 typedef signed long s32;
 typedef signed long long int s64;
-typedef volatile u8 vu8;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-typedef volatile u64 vu64;
-typedef volatile s8 vs8;
-typedef volatile s16 vs16;
-typedef volatile s32 vs32;
-typedef volatile s64 vs64;
+typedef u8 u8;
+typedef u16 u16;
+typedef u32 u32;
+typedef u64 vu64;
+typedef s8 s8;
+typedef s16 s16;
+typedef s32 s32;
+typedef s64 vs64;
 typedef float f32;
-typedef volatile f32 vf32;
+typedef f32 vf32;
 typedef u8 REGType8;
 typedef u16 REGType16;
 typedef u32 REGType32;
 typedef u64 REGType64;
-typedef vu8 REGType8v;
-typedef vu16 REGType16v;
-typedef vu32 REGType32v;
+typedef u8 REGType8v;
+typedef u16 REGType16v;
+typedef u32 REGType32v;
 typedef vu64 REGType64v;
 typedef int BOOL;
 typedef s32 (*MIi_InitReadStreamCallback)(const u8 *devicep, void *ramp, const void *paramp);
@@ -40,32 +40,20 @@ typedef struct {
     MIi_ReadShortStreamCallback readShortStream;
     MIi_ReadWordStreamCallback readWordStream;
 } MIReadStreamCallbacks;
-extern MIReadStreamCallbacks *MI_GetReadStreamFromMemoryCallbacks(void);
 typedef unsigned long size_t;
 typedef long ptrdiff_t;
 typedef unsigned short wchar_t;
 typedef char *va_list;
-extern int sprintf(char *, const char *, ...);
-extern int snprintf(char *, size_t, const char *, ...);
-extern int vsnprintf(char *, size_t, const char *, va_list);
-extern int vsprintf(char *, const char *, va_list);
-extern int printf(const char *, ...);
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
-extern int OS_VSPrintf(char *dst, const char *fmt, va_list vlist);
-extern int OS_SNPrintf(char *dst, size_t len, const char *fmt, ...);
-extern int OS_VSNPrintf(char *dst, size_t len, const char *fmt, va_list vlist);
-extern int OS_VSNPrintfEx(char *dst, size_t len, const char *fmt, va_list vlist);
 extern void OS_Terminate();
 typedef union {
     u16 s;
     char c[2];
 } OSPrintWChar;
-typedef volatile struct {
+typedef struct {
     u32 in;
     u32 out;
     OSPrintWChar buffer[(1024 / sizeof(OSPrintWChar))];
 } OSPrintServerBuffer;
-extern void OSi_ReferSymbol(void *symbol);
 static inline void *OSi_AbortByUnsupportedRegister(const char *regname, const char *file, int line) {
     (void) regname;
     (void) file;
@@ -93,39 +81,12 @@ typedef struct {
     u32 destOffset : 31;
     u32 destOffset0_on : 1;
 } MIUnpackBitsParam;
-extern void MI_UnpackBits(const void *srcp, void *destp, MIUnpackBitsParam *paramp);
-extern void MI_UncompressLZ8(const void *srcp, void *destp);
-extern void MI_UncompressLZ16(const void *srcp, void *destp);
-extern void MI_UncompressHuffman(const void *srcp, void *destp);
-extern void MI_UncompressRL8(const void *srcp, void *destp);
-extern void MI_UncompressRL16(const void *srcp, void *destp);
-extern void MI_UnfilterDiff8(const void *srcp, void *destp);
-extern void MI_UnfilterDiff16(const void *srcp, void *destp);
 static inline u32 MI_GetUncompressedSize(const void *srcp) {
     return (*(u32 *) srcp >> 8);
 }
 static inline MICompressionType MI_GetCompressionType(const void *srcp) {
     return (MICompressionType) (*(u32 *) srcp & MI_COMPRESSION_TYPE_MASK);
 }
-extern void MIi_UncompressBackward(void *bottom);
-extern void SVC_WaitByLoop(s32 count);
-extern void SVC_CpuSet(const void *srcp, void *destp, u32 dmaCntData);
-extern void SVC_CpuSetFast(const void *srcp, void *destp, u32 dmaCntData);
-extern void SVC_UnpackBits(const void *srcp, void *destp, const MIUnpackBitsParam *paramp);
-extern void SVC_UncompressLZ8(const void *srcp, void *destp);
-extern void SVC_UncompressRL8(const void *srcp, void *destp);
-extern s32 SVC_UncompressLZ16FromDevice(const void *srcp, void *destp, const void *paramp,
-                                        const MIReadStreamCallbacks *callbacks);
-extern s32 SVC_UncompressRL16FromDevice(const void *srcp, void *destp, const void *paramp,
-                                        const MIReadStreamCallbacks *callbacks);
-extern s32 SVC_UncompressHuffmanFromDevice(const void *srcp, void *destp, u8 *tableBufp,
-                                           const MIReadStreamCallbacks *callbacks);
-extern u16 SVC_GetCRC16(u32 start, const void *datap, u32 size);
-extern BOOL SVC_IsMmemExpanded(void);
-extern s32 SVC_Div(s32 number, s32 denom);
-extern s32 SVC_DivRem(s32 number, s32 denom);
-extern u16 SVC_Sqrt(u32 src);
-extern void SVC_Halt(void);
 typedef enum {
     OS_PROCMODE_USER  = 0x10,
     OS_PROCMODE_FIQ   = 0x11,
@@ -144,23 +105,10 @@ typedef enum {
     OS_INTRMODE_FIQ_ENABLE  = 0
 } OSIntrMode_Fiq;
 typedef u32 OSIntrMode;
-extern OSIntrMode OS_EnableInterrupts(void);
-extern OSIntrMode OS_DisableInterrupts(void);
-extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
-extern OSIntrMode OS_EnableInterrupts_IrqAndFiq(void);
-extern OSIntrMode OS_DisableInterrupts_IrqAndFiq(void);
-extern OSIntrMode OS_RestoreInterrupts_IrqAndFiq(OSIntrMode state);
-extern OSIntrMode_Irq OS_GetCpsrIrq(void);
-extern OSProcMode OS_GetProcMode(void);
 extern void OS_Terminate(void);
-extern void OS_Halt(void);
-extern void OS_Exit(int status);
-extern void OS_SpinWait(u32 cycle);
 typedef u32 OSIrqMask;
-extern void OS_WaitInterrupt(BOOL clear, OSIrqMask irqFlags);
-extern void OS_WaitVBlankIntr(void);
 extern u32 SDK_AUTOLOAD_DTCM_START[];
-typedef volatile struct {
+typedef struct {
 
     u8 sys_and_irq_stack[(0x4000 - 0x40 - 0x40)];
     u8 svc_stack[0x40];
@@ -276,7 +224,6 @@ typedef struct CPContext {
     u16 div_mode;
     u16 sqrt_mode;
 } CPContext;
-extern void CP_SaveContext(CPContext *context);
 extern void CPi_RestoreContext(const CPContext *context);
 static inline void CP_RestoreContext(const CPContext *context) {
     CPi_RestoreContext(context);
@@ -294,12 +241,6 @@ typedef struct OSContext {
     CPContext cp_context;
 
 } OSContext;
-extern void OS_InitContext(OSContext *context, u32 newpc, u32 newsp);
-extern BOOL OS_SaveContext(OSContext *context);
-extern void OS_LoadContext(OSContext *context);
-extern void OS_DumpContext(OSContext *context);
-extern void __PROFILE_ENTRY(void);
-extern void __PROFILE_EXIT(void);
 typedef struct {
     u32 name;
     u32 returnAddress;
@@ -329,15 +270,6 @@ typedef enum {
     OS_CALLTRACE_STACK = 0,
     OS_CALLTRACE_LOG   = 1
 } OSCallTraceMode;
-extern void OS_InitCallTrace(void *buf, u32 size, OSCallTraceMode mode);
-extern void OS_DumpCallTrace(void);
-extern int OS_CalcCallTraceLines(u32 size);
-extern u32 OS_CalcCallTraceBufferSize(int lines);
-extern void OS_ClearCallTraceBuffer(void);
-extern BOOL OS_EnableCallTrace(void);
-extern BOOL OS_DisableCallTrace(void);
-extern BOOL OS_RestoreCallTrace(BOOL enable);
-extern void OSi_SetCallTraceEntry(const char *name, u32 lr);
 typedef struct _OSThread OSThread;
 typedef struct _OSThreadQueue OSThreadQueue;
 typedef struct _OSThreadLink OSThreadLink;
@@ -409,28 +341,6 @@ typedef enum {
     OS_STACK_UNDERFLOW         = 3
 } OSStackStatus;
 typedef void (*OSSwitchThreadCallback)(OSThread *from, OSThread *to);
-extern void OSi_CheckStack(const char *file, int line, const OSThread *thread);
-extern u32 OSi_GetSystemStackPointer(void);
-extern u32 OSi_GetCurrentStackPointer(void);
-extern OSThread *OSi_GetIdleThread(void);
-extern void OS_InitThread(void);
-extern BOOL OS_IsThreadAvailable(void);
-extern void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
-extern void OS_ExitThread(void);
-extern void OS_DestroyThread(OSThread *thread);
-extern void OS_KillThread(OSThread *thread, void *arg);
-extern void OS_KillThreadWithPriority(OSThread *thread, void *arg, u32 prio);
-extern void OS_JoinThread(OSThread *thread);
-extern BOOL OS_IsThreadTerminated(const OSThread *thread);
-extern OSThread *OS_SelectThread(void);
-extern void OS_RescheduleThread(void);
-extern void OS_YieldThread(void);
-extern void OS_SleepThread(OSThreadQueue *queue);
-extern void OS_SleepThreadDirect(OSThread *thread, OSThreadQueue *queue);
-extern void OS_WakeupThread(OSThreadQueue *queue);
-extern void OS_WakeupThreadDirect(OSThread *thread);
-extern void OS_DumpThreadList(void);
-extern int OS_GetNumberOfThread(void);
 extern OSThreadInfo OSi_ThreadInfo;
 static inline OSThreadInfo *OS_GetThreadInfo(void) {
     return &OSi_ThreadInfo;
@@ -439,7 +349,6 @@ static inline u32 OS_GetMaxThreadId(void) {
 
     return 0x7fffffff;
 }
-extern OSThread *OS_GetThread(u32 id);
 static inline u32 OS_GetThreadId(const OSThread *thread) {
     ((void) 0);
     return thread->id;
@@ -465,25 +374,6 @@ static inline OSThread *OS_GetCurrentThread(void) {
 static inline void OS_SetCurrentThread(OSThread *thread) {
     OS_GetThreadInfo()->current = thread;
 }
-extern void OS_SetThreadStackWarningOffset(OSThread *thread, u32 offset);
-extern OSStackStatus OS_GetStackStatus(const OSThread *thread);
-extern BOOL OS_SetThreadPriority(OSThread *thread, u32 prio);
-extern u32 OS_GetThreadPriority(const OSThread *thread);
-extern void OS_Sleep(u32 msec);
-extern OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callback);
-extern void OS_DumpThreadCallTrace(const OSThread *thread);
-extern u32 OS_DisableScheduler(void);
-extern u32 OS_EnableScheduler(void);
-extern void OS_SetThreadDestructor(OSThread *thread, OSThreadDestructor dtor);
-extern OSThreadDestructor OS_GetThreadDestructor(const OSThread *thread);
-extern void OS_SetThreadParameter(OSThread *thread, void *parameter);
-extern void *OS_GetThreadParameter(const OSThread *thread);
-extern int OS_GetErrno(void);
-extern BOOL OS_IsThreadInList(const OSThread *thread);
-extern void OS_SetThreadDestructorStack(void *stack);
-extern OSMutex *OSi_RemoveMutexLinkFromQueue(OSMutexQueue *queue);
-extern void OSi_SetSystemErrno(OSThread *thread, int errno);
-extern int OSi_GetSystemErrno(const OSThread *thread);
 static inline void OSi_SetSpecificData(OSThread *thread, int index, void *data) {
     ((void) 0);
     thread->specific[index] = data;
@@ -499,19 +389,12 @@ static inline OSThread *OS_GetNextThread(const OSThread *thread) {
     ((void) 0);
     return thread->next;
 }
-extern void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(void *), void *arg);
-extern void OSi_EnterTimerCallback(u32 timerNo, void (*callback)(void *), void *arg);
 typedef void (*OSIrqFunction)(void);
 typedef struct {
     void (*func)(void *);
     u32 enable;
     void *arg;
 } OSIrqCallbackInfo;
-extern OSIrqFunction OS_IRQTable[];
-extern OSIrqCallbackInfo OSi_IrqCallbackInfo[(7 + 1)];
-extern void OS_IrqDummy(void);
-extern void OS_IrqHandler(void);
-extern void OS_IrqHandler_ThreadSwitch(void);
 static inline BOOL OS_EnableIrq(void) {
     u16 prep                               = (*(REGType16v *) (0x04000000 + 0x208));
     (*(REGType16v *) (0x04000000 + 0x208)) = (1UL << 0);
@@ -527,61 +410,32 @@ static inline BOOL OS_RestoreIrq(BOOL enable) {
     (*(REGType16v *) (0x04000000 + 0x208)) = (u16) enable;
     return (BOOL) prep;
 }
-extern OSIrqMask OS_SetIrqMask(OSIrqMask intr);
 static inline OSIrqMask OS_GetIrqMask(void) {
     return (*(REGType32v *) (0x04000000 + 0x210));
 }
-extern OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
-extern OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
-extern OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
 static inline OSIrqMask OS_GetRequestIrqMask(void) {
     return (*(REGType32v *) (0x04000000 + 0x214));
 }
-extern void OS_InitIrqTable(void);
-extern void OS_SetIrqFunction(OSIrqMask intrBit, OSIrqFunction function);
-extern OSIrqFunction OS_GetIrqFunction(OSIrqMask intrBit);
 static inline void OS_SetIrqCheckFlag(OSIrqMask intr) {
-    *(vu32 *) ((((u32) SDK_AUTOLOAD_DTCM_START) + 0x00003fc0) + 0x38) |= (u32) intr;
+    *(u32 *) ((((u32) SDK_AUTOLOAD_DTCM_START) + 0x00003fc0) + 0x38) |= (u32) intr;
 }
 static inline void OS_ClearIrqCheckFlag(OSIrqMask intr) {
-    *(vu32 *) ((((u32) SDK_AUTOLOAD_DTCM_START) + 0x00003fc0) + 0x38) &= (u32) ~intr;
+    *(u32 *) ((((u32) SDK_AUTOLOAD_DTCM_START) + 0x00003fc0) + 0x38) &= (u32) ~intr;
 }
 static inline OSIrqMask OS_GetIrqCheckFlag(void) {
     return *(OSIrqMask *) ((((u32) SDK_AUTOLOAD_DTCM_START) + 0x00003fc0) + 0x38);
 }
-extern void OS_WaitIrq(BOOL clear, OSIrqMask irqFlags);
-extern void OS_WaitAnyIrq(void);
-static inline vu32 OS_GetVBlankCount(void) {
-    return *(vu32 *) (0x02000000 + 0x007ffc3c);
+static inline u32 OS_GetVBlankCount(void) {
+    return *(u32 *) (0x02000000 + 0x007ffc3c);
 }
 static inline void OSi_SetVBlankCount(u32 count) {
     *(u32 *) (0x02000000 + 0x007ffc3c) = count;
 }
-extern void OS_SetIrqStackWarningOffset(u32 offset);
-extern OSStackStatus OS_GetIrqStackStatus(void);
-extern void OS_SetIrqStackChecker(void);
-extern void OSi_CheckIrqStack(char *file, int line);
-typedef volatile struct OSLockWord {
+typedef struct OSLockWord {
     u32 lockFlag;
     u16 ownerID;
     u16 extension;
 } OSLockWord;
-extern void OS_InitLock(void);
-extern s32 OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
-extern s32 OS_LockCartridge(u16 lockID);
-extern s32 OS_LockCard(u16 lockID);
-extern s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
-extern s32 OS_UnlockCartridge(u16 lockID);
-extern s32 OS_UnlockCard(u16 lockID);
-extern s32 OS_UnLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void));
-extern s32 OS_UnLockCartridge(u16 lockID);
-extern s32 OS_UnLockCard(u16 lockID);
-extern s32 OS_TryLockByWord(u16 lockID, OSLockWord *lockp, void (*crtlFuncp)(void));
-extern s32 OS_TryLockCartridge(u16 lockID);
-extern s32 OS_TryLockCard(u16 lockID);
-extern u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-extern s32 OS_GetLockID(void);
-extern void OS_ReleaseLockID(u16 lockID);
 typedef enum {
     OS_TIMER_PRESCALER_1    = (0UL << 0),
     OS_TIMER_PRESCALER_64   = (1UL << 0),
@@ -611,16 +465,6 @@ static inline void OS_SetTimerControl(OSTimer id, u16 control) {
     ((void) 0);
     *((REGType16 *) ((u32) (0x04000000 + 0x102) + id * 4)) = control;
 }
-extern void OS_StartTimer(OSTimer id, u16 count, OSTimerPrescaler preScale);
-extern void OS_StartTimer32(OSTimer32 id, u32 count, OSTimerPrescaler preScale);
-extern void OS_StartTimer48(OSTimer48 id, u64 count, OSTimerPrescaler preScale);
-extern void OS_StartTimer64(u64 count, OSTimerPrescaler preScale);
-extern void OS_StopTimer(OSTimer id);
-extern void OS_StopTimer32(OSTimer32 id);
-extern void OS_StopTimer48(OSTimer48 id);
-extern void OS_StopTimer64(void);
-extern BOOL OS_IsRunOnEmulator(void);
-extern u32 OS_GetConsoleType(void);
 typedef struct OSMessageQueue OSMessageQueue;
 typedef void *OSMessage;
 struct OSMessageQueue {
@@ -631,11 +475,6 @@ struct OSMessageQueue {
     s32 firstIndex;
     s32 usedCount;
 };
-extern void OS_InitMessageQueue(OSMessageQueue *mq, OSMessage *msgArray, s32 msgCount);
-extern BOOL OS_SendMessage(OSMessageQueue *mq, OSMessage msg, s32 flags);
-extern BOOL OS_ReceiveMessage(OSMessageQueue *mq, OSMessage *msg, s32 flags);
-extern BOOL OS_JamMessage(OSMessageQueue *mq, OSMessage msg, s32 flags);
-extern BOOL OS_ReadMessage(OSMessageQueue *mq, OSMessage *msg, s32 flags);
 static inline s32 OS_GetMessageCount(OSMessageQueue *mq) {
     ((void) 0);
     return mq->msgCount;
@@ -651,18 +490,7 @@ struct OSMutex {
 
     OSMutexLink link;
 };
-extern void OS_InitMutex(OSMutex *mutex);
-extern void OS_LockMutex(OSMutex *mutex);
-extern void OS_UnlockMutex(OSMutex *mutex);
-extern BOOL OS_TryLockMutex(OSMutex *mutex);
-extern void OSi_UnlockAllMutex(OSThread *thread);
 typedef void (*OSExceptionHandler)(u32, void *);
-extern void OS_SetExceptionVectorUpper(void);
-extern void OS_SetExceptionVectorLower(void);
-extern void OS_InitException(void);
-extern void OS_SetUserExceptionHandler(OSExceptionHandler handler, void *arg);
-extern void OS_EnableUserExceptionHandlerOnDebugger(void);
-extern void OS_Init(void);
 typedef enum {
     OS_ARENA_MAIN         = 0,
     OS_ARENA_MAIN_SUBPRIV = 1,
@@ -681,9 +509,6 @@ typedef struct {
     u16 initialized;
     u8 padding[2];
 } OSArenaInfo;
-extern void OS_InitArena(void);
-extern void OS_InitArenaEx(void);
-extern void *OS_GetArenaInfo(void);
 extern void *OS_GetArenaHi(OSArenaId id);
 extern void *OS_GetArenaLo(OSArenaId id);
 extern void *OS_GetInitArenaHi(OSArenaId id);
@@ -864,24 +689,11 @@ static inline void OS_InitArenaHiAndLo(OSArenaId id) {
     OS_InitArenaHi(id);
     OS_InitArenaLo(id);
 }
-extern void OS_EnableMainExArena(void);
-extern void OS_DisableMainExArena(void);
 typedef int OSHeapHandle;
 typedef void (*OSAllocVisitor)(void *obj, u32 size);
-extern void *OS_InitAlloc(OSArenaId id, void *arenaStart, void *arenaEnd, int maxHeaps);
-extern void OS_ClearAlloc(OSArenaId id);
-extern OSHeapHandle OS_CreateHeap(OSArenaId id, void *start, void *end);
-extern void OS_DestroyHeap(OSArenaId id, OSHeapHandle heap);
-extern void OS_AddToHeap(OSArenaId id, OSHeapHandle heap, void *start, void *end);
-extern OSHeapHandle OS_SetCurrentHeap(OSArenaId id, OSHeapHandle heap);
 extern void *OS_AllocFromHeap(OSArenaId id, OSHeapHandle heap, u32 size);
-extern void *OS_AllocFixed(OSArenaId id, void **rstart, void **rend);
 extern void OS_FreeToHeap(OSArenaId id, OSHeapHandle heap, void *ptr);
 extern void OS_FreeAllToHeap(OSArenaId id, OSHeapHandle heap);
-extern s32 OS_CheckHeap(OSArenaId id, OSHeapHandle heap);
-extern void OS_DumpHeap(OSArenaId id, OSHeapHandle heap);
-extern u32 OS_ReferentSize(OSArenaId id, void *ptr);
-extern void OS_VisitAllocated(OSArenaId id, OSAllocVisitor visitor);
 extern u32 OSi_GetTotalAllocSize(OSArenaId id, OSHeapHandle heap, BOOL isHeadInclude);
 static inline u32 OS_GetTotalAllocSize(OSArenaId id, OSHeapHandle heap) {
     return OSi_GetTotalAllocSize(id, heap, 0);
@@ -889,9 +701,6 @@ static inline u32 OS_GetTotalAllocSize(OSArenaId id, OSHeapHandle heap) {
 static inline u32 OS_GetTotalOccupiedSize(OSArenaId id, OSHeapHandle heap) {
     return OSi_GetTotalAllocSize(id, heap, 1);
 }
-extern u32 OS_GetTotalFreeSize(OSArenaId id, OSHeapHandle heap);
-extern u32 OS_GetMaxFreeSize(OSArenaId id, OSHeapHandle heap);
-extern void OS_ClearHeap(OSArenaId id, OSHeapHandle heap, void *start, void *end);
 static inline void *OS_AllocFromMain(u32 size) {
     return OS_AllocFromHeap(OS_ARENA_MAIN, ((OSHeapHandle) -1), size);
 }
@@ -974,11 +783,6 @@ static inline void OS_FreeAllToSubPrivWram(void) {
     OS_FreeAllToHeap(OS_ARENA_WRAM_SUBPRIV, ((OSHeapHandle) -1));
 }
 typedef u64 OSTick;
-extern void OS_InitTick(void);
-extern BOOL OS_IsTickAvailable(void);
-extern OSTick OS_GetTick(void);
-extern u16 OS_GetTickLo(void);
-extern void OS_SetTick(OSTick count);
 typedef void (*OSAlarmHandler)(void *);
 struct OSiAlarm {
     OSAlarmHandler handler;
@@ -990,21 +794,10 @@ struct OSiAlarm {
     OSTick period;
     OSTick start;
 };
-extern void OS_InitAlarm(void);
-extern void OS_EndAlarm(void);
-extern BOOL OS_IsAlarmAvailable(void);
-extern void OS_CreateAlarm(OSAlarm *alarm);
-extern void OS_SetAlarm(OSAlarm *alarm, OSTick tick, OSAlarmHandler handler, void *arg);
-extern void OS_SetPeriodicAlarm(OSAlarm *alarm, OSTick start, OSTick period, OSAlarmHandler handler, void *arg);
-extern void OS_SetAlarmTag(OSAlarm *alarm, u32 tag);
-extern void OS_CancelAlarm(OSAlarm *alarm);
-extern void OS_CancelAlarms(u32 tag);
-extern void OS_CancelAllAlarms(void);
 struct OSiAlarmQueue {
     OSAlarm *head;
     OSAlarm *tail;
 };
-extern struct OSiAlarmQueue *OSi_GetAlarmQueue(void);
 typedef void (*OSVAlarmHandler)(void *);
 typedef struct OSiVAlarm OSVAlarm;
 struct OSiVAlarm {
@@ -1020,22 +813,10 @@ struct OSiVAlarm {
     BOOL finish;
     BOOL canceled;
 };
-extern void OS_InitVAlarm(void);
-extern void OS_EndVAlarm(void);
-extern BOOL OS_IsVAlarmAvailable(void);
-extern void OS_CreateVAlarm(OSVAlarm *alarm);
 extern void OS_SetVAlarm(OSVAlarm *alarm, s16 count, s16 delay, OSVAlarmHandler handler, void *arg);
 static inline void OS_SetOneTimeVAlarm(OSVAlarm *alarm, s16 count, OSVAlarmHandler handler, void *arg) {
     OS_SetVAlarm(alarm, count, 10, handler, arg);
 }
-extern void OS_SetPeriodicVAlarm(OSVAlarm *alarm, s16 count, s16 delay, OSVAlarmHandler handler, void *arg);
-extern void OS_SetVAlarmTag(OSVAlarm *alarm, u32 tag);
-extern void OS_CancelVAlarm(OSVAlarm *alarm);
-extern void OS_CancelVAlarms(u32 tag);
-extern void OS_CancelAllVAlarms(void);
-extern void OS_InitReset(void);
-extern void OS_ResetSystem(u32 parameter);
-extern BOOL OS_IsResetOccurred(void);
 inline u32 OS_GetResetParameter(void) {
     return (u32) * (u32 *) (0x02000000 + 0x007ffc20);
 }
@@ -1124,10 +905,10 @@ typedef struct NVRAMConfigEx {
 } NVRAMConfigEx;
 extern void MIi_CpuClear16(u16 data, void *destp, u32 size);
 extern void MIi_CpuCopy16(const void *srcp, void *destp, u32 size);
-extern void MIi_CpuSend16(const void *srcp, volatile void *destp, u32 size);
+extern void MIi_CpuSend16(const void *srcp, void *destp, u32 size);
 extern void MIi_CpuClear32(u32 data, void *destp, u32 size);
 extern void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
-extern void MIi_CpuSend32(const void *srcp, volatile void *destp, u32 size);
+extern void MIi_CpuSend32(const void *srcp, void *destp, u32 size);
 extern void MIi_CpuClearFast(u32 data, void *destp, u32 size);
 extern void MIi_CpuCopyFast(const void *srcp, void *destp, u32 size);
 static inline void MI_CpuFill32(void *dest, u32 data, u32 size) {
@@ -1146,7 +927,7 @@ static inline void MI_CpuCopy32(const void *src, void *dest, u32 size) {
 static inline void MI_CpuClear32(void *dest, u32 size) {
     MI_CpuFill32(dest, 0, size);
 }
-static inline void MI_CpuSend32(const void *src, volatile void *dest, u32 size) {
+static inline void MI_CpuSend32(const void *src, void *dest, u32 size) {
     ((void) 0);
     ((void) 0);
     ((void) 0);
@@ -1169,7 +950,7 @@ static inline void MI_CpuCopy16(const void *src, void *dest, u32 size) {
 static inline void MI_CpuClear16(void *dest, u32 size) {
     MI_CpuFill16(dest, 0, size);
 }
-static inline void MI_CpuSend16(const void *src, volatile void *dest, u32 size) {
+static inline void MI_CpuSend16(const void *src, void *dest, u32 size) {
     ((void) 0);
     ((void) 0);
     ((void) 0);
@@ -1193,20 +974,9 @@ static inline void MI_CpuClearFast(void *dest, u32 size) {
     MI_CpuFillFast(dest, 0, size);
 }
 extern void MI_CpuFill8(void *dest, u8 data, u32 size);
-extern void MI_CpuCopy8(const void *src, void *dest, u32 size);
 static inline void MI_CpuClear8(void *dest, u32 size) {
     MI_CpuFill8(dest, 0, size);
 }
-extern void MI_Copy16B(register const void *pSrc, register void *pDest);
-extern void MI_Copy32B(register const void *pSrc, register void *pDest);
-extern void MI_Copy36B(register const void *pSrc, register void *pDest);
-extern void MI_Copy48B(register const void *pSrc, register void *pDest);
-extern void MI_Copy64B(register const void *pSrc, register void *pDest);
-extern void MI_Copy128B(register const void *pSrc, register void *pDest);
-extern void MI_Zero32B(register void *pDest);
-extern void MI_Zero36B(register void *pDest);
-extern void MI_Zero48B(register void *pDest);
-extern void MI_Zero64B(register void *pDest);
 typedef s32 fx32;
 typedef s64 fx64;
 typedef s64 fx64c;
@@ -1258,10 +1028,8 @@ typedef union {
     fx32 m[2][2];
     fx32 a[4];
 } MtxFx22;
-extern void FX_Init(void);
 extern s32 FX_Whole(fx32 v);
 extern fx32 FX_Floor(fx32 v);
-extern fx32 FX_Modf(fx32 x, fx32 *iPtr);
 static inline s32 FX_Whole(fx32 v) {
     return (s32) (v >> 12);
 }
@@ -1272,18 +1040,15 @@ static inline fx32 FX32_CAST(s64 res) {
     ((void) 0);
     return (fx32) res;
 }
-extern fx32 FX_MulFunc(fx32 v1, fx32 v2);
 extern fx32 FX_MulInline(fx32 v1, fx32 v2);
 static inline fx32 FX_MulInline(fx32 v1, fx32 v2) {
-    return FX32_CAST(((s64) (v1) *v2 + 0x800LL) >> 12);
+    return FX32_CAST(((s64) v1 * v2 + 0x800LL) >> 12);
 }
-extern fx32 FX_Mul32x64cFunc(fx32 v32, fx64c v64c);
 extern fx32 FX_Mul32x64cInline(fx32 v32, fx64c v64c);
 static inline fx32 FX_Mul32x64cInline(fx32 v32, fx64c v64c) {
     fx64c tmp = v64c * v32 + 0x80000000LL;
     return FX32_CAST(tmp >> 32);
 }
-extern u32 GXi_DmaId;
 typedef u16 GXRgb;
 typedef u16 GXRgba;
 typedef u32 VecFx10;
@@ -1313,14 +1078,10 @@ typedef struct OSOwnerInfo {
     u16 comment[26 + 1];
     u16 commentLength;
 } OSOwnerInfo;
-extern void OS_GetOwnerInfo(OSOwnerInfo *info);
-extern s64 OS_GetOwnerRtcOffset(void);
-extern void OS_GetMacAddress(u8 *macAddress);
 extern const GXRgb *OS_GetFavoriteColorTable(void);
 static inline GXRgb OS_GetFavoriteColor(int index) {
     return OS_GetFavoriteColorTable()[index & 0x0F];
 }
-extern void OS_GetLowEntropyData(u32 buffer[32 / sizeof(u32)]);
 typedef union {
     u32 b32;
     u16 b16;
@@ -1328,7 +1089,7 @@ typedef union {
 typedef struct {
     u8 bootCheckInfo[0x20];
     u32 resetParameter;
-    u8 padding5[0x8];
+    u8 unk_24[0x8];
     u32 romBaseOffset;
     u8 cartridgeModuleInfo[12];
     u32 vblankCount;
@@ -1398,37 +1159,14 @@ typedef struct {
     OSFunctionCostStatistics *limit;
     OSFunctionCostStatistics array[1];
 } OSFunctionCostStatisticsInfo;
-extern void OS_InitFunctionCost(void *buf, u32 size);
-extern int OS_CalcFunctionCostLines(u32 size);
-extern u32 OS_CalcFunctionCostBufferSize(int lines);
-extern BOOL OS_CheckFunctionCostBuffer(void *buf);
 extern void OSi_ClearThreadFunctionCostBuffer(OSThread *thread);
 static inline void OS_ClearFunctionCostBuffer(void) {
     OSi_ClearThreadFunctionCostBuffer(((void *) 0));
 }
-extern BOOL OS_EnableFunctionCost(void);
-extern BOOL OS_DisableFunctionCost(void);
-extern BOOL OS_RestoreFunctionCost(BOOL enable);
-extern void OS_InitStatistics(void *statBuf, u32 size);
 extern void OS_CalcThreadStatistics(void *statBuf, OSThread *thread);
 static inline void OS_CalcStatistics(void *statBuf) {
     OS_CalcThreadStatistics(statBuf, ((void *) 0));
 }
-extern BOOL OS_CheckStatisticsBuffer(void *statBuf);
-extern void OS_DumpStatistics(void *statBuf);
-extern void OS_EnableICacheForProtectionRegion(register u32 flags);
-extern void OS_DisableICacheForProtectionRegion(register u32 flags);
-extern u32 OS_GetICacheEnableFlagsForProtectionRegion(void);
-extern void OS_SetIPermissionsForProtectionRegion(u32 setMask, u32 flags);
-extern u32 OS_GetIPermissionsForProtectionRegion(void);
-extern void OS_EnableDCacheForProtectionRegion(u32 flags);
-extern void OS_DisableDCacheForProtectionRegion(u32 flags);
-extern u32 OS_GetDCacheEnableFlagsForProtectionRegion(u32 flags);
-extern void OS_SetDPermissionsForProtectionRegion(u32 setMask, u32 flags);
-extern u32 OS_GetDPermissionsForProtectionRegion(void);
-extern void OS_EnableWriteBufferForProtectionRegion(u32 flags);
-extern void OS_DisableWriteBufferForProtectionRegion(u32 flags);
-extern u32 OS_GetWriteBufferEnableFlagsForProtectionRegion(u32 flags);
 typedef enum {
     OSi_PR_BASE_MASK_4KB   = 0xfffff000,
     OSi_PR_BASE_MASK_8KB   = 0xffffe000,
@@ -1456,49 +1194,13 @@ static inline u32 OSi_CalcPRParam(u32 address, u32 size, OSiProtectionRegionBase
 
     return ((address & mask) | size);
 }
-extern void OS_SetProtectionRegion0(u32 param);
-extern void OS_SetProtectionRegion1(u32 param);
-extern void OS_SetProtectionRegion2(u32 param);
-extern void OS_SetProtectionRegion3(u32 param);
-extern void OS_SetProtectionRegion4(u32 param);
-extern void OS_SetProtectionRegion5(u32 param);
-extern void OS_SetProtectionRegion6(u32 param);
-extern void OS_SetProtectionRegion7(u32 param);
-extern u32 OS_GetProtectionRegion0(void);
-extern u32 OS_GetProtectionRegion1(void);
-extern u32 OS_GetProtectionRegion2(void);
-extern u32 OS_GetProtectionRegion3(void);
-extern u32 OS_GetProtectionRegion4(void);
-extern u32 OS_GetProtectionRegion5(void);
-extern u32 OS_GetProtectionRegion6(void);
-extern u32 OS_GetProtectionRegion7(void);
-extern void OS_EnableITCM(void);
-extern void OS_DisableITCM(void);
-extern void OS_SetITCMParam(u32 param);
-extern u32 OS_GetITCMParam(void);
 static inline u32 OS_GetITCMAddress(void) {
     return (u32) 0x01ff8000;
 }
-extern void OS_EnableDTCM(void);
-extern void OS_DisableDTCM(void);
-extern void OS_SetDTCMParam(u32 param);
-extern u32 OS_GetDTCMParam(void);
-extern void OS_SetDTCMAddress(u32 address);
-extern u32 OS_GetDTCMAddress(void);
-extern BOOL DC_Enable(void);
-extern BOOL DC_Disable(void);
-extern BOOL DC_Restore(BOOL enable);
-extern void DC_InvalidateAll(void);
 extern void DC_StoreAll(void);
 extern void DC_FlushAll(void);
-extern void DC_InvalidateRange(void *startAddr, u32 nBytes);
 extern void DC_StoreRange(const void *startAddr, u32 nBytes);
 extern void DC_FlushRange(const void *startAddr, u32 nBytes);
-extern void DC_TouchRange(const void *startAddr, u32 nBytes);
-extern void DC_LockdownRange(const void *startAddr, u32 nBytes);
-extern void DC_UnlockdownAll(void);
-extern void DC_Unlockdown(u32 num);
-extern void DC_WaitWriteBufferEmpty(void);
 static inline void DC_CleanAll(void) {
     DC_StoreAll();
 }
@@ -1511,22 +1213,6 @@ static inline void DC_CleanRange(const void *startAddr, u32 nBytes) {
 static inline void DC_CleanAndInvalidateRange(const void *startAddr, u32 nBytes) {
     DC_FlushRange(startAddr, nBytes);
 }
-extern BOOL IC_Enable(void);
-extern BOOL IC_Disable(void);
-extern BOOL IC_Restore(BOOL enable);
-extern void IC_InvalidateAll(void);
-extern void IC_InvalidateRange(void *startAddr, u32 nBytes);
-extern void IC_PrefetchRange(const void *startAddr, u32 nBytes);
-extern void IC_LockdownRange(const void *startAddr, u32 nBytes);
-extern void IC_Unlockdown(u32 num);
-extern void IC_UnlockdownAll(void);
-extern void OS_EnableProtectionUnit(void);
-extern void OS_DisableProtectionUnit(void);
-extern void OSi_InitVramExclusive(void);
-extern BOOL OSi_TryLockVram(u16 bank, u16 lockId);
-extern void OSi_UnlockVram(u16 bank, u16 lockId);
-extern void OS_InitChina(const char **isbn);
-extern void OS_ShowAttentionChina(const char **isbn);
 typedef struct OSArgumentBuffer {
     char argMark[18];
     u16 size;
@@ -1546,7 +1232,7 @@ static inline const char *OS_GetArgv(int n) {
 static inline int OS_GetOpt(const char *optstring) {
 
 #pragma unused(optstring)
-
+#line 69
     return -1;
 }
 extern const char *OSi_OptArg;
@@ -1569,13 +1255,11 @@ static inline void OS_ConvertToArguments(const char *str, char cs, char *buffer,
 static inline void OS_SetArgumentBuffer(const char *buffer) {
 
 #pragma unused(buffer)
+#line 107
 }
 static inline const char *OS_GetArgumentBuffer(void) {
     return ((void *) 0);
 }
-extern void SND_Init(void);
-extern void SNDi_LockMutex(void);
-extern void SNDi_UnlockMutex(void);
 typedef void (*SNDAlarmHandler)(void *);
 typedef struct SNDAlarm {
     u8 enable;
@@ -1587,10 +1271,6 @@ typedef struct SNDAlarm {
     } setting;
     OSAlarm alarm;
 } SNDAlarm;
-extern void SND_AlarmInit(void);
-extern void SNDi_IncAlarmId(int alarmNo);
-extern u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void *arg);
-extern void SNDi_CallAlarmHandler(int alarmNo);
 typedef enum SNDCommandID {
     SND_COMMAND_START_SEQ,
     SND_COMMAND_STOP_SEQ,
@@ -1632,18 +1312,6 @@ typedef struct SNDCommand {
     SNDCommandID id;
     u32 arg[4];
 } SNDCommand;
-extern void SND_CommandInit(void);
-extern struct SNDCommand *SND_AllocCommand(u32 flags);
-extern void SND_PushCommand(struct SNDCommand *command);
-extern const SNDCommand *SND_RecvCommandReply(u32 flags);
-extern BOOL SND_FlushCommand(u32 flags);
-extern void SND_WaitForCommandProc(u32 tag);
-extern void SND_WaitForFreeCommand(int count);
-extern u32 SND_GetCurrentCommandTag(void);
-extern BOOL SND_IsFinishedCommandTag(u32 tag);
-extern int SND_CountFreeCommand(void);
-extern int SND_CountReservedCommand(void);
-extern int SND_CountWaitingCommand(void);
 typedef enum SNDChannelOut {
     SND_CHANNEL_OUT_MIXER,
     SND_CHANNEL_OUT_BYPASS
@@ -1876,53 +1544,8 @@ struct SNDBankData;
 struct SNDSharedWork;
 struct SNDSpCallback;
 struct SNDDriverInfo;
-extern void SND_StartSeq(int playerNo, const void *base, u32 offset, const struct SNDBankData *bank);
-extern void SND_PrepareSeq(int playerNo, const void *base, u32 offset, const struct SNDBankData *bank);
-extern void SND_StartPreparedSeq(int playerNo);
 extern void SND_StopSeq(int playerNo);
 extern void SND_StopSeq(int playerNo);
-extern void SND_PauseSeq(int playerNo, BOOL flag);
-extern void SND_SetPlayerTempoRatio(int playerNo, int ratio);
-extern void SND_SetPlayerVolume(int playerNo, int volume);
-extern void SND_SetPlayerChannelPriority(int playerNo, int prio);
-extern void SND_SetPlayerLocalVariable(int playerNo, int varNo, s16 var);
-extern void SND_SetPlayerGlobalVariable(int varNo, s16 var);
-extern void SND_SetTrackMute(int playerNo, u32 trackBitMask, BOOL flag);
-extern void SND_SetTrackMuteEx(int playerNo, u32 trackBitMask, SNDSeqMute mute);
-extern void SND_SetTrackVolume(int playerNo, u32 trackBitMask, int volume);
-extern void SND_SetTrackPitch(int playerNo, u32 trackBitMask, int pitch);
-extern void SND_SetTrackPan(int playerNo, u32 trackBitMask, int pan);
-extern void SND_SetTrackPanRange(int playerNo, u32 trackBitMask, int panRange);
-extern void SND_SetTrackModDepth(int playerNo, u32 trackBitMask, int depth);
-extern void SND_SetTrackModSpeed(int playerNo, u32 trackBitMask, int speed);
-extern void SND_SetTrackAllocatableChannel(int playerNo, u32 trackBitMask, u32 chBitMask);
-extern void SND_StartTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-extern void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-extern void SND_LockChannel(u32 chBitMask, u32 flags);
-extern void SND_UnlockChannel(u32 chBitMask, u32 flags);
-extern void SND_StopUnlockedChannel(u32 chBitMask, u32 flags);
-extern void SND_SetupChannelPcm(int chNo, SNDWaveFormat format, const void *dataAddr, SNDChannelLoop loop, int loopStart,
-                                int dataLen, int volume, SNDChannelDataShift shift, int timer, int pan);
-extern void SND_SetupChannelPsg(int chNo, SNDDuty duty, int volume, SNDChannelDataShift shift, int timer, int pan);
-extern void SND_SetupChannelNoise(int chNo, int volume, SNDChannelDataShift shift, int timer, int pan);
-extern void SND_SetChannelVolume(u32 chBitMask, int volume, SNDChannelDataShift shift);
-extern void SND_SetChannelTimer(u32 chBitMask, int timer);
-extern void SND_SetChannelPan(u32 chBitMask, int pan);
-extern void SND_SetupCapture(SNDCapture capture, SNDCaptureFormat format, void *buffer_p, u32 length, BOOL loopFlag,
-                             SNDCaptureIn in, SNDCaptureOut out);
-extern void SND_SetupAlarm(int alarmNo, u32 tick, u32 period, SNDAlarmHandler handler, void *arg);
-extern void SND_SetMasterVolume(int volume);
-extern void SND_SetOutputSelector(SNDOutput left, SNDOutput right, SNDChannelOut channel1, SNDChannelOut channel3);
-extern void SND_SetMasterPan(int pan);
-extern void SND_ResetMasterPan(void);
-extern void SND_InvalidateSeqData(const void *start, const void *end);
-extern void SND_InvalidateBankData(const void *start, const void *end);
-extern void SND_InvalidateWaveData(const void *start, const void *end);
-extern void SND_ReadDriverInfo(struct SNDDriverInfo *info);
-extern void SNDi_SetPlayerParam(int playerNo, u32 offset, u32 data, int size);
-extern void SNDi_SetTrackParam(int playerNo, u32 trackBitMask, u32 offset, u32 data, int size);
-extern void SNDi_SkipSeq(int playerNo, u32 tick);
-extern void SNDi_SetSurroundDecay(int decay);
 typedef struct SNDWork {
     SNDExChannel channel[16];
     SNDPlayer player[16];
@@ -1932,16 +1555,16 @@ typedef struct SNDWork {
 
 } SNDWork;
 typedef struct SNDSharedWork {
-    vu32 finishCommandTag;
-    vu32 playerStatus;
-    vu16 channelStatus;
-    vu16 captureStatus;
-    vu32 padding[5];
+    u32 finishCommandTag;
+    u32 playerStatus;
+    u16 channelStatus;
+    u16 captureStatus;
+    u32 padding[5];
     struct {
-        vs16 variable[16];
-        vu32 tickCounter;
+        s16 variable[16];
+        u32 tickCounter;
     } player[16];
-    vs16 globalVariable[16];
+    s16 globalVariable[16];
 } SNDSharedWork;
 typedef struct SNDSpReg {
     u32 chCtrl[16];
@@ -1982,18 +1605,6 @@ typedef struct SNDTrackInfo {
     u8 chCount;
     u8 channel[16];
 } SNDTrackInfo;
-extern SNDSharedWork *SNDi_SharedWork;
-extern s16 SND_GetPlayerLocalVariable(int playerNo, int varNo);
-extern s16 SND_GetPlayerGlobalVariable(int varNo);
-extern u32 SND_GetPlayerTickCounter(int playerNo);
-extern u32 SND_GetPlayerStatus(void);
-extern u32 SND_GetChannelStatus(void);
-extern u32 SND_GetCaptureStatus(void);
-extern BOOL SND_ReadChannelInfo(const SNDDriverInfo *driverInfo, int chNo, SNDChannelInfo *chInfo);
-extern BOOL SND_ReadPlayerInfo(const SNDDriverInfo *driverInfo, int playerNo, SNDPlayerInfo *playerInfo);
-extern BOOL SND_ReadTrackInfo(const SNDDriverInfo *driverInfo, int playerNo, int trackNo, SNDTrackInfo *trackInfo);
-extern u32 SNDi_GetFinishedCommandTag(void);
-extern void SNDi_InitSharedWork(SNDSharedWork *work);
 typedef struct SNDBinaryFileHeader {
     char signature[4];
     u16 byteOrder;
@@ -2052,7 +1663,7 @@ typedef struct SNDInstParam {
 } SNDInstParam;
 typedef struct SNDInstData {
     u8 type;
-    u8 padding_;
+    u8 unk_01;
     struct SNDInstParam param;
 } SNDInstData;
 typedef struct SNDKeySplit {
@@ -2068,16 +1679,6 @@ typedef struct SNDInstPos {
     u32 prgNo;
     u32 index;
 } SNDInstPos;
-extern void SND_AssignWaveArc(struct SNDBankData *bank, int index, struct SNDWaveArc *waveArc);
-extern void SND_DestroyBank(struct SNDBankData *bank);
-extern void SND_DestroyWaveArc(struct SNDWaveArc *waveArc);
-extern BOOL SND_ReadInstData(const struct SNDBankData *bank, int prgNo, int key, struct SNDInstData *inst);
-extern BOOL SND_WriteInstData(struct SNDBankData *bank, int prgNo, int key, const struct SNDInstData *inst);
-extern struct SNDInstPos SND_GetFirstInstDataPos(const struct SNDBankData *bank);
-extern BOOL SND_GetNextInstData(const struct SNDBankData *bank, struct SNDInstData *inst, struct SNDInstPos *pos);
-extern u32 SND_GetWaveDataCount(const struct SNDWaveArc *waveArc);
-extern void SND_SetWaveDataAddress(struct SNDWaveArc *waveArc, int index, const SNDWaveData *address);
-extern const SNDWaveData *SND_GetWaveDataAddress(const struct SNDWaveArc *waveArc, int index);
 struct SNDBankData;
 typedef struct SNDMidiChannel {
     struct SNDExChannel *chp;
@@ -2135,8 +1736,6 @@ static inline
     ((void) 0);
     return SNDi_DecibelSquareTable[scale];
 }
-extern u16 SND_CalcTimer(int orgTimer, int pitch);
-extern u16 SND_CalcChannelVolume(int dB);
 typedef struct {
     void *prevObject;
     void *nextObject;
@@ -2147,14 +1746,6 @@ typedef struct {
     u16 numObjects;
     u16 offset;
 } NNSFndList;
-extern void NNS_FndInitList(NNSFndList *list, u16 offset);
-extern void NNS_FndAppendListObject(NNSFndList *list, void *object);
-extern void NNS_FndPrependListObject(NNSFndList *list, void *object);
-extern void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object);
-extern void NNS_FndRemoveListObject(NNSFndList *list, void *object);
-extern void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
-extern void *NNS_FndGetPrevListObject(NNSFndList *list, void *object);
-extern void *NNS_FndGetNthListObject(NNSFndList *list, u16 index);
 enum {
     NNS_FND_HEAP_FILL_NOUSE,
     NNS_FND_HEAP_FILL_ALLOC,
@@ -2171,7 +1762,6 @@ struct NNSiFndHeapHead {
     u32 attribute;
 };
 typedef NNSiFndHeapHead *NNSFndHeapHandle;
-extern NNSFndHeapHandle NNS_FndFindContainHeap(const void *memBlock);
 enum {
     NNS_FND_EXPHEAP_ALLOC_DIR_FRONT,
     NNS_FND_EXPHEAP_ALLOC_DIR_REAR
@@ -2201,21 +1791,6 @@ struct NNSiFndExpHeapHead {
     u16 feature;
 };
 typedef void (*NNSFndHeapVisitor)(void *memBlock, NNSFndHeapHandle heap, u32 userParam);
-extern NNSFndHeapHandle NNS_FndCreateExpHeapEx(void *startAddress, u32 size, u16 optFlag);
-extern void NNS_FndDestroyExpHeap(NNSFndHeapHandle heap);
-extern void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
-extern u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 size);
-extern void NNS_FndFreeToExpHeap(NNSFndHeapHandle heap, void *memBlock);
-extern u32 NNS_FndGetTotalFreeSizeForExpHeap(NNSFndHeapHandle heap);
-extern u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, int alignment);
-extern u16 NNS_FndSetAllocModeForExpHeap(NNSFndHeapHandle heap, u16 mode);
-extern u16 NNS_FndGetAllocModeForExpHeap(NNSFndHeapHandle heap);
-extern u16 NNS_FndSetGroupIDForExpHeap(NNSFndHeapHandle heap, u16 groupID);
-extern u16 NNS_FndGetGroupIDForExpHeap(NNSFndHeapHandle heap);
-extern void NNS_FndVisitAllocatedForExpHeap(NNSFndHeapHandle heap, NNSFndHeapVisitor visitor, u32 userParam);
-extern u32 NNS_FndGetSizeForMBlockExpHeap(const void *memBlock);
-extern u16 NNS_FndGetGroupIDForMBlockExpHeap(const void *memBlock);
-extern u16 NNS_FndGetAllocDirForMBlockExpHeap(const void *memBlock);
 typedef struct NNSiFndFrmHeapState NNSiFndFrmHeapState;
 struct NNSiFndFrmHeapState {
     u32 tagName;
@@ -2229,17 +1804,6 @@ struct NNSiFndFrmHeapHead {
     void *tailAllocator;
     NNSiFndFrmHeapState *pState;
 };
-extern void *NNSi_FndGetFreeStartForFrmHeap(NNSFndHeapHandle heap);
-extern void *NNSi_FndGetFreeEndForFrmHeap(NNSFndHeapHandle heap);
-extern NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
-extern void NNS_FndDestroyFrmHeap(NNSFndHeapHandle heap);
-extern void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
-extern void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, int mode);
-extern u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle heap, int alignment);
-extern BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName);
-extern BOOL NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName);
-extern u32 NNS_FndAdjustFrmHeap(NNSFndHeapHandle heap);
-extern u32 NNS_FndResizeForMBlockFrmHeap(NNSFndHeapHandle heap, void *memBlock, u32 newSize);
 typedef struct NNSiFndUntHeapMBlockHead NNSiFndUntHeapMBlockHead;
 struct NNSiFndUntHeapMBlockHead {
     NNSiFndUntHeapMBlockHead *pMBlkHdNext;
@@ -2253,13 +1817,6 @@ struct NNSiFndUntHeapHead {
     NNSiFndUntMBlockList mbFreeList;
     u32 mBlkSize;
 };
-extern NNSFndHeapHandle NNS_FndCreateUnitHeapEx(void *startAddress, u32 heapSize, u32 memBlockSize, int alignment,
-                                                u16 optFlag);
-extern void NNS_FndDestroyUnitHeap(NNSFndHeapHandle heap);
-extern void *NNS_FndAllocFromUnitHeap(NNSFndHeapHandle heap);
-extern void NNS_FndFreeToUnitHeap(NNSFndHeapHandle heap, void *memBlock);
-extern u32 NNS_FndCountFreeBlockForUnitHeap(NNSFndHeapHandle heap);
-extern u32 NNS_FndCalcHeapSizeForUnitHeap(u32 memBlockSize, u32 memBlockNum, int alignment);
 enum {
     FS_ARCHIVE_NAME_LEN_MAX = 3
 };
@@ -2343,7 +1900,6 @@ typedef struct FSArchive {
     FS_ARCHIVE_PROC_FUNC proc;
     u32 proc_flag;
 } FSArchive;
-extern void FS_InitArchive(FSArchive *p_arc);
 static inline const char *FS_GetArchiveName(const FSArchive *p_arc) {
     return p_arc->name.ptr;
 }
@@ -2359,70 +1915,34 @@ static inline u32 FS_GetArchiveFNT(const FSArchive *p_arc) {
 static inline u32 FS_GetArchiveOffset(const FSArchive *p_arc, u32 pos) {
     return p_arc->base + pos;
 }
-static inline BOOL FS_IsArchiveLoaded(volatile const FSArchive *p_arc) {
+static inline BOOL FS_IsArchiveLoaded(const FSArchive *p_arc) {
     return (p_arc->flag & 0x00000002) ? 1 : 0;
 }
-static inline BOOL FS_IsArchiveTableLoaded(volatile const FSArchive *p_arc) {
+static inline BOOL FS_IsArchiveTableLoaded(const FSArchive *p_arc) {
     return (p_arc->flag & 0x00000004) ? 1 : 0;
 }
-static inline BOOL FS_IsArchiveSuspended(volatile const FSArchive *p_arc) {
+static inline BOOL FS_IsArchiveSuspended(const FSArchive *p_arc) {
     return (p_arc->flag & 0x00000008) ? 1 : 0;
 }
 extern FSArchive *FS_FindArchive(const char *name, int name_len);
-extern BOOL FS_RegisterArchiveName(FSArchive *p_arc, const char *name, u32 name_len);
-extern void FS_ReleaseArchiveName(FSArchive *p_arc);
-extern BOOL FS_LoadArchive(FSArchive *p_arc, u32 base, u32 fat, u32 fat_size, u32 fnt, u32 fnt_size,
-                           FS_ARCHIVE_READ_FUNC read_func, FS_ARCHIVE_WRITE_FUNC write_func);
-extern BOOL FS_UnloadArchive(FSArchive *p_arc);
-extern u32 FS_LoadArchiveTables(FSArchive *p_arc, void *p_mem, u32 max_size);
 extern void *FS_UnloadArchiveTables(FSArchive *p_arc);
-extern BOOL FS_SuspendArchive(FSArchive *p_arc);
-extern BOOL FS_ResumeArchive(FSArchive *p_arc);
-extern void FS_SetArchiveProc(struct FSArchive *p_arc, FS_ARCHIVE_PROC_FUNC proc, u32 flags);
-extern void FS_NotifyArchiveAsyncEnd(FSArchive *p_arc, FSResult ret);
-extern void FSi_EndArchive(void);
 typedef void (*MIDmaCallback)(void *);
 extern void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
-extern void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 static inline void MI_DmaClear32(u32 dmaNo, void *dest, u32 size) {
     MI_DmaFill32(dmaNo, dest, 0, size);
 }
-extern void MI_DmaSend32(u32 dmaNo, const void *src, volatile void *dest, u32 size);
 extern void MI_DmaFill16(u32 dmaNo, void *dest, u16 data, u32 size);
-extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
 static inline void MI_DmaClear16(u32 dmaNo, void *dest, u32 size) {
     MI_DmaFill16(dmaNo, dest, 0, size);
 }
-extern void MI_DmaSend16(u32 dmaNo, const void *src, volatile void *dest, u32 size);
 extern void MI_DmaFill32Async(u32 dmaNo, void *dest, u32 data, u32 size, MIDmaCallback callback, void *arg);
-extern void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, MIDmaCallback callback, void *arg);
 static inline void MI_DmaClear32Async(u32 dmaNo, void *dest, u32 size, MIDmaCallback callback, void *arg) {
     MI_DmaFill32Async(dmaNo, dest, 0, size, callback, arg);
 }
-extern void MI_DmaSend32Async(u32 dmaNo, const void *src, volatile void *dest, u32 size, MIDmaCallback callback, void *arg);
 extern void MI_DmaFill16Async(u32 dmaNo, void *dest, u16 data, u32 size, MIDmaCallback callback, void *arg);
-extern void MI_DmaCopy16Async(u32 dmaNo, const void *src, void *dest, u32 size, MIDmaCallback callback, void *arg);
 static inline void MI_DmaClear16Async(u32 dmaNo, void *dest, u32 size, MIDmaCallback callback, void *arg) {
     MI_DmaFill16Async(dmaNo, dest, 0, size, callback, arg);
 }
-extern void MI_DmaSend16Async(u32 dmaNo, const void *src, volatile void *dest, u32 size, MIDmaCallback callback, void *arg);
-extern void MI_HBlankDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
-extern void MI_HBlankDmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
-extern void MI_HBlankDmaCopy32If(u32 dmaNo, const void *src, void *dest, u32 size);
-extern void MI_HBlankDmaCopy16If(u32 dmaNo, const void *src, void *dest, u32 size);
-extern void MI_VBlankDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
-extern void MI_VBlankDmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
-extern void MI_VBlankDmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, MIDmaCallback callback, void *arg);
-extern void MI_VBlankDmaCopy16Async(u32 dmaNo, const void *src, void *dest, u32 size, MIDmaCallback callback, void *arg);
-extern void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
-extern void MI_DispMemDmaCopy(u32 dmaNo, const void *src);
-extern void MI_SendGXCommand(u32 dmaNo, const void *src, u32 commandLength);
-extern void MI_SendGXCommandAsync(u32 dmaNo, const void *src, u32 commandLength, MIDmaCallback callback, void *arg);
-extern void MI_SendGXCommandFast(u32 dmaNo, const void *src, u32 commandLength);
-extern void MI_SendGXCommandAsyncFast(u32 dmaNo, const void *src, u32 commandLength, MIDmaCallback callback, void *arg);
-extern BOOL MI_IsDmaBusy(u32 dmaNo);
-extern void MI_WaitDma(u32 dmaNo);
-extern void MI_StopDma(u32 dmaNo);
 typedef enum {
     MI_PROCESSOR_ARM9 = 0,
     MI_PROCESSOR_ARM7 = 1
@@ -2515,7 +2035,6 @@ static inline void MI_SetCartridgeRomCycle2nd(MICartridgeRomCycle2nd c2) {
 static inline MICartridgeRomCycle2nd MI_GetCartridgeRomCycle2nd(void) {
     return (MICartridgeRomCycle2nd) (((*(REGType16v *) (0x04000000 + 0x204)) & 0x0010) >> 4);
 }
-extern void MI_SetAgbCartridgeFastestRomCycle(MICartridgeRomCycle1st *prev1st, MICartridgeRomCycle2nd *prev2nd);
 static inline void MI_SetCartridgeRamCycle(MICartridgeRamCycle c) {
     ((void) 0);
     (*(REGType16v *) (0x04000000 + 0x204)) = (u16) (((*(REGType16v *) (0x04000000 + 0x204)) & ~0x0003) | (c << 0));
@@ -2529,10 +2048,6 @@ typedef enum {
     MI_WRAM_1616_2   = 2 << 0,
     MI_WRAM_ARM7_ALL = 3 << 0
 } MIWram;
-extern void MI_SetWramBank(MIWram cnt);
-extern MIWram MI_GetWramBank(void);
-extern u32 MI_SwapWord(u32 setData, volatile u32 *destp);
-extern u8 MI_SwapByte(u32 setData, volatile u8 *destp);
 static inline u8 MI_ReadByte(const void *address) {
     return *(u8 *) address;
 }
@@ -2586,27 +2101,8 @@ typedef enum {
     CARD_REQUEST_MODE_SEND_VERIFY,
     CARD_REQUEST_MODE_SPECIAL
 } CARDRequestMode;
-extern void CARD_Init(void);
-extern BOOL CARD_IsAvailable(void);
-extern BOOL CARD_IsEnabled(void);
-extern void CARD_CheckEnabled(void);
-extern void CARD_Enable(BOOL enable);
-extern u32 CARD_GetThreadPriority(void);
 extern u32 CARD_SetThreadPriority(u32 prior);
-extern CARDResult CARD_GetResultCode(void);
-extern const u8 *CARD_GetRomHeader(void);
-extern void CARD_GetCacheFlushThreshold(u32 *icache, u32 *dcache);
-extern void CARD_SetCacheFlushThreshold(u32 icache, u32 dcache);
-extern BOOL CARD_IdentifyBackup(CARDBackupType type);
-extern u32 CARD_GetBackupTotalSize(void);
-extern u32 CARD_GetBackupSectorSize(void);
-extern u32 CARD_GetBackupPageSize(void);
 extern CARDBackupType CARD_GetCurrentBackupType(void);
-extern void CARD_LockBackup(u16 lock_id);
-extern void CARD_UnlockBackup(u16 lock_id);
-extern BOOL CARD_TryWaitBackupAsync(void);
-extern BOOL CARD_WaitBackupAsync(void);
-extern void CARD_CancelBackupAsync(void);
 extern BOOL CARDi_RequestStreamCommand(u32 src, u32 dst, u32 len, MIDmaCallback callback, void *arg, BOOL is_async,
                                        CARDRequest req_type, int req_retry, CARDRequestMode req_mode);
 extern BOOL CARDi_RequestWriteSectorCommand(u32 src, u32 dst, u32 len, BOOL verify, MIDmaCallback callback, void *arg,
@@ -2889,8 +2385,6 @@ static inline const CARDRomRegion *CARD_GetRomRegionOVT(MIProcessor target) {
     return (target == MI_PROCESSOR_ARM9) ? (const CARDRomRegion *) ((const u8 *) (0x02000000 + 0x007ffe00) + 0x50)
                                          : (const CARDRomRegion *) ((const u8 *) (0x02000000 + 0x007ffe00) + 0x58);
 }
-extern void CARD_LockRom(u16 lock_id);
-extern void CARD_UnlockRom(u16 lock_id);
 extern void CARDi_ReadRom(u32 dma, const void *src, void *dst, u32 len, MIDmaCallback callback, void *arg, BOOL is_async);
 extern BOOL CARD_TryWaitRomAsync(void);
 extern void CARD_WaitRomAsync(void);
@@ -2902,14 +2396,6 @@ static inline void CARD_ReadRom(u32 dma, const void *src, void *dst, u32 len) {
 }
 extern u32 CARDi_ReadRomID(void);
 typedef BOOL (*CARDPulledOutCallback)(void);
-extern void CARD_InitPulledOutCallback(void);
-extern void CARD_SetPulledOutCallback(CARDPulledOutCallback callback);
-extern void CARD_TerminateForPulledOut(void);
-extern void CARD_PulledOutCallbackProc(void);
-extern void CARD_CheckPulledOut(void);
-extern BOOL CARD_IsPulledOut(void);
-extern BOOL CARD_IsCardIreqLo(void);
-extern BOOL CARD_CompareCardID(void);
 extern void MIi_LockCard(void);
 extern void MIi_UnlockCard(void);
 static inline u32 MI_ReadCardID(void) {
@@ -2926,7 +2412,6 @@ static inline void MIi_ReadCard(u32 dmaNo, const void *src, void *dst, u32 size)
     CARD_ReadRom((3 + 1), src, dst, size);
     MIi_UnlockCard();
 }
-extern void MIi_ReadCardAsync(u32 dmaNo, const void *srcp, void *dstp, u32 size, MIDmaCallback callback, void *arg);
 static inline BOOL MIi_TryWaitCard(void) {
     return CARD_TryWaitRomAsync();
 }
@@ -2940,7 +2425,7 @@ typedef struct {
     u8 destTmpCnt;
     u8 flags;
     u16 length;
-    u8 _padding[2];
+    u8 unk_0e[2];
 } MIUncompContextRL;
 typedef struct {
     u8 *destp;
@@ -2952,7 +2437,7 @@ typedef struct {
     u8 flagIndex;
     u8 lengthFlg;
     u8 exFormat;
-    u8 _padding[1];
+    u8 unk_13[1];
 } MIUncompContextLZ;
 typedef struct {
     u8 *destp;
@@ -2964,17 +2449,9 @@ typedef struct {
     u8 srcTmpCnt;
     u8 destTmpCnt;
     u8 bitSize;
-    u8 _padding2[3];
+    u8 unk_19[3];
     u8 tree[0x200];
 } MIUncompContextHuffman;
-extern void MI_InitUncompContextRL(MIUncompContextRL *context, u8 *dest, const MICompressionHeader *header);
-extern void MI_InitUncompContextLZ(MIUncompContextLZ *context, u8 *dest, const MICompressionHeader *header);
-extern void MI_InitUncompContextHuffman(MIUncompContextHuffman *context, u8 *dest, const MICompressionHeader *header);
-extern s32 MI_ReadUncompRL8(MIUncompContextRL *context, const u8 *data, u32 len);
-extern s32 MI_ReadUncompRL16(MIUncompContextRL *context, const u8 *data, u32 len);
-extern s32 MI_ReadUncompLZ8(MIUncompContextLZ *context, const u8 *data, u32 len);
-extern s32 MI_ReadUncompLZ16(MIUncompContextLZ *context, const u8 *data, u32 len);
-extern s32 MI_ReadUncompHuffman(MIUncompContextHuffman *context, const u8 *data, u32 len);
 extern u32 MI_CompressLZImpl(const u8 *srcp, u32 size, u8 *dstp, BOOL exFormat);
 extern u32 MI_CompressLZFastImpl(const u8 *srcp, u32 size, u8 *dstp, u8 *work, BOOL exFormat);
 inline u32 MI_CompressLZ(const u8 *srcp, u32 size, u8 *dstp) {
@@ -2989,9 +2466,6 @@ inline u32 MI_CompressLZFast(const u8 *srcp, u32 size, u8 *dstp, u8 *work) {
 inline u32 MI_CompressLZExFast(const u8 *srcp, u32 size, u8 *dstp, u8 *work) {
     return MI_CompressLZFastImpl(srcp, size, dstp, work, 1);
 }
-extern u32 MI_CompressRL(const u8 *srcp, u32 size, u8 *dstp);
-extern u32 MI_CompressHuffman(const u8 *srcp, u32 size, u8 *dstp, u8 huffBitSize, u8 *work);
-extern void MI_Init(void);
 typedef struct PLATFORM_LE8 {
     unsigned char byte[1];
 } PLATFORM_LE8;
@@ -3098,9 +2572,6 @@ typedef struct MICache {
     int invalid_total;
     int loading_total;
 } MICache;
-extern void MI_InitCache(MICache *cache, u32 page, void *buffer, u32 length);
-extern BOOL MI_ReadCache(MICache *cache, void *buffer, u32 offset, u32 length);
-extern void MI_LoadCache(MICache *cache, MIDevice *device);
 static inline BOOL MI_IsCacheLoading(const MICache *cache) {
     return (cache->loading != ((void *) 0));
 }
@@ -3207,11 +2678,6 @@ typedef struct FSFile {
     } arg;
 
 } FSFile;
-extern void FS_Init(u32 default_dma_no);
-extern BOOL FS_IsAvailable(void);
-extern void FS_End(void);
-extern u32 FS_GetDefaultDMA(void);
-extern u32 FS_SetDefaultDMA(u32 dma_no);
 extern u32 FS_TryLoadTable(void *p_mem, u32 size);
 static inline u32 FS_GetTableSize(void) {
     return FS_TryLoadTable(((void *) 0), 0);
@@ -3223,46 +2689,33 @@ static inline void *FS_UnloadTable(void) {
     FSArchive *const p_arc = FS_FindArchive("rom", 3);
     return FS_UnloadArchiveTables(p_arc);
 }
-static inline BOOL FS_IsBusy(volatile const FSFile *p_file) {
+static inline BOOL FS_IsBusy(const FSFile *p_file) {
     return (p_file->stat & 0x00000001) ? 1 : 0;
 }
-static inline BOOL FS_IsCanceling(volatile const FSFile *p_file) {
+static inline BOOL FS_IsCanceling(const FSFile *p_file) {
     return (p_file->stat & 0x00000002) ? 1 : 0;
 }
-static inline BOOL FS_IsSucceeded(volatile const FSFile *p_file) {
+static inline BOOL FS_IsSucceeded(const FSFile *p_file) {
     return (p_file->error == FS_RESULT_SUCCESS) ? 1 : 0;
 }
-static inline BOOL FS_IsFile(volatile const FSFile *p_file) {
+static inline BOOL FS_IsFile(const FSFile *p_file) {
     return (p_file->stat & 0x00000010) ? 1 : 0;
 }
-static inline BOOL FS_IsDir(volatile const FSFile *p_file) {
+static inline BOOL FS_IsDir(const FSFile *p_file) {
     return (p_file->stat & 0x00000020) ? 1 : 0;
 }
-static inline BOOL FS_IsFileSyncMode(const volatile FSFile *p) {
+static inline BOOL FS_IsFileSyncMode(const FSFile *p) {
     return (p->stat & 0x00000004) ? 1 : 0;
 }
-static inline FSResult FS_GetResultCode(volatile const FSFile *p_file) {
+static inline FSResult FS_GetResultCode(const FSFile *p_file) {
     return p_file->error;
 }
-extern void FS_InitFile(FSFile *p_file);
-extern BOOL FS_OpenFile(FSFile *p_file, const char *path);
-extern BOOL FS_OpenFileFast(FSFile *p_file, FSFileID file_id);
-extern BOOL FS_ConvertPathToFileID(FSFileID *p_file_id, const char *path);
-extern BOOL FS_CloseFile(FSFile *p_file);
-extern BOOL FS_GetPathName(FSFile *p_file, char *buf, u32 len);
-extern s32 FS_GetPathLength(FSFile *p_file);
 static inline u32 FS_GetLength(const FSFile *p_file) {
     return p_file->prop.file.bottom - p_file->prop.file.top;
 }
 static inline u32 FS_GetPosition(const FSFile *p_file) {
     return p_file->prop.file.pos - p_file->prop.file.top;
 }
-extern s32 FS_ReadFile(FSFile *p_file, void *dst, s32 len);
-extern s32 FS_ReadFileAsync(FSFile *p_file, void *dst, s32 len);
-extern s32 FS_WriteFile(FSFile *p_file, const void *src, s32 len);
-extern s32 FS_WriteFileAsync(FSFile *p_file, const void *src, s32 len);
-extern BOOL FS_WaitAsync(FSFile *p_file);
-extern void FS_CancelFile(FSFile *p_file);
 extern BOOL FS_SeekFile(FSFile *p_file, s32 offset, FSSeekFileMode origin);
 static inline BOOL FS_SeekFileToBegin(FSFile *p_file) {
     return FS_SeekFile(p_file, 0, FS_SEEK_SET);
@@ -3270,13 +2723,6 @@ static inline BOOL FS_SeekFileToBegin(FSFile *p_file) {
 static inline BOOL FS_SeekFileToEnd(FSFile *p_file) {
     return FS_SeekFile(p_file, 0, FS_SEEK_END);
 }
-extern BOOL FS_ChangeDir(const char *path);
-extern BOOL FS_FindDir(FSFile *p_dir, const char *path);
-extern BOOL FS_ReadDir(FSFile *p_dir, FSDirEntry *p_entry);
-extern BOOL FS_TellDir(const FSFile *p_dir, FSDirPos *p_pos);
-extern BOOL FS_SeekDir(FSFile *p_dir, const FSDirPos *p_pos);
-extern BOOL FS_RewindDir(FSFile *p_dir);
-extern BOOL FS_OpenFileDirect(FSFile *p_file, FSArchive *p_arc, u32 image_top, u32 image_bottom, u32 file_index);
 static inline FSArchive *FS_GetAttachedArchive(const FSFile *p_file) {
     return p_file->arc;
 }
@@ -3286,8 +2732,6 @@ static inline u32 FS_GetFileImageTop(const FSFile *p_file) {
 static inline u32 FS_GetFileImageBottom(const FSFile *p_file) {
     return p_file->prop.file.bottom;
 }
-extern BOOL FS_CreateFileFromRom(FSFile *p_file, u32 offset, u32 size);
-extern BOOL FS_CreateFileFromMemory(FSFile *p_file, void *buf, u32 size);
 static inline void FS_CreateReadServerThread(u32 priority) {
     (void) CARD_SetThreadPriority(priority);
 }
@@ -3309,7 +2753,6 @@ typedef struct {
     MIProcessor target;
     CARDRomRegion file_pos;
 } FSOverlayInfo;
-extern BOOL FS_LoadOverlayInfo(FSOverlayInfo *p_ovi, MIProcessor target, FSOverlayID id);
 static inline u32 FS_GetOverlayTotalSize(const FSOverlayInfo *p_ovi) {
     return (u32) (p_ovi->header.ram_size + p_ovi->header.bss_size);
 }
@@ -3319,16 +2762,6 @@ static inline u32 FS_GetOverlayImageSize(const FSOverlayInfo *p_ovi) {
 static inline void *FS_GetOverlayAddress(const FSOverlayInfo *p_ovi) {
     return p_ovi->header.ram_address;
 }
-extern FSFileID FS_GetOverlayFileID(const FSOverlayInfo *p_ovi);
-extern void FS_ClearOverlayImage(FSOverlayInfo *p_ovi);
-extern BOOL FS_LoadOverlayImage(FSOverlayInfo *p_ovi);
-extern BOOL FS_LoadOverlayImageAsync(FSOverlayInfo *p_ovi, FSFile *p_file);
-extern void FS_StartOverlay(FSOverlayInfo *p_ovi);
-extern void FS_EndOverlay(FSOverlayInfo *p_ovi);
-extern BOOL FS_UnloadOverlayImage(FSOverlayInfo *p_ovi);
-extern BOOL FS_LoadOverlay(MIProcessor target, FSOverlayID id);
-extern BOOL FS_UnloadOverlay(MIProcessor target, FSOverlayID id);
-extern void FS_AttachOverlayTable(MIProcessor target, const void *ptr, u32 len);
 static inline void FS_RegisterOverlayToDebugger(const FSOverlayInfo *p_ovi, const FSFile *p_file) {
     (void) p_ovi;
     (void) p_file;
@@ -3358,11 +2791,6 @@ typedef struct {
     NNSiFndArchiveFatData *fatData;
     u32 fileImage;
 } NNSFndArchive;
-extern BOOL NNS_FndMountArchive(NNSFndArchive *archive, const char *arcName, void *arcBinary);
-extern BOOL NNS_FndUnmountArchive(NNSFndArchive *archive);
-extern void *NNS_FndGetArchiveFileByName(const char *path);
-extern void *NNS_FndGetArchiveFileByIndex(NNSFndArchive *archive, u32 index);
-extern BOOL NNS_FndOpenArchiveFileByIndex(FSFile *file, NNSFndArchive *archive, u32 index);
 typedef struct NNSFndAllocator NNSFndAllocator;
 typedef void *(*NNSFndFuncAllocatorAlloc)(NNSFndAllocator *pAllocator, u32 size);
 typedef void (*NNSFndFuncAllocatorFree)(NNSFndAllocator *pAllocator, void *memBlock);
@@ -3377,29 +2805,10 @@ struct NNSFndAllocator {
     u32 heapParam1;
     u32 heapParam2;
 };
-extern void *NNS_FndAllocFromAllocator(NNSFndAllocator *pAllocator, u32 size);
-extern void NNS_FndFreeToAllocator(NNSFndAllocator *pAllocator, void *memBlock);
-extern void NNS_FndInitAllocatorForExpHeap(NNSFndAllocator *pAllocator, NNSFndHeapHandle heap, int alignment);
-extern void NNS_FndInitAllocatorForFrmHeap(NNSFndAllocator *pAllocator, NNSFndHeapHandle heap, int alignment);
-extern void NNS_FndInitAllocatorForUnitHeap(NNSFndAllocator *pAllocator, NNSFndHeapHandle heap);
-extern void NNS_FndInitAllocatorForSDKHeap(NNSFndAllocator *pAllocator, OSArenaId id, OSHeapHandle heap);
 struct NNSSndHeap;
 typedef void (*NNSSndHeapDisposeCallback)(void *mem, u32 size, u32 data1, u32 data2);
 typedef struct NNSSndHeap *NNSSndHeapHandle;
-extern NNSSndHeapHandle NNS_SndHeapCreate(void *startAddress, u32 size);
-extern void NNS_SndHeapDestroy(NNSSndHeapHandle heap);
-extern void *NNS_SndHeapAlloc(NNSSndHeapHandle heap, u32 size, NNSSndHeapDisposeCallback callback, u32 data1, u32 data2);
-extern void NNS_SndHeapClear(NNSSndHeapHandle heap);
-extern int NNS_SndHeapSaveState(NNSSndHeapHandle heap);
-extern void NNS_SndHeapLoadState(NNSSndHeapHandle heap, int level);
-extern int NNS_SndHeapGetCurrentLevel(NNSSndHeapHandle heap);
-extern u32 NNS_SndHeapGetSize(NNSSndHeapHandle heap);
-extern u32 NNS_SndHeapGetFreeSize(NNSSndHeapHandle heap);
 struct NNSSndHandle;
-extern BOOL NNS_SndArcPlayerSetup(NNSSndHeapHandle heap);
-extern BOOL NNS_SndArcPlayerStartSeq(struct NNSSndHandle *handle, int seqNo);
-extern BOOL NNS_SndArcPlayerStartSeqArc(struct NNSSndHandle *handle, int seqArcNo, int index);
-extern BOOL NNS_SndArcPlayerStartSeqEx(struct NNSSndHandle *handle, int playerNo, int bankNo, int playerPrio, int seqNo);
 extern BOOL func_02074670(struct NNSSndHandle *handle, int playerNo, int bankNo, int playerPrio, int seqArcNo, int index);
 typedef struct NNSSndSeqParam {
     u16 bankNo;
@@ -3426,7 +2835,6 @@ typedef struct NNSSndSeqData {
     u32 baseOffset;
     u32 data[0];
 } NNSSndSeqData;
-extern u32 NNSi_SndSeqArcGetSeqCount(const struct NNSSndSeqArc *seqArc);
 extern const NNSSndSeqArcSeqInfo *func_02074b90(const struct NNSSndSeqArc *seqArc, int seqNo);
 typedef enum NNSSndArcSndType {
     NNS_SNDARC_SNDTYPE_SEQ,
@@ -3545,55 +2953,14 @@ typedef struct NNSSndArc {
     struct NNSSndArcInfo *info;
     s32 loadBlockSize;
 } NNSSndArc;
-extern void NNS_SndArcInit(NNSSndArc *arc, const char *filePath, NNSSndHeapHandle heap, BOOL symbolLoadFlag);
-extern BOOL NNS_SndArcInitWithResult(NNSSndArc *arc, const char *filePath, NNSSndHeapHandle heap, BOOL symbolLoadFlag);
-extern BOOL NNS_SndArcSetup(NNSSndArc *arc, NNSSndHeapHandle heap, BOOL symbolLoadFlag);
-extern void NNS_SndArcInitOnMemory(NNSSndArc *arc, void *data);
-extern NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);
-extern NNSSndArc *NNS_SndArcGetCurrent(void);
-extern const NNSSndSeqParam *NNS_SndArcGetSeqParam(int seqNo);
-extern const NNSSndSeqParam *NNS_SndArcGetSeqArcParam(int seqArcNo, int index);
-extern const NNSSndArcSeqInfo *NNS_SndArcGetSeqInfo(int seqNo);
 extern const NNSSndArcSeqArcInfo *func_020730cc(int seqNo);
-extern const NNSSndArcBankInfo *NNS_SndArcGetBankInfo(int bankNo);
-extern const NNSSndArcWaveArcInfo *NNS_SndArcGetWaveArcInfo(int waveArcNo);
-extern const NNSSndArcStrmInfo *NNS_SndArcGetStrmInfo(int strmNo);
-extern const NNSSndArcPlayerInfo *NNS_SndArcGetPlayerInfo(int playerNo);
-extern const NNSSndArcGroupInfo *NNS_SndArcGetGroupInfo(int groupNo);
-extern const NNSSndArcStrmPlayerInfo *NNS_SndArcGetStrmPlayerInfo(int playerNo);
-extern u32 NNS_SndArcGetSeqCount(void);
-extern u32 NNS_SndArcGetSeqArcCount(void);
-extern u32 NNS_SndArcGetBankCount(void);
-extern u32 NNS_SndArcGetWaveArcCount(void);
-extern u32 NNS_SndArcGetStrmCount(void);
-extern u32 NNS_SndArcGetGroupCount(void);
-extern u32 NNS_SndArcGetSeqArcSeqCount(int seqArcNo);
-extern s32 NNS_SndArcReadFile(u32 fileId, void *buffer, s32 size, s32 offset);
-extern FSFileID NNS_SndArcGetFileID(void);
-extern u32 NNS_SndArcGetFileSize(u32 fileId);
-extern u32 NNS_SndArcGetFileOffset(u32 fileId);
 extern void *func_02072e68(u32 fileId);
-extern void NNS_SndArcSetFileAddress(u32 fileId, void *address);
-extern void NNS_SndArcSetLoadBlockSize(s32 loadBlockSize);
-extern s32 NNS_SndArcGetLoadBlockSize();
-extern const char *NNS_SndArcGetSeqSymbol(int seqNo);
-extern const char *NNS_SndArcGetSeqArcSymbol(int seqArcNo);
-extern const char *NNS_SndArcGetSeqArcIdxSymbol(int seqArcNo, int index);
-extern const char *NNS_SndArcGetBankSymbol(int bankNo);
-extern const char *NNS_SndArcGetWaveArcSymbol(int waveArcNo);
-extern const char *NNS_SndArcGetStrmSymbol(int strmNo);
-extern const char *NNS_SndArcGetGroupSymbol(int groupNo);
 typedef struct NNSSndFader {
     int origin;
     int target;
     int counter;
     int frame;
 } NNSSndFader;
-extern void NNSi_SndFaderInit(NNSSndFader *fader);
-extern void NNSi_SndFaderSet(NNSSndFader *fader, int target, int frame);
-extern int NNSi_SndFaderGet(const NNSSndFader *fader);
-extern void NNSi_SndFaderUpdate(NNSSndFader *fader);
-extern BOOL NNSi_SndFaderIsFinished(const NNSSndFader *fader);
 struct SNDBankData;
 struct NNSSndSeqArcHeader;
 struct NNSSndSeqHeader;
@@ -3657,62 +3024,6 @@ inline BOOL NNS_SndHandleIsValid(const struct NNSSndHandle *handle) {
     ((void) 0);
     return handle->player != ((void *) 0);
 }
-extern void NNS_SndPlayerStopSeq(NNSSndHandle *handle, int fadeFrame);
-extern void NNS_SndPlayerStopSeqByPlayerNo(int playerNo, int fadeFrame);
-extern void NNS_SndPlayerStopSeqBySeqNo(int seqNo, int fadeFrame);
-extern void NNS_SndPlayerStopSeqBySeqArcNo(int seqArcNo, int fadeFrame);
-extern void NNS_SndPlayerStopSeqBySeqArcIdx(int seqArcNo, int index, int fadeFrame);
-extern void NNS_SndPlayerStopSeqAll(int fadeFrame);
-extern void NNS_SndPlayerPause(NNSSndHandle *handle, BOOL flag);
-extern void NNS_SndPlayerPauseByPlayerNo(int playerNo, BOOL flag);
-extern void NNS_SndPlayerPauseAll(BOOL flag);
-extern void NNS_SndPlayerSetTempoRatio(NNSSndHandle *handle, int ratio);
-extern void NNS_SndPlayerSetVolume(NNSSndHandle *handle, int volume);
-extern void NNS_SndPlayerSetInitialVolume(NNSSndHandle *handle, int volume);
-extern void NNS_SndPlayerMoveVolume(NNSSndHandle *handle, int targetVolume, int frames);
-extern void NNS_SndPlayerSetPlayerPriority(NNSSndHandle *handle, int priority);
-extern void NNS_SndPlayerSetChannelPriority(NNSSndHandle *handle, int priority);
-extern void NNS_SndPlayerSetTrackMute(NNSSndHandle *handle, u16 trackBitMask, BOOL flag);
-extern void NNS_SndPlayerSetTrackMuteEx(NNSSndHandle *handle, u16 trackBitMask, NNSSndSeqMute mute);
-extern void NNS_SndPlayerSetTrackVolume(NNSSndHandle *handle, u16 trackBitMask, int volume);
-extern void NNS_SndPlayerSetTrackPitch(NNSSndHandle *handle, u16 trackBitMask, int pitch);
-extern void NNS_SndPlayerSetTrackPan(NNSSndHandle *handle, u16 trackBitMask, int pan);
-extern void NNS_SndPlayerSetTrackPanRange(NNSSndHandle *handle, u16 trackBitMask, int panRange);
-extern void NNS_SndPlayerSetTrackModDepth(NNSSndHandle *handle, u16 trackBitMask, int depth);
-extern void NNS_SndPlayerSetTrackModSpeed(NNSSndHandle *handle, u16 trackBitMask, int speed);
-extern void NNS_SndPlayerSetTrackAllocatableChannel(NNSSndHandle *handle, u16 trackBitMask, u32 chBitFlag);
-extern u32 NNS_SndPlayerGetTick(NNSSndHandle *handle);
-extern int NNS_SndPlayerCountPlayingSeqByPlayerNo(int playerNo);
-extern int NNS_SndPlayerCountPlayingSeqBySeqNo(int seqNo);
-extern int NNS_SndPlayerCountPlayingSeqBySeqArcNo(int seqArcNo);
-extern int NNS_SndPlayerCountPlayingSeqBySeqArcIdx(int seqArcNo, int index);
-extern void NNS_SndPlayerSetSeqNo(NNSSndHandle *handle, int seqNo);
-extern void NNS_SndPlayerSetSeqArcNo(NNSSndHandle *handle, int seqArcNo, int index);
-extern NNSSndPlayerSeqType NNS_SndPlayerGetSeqType(NNSSndHandle *handle);
-extern int NNS_SndPlayerGetSeqNo(NNSSndHandle *handle);
-extern int NNS_SndPlayerGetSeqArcNo(NNSSndHandle *handle);
-extern int NNS_SndPlayerGetSeqArcIdx(NNSSndHandle *handle);
-extern BOOL NNS_SndPlayerReadVariable(NNSSndHandle *handle, int varNo, s16 *var);
-extern BOOL NNS_SndPlayerReadGlobalVariable(int varNo, s16 *var);
-extern BOOL NNS_SndPlayerWriteVariable(NNSSndHandle *handle, int varNo, s16 var);
-extern BOOL NNS_SndPlayerWriteGlobalVariable(int varNo, s16 var);
-extern void NNS_SndPlayerSetPlayerVolume(int playerNo, int volume);
-extern void NNS_SndPlayerSetPlayableSeqCount(int playerNo, int seqCount);
-extern void NNS_SndPlayerSetAllocatableChannel(int playerNo, u32 chBitFlag);
-extern BOOL NNS_SndPlayerCreateHeap(int playerNo, NNSSndHeapHandle heap, u32 size);
-extern BOOL NNS_SndPlayerReadDriverPlayerInfo(NNSSndHandle *handle, struct SNDPlayerInfo *info);
-extern BOOL NNS_SndPlayerReadDriverTrackInfo(NNSSndHandle *handle, int trackNo, struct SNDTrackInfo *info);
-extern void NNS_SndHandleInit(NNSSndHandle *handle);
-extern void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
-extern void NNSi_SndPlayerInit(void);
-extern void NNSi_SndPlayerMain(void);
-extern void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seqPlayer, const void *seqDataBase, u32 seqDataOffset,
-                                   const struct SNDBankData *bank);
-extern NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, int playerNo, int prio);
-extern void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seqPlayer);
-extern void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *seqPlayer, int fadeFrame);
-extern void NNSi_SndPlayerPause(NNSSndSeqPlayer *seqPlayer, BOOL flag);
-extern NNSSndHeapHandle NNSi_SndPlayerAllocHeap(int playerNo, NNSSndSeqPlayer *seqPlayer);
 struct NNSSndSeqData;
 struct NNSSndSeqArc;
 struct SNDBankData;
@@ -3729,23 +3040,6 @@ typedef enum NNSSndArcLoadResult {
     NNS_SND_ARC_LOAD_ERROR_FAILED_LOAD_BANK,
     NNS_SND_ARC_LOAD_ERROR_FAILED_LOAD_WAVE
 } NNSSndArcLoadResult;
-extern BOOL NNS_SndArcLoadGroup(int groupNo, NNSSndHeapHandle heap);
-extern BOOL NNS_SndArcLoadSeq(int seqNo, NNSSndHeapHandle heap);
-extern BOOL NNS_SndArcLoadSeqArc(int seqArcNo, NNSSndHeapHandle heap);
-extern BOOL NNS_SndArcLoadBank(int bankNo, NNSSndHeapHandle heap);
-extern BOOL NNS_SndArcLoadWaveArc(int waveArcNo, NNSSndHeapHandle heap);
-extern BOOL NNS_SndArcLoadSeqEx(int seqNo, u32 loadFlag, NNSSndHeapHandle heap);
-extern BOOL NNS_SndArcLoadBankEx(int bankNo, u32 loadFlag, NNSSndHeapHandle heap);
-extern void *NNSi_SndArcLoadFile(u32 fileId, NNSSndHeapDisposeCallback callback, u32 data1, u32 data2, NNSSndHeapHandle heap);
-extern NNSSndArcLoadResult NNSi_SndArcLoadGroup(int groupNo, NNSSndHeapHandle heap);
-extern NNSSndArcLoadResult NNSi_SndArcLoadSeq(int seqNo, u32 loadFlag, NNSSndHeapHandle heap, BOOL bSetAddr,
-                                              struct NNSSndSeqData **pData);
-extern NNSSndArcLoadResult NNSi_SndArcLoadSeqArc(int seqArcNo, u32 loadFlag, NNSSndHeapHandle heap, BOOL bSetAddr,
-                                                 struct NNSSndSeqArc **pData);
-extern NNSSndArcLoadResult NNSi_SndArcLoadBank(int bankNo, u32 loadFlag, NNSSndHeapHandle heap, BOOL bSetAddr,
-                                               struct SNDBankData **pData);
-extern NNSSndArcLoadResult NNSi_SndArcLoadWaveArc(int waveArcNo, u32 loadFlag, NNSSndHeapHandle heap, BOOL bSetAddr,
-                                                  struct SNDWaveArc **pData);
 extern BOOL func_02074290(NNSSndHandle *handle, int playerNo, int bankNo, int playerPrio, const NNSSndSeqArcSeqInfo *sound,
                           const NNSSndSeqArc *seqArc, int seqArcNo, int index);
 #pragma thumb off

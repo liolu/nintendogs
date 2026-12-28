@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0206b24c from projets/children-of-mana/src/auto/func_0206b24c.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_0206a910 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g3d/g3d_binres.c (license: none),
+ * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -85,7 +85,7 @@ static inline UnkResName *GetResNameByIdx(const UnkResDict *dict, int idx) {
 static inline UnkResMat *GetMat(UnkResMdl *mdl) {
     return (UnkResMat *) ((u8 *) mdl + mdl->unk_08);
 }
-extern void func_02075448(UnkResMat *mat, UnkResDictToMatIdxData *data, UnkResTex *tex, UnkResDictTexData *texData);
+void func_02075448(UnkResMat *mat, UnkResDictToMatIdxData *data, UnkResTex *tex, UnkResDictTexData *texData);
 BOOL func_02075390(UnkResMdl *mdl, UnkResTex *tex) {
     UnkResMat *mat   = GetMat(mdl);
     UnkResDict *dict = (UnkResDict *) ((u8 *) mat + mat->unk_00);

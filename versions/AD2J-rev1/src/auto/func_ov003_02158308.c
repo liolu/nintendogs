@@ -1,75 +1,55 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020e1758();
-extern char data_ov003_0216be20[];
-// clang-format off
-asm void func_ov003_02158308(void) {
-    stmfd sp!, {r4, lr}
-    ldr r0, =data_ov003_0216be20
-    ldr r1, [r0, #0x0]
-    add r1, r1, #0x3000
-    ldr r3, [r1, #0x6c4]
-    add r1, r3, #0x2200
-    ldrsb r2, [r1, #0x74]
-    cmp r2, #0x0
-    blt L_0215a7e0
-    add r1, r3, r2
-    add r1, r1, #0x2000
-    add r2, r1, #0x270
-    mov r1, #0x0
-    swpb r1, r1, [r2]
-    mvn r2, #0x0
-    ldr r0, [r0, #0x0]
-    add r0, r0, #0x3000
-    ldr r0, [r0, #0x6c4]
-    add r0, r0, #0x2000
-    add r1, r0, #0x274
-    swpb r0, r2, [r1]
-    b L_0215a85c
-L_0215a7e0:
-    ldrsb r1, [r1, #0x95]
-    cmp r1, #0x0
-    blt L_0215a85c
-    add r2, r3, r1
-    ldr r1, =0x285
-    add r2, r2, #0x2000
-    add r2, r2, r1
-    mov r1, #0x0
-    swpb r1, r1, [r2]
-    ldr r2, =0x28d
-    ldr r1, [r0, #0x0]
-    mov lr, #0x1
-    add r1, r1, #0x3000
-    ldr r4, [r1, #0x6c4]
-    ldr ip, =0x295
-    add r1, r4, #0x2200
-    ldrsb r3, [r1, #0x95]
-    mvn r1, #0x0
-    add r3, r4, r3
-    add r3, r3, #0x2000
-    add r3, r3, r2
-    swpb r2, lr, [r3]
-    ldr r2, [r0, #0x0]
-    add r2, r2, #0x3000
-    ldr r2, [r2, #0x6c4]
-    add r2, r2, #0x2000
-    add r3, r2, ip
-    swpb r2, r1, [r3]
-    ldr r0, [r0, #0x0]
-    add r0, r0, #0x3000
-    str r1, [r0, #0x3ac]
-L_0215a85c:
-    ldr r0, =data_ov003_0216be20
-    ldr r1, =0x315
-    ldr r0, [r0, #0x0]
-    mov r2, #0x0
-    add r0, r0, #0x3000
-    ldr r0, [r0, #0x6c4]
-    add r0, r0, #0x2000
-    add r1, r0, r1
-    swpb r0, r2, [r1]
-    bl func_020e1758
-    ldmfd sp!, {r4, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_0215c6e8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x2295];
+    s8 unk_2295;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x2274];
+    s8 unk_2274;
+    u8 unk_2275[0x20];
+    s8 unk_2295;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x33ac];
+    s32 unk_33ac;
+    u8 unk_33b0[0x314];
+    u8 *unk_36c4;
+} Obj;
+
+extern void func_020e1758(void);
+
+void func_ov003_02158308(void) {
+    Unk1 *y;
+    s32 s;
+    s32 k;
+    y = (Unk1 *) (((Obj *) data_ov003_0216be20)->unk_36c4);
+    s = y->unk_2274;
+    if (s >= 0) {
+        *((u8 *) y + s + 0x2270) = 0;
+        y                        = (Unk1 *) (((Obj *) data_ov003_0216be20)->unk_36c4);
+        y->unk_2274              = -1;
+    } else {
+        k = y->unk_2295;
+        if (k >= 0) {
+            *((u8 *) y + k + 0x2285) = 0;
+            {
+                Unk2 *z                   = (Unk2 *) (((Obj *) data_ov003_0216be20)->unk_36c4);
+                s32 k2                    = z->unk_2295;
+                *((u8 *) z + k2 + 0x228d) = 1;
+            }
+            y                                       = (Unk1 *) (((Obj *) data_ov003_0216be20)->unk_36c4);
+            y->unk_2295                             = -1;
+            ((Obj *) data_ov003_0216be20)->unk_33ac = -1;
+        }
+    }
+    y                    = (Unk1 *) (((Obj *) data_ov003_0216be20)->unk_36c4);
+    *((u8 *) y + 0x2315) = 0;
+    func_020e1758();
 }
-// clang-format on

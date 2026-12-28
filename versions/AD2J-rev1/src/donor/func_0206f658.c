@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205eb1c from projets/children-of-mana/src/auto/func_0205eb1c.c (same code in another game of this workspace), reused
+/* func_02063d3c from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0206/func_02063d3c.c (license: MIT), reused
  * by tools/donor_match.py */
 extern int func_0207033c(int off, unsigned short v, unsigned char b);
 #pragma opt_propagation off

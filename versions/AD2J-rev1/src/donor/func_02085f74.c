@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020827fc from projets/nintendogs-dachshund/src/donor/func_020827fc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_020fb8e8 from https://github.com/banatic/acww-decomp src/autoload_2/func_020fb8e8.c (license: CC0-1.0), reused by
+ * tools/donor_match.py */
 typedef unsigned short u16;
 typedef unsigned long u32;
 typedef signed long s32;

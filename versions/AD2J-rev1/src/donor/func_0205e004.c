@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200c8fc from projets/children-of-mana/src/donor/func_0200c8fc.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* FpStatus_UpdatePacked from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/msl/fp_status_update_packed.c
+ * (license: CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned int u32;
 extern u32 *func_02063538(void);
 // clang-format off

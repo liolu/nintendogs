@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205f250 from projets/children-of-mana/src/auto/func_0205f250.c (same code in another game of this workspace), reused
+/* func_02064470 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0206/func_02064470.c (license: MIT), reused
  * by tools/donor_match.py */
 struct Entry {
     char p0[2];

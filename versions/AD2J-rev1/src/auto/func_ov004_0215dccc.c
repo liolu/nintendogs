@@ -1,92 +1,61 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_01ffda04();
-extern void func_020280f8();
-extern void func_ov004_0215f330();
-extern char data_ov004_02163cc0[];
-// clang-format off
-asm void func_ov004_0215dccc(void) {
-    stmfd sp!, {r4, r5, r6, lr}
-    sub sp, sp, #0x10
-    ldr r1, =data_ov004_02163cc0
-    mov r6, r0
-    ldr r0, [r1, #0x0]
-    ldrsh r0, [r0, #0x0]
-    bl func_01ffda04
-    ldr r4, =data_ov004_02163cc0
-    add r2, sp, #0x4
-    add r3, sp, #0x0
-    mov r1, #0x7
-    mov r5, r0
-    ldr r4, [r4, #0x0]
-    bl func_ov004_0215f330
-    ldr r0, [r6, #0x18]
-    ldr r1, [sp, #0x4]
-    ldr r0, [r0, #0x0]
-    ldr r0, [r0, #0x4]
-    add r0, r1, r0
-    str r0, [r6, #0x20]
-    ldr r0, [r6, #0x18]
-    ldr r1, [sp, #0x8]
-    ldr r0, [r0, #0x0]
-    ldr r0, [r0, #0x8]
-    add r0, r1, r0
-    str r0, [r6, #0x24]
-    ldr r0, [r6, #0x18]
-    ldr r1, [sp, #0xc]
-    ldr r0, [r0, #0x0]
-    ldr r0, [r0, #0xc]
-    add r0, r1, r0
-    str r0, [r6, #0x28]
-    ldr r2, [r4, #0x60]
-    cmp r2, #0x0
-    ldreq r0, [r6, #0x1c]
-    orreq r0, r0, #0x2
-    streq r0, [r6, #0x1c]
-    beq L_021601e8
-    mov r0, #0x5a000
-    rsb r0, r0, #0x0
-    mvn r1, #0x0
-    umull r4, r3, r2, r0
-    mla r3, r2, r1, r3
-    mov r2, r2, asr #0x1f
-    mov r1, #0x800
-    adds r1, r4, r1
-    mla r3, r2, r0, r3
-    ldr r2, [r6, #0x1c]
-    adc r0, r3, #0x0
-    mov r1, r1, lsr #0xc
-    orr r1, r1, r0, lsl #0x14
-    bic r2, r2, #0x2
-    mov r0, r1, asr #0xc
-    str r2, [r6, #0x1c]
-    add r0, r0, #0x64
-    add r1, r6, #0x5c
-    swpb r0, r0, [r1]
-L_021601e8:
-    mov r0, r5
-    bl func_020280f8
-    mov r0, r0, lsl #0x10
-    mov r1, r0, asr #0x10
-    mov r0, r5
-    str r1, [r6, #0x54]
-    bl func_020280f8
-    ldr r1, =0x30a
-    mov r3, #0x0
-    umull r5, r4, r0, r1
-    mov r2, #0x800
-    adds r2, r5, r2
-    mla r4, r0, r3, r4
-    mov r0, r0, asr #0x1f
-    mla r4, r0, r1, r4
-    adc r0, r4, #0x0
-    mov r1, r2, lsr #0xc
-    orr r1, r1, r0, lsl #0x14
-    mov r0, r1, lsl #0x10
-    mov r0, r0, asr #0x10
-    str r0, [r6, #0x44]
-    add sp, sp, #0x10
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov004_02162064 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x60];
+    u32 unk_60;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x18];
+    u8 *unk_18;
+    u32 unk_1c;
+    u32 unk_20;
+    u32 unk_24;
+    u32 unk_28;
+    u8 unk_2c[0x18];
+    u32 unk_44;
+    u8 unk_48[0xc];
+    u32 unk_54;
+} Obj;
+
+extern s32 func_01ffda04(s32 a);
+extern void func_ov004_0215f330(s32 a, u32 b, u32 *c, u32 *d);
+extern u32 func_020280f8(s32 a);
+
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) (p) = (u8) (v);
 }
-// clang-format on
+
+void func_ov004_0215dccc(u8 *param_1) {
+    s32 iVar1;
+    u8 *iVar4;
+    s32 uVar3;
+    u32 buf[4];
+    s32 fx;
+    u32 uVar2;
+
+    iVar1 = func_01ffda04(*(s16 *) data_ov004_02163cc0);
+    iVar4 = data_ov004_02163cc0;
+    func_ov004_0215f330(iVar1, 7, &buf[1], &buf[0]);
+    ((Obj *) param_1)->unk_20 = buf[1] + *(u32 *) (*(u8 **) (((Obj *) param_1)->unk_18) + 4);
+    ((Obj *) param_1)->unk_24 = buf[2] + *(u32 *) (*(u8 **) (((Obj *) param_1)->unk_18) + 8);
+    ((Obj *) param_1)->unk_28 = buf[3] + *(u32 *) (*(u8 **) (((Obj *) param_1)->unk_18) + 12);
+    uVar3                     = ((Unk1 *) iVar4)->unk_60;
+    if (uVar3 == 0) {
+        uVar3                     = ((Obj *) param_1)->unk_1c;
+        ((Obj *) param_1)->unk_1c = uVar3 | 2;
+    } else {
+        fx                        = uVar3;
+        uVar3                     = ((Obj *) param_1)->unk_1c;
+        ((Obj *) param_1)->unk_1c = uVar3 & ~2;
+        SwapByte((u32) ((((s32) ((((s64) (fx) * (s64) (-368640)) + 0x800) >> 12)) >> 12) + 100), param_1 + 92);
+    }
+    uVar2                     = func_020280f8(iVar1);
+    ((Obj *) param_1)->unk_54 = (u32) (s32) (s16) uVar2;
+    iVar1                     = (s32) func_020280f8(iVar1);
+    ((Obj *) param_1)->unk_44 = (u32) (s32) (s16) ((s32) ((((s64) (iVar1) * (s64) (778)) + 0x800) >> 12));
+}

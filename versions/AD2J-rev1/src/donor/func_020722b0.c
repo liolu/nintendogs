@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020b43ec from projets/eyeshield-21/src/auto/func_020b43ec.c (same code in another game of this workspace), reused by
- * tools/donor_match.py */
+/* NNS_SndPlayerStopSeqBySeqArcIdx from https://github.com/RonyxDumb/mkds src/arm9/0212bd10_SoundDtorFn.c (license: none),
+ * reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short int u16;
 typedef unsigned long u32;
@@ -89,4 +89,4 @@ void func_020722b0(int seqArcNo, int index, int fadeFrame) {
         }
     }
 }
-extern void func_02071ba8(NNSSndSeqPlayer *seqPlayer, int fadeFrame);
+void func_02071ba8(NNSSndSeqPlayer *seqPlayer, int fadeFrame);

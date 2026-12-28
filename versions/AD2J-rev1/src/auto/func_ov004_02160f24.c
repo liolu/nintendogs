@@ -1,14 +1,10 @@
-/* compiler: 1.2/sp2p3 */
-/* func_ov004_02160f24 from projets/nintendogs-chihuahua-friends/src/auto/func_ov004_02160f24.c (same code in another game of
- * this workspace), reused by tools/donor_match.py */
-typedef signed char s8;
-typedef short s16;
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_0202554c(M2C_UNK);
-extern void func_0202649c(M2C_UNK);
-void func_ov004_02160f24(s32 arg0) {
-    (*(s16 *) ((s8 *) (arg0) + (0x150))) = 0x19F;
-    func_0202649c(arg0);
-    func_0202554c(arg0);
+/* compiler: 1.2/base */
+/* func_0201e054 from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+extern void func_0202649c(u8 *p);
+extern u8 func_0202554c(u8 *p);
+u8 func_ov004_02160f24(u8 *p) {
+    *(u16 *) (p + 0x150) = 0x19f;
+    func_0202649c(p);
+    return func_0202554c(p);
 }

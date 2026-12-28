@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207cbfc from projets/nintendogs-shiba-friends/src/donor/func_0207cbfc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_02015fa0 from https://github.com/RonyxDumb/mkds src/arm9/02015fa0_func_02015fa0.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned short int u16;
 typedef unsigned long u32;
 typedef int BOOL;
@@ -11,7 +11,7 @@ inline u32 NNSi_GfdGetTexKeyRoundupSize(u32 size) {
         return (0x1 << 4);
     } else {
 
-        return (((u32) (size) + ((0x1 << 4) - 1)) & ~((0x1 << 4) - 1));
+        return (((u32) size + ((0x1 << 4) - 1)) & ~((0x1 << 4) - 1));
     }
 }
 inline NNSGfdTexKey NNS_GfdMakeTexKey(u32 addr, u32 size, BOOL b4x4Comp) {
@@ -30,7 +30,7 @@ typedef struct NNSGfdFrmTexRegionState {
     BOOL bActive;
     const BOOL bHalfSize;
     const u16 index;
-    const u16 pad16_;
+    const u16 unk_12;
     const u32 baseAddress;
 } NNSGfdFrmTexRegionState;
 extern NNSGfdFrmTexRegionState data_0213b5e4[5];
@@ -136,7 +136,6 @@ static inline BOOL DoAllocNrm_(u32 szByte, u32 *addr) {
 NNSGfdTexKey func_0207cbfc(u32 szByte, BOOL is4x4comp, u32 opt) {
 
 #pragma unused(opt)
-#line 139
     u32 addr;
     BOOL result;
 

@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207f4a0 from projets/nintendogs-dachshund/src/donor/func_0207f4a0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_02057f38 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0205/func_02057f38.c (license: MIT), reused
+ * by tools/donor_match.py */
 struct S57f38 {
-    char pad84[0x84];
+    char unk_00[0x84];
     unsigned char *base;
     int pad88[1];
     int idx;

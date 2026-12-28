@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020681a8 from projets/nintendogs-dachshund/src/donor/func_020681a8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* VecFx16_DotProduct from https://github.com/RonyxDumb/mkds src/arm9/0214843c_VecFx16_DotProduct.c (license: none), reused by
+ * tools/donor_match.py */
 typedef signed short int s16;
 typedef signed long s32;
 typedef signed long long int s64;

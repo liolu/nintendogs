@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02068654 from projets/nintendogs-dachshund/src/donor/func_02068654.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* FX_AtanIdx from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fx/fx_atan.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned short u16;
 typedef int s32;
 typedef short s16;

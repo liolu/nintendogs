@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02070abc from projets/children-of-mana/src/auto/func_02070abc.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_02070258 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g3d/g3d_anm_mat.c (license: none),
+ * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -29,7 +29,7 @@ typedef struct {
     u8 revision;
     u8 numEntry;
     u16 sizeDictBlk;
-    u16 dummy_;
+    u16 unk_04;
     u16 ofsEntry;
 } UnkResDict;
 typedef struct {
@@ -68,8 +68,8 @@ typedef struct {
     u32 tagEmission;
     u32 tagPolygonAlpha;
 } UnkMatCAnmData;
-extern u16 func_0207a954(const UnkResAnm *anm, u32 info, u32 frame);
-extern u16 func_0207a860(const UnkResAnm *anm, u32 info, u32 frame);
+u16 func_0207a954(const UnkResAnm *anm, u32 info, u32 frame);
+u16 func_0207a860(const UnkResAnm *anm, u32 info, u32 frame);
 void func_0207a6d4(UnkMatAnmResult *result, const UnkAnmObj *obj, u32 dataIdx) {
     const UnkResAnm *anm       = obj->resAnm;
     u32 frame                  = obj->frame >> 12;

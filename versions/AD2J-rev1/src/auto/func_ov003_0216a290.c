@@ -1,12 +1,19 @@
 #include "m2c.h"
 
-extern M2C_UNK data_ov003_0216be24;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u8 *unk_04;
+    u8 unk_08[0x3c];
+    s16 unk_44;
+} Obj;
 
 void func_ov003_0216a290(s16 v) {
-    u8 *a                              = *(u8 **) &data_ov003_0216be24;
-    *(s16 *) (a + 0x44)                = v;
-    a                                  = *(u8 **) &data_ov003_0216be24;
-    *(s16 *) (*(u8 **) a + 0xDC)       = v;
-    a                                  = *(u8 **) &data_ov003_0216be24;
-    *(s16 *) (*(u8 **) (a + 4) + 0x88) = v;
+    Obj *a                              = (Obj *) (*(u8 **) &data_ov003_0216be24);
+    a->unk_44                           = v;
+    a                                   = (Obj *) (*(u8 **) &data_ov003_0216be24);
+    *(s16 *) (*(u8 **) (u8 *) a + 0xDC) = v;
+    a                                   = (Obj *) (*(u8 **) &data_ov003_0216be24);
+    *(s16 *) (a->unk_04 + 0x88)         = v;
 }

@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020585f0 from projets/children-of-mana/src/auto/func_020585f0.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_02007198 from projets/code-lyoko/src/donor/func_02007198.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
 typedef unsigned int u32;
 extern u32 data_0213b3c4;
 extern void func_0206e004(const void *src, void *dest, u32 size);

@@ -1,22 +1,42 @@
 /* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
+
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+    s16 unk_0a;
+    s16 unk_0c;
+    s16 unk_0e;
+    s16 unk_10;
+    s16 unk_12;
+    s16 unk_14;
+    u8 unk_16[0x2];
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+    s32 unk_24;
+} Obj;
 
 extern M2C_UNK data_0214affc;
 
 void func_02006358(void) {
-    M2C_FIELD(&data_0214affc, s16 *, 0)    = 0;
-    M2C_FIELD(&data_0214affc, s16 *, 2)    = 0;
-    M2C_FIELD(&data_0214affc, s16 *, 4)    = 0;
-    M2C_FIELD(&data_0214affc, s16 *, 6)    = 0;
-    M2C_FIELD(&data_0214affc, s16 *, 8)    = 0;
-    M2C_FIELD(&data_0214affc, s16 *, 0xA)  = 0;
-    M2C_FIELD(&data_0214affc, s16 *, 0xC)  = 0;
-    M2C_FIELD(&data_0214affc, s16 *, 0xE)  = 0x14;
-    M2C_FIELD(&data_0214affc, s16 *, 0x10) = 8;
-    M2C_FIELD(&data_0214affc, s16 *, 0x12) = 0;
-    M2C_FIELD(&data_0214affc, s16 *, 0x14) = 0;
-    M2C_FIELD(&data_0214affc, s32 *, 0x18) = 0;
-    M2C_FIELD(&data_0214affc, s32 *, 0x1C) = 0;
-    M2C_FIELD(&data_0214affc, s32 *, 0x20) = 0;
-    M2C_FIELD(&data_0214affc, s32 *, 0x24) = 0;
+    ((Obj *) &data_0214affc)->unk_00 = 0;
+    ((Obj *) &data_0214affc)->unk_02 = 0;
+    ((Obj *) &data_0214affc)->unk_04 = 0;
+    ((Obj *) &data_0214affc)->unk_06 = 0;
+    ((Obj *) &data_0214affc)->unk_08 = 0;
+    ((Obj *) &data_0214affc)->unk_0a = 0;
+    ((Obj *) &data_0214affc)->unk_0c = 0;
+    ((Obj *) &data_0214affc)->unk_0e = 0x14;
+    ((Obj *) &data_0214affc)->unk_10 = 8;
+    ((Obj *) &data_0214affc)->unk_12 = 0;
+    ((Obj *) &data_0214affc)->unk_14 = 0;
+    ((Obj *) &data_0214affc)->unk_18 = 0;
+    ((Obj *) &data_0214affc)->unk_1c = 0;
+    ((Obj *) &data_0214affc)->unk_20 = 0;
+    ((Obj *) &data_0214affc)->unk_24 = 0;
 }

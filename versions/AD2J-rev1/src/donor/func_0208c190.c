@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02054e58 from projets/children-of-mana/src/auto/func_02054e58.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* func_0200f968 from projets/code-lyoko/src/donor/func_0200f968.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned long u32;
 typedef int BOOL;

@@ -7,12 +7,9 @@ void func_ov002_0217f508(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_ov002_0217ce70(void *arg0) {
     s32 t4;
     s32 t0;
-    s64 a;
-    s64 b;
 
     t4 = func_020280ec(arg0);
     t0 = func_020280ec(arg0);
-    a  = (s64) t0 * 0x73 + 0x800;
-    b  = (s64) t4 * 0x7A + 0x800;
-    func_ov002_0217f508(arg0, 1, 0xF0, 0x17, 0x27, (u32) (a >> 12), 0x2D, 0x45, (u32) (b >> 12));
+    func_ov002_0217f508(arg0, 1, 0xF0, 0x17, 0x27, (s32) ((((s64) t0 * 0x73) + 0x800) >> 12), 0x2D, 0x45,
+                        (s32) ((((s64) t4 * 0x7A) + 0x800) >> 12));
 }

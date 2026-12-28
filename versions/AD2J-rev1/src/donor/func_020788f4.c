@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020af388 from projets/eyeshield-21/src/auto/func_020af388.c (same code in another game of this workspace), reused by
- * tools/donor_match.py */
+/* ModelBlock_SetSomethingToAllMaterials_MaybeTraslucent from https://github.com/RonyxDumb/mkds
+ * src/arm9/02012ffc_ModelBlock_SetSomethingToAllMaterials_MaybeTraslucent.c (license: none), reused by tools/donor_match.py */
 extern unsigned int func_02078aec(unsigned int, unsigned int, unsigned int);
 unsigned int func_020788f4(unsigned int r0, unsigned int r1, unsigned int r2, unsigned int r3) {
     unsigned int cmp_a, cmp_b, r4, r5, r6;

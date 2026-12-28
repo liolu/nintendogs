@@ -1,0 +1,33 @@
+#include "m2c.h"
+
+typedef struct {
+    u16 queueSend;
+    u16 queueReceive;
+    void **msgArray;
+    s32 msgCount;
+    s32 firstIndex;
+    s32 usedCount;
+} OSMessageQueue;
+
+extern s32 func_0208120c(void);
+extern void func_02081220(s32 state);
+extern void func_0207fcb8(u16 *queue);
+extern void func_0207fc44(void *queue);
+
+s32 func_020804c0(OSMessageQueue *mq, void *msg, u32 flags) {
+    s32 enabled;
+
+    enabled = func_0208120c();
+    while (mq->msgCount <= mq->usedCount) {
+        if (!(flags & 1)) {
+            func_02081220(enabled);
+            return 0;
+        }
+        func_0207fcb8(&mq->queueSend);
+    }
+    mq->msgArray[(mq->firstIndex + mq->usedCount) % mq->msgCount] = msg;
+    mq->usedCount++;
+    func_0207fc44(&mq->queueReceive);
+    func_02081220(enabled);
+    return 1;
+}

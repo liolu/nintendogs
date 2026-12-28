@@ -1,0 +1,72 @@
+/* compiler: 1.2/base */
+/* func_ov003_0218e934 from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u32 w[3];
+} T3;
+typedef struct {
+    u32 w[5];
+} T5;
+
+extern u8 *data_0214b47c;
+extern u32 data_ov002_02196384[];
+extern u8 *func_0200c3ec(s32 a, s32 b);
+extern void func_02038edc(u8 *p);
+extern s32 func_02036fbc(u8 *p, s32 v);
+extern s32 func_020280ec(u8 *p);
+extern s32 func_02022dd0(u8 *p, s32 v);
+extern void func_02029204(u8 *p);
+extern void func_02037bf4(u8 *p, s32 v);
+extern void func_02041e90(s32 v);
+extern void func_0202f8a4(u8 *p);
+
+void func_ov002_0218a6d4(u8 *param_1) {
+    s32 bVar1;
+    u8 *iVar2;
+    u8 *puVar3;
+    s32 iVar4;
+    s32 iVar5;
+    u32 local_28[5];
+    u8 *psVar7;
+    u32 *src;
+    u32 *dst;
+
+    iVar2 = func_0200c3ec(14, 0);
+    if (iVar2 != 0) {
+        psVar7 = *(u8 **) (data_0214b47c + 0x18) + (s16) * (u32 *) (iVar2 + 0x20) * 36;
+        if (psVar7 != 0) {
+            puVar3 = *(u8 **) (data_0214b47c + 0x1c) + (s16) (*(s16 *) psVar7 + *(s32 *) (param_1 + 0x488)) * 68;
+            if (puVar3 != 0) {
+                *(T3 *) (param_1 + 0x26c) = *(T3 *) puVar3;
+                func_02038edc(param_1);
+                iVar5 = func_02036fbc(param_1, 0x102);
+                iVar4 = func_020280ec(param_1);
+                if (iVar5 < iVar4 * 64) {
+                    *(s32 *) (param_1 + 0x488) = *(s32 *) (param_1 + 0x488) + 1;
+                    if (*(s32 *) (param_1 + 0x488) >= *(s16 *) (psVar7 + 2)) {
+                        *(s32 *) (param_1 + 0x488) = 0;
+                    }
+                }
+            }
+        }
+    }
+    *(T5 *) local_28 = *(T5 *) data_ov002_02196384;
+    bVar1            = func_02022dd0(param_1, 78);
+    if (bVar1) {
+        *(s32 *) (param_1 + 0x48c) = *(u8 *) (param_1 + 0xc4);
+        *(s32 *) (param_1 + 0x490) = 180 - *(u8 *) (param_1 + 0xc4) * 30;
+        func_02029204(param_1);
+    }
+    func_02037bf4(param_1, local_28[*(s32 *) (param_1 + 0x48c)]);
+    *(s32 *) (param_1 + 0x490) = *(s32 *) (param_1 + 0x490) - 1;
+    if (*(s32 *) (param_1 + 0x490) > 0) {
+        return;
+    }
+    func_02041e90(*(s8 *) (param_1 + 0x88));
+    bVar1 = func_02022dd0(param_1, 78);
+    if (bVar1) {
+        func_02029204(param_1);
+    }
+    func_0202f8a4(param_1);
+}

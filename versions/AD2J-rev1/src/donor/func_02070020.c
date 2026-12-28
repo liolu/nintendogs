@@ -1,12 +1,12 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205f4e4 from projets/children-of-mana/src/auto/func_0205f4e4.c (same code in another game of this workspace), reused
+/* func_0206470c from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0206/func_0206470c.c (license: MIT), reused
  * by tools/donor_match.py */
 typedef struct BitmapFind {
     int field0;
     int max;
     int result;
     int current;
-    int pad10;
+    int unk_10;
     unsigned int *bits;
 } BitmapFind;
 int func_02070020(BitmapFind *self) {

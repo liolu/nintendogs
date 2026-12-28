@@ -1,7 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02083c80 from projets/nintendogs-dachshund/src/donor/func_02083c80.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-#pragma cplusplus off
+/* func_0201c528 from https://github.com/RonyxDumb/mkds src/arm9/0201c528_func_0201c528.c (license: none), reused by
+ * tools/donor_match.py */
 void func_020873f8(int arg0, int arg1, int *m) {
     int r3 = (int) ((((long long) (0x1000 - arg1) * 0x555) + 0x800) >> 12);
     int r5 = (int) ((((long long) arg0 * 0x93d) + 0x800) >> 12);

@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02000ec0 from projets/children-of-mana/src/donor/func_02000ec0.c (same code in another game of this workspace), reused
+/* MSL_Exit from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/msl/msl_exit.c (license: CC0-1.0), reused
  * by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -28,7 +28,7 @@ typedef struct OSThreadInfo {
     u16 isNeedRescheduling;
     u16 maxEntry;
     u16 inIrq;
-    u16 pad_6;
+    u16 unk_06;
     OSThread *current;
     OSThread *list;
     ThreadSwapHook switchCallback;

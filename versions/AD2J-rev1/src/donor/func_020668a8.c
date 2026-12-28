@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02050ca4 from projets/children-of-mana/src/auto/func_02050ca4.c (same code in another game of this workspace), reused
+/* func_02060188 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0206/func_02060188.c (license: MIT), reused
  * by tools/donor_match.py */
 extern unsigned int func_0208120c(void);
 extern void func_02081220(unsigned int);
@@ -7,7 +7,7 @@ extern void func_02081288(void);
 extern void func_0207fcb8(void *p);
 typedef struct {
     int *f0;
-    char pad4[4];
+    char unk_04[4];
     int f8;
     int fc;
     int f10;

@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205b578 from projets/children-of-mana/src/auto/func_0205b578.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* Os_GetDebugSystemFlags from https://github.com/RonyxDumb/mkds src/arm9/0200e7b0_Os_GetDebugSystemFlags.c (license: none),
+ * reused by tools/donor_match.py */
 extern int func_0207f624(void);
 extern unsigned int func_0208120c(void);
 extern int func_0207f68c(unsigned short *p);

@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020870e4 from projets/nintendogs-dachshund/src/donor/func_020870e4.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* FSi_TranslateCommand from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/fs/fs_translate_command.c
+ * (license: CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -11,13 +11,13 @@ typedef signed short s16;
 typedef signed int s32;
 typedef int BOOL;
 typedef s32 fx32;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-typedef volatile u64 vu64;
+typedef u16 u16;
+typedef u32 u32;
+typedef u64 vu64;
 typedef u32 OSIrqMask;
 typedef u32 OSIntrMode;
 typedef struct OSLockWord {
-    volatile u32 lockFlag;
+    u32 lockFlag;
     u16 ownerID;
     u16 extension;
 } OSLockWord;
@@ -29,11 +29,11 @@ typedef struct IrqSlotEntry {
 } IrqSlotEntry;
 typedef struct {
     BOOL keepEnabled;
-    u8 pad_04[8];
+    u8 unk_04[8];
 } IrqSlotKeepAlias;
 typedef struct {
     void *arg;
-    u8 pad_04[8];
+    u8 unk_04[8];
 } IrqSlotArgAlias;
 typedef struct OSThread OSThread;
 typedef struct OSMutex OSMutex;
@@ -75,7 +75,7 @@ typedef struct OSThreadInfo {
     u16 isNeedRescheduling;
     u16 maxEntry;
     u16 inIrq;
-    u16 pad_6;
+    u16 unk_06;
     OSThread *current;
     OSThread *list;
     ThreadSwapHook switchCallback;
@@ -195,7 +195,7 @@ typedef struct RomRegion {
     u32 length;
 } RomRegion;
 typedef struct RomHeader {
-    u8 pad_00[0x20];
+    u8 unk_00[0x20];
     u32 arm9RomOffset;
     u32 arm9EntryAddress;
     u32 arm9RamAddress;
@@ -353,36 +353,7 @@ typedef struct FSOverlayInfo {
 typedef struct OverlayHmacBytes {
     u8 bytes[20];
 } OverlayHmacBytes;
-extern FSArchive gRomFileArchive;
-extern FSFileID FS_GetOverlayFileID(const FSOverlayInfo *info);
-extern FSArchive *FS_FindArchive(const char *name, int length);
-extern u32 Archive_FoldNameIntoWord(const char *name, int length);
-extern void FS_Init(u32 dmaNo);
-extern void FS_InitFile(FSFile *file);
-extern BOOL FS_LoadOverlayImage(const FSOverlayInfo *info);
-extern BOOL FS_LoadOverlay(int target, u32 overlayId);
-extern BOOL FS_UnloadOverlay(int target, u32 overlayId);
-extern BOOL FS_OpenFile(FSFile *file, const char *path);
-extern s32 FS_ReadFile(FSFile *file, void *dest, s32 size);
-extern BOOL FS_CloseFile(FSFile *file);
-extern BOOL FS_ChangeDir(const char *path);
-extern BOOL FS_SeekFile(FSFile *file, s32 offset, int origin);
-extern void FS_CancelFile(FSFile *file);
-extern BOOL FS_WaitAsync(FSFile *file);
-extern BOOL FS_OpenFileDirect(FSFile *file, FSArchive *arc, u32 top, u32 bottom, u32 index);
-extern BOOL FSi_SendCommand(FSFile *file, u32 command);
-extern BOOL FSi_FindPath(FSFile *scratch, const char *path, FSFileID *fileId, FSDirPos *dirPos);
 extern void func_0208a9ec(FSFile *file, int result);
-extern void FSi_AppendToList(FSFile *file, FSFile *head);
-extern FSArchive *data_022ab828;
-extern FSDirPos data_022ab82c;
-extern u32 data_022ab840;
-extern u32 data_022ab83c;
-extern RomRegion data_022ab844;
-extern RomRegion data_022ab84c;
-extern IrqSlotEntry gOsIrqSlots[];
-extern IrqSlotKeepAlias data_022a98c0[];
-extern IrqSlotArgAlias data_022a98c4[];
 typedef struct OSContext {
     u32 cpsr;
     u32 r[13];
@@ -406,45 +377,8 @@ struct OSThread {
     u32 stackWarningOffset;
     OSThreadQueue joinQueue;
 };
-extern void OS_InitContext(OSContext *context, u32 pc, u32 sp);
-extern void DC_FlushRange(const void *start, u32 size);
-extern void DC_InvalidateRange(void *start, u32 size);
-extern void DC_StoreRange(const void *start, u32 size);
-extern u32 OS_GetThreadPriority(const OSThread *thread);
-extern BOOL OS_SetThreadPriority(OSThread *thread, u32 priority);
-extern void OS_Terminate(void);
-extern OSIrqMask OS_ResetRequestIrqMask(OSIrqMask mask);
-extern OSIrqMask OS_DisableIrqMask(OSIrqMask mask);
-extern OSIrqMask OS_EnableIrqMask(OSIrqMask mask);
-extern OSIrqMask OS_SetIrqMask(OSIrqMask mask);
-extern void OS_SetIrqFunction(OSIrqMask mask, OSIrqFunction function);
 extern int func_0208120c(void);
 extern void func_02081220(int state);
-extern OSIntrMode OS_DisableInterrupts_IrqAndFiq(void);
-extern OSIntrMode OS_RestoreInterrupts_IrqAndFiq(OSIntrMode state);
-extern u32 MI_SwapWord(u32 setData, volatile u32 *destp);
-extern u32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrl)(void), BOOL disableFiq);
-extern int OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrl)(void), BOOL disableFiq);
-extern int OS_GetLockID(void);
-extern void OS_ReleaseLockID(u16 lockID);
-extern void OS_SpinWait(u32 cycles);
-extern void Reset_StopAndRequestArm7(u32 parameter);
-extern void OsTag_SendCommandWord(u32 command);
-extern void Reset_OnOsTagMessage(u32 tag, u32 data, int err);
-extern void OS_InitReset(void);
-extern void OS_GetOwnerInfo(OSOwnerInfo *info);
-extern u32 gOsVramLockedBanks;
-extern u16 gOsVramLockIds[9];
-extern void OSi_UnlockVram(u16 banks, u16 lockID);
-extern void OSi_InitVramExclusive(void);
-extern OSThreadInfo OSi_ThreadInfo;
-extern OSThread **data_022a9924;
-extern OSThread data_022a9984;
-extern BOOL data_022a9b78;
-extern vu64 gOsiTickCounter;
-extern u32 gOsiNeedResetTimer;
-extern u32 data_022a9b7c;
-extern u8 data_022a9b88[0x80];
 extern void func_0207fcb8(OSThreadQueue *queue);
 extern int (*const data_02129164[])(FSFile *file);
 static inline BOOL FileHandle_IsBlocking(FSFile *file) {

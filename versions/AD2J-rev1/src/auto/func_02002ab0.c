@@ -4,7 +4,7 @@
 extern int func_02002d8c(void);
 extern void func_02002630(int param);
 extern void func_02002308(int a, int b, int c, int d);
-extern volatile int data_0214a700;
+extern int data_0214a700;
 extern int data_0214a704;
 int func_02002ab0(unsigned int a, unsigned int b) {
     volatile int *p;

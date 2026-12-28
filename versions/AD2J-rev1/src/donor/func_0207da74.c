@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207d42c from projets/nintendogs-dachshund/src/donor/func_0207d42c.c (same code in another game of this workspace),
+/* func_020686ac from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/fnd/fnd_expheap.c (license: none),
  * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -56,7 +56,7 @@ u32 func_0207da74(UnkExpHeap *heap, int alignment) {
     offsetMin = 0xffffffff;
     for (block = heap->unk_24.unk_00.unk_00; block != 0; block = block->unk_0c) {
         void *mem         = GetMemPtrForMBlock(block);
-        void *baseAddress = (void *) ((((alignment) -1) + (u32) (mem)) & ~((alignment) -1));
+        void *baseAddress = (void *) ((((alignment) -1) + (u32) mem) & ~((alignment) -1));
         void *memEnd      = (void *) (block->unk_04 + (u32) mem);
 
         if ((u32) baseAddress < (u32) memEnd) {

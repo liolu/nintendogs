@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_02080d64 from projets/nintendogs-dachshund/src/donor/func_02080d64.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* OS_GetOwnerRtcOffset from https://github.com/ntrtwl/NitroSDK libraries/os/src/os_ownerInfo.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short int u16;
 typedef unsigned long u32;
@@ -155,7 +155,7 @@ typedef struct OSThreadInfo {
     void *switchCallback;
 
 } OSThreadInfo;
-typedef volatile struct OSLockWord {
+typedef struct OSLockWord {
     u32 lockFlag;
     u16 ownerID;
     u16 extension;
@@ -163,7 +163,7 @@ typedef volatile struct OSLockWord {
 typedef struct {
     u8 bootCheckInfo[0x20];
     u32 resetParameter;
-    u8 padding5[0x8];
+    u8 unk_24[0x8];
     u32 romBaseOffset;
     u8 cartridgeModuleInfo[12];
     u32 vblankCount;

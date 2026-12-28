@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0206eebc from projets/children-of-mana/src/auto/func_0206eebc.c (same code in another game of this workspace), reused
+/* func_0206e5f4 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g3d/g3d_mdl.c (license: none), reused
  * by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;

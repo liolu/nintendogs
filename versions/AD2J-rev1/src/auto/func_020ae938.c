@@ -3,5 +3,5 @@
 M2C_UNK func_020a5240(M2C_UNK);                     /* extern */
 
 void func_020ae938(void) {
-    func_020a5240(14);
+    func_020a5240(0xE);
 }

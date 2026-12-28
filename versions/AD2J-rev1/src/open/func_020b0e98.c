@@ -1,0 +1,88 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    M2C_UNK unk_00;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x198];
+    s32 unk_198;
+    s32 unk_19c;
+} Obj;
+extern void func_0206dfbc();
+void func_020b0e98(void) {
+    M2C_UNK *tbl;
+    s32 *work;
+    M2C_UNK temp;
+    volatile u16 padA;
+    volatile u16 padB;
+    s32 *wk;
+
+    work = data_02153894;
+    if (work[0] == 0) {
+        return;
+    }
+    tbl = (M2C_UNK *) work[3];
+    ((void (*)(void *)) tbl[1])(work + 4);
+    switch (work[2]) {
+        case 1:
+            ((void (*)(void *)) tbl[4])(work + 4);
+            ((Obj *) work)->unk_198 = 0;
+            work[2]                 = 2;
+            ((void (*)(void *)) tbl[5])(work + 4);
+            return;
+        case 2:
+            ((void (*)(void *)) tbl[5])(work + 4);
+            if (((Obj *) work)->unk_198 != 0) {
+                ((Obj *) work)->unk_198 = 0;
+                work[2]                 = 3;
+            }
+            return;
+        case 3:
+            ((void (*)(void *)) tbl[2])(work + 4);
+            work[2] = 4;
+            ((void (*)(void *)) tbl[3])(work + 4);
+            return;
+        case 4:
+            ((void (*)(void *)) tbl[3])(work + 4);
+            return;
+        case 5:
+            ((void (*)(void *)) tbl[6])(work + 4);
+            ((Obj *) work)->unk_19c = 0;
+            work[2]                 = 6;
+            ((void (*)(void *)) tbl[7])(work + 4);
+            return;
+        case 6:
+            ((void (*)(void *)) tbl[7])(work + 4);
+            if (((Obj *) work)->unk_19c != 0) {
+                ((Obj *) work)->unk_19c = 0;
+                work[2]                 = 0;
+            }
+            return;
+        case 0:
+            temp = work[1];
+            if (temp != 0) {
+                wk   = data_02153894;
+                padA = 0;
+                func_0206dfbc(padA, wk + 4, 0x144);
+                wk[0] = temp;
+                wk[1] = 0;
+                wk[2] = 1;
+                wk[3] = (s32) M2C_FIELD(data_0213c504 + temp, M2C_UNK *, 0);
+                (*(void (**)(void *)) * (s32 *) &wk[3])(wk + 4);
+                return;
+            } else {
+                wk   = data_02153894;
+                padB = 0;
+                func_0206dfbc(padB, wk + 4, 0x144);
+                wk[0] = 0;
+                wk[1] = 0;
+                wk[2] = 1;
+                wk[3] = (s32) ((Unk1 *) data_0213c504)->unk_00;
+                (*(void (**)(void *)) * (s32 *) &wk[3])(wk + 4);
+                return;
+            }
+    }
+}

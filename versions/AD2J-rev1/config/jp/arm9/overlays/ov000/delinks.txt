@@ -4,16 +4,28 @@
 
 src/data/ov000_bss_021581a0.c:
     complete
-    .bss        start:0x021581a0 end:0x021581b8
+    .bss        start:0x021581a0 end:0x021581c0
 
-src/data/ov000_bss_021581b8.c:
+src/auto/func_ov000_02158184.c:
     complete
-    .bss        start:0x021581b8 end:0x021581c0
+    .text       start:0x02158184 end:0x02158188
+
+src/auto/func_ov000_02157c20.c:
+    complete
+    .text       start:0x02157c20 end:0x02157d9c
 
 src/auto/func_ov000_02157e18.c:
     complete
     .text       start:0x02157e18 end:0x02157ea4
 
-src/auto/func_ov000_02158184.c:
+src/auto/func_ov000_02157ea4.c:
     complete
-    .text       start:0x02158184 end:0x02158188
+    .text       start:0x02157ea4 end:0x021580b4
+
+src/auto/func_ov000_021580b4.c:
+    complete
+    .text       start:0x021580b4 end:0x02158184
+
+src/auto/func_ov000_02157d9c.c:
+    complete
+    .text       start:0x02157d9c end:0x02157e18

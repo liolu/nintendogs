@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200c8a0 from projets/children-of-mana/src/donor/func_0200c8a0.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* FpStatus_Reset from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/msl/fp_status_reset.c (license:
+ * CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned int u32;
 extern u32 *func_02063538(void);
