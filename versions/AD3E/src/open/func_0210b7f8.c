@@ -4,8 +4,13 @@ s32 func_02067ca0(s32 num, s32 den);
 static inline s32 FX_Mul(s32 x, s32 y) {
     return (s32) (((s64) x * y + 0x800) >> 12);
 }
+typedef struct {
+    s32 v[3];
+} Axes;
+extern Axes data_02149f38;
+
 void func_0210b7f8(s32 *out, s32 m[3][3]) {
-    s32 a[3] = {1, 2, 0};
+    Axes a = data_02149f38;
     s32 b[3];
     s32 trace;
     s32 q;
@@ -31,8 +36,8 @@ void func_0210b7f8(s32 *out, s32 m[3][3]) {
         if (m[2][2] > m[idx][idx]) {
             idx = 2;
         }
-        i      = a[idx];
-        j      = a[i];
+        i      = a.v[idx];
+        j      = a.v[i];
         q      = func_02067c34(m[idx][idx] - (m[i][i] + m[j][j]) + 0x1000);
         b[idx] = q >> 1;
         w      = q;
