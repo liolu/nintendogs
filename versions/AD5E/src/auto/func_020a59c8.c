@@ -1,0 +1,9 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+M2C_UNK func_020b8978(s32);                         /* extern */
+
+void func_020a59c8(void) {
+    func_020b8978(data_02155614 + 0x144);
+}

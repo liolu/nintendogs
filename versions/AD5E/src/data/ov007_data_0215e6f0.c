@@ -1,7 +1,6 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-u32 data_ov007_0215e6f0[8] = {
-    0x0000000D, 0x0000000E, 0x0000000F, 0x00000010,
-    0x00000011, 0x00000012, 0x00000013, 0x00000014
-};
+char data_ov007_0215e710[16] = "2D/Relay2D.narc";
+char data_ov007_0215e720[20] = "%s:JPRelay_d.bncl";
+char data_ov007_0215e734[28] = "%s:JPRelay_d_obj.nce.bncd";

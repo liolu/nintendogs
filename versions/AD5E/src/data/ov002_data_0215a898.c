@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-#pragma explicit_zero_data on
-u32 data_ov002_0215a898[1] = {0};
+char data_ov002_0215a8b8[12] = "ing.NSCR";
+char data_ov002_0215a8c4[16] = "ogW:rating.NCLR";

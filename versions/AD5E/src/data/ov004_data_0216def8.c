@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov004_0216def8[8] = "DR_01";
+char data_ov004_0216df18[8] = "UL_02";

@@ -1,0 +1,19 @@
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x89];
+    s8 unk_89;
+} Obj;
+
+s32 func_02036224(Obj *arg0) {
+    s8 temp_r1;
+
+    temp_r1 = arg0->unk_89;
+    if (((s32) temp_r1 < 0) || ((s32) temp_r1 >= 3)) {
+        return 0;
+    }
+    return M2C_FIELD((((s32) data_0214daa4) + (temp_r1 * 4)), s32 *, 0x54);
+}

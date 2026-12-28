@@ -12,15 +12,9 @@ extern u8 func_020a4f9c[];
 extern u8 func_020a4fb8[];
 extern u8 func_020a4fbc[];
 
-u32 data_0213e618[2] = {
-    0x0000000C, 0x00000006
-};
-u32 data_0213e620[4] = {
-    0x00000012, 0x00000000, 0x0000004D, 0x00000095
-};
-u32 data_0213e630[13] = {
-    0x00000000, 0x4C697374, 0x46726E64, (u32)&func_020a4fbc,
-    (u32)&func_020a4fb8, (u32)&func_020a4f9c, (u32)&func_020a4964, (u32)&func_020a47d0,
-    (u32)&func_020a47cc, (u32)&func_020a47c8, (u32)&func_020a47bc, (u32)&func_020a47b8,
-    (u32)&func_020a479c
-};
+u32 data_0213e618[2]  = {0x0000000C, 0x00000006};
+u32 data_0213e620[4]  = {0x00000012, 0x00000000, 0x0000004D, 0x00000095};
+u32 data_0213e630[13] = {0x00000000,           0x4C697374,           0x46726E64,           (u32) &func_020a4fbc,
+                         (u32) &func_020a4fb8, (u32) &func_020a4f9c, (u32) &func_020a4964, (u32) &func_020a47d0,
+                         (u32) &func_020a47cc, (u32) &func_020a47c8, (u32) &func_020a47bc, (u32) &func_020a47b8,
+                         (u32) &func_020a479c};

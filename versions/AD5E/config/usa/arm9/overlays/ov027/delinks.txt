@@ -4,26 +4,50 @@
     .data       start:0x0215a640 end:0x0215a680 kind:data align:32
     .bss        start:0x0215a680 end:0x0215a6a0 kind:bss align:32
 
-src/data/ov027_bss_0215a680.c:
-    complete
-    .bss        start:0x0215a680 end:0x0215a6a0
-
-src/data/ov027_data_0215a640.c:
-    complete
-    .data       start:0x0215a640 end:0x0215a644
-
-src/data/ov027_data_0215a644.c:
-    complete
-    .data       start:0x0215a644 end:0x0215a648
-
-src/data/ov027_data_0215a648.c:
-    complete
-    .data       start:0x0215a648 end:0x0215a680
-
-src/data/ov027_rodata_0215a620.c:
+src/data/ov027_rodata_0215a600.c:
     complete
     .rodata     start:0x0215a620 end:0x0215a624
 
-src/data/ov027_rodata_0215a624.c:
+src/data/ov027_rodata_0215a604.c:
     complete
     .rodata     start:0x0215a624 end:0x0215a628
+
+src/data/ov027_data_0215a620.c:
+    complete
+    .data       start:0x0215a640 end:0x0215a644
+
+src/data/ov027_data_0215a624.c:
+    complete
+    .data       start:0x0215a644 end:0x0215a648
+
+src/data/ov027_bss_0215a660.c:
+    complete
+    .bss        start:0x0215a680 end:0x0215a6a0
+
+src/data/ov027_data_0215a628.c:
+    complete
+    .data       start:0x0215a648 end:0x0215a680
+
+src/auto/func_ov027_0215a224.c:
+    complete
+    .text       start:0x0215a224 end:0x0215a26c
+
+src/auto/func_ov027_0215a61c.c:
+    complete
+    .text       start:0x0215a61c end:0x0215a620
+
+src/auto/func_ov027_0215a54c.c:
+    complete
+    .text       start:0x0215a54c end:0x0215a61c
+
+src/auto/func_ov027_0215a0c0.c:
+    complete
+    .text       start:0x0215a0c0 end:0x0215a224
+
+src/auto/func_ov027_0215a26c.c:
+    complete
+    .text       start:0x0215a26c end:0x0215a328
+
+src/auto/func_ov027_0215a328.c:
+    complete
+    .text       start:0x0215a328 end:0x0215a54c

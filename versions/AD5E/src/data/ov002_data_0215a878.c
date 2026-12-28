@@ -1,4 +1,3 @@
-/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-
-char data_ov002_0215a878[16] = "title_bg.NSCR";
+#pragma explicit_zero_data on
+u32 data_ov002_0215a898[1] = {0};

@@ -1,0 +1,38 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+    u8 unk_04[0x8];
+    s16 unk_0c;
+} Obj;
+void func_0211c5fc(M2C_UNK, u8, M2C_UNK);
+u8 *func_020cd92c(s16, u8);
+
+void func_021061cc(Obj *arg0) {
+    s32 i;
+    s32 j;
+    s32 v;
+    u8 *row;
+    u8 *idx;
+
+    row = &data_02131aa4[0][0];
+    for (i = 0; i < 4; i++, row += 3) {
+        for (j = 0; j < 3; j++) {
+            func_0211c5fc(2, row[j], 0);
+        }
+    }
+    if ((u32) (arg0->unk_00 - 6) > 2) {
+        return;
+    }
+    idx = data_02131a8c;
+    row = &data_02131aa4[0][0];
+    for (i = 0; i < 4; i++, idx++, row += 3) {
+        v = *(s16 *) (func_020cd92c(arg0->unk_0c, *idx) + 0x14);
+        if (v >= 1 && v <= 3) {
+            v -= 1;
+            func_0211c5fc(2, row[(u32) v], 1);
+        }
+    }
+}

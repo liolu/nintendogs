@@ -1,0 +1,89 @@
+/* compiler: 1.2/base */
+/* func_ov003_0219761c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0xaf];
+    s8 unk_af;
+    u8 unk_b0[0x3a];
+    s16 unk_ea;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x88];
+    s8 unk_88;
+    u8 unk_89[0x73];
+    u16 unk_fc;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x96];
+    u16 unk_96;
+} Obj;
+
+extern u8 *func_01ffdb08(s32 i);
+extern void func_02025538(u8 *p);
+
+void func_ov003_021956bc(Unk1 *param_1, Obj *param_2) {
+    u32 bVar1;
+    u32 uVar6;
+    u32 uVar8;
+    s32 iVar10;
+    u32 bVar9;
+    s16 sh;
+    Unk2 *iVar5;
+    s32 iVar7;
+
+    if (param_2->unk_96 > 1) {
+        return;
+    }
+    if (param_1->unk_fc <= 200) {
+        return;
+    }
+    uVar8          = *data_0214daa4 * 0x10dcd + 1;
+    uVar6          = (u16) (((u32) (u16) uVar8 * 50) >> 16);
+    *data_0214daa4 = uVar8;
+    if (uVar6 != 0) {
+        return;
+    }
+    bVar9  = 1;
+    iVar10 = 0;
+    do {
+        if (iVar10 != param_1->unk_88) {
+            iVar5 = (Unk2 *) ((s32) func_01ffdb08(iVar10));
+            if ((s32) iVar5 != 0) {
+                iVar7 = iVar5->unk_ea;
+                if (iVar7 < 960) {
+                    goto lowrange;
+                }
+                if (iVar7 <= 0x3c6) {
+                    goto chk;
+                }
+            lowrange:
+                sh = (s16) (iVar7 - 0x41d);
+                if ((u16) sh > 1) {
+                    goto zero;
+                }
+            chk:
+                if (iVar5->unk_af == 2) {
+                    bVar1 = bVar9;
+                    goto test;
+                }
+            zero:
+                bVar1 = 0;
+            test:
+                if (bVar1) {
+                    bVar9 = 0;
+                    break;
+                }
+            }
+        }
+        iVar10 = (s8) (iVar10 + 1);
+    } while (iVar10 < 3);
+    if (bVar9 == 0) {
+        return;
+    }
+    func_02025538((u8 *) (u32) param_1);
+}

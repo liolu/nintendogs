@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-const char data_ov004_0216de84[16] = "joint06";
+const char data_ov004_0216dea4[16] = "joint03";

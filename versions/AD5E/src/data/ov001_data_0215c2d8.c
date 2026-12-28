@@ -1,5 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov001_0215c2d8[8] = "trick_";
-char data_ov001_0215c2e0[12] = "agility_";
+u32 data_ov001_0215c2f8[4] = {0x00000000, 0x00C00100, 0x00000000, 0x00000000};

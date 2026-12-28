@@ -1,0 +1,59 @@
+/* compiler: 1.2/sp2p3  */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+    u8 unk_0c[0x1c];
+    s32 unk_28;
+} Obj;
+
+M2C_UNK func_02003aa0(M2C_UNK (*)(), M2C_UNK *);    /* extern */
+M2C_UNK func_02003c90(M2C_UNK);                     /* extern */
+M2C_UNK func_02003de8(M2C_UNK);                     /* extern */
+M2C_UNK func_02003eec();                            /* extern */
+M2C_UNK func_02003fa4();                            /* extern */
+M2C_UNK func_0200412c();                            /* extern */
+M2C_UNK func_02004270();                            /* extern */
+M2C_UNK func_02006894();                            /* extern */
+M2C_UNK func_020075a4();                            /* extern */
+M2C_UNK func_0207cb18();                            /* extern */
+M2C_UNK func_020c7740();                            /* extern */
+M2C_UNK func_020cbd60();                            /* extern */
+M2C_UNK func_020d0cc8();                            /* extern */
+M2C_UNK func_020d2c10();                            /* extern */
+M2C_UNK func_020da558();                            /* extern */
+M2C_UNK func_020dac24();                            /* extern */
+extern M2C_UNK func_020da54c;
+
+s32 func_020da4a0(s32 *arg0) {
+    s32 var_r4;
+
+    *arg0 = 0;
+    func_020dac24();
+    func_02003de8(0x1E);
+    do {
+        func_0200412c();
+        func_020da558();
+        func_02003fa4();
+        func_0207cb18();
+        func_02003eec();
+    } while (((Obj *) data_02159ea4)->unk_08 == 0);
+    func_02003c90(0x3C);
+    func_02003aa0(func_020da558, &func_020da54c);
+    var_r4 = 0;
+    if (((Obj *) data_02159ea4)->unk_28 == 0) {
+        var_r4 = 1;
+    }
+    func_020d0cc8();
+    func_020d2c10();
+    func_020075a4();
+    func_020cbd60();
+    func_020c7740();
+    func_02004270();
+    func_02006894();
+    data_02159ea4 = NULL;
+    return var_r4;
+}

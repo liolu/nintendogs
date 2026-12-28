@@ -1,0 +1,207 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0205807c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+extern s32 func_0202774c(u8 *p, s32 a);
+extern s32 func_020276f8(s32 a);
+extern void func_0203e5e8(u8 *p, s32 a);
+extern s32 func_0202daec(u8 *p);
+extern s32 func_020382c4(u8 *p);
+extern void func_02027658(s32 a, s32 *b);
+extern u32 func_0203913c(u8 *p, s32 *a, s32 b);
+
+static inline void SwapByte(u32 v, u8 *p) {
+    *(u8 *) (p) = (u8) (v);
+}
+
+u32 func_02057d5c(u8 *param_1, s32 param_2, s32 param_3) {
+    s32 iVar1;
+    u32 uVar2;
+    u32 uVar3;
+    s32 aiStack_38[3];
+    s32 aiStack_2c[3];
+    s32 aiStack_20[4];
+
+    iVar1 = func_0202774c(param_1, param_2);
+    switch (iVar1) {
+        case 2:
+            do {
+                uVar3          = *data_0214daa4 * 0x10dcd + 1;
+                *data_0214daa4 = uVar3;
+            } while (0);
+            uVar3 = (u16) (((u32) (u16) (param_3 + 2) * (u32) (u16) uVar3) >> 16);
+            switch (uVar3) {
+                case 0:
+                    if (param_2 == 0) {
+                        return 0;
+                    }
+                    iVar1 = func_020276f8(param_2);
+                    SwapByte((u32) iVar1, (u8 *) (param_1 + 0x8a));
+                    func_0203e5e8(param_1, 0x304);
+                    return 1;
+                case 1:
+                    if (param_2 != 0 && (iVar1 = func_0202daec(param_1), iVar1 == 0)) {
+                        iVar1 = func_020276f8(param_2);
+                        SwapByte((u32) iVar1, (u8 *) (param_1 + 0x8a));
+                        func_0203e5e8(param_1, 0x305);
+                        return 1;
+                    }
+                    return 0;
+                case 2:
+                    if (param_2 != 0) {
+                        iVar1 = func_020276f8(param_2);
+                        SwapByte((u32) iVar1, (u8 *) (param_1 + 0x8a));
+                        iVar1 = func_020382c4(param_1);
+                        switch (iVar1) {
+                            case 0:
+                                func_0203e5e8(param_1, 0x274);
+                                return 1;
+                            case 1:
+                                func_0203e5e8(param_1, 0x275);
+                                return 1;
+                            case 2:
+                                func_0203e5e8(param_1, 0x276);
+                                return 1;
+                            case 3:
+                                func_0203e5e8(param_1, 0x277);
+                                return 1;
+                        }
+                    }
+                    return 0;
+                default:
+                    if (param_2 == 0) {
+                        return 0;
+                    }
+                    func_02027658(param_2, aiStack_38);
+                    iVar1 = func_020276f8(param_2);
+                    uVar2 = func_0203913c(param_1, aiStack_38, iVar1);
+                    return uVar2;
+            }
+        case 1:
+            do {
+                uVar3          = *data_0214daa4 * 0x10dcd + 1;
+                *data_0214daa4 = uVar3;
+            } while (0);
+            uVar3 = (u16) (((u32) (u16) (param_3 + 2) * (u32) (u16) uVar3) >> 16);
+            switch (uVar3) {
+                case 0:
+                    if (param_2 == 0) {
+                        return 0;
+                    }
+                    iVar1 = func_020276f8(param_2);
+                    SwapByte((u32) iVar1, (u8 *) (param_1 + 0x8a));
+                    func_0203e5e8(param_1, 0x304);
+                    return 1;
+                case 1:
+                    if (param_2 != 0 && (iVar1 = func_0202daec(param_1), iVar1 == 0)) {
+                        iVar1 = func_020276f8(param_2);
+                        SwapByte((u32) iVar1, (u8 *) (param_1 + 0x8a));
+                        func_0203e5e8(param_1, 0x305);
+                        return 1;
+                    }
+                    return 0;
+                case 2:
+                    if (param_2 != 0) {
+                        iVar1 = func_020276f8(param_2);
+                        SwapByte((u32) iVar1, (u8 *) (param_1 + 0x8a));
+                        iVar1 = func_020382c4(param_1);
+                        switch (iVar1) {
+                            case 0:
+                                func_0203e5e8(param_1, 0x274);
+                                return 1;
+                            case 1:
+                                func_0203e5e8(param_1, 0x275);
+                                return 1;
+                            case 2:
+                                func_0203e5e8(param_1, 0x276);
+                                return 1;
+                            case 3:
+                                func_0203e5e8(param_1, 0x277);
+                                return 1;
+                        }
+                    }
+                    return 0;
+                default:
+                    if (param_2 == 0) {
+                        return 0;
+                    }
+                    func_02027658(param_2, aiStack_2c);
+                    iVar1 = func_020276f8(param_2);
+                    uVar2 = func_0203913c(param_1, aiStack_2c, iVar1);
+                    return uVar2;
+            }
+        case 0:
+            do {
+                uVar3          = *data_0214daa4 * 0x10dcd + 1;
+                *data_0214daa4 = uVar3;
+            } while (0);
+            uVar3 = (u16) (((u32) (u16) (param_3 + 4) * (u32) (u16) uVar3) >> 16);
+            switch (uVar3) {
+                case 0:
+                    if (param_2 == 0) {
+                        return 0;
+                    }
+                    iVar1 = func_020276f8(param_2);
+                    SwapByte((u32) iVar1, (u8 *) (param_1 + 0x8a));
+                    func_0203e5e8(param_1, 0x304);
+                    return 1;
+                case 1:
+                    if (param_2 != 0 && (iVar1 = func_0202daec(param_1), iVar1 == 0)) {
+                        iVar1 = func_020276f8(param_2);
+                        SwapByte((u32) iVar1, (u8 *) (param_1 + 0x8a));
+                        func_0203e5e8(param_1, 0x305);
+                        return 1;
+                    }
+                    return 0;
+                case 2:
+                    if (param_2 == 0) {
+                        return 0;
+                    }
+                    iVar1 = func_020276f8(param_2);
+                    SwapByte((u32) iVar1, (u8 *) (param_1 + 0x8a));
+                    func_0203e5e8(param_1, 0x306);
+                    return 1;
+                case 3:
+                    if (param_2 == 0) {
+                        return 0;
+                    }
+                    iVar1 = func_020276f8(param_2);
+                    SwapByte((u32) iVar1, (u8 *) (param_1 + 0x8a));
+                    func_0203e5e8(param_1, 0x307);
+                    return 1;
+                case 4:
+                    if (param_2 != 0) {
+                        iVar1 = func_020276f8(param_2);
+                        SwapByte((u32) iVar1, (u8 *) (param_1 + 0x8a));
+                        iVar1 = func_020382c4(param_1);
+                        switch (iVar1) {
+                            case 0:
+                                func_0203e5e8(param_1, 0x274);
+                                return 1;
+                            case 1:
+                                func_0203e5e8(param_1, 0x275);
+                                return 1;
+                            case 2:
+                                func_0203e5e8(param_1, 0x276);
+                                return 1;
+                            case 3:
+                                func_0203e5e8(param_1, 0x277);
+                                return 1;
+                        }
+                    }
+                    return 0;
+                default:
+                    if (param_2 == 0) {
+                        return 0;
+                    }
+                    func_02027658(param_2, aiStack_20);
+                    iVar1 = func_020276f8(param_2);
+                    uVar2 = func_0203913c(param_1, aiStack_20, iVar1);
+                    return uVar2;
+            }
+        default:
+            return 0;
+    }
+}

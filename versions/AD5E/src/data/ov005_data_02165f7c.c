@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov005_02165f7c[20] = "%s:shower_a.nsbta";
+u32 data_ov005_02165f9c[1] = {0x00002800};

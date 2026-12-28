@@ -1,0 +1,34 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x86];
+    s16 unk_86;
+} Obj;
+void func_020dc2bc(s8 *arg0, s32 arg1) {
+    struct {
+        u8 unk_00[0xC6];
+        s16 arr[4];
+    } *o     = (void *) arg0;
+    s16 *arr = (s16 *) arg0;
+    s16 i;
+
+    if (((Obj *) data_02159eb4)->unk_86 > 0) {
+        if (arr[arg1 + 0x63] != -1) {
+            return;
+        }
+        for (i = 0; i < 3; i++) {
+            if (o->arr[i] != -1) {
+                o->arr[i] = o->arr[i] + 1;
+            }
+        }
+        arr[0x66]        = arr[0x66] + 1;
+        arr[arg1 + 0x63] = 0;
+    } else {
+        if (arr[arg1 + 0x63] == -1) {
+            arr[0x66]        = arr[0x66] + 1;
+            arr[arg1 + 0x63] = arr[0x66];
+        }
+    }
+}

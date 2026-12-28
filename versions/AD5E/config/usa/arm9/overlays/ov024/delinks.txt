@@ -2,6 +2,22 @@
     .ctor       start:0x0215a410 end:0x0215a410 kind:rodata align:4
     .bss        start:0x0215a420 end:0x0215a440 kind:bss align:32
 
-src/data/ov024_bss_0215a420.c:
+src/data/ov024_bss_0215a400.c:
     complete
     .bss        start:0x0215a420 end:0x0215a440
+
+src/auto/func_ov024_0215a1e0.c:
+    complete
+    .text       start:0x0215a1e0 end:0x0215a1e4
+
+src/auto/func_ov024_0215a1e4.c:
+    complete
+    .text       start:0x0215a1e4 end:0x0215a278
+
+src/auto/func_ov024_0215a0c0.c:
+    complete
+    .text       start:0x0215a0c0 end:0x0215a1e0
+
+src/auto/func_ov024_0215a278.c:
+    complete
+    .text       start:0x0215a278 end:0x0215a410

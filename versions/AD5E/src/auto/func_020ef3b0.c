@@ -1,0 +1,31 @@
+#include "engine.h"
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x18];
+    void **unk_18;
+    u8 unk_1c[0x4];
+    s32 unk_20;
+    s32 unk_24;
+    s32 unk_28;
+    u8 unk_2c[0x28];
+    s32 unk_54;
+} Obj;
+
+void func_020ef3b0(Obj *arg0) {
+    if ((s32) arg0 == 0) {
+        return;
+    }
+    arg0->unk_20 = (s32) (((Unk1 *) &data_02159ed8)->unk_00 + M2C_FIELD(*arg0->unk_18, s32 *, 4));
+    arg0->unk_24 = (s32) (((Unk1 *) &data_02159ed8)->unk_04 + M2C_FIELD(*arg0->unk_18, s32 *, 8));
+    arg0->unk_28 = (s32) (((Unk1 *) &data_02159ed8)->unk_08 + M2C_FIELD(*arg0->unk_18, s32 *, 0xC));
+    arg0->unk_54 = (s32) data_02159ed4;
+}
