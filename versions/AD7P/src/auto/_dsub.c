@@ -387,5 +387,4 @@ L_0205be78:
     dcd 0x7ff00000
     dcd 0x04000092
     dcd 0x40000092
-}
-// clang-format on
+}// clang-format on

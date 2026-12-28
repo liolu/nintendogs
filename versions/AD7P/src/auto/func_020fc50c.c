@@ -4,7 +4,6 @@
 
 extern void func_020fc51c(u32 a, u32 b, u32 c, u32 d);
 
-void func_020fc50c(u32 a, u32 b, u32 c)
-{
+void func_020fc50c(u32 a, u32 b, u32 c) {
     func_020fc51c(a, b, c, 46);
 }
