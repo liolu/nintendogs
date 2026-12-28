@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207b6cc from projets/nintendogs-dachshund/src/donor/func_0207b6cc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_02071254 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g3d/g3d_si3d.c (license: none), reused
+ * by tools/donor_match.py */
 typedef unsigned int u32;
 typedef long long s64;
 typedef int s32;

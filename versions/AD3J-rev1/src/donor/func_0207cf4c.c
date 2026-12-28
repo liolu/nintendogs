@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207c904 from projets/nintendogs-dachshund/src/donor/func_0207c904.c (same code in another game of this workspace),
+/* AnotherPaletteHandler from https://github.com/RonyxDumb/mkds src/arm9/020162d4_AnotherPaletteHandler.c (license: none),
  * reused by tools/donor_match.py */
 typedef unsigned long u32;
 typedef int BOOL;
@@ -12,7 +12,7 @@ inline u32 NNSi_GfdGetPlttKeyRoundupSize(u32 size) {
     if (size == 0) {
         return (0x1 << 3);
     } else {
-        return (((u32) (size) + ((0x1 << 3) - 1)) & ~((0x1 << 3) - 1));
+        return (((u32) size + ((0x1 << 3) - 1)) & ~((0x1 << 3) - 1));
     }
 }
 inline NNSGfdPlttKey NNS_GfdMakePlttKey(u32 addr, u32 size) {

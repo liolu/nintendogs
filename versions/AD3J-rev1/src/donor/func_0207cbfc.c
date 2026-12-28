@@ -11,7 +11,7 @@ inline u32 NNSi_GfdGetTexKeyRoundupSize(u32 size) {
         return (0x1 << 4);
     } else {
 
-        return (((u32) (size) + ((0x1 << 4) - 1)) & ~((0x1 << 4) - 1));
+        return (((u32) size + ((0x1 << 4) - 1)) & ~((0x1 << 4) - 1));
     }
 }
 inline NNSGfdTexKey NNS_GfdMakeTexKey(u32 addr, u32 size, BOOL b4x4Comp) {
@@ -30,7 +30,7 @@ typedef struct NNSGfdFrmTexRegionState {
     BOOL bActive;
     const BOOL bHalfSize;
     const u16 index;
-    const u16 pad16_;
+    const u16 unk_12;
     const u32 baseAddress;
 } NNSGfdFrmTexRegionState;
 extern NNSGfdFrmTexRegionState data_0213b5e4[5];

@@ -1,35 +1,29 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020d5da4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02065748();
-extern char data_02156120[];
-extern char data_02156180[];
-// clang-format off
-asm void func_0211f2e8(void) {
-    stmfd sp!, {r4, r5, r6, r7, lr}
-    sub sp, sp, #0x4
-    ldr r1, =data_02156120
-    ldr r2, =data_02156180
-    strh r0, [r1, #0x4]
-    str r2, [r1, #0x0]
-    bl func_02065748
-    ldr r6, =data_02156120
-    mov r7, #0xff
-    add r2, r6, #0x8
-    add r3, r6, #0x9
-    add ip, r6, #0xa
-    add lr, r6, #0xb
-    add r4, r6, #0xc
-    add r5, r6, #0xd
-    swpb r1, r7, [r2]
-    swpb r1, r7, [r3]
-    swpb r1, r7, [ip]
-    swpb r1, r7, [lr]
-    swpb r1, r7, [r4]
-    swpb r1, r7, [r5]
-    strh r0, [r6, #0x6]
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, lr}
-    bx lr
+typedef struct {
+    void *p0;
+    u16 h4;
+    u16 h6;
+    u8 b[6];
+} D;
+
+extern D data_02156120;
+extern u32 data_02156180;
+extern u16 func_02065748(void);
+
+void func_0211f2e8(u16 param_1) {
+    u16 r;
+
+    data_02156120.h4   = param_1;
+    data_02156120.p0   = &data_02156180;
+    r                  = func_02065748();
+    data_02156120.b[0] = 0xff;
+    data_02156120.b[1] = 0xff;
+    data_02156120.b[2] = 0xff;
+    data_02156120.b[3] = 0xff;
+    data_02156120.b[4] = 0xff;
+    data_02156120.b[5] = 0xff;
+    data_02156120.h6   = r;
 }
-// clang-format on

@@ -1,48 +1,49 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02065604 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/gx/g3_util.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned long long u64;
-typedef unsigned int u32;
-typedef long long s64;
-typedef int s32;
-typedef volatile u32 vu32;
-typedef s32 BOOL;
-typedef struct {
-    s32 _00, _01, _02, _03;
-    s32 _10, _11, _12, _13;
-    s32 _20, _21, _22, _23;
-    s32 _30, _31, _32, _33;
-} UnkMtx44;
-extern s32 func_02069098(s32 numer, s32 denom);
-extern s64 func_02069004(void);
-extern s32 func_02068fc8(void);
-static inline void UnkDivAsyncFx(s32 numer, s32 denom) {
-    (*(u64 *) 0x04000290) = (s64) numer << 32;
-    (*(u64 *) 0x04000298) = (u32) denom;
-}
-static inline s32 UnkMulFx(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
-static inline s32 UnkMul32x64c(s32 v32, s64 v64c) {
-    s64 tmp = v64c * v32 + 0x80000000LL;
-    return (s32) (tmp >> 32);
-}
-void func_0206c090(s32 fovySin, s32 fovyCos, s32 aspect, s32 n, s32 f, s32 scaleW, BOOL draw, UnkMtx44 *mtx) {
-    s32 fovyCot, m00, m22, m32;
-    s64 inv;
-    vu32 *fifo;
+/* compiler: 1.2/base */
+/* func_0206a890 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-    fovyCot = func_02069098(fovyCos, fovySin);
-    if (scaleW != 0x1000) {
-        fovyCot = fovyCot * scaleW / 0x1000;
+typedef s32 fx32;
+typedef s64 fx64;
+typedef s64 fx64c;
+
+typedef struct {
+    fx32 _00, _01, _02, _03;
+    fx32 _10, _11, _12, _13;
+    fx32 _20, _21, _22, _23;
+    fx32 _30, _31, _32, _33;
+} MtxFx44;
+
+extern fx32 func_02069098(fx32 numer, fx32 denom);
+extern fx32 func_02068fc8(void);
+extern fx64c func_02069004(void);
+
+static inline void FX_DivAsync(fx32 numer, fx32 denom) {
+    (*(volatile u64 *) 0x04000290) = (u64) numer << 32;
+    (*(volatile u64 *) 0x04000298) = (u32) denom;
+}
+
+static inline fx32 FX_Mul(fx32 v1, fx32 v2) {
+    return (fx32) (((fx64) v1 * v2 + 0x800LL) >> 12);
+}
+
+void func_0206c090(fx32 fovySin, fx32 fovyCos, fx32 aspect, fx32 n, fx32 f, fx32 scaleW, BOOL draw, MtxFx44 *mtx) {
+    fx32 one_tan, one_tan_aspect;
+    fx64c tmp1;
+    fx32 m22, m32;
+    vu32 *load;
+
+    one_tan = func_02069098(fovyCos, fovySin);
+    if (scaleW != 4096) {
+        one_tan = (one_tan * scaleW) / 4096;
     }
-    UnkDivAsyncFx(fovyCot, aspect);
+    FX_DivAsync(one_tan, aspect);
 
     if (draw) {
         (*(vu32 *) 0x04000440) = 0;
-        fifo                   = &(*(vu32 *) 0x04000458);
+        load                   = &(*(vu32 *) 0x04000458);
     }
-    if (mtx != 0) {
+
+    if (mtx) {
         mtx->_01 = 0;
         mtx->_02 = 0;
         mtx->_03 = 0;
@@ -57,40 +58,45 @@ void func_0206c090(s32 fovySin, s32 fovyCos, s32 aspect, s32 n, s32 f, s32 scale
         mtx->_33 = 0;
     }
 
-    m00 = func_02068fc8();
-    UnkDivAsyncFx(0x1000, n - f);
+    one_tan_aspect = func_02068fc8();
+    FX_DivAsync(4096, n - f);
+
     if (draw) {
-        *fifo = m00;
-        *fifo = 0;
-        *fifo = 0;
-        *fifo = 0;
-        *fifo = 0;
-        *fifo = fovyCot;
-        *fifo = 0;
-        *fifo = 0;
-        *fifo = 0;
-        *fifo = 0;
-    }
-    if (mtx != 0) {
-        mtx->_00 = m00;
-        mtx->_11 = fovyCot;
+        *load = one_tan_aspect;
+        *load = 0;
+        *load = 0;
+        *load = 0;
+        *load = 0;
+        *load = one_tan;
+        *load = 0;
+        *load = 0;
+        *load = 0;
+        *load = 0;
     }
 
-    inv = func_02069004();
-    if (scaleW != 0x1000) {
-        inv = inv * scaleW / 0x1000;
+    if (mtx) {
+        mtx->_00 = one_tan_aspect;
+        mtx->_11 = one_tan;
     }
-    m22 = UnkMul32x64c(f + n, inv);
-    m32 = UnkMul32x64c(UnkMulFx(n * 2, f), inv);
+
+    tmp1 = func_02069004();
+    if (scaleW != 4096) {
+        tmp1 = (tmp1 * scaleW) / 4096;
+    }
+
+    m22 = (fx32) ((tmp1 * (f + n) + ((fx64) 1 << (32 - 1))) >> 32);
+    m32 = (fx32) ((tmp1 * FX_Mul(n << 1, f) + ((fx64) 1 << (32 - 1))) >> 32);
+
     if (draw) {
-        *fifo = m22;
-        *fifo = -scaleW;
-        *fifo = 0;
-        *fifo = 0;
-        *fifo = m32;
-        *fifo = 0;
+        *load = m22;
+        *load = -scaleW;
+        *load = 0;
+        *load = 0;
+        *load = m32;
+        *load = 0;
     }
-    if (mtx != 0) {
+
+    if (mtx) {
         mtx->_22 = m22;
         mtx->_32 = m32;
     }

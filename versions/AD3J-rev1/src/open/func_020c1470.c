@@ -1,0 +1,58 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x66];
+    s16 unk_66;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x38];
+    s32 unk_38;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s8 unk_02;
+    u8 unk_03;
+    s16 unk_04;
+} Obj;
+
+typedef struct {
+    u8 unk_00[0x20];
+    u32 unk_20;
+    u32 startPosition;
+    u8 unk_28[0x1C];
+} FS_FileL;
+
+void func_0205e950(void *dst, s32 size, const void *fmt, ...);
+void func_0208ba94(void *file);
+s32 func_0208b744(void *file, const void *name);
+u8 *func_02003844(s32 arg0, s32 size);
+void func_0208b5e8(void *file, void *dst, s32 size);
+void func_0208b6fc(void *file);
+s32 func_020c6530(s32 arg0, s32 arg1, s32 arg2);
+void func_020ca918(u8 *p, s32 arg1);
+void func_020ca984(u8 *p);
+u8 *func_020c1470(s32 arg0, s16 arg1) {
+    char name[0x40];
+    FS_FileL file;
+    Unk2 *p;
+    u32 size;
+    s32 *rec = (s32 *) (data_0212d90c + arg1 * 0xC);
+
+    func_0205e950(name, 0x40, data_021413c4, *(u16 *) rec, ((Obj *) rec)->unk_02);
+    p = (Unk2 *) 0;
+    func_0208ba94(&file);
+    if (func_0208b744(&file, name) != 0) {
+        size = file.startPosition - file.unk_20;
+        p    = (Unk2 *) func_02003844(arg0, size);
+        func_0208b5e8(&file, (u8 *) p, size);
+        func_0208b6fc(&file);
+    }
+    func_020ca918((u8 *) p, func_020c6530(((Unk1 *) data_02154c3c)->unk_38, rec[2], 0));
+    p->unk_66 = ((Obj *) rec)->unk_04;
+    func_020ca984((u8 *) p);
+    return (u8 *) p;
+}

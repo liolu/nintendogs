@@ -1,42 +1,27 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_ov003_0216b888[];
-extern char data_ov003_0216ba4c[];
-extern char data_ov003_0216be20[];
-// clang-format off
-asm void func_ov003_021584c8(void) {
-    stmfd sp!, {r4, r5, r6, lr}
-    sub sp, sp, #0x20
-    ldr r3, =data_ov003_0216be20
-    mov ip, r2
-    ldr r3, [r3, #0x0]
-    ldr r4, =data_ov003_0216b888
-    add r3, r3, #0x3000
-    ldr r3, [r3, #0x6c4]
-    mvn lr, #0x0
-    add r2, r3, #0x2000
-    ldrb r5, [r2, #0x305]
-    ldrb r3, [r2, #0x306]
-    add r2, r4, r5, lsl #0x2
-    add r2, r2, r3, lsl #0x1
-    ldrsb r0, [r0, r2]
-    swpb r0, r0, [r1]
-    ldrsb r6, [r1, #0x0]
-    cmp r6, lr
-    addeq sp, sp, #0x20
-    ldmeqfd sp!, {r4, r5, r6, lr}
-    bxeq lr
-    ldr r5, =data_ov003_0216ba4c
-    add r4, sp, #0x0
-    ldmia r5!, {r0, r1, r2, r3}
-    mov lr, r4
-    stmia r4!, {r0, r1, r2, r3}
-    ldmia r5, {r0, r1, r2, r3}
-    stmia r4, {r0, r1, r2, r3}
-    ldr r0, [lr, r6, lsl #0x2]
-    str r0, [ip, #0x0]
-    add sp, sp, #0x20
-    ldmfd sp!, {r4, r5, r6, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_0215c8a8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x36c4];
+    u8 *unk_36c4;
+} Obj;
+
+typedef struct {
+    u32 w[8];
+} Tab8;
+extern Tab8 data_ov003_0216ba4c;
+
+void func_ov003_021584c8(s32 idx, s8 *out, u32 *res) {
+    u8 *q = ((Obj *) data_ov003_0216be20)->unk_36c4;
+    Tab8 loc;
+
+    *out = data_ov003_0216b888[q[0x2305]][q[0x2306]][idx];
+    if (*out == -1) {
+        return;
+    }
+    loc  = data_ov003_0216ba4c;
+    *res = loc.w[*out];
 }
-// clang-format on

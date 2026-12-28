@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov024_02158340[24] = "S%2d SURECHIGAI-test\n";
+u32 data_ov024_02158340[5] = {0x64322553, 0x52555320, 0x49484345, 0x2D494147, 0x74736574};

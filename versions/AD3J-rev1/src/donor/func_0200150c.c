@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200150c from projets/nintendogs-dachshund/src/donor/func_0200150c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* TP_RequestSetStabilityAsync from https://github.com/RonyxDumb/mkds src/arm9/0214e6e4_func_0214e6e4.c (license: none), reused
+ * by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short int u16;
 typedef unsigned long u32;
@@ -78,7 +78,7 @@ extern struct {
     u16 bufSize;
     TPiCalibrateParam calibrate;
     u16 calibrate_flg;
-    vu16 state;
+    u16 state;
     vu16 err_flg;
     vu16 command_flg;
 } data_0214a6a4;
@@ -97,9 +97,7 @@ static inline void TPi_ErrorAtPxi(TPRequestCommand command) {
     }
 }
 void func_0200150c(u8 retry, u16 range) {
-
 #pragma unused(retry)
-#line 101
     OSIntrMode enabled;
 
     ((void) 0);

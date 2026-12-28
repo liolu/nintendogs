@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207a398 from projets/nintendogs-dachshund/src/donor/func_0207a398.c (same code in another game of this workspace),
+/* func_02070530 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g3d/g3d_anm_texsrt.c (license: none),
  * reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -29,7 +29,7 @@ typedef struct {
     u8 revision;
     u8 numEntry;
     u16 sizeDictBlk;
-    u16 dummy_;
+    u16 unk_04;
     u16 ofsEntry;
 } UnkResDict;
 typedef struct {
@@ -61,8 +61,8 @@ typedef struct {
     u32 transTInfo;
     u32 transTData;
 } UnkTexSRTAnmData;
-extern fx32 func_0207ae1c(const u8 *p, u32 info, u32 data, u32 frame);
-extern u32 func_0207ad10(const u8 *pData, u32 info, u32 data, u32 frame);
+fx32 func_0207ae1c(const u8 *p, u32 info, u32 data, u32 frame);
+u32 func_0207ad10(const u8 *pData, u32 info, u32 data, u32 frame);
 void func_0207ac10(const UnkResAnm *anm, u32 dataIdx, u32 frame, UnkMatAnmResult *result) {
     const UnkTexSRTAnmData *data = UnkGetResDataByIdx_(&anm->dict, dataIdx);
     u32 flag                     = result->flag;

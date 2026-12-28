@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02086e94 from projets/nintendogs-dachshund/src/donor/func_02086e94.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* Archive_CmdSetDirPosition from https://github.com/sturmds/advance-wars-dual-strike-decomp
+ * src/sdk/fs/archive_cmd_set_dir_position.c (license: CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

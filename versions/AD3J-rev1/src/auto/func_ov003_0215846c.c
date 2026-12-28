@@ -1,17 +1,20 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern char data_ov003_0216be20[];
-// clang-format off
-asm void func_ov003_0215846c(void) {
-    ldr r0, =data_ov003_0216be20
-    ldr r1, [r0, #0x0]
-    ldrsb r0, [r1, #0x0]
-    cmp r0, #0x2
-    ldreq r0, =0x6cc
-    addeq r1, r1, #0x3000
-    addeq r1, r1, r0
-    moveq r0, #0x1
-    swpeqb r0, r0, [r1]
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_0215c84c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
 }
-// clang-format on
+
+void func_ov003_0215846c(void) {
+    u8 *g = data_ov003_0216be20;
+    u32 r = (s8) *g;
+    if (r == 2) {
+        u8 *q = g + 0x3000;
+        r     = SwapByte(1, (u8 *) (q + 0x6cc));
+    }
+}

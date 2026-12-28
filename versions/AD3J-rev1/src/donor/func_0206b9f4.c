@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0206a5fc from projets/nintendogs-dachshund/src/donor/func_0206a5fc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* G3X_InitTable from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/gx/g3x_init_table.c (license:
+ * CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

@@ -1,11 +1,17 @@
 #include "m2c.h"
 
-extern u8 *data_ov004_02163cc4;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x88];
+    s32 unk_88;
+    s16 unk_8c;
+} Obj;
 
 s32 func_ov004_02160770(void) {
-    u8 *p = data_ov004_02163cc4;
-    if (*(s16 *) (p + 0x8C) == 0) {
-        if (*(s32 *) (p + 0x88) != 0) {
+    Obj *p = (Obj *) (data_ov004_02163cc4);
+    if (p->unk_8c == 0) {
+        if (p->unk_88 != 0) {
             return 1;
         }
     }

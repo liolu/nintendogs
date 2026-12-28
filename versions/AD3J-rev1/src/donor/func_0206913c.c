@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02067d44 from projets/nintendogs-dachshund/src/donor/func_02067d44.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_02063330 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fx/fx_vec.c (license: none), reused by
+ * tools/donor_match.py */
 typedef long long s64;
 typedef int s32;
 typedef struct {

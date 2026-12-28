@@ -1,21 +1,35 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u8 *data_ov006_0215bb60;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28;
+    s32 unk_2c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28;
+    u8 unk_2c[0x1c];
+    s32 unk_48;
+} Obj;
+
 extern void func_ov006_02158f24(void);
 s32 func_0211fe28(void *, void *);
 
 s32 func_ov006_02159664(void) {
     s32 sp0;
-    u8 *d;
+    Obj *d;
 
-    d = data_ov006_0215bb60;
-    if (*(s32 *) (d + 0x28) != 1) {
+    d = (Obj *) data_ov006_0215bb60;
+    if (d->unk_28 != 1) {
         return 0;
     }
-    *(s32 *) (d + 0x48)                   = 0;
-    *(s32 *) (data_ov006_0215bb60 + 0x2C) = 3;
-    *(s32 *) (data_ov006_0215bb60 + 0x28) = 4;
+    d->unk_48                              = 0;
+    ((Unk1 *) data_ov006_0215bb60)->unk_2c = 3;
+    ((Unk1 *) data_ov006_0215bb60)->unk_28 = 4;
     func_0211fe28((void *) func_ov006_02158f24, &sp0);
     return 1;
 }

@@ -1,7 +1,7 @@
 #include "m2c.h"
 
-M2C_UNK func_ov003_0216b500(s32, s32, s32);         /* extern */
+M2C_UNK func_ov003_0216b500(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
-void func_ov003_0216b4dc(s32 arg4, s32 arg5) {
-    func_ov003_0216b500(arg4, arg5, 1);
+void func_ov003_0216b4dc(M2C_UNK arg0, M2C_UNK arg1) {
+    func_ov003_0216b500(arg0, arg1, 1);
 }

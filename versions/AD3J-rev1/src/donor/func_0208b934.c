@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020881bc from projets/nintendogs-dachshund/src/donor/func_020881bc.c (same code in another game of this workspace),
+/* FSi_FindPath from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/fs/fs_find_path.c (license: CC0-1.0),
  * reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;

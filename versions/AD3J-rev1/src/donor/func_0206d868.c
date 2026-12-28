@@ -9,6 +9,8 @@ static inline void UnkWaitDmaBusy(u32 dmaNo) {
     while (*cnt & 0x80000000) {
     }
 }
+extern u32 func_0208120c(void);
+extern void func_02081220(u32);
 void func_0206d868(u32 dmaNo) {
     u32 e = func_0208120c();
     UnkWaitDmaBusy(dmaNo);

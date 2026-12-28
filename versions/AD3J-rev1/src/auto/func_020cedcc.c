@@ -1,7 +1,13 @@
 #include "engine.h"
 #include "m2c.h"
 
-void func_020cedcc(s32 arg0) {
-    M2C_FIELD(arg0, u16 *, 2) = (u16) (M2C_FIELD(arg0, u16 *, 2) | 8);
-    M2C_FIELD(arg0, u16 *, 4) = (u16) (M2C_FIELD(arg0, u16 *, 4) | 1);
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+    u16 unk_04;
+} Obj;
+
+void func_020cedcc(Obj *arg0) {
+    arg0->unk_02 = (u16) (arg0->unk_02 | 8);
+    arg0->unk_04 = (u16) (arg0->unk_04 | 1);
 }

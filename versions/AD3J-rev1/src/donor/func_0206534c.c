@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02063de0 from projets/nintendogs-dachshund/src/donor/func_02063de0.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* WMi_SendCommand from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/wm/wmi_send_command.c (license:
+ * CC0-1.0), reused by tools/donor_match.py */
 typedef char *va_list;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -108,17 +108,17 @@ typedef struct WMBssDesc {
     WMGameInfo gameInfo;
 } WMBssDesc;
 typedef struct RadioChildFrameBuffer {
-    u8 pad_00[6];
+    u8 unk_00[6];
     u16 length;
     u16 unk_08;
     u16 ackTimeStamp;
     u16 timeStamp;
     u8 rate;
     u8 rssi;
-    u8 pad_10[8];
+    u8 unk_10[8];
     u8 destAdrs[6];
     u8 srcAdrs[6];
-    u8 pad_24[0xa];
+    u8 unk_24[0xa];
     u16 pollBitmap;
     u16 wmHeader;
     u16 data[1];
@@ -130,7 +130,7 @@ typedef struct RadioOutboxEntry {
     u16 restBitmap;
     u16 sentBitmap;
     u16 unk_0a;
-    u8 pad_0c[2];
+    u8 unk_0c[2];
     u16 size;
     u16 seqNo;
     u16 retryCount;
@@ -146,7 +146,7 @@ typedef struct WMStatus {
     u16 state;
     u16 busyApiid;
     u32 apiBusy;
-    u8 pad_08[4];
+    u8 unk_08[4];
     u32 mpFlag;
     u32 unk_10;
     u32 unk_14;
@@ -240,7 +240,7 @@ typedef void (*WMCallbackFunc)(void *arg);
 typedef struct WMArm9Buf {
     void *arm7Buf;
     WMStatus *status;
-    u8 pad_08[4];
+    u8 unk_08[4];
     void *requestBuf;
     void *replyBuf;
     u16 dmaNo;

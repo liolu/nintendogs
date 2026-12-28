@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020807a0 from projets/nintendogs-dachshund/src/donor/func_020807a0.c (same code in another game of this workspace),
+/* func_0210e6f8 from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/os/func_0210e6f8.c (license: CC0-1.0),
  * reused by tools/donor_match.py */
 extern void func_02080d98(void);
 extern void func_02080e28(void);

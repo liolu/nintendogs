@@ -1,13 +1,13 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020029c4 from projets/nintendogs-miniature-dachshund-friends/src/donor/func_020029c4.c (same code in another game of
- * this workspace), reused by tools/donor_match.py */
+/* func_02011950 from projets/code-lyoko/src/donor/func_02011950.c (same code in another game of this workspace), reused by
+ * tools/donor_match.py */
 typedef unsigned short int u16;
 typedef unsigned long u32;
 typedef int BOOL;
 typedef void (*PMCallback)(u32 result, void *arg);
 typedef struct {
     u16 flag;
-    u16 padding;
+    u16 unk_02;
     u16 *buffer;
 } PMData16;
 extern void func_02002630(u32 data);

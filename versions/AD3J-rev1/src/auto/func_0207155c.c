@@ -1,7 +1,8 @@
+#include "engine.h"
 #include "m2c.h"
 
-extern M2C_UNK data_0214ead8;
+#include "globals.h"
 
 void func_0207155c(void) {
-    M2C_FIELD(&data_0214ead8, s8 *, 0x0) = 0;
+    data_0214ead8 = 0;
 }

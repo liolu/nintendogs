@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02070f18 from projets/nintendogs-dachshund/src/donor/func_02070f18.c (same code in another game of this workspace),
+/* NNS_SndPlayerStopSeqBySeqArcIdx from https://github.com/RonyxDumb/mkds src/arm9/0212bd10_SoundDtorFn.c (license: none),
  * reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short int u16;
@@ -89,4 +89,4 @@ void func_020722b0(int seqArcNo, int index, int fadeFrame) {
         }
     }
 }
-extern void func_02071ba8(NNSSndSeqPlayer *seqPlayer, int fadeFrame);
+void func_02071ba8(NNSSndSeqPlayer *seqPlayer, int fadeFrame);

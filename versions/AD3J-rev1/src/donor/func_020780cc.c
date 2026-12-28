@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020775c8 from projets/nintendogs-dachshund/src/donor/func_020775c8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* G3d_RenderSBCCommands from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g3d/g3d_render.c (license:
+ * none), reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;

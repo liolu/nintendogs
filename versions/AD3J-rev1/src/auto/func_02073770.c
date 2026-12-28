@@ -1,9 +1,9 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+s32 func_020734b8(u32, s32);                        /* extern */
 M2C_UNK func_0207e52c(s32);                         /* extern */
 s32 func_0207e538(s32, s32, M2C_UNK);               /* extern */
-s32 func_020734b8(u32, s32);                        /* extern */
 
 u32 func_02073770(s32 arg0, s32 arg1) {
     s32 temp_r0_2;

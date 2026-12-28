@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02066d64 from projets/nintendogs-dachshund/src/donor/func_02066d64.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_02146f98 from https://github.com/RonyxDumb/mkds src/arm9/02146f98_func_02146f98.c (license: none), reused by
+ * tools/donor_match.py */
 typedef signed long s32;
 typedef signed long long int s64;
 typedef s32 fx32;

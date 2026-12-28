@@ -1,8 +1,7 @@
+#include "m2c.h"
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207d3ac from projets/nintendogs-dachshund/src/donor/func_0207d3ac.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-typedef unsigned short u16;
-typedef unsigned long u32;
+/* NNS_FndGetGroupIDForMBlockExpHeap from https://github.com/RonyxDumb/mkds src/arm9/020176c0_Mem_Exp_GetAllocatableSize.c
+ * (license: none), reused by tools/donor_match.py */
 typedef unsigned short int u16;
 typedef unsigned long u32;
 extern const u16(*ctrdgi_fl_maxtime);

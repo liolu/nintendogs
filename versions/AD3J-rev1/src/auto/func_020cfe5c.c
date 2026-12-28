@@ -1,10 +1,10 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
 
-void func_02121470(void);
+#include "globals.h"
 
-extern s32 data_02154c78;
+void func_02121470(void);
 
 void func_020cfe5c(void) {
     if (data_02154c78 == 0) {

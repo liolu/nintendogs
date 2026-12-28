@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_02061f34 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/math/s_copysign.c (license: none), reused by
+/* func_020622cc from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/MSL/src/math/s_copysign.c (license: none), reused by
  * tools/donor_match.py */
 extern double func_02061f34(double x, double y);
 double func_02061f34(double x, double y)

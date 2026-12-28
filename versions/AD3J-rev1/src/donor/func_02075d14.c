@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* NNS_G3dGlbFlushWVP from https://github.com/RushRE/SonicRushAdventure-Decomp lib/NitroSystem/src/g3d/glbstate.c (license:
- * none), reused by tools/donor_match.py */
+/* NNS_G3dGlbFlushWVP from https://github.com/ntrtwl/NitroSystem libraries/g3d/src/glbstate.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned long u32;
 typedef signed long s32;
 typedef s32 fx32;
@@ -53,48 +53,37 @@ typedef enum {
     NNS_G3D_GLB_FLAG_INVPROJ_UPTODATE       = 0x00000010,
     NNS_G3D_GLB_FLAG_INVBASECAMERA_UPTODATE = 0x00000020,
     NNS_G3D_GLB_FLAG_INVCAMERAPROJ_UPTODATE = 0x00000040,
-
-    NNS_G3D_GLB_FLAG_BASECAMERA_UPTODATE = 0x00000080,
-
-    NNS_G3D_GLB_FLAG_SRTCAMERA_UPTODATE = NNS_G3D_GLB_FLAG_BASECAMERA_UPTODATE,
-    NNS_G3D_GLB_FLAG_FLUSH_ALT          = NNS_G3D_GLB_FLAG_FLUSH_WVP
+    NNS_G3D_GLB_FLAG_BASECAMERA_UPTODATE    = 0x00000080,
+    NNS_G3D_GLB_FLAG_SRTCAMERA_UPTODATE     = NNS_G3D_GLB_FLAG_BASECAMERA_UPTODATE,
+    NNS_G3D_GLB_FLAG_FLUSH_ALT              = NNS_G3D_GLB_FLAG_FLUSH_WVP
 } NNSG3dGlbFlag;
 typedef struct {
     u32 cmd0;
     u32 mtxmode_proj;
     MtxFx44 projMtx;
-
     u32 mtxmode_posvec;
     MtxFx43 cameraMtx;
-
     u32 cmd1;
     u32 lightVec[4];
-
     u32 cmd2;
     u32 prmMatColor0;
     u32 prmMatColor1;
     u32 prmPolygonAttr;
     u32 prmViewPort;
-
     u32 cmd3;
     u32 lightColor[4];
-
     u32 cmd4;
     MtxFx33 prmBaseRot;
     VecFx32 prmBaseTrans;
     VecFx32 prmBaseScale;
     u32 prmTexImageParam;
-
     u32 flag;
     MtxFx43 invCameraMtx;
     MtxFx43 srtCameraMtx;
     MtxFx43 invSrtCameraMtx;
-
     MtxFx43 invBaseMtx;
-
     MtxFx44 invProjMtx;
     MtxFx44 invCameraProjMtx;
-
     VecFx32 camPos;
     VecFx32 camUp;
     VecFx32 camTarget;
@@ -107,15 +96,19 @@ extern inline void NNS_G3dGeIdentity(void);
 extern inline void NNS_G3dGeLoadMtx43(const MtxFx43 *m);
 extern void func_01ffe490(u32 op, const u32 *args, u32 num);
 inline void NNS_G3dGeBufferData_N(const u32 *args, u32 num) {
+    ((void) 0);
     func_01ffe490(*args, args + 1, num - 1);
 }
 inline void NNS_G3dGeMtxMode(GXMtxMode mode) {
+    ((void) 0);
     func_01ffe490(0x10, (u32 *) &mode, 1);
 }
 inline void NNS_G3dGeIdentity(void) {
-    func_01ffe490(0x15, ((void *) 0), 0);
+    func_01ffe490(0x15, 0, 0);
 }
 inline void NNS_G3dGeLoadMtx43(const MtxFx43 *m) {
+    ((void) 0);
+
     func_01ffe490(0x17, (u32 *) m, 12);
 }
 void func_02075d14(void) {
@@ -124,6 +117,22 @@ void func_02075d14(void) {
          sizeof(data_02150330.prmMatColor0) + sizeof(data_02150330.prmMatColor1) + sizeof(data_02150330.prmPolygonAttr) +
          sizeof(data_02150330.prmViewPort) + sizeof(data_02150330.cmd3) + sizeof(data_02150330.lightColor[0]) * 4) /
         4;
+
+    ((void) 0);
+    ((void) 0);
+    ((void) 0);
+    ((void) 0)
+
+        ;
+    ((void) 0)
+
+        ;
+    ((void) 0)
+
+        ;
+    ((void) 0)
+
+        ;
 
     func_01ffe490(((u32) ((0x10) | ((0x16) << 8) | ((0x00) << 16) | ((0x00) << 24))), (u32 *) &data_02150330.mtxmode_proj,
                   (sizeof(data_02150330.mtxmode_proj) + sizeof(data_02150330.projMtx)) / 4);
@@ -140,6 +149,7 @@ void func_02075d14(void) {
         MtxFx43 inv;
         int result;
         result = func_02067e64(&data_02150330.prmBaseRot, (MtxFx33 *) &inv);
+        ((void) 0);
         NNS_G3dGeLoadMtx43(&inv);
     }
 

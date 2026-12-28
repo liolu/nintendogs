@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207d9c4 from projets/nintendogs-dachshund/src/donor/func_0207d9c4.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_020f2f38 from projets/resident-evil-deadly-silence/src/donor/func_020f2f38.c (same code in another game of this
+ * workspace), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

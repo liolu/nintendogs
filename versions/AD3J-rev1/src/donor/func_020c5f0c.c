@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020cb514 from projets/nintendogs-dachshund/src/donor/func_020cb514.c (same code in another game of this workspace),
+/* DWC_DebugConnectInetAsync from https://github.com/ntrtwl/NitroDWC libraries/base/src/dwc_connectinet.c (license: none),
  * reused by tools/donor_match.py */
 enum {
     DWC_AC_AP_TYPE_USER1,
@@ -19,4 +19,4 @@ extern void func_020c5f4c(const void *ssid, const void *wep, int wepMode, const 
 void func_020c5f0c(const void *ssid, const void *wep, int wepMode) {
     func_020c5f4c(ssid, wep, wepMode, 0, DWC_AC_AP_TYPE_USER1);
 }
-extern void func_020c5f4c(const void *ssid, const void *wep, int wepMode, const char *apSpotInfo, int overrideType);
+void func_020c5f4c(const void *ssid, const void *wep, int wepMode, const char *apSpotInfo, int overrideType);

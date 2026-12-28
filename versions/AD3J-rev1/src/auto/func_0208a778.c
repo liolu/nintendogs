@@ -1,13 +1,24 @@
-/* compiler: 1.2/sp2p3 */
+#include "engine.h"
 #include "m2c.h"
 
-extern void func_0208a85c(void *, s32);
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+    s32 unk_0c;
+    u8 unk_10[0x1c];
+    s32 unk_2c;
+    s16 unk_30;
+    s16 unk_32;
+    s32 unk_34;
+} Obj;
 
-void func_0208a778(u8 *arg0, s16 arg1) {
-    *(u32 *) (arg0 + 0xC)  = *(u32 *) (arg0 + 0xC) | 4;
-    *(u32 *) (arg0 + 0x2C) = *(u32 *) (arg0 + 8);
-    *(u32 *) (arg0 + 0x34) = 0;
-    *(u16 *) (arg0 + 0x32) = 0;
-    *(s16 *) (arg0 + 0x30) = arg1;
-    func_0208a85c(arg0, 2);
+M2C_UNK func_0208a85c(M2C_UNK, M2C_UNK);
+
+void func_0208a778(Obj *arg0, s32 arg1) {
+    arg0->unk_0c = (s32) (arg0->unk_0c | 4);
+    arg0->unk_2c = (s32) arg0->unk_08;
+    arg0->unk_34 = 0;
+    arg0->unk_32 = 0;
+    arg0->unk_30 = (s16) arg1;
+    func_0208a85c((s32) arg0, 2);
 }

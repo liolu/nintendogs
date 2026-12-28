@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02074bec from projets/nintendogs-dachshund/src/donor/func_02074bec.c (same code in another game of this workspace),
+/* func_0206b6b0 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/g3d/g3d_anmblend.c (license: none),
  * reused by tools/donor_match.py */
 typedef signed long intptr_t;
 typedef unsigned long uintptr_t;
@@ -16,16 +16,16 @@ typedef short s16;
 typedef char s8;
 typedef float f32;
 typedef double f64;
-typedef volatile u64 vu64;
-typedef volatile u32 vu32;
-typedef volatile u16 vu16;
-typedef volatile u8 vu8;
-typedef volatile s64 vs64;
-typedef volatile s32 vs32;
-typedef volatile s16 vs16;
-typedef volatile s8 vs8;
-typedef volatile f32 vf32;
-typedef volatile f64 vf64;
+typedef u64 vu64;
+typedef u32 u32;
+typedef u16 u16;
+typedef u8 u8;
+typedef s64 vs64;
+typedef s32 s32;
+typedef s16 s16;
+typedef s8 s8;
+typedef f32 vf32;
+typedef f64 vf64;
 typedef s32 BOOL;
 typedef struct UnkResAnmHeader {
     u8 unk_00;
@@ -86,13 +86,9 @@ typedef struct UnkJntAnmResult {
     UnkVecFx32 unk_40;
     UnkVecFx32 unk_4c;
 } UnkJntAnmResult;
-extern void MI_CpuFill(u32 value, void *dest, u32 size);
-extern s32 FX_Divide(s32 numer, s32 denom);
-extern void func_02063008(const UnkVecFx32 *a, const UnkVecFx32 *b, UnkVecFx32 *axb);
-extern void func_020630ec(const UnkVecFx32 *src, UnkVecFx32 *dst);
-extern BOOL func_0206b308(void *result, UnkAnmObj *anm, int matID);
-extern void func_0206b358(UnkVecFx32 *dst, const UnkVecFx32 *src, s32 ratio, u32 isOne);
-extern BOOL func_0206b3c8(UnkJntAnmResult *result, UnkAnmObj *anm, int jntID);
+BOOL func_0206c700(void *result, UnkAnmObj *anm, int matID);
+void func_0206c750(UnkVecFx32 *dst, const UnkVecFx32 *src, s32 ratio, u32 isOne);
+BOOL func_0206c7c0(UnkJntAnmResult *result, UnkAnmObj *anm, int jntID);
 BOOL func_02075ff0(u32 *result, UnkAnmObj *anm, int nodeID) {
     BOOL ret;
 
@@ -110,23 +106,3 @@ BOOL func_02075ff0(u32 *result, UnkAnmObj *anm, int nodeID) {
     } while (anm != 0);
     return ret;
 }
-extern void func_02070258(void *result, UnkAnmObj *anm, u32 dataIdx);
-extern void func_020708a8(void *result, UnkAnmObj *anm, u32 dataIdx);
-extern void func_020706ac(void *result, UnkAnmObj *anm, u32 dataIdx);
-extern void func_0206ea74(void *result, UnkAnmObj *anm, u32 dataIdx);
-extern void func_02070968(void *result, UnkAnmObj *anm, u32 dataIdx);
-extern void func_020701c0(UnkAnmObj *anm, void *resAnm, const UnkResMdlInfo *resMdl);
-extern void func_020706f0(UnkAnmObj *anm, void *resAnm, const UnkResMdlInfo *resMdl);
-extern void func_02070614(UnkAnmObj *anm, void *resAnm, const UnkResMdlInfo *resMdl);
-extern void func_0207091c(UnkAnmObj *anm, void *resAnm, const UnkResMdlInfo *resMdl);
-extern void func_0206e9f8(UnkAnmObj *anm, void *resAnm, const UnkResMdlInfo *resMdl);
-extern UnkBlendFunc data_020c3de0;
-extern UnkBlendFunc data_020c3ddc;
-extern UnkBlendFunc data_020c3dd8;
-extern UnkAnmFunc data_020c3dd4;
-extern UnkAnmFunc data_020c3dd0;
-extern UnkAnmFunc data_020c3dcc;
-extern UnkAnmFunc data_020c3dc8;
-extern UnkAnmFunc data_020c3dc4;
-extern u32 data_020c3dc0;
-extern UnkAnmInitEntry data_020c3de4[10];

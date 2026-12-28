@@ -1,12 +1,18 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
 
-extern void *data_02154c70;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x6c];
+    s16 unk_6c;
+    s16 unk_6e;
+} Obj;
 
 void func_020cd3a4(void) {
-    if (M2C_FIELD(data_02154c70, s16 *, 0x6C) == 2) {
-        M2C_FIELD(data_02154c70, s16 *, 0x6C) = 3;
-        M2C_FIELD(data_02154c70, s16 *, 0x6E) = 0;
+    if (((Obj *) data_02154c70)->unk_6c == 2) {
+        ((Obj *) data_02154c70)->unk_6c = 3;
+        ((Obj *) data_02154c70)->unk_6e = 0;
     }
 }

@@ -1,18 +1,32 @@
-/* compiler: 1.2/sp2p3 */
-#include "m2c.h"
-M2C_UNK func_0207d850();
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
 
-void func_0207d7e8(void *arg0, s32 arg1) {
-    u16 off;
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef struct UnkFndLink {
+    void *unk_00;
+    void *unk_04;
+} UnkFndLink;
+typedef struct UnkFndList {
+    void *unk_00;
+    void *unk_04;
+    u16 unk_08;
+    u16 unk_0a;
+} UnkFndList;
+extern void func_0207d7e8(UnkFndList *list, void *obj);
+extern void func_0207d850(UnkFndList *list, void *obj);
 
-    if (*(s32 *) arg0 == 0) {
-        func_0207d850();
-        return;
+/* func_020f2834 from projets/resident-evil-deadly-silence/src/donor/func_020f2834.c (same code in another game of this
+ * workspace), reused by tools/donor_match.py */
+void func_0207d7e8(UnkFndList *list, void *obj) {
+    if (list->unk_00 == 0) {
+        func_0207d850(list, obj);
+    } else {
+        UnkFndLink *link = ((UnkFndLink *) ((u32) obj + (list)->unk_0a));
+
+        link->unk_00                                                     = list->unk_04;
+        link->unk_04                                                     = 0;
+        ((UnkFndLink *) ((u32) (list->unk_04) + (list)->unk_0a))->unk_04 = obj;
+        list->unk_04                                                     = obj;
+        list->unk_08++;
     }
-    off                                                                      = *(u16 *) ((u8 *) arg0 + 0xA);
-    *(s32 *) ((u8 *) arg1 + off)                                             = *(s32 *) ((u8 *) arg0 + 4);
-    *(s32 *) ((u8 *) arg1 + off + 4)                                         = 0;
-    *(s32 *) (*(u8 **) ((u8 *) arg0 + 4) + *(u16 *) ((u8 *) arg0 + 0xA) + 4) = arg1;
-    *(s32 *) ((u8 *) arg0 + 4)                                               = arg1;
-    *(u16 *) ((u8 *) arg0 + 8)                                               = (u16) (*(u16 *) ((u8 *) arg0 + 8) + 1);
 }

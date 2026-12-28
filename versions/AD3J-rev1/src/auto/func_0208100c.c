@@ -7,7 +7,7 @@ typedef int s32;
 typedef volatile u64 vu64;
 typedef volatile u16 vu16;
 typedef s32 BOOL;
-extern void _Z24SetTimerOverflowCallbackiPFviEi(u32 timerNo, void (*func)(void *), void *arg);
+extern void func_0207f450(u32 timerNo, void (*func)(void *), void *arg);
 extern BOOL data_02153628;
 extern vu64 data_0215362c;
 extern void func_0208100c(void);
@@ -24,5 +24,5 @@ void func_0208100c(void) {
         data_02153628          = 0;
     }
 
-    _Z24SetTimerOverflowCallbackiPFviEi(0, (void (*)(void *)) func_0208100c, 0);
+    func_0207f450(0, (void (*)(void *)) func_0208100c, 0);
 }

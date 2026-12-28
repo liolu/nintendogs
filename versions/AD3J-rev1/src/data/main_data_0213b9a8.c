@@ -1,13 +1,13 @@
 #include "m2c.h"
-extern u8 data_0212fe4c[];
-extern u8 data_02133428[];
-extern u8 data_02133434[];
-extern u8 data_02133440[];
-extern u8 data_0213344c[];
-extern u8 data_02133458[];
-extern u8 data_02133464[];
-extern u8 data_02133470[];
-extern u8 data_0213347c[];
-extern u8 data_02133488[];
-extern u8 data_0213e58c[];
+extern u8 data_0212c6d4[];
+extern u8 data_02133428_usa[];
+extern u8 data_02133434_usa[];
+extern u8 data_02133440_usa[];
+extern u8 data_0213344c_usa[];
+extern u8 data_02133458_usa[];
+extern u8 data_02133464_usa[];
+extern u8 data_02133470_usa[];
+extern u8 data_0213347c_usa[];
+extern u8 data_02133488_usa[];
+extern u8 data_02148798[];
 u32 data_0213b9a8[1] = {0x0000FFFF};

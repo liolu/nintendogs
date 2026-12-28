@@ -5,16 +5,38 @@
 
 src/data/ov011_bss_02158380.c:
     complete
-    .bss        start:0x02158380 end:0x021583a0
+    .bss        start:0x02158380 end:0x02158394
+
+src/data/ov011_bss_02158394.c:
+    complete
+    .bss        start:0x02158394 end:0x021583a0
 
 src/data/ov011_data_02158360.c:
     complete
     .data       start:0x02158360 end:0x02158380
 
+src/auto/func_ov011_02158348.c:
+    complete
+    .text       start:0x02158348 end:0x0215834c
+
 src/auto/func_ov011_02157d7c.c:
     complete
     .text       start:0x02157d7c end:0x02157d9c
 
-src/auto/func_ov011_02158348.c:
+src/auto/func_ov011_02158110.c:
+    .text       start:0x02158110 end:0x02158258
+
+src/auto/func_ov011_02157e7c.c:
+    .text       start:0x02157e7c end:0x0215807c
+
+src/auto/func_ov011_02157d9c.c:
     complete
-    .text       start:0x02158348 end:0x0215834c
+    .text       start:0x02157d9c end:0x02157e7c
+
+src/auto/func_ov011_0215807c.c:
+    complete
+    .text       start:0x0215807c end:0x02158110
+
+src/auto/func_ov011_02158258.c:
+    complete
+    .text       start:0x02158258 end:0x02158348

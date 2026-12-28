@@ -1,3 +1,4 @@
+#include "engine.h"
 #include "m2c.h"
 
 extern u16 data_021560ec;

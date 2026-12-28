@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02002cb8 from projets/nintendogs-dachshund/src/donor/func_02002cb8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* PM_Initialize from https://github.com/RonyxDumb/mkds src/arm9/021500a0_PM_Initialize.c (license: none), reused by
+ * tools/donor_match.py */
 extern unsigned short data_0214a6fc;
 extern int data_0214a714[2];
 extern short data_0214a738;

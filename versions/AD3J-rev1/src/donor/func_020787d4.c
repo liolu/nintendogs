@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02077f5c from projets/nintendogs-dachshund/src/donor/func_02077f5c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* ModelBlock_SetSomethingToAllMaterials_MaybeTraslucent from https://github.com/RonyxDumb/mkds
+ * src/arm9/02012ffc_ModelBlock_SetSomethingToAllMaterials_MaybeTraslucent.c (license: none), reused by tools/donor_match.py */
 extern unsigned int func_020789cc(unsigned int, unsigned int, unsigned int);
 unsigned int func_020787d4(unsigned int r0, unsigned int r1, unsigned int r2, unsigned int r3) {
     unsigned int cmp_a, cmp_b, r4, r5, r6;

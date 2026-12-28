@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020676f4 from projets/nintendogs-dachshund/src/donor/func_020676f4.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* MTX_TransApply43 from https://github.com/ntrtwl/NitroSDK libraries/fx/src/fx_mtx43.c (license: none), reused by
+ * tools/donor_match.py */
 typedef signed long s32;
 typedef signed long long int s64;
 typedef s32 fx32;

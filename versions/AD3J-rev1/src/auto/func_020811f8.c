@@ -1,10 +1,9 @@
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_020811f8(void) {
-    mrs r0, cpsr
-    bic r1, r0, #0x80
-    msr cpsr_c, r1
-    and r0, r0, #0x80
-    bx lr
+/* compiler: 1.2/base */
+/* func_02080af4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+u32 func_020811f8(void) {
+    u32 t;
+    u32 r;
+    asm { mrs r, cpsr; bic t, r, #0x80; msr cpsr_c, t }
+    return r & 0x80;
 }
-// clang-format on

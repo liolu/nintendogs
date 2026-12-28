@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207c55c from projets/nintendogs-dachshund/src/donor/func_0207c55c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* NNS_GfdGetFrmTexVramState from https://github.com/RonyxDumb/mkds src/arm9/02015fa0_func_02015fa0.c (license: none), reused
+ * by tools/donor_match.py */
 typedef unsigned short int u16;
 typedef unsigned long u32;
 typedef int BOOL;
@@ -15,7 +15,7 @@ typedef struct NNSGfdFrmTexRegionState {
     BOOL bActive;
     const BOOL bHalfSize;
     const u16 index;
-    const u16 pad16_;
+    const u16 unk_12;
     const u32 baseAddress;
 } NNSGfdFrmTexRegionState;
 extern NNSGfdFrmTexRegionState data_0213b5e4[5];

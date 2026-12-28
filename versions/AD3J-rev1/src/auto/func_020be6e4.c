@@ -1,5 +1,13 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x38];
+    u32 unk_38;
+    s32 unk_3c;
+} Obj;
 
 M2C_UNK func_020a3b60(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_020ab1e8();                            /* extern */
@@ -7,24 +15,12 @@ M2C_UNK func_020ab1f8();                            /* extern */
 M2C_UNK func_020ab208();                            /* extern */
 M2C_UNK func_020ab218();                            /* extern */
 s32 func_020b0dec();                                /* extern */
-extern M2C_UNK data_021409fc;
-extern M2C_UNK data_02140a10;
-extern M2C_UNK data_02140a24;
-extern M2C_UNK data_02140a3c;
-extern M2C_UNK data_02140a54;
-extern M2C_UNK data_02140a68;
-extern M2C_UNK data_02140a7c;
-extern M2C_UNK data_02140a94;
-extern M2C_UNK data_02140aac;
-extern M2C_UNK data_02140ac0;
-extern M2C_UNK data_02140ad4;
-extern M2C_UNK data_02140aec;
 
-void func_020be6e4(M2C_UNK arg0, void *arg1) {
+void func_020be6e4(M2C_UNK arg0, Obj *arg1) {
     s32 temp_r0;
     u32 temp_r1;
 
-    temp_r1 = M2C_FIELD(arg1, u32 *, 0x38);
+    temp_r1 = arg1->unk_38;
     switch (temp_r1) {                              /* switch 1 */
         case 0:                                         /* switch 1 */
             break;
@@ -33,12 +29,12 @@ void func_020be6e4(M2C_UNK arg0, void *arg1) {
         case 1:                                         /* switch 1 */
             func_020a3b60(arg0, &data_021409fc, &data_02140a10, &data_02140a24, &data_02140a3c);
             func_020ab218();
-            M2C_FIELD(arg1, s32 *, 0x3C) = 0x78;
+            arg1->unk_3c = 0x78;
             break;
         case 2:                                         /* switch 1 */
             func_020a3b60(arg0, &data_02140a54, &data_02140a68, &data_02140a7c, &data_02140a94);
             func_020ab208();
-            M2C_FIELD(arg1, s32 *, 0x3C) = 0x78;
+            arg1->unk_3c = 0x78;
             break;
         case 3:                                         /* switch 1 */
             func_020a3b60(arg0, &data_02140aac, &data_02140ac0, &data_02140ad4, &data_02140aec);
@@ -52,8 +48,8 @@ void func_020be6e4(M2C_UNK arg0, void *arg1) {
                     func_020ab1e8();
                     break;
             }
-            M2C_FIELD(arg1, s32 *, 0x3C) = 0x78;
+            arg1->unk_3c = 0x78;
             break;
     }
-    M2C_FIELD(arg1, u32 *, 0x38) = 0U;
+    arg1->unk_38 = 0U;
 }

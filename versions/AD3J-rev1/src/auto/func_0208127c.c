@@ -1,14 +1,12 @@
-/* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
+/* compiler: 1.2/base */
+/* func_02080b78 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-typedef unsigned int u32;
-// clang-format on
-
-/* OS_Delay from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/os/cpustat.c (license: none), reused by
- * tools/donor_match.py */
-// clang-format off
-asm void func_0208127c(register u32 count) {
-loop:
-    subs count, count, #0x4
-    bhs loop
-    bx lr
+u32 func_0208127c(u32 x) {
+    asm {
+        loop:
+        subs x, x, #4
+        bhs loop
+    }
+    return x;
 }

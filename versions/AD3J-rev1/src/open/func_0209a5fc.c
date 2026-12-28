@@ -1,0 +1,27 @@
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    u16 unk_06;
+    s32 unk_08;
+    s32 unk_0c;
+    u16 unk_10;
+} Obj;
+extern void func_0209aa98(void);
+s32 *func_02003844(s32 *, s32);
+void func_0209a68c(s32 *, s32 *, s32);
+void func_0200668c(s32, void *);
+void func_0209a5fc(s32 arg0) {
+    data_0215372c                             = (s32) (func_02003844((s32 *) arg0, 0x14));
+    ((s32 *) data_0215372c)[0]                = 0xC000;
+    ((Obj *) ((s32 *) data_0215372c))->unk_10 = 0xFFFF;
+    ((Obj *) ((s32 *) data_0215372c))->unk_04 = 0;
+    ((Obj *) ((s32 *) data_0215372c))->unk_06 = 0;
+    ((Obj *) ((s32 *) data_0215372c))->unk_08 = 0;
+    ((Obj *) ((s32 *) data_0215372c))->unk_0c = 0;
+    func_0209a68c(((s32 *) data_0215372c), (s32 *) ((u8 *) data_0214b150 + 0x2C), 1);
+    func_0200668c(0xD, func_0209aa98);
+}

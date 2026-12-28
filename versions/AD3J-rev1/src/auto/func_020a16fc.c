@@ -1,31 +1,43 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
 
+typedef struct {
+    u8 unk_00[0x4];
+    u16 unk_04;
+    s16 unk_06;
+    u8 unk_08[0x4];
+    s32 unk_0c;
+    u8 unk_10[0x8];
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+} Obj;
+
 M2C_UNK func_0200399c(void);
 
-void func_020a16fc(s32 arg0) {
+void func_020a16fc(Obj *arg0) {
     u16 temp_r0;
 
-    temp_r0 = M2C_FIELD(arg0, u16 *, 4);
+    temp_r0 = arg0->unk_04;
     switch (temp_r0) {                              /* irregular */
         case 0x0:
             if (func_0200399c() != 0) {
-                M2C_FIELD(arg0, u16 *, 4) = 0x1000U;
-                M2C_FIELD(arg0, s16 *, 6) = 0;
+                arg0->unk_04 = 0x1000U;
+                arg0->unk_06 = 0;
             }
             return;
         case 0x1000:
-            if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-                M2C_FIELD(arg0, u16 *, 4)    = 1U;
-                M2C_FIELD(arg0, s32 *, 0xC)  = 1;
-                M2C_FIELD(arg0, s32 *, 0x18) = 1;
+            if (arg0->unk_1c != 0) {
+                arg0->unk_04 = 1U;
+                arg0->unk_0c = 1;
+                arg0->unk_18 = 1;
                 return;
             }
-            if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-                M2C_FIELD(arg0, u16 *, 4)    = 1U;
-                M2C_FIELD(arg0, s32 *, 0xC)  = 1;
-                M2C_FIELD(arg0, s32 *, 0x18) = 9;
+            if (arg0->unk_20 != 0) {
+                arg0->unk_04 = 1U;
+                arg0->unk_0c = 1;
+                arg0->unk_18 = 9;
             }
             return;
     }

@@ -1,24 +1,22 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_ov003_0216b0f4(void) {
-    sub sp, sp, #0x10
-    mov r1, #0x8000
-    rsb r3, r1, #0x0
-    mov r2, #0x4800
-    mov r1, #0x1000
-    str r3, [sp, #0x0]
-    str r2, [sp, #0x4]
-    str r1, [sp, #0x8]
-    mov r1, #0x0
-    add r2, r0, #0xa4
-    str r1, [r0, #0xe0]
-    swpb r1, r1, [r2]
-    add r3, r0, #0xa8
-    add r1, sp, #0x0
-    ldmia r1, {r0, r1, r2}
-    stmia r3, {r0, r1, r2}
-    add sp, sp, #0x10
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_0216f5d8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 unk_00[0xe0];
+    u32 unk_e0;
+} Obj;
+
+typedef struct {
+    u32 w[3];
+} T12;
+
+void func_ov003_0216b0f4(u8 *param_1) {
+    T12 t;
+    t.w[0]                    = 0xffff8000u;
+    t.w[1]                    = 18432;
+    t.w[2]                    = 4096;
+    ((Obj *) param_1)->unk_e0 = 0;
+    param_1[164]              = 0;
+    *(T12 *) (param_1 + 168)  = t;
 }
-// clang-format on

@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207db58 from projets/nintendogs-dachshund/src/donor/func_0207db58.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_020f30cc from projets/resident-evil-deadly-silence/src/donor/func_020f30cc.c (same code in another game of this
+ * workspace), reused by tools/donor_match.py */
 typedef unsigned short int u16;
 typedef unsigned long u32;
 extern const u16(*ctrdgi_fl_maxtime);

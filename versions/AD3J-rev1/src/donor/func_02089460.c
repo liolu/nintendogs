@@ -1,8 +1,6 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_02085ce8 from projets/nintendogs-dachshund/src/donor/func_02085ce8.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
-#pragma cplusplus off
-#pragma ipa file
+/* func_0201ea58 from https://github.com/RonyxDumb/mkds src/arm9/0201ea58_func_0201ea58.c (license: none), reused by
+ * tools/donor_match.py */
 #pragma ipa file
 unsigned int func_02089460(unsigned int r0, unsigned int r1, unsigned int r2, unsigned int r3) {
     unsigned int cmp_a, cmp_b;

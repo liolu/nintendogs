@@ -1,5 +1,17 @@
 #include "m2c.h"
 
+extern char data_021449f8[];
+extern char data_02144a08[];
+extern char data_02144a18[];
+extern char data_02144a30[];
+extern char data_02144a44[];
+extern char data_02144a54[];
+extern char data_02144a68[];
+extern char data_02144a78[];
+extern char data_02144a88[];
+extern char data_02144a9c[];
+extern char data_0212dbc4[];
+
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_02003844();
 extern void _s32_div_f();
@@ -12,18 +24,7 @@ extern void func_02089418();
 extern void func_0208948c();
 extern void func_020ecf18();
 extern void func_020cd3d0();
-extern char data_0212dbc4[];
 extern char data_0212dbc8[];
-extern char data_021449f8[];
-extern char data_02144a08[];
-extern char data_02144a18[];
-extern char data_02144a30[];
-extern char data_02144a44[];
-extern char data_02144a54[];
-extern char data_02144a68[];
-extern char data_02144a78[];
-extern char data_02144a88[];
-extern char data_02144a9c[];
 extern char data_02154dd8[];
 extern char func_020da9bc[];
 extern char func_020da9d0[];
@@ -161,7 +162,7 @@ asm void func_020dc0c4(void) {
     mov ip, r3
     mov r1, r3
     mov r2, #0x1
-L_021002fc:
+L_020dc2c4:
     add lr, r4, r3, lsl #0x4
     sub r7, r3, #0x1
     str r2, [lr, #0xa4]
@@ -169,22 +170,22 @@ L_021002fc:
     strls r0, [lr, #0xa4]
     ldrsh r7, [r6, #0x94]
     cmp r7, #0x64
-    bne L_0210033c
+    bne L_020dc304
     cmp r3, #0x9
-    beq L_02100330
+    beq L_020dc2f8
     sub r7, r3, #0x5
     cmp r7, #0x1
-    bhi L_0210034c
-L_02100330:
+    bhi L_020dc314
+L_020dc2f8:
     add r7, r4, r3, lsl #0x4
     str ip, [r7, #0xa4]
-    b L_0210034c
-L_0210033c:
+    b L_020dc314
+L_020dc304:
     sub r7, r3, #0x3
     cmp r7, #0x7
     addls r7, r4, r3, lsl #0x4
     strls r8, [r7, #0xa4]
-L_0210034c:
+L_020dc314:
     add r7, r4, r3, lsl #0x4
     strh r1, [r7, #0xaa]
     strh r1, [r7, #0xac]
@@ -193,7 +194,7 @@ L_0210034c:
     add r3, r3, #0x1
     strh r2, [r7, #0xa8]
     cmp r3, #0xb
-    blt L_021002fc
+    blt L_020dc2c4
     ldr r7, [r4, #0x64]
     ldr r0, [r4, #0x68]
     add r8, r7, #0x8
@@ -289,7 +290,7 @@ L_0210034c:
     ldr r0, [r0, #0x3c]
     mov r2, r0, asr #0x8
     cmp r2, #0x0
-    ble L_02100588
+    ble L_020dc550
     ldr r0, =0x11c7
     mov r1, #0x1
     mul r0, r2, r0
@@ -327,15 +328,15 @@ L_0210034c:
     str r2, [r4, #0x2c]
     ldr r0, [r4, #0x2c]
     strh r0, [r4, #0xb0]
-    b L_021005a0
-L_02100588:
+    b L_020dc568
+L_020dc550:
     mov r1, #0x0
     str r1, [r4, #0x18]
     strh r1, [r4, #0x1c]
     mov r0, #0x400
     strh r0, [r4, #0xe]
     str r1, [r4, #0x2c]
-L_021005a0:
+L_020dc568:
     mov r3, #0x0
     strh r3, [r4, #0x0]
     ldrsh r0, [r4, #0x0]

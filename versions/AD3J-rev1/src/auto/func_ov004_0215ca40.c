@@ -1,28 +1,38 @@
 /* compiler: 1.2/sp2p3 */
 #include "m2c.h"
 
-extern u8 *data_ov004_02163cc0;
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x54];
+    s32 unk_54;
+    s32 unk_58;
+    s32 unk_5c;
+    s32 unk_60;
+    u8 unk_64[0xc];
+    s16 unk_70;
+} Obj;
 
 void func_ov004_0215ca40(s16 arg0) {
     s16 i;
 
-    *(s16 *) (data_ov004_02163cc0 + 0x70) = arg0;
+    ((Obj *) data_ov004_02163cc0)->unk_70 = arg0;
     for (i = 0; i < 6; i++) {
         if (arg0 & (1 << i)) {
             switch (i) {
                 case 0:
                 case 3:
-                    *(s32 *) (data_ov004_02163cc0 + 0x58) = 0x1000;
+                    ((Obj *) data_ov004_02163cc0)->unk_58 = 0x1000;
                     break;
                 case 1:
-                    *(s32 *) (data_ov004_02163cc0 + 0x54) = 0x1000;
+                    ((Obj *) data_ov004_02163cc0)->unk_54 = 0x1000;
                     break;
                 case 2:
                 case 4:
-                    *(s32 *) (data_ov004_02163cc0 + 0x5C) = 0x1000;
+                    ((Obj *) data_ov004_02163cc0)->unk_5c = 0x1000;
                     break;
                 case 5:
-                    *(s32 *) (data_ov004_02163cc0 + 0x60) = 0x1000;
+                    ((Obj *) data_ov004_02163cc0)->unk_60 = 0x1000;
                     break;
             }
         }

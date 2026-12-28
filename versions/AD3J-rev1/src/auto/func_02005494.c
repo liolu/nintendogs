@@ -1,5 +1,11 @@
+#include "engine.h"
 #include "m2c.h"
 
-void func_02005494(void *arg0, s16 arg1) {
-    *M2C_FIELD(arg0, s16 **, 0x74) = arg1;
+typedef struct {
+    u8 unk_00[0x74];
+    s16 *unk_74;
+} Obj;
+
+void func_02005494(Obj *arg0, s32 arg1) {
+    *arg0->unk_74 = (s16) arg1;
 }

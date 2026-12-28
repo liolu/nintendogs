@@ -1,17 +1,26 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-void *func_0205e8bc(void *, const void *, u32);
+typedef struct {
+    s32 unk_00;
+    u32 unk_04;
+    s32 unk_08;
+} Obj;
 
-s32 func_0205ea4c(u8 *obj, const void *src, u32 n) {
-    u32 pos = *(u32 *) (obj + 8);
-    u32 cap = *(u32 *) (obj + 4);
-    u32 cnt = n;
+M2C_UNK func_0205e8bc(s32, M2C_UNK, s32);           /* extern */
 
-    if (pos + n > cap) {
-        cnt = cap - pos;
+s32 func_0205ea4c(Obj *arg0, M2C_UNK arg1, s32 arg2) {
+    s32 temp_r3;
+    s32 var_r5;
+    u32 temp_r2;
+
+    temp_r3 = arg0->unk_08;
+    var_r5  = arg2;
+    temp_r2 = arg0->unk_04;
+    if ((u32) (temp_r3 + var_r5) > temp_r2) {
+        var_r5 = temp_r2 - temp_r3;
     }
-    func_0205e8bc(*(u8 **) obj + pos, src, cnt);
-    *(u32 *) (obj + 8) = *(u32 *) (obj + 8) + cnt;
+    func_0205e8bc(arg0->unk_00 + temp_r3, arg1, var_r5);
+    arg0->unk_08 = (s32) (arg0->unk_08 + var_r5);
     return 1;
 }

@@ -1,23 +1,38 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
-void *func_02089210(void *arg0, void *arg1) {
-    void *temp_r3;
+typedef struct {
+    u8 unk_00[0x4];
+    void **unk_04;
+} Unk2;
 
-    temp_r3 = M2C_FIELD(arg1, void **, 0);
+typedef struct {
+    void *unk_00;
+    s32 unk_04;
+} Unk1;
+
+typedef struct {
+    void *unk_00;
+    void **unk_04;
+} Obj;
+
+void *func_02089210(Unk1 *arg0, Obj *arg1) {
+    Unk2 *temp_r3;
+
+    temp_r3 = (Unk2 *) (arg1->unk_00);
     if (temp_r3 == NULL) {
-        if (M2C_FIELD(arg0, void **, 0) == arg1) {
-            M2C_FIELD(arg0, void **, 0) = NULL;
+        if (arg0->unk_00 == arg1) {
+            arg0->unk_00 = NULL;
         } else {
-            *M2C_FIELD(arg1, void ***, 4) = NULL;
+            *arg1->unk_04 = NULL;
         }
-    } else if (M2C_FIELD(arg0, void **, 0) == arg1) {
-        M2C_FIELD(arg0, void **, 0)                      = temp_r3;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, 4) = 0;
+    } else if (arg0->unk_00 == arg1) {
+        arg0->unk_00                      = temp_r3;
+        M2C_FIELD(arg0->unk_00, s32 *, 4) = 0;
     } else {
-        M2C_FIELD(temp_r3, void ***, 4) = (void **) M2C_FIELD(arg1, void ***, 4);
-        *M2C_FIELD(arg1, void ***, 4)   = M2C_FIELD(arg1, void **, 0);
+        temp_r3->unk_04 = (void **) arg1->unk_04;
+        *arg1->unk_04   = arg1->unk_00;
     }
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) - 1);
+    arg0->unk_04 = (s32) (arg0->unk_04 - 1);
     return arg1;
 }

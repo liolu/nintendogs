@@ -2,3 +2,4 @@
 #include "m2c.h"
 
 char data_ov006_0215bb14[24] = "%s:JPRelay_d_bg.NCGR";
+char data_ov006_0215bb2c[52] = "%s:JPRelay_d_bg.NCLR";

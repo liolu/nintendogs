@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02088b24 from projets/nintendogs-dachshund/src/donor/func_02088b24.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* FS_LoadOverlayInfo from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/fs/fs_load_overlay_info.c
+ * (license: CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -14,7 +14,7 @@ typedef struct RomRegion {
     u32 length;
 } RomRegion;
 typedef struct RomHeader {
-    u8 pad_00[0x20];
+    u8 unk_00[0x20];
     u32 arm9RomOffset;
     u32 arm9EntryAddress;
     u32 arm9RamAddress;

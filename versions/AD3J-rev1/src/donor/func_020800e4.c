@@ -1,6 +1,6 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0207fa9c from projets/nintendogs-dachshund/src/donor/func_0207fa9c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* OS_InitContext from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/os/os_init_context.c (license:
+ * CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct OSContext {

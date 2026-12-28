@@ -1,9 +1,15 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
 #include "m2c.h"
 
+#include "globals.h"
+
+typedef struct {
+    u8 unk_00[0x3c];
+    s32 unk_3c;
+} Obj;
+
 s32 func_020c4da0();                                /* extern */
-extern void *data_02154c34;
 
 void func_020c3ba0(void) {
-    M2C_FIELD(data_02154c34, s32 *, 0x3C) = func_020c4da0();
+    ((Obj *) data_02154c34)->unk_3c = func_020c4da0();
 }

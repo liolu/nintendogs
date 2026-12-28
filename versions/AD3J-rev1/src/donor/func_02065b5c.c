@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02064698 from projets/nintendogs-dachshund/src/donor/func_02064698.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* func_021436d0 from https://github.com/RonyxDumb/mkds src/arm9/021436d0_func_021436d0.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern int func_0206533c(void);

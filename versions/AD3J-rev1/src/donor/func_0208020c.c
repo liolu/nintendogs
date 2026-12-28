@@ -1,5 +1,5 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0207fbc4 from projets/nintendogs-dachshund/src/donor/func_0207fbc4.c (same code in another game of this workspace),
+/* Os_GetDebugSystemFlags from https://github.com/RonyxDumb/mkds src/arm9/0200e7b0_Os_GetDebugSystemFlags.c (license: none),
  * reused by tools/donor_match.py */
 extern int func_0207f624(void);
 extern unsigned int func_0208120c(void);

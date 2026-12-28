@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020808cc from projets/nintendogs-dachshund/src/donor/func_020808cc.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* OS_InitException from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/os/os_init_exception.c (license:
+ * CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned int u32;
 typedef volatile u32 vu32;
 extern u32 data_02153594;
@@ -9,7 +9,7 @@ extern void func_02080d10(void);
 extern u32 func_020802e0(void);
 void func_02080eb0(void) {
     u32 userHandler = (*(vu32 *) 0x027ffd9c);
-    vu32 *dtcm      = (vu32 *) 0x027c3000;
+    u32 *dtcm       = (u32 *) 0x027c3000;
 
     if (userHandler >= 0x02600000 && userHandler < 0x02800000) {
         data_0215359c = userHandler;

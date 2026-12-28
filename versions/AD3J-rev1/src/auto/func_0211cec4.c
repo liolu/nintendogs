@@ -1,0 +1,34 @@
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
+#include "m2c.h"
+
+typedef struct {
+    s32 unk_00;
+    s16 unk_04;
+    u8 unk_06[0x52];
+    s32 unk_58;
+    s16 unk_5c;
+} Obj;
+
+M2C_UNK func_02112904(M2C_UNK);
+void func_02113410(M2C_UNK, M2C_UNK);
+
+void func_0211cec4(Obj *arg0, s32 arg1) {
+    s32 temp_r0;
+
+    arg0->unk_00 = arg1;
+    temp_r0      = arg0->unk_00;
+    switch (temp_r0) {                              /* irregular */
+        case 0:
+            arg0->unk_04 = 0;
+            return;
+        case 1:
+            arg0->unk_5c = (s16) func_02112904(-1);
+            return;
+        case 2:
+            arg0->unk_5c = (s16) func_02112904(-1);
+            func_02113410((s32) arg0 + 8, (s32) arg0->unk_5c);
+            arg0->unk_58 = 0;
+            return;
+    }
+}

@@ -9,4 +9,5 @@ func_ov019_02158028 kind:function(arm,size=0x114) addr:0x02158028
 func_ov019_0215813c kind:function(arm,size=0x4) addr:0x0215813c
 data_ov019_02158160 kind:data(any) addr:0x02158160
 data_ov019_02158180 kind:bss addr:0x02158180
-data_ov019_02158194 kind:bss addr:0x02158194 ambiguous
+data_ov019_0215818c kind:bss addr:0x0215818c ambiguous
+data_ov019_02158198 kind:bss addr:0x02158198 ambiguous

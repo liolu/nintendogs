@@ -1,10 +1,10 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02069304 from projets/nintendogs-dachshund/src/donor/func_02069304.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* GX_SetBankForARM7 from https://github.com/ntrtwl/NitroSDK libraries/gx/src/gx_vramcnt.c (license: none), reused by
+ * tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short int u16;
-typedef volatile u8 vu8;
-typedef vu8 REGType8v;
+typedef u8 u8;
+typedef u8 REGType8v;
 typedef enum {
     GX_VRAM_A   = 0x0001,
     GX_VRAM_B   = 0x0002,
@@ -74,7 +74,7 @@ typedef enum {
     GX_VRAMCNT_D_TEX_3             = (3 << 0) | (3 << 3) | (1 << 7),
     GX_VRAMCNT_D_SUBOBJ_0x06600000 = (4 << 0) | (1 << 7)
 } GX_VRAMCNT_D;
-extern void func_0206b1dc(int lcdc);
+void func_0206b1dc(int lcdc);
 static inline void GX_VRAMCNT_SetARM7_(GXVRamARM7 arm7) {
     switch (arm7) {
         case GX_VRAM_ARM7_256_CD:

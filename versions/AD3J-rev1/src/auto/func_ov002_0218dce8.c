@@ -1,7 +1,9 @@
-#include "m2c.h"
+/* compiler: 1.2/base */
+/* func_ov003_02191f0c from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-M2C_UNK func_ov002_0218dcfc(M2C_UNK, s32);                /* extern */
+extern void func_ov002_0218dcfc(void);
 
-void func_ov002_0218dce8(M2C_UNK arg0) {
-    func_ov002_0218dcfc(arg0, 0x153);
+void func_ov002_0218dce8(u32 a) {
+    ((void (*)(u32, u32)) func_ov002_0218dcfc)(a, 0x153);
 }

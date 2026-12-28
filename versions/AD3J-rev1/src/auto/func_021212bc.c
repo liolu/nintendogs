@@ -1,7 +1,8 @@
-/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3  */
+#include "engine.h"
 #include "m2c.h"
 
-s32 func_0211e8ec();                                /* extern */
+M2C_UNK func_0211e8ec(void);
 
 s32 func_021212bc(void) {
     if (func_0211e8ec() != 0) {

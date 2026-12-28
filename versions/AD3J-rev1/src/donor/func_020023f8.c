@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200245c from projets/nintendogs-dachshund/src/donor/func_0200245c.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* PM_GoSleepMode from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/pm/pm_go_sleep_mode.c (license:
+ * CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int BOOL;
@@ -39,12 +39,12 @@ static inline u16 SetIme(u16 value) {
 void func_020023f8(u32 trigger, u16 logic, u16 keyPattern) {
     u16 savedIme;
     BOOL cardEjected;
-    volatile int savedInterrupts;
+    int savedInterrupts;
     u32 savedDispcnt;
     u32 savedSubDispcnt;
     u32 now;
-    vu32 savedIrqMask;
-    volatile BOOL lcdWasOn;
+    u32 savedIrqMask;
+    BOOL lcdWasOn;
     int topBackLight;
     u16 command;
     int bottomBackLight;

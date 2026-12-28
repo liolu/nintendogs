@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_02087e04 from projets/nintendogs-dachshund/src/donor/func_02087e04.c (same code in another game of this workspace),
+/* FS_SeekFile from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/fs/fs_seek_file.c (license: CC0-1.0),
  * reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;

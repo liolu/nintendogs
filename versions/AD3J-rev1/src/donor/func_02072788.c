@@ -1,6 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02071404 from projets/nintendogs-dachshund/src/donor/func_02071404.c (same code in another game of this workspace),
- * reused by tools/donor_match.py */
+/* SoundOutput_Pause from https://github.com/sturmds/advance-wars-dual-strike-decomp src/game/main/sound/sound_output_pause.c
+ * (license: CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
@@ -10,10 +10,10 @@ typedef struct SoundFader {
     s32 elapsed;
     s32 frames;
 } SoundFader;
-typedef struct Unk_022a8a10 {
+typedef struct Unk_022a8a10_usa {
     int running;
     int unk_04;
-    u8 pad_08[4];
+    u8 unk_08[4];
     void *bufferL;
     void *bufferR;
     u32 bufferSize;
@@ -22,18 +22,18 @@ typedef struct Unk_022a8a10 {
     int unk_20;
     int unk_24;
     int alarm;
-    u8 pad_2c[0xc];
+    u8 unk_2c[0xc];
     SoundFader fader;
     int closeWhenFaded;
     int appliedVolume;
-} Unk_022a8a10;
-extern Unk_022a8a10 data_0214fc64;
+} Unk_022a8a10_usa;
+extern Unk_022a8a10_usa data_0214fc64;
 extern void func_0206387c(int arg0, int arg1, u32 alarmMask, int arg3);
 extern int func_02063de0(void);
 extern void func_02063eb0(int arg0);
 extern void func_02063f40(int arg0);
 void func_02072788(void) {
-    Unk_022a8a10 *state = &data_0214fc64;
+    Unk_022a8a10_usa *state = &data_0214fc64;
     int saved;
 
     if (state->running == 0) {

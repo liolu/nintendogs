@@ -1,60 +1,56 @@
-/* compiler: 1.2/sp2p3 */
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov024_0215c430 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-u16 func_0200399c(void);
-void func_02003a3c(void *, void *);
-void func_02003c8c(s32);
-void func_02003d84(s32);
-void func_02003e88(void);
-void func_02003f40(u16);
-void func_020040c8(void);
-void func_0200420c(void);
-void func_02006830(void);
-void func_020c3cd0(void);
-void func_020c5010(s32);
-void func_ov024_02157c20(void);
-void func_ov024_02158150(void);
-void func_021212e0(void);
-void func_02121470(void);
-extern u16 data_0214affc;
-extern s32 *data_ov024_02158370;
-extern u8 func_ov024_0215811c[];
-extern u8 func_ov024_02158120[];
+extern u32 data_ov024_02158370;
+extern u16 data_0214affc[];
+extern void func_ov024_02158150(void);
+extern void func_02003d84(s32 a);
+extern void func_020040c8(void);
+extern void func_020c5010(s32 a);
+extern void func_ov024_02157c20(void);
+extern void func_021212e0(void);
+extern s32 func_0200399c(void);
+extern void func_02003f40(void);
+extern void func_02003e88(void);
+extern void func_02003c8c(s32 a);
+extern void func_02003a3c(void *a, void *b);
+extern void func_02121470(void);
+extern void func_020c3cd0(void);
+extern void func_0200420c(void);
+extern void func_02006830(void);
+extern void func_ov024_02158120(void);
+extern void func_ov024_0215811c(void);
 
-s32 func_ov024_02158050(void) {
-    s32 r4;
-    u16 v;
+u32 func_ov024_02158050(void) {
+    u32 g;
+    u16 *puVar2;
+    s32 bVar1;
+    s32 iVar4;
 
-    r4 = 1;
+    bVar1 = 1;
     func_ov024_02158150();
-    func_02003d84(0x1E);
+    func_02003d84(0x1e);
+    puVar2 = data_0214affc;
+    g      = (u32) &data_ov024_02158370;
     do {
         func_020040c8();
-        func_020c5010(*data_ov024_02158370);
+        func_020c5010(*(s32 *) *(u32 *) g);
         func_ov024_02157c20();
         func_021212e0();
-        v = func_0200399c();
-        if (v != 0) {
-            v = *(u16 *) &data_0214affc & 8;
-            if (v != 0) {
-                v = *(u16 *) ((u8 *) &data_0214affc + 2) & 4;
-                if (v != 0) {
-                    r4 = 0;
-                }
-            }
+        iVar4 = func_0200399c();
+        if (iVar4 != 0 && (u16) (*puVar2 & 8) != 0 && (u16) (puVar2[1] & 4) != 0) {
+            bVar1 = 0;
         }
-        func_02003f40(v);
+        func_02003f40();
         func_02003e88();
-    } while (r4 != 0);
-    func_02003c8c(0x3C);
-    func_02003a3c(func_ov024_02158120, func_ov024_0215811c);
+    } while (bVar1);
+    func_02003c8c(0x3c);
+    func_02003a3c((void *) func_ov024_02158120, (void *) func_ov024_0215811c);
     func_02121470();
     func_020c3cd0();
     func_0200420c();
     func_02006830();
-    {
-        s32 *zero           = 0;
-        data_ov024_02158370 = zero;
-    }
+    data_ov024_02158370 = 0;
     return 0;
 }

@@ -1,34 +1,33 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02121e44 from https://github.com/chasmlol/nintendogs-decomp src/arm9/func_02121e44.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef int BOOL;
+/* compiler: 1.2/base */
+/* func_02121e44 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
 typedef struct Obj {
-    void (*func)(s32 idx, s32 y);
-    s32 base;
-    u32 pad08;
-    s32 top;
-    s32 bottom;
-    s32 count;
-    u16 ids[16];
-    s32 f38;
-    s32 height;
-    s32 pad40;
-    s32 limit;
-    s32 pos;
-    s32 lower;
-    s32 cursor;
-    s32 pad54;
-    s32 f58;
+    void (*func)(s32 idx, s32 y);  /* 0x00 */
+    s32 base;               /* 0x04 */
+    u32 pad08;              /* 0x08 */
+    s32 top;                /* 0x0c */
+    s32 bottom;             /* 0x10 */
+    s32 count;              /* 0x14 */
+    u16 ids[16];            /* 0x18 */
+    s32 f38;                /* 0x38 */
+    s32 height;             /* 0x3c */
+    s32 pad40;              /* 0x40 */
+    s32 limit;              /* 0x44 */
+    s32 pos;                /* 0x48 */
+    s32 lower;              /* 0x4c */
+    s32 cursor;             /* 0x50 */
+    s32 pad54;              /* 0x54 */
+    s32 f58;                /* 0x58 */
 } Obj;
+
 extern BOOL func_0210177c(Obj *p);
 extern void func_021018f4(Obj *p);
 extern s32 func_020b8f2c(int a, u32 b);
 extern s32 func_020b8f58(int a, u32 b);
 extern void func_020b8d24(int a, u32 b, u32 c, u32 d);
 extern void func_020b8dbc(int a, u32 b, u32 c, s32 d);
+
 void func_02100fd0(Obj *P) {
     int i;
     int iVar4;
