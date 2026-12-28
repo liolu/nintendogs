@@ -399,5 +399,4 @@ L_0205ad04:
     dcd 0x000001ff
     dcd 0x04000091
     dcd 0x40000091
-}
-// clang-format on
+}// clang-format on
