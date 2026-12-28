@@ -15,7 +15,7 @@ extern const struct {
     u16 szBlk1;
 } data_02129074[16];
 
-/* func_0214cad4 from https://github.com/RonyxDumb/mkds src/arm9/0214c6a8_func_0214c6a8.c (license: none), reused by
+/* func_0214c6a8 from https://github.com/RonyxDumb/mkds src/arm9/0214c6a8_func_0214c6a8.c (license: none), reused by
  * tools/donor_match.py */
 void func_0206c1f8() {
     u32 temp      = func_02069010();

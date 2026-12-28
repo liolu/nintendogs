@@ -1,4 +1,4 @@
-/* from func_020e72b4 of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
+/* from func_0211f3d0 of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
 #include "ctx.h"
 
 typedef struct {

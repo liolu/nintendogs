@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_020f3b30 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020dc918 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef s16 fx16;

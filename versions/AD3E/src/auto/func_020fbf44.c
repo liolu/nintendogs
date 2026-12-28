@@ -1,8 +1,8 @@
 /* compiler: 1.2/b56 */
-/* func_02122994 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0210b780 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-/* 2-byte coordinate passed by value (see func_020fc0ec) */
+/* 2-byte coordinate passed by value (see func_020e4ed4) */
 typedef struct {
     u16 v;
 } S2;

@@ -1,4 +1,4 @@
-/* func_021191c4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_02101fb0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 /* 12-bit signed coordinate with two 2-bit flag fields (alignment in bits 12-13) */

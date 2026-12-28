@@ -177,7 +177,7 @@ u8 *func_020dcbf0(s32 *param_1) {
     (*(u32 *) ((u8 *) self + (0x13c)) = (0));
     (*(u32 *) ((u8 *) self + (0x140)) = (0));
 
-    /* dispatch on the halfword at the pointer in data_02159e7c */
+    /* dispatch on the halfword at the pointer in data_0215a04c */
     q = data_02159e7c;
     v = *(u16 *) q;
     switch (v) {

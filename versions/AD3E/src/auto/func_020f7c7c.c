@@ -1,4 +1,4 @@
-/* from func_0211e6e8 of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
+/* from func_021074d4 of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
 #include "ctx.h"
 
 /* debug message viewer: message id, sub index and page being shown */

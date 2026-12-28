@@ -1,5 +1,5 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* NNS_SndArcGetSeqArcInfo from https://github.com/sturmds/advance-wars-dual-strike-decomp src/game/main/sound/func_0211d828.c
+/* NNS_SndArcGetSeqArcInfo from https://github.com/sturmds/advance-wars-dual-strike-decomp src/game/main/sound/func_02106614.c
  * (license: CC0-1.0), reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;

@@ -1,6 +1,6 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_loop_invariants off" -pragma "opt_common_subs off" -pragma
  * "opt_lifetimes off" */
-/* func_020f7ed0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020e0cb8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern s32 func_02067ca0(s32 a, s32 b);

@@ -1,4 +1,4 @@
-/* from func_0210c674 of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
+/* from func_020f5460 of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
 #include "ctx.h"
 
 /* Packed screen position: 12-bit offset and anchor mode. */

@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" -pragma "opt_lifetimes off" */
-/* func_020ef7d4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020d85bc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 #include "globals.h"

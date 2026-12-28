@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_0211a2f0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_021030dc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 #include "globals.h"

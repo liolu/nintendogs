@@ -15,7 +15,7 @@ typedef struct UnkFndList {
 extern void func_0207d1a0(UnkFndList *list, void *obj);
 extern void func_0207d208(UnkFndList *list, void *obj);
 
-/* func_02109a4c from projets/resident-evil-deadly-silence/src/donor/func_02109a4c.c (same code in another game of this
+/* func_020f2834 from projets/resident-evil-deadly-silence/src/donor/func_020f2834.c (same code in another game of this
  * workspace), reused by tools/donor_match.py */
 void func_0207d1a0(UnkFndList *list, void *obj) {
     if (list->unk_00 == 0) {

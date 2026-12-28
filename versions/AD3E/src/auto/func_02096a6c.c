@@ -1,5 +1,5 @@
 /* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" */
-/* func_020f6374 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020df15c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u32 data_0215464c;

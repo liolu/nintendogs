@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" */
-/* func_021185f8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_021013e4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 #include "globals.h"

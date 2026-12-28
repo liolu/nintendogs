@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "opt_lifetimes off" */
-/* func_02120d98 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_02109b84 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {
