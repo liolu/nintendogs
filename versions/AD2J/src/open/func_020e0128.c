@@ -2,17 +2,16 @@
 /* func_020fe2e8 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 extern u8 *data_021554e8;
-u32 func_020e0128(void)
-{
+u32 func_020e0128(void) {
     u32 r;
     u8 *p;
     s32 v;
     r = 0;
     p = data_021554e8;
-    if (*(s32 *)(p + 0x3000 + 0xba0) != 0) {
+    if (*(s32 *) (p + 0x3000 + 0xba0) != 0) {
         goto end;
     }
-    v = *(s32 *)(p + 0xa8);
+    v = *(s32 *) (p + 0xa8);
     if (v != 0 && v != 4) {
         goto end;
     }

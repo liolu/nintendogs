@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0201bff4 from sudokumaniacs/src/donor/func_0201bff4.c (close code in another game of this workspace), adapted by gamesim.py */
+/* func_0201bff4 from sudokumaniacs/src/donor/func_0201bff4.c (close code in another game of this workspace), adapted by
+ * gamesim.py */
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef int s32;

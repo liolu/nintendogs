@@ -17,5 +17,5 @@ typedef volatile u32 vu32;
 typedef int BOOL;
 #define TRUE 1
 #define FALSE 0
-#define NULL ((void *)0)
+#define NULL ((void *) 0)
 #endif

@@ -4,8 +4,7 @@
 
 extern void func_ov002_021840fc(u8 *p, u32 a, u32 b, u32 c);
 
-void func_ov002_021840a8(u8 *p)
-{
+void func_ov002_021840a8(u8 *p) {
     void (*fp)(u8 *, u32, u32, u32) = func_ov002_021840fc;
-    fp(p, 1, 31, *(u16 *)(p + 0x10a) > 60);
+    fp(p, 1, 31, *(u16 *) (p + 0x10a) > 60);
 }

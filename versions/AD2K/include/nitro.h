@@ -12,14 +12,20 @@ typedef s16 fx16;
 typedef s32 fx32;
 typedef s64 fx64;
 #define FX32_SHIFT 12
-#define FX32_ONE   4096
-#define FX16_ONE   4096
+#define FX32_ONE 4096
+#define FX16_ONE 4096
 
 /* ---- vectors and matrices (MTX_Concat33 func_020618f4, MTX_Inverse33 func_02061a80, MTX_Concat43 func_020620f0,
  *      MTX_Inverse43 func_02062310, MTX_Concat44 func_02062820; VecFx32 func_02062cd0; VecFx16 func_02062db8) -- */
-typedef struct { fx32 x, y, z; } VecFx32;
-typedef struct { fx16 x, y, z; } VecFx16;
-typedef struct { fx32 _00, _01, _10, _11; } MtxFx22;
+typedef struct {
+    fx32 x, y, z;
+} VecFx32;
+typedef struct {
+    fx16 x, y, z;
+} VecFx16;
+typedef struct {
+    fx32 _00, _01, _10, _11;
+} MtxFx22;
 typedef struct {
     fx32 _00, _01, _02;
     fx32 _10, _11, _12;
@@ -62,8 +68,16 @@ typedef struct {
 } OSIrqCallbackInfo;
 
 /* ---- NitroSystem FND expanded heap (NNS_FndResizeForMBlockExpHeap func_0207895c) ---------------------- */
-typedef struct { void *prevObject; void *nextObject; } NNSFndLink;
-typedef struct { void *headObject; void *tailObject; u16 numObjects; u16 offset; } NNSFndList;
+typedef struct {
+    void *prevObject;
+    void *nextObject;
+} NNSFndLink;
+typedef struct {
+    void *headObject;
+    void *tailObject;
+    u16 numObjects;
+    u16 offset;
+} NNSFndList;
 typedef struct NNSiFndHeapHead {
     u32 signature;
     NNSFndLink link;
@@ -80,22 +94,39 @@ typedef struct NNSiFndExpHeapMBlockHead {
     struct NNSiFndExpHeapMBlockHead *pMBHeadPrev;
     struct NNSiFndExpHeapMBlockHead *pMBHeadNext;
 } NNSiFndExpHeapMBlockHead;            /* 16 bytes, just before each block */
-typedef struct { NNSiFndExpHeapMBlockHead *head; NNSiFndExpHeapMBlockHead *tail; } NNSiFndExpMBlockList;
+typedef struct {
+    NNSiFndExpHeapMBlockHead *head;
+    NNSiFndExpHeapMBlockHead *tail;
+} NNSiFndExpMBlockList;
 typedef struct {
     NNSiFndExpMBlockList mbFreeList;
     NNSiFndExpMBlockList mbUsedList;
     u16 groupID;
     u16 feature;
 } NNSiFndExpHeapHead;                  /* at (u8 *)heap + sizeof(NNSiFndHeapHead) */
-typedef struct { void *start; void *end; } NNSiMemRegion;
+typedef struct {
+    void *start;
+    void *end;
+} NNSiMemRegion;
 /* NitroSystem does its pointer arithmetic through these inlines; writing a plain cast instead swaps the
  * operands of the generated add (func_0207895c matched only with them). */
-static inline u32 NNSiGetUIntPtr(const void *ptr) { return (u32)ptr; }
-static inline void *AddU32ToPtr(void *ptr, u32 val) { return (void *)(NNSiGetUIntPtr(ptr) + val); }
-static inline u32 GetOffsetFromPtr(const void *start, const void *end) { return NNSiGetUIntPtr(end) - NNSiGetUIntPtr(start); }
+static inline u32 NNSiGetUIntPtr(const void *ptr) {
+    return (u32) ptr;
+}
+static inline void *AddU32ToPtr(void *ptr, u32 val) {
+    return (void *) (NNSiGetUIntPtr(ptr) + val);
+}
+static inline u32 GetOffsetFromPtr(const void *start, const void *end) {
+    return NNSiGetUIntPtr(end) - NNSiGetUIntPtr(start);
+}
 
 /* ---- NitroSystem G3D resources (NNS_G3dGetResDictIdxByName func_0207381c, ...DataByName func_0207397c) -- */
-typedef struct { u8 refBit; u8 idxLeft; u8 idxRight; u8 idxEntry; } NNSG3dResDictTreeNode;
+typedef struct {
+    u8 refBit;
+    u8 idxLeft;
+    u8 idxRight;
+    u8 idxEntry;
+} NNSG3dResDictTreeNode;
 typedef struct {
     u8 revision;
     u8 numEntry;                       /* < 16: linear search, else Patricia tree */
@@ -104,8 +135,15 @@ typedef struct {
     u16 ofsEntry;                      /* NNSG3dResDictEntryHeader at (u8 *)dict + ofsEntry */
     NNSG3dResDictTreeNode node[1];
 } NNSG3dResDict;
-typedef struct { u16 sizeUnit; u16 ofsName; u8 data[4]; } NNSG3dResDictEntryHeader;
-typedef union { char name[16]; u32 val[4]; } NNSG3dResName;
+typedef struct {
+    u16 sizeUnit;
+    u16 ofsName;
+    u8 data[4];
+} NNSG3dResDictEntryHeader;
+typedef union {
+    char name[16];
+    u32 val[4];
+} NNSG3dResName;
 
 /* ---- NitroSystem G3D animation (joint decoders func_02073bec, func_02073d8c, func_020744e0, func_020748c8;
  *      Maya texture matrix func_02077034) -------------------------------------------------------------- */
@@ -118,10 +156,10 @@ typedef struct {
     u32 ofsRot5;                       /* basic-compressed rotations, 5 x s16 each */
 } NNSG3dResJntAnm;
 /* Joint/material track info word (seen in all the decoders): */
-#define NNS_G3D_ANM_STEP_MASK        0xc0000000   /* 0: every frame stored */
-#define NNS_G3D_ANM_STEP_2           0x40000000   /* every 2nd frame stored */
-#define NNS_G3D_ANM_STEP_4           0x80000000   /* every 4th frame stored */
-#define NNS_G3D_ANM_FX16             0x20000000   /* values are fx16 pairs, else fx32 */
+#define NNS_G3D_ANM_STEP_MASK 0xc0000000   /* 0: every frame stored */
+#define NNS_G3D_ANM_STEP_2 0x40000000   /* every 2nd frame stored */
+#define NNS_G3D_ANM_STEP_4 0x80000000   /* every 4th frame stored */
+#define NNS_G3D_ANM_FX16 0x20000000   /* values are fx16 pairs, else fx32 */
 #define NNS_G3D_ANM_LAST_INTERP_MASK 0x1fff0000   /* >> 16: last frame that is interpolated */
 typedef struct {
     u32 flag;

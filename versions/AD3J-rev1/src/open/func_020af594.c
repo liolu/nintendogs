@@ -7,24 +7,22 @@ extern void func_020b490c(int a);
 extern void func_020b48f8(int a);
 extern void func_020a5240(int a);
 
-void func_020af594(int param_1, int param_2, int param_3)
-{
+void func_020af594(int param_1, int param_2, int param_3) {
     int iVar2;
     int uVar1;
     int v;
 
-    iVar2 = data_02153740 + 0x990;
-    *(int *)(iVar2 + 0xc) = param_3;
-    *(int *)(iVar2 + 8) = param_2;
-    uVar1 = 2;
+    iVar2                  = data_02153740 + 0x990;
+    *(int *) (iVar2 + 0xc) = param_3;
+    *(int *) (iVar2 + 8)   = param_2;
+    uVar1                  = 2;
     if (param_1 <= 8) {
         uVar1 = 0;
-    }
-    else if (param_1 <= 11) {
+    } else if (param_1 <= 11) {
         uVar1 = 1;
     }
     func_020b490c(uVar1);
-    v = *(int *)(data_02153740 + 0xa8);
+    v = *(int *) (data_02153740 + 0xa8);
     if (v > 10) {
         goto HI;
     }

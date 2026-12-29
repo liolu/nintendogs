@@ -4,9 +4,8 @@
 extern void func_020304cc(u8 *obj);
 extern void func_0202ee68(u8 *obj);
 extern void func_02037070(u8 *obj, u32 v);
-void func_ov002_02167818(u8 *obj)
-{
-    *(u16 *)(obj + 256 + 0x50) = 0x260;
+void func_ov002_02167818(u8 *obj) {
+    *(u16 *) (obj + 256 + 0x50) = 0x260;
     func_020304cc(obj);
     func_0202ee68(obj);
     func_02037070(obj, 0);

@@ -15,8 +15,8 @@ extern void func_02025808(u8 *p);
 extern void func_02033d7c(u8 *p);
 
 void func_ov002_02161690(Obj *param_1) {
-    param_1->unk_152        = 145;
-    param_1->unk_156        = 4;
+    param_1->unk_152         = 145;
+    param_1->unk_156         = 4;
     *((u8 *) param_1 + 0xac) = 20;
     *((u8 *) param_1 + 0xb0) = 5;
     func_02025d18((u8 *) param_1);

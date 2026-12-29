@@ -4,7 +4,6 @@
 
 extern u32 data_021554e8;
 
-void func_020e8f88(u32 v)
-{
-    *(u32 *)(*(u8 **)&data_021554e8 + 0x980) = v;
+void func_020e8f88(u32 v) {
+    *(u32 *) (*(u8 **) &data_021554e8 + 0x980) = v;
 }

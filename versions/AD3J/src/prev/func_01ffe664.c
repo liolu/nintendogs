@@ -4,8 +4,7 @@
 
 extern vu32 data_027c08a8;
 
-void func_01ffe664(void)
-{
+void func_01ffe664(void) {
     while (data_027c08a8 != 0) {
     }
 }

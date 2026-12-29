@@ -13,5 +13,5 @@ typedef struct {
 void func_020253dc(u8 *param_1) {
     s32 a                      = *(s32 *) (((Obj *) param_1)->unk_9e8 + 8);
     ((Obj *) param_1)->unk_920 = (s32) (((s64) a * 0xa92 + 0x800) >> 12);
-    param_1[0xbc]               = 1;
+    param_1[0xbc]              = 1;
 }

@@ -36,7 +36,7 @@ void func_ov002_021599b8(u8 *param_1) {
     *data_0214a674             = iVar3;
     bit                        = (u16) ((u32) (iVar3 << 16) >> 31);
     ((Obj *) param_1)->unk_152 = 0x1f7 + bit;
-    param_1[0xb0]               = 4;
+    param_1[0xb0]              = 4;
     func_02030544(param_1);
     func_0202ee68(param_1);
     func_02036f68(param_1, ((Unk1 *) data_02137930)->unk_34);

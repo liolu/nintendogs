@@ -28,7 +28,7 @@ void func_ov002_0215e4ec(u8 *param_1) {
     s32 uVar1;
 
     ((Obj *) param_1)->unk_152 = 0x1e9;
-    param_1[0xb0]               = 4;
+    param_1[0xb0]              = 4;
     func_02026bcc(param_1);
     func_020254f0(param_1);
     func_0202d5f0(param_1, *(u32 *) (0x1c + data_021386c4));

@@ -16,25 +16,25 @@ Progress is published per version on [ByteMatch](https://bytematch.dev/liolu/nin
 | ID | Game | Region | Code | Data | Functions |
 |---|---|---|---|---|---|
 | [ADGE](versions/ADGE) | Dachshund & Friends | USA | 99.94% | 100.00% | 8669/8670 |
-| [ADGP](versions/ADGP) | Dachshund & Friends | Europe | 0.00% | 100.00% | 0/8629 |
-| [ADGK](versions/ADGK) | Dachshund & Chingudeul | Korea | 0.00% | 100.00% | 0/8651 |
-| [ADGJ](versions/ADGJ) | Miniature Dachshund & Friends | Japan | 0.00% | 100.00% | 0/8530 |
-| [ADGJ-rev1](versions/ADGJ-rev1) | Miniature Dachshund & Friends | Japan, Rev 1 | 51.59% | 100.00% | 6226/8615 |
-| [AD2E](versions/AD2E) | Chihuahua & Friends | USA | 43.60% | 100.00% | 6090/8610 |
-| [AD2P](versions/AD2P) | Chihuahua & Friends | Europe | 0.00% | 100.00% | 0/8629 |
-| [AD2K](versions/AD2K) | Chihuahua & Chingudeul | Korea | 0.00% | 100.00% | 0/8651 |
-| [AD2J](versions/AD2J) | Chihuahua & Friends | Japan | 0.00% | 100.00% | 0/8530 |
-| [AD2J-rev1](versions/AD2J-rev1) | Chihuahua & Friends | Japan, Rev 1 | 54.78% | 100.00% | 6454/8615 |
-| [AD3E](versions/AD3E) | Lab & Friends | USA | 0.00% | 100.00% | 0/8610 |
-| [AD3P](versions/AD3P) | Labrador & Friends | Europe | 0.00% | 100.00% | 0/8629 |
-| [AD3K](versions/AD3K) | Labrador & Chingudeul | Korea | 0.00% | 100.00% | 0/8651 |
-| [AD3J](versions/AD3J) | Shiba & Friends | Japan | 0.00% | 100.00% | 0/8530 |
-| [AD3J-rev1](versions/AD3J-rev1) | Shiba & Friends | Japan, Rev 1 | 54.92% | 100.00% | 6691/8615 |
-| [AD5E](versions/AD5E) | Best Friends | USA | 0.00% | 100.00% | 0/8610 |
-| [AD7E](versions/AD7E) | Dalmatian & Friends | USA | 0.00% | 100.00% | 0/8633 |
-| [AD7P](versions/AD7P) | Dalmatian & Friends | Europe | 0.00% | 100.00% | 0/8632 |
-| [A36E](versions/A36E) | Nintendogs Demo (Kiosk) | USA, Europe | 42.25% | 100.00% | 5936/8614 |
-| [A36P](versions/A36P) | Nintendogs Demo (Kiosk) | Europe | 0.00% | 100.00% | 0/8648 |
+| [ADGP](versions/ADGP) | Dachshund & Friends | Europe | 99.71% | 100.00% | 8682/8688 |
+| [ADGK](versions/ADGK) | Dachshund & Chingudeul | Korea | 96.72% | 99.76% | 8626/8711 |
+| [ADGJ](versions/ADGJ) | Miniature Dachshund & Friends | Japan | 78.07% | 99.90% | 8004/8592 |
+| [ADGJ-rev1](versions/ADGJ-rev1) | Miniature Dachshund & Friends | Japan, Rev 1 | 81.41% | 99.90% | 8177/8677 |
+| [AD2E](versions/AD2E) | Chihuahua & Friends | USA | 99.94% | 100.00% | 8669/8670 |
+| [AD2P](versions/AD2P) | Chihuahua & Friends | Europe | 99.71% | 100.00% | 8682/8688 |
+| [AD2K](versions/AD2K) | Chihuahua & Chingudeul | Korea | 96.72% | 99.76% | 8627/8711 |
+| [AD2J](versions/AD2J) | Chihuahua & Friends | Japan | 78.13% | 99.90% | 8007/8592 |
+| [AD2J-rev1](versions/AD2J-rev1) | Chihuahua & Friends | Japan, Rev 1 | 81.11% | 99.90% | 8175/8677 |
+| [AD3E](versions/AD3E) | Lab & Friends | USA | 99.94% | 100.00% | 8669/8670 |
+| [AD3P](versions/AD3P) | Labrador & Friends | Europe | 99.71% | 100.00% | 8682/8688 |
+| [AD3K](versions/AD3K) | Labrador & Chingudeul | Korea | 96.73% | 99.76% | 8629/8711 |
+| [AD3J](versions/AD3J) | Shiba & Friends | Japan | 78.14% | 99.90% | 8008/8592 |
+| [AD3J-rev1](versions/AD3J-rev1) | Shiba & Friends | Japan, Rev 1 | 81.40% | 99.90% | 8176/8677 |
+| [AD5E](versions/AD5E) | Best Friends | USA | 99.94% | 100.00% | 8669/8670 |
+| [AD7E](versions/AD7E) | Dalmatian & Friends | USA | 97.11% | 100.00% | 8606/8693 |
+| [AD7P](versions/AD7P) | Dalmatian & Friends | Europe | 97.79% | 100.00% | 8651/8691 |
+| [A36E](versions/A36E) | Nintendogs Demo (Kiosk) | USA, Europe | 94.45% | 100.00% | 8547/8675 |
+| [A36P](versions/A36P) | Nintendogs Demo (Kiosk) | Europe | 99.90% | 100.00% | 8701/8707 |
 <!-- versions:end -->
 
 `python versions.py` refreshes this table from each version's README.
