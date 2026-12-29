@@ -1,10 +1,11 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 #include "ctx.h"
 
 #include "globals.h"
 
 typedef struct {
-    u8 unk_00[0x99];
+    u8 unk_00[0xb2];
     s8 unk_99;
 } Obj;
 typedef struct {
@@ -26,6 +27,6 @@ void func_01ff8a30(s32 u, s32 *p) {
         p[11] = t2;
     }
     if (func_020273f0((u8 *) g) == 2) {
-        func_01ff8894(p, (s32 *) ((u8 *) g + 0x1e0), (s32 *) ((u8 *) g + 0x360));
+        func_01ff8894(p, (s32 *) ((u8 *) g + 0x1e0), (s32 *) ((u8 *) g + 0x378));
     }
 }

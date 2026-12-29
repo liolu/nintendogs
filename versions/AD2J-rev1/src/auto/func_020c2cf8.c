@@ -1,3 +1,4 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* compiler: 1.2/base */
 /* func_0208d288 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
@@ -27,6 +28,6 @@ void func_020c2cf8(void) {
             func_0208b868(r9, acStack_a8);
         }
         uVar6 = (u16) (uVar6 + 1);
-    } while (uVar6 < 0x267);
+    } while (uVar6 < 0x266);
     data_021538e8 = 1;
 }

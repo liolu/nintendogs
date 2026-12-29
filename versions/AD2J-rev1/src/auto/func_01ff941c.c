@@ -1,10 +1,11 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
+/* compiler: 1.2/base -pragma "opt_propagation off" */
 #include "ctx.h"
 
 #include "globals.h"
 
 typedef struct {
-    u8 unk_00[0x9e8];
+    u8 unk_00[0x9e4];
     u8 *unk_9e8;
 } Obj;
 
@@ -31,10 +32,10 @@ void func_01ff941c(s32 arg0, s32 *obj, s32 idx, s32 extra3) {
     r4   = obj[11];
     r5   = obj[10];
     r6   = obj[9];
-    if (*(s8 *) (idx + (u8 *) base + 0x8f) == 3) {
+    if (*(s8 *) (idx + (u8 *) base + 0xa8) == 3) {
         func_01ff810c(obj, (u8 *) base + 0x1e0, obj);
         r3 = idx * 12;
-        func_02069634(0x3c0 + (u8 *) base + r3, (u8 *) base + 0x3d8 + r3, tmp);
+        func_02069634(0x3e4 + (u8 *) base + r3, (u8 *) base + 0x3fc + r3, tmp);
         v3     = obj[8];
         v2     = obj[7];
         tmp[6] = obj[6];
@@ -56,13 +57,13 @@ void func_01ff941c(s32 arg0, s32 *obj, s32 idx, s32 extra3) {
         obj[8] = tmp[8];
         func_01ff810c(obj, (u8 *) base + 0x210, obj);
     }
-    if (*(s32 *) ((u8 *) base + idx * 4 + 0x438) < 0x1000) {
-        func_01ff86bc(0x5ec + (u8 *) base + idx * 0x30, obj, obj, *(s32 *) ((u8 *) base + idx * 4 + 0x438));
+    if (*(s32 *) ((u8 *) base + idx * 4 + 0x45c) < 0x1000) {
+        func_01ff86bc(0x604 + (u8 *) base + idx * 0x30, obj, obj, *(s32 *) ((u8 *) base + idx * 4 + 0x45c));
     }
     obj[9]  = r6;
     obj[10] = r5;
     obj[11] = r4;
-    func_0206e0d4(obj, (u8 *) base + 0x5ec + idx * 0x30);
+    func_0206e0d4(obj, (u8 *) base + 0x604 + idx * 0x30);
     if (data_0213931d[*(u16 *) (base->unk_9e8) * 100] != 0) {
         return;
     }
@@ -70,5 +71,5 @@ void func_01ff941c(s32 arg0, s32 *obj, s32 idx, s32 extra3) {
     tmp[10] = 0;
     tmp[11] = tmp[10];
     func_01ff810c(obj, (u8 *) base + 0x1e0, &tmp[12]);
-    func_01ff8058(&tmp[9], &tmp[12], (u8 *) base + 0x2f4 + idx * 12);
+    func_01ff8058(&tmp[9], &tmp[12], (u8 *) base + 0x30c + idx * 12);
 }

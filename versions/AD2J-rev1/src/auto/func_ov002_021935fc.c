@@ -1,3 +1,4 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* compiler: 1.2/base */
 /* func_ov003_021979fc from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
@@ -30,7 +31,7 @@ void func_ov002_021935fc(u8 *param_1) {
             u8 *q;
             q                   = func_0210634c() + 136;
             *(u32 *) (q + 0x6c) = 0;
-            func_0203e2b8(param_1, 0x413);
+            func_0203e2b8(param_1, 0x412);
             return;
         }
         return;

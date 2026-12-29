@@ -1,3 +1,4 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* compiler: 1.2/base */
 /* func_ov005_021601e8 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
@@ -23,11 +24,11 @@ void func_ov004_0215be5c(u8 *param_1, s32 *param_2, s32 param_3, s32 *param_4, s
     s32 t2;
 
     if ((*(u16 *) (data_02153720 + 0x84) & 1) == 0) {
-        *(u16 *) (param_1 + 0x11a) = *(u16 *) (param_1 + 0x11a) + 1;
+        *(u16 *) (param_1 + 0x128) = *(u16 *) (param_1 + 0x128) + 1;
     } else {
-        *(u16 *) (param_1 + 0x11a) = 0;
+        *(u16 *) (param_1 + 0x128) = 0;
     }
-    *(u16 *) (param_1 + 0x11c) = *(u16 *) (param_1 + 0x11c) + 1;
+    *(u16 *) (param_1 + 0x12a) = *(u16 *) (param_1 + 0x12a) + 1;
     iVar4                      = *(s16 *) (data_02153720 + 0x7a);
     if (iVar4 < 0 || *(s16 *) (data_02156080 + 0x20) <= iVar4) {
         iVar6 = 0;
@@ -83,7 +84,7 @@ jn:
         iVar5 = func_0200b7f4(param_2, aiStack_40, aiStack_34);
         t1    = ((s32) ((((s64) (iVar6) * (s64) (iVar4)) + 0x800) >> 12));
         if (iVar5 < ((s32) ((((s64) (t1) * (s64) (param_3)) + 0x800) >> 12))) {
-            *(u16 *) (param_1 + 0x11c) = 0;
+            *(u16 *) (param_1 + 0x12a) = 0;
         }
     }
     if (param_4 != NULL) {
@@ -92,7 +93,7 @@ jn:
         iVar5 = func_0200b7f4(param_4, aiStack_40, aiStack_34);
         t2    = ((s32) ((((s64) (iVar6) * (s64) (iVar4)) + 0x800) >> 12));
         if (iVar5 < ((s32) ((((s64) (t2) * (s64) (param_5)) + 0x800) >> 12))) {
-            *(u16 *) (param_1 + 0x11c) = 0;
+            *(u16 *) (param_1 + 0x12a) = 0;
         }
     }
 after:
@@ -105,12 +106,12 @@ after:
         iVar6 = -iVar6;
     }
     if (iVar6 + iVar4 > 2) {
-        *(u16 *) (param_1 + 0x11e) = *(u16 *) (param_1 + 0x11e) + 1;
+        *(u16 *) (param_1 + 0x12c) = *(u16 *) (param_1 + 0x12c) + 1;
         return;
     }
-    if (*(u16 *) (param_1 + 0x11e) > 20) {
-        *(u16 *) (param_1 + 0x11e) = *(u16 *) (param_1 + 0x11e) - 20;
+    if (*(u16 *) (param_1 + 0x12c) > 20) {
+        *(u16 *) (param_1 + 0x12c) = *(u16 *) (param_1 + 0x12c) - 20;
     } else {
-        *(u16 *) (param_1 + 0x11e) = 0;
+        *(u16 *) (param_1 + 0x12c) = 0;
     }
 }

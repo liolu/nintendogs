@@ -23,12 +23,6 @@ src/auto/func_ov011_02157d7c.c:
     complete
     .text       start:0x02157d7c end:0x02157d9c
 
-src/auto/func_ov011_02158110.c:
-    .text       start:0x02158110 end:0x02158258
-
-src/auto/func_ov011_02157e7c.c:
-    .text       start:0x02157e7c end:0x0215807c
-
 src/auto/func_ov011_02157d9c.c:
     complete
     .text       start:0x02157d9c end:0x02157e7c
@@ -40,3 +34,7 @@ src/auto/func_ov011_0215807c.c:
 src/auto/func_ov011_02158258.c:
     complete
     .text       start:0x02158258 end:0x02158348
+
+src/auto/func_ov011_02157c20.c:
+    complete
+    .text       start:0x02157c20 end:0x02157d7c

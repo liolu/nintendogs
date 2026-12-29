@@ -1,3 +1,5 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 #include "m2c.h"
 
 #include "globals.h"
@@ -35,94 +37,94 @@ asm void func_020e1844(void) {
     ldrb r9, [r2, #0x2]
     mov r6, r8
     mov r5, r8
-L_020e18b4:
+L_02105980:
     mov r7, r5
     cmp r9, #0x0
-    ble L_020e18ec
-L_020e18c0:
+    ble L_021059b8
+L_0210598c:
     ldr r2, [r4, #0x0]
     add r0, r6, r2
     add r0, r0, r7, lsl #0x2
     ldr r1, [r0, #0x190]
     cmp r1, #0x0
-    beq L_020e18e0
+    beq L_021059ac
     add r0, r2, #0x230
     bl func_020c4eb4
-L_020e18e0:
+L_021059ac:
     add r7, r7, #0x1
     cmp r7, r9
-    blt L_020e18c0
-L_020e18ec:
+    blt L_0210598c
+L_021059b8:
     add r8, r8, #0x1
     cmp r8, #0x8
     add r6, r6, #0x14
-    blt L_020e18b4
+    blt L_02105980
     mov r8, #0x0
     mov r10, r8
     ldr r5, =data_02154cac
     ldr r6, =data_0212fd50
     mov r11, r8
     mov r4, #0x18
-L_020e1914:
+L_021059e0:
     mov r7, r11
     cmp r9, #0x0
-    ble L_020e1960
-L_020e1920:
+    ble L_02105a2c
+L_021059ec:
     ldr r0, [r5, #0x0]
     ldr r2, [r0, #0x14]
     mla r1, r2, r4, r6
     ldrsb r1, [r1, #0x10]
     cmp r8, r1
-    bne L_020e1954
+    bne L_02105a20
     add r1, r10, r0
     add r1, r1, r7, lsl #0x2
     ldr r1, [r1, #0x190]
     cmp r1, #0x0
-    beq L_020e1954
+    beq L_02105a20
     add r0, r0, #0x230
     bl func_020c4ef0
-L_020e1954:
+L_02105a20:
     add r7, r7, #0x1
     cmp r7, r9
-    blt L_020e1920
-L_020e1960:
+    blt L_021059ec
+L_02105a2c:
     add r8, r8, #0x1
     cmp r8, #0x8
     add r10, r10, #0x14
-    blt L_020e1914
+    blt L_021059e0
     mov r8, #0x0
     mov r10, r8
     ldr r5, =data_02154cac
     ldr r6, =data_0212fd50
     mov r11, r8
     mov r4, #0x18
-L_020e1988:
+L_02105a54:
     mov r7, r11
     cmp r9, #0x0
-    ble L_020e19d4
-L_020e1994:
+    ble L_02105aa0
+L_02105a60:
     ldr r0, [r5, #0x0]
     ldr r2, [r0, #0x14]
     mla r1, r2, r4, r6
     ldrsb r1, [r1, #0x10]
     cmp r8, r1
-    beq L_020e19c8
+    beq L_02105a94
     add r1, r10, r0
     add r1, r1, r7, lsl #0x2
     ldr r1, [r1, #0x190]
     cmp r1, #0x0
-    beq L_020e19c8
+    beq L_02105a94
     add r0, r0, #0x230
     bl func_020c4ef0
-L_020e19c8:
+L_02105a94:
     add r7, r7, #0x1
     cmp r7, r9
-    blt L_020e1994
-L_020e19d4:
+    blt L_02105a60
+L_02105aa0:
     add r8, r8, #0x1
     cmp r8, #0x8
     add r10, r10, #0x14
-    blt L_020e1988
+    blt L_02105a54
     add sp, sp, #0x4
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
     bx lr

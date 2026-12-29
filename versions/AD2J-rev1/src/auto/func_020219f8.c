@@ -1,5 +1,7 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" -pragma "opt_strength_reduction off" -pragma
  * "opt_loop_invariants off" */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" -pragma "opt_strength_reduction off" -pragma
+ * "opt_loop_invariants off" */
 /* func_020219d8 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
@@ -16,7 +18,7 @@ static inline u8 *GetEnt(u8 *o, s16 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(u8 **) (o + 0x9e8) + 144 + i * 60;
+    return *(u8 **) (o + 0x9e4) + 144 + i * 60;
 }
 
 static inline s32 Sel(u8 *o, u8 *e) {
@@ -39,7 +41,7 @@ static inline s32 Sel(u8 *o, u8 *e) {
     } else {
         ent = data_021377bc[a];
     }
-    return (s32) b < (data_02133928 + (ent[2] - 1) * 5)[(*(u8 **) (o + 0x9e8))[0x13] - 1] ? 1 : 2;
+    return (s32) b < (data_02133928 + (ent[2] - 1) * 5)[(*(u8 **) (o + 0x9e4))[0x13] - 1] ? 1 : 2;
 }
 
 static inline s32 SelT(u8 *o, u8 *e, u8 *t79) {
@@ -62,7 +64,7 @@ static inline s32 SelT(u8 *o, u8 *e, u8 *t79) {
     } else {
         ent = data_021377bc[a];
     }
-    return (s32) b < (data_02133928 + (ent[2] - 1) * 5)[(*(u8 **) (o + 0x9e8))[0x13] - 1] ? 1 : 2;
+    return (s32) b < (data_02133928 + (ent[2] - 1) * 5)[(*(u8 **) (o + 0x9e4))[0x13] - 1] ? 1 : 2;
 }
 
 s32 func_020219f8(u8 *p) {
@@ -79,20 +81,20 @@ s32 func_020219f8(u8 *p) {
     if (st == 0) {
         goto Lret0;
     }
-    if ((s8) st[0xd] != 1) {
+    if ((s8) st[0x7] != 1) {
         goto Lret0;
     }
     if (p == 0) {
         goto L598;
     }
-    if ((s8) (st + (s8) p[0x88])[0x1c] != 0) {
+    if ((s8) (st + (s8) p[0x88])[0x19] != 0) {
         goto L598;
     }
-    if ((s8) p[0x8b] == 5) {
+    if ((s8) p[0xa4] == 5) {
         goto L598;
     }
     uVar3 = func_02022de8(p, 1);
-    cls   = p[0xa6];
+    cls   = p[0xc7];
     if (uVar3 == 0) {
         goto L574;
     }
@@ -119,7 +121,7 @@ F2:
     e1 = GetEnt(p, iVar7);
     e2 = GetEnt(p, iVar4);
     if (e2 != 0) {
-        *(vu8 *) (data_0214b484 + 0xd) = 1;
+        *(vu8 *) (data_0214b484 + 0x7) = 1;
         return 0;
     }
     res = Sel(p, e1);
@@ -169,37 +171,37 @@ F2:
             func_020f5fc0((s8) p[0x88], mask);
         } break;
         case 2:
-            *(vu8 *) (data_0214b484 + 0xd) = 1;
+            *(vu8 *) (data_0214b484 + 0x7) = 1;
             return 0;
     }
     {
         s8 v88;
-        v88                                  = *(s8 *) (p + 0x88);
-        *(volatile s8 *) (data_0214b484 + 5) = v88;
-        *(u16 *) (p + 0xf6)                  = iVar7;
-        *(u16 *) (p + 0xf4)                  = uVar3;
-        *(vu8 *) (p + 0xa7)                  = (u8) cls;
-        *(vu8 *) (p + 0xa8)                  = 1;
-        *(u16 *) (p + 256 + 18)              = 0;
-        *(u16 *) (p + 0xf0)                  = 4;
-        *(vu8 *) (p + 0xa5)                  = 0;
-        *(vu8 *) (data_0214b484 + 0xe)       = 0;
-        *(vu8 *) (data_0214b484 + 0xf)       = 1;
-        *(u16 *) (data_0214b484 + 0x24)      = 180;
+        v88                                   = *(s8 *) (p + 0x88);
+        *(volatile s8 *) (data_0214b484 + 10) = v88;
+        *(u16 *) (p + 0xf6)                   = iVar7;
+        *(u16 *) (p + 0xf4)                   = uVar3;
+        *(vu8 *) (p + 0xc8)                   = (u8) cls;
+        *(vu8 *) (p + 0xbe)                   = 1;
+        *(u16 *) (p + 256 + 32)               = 0;
+        *(u16 *) (p + 0xf0)                   = 4;
+        *(vu8 *) (p + 0xc4)                   = 0;
+        *(vu8 *) (data_0214b484 + 0x8)        = 0;
+        *(vu8 *) (data_0214b484 + 0x9)        = 1;
+        *(u16 *) (data_0214b484 + 0x24)       = 180;
         func_0202244c(p);
         {
             s8 i;
             u8 *ptr;
             i = 0;
             do {
-                if (i != (s8) data_0214b484[5]) {
+                if (i != (s8) data_0214b484[10]) {
                     if (i < 0 || i >= 3) {
                         ptr = 0;
                     } else {
-                        ptr = *(u8 **) (data_0214b484 + 0x54 + i * 4);
+                        ptr = *(u8 **) (data_0214b484 + 0x50 + i * 4);
                     }
                     if (ptr != 0) {
-                        *(vu8 *) (ptr + 0xaa) = 0;
+                        *(vu8 *) (ptr + 0xcd) = 0;
                     }
                 }
                 i = (s8) (i + 1);
@@ -207,15 +209,15 @@ F2:
         }
         func_020f72b0((s8) p[0x88]);
     }
-    *(vu8 *) (data_0214b484 + 0xd) = 2;
+    *(vu8 *) (data_0214b484 + 0x7) = 2;
     return 1;
 
 L574:
-    *(vu8 *) (data_0214b484 + 0xd) = 1;
+    *(vu8 *) (data_0214b484 + 0x7) = 1;
     return 0;
 
 L598:
-    *(vu8 *) (st + 0xd) = 1;
+    *(vu8 *) (st + 0x7) = 1;
     return 0;
 
 Lret0:

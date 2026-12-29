@@ -23,10 +23,6 @@ src/data/ov015_rodata_02158d60.c:
     complete
     .rodata     start:0x02158d60 end:0x02158ddc
 
-src/auto/func_ov015_02157c20.c:
-    complete
-    .text       start:0x02157c20 end:0x02157fa8
-
 src/auto/func_ov015_02157fa8.c:
     complete
     .text       start:0x02157fa8 end:0x02158070
@@ -58,3 +54,7 @@ src/auto/func_ov015_02158784.c:
 src/auto/func_ov015_02158888.c:
     complete
     .text       start:0x02158888 end:0x021589c0
+
+src/auto/func_ov015_02157c20.c:
+    complete
+    .text       start:0x02157c20 end:0x02157fa8

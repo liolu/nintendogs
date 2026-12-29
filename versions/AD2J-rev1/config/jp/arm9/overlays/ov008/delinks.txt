@@ -67,9 +67,6 @@ src/auto/func_ov008_02157ccc.c:
     complete
     .text       start:0x02157ccc end:0x02157ee0
 
-src/auto/func_ov008_02157ffc.c:
-    .text       start:0x02157ffc end:0x021584b0
-
 src/auto/func_ov008_021584b0.c:
     complete
     .text       start:0x021584b0 end:0x02158674

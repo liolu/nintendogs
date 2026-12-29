@@ -1,3 +1,4 @@
+/* compiler: 1.2/base -pragma "opt_propagation off" */
 #include "ctx.h"
 
 #include "globals.h"
@@ -30,7 +31,7 @@ void func_01ffb034(s32 unused, Mtx43 *m, s32 side) {
     s32 px, py, pz;
 
     s    = data_027c0408;
-    mode = (s8 *) (s + 0x91) + side;
+    mode = (s8 *) (s + 0xaa) + side;
     pz   = m->pos.z;
     py   = m->pos.y;
     px   = m->pos.x;
@@ -59,30 +60,30 @@ void func_01ffb034(s32 unused, Mtx43 *m, s32 side) {
             r.x.y = y;
             r.x.z = z;
         }
-        func_02069634(s + 0x3f0 + side * 12, (u8 *) &pos, &dir);
+        func_02069634(s + 0x414 + side * 12, (u8 *) &pos, &dir);
         func_01ff832c(0x400, (u8 *) &dir, &r.x, &r.x);
         if (*mode != 6 && *mode != 7) {
-            dot = func_020695f0(s + 0x7f0, &r.x);
+            dot = func_020695f0(s + 0x808, &r.x);
             lim = (s32) (((s64) 0x1806 * func_020280f8(s) + 0x800) >> 12);
             if (dot < lim) {
-                func_01ff832c(lim - dot, s + 0x7f0, &r.x, &r.x);
+                func_01ff832c(lim - dot, s + 0x808, &r.x, &r.x);
             }
             if (side == 0) {
-                dot = func_020695f0(s + 0x7fc, &r.x);
+                dot = func_020695f0(s + 0x814, &r.x);
                 lim = (s32) (((s64) 0x19a * func_020280f8(s) + 0x800) >> 12);
                 if (dot < lim) {
-                    func_01ff832c(lim - dot, s + 0x7fc, &r.x, &r.x);
+                    func_01ff832c(lim - dot, s + 0x814, &r.x, &r.x);
                 }
             } else {
-                dot = func_020695f0(s + 0x7fc, &r.x);
+                dot = func_020695f0(s + 0x814, &r.x);
                 lim = (s32) (((s64) 0x19a * func_020280f8(s) + 0x800) >> 12);
                 if (dot > -lim) {
-                    func_01ff832c(-(dot + lim), s + 0x7fc, &r.x, &r.x);
+                    func_01ff832c(-(dot + lim), s + 0x814, &r.x, &r.x);
                 }
             }
         }
         func_01ff89d0(&r.x);
-        func_02069504((Vec *) (s + 0x7fc), &r.x, &r.y);
+        func_02069504((Vec *) (s + 0x814), &r.x, &r.y);
         func_01ff89d0(&r.y);
         func_02069504(&r.x, &r.y, &r.z);
         m->x.x = r.x.x;
@@ -96,11 +97,11 @@ void func_01ffb034(s32 unused, Mtx43 *m, s32 side) {
         m->z.z = r.z.z;
         func_01ff810c(m, s + 0x210, m);
     }
-    if (*(s32 *) (s + side * 4 + 0x448) < 0x1000) {
-        func_01ff86bc(s + 0x64c + side * 0x30, m, m, *(s32 *) (s + side * 4 + 0x448));
+    if (*(s32 *) (s + side * 4 + 0x46c) < 0x1000) {
+        func_01ff86bc(s + 0x664 + side * 0x30, m, m, *(s32 *) (s + side * 4 + 0x46c));
     }
     m->pos.x = px;
     m->pos.y = py;
     m->pos.z = pz;
-    func_0206e0d4(m, s + 0x64c + side * 0x30);
+    func_0206e0d4(m, s + 0x664 + side * 0x30);
 }

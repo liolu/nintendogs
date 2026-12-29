@@ -88,6 +88,6 @@ src/auto/func_ov010_02158914.c:
     complete
     .text       start:0x02158914 end:0x02158a4c
 
-src/prev/func_ov010_02157d04.c:
+src/auto/func_ov010_02157d04.c:
     complete
     .text       start:0x02157d04 end:0x021582ec

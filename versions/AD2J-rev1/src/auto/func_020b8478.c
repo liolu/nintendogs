@@ -1,5 +1,6 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* compiler: 1.2/base */
-/* func_021120d4 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_021120dc from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_02153740;
@@ -15,9 +16,9 @@ void func_020b8478(s32 param_1, s32 param_2, s16 *param_3, s16 *param_4) {
     s16 ry;
 
     g   = data_02153740;
-    ent = g + 0x283c + (param_1 << 11);
+    ent = g + 0x14ac + (param_1 << 11);
     ent += param_2 << 4;
-    it       = g + 0x1dec;
+    it       = g + 0xa5c;
     it       = it + param_1 * 660;
     obj      = *(u8 **) (it + 8);
     it       = obj + 8;

@@ -1,3 +1,4 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* compiler: 1.2/base */
 /* func_02102b88 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
@@ -22,7 +23,7 @@ void func_020a9be4(u8 *param_1) {
 
     pbVar3                            = data_0214b024;
     bVar1                             = 0;
-    *(s32 *) (data_02153740 + 0x48b8) = 0;
+    *(s32 *) (data_02153740 + 0x3528) = 0;
     if ((*(u16 *) (pbVar3 + 2) & 2) == 0) {
         return;
     }
@@ -47,22 +48,22 @@ void func_020a9be4(u8 *param_1) {
                     } else {
                         func_020ab540(0x24);
                     }
-                    *(s32 *) (data_02153740 + 0x48b8) = 2;
-                    *(s32 *) (data_02153740 + 0x48bc) = 2;
+                    *(s32 *) (data_02153740 + 0x3528) = 2;
+                    *(s32 *) (data_02153740 + 0x352c) = 2;
                 }
                 break;
             case 2:
                 if (*(s32 *) (param_1 + 0x5c) != 0 && func_020a5750() != 0 &&
                     func_020bdca0(param_1 + 0x15c, iVar7, iVar8) != 0) {
                     func_020ab540(0x29);
-                    *(s32 *) (data_02153740 + 0x4858) = 1;
+                    *(s32 *) (data_02153740 + 0x34c8) = 1;
                 }
                 break;
             case 3:
                 if (*(s32 *) (param_1 + 0xc) == 0 && func_020bdca0(param_1 + 0x120, iVar7, iVar8) != 0) {
                     func_020ab36c();
                     *(s32 *) (param_1 + 4)            = 0;
-                    *(s32 *) (data_02153740 + 0x48b8) = 4;
+                    *(s32 *) (data_02153740 + 0x3528) = 4;
                 }
                 break;
             default:
@@ -74,7 +75,7 @@ void func_020a9be4(u8 *param_1) {
         if (bRes == 0) {
             return;
         }
-        *(s32 *) (data_02153740 + 0x48b8) = 5;
+        *(s32 *) (data_02153740 + 0x3528) = 5;
         return;
     }
     iVar6 = func_020b86c0(3, iVar7, iVar8);
@@ -89,14 +90,14 @@ void func_020a9be4(u8 *param_1) {
         case 2:
             if (*(s32 *) (param_1 + 0x60) != 0 && func_020a5750() != 0 && func_020bdca0(param_1 + 0x15c, iVar7, iVar8) != 0) {
                 func_020ab540(0x29);
-                *(s32 *) (data_02153740 + 0x4858) = 1;
+                *(s32 *) (data_02153740 + 0x34c8) = 1;
             }
             break;
         case 3:
             if (*(s32 *) (param_1 + 0xc) == 0 && func_020bdca0(param_1 + 0xe4, iVar7, iVar8) != 0) {
                 func_020ab36c();
                 *(s32 *) (param_1 + 4)            = 0;
-                *(s32 *) (data_02153740 + 0x48b8) = 4;
+                *(s32 *) (data_02153740 + 0x3528) = 4;
             }
             break;
         default:
@@ -106,6 +107,6 @@ void func_020a9be4(u8 *param_1) {
         return;
     }
     if (bRes != 0) {
-        *(s32 *) (data_02153740 + 0x48b8) = 5;
+        *(s32 *) (data_02153740 + 0x3528) = 5;
     }
 }

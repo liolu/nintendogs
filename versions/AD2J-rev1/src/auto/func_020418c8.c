@@ -1,3 +1,4 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 /* func_02041f1c from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
@@ -31,7 +32,7 @@ u8 *func_020418c8(s32 *param_1) {
     s32 aiStack_88[12];
     s32 aiStack_58[13];
 
-    puVar4                   = func_020c5468(param_1, 0x11c, *(s32 *) (data_0214b484 + 0x741c));
+    puVar4                   = func_020c5468(param_1, 0x11c, *(s32 *) (data_0214b484 + 0x7418));
     puVar6                   = (s32 *) (puVar4 + 0x8c);
     iVar8                    = 0;
     *(s16 *) (puVar4 + 0x88) = -1;
@@ -42,14 +43,14 @@ u8 *func_020418c8(s32 *param_1) {
         if (iVar8 < 0 || iVar8 >= 3) {
             iVar7 = 0;
         } else {
-            iVar7 = *(s32 *) (data_0214b484 + iVar8 * 4 + 0x54);
+            iVar7 = *(s32 *) (data_0214b484 + iVar8 * 4 + 0x50);
         }
         if (iVar7 != 0) {
-            iVar1 = (s32) (u32) * (u16 *) (data_0213930c + (u32) * *(u16 **) (iVar7 + 0x9e8) * 100 + 0x28) >> 4;
+            iVar1 = (s32) (u32) * (u16 *) (data_0213930c + (u32) * *(u16 **) (iVar7 + 0x9e4) * 100 + 0x28) >> 4;
             func_01ff8000(auStack_b8, data_02124ae0[iVar1 * 2], data_02124ae0[iVar1 * 2 + 1]);
-            iVar1 = (s32) (u32) * (u16 *) (data_0213930c + (u32) * *(u16 **) (iVar7 + 0x9e8) * 100 + 0x2a) >> 4;
+            iVar1 = (s32) (u32) * (u16 *) (data_0213930c + (u32) * *(u16 **) (iVar7 + 0x9e4) * 100 + 0x2a) >> 4;
             func_01ff8020(aiStack_88, data_02124ae0[iVar1 * 2], data_02124ae0[iVar1 * 2 + 1]);
-            iVar7 = (s32) (u32) * (u16 *) (data_0213930c + (u32) * *(u16 **) (iVar7 + 0x9e8) * 100 + 0x2c) >> 4;
+            iVar7 = (s32) (u32) * (u16 *) (data_0213930c + (u32) * *(u16 **) (iVar7 + 0x9e4) * 100 + 0x2c) >> 4;
             func_01ff803c(aiStack_58, data_02124ae0[iVar7 * 2], data_02124ae0[iVar7 * 2 + 1]);
             func_01ff810c(aiStack_88, auStack_b8, puVar6);
             func_01ff810c(aiStack_58, puVar5, puVar6);
