@@ -9,13 +9,12 @@ typedef struct {
 extern s32 func_020351a0(u32);
 extern void func_0203e2b8(u32, s16);
 
-void func_ov004_0215b7f0(u8 *param_1)
-{
+void func_ov004_0215b7f0(u8 *param_1) {
     s32 iVar1;
-    *(Triple *)(param_1 + 0x3d8) = *(Triple *)(param_1 + 0x324);
-    iVar1 = func_020351a0((u32)param_1);
+    *(Triple *) (param_1 + 0x3d8) = *(Triple *) (param_1 + 0x324);
+    iVar1                         = func_020351a0((u32) param_1);
     if (iVar1 != 0) {
-        func_0203e2b8((u32)param_1, 0x450);
+        func_0203e2b8((u32) param_1, 0x450);
         return;
     }
 }

@@ -19,16 +19,16 @@ void func_ov002_02181120(u8 *p) {
     s32 iv;
 
     func_02038e88(p, 0xfe57);
-    v     = *(s16 *) (p + 0x152);
+    v     = *(s16 *) (p + 0x150);
     bVar2 = 0;
     switch (v) {
         case 0x191:
         case 0x192:
             if (func_020351a0(p) != 0) {
-                func_0203e280(p, 0, 0x193);
+                func_0203e280(p, 0, 0x192);
             }
             break;
-        case 0x193:
+        case 0x190:
             if (func_02035294(p, 1) != 0) {
                 bVar2 = 1;
             }

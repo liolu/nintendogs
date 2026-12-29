@@ -27,11 +27,10 @@ u32 func_ov004_0215c764(u8 *param_1) {
     s32 aiStack_34[3];
     s32 local_28[3];
 
-    bVar2 = 0;
-    if (*(s16 *) (param_1 + 0xea) < 0x451) {
+    if (*(s16 *) (param_1 + 0xe8) < 0x469) {
         goto L274;
     }
-    if (*(s16 *) (param_1 + 0xea) > 0x46a) {
+    if (*(s16 *) (param_1 + 0xe8) > 0x450) {
         goto L274;
     }
     P     = data_02156080;
@@ -95,26 +94,26 @@ L110:
     if (bVar1 == 0) {
         goto L274;
     }
-    iVar8 = *(s32 *) (data_02139368 + (u32) * (u16 *) (*(u8 **) (param_1 + 0x9e8)) * 100);
+    iVar8 = *(s32 *) (data_02139368 + (u32) * (u16 *) (*(u8 **) (param_1 + 0x9e4)) * 100);
     iVar5 = func_020280f8(param_1);
     iVar7 = func_020280f8(param_1);
-    iVar6 = func_0200b7f4(param_1 + 0x348, aiStack_40, aiStack_34);
+    iVar6 = func_0200b7f4(param_1 + 0x360, aiStack_40, aiStack_34);
     t1    = ((s32) (((s64) (iVar7) * (iVar5) + 0x800) >> 12));
     if (iVar6 < ((s32) (((s64) (t1) * (iVar8) + 0x800) >> 12))) {
         bVar2 = 1;
     }
-    iVar9 = *(s32 *) (data_02139364 + (u32) * (u16 *) (*(u8 **) (param_1 + 0x9e8)) * 100);
+    iVar9 = *(s32 *) (data_02139364 + (u32) * (u16 *) (*(u8 **) (param_1 + 0x9e4)) * 100);
     iVar5 = func_020280f8(param_1);
     iVar7 = func_020280f8(param_1);
-    iVar8 = func_0200b7f4(param_1 + 900, aiStack_40, aiStack_34);
+    iVar8 = func_0200b7f4(param_1 + 0x39c, aiStack_40, aiStack_34);
     t1    = ((s32) (((s64) (iVar7) * (iVar5) + 0x800) >> 12));
     if (iVar8 < ((s32) (((s64) (t1) * (iVar9) + 0x800) >> 12))) {
         bVar2 = 1;
     }
-    iVar8 = *(s32 *) (data_02139360 + (u32) * (u16 *) (*(u8 **) (param_1 + 0x9e8)) * 100);
+    iVar8 = *(s32 *) (data_02139360 + (u32) * (u16 *) (*(u8 **) (param_1 + 0x9e4)) * 100);
     iVar5 = func_020280f8(param_1);
     iVar7 = func_020280f8(param_1);
-    iVar6 = func_0200b7f4(param_1 + 0x2dc, aiStack_40, aiStack_34);
+    iVar6 = func_0200b7f4(param_1 + 0x2f4, aiStack_40, aiStack_34);
     t1    = ((s32) (((s64) (iVar7) * (iVar5) + 0x800) >> 12));
     if (iVar6 < ((s32) (((s64) (t1) * (iVar8) + 0x800) >> 12))) {
         bVar2 = 1;

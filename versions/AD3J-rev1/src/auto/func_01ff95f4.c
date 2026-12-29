@@ -30,7 +30,7 @@ typedef struct {
     u8 unk_091[0x14f];
     Mtx43 toLocal;
     Mtx43 toWorld;
-    u8 unk_240[0xb4];
+    u8 unk_240[0xcc];
     Vec footPos[2];
     u8 unk_30c[0xb4];
     Vec target[2];
@@ -39,7 +39,7 @@ typedef struct {
     s32 blend[2];
     u8 unk_440[0x14c];
     Mtx43 prevMtx[2];
-    u8 unk_5ec[0x3fc];
+    u8 unk_5ec[0x3e0];
     u16 *breed;
 } Dog;
 

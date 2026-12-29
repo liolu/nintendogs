@@ -33,6 +33,6 @@ void func_ov002_021933ec(u8 *param_1) {
     if (iVar2 < iVar3 * 0x10) {
         iVar4                   = (s32) func_02106344() + 136;
         *(u32 *) (iVar4 + 0x6c) = 0;
-        func_0203e2b8(p, 0x413);
+        func_0203e2b8(p, 0x412);
     }
 }

@@ -93,7 +93,7 @@ static inline BOOL HitBox(u8 *o, s32 off, u32 px, u32 py) {
 }
 
 void func_020e305c(Obj *self) {
-    vs32 *pv = (vs32 *) ((u8 *) self + 0x1c98);
+    vs32 *pv = (vs32 *) ((u8 *) self + 0x908);
     s32 i;
 
     self->state = self->next;
@@ -227,7 +227,7 @@ void func_020e305c(Obj *self) {
             self->flag4c = 0;
             goto loop4;
         zero4:
-            flag = 0;
+            flag = 1;
         loop4:
             for (i = 0; i < 4; i++) {
                 self->rec[i].w += 0x7800;

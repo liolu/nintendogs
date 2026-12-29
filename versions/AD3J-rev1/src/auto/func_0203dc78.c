@@ -11,12 +11,12 @@ typedef struct Sub {
 } Sub;
 
 typedef struct Obj {
-    u8 pad0[0x8d];
+    u8 pad0[0xa6];
     s8 sel;
     s8 best;
-    u8 pad8f[0xd2 - 0x8f];
+    u8 pad8f[0xd2 - 0xa8];
     u8 flag;
-    u8 padd3[0x9e8 - 0xd3];
+    u8 padd3[0x9e4 - 0xd3];
     Sub *sub;
 } Obj;
 

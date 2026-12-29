@@ -41,8 +41,7 @@ b31:
         goto h1;
     }
     if ((param_2 & 2) != 0) {
-        lim = param_2 >> 2;
-        k   = lim + 1;
+        k = lim + 1;
     } else {
         k   = param_2 >> 2;
         lim = k + 1;

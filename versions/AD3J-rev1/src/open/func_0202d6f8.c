@@ -15,7 +15,7 @@ void func_0202d6f8(u8 *param_1, u32 param_2) {
     r5 = 1;
     r4 = *(s8 *) (param_1 + 0x88);
     if (r4 != func_021060cc()) {
-        if (r4 != *(s8 *) (*(u8 **) &data_0214b484 + 7)) {
+        if (r4 != *(s8 *) (*(u8 **) &data_0214b484 + 12)) {
             r5 = 0;
         }
     }
@@ -26,7 +26,7 @@ void func_0202d6f8(u8 *param_1, u32 param_2) {
         case 0:
         case 3:
         default:
-            if (r4 == *(s8 *) (*(u8 **) &data_0214b484 + 7)) {
+            if (r4 == *(s8 *) (*(u8 **) &data_0214b484 + 12)) {
                 func_02105dbc(3, r4);
             } else {
                 func_02105dbc(2, r4);
@@ -41,12 +41,12 @@ void func_0202d6f8(u8 *param_1, u32 param_2) {
         case 4:
         case 5:
         case 6:
-        case 7:
+        case 12:
         case 8:
-            func_02105dbc(12, r4);
+            func_02105dbc(10, r4);
             break;
     }
-    if (*(s8 *) (param_1 + 0x88) == *(s8 *) (*(u8 **) &data_0214b484 + 7)) {
+    if (*(s8 *) (param_1 + 0x88) == *(s8 *) (*(u8 **) &data_0214b484 + 12)) {
         iVar2                   = (s32) func_02106344() + 136;
         *(u32 *) (iVar2 + 0x6c) = 1;
         return;

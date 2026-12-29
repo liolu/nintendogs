@@ -266,7 +266,7 @@ struct Dog {
     VecFx32 unk_30c[2];
     u8 unk_324[0x6c];
     VecFx32 unk_390;
-    u8 unk_39c[0x54];
+    u8 unk_39c[0x5f];
     VecFx32 unk_3f0[2];
     u8 unk_408[0x30];
     fx32 unk_438[2];
@@ -397,7 +397,7 @@ static inline BOOL CanReact(Dog *d) {
     if (IsBusy(d)) {
         return FALSE;
     }
-    if (d->action >= 0x478 && d->action <= 0x47e) {
+    if (d->action >= 0x477 && d->action <= 0x47e) {
         return FALSE;
     }
     if (d->action >= 0x4c7 && d->action <= 0x4ca) {
@@ -406,7 +406,7 @@ static inline BOOL CanReact(Dog *d) {
     if (d->state == 83) {
         return FALSE;
     }
-    if (d->state == 84) {
+    if (d->state == 0x5f) {
         return FALSE;
     }
     return TRUE;

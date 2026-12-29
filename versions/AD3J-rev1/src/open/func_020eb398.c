@@ -21,8 +21,7 @@ extern s32 func_02035094(s32 a);
 extern s32 func_02027028(s32 a);
 extern void func_020f2644(s32 a);
 
-void func_020eb398(s32 p1)
-{
+void func_020eb398(s32 p1) {
     u8 bVar1;
     s32 *piVar7;
     s32 iv3;
@@ -31,16 +30,16 @@ void func_020eb398(s32 p1)
     s32 bVar2;
     s16 k;
 
-    piVar7 = *(s32 **)(data_02154cb8 + 4);
-    if (p1 == 4 && func_020e97e4() == 0 && *(s32 *)(data_02154cb8 + 0x30) == 0) {
+    piVar7 = *(s32 **) (data_02154cb8 + 4);
+    if (p1 == 4 && func_020e97e4() == 0 && *(s32 *) (data_02154cb8 + 0x30) == 0) {
         p1 = 5;
     }
-    bVar1 = data_02130718[p1];
-    *(u16 *)(data_02154d88 + 2) = (u16)p1;
+    bVar1                        = data_02130718[p1];
+    *(u16 *) (data_02154d88 + 2) = (u16) p1;
     func_020e9b60();
     func_02074110(bVar1, piVar7);
     if (bVar1 == 0x64) {
-        iv3 = func_02073638(*(s32 *)(data_02154cb8 + 4), 0x13950, 0, 0, 0);
+        iv3 = func_02073638(*(s32 *) (data_02154cb8 + 4), 0x13950, 0, 0, 0);
         iv4 = func_020e987c();
         func_020f8430(iv3, iv4, 78, 0, 13, 1);
         func_020f9330(func_020e987c(), 78, 1);

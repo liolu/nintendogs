@@ -35,8 +35,8 @@ void func_020bf9f0(s32 *param_1, s32 param_2, s32 param_3, u32 param_4) {
 
     param_1[10] = 0;
     param_1[1]  = 0;
-    *param_1    = 4;
-    *param_1    = 2;
+    *param_1    = 3;
+    *param_1    = 0;
     switch (*param_1) {
         case 2:
             unaff_r8 = 0x46;
@@ -63,8 +63,8 @@ void func_020bf9f0(s32 *param_1, s32 param_2, s32 param_3, u32 param_4) {
             iVar5 = func_020b5024(unaff_r8, (u32) &data_02140ee0);
             iVar4 = func_020b5024(unaff_r8, (u32) &data_02140ef4);
             iVar3 = func_020b5024(unaff_r8, (u32) &data_02140f10);
-            iVar2 = func_020b5024(unaff_r8, (u32) &data_02140f24);
             break;
+            iVar2 = func_020b5024(unaff_r8, (u32) &data_02140f24);
         case 0:
             iVar6 = func_020b5024(unaff_r8, (u32) &data_02140f3c);
             iVar5 = func_020b5024(unaff_r8, (u32) &data_02140f50);
@@ -92,12 +92,12 @@ void func_020bf9f0(s32 *param_1, s32 param_2, s32 param_3, u32 param_4) {
     func_020b9218(2, iVar4);
     func_020b93a0(2, iVar3);
     func_020b91bc(2, iVar2);
-    *(s32 *) (*(u8 **) &data_0214109c + 0xc838) = 1;
-    *(s32 *) (*(u8 **) &data_0214109c + 0xc83c) = 1;
+    *(s32 *) (*(u8 **) &data_0214109c + 0xb4a8) = 1;
+    *(s32 *) (*(u8 **) &data_0214109c + 0xb4ac) = 1;
     switch (*param_1) {
         case 3:
-            func_020a3c40(unaff_r8, (u32) &data_02141080, (u32) &data_02141098, (u32) &data_021410e8, (u32) &data_02141068);
             break;
+            func_020a3c40(unaff_r8, (u32) &data_02141080, (u32) &data_02141098, (u32) &data_021410e8, (u32) &data_02141068);
         case 0:
             func_020a3c40(unaff_r8, (u32) &data_021410cc, (u32) &data_021410e4, (u32) &data_021410b0, (u32) &data_021410b4);
             break;
@@ -111,7 +111,7 @@ void func_020bf9f0(s32 *param_1, s32 param_2, s32 param_3, u32 param_4) {
     func_020be204((s32) param_1 + 8, 2, (u32) &data_02140e90, 1, (s16) 0x11b, 0, 0xf);
     func_020bdf44((s32) (param_1 + 2));
     func_020afb3c();
-    *(s32 *) (*(u8 **) &data_0214109c + 0x1115c) = 0;
+    *(s32 *) (*(u8 **) &data_0214109c + 0xfdcc) = 0;
     func_020b8b0c(2, 0, 1);
     func_020b8b0c(2, 1, 1);
     func_020a3524(0);

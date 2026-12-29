@@ -51,8 +51,8 @@ typedef struct {
     u8 pad2e8[0x940 - 0x2e8];
     u32 w940;               /* 0x940 */
     u32 w944;               /* 0x944 */
-    u8 pad948[0x9e8 - 0x948];
-    Inv *inv;               /* 0x9e8 */
+    u8 pad948[0x9e4 - 0x948];
+    Inv *inv;               /* 0x9e4 */
 } Pet;
 
 typedef struct {
@@ -88,7 +88,7 @@ typedef struct {
     u16 timer;              /* 0x24 */
     u8 pad26[0x2a - 0x26];
     u16 timer2;             /* 0x2a */
-    u8 pad2c[0x54 - 0x2c];
+    u8 pad2c[0x50 - 0x2c];
     Pet *slots[3];          /* 0x54 */
     u8 pad60[0x73c8 - 0x60];
     fx32 scale[6];          /* 0x73c8 */

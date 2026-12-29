@@ -4,8 +4,7 @@
 
 extern void func_ov002_02185510(void);
 
-void func_ov002_02185450(void *p)
-{
-    *(u16 *)((u8 *)p + 0x108) = 0x6000;
-    ((void (*)(u32, u32))func_ov002_02185510)((u32)p, 8);
+void func_ov002_02185450(void *p) {
+    *(u16 *) ((u8 *) p + 0x108) = 0x6000;
+    ((void (*)(u32, u32)) func_ov002_02185510)((u32) p, 8);
 }

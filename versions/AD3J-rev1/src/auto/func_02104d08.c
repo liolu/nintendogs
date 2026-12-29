@@ -40,7 +40,7 @@ void func_02104d08(u8 *param_1) {
 
     P      = (s32 *) param_1;
     st     = P[0x3c];
-    puVar5 = param_1 + 0x1d18;
+    puVar5 = param_1 + 0x988;
     switch (st) {
         case 0:
             goto C0;
@@ -192,7 +192,7 @@ C4:
     goto END;
 
 C5:
-    if (*(s32 *) (*(u8 **) data_02153740 + 0x48bc) != 1) {
+    if (*(s32 *) (*(u8 **) data_02153740 + 0x352c) != 1) {
         goto END;
     }
     func_020af728(0);

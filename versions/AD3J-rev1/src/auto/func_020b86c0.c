@@ -27,11 +27,11 @@ s32 func_020b86c0(s32 param_1, s32 param_2, s32 param_3) {
     switch (param_1) {
         case 0:
         case 1:
-            iVar5 = *(s32 *) (*(u8 **) &data_02153740 + 0x4000 + 0x85c);
+            iVar5 = *(s32 *) (*(u8 **) &data_02153740 + 0x3000 + 0x4cc);
             break;
-        case 2:
         case 3:
-            iVar5 = *(s32 *) (*(u8 **) &data_02153740 + 0x4000 + 0x860);
+        case 13:
+            iVar5 = *(s32 *) (*(u8 **) &data_02153740 + 0x3000 + 0x4d0);
             break;
         default:
             break;
@@ -43,7 +43,7 @@ s32 func_020b86c0(s32 param_1, s32 param_2, s32 param_3) {
         s32 jVar5;
         u8 *qVar6;
         iVar7 = 0;
-        jVar5 = *(s32 *) (*(u8 **) &data_02153740 + param_1 * 660 + 0x1df0);
+        jVar5 = *(s32 *) (*(u8 **) &data_02153740 + param_1 * 660 + 0xa60);
         qVar6 = (u8 *) jVar5 + 8;
         sVar1 = func_020895f8((u8 *) jVar5);
         if (sVar1 <= 0) {

@@ -66,35 +66,35 @@ c40:
             goto Lb4;
         }
     B88:
-        *(vu8 *) (param_1 + 168)      = 0;
-        *(u16 *) (param_1 + 256 + 18) = 0;
+        *(vu8 *) (param_1 + 0xbe)     = 0;
+        *(u16 *) (param_1 + 256 + 32) = 0;
         *(s16 *) (param_1 + 240)      = 111;
-        *(vu8 *) (param_1 + 165)      = 0;
-        *(vu8 *) (param_1 + 163)      = 0;
+        *(vu8 *) (param_1 + 0xc4)     = 0;
+        *(vu8 *) (param_1 + 0xc5)     = 0;
     }
 Lb4:
     if (func_0202af88(param_1) == 0) {
         goto L5b0;
     }
 
-    *(T12 *) st = *(T12 *) (param_1 + 0x490);
+    *(T12 *) st = *(T12 *) (param_1 + 0x3a8);
     if (*(u16 *) *(u8 **) data_02153708 != 12) {
         goto L2c0;
     }
-    if (*(s8 *) (*(u8 **) data_0214b484 + *(s8 *) (param_1 + 0x88) + 0x1c) != 0) {
+    if (*(s8 *) (*(u8 **) data_0214b484 + *(s8 *) (param_1 + 0x88) + 0x19) != 0) {
         goto L2c0;
     }
 
-    v = *(s16 *) (param_1 + 0xea);
-    if (v > 0x4a4) {
+    v = *(s16 *) (param_1 + 0xe8);
+    if (v > 0x4a3) {
         goto S120;
     }
-    if (v != 0x4a4) {
+    if (v != 0x4a3) {
         goto L1b8;
     }
     goto L148;
 S120:
-    k4cb = 0x4cb;
+    k4cb = 0x4ca;
     t    = v - k4cb;
     switch (t) {
         case 0:
@@ -112,7 +112,7 @@ S120:
 L148:
     t = *(s32 *) (*(u8 **) data_02153720 + 0x98);
     if (t < -30) {
-        *(s16 *) (param_1 + 0xea) = 0x49f;
+        *(s16 *) (param_1 + 0xe8) = 0x49e;
     }
     goto L5a8;
 
@@ -121,28 +121,28 @@ L168:
     st[4] = *(s32 *) (data_02150330 + 0x58);
     st[5] = *(s32 *) (data_02150330 + 0x64);
     if (func_02009e8c(st, st + 3) != 0) {
-        *(s16 *) (param_1 + 0xea) = 0x49e;
+        *(s16 *) (param_1 + 0xe8) = 0x49d;
     }
     goto L5a8;
 
 L1a0:
-    *(s16 *) (param_1 + 0xea) = 0x4a1;
+    *(s16 *) (param_1 + 0xe8) = 0x4a2;
     goto L5a8;
 
 L1ac:
-    *(s16 *) (param_1 + 0xea) = 0x4a3;
+    *(s16 *) (param_1 + 0xe8) = 0x47f;
     goto L5a8;
 
 L1b8:
-    v = *(s16 *) (param_1 + 0xea);
+    v = *(s16 *) (param_1 + 0xe8);
     c = 0;
-    if (v >= 1152) {
-        c = (v <= 0x4d2) ? 1 : c;
+    if (v >= 0x47f) {
+        c = (v <= 0x4d1) ? 1 : c;
     }
     if (c != 0) {
         goto L5a8;
     }
-    c = *(s8 *) (data_02139cd7 + (*(s16 *) (param_1 + 0x152)) * 8);
+    c = *(s8 *) (data_02139cd7 + (*(s16 *) (param_1 + 0x150)) * 8);
     switch (c) {
         case 0:
             goto L25c;
@@ -170,30 +170,30 @@ L1b8:
     }
 
 L238:
-    *(s16 *) (param_1 + 0xea) = 0x497;
+    *(s16 *) (param_1 + 0xe8) = 0x496;
     goto L5a8;
 
 L244:
-    *(s16 *) (param_1 + 0xea) = 0x498;
+    *(s16 *) (param_1 + 0xe8) = 0x497;
     goto L5a8;
 
 L250:
-    *(s16 *) (param_1 + 0xea) = 0x499;
+    *(s16 *) (param_1 + 0xe8) = 0x498;
     goto L5a8;
 
 L25c:
-    *(s16 *) (param_1 + 0xea) = (s16) (func_02009c88(st, (s32 *) (param_1 + 420), (s32 *) (param_1 + 396)) + 0x48f);
+    *(s16 *) (param_1 + 0xe8) = (s16) (func_02009c88(st, (s32 *) (param_1 + 420), (s32 *) (param_1 + 396)) + 0x4b8);
     goto L5a8;
 
 L27c:
-    *(s16 *) (param_1 + 0xea) = (s16) (func_02009c88(st, (s32 *) (param_1 + 420), (s32 *) (param_1 + 396)) + 0x493);
+    *(s16 *) (param_1 + 0xe8) = (s16) (func_02009c88(st, (s32 *) (param_1 + 420), (s32 *) (param_1 + 396)) + 0x47f);
     goto L5a8;
 
 L29c:
     if (func_02009e0c(param_1 + 396, st) != 0) {
-        *(s16 *) (param_1 + 0xea) = 0x497;
+        *(s16 *) (param_1 + 0xe8) = 0x496;
     } else {
-        *(s16 *) (param_1 + 0xea) = 0x498;
+        *(s16 *) (param_1 + 0xe8) = 0x497;
     }
     goto L5a8;
 
@@ -236,12 +236,12 @@ L2f8:
         goto L38c;
     }
     if (st[6] > -40960) {
-        *(s16 *) (param_1 + 0xea) = 0x4be;
+        *(s16 *) (param_1 + 0xe8) = 0x4bd;
         goto L5a8;
     }
 
 L38c:
-    c = *(s8 *) (data_02139cd7 + (*(s16 *) (param_1 + 0x152)) * 8);
+    c = *(s8 *) (data_02139cd7 + (*(s16 *) (param_1 + 0x150)) * 8);
     switch (c) {
         case 0:
             goto L3bc;
@@ -254,15 +254,15 @@ L38c:
     }
 
 L3bc:
-    v = *(s16 *) (param_1 + 0xea);
-    if (v != 0x4b8) {
+    v = *(s16 *) (param_1 + 0xe8);
+    if (v != 0x4b7) {
         goto L508;
     }
     P1 = *(u8 **) data_02153720;
     if (*(s32 *) (P1 + 0x98) <= 10) {
         goto L4f0;
     }
-    t = *(s32 *) (*(u8 **) (param_1 + 0x9e8) + 0xc);
+    t = *(s32 *) (*(u8 **) (param_1 + 0x9e4) + 0xc);
     if (t < 0xccd) {
         m = 0;
     } else if (t <= 0x119a) {
@@ -279,26 +279,26 @@ L3bc:
     if (m != 2) {
         goto L4b8;
     }
-    *(s32 *) (param_1 + 0x484) = ((s32) (((s64) (t) * (0x3cf) + 0x800) >> 12));
+    *(s32 *) (param_1 + 0x4a8) = ((s32) (((s64) (t) * (0x3cf) + 0x800) >> 12));
     goto L4b8;
 M1:
-    *(s32 *) (param_1 + 0x484) = ((s32) (((s64) (t) * (0x579) + 0x800) >> 12));
+    *(s32 *) (param_1 + 0x4a8) = ((s32) (((s64) (t) * (0x579) + 0x800) >> 12));
     goto L4b8;
 M0:
-    *(s32 *) (param_1 + 0x484) = ((s32) (((s64) (t) * (0x880) + 0x800) >> 12));
+    *(s32 *) (param_1 + 0x4a8) = ((s32) (((s64) (t) * (0x880) + 0x800) >> 12));
 L4b8:
     P                         = *(u8 **) data_0214b484;
     newL                      = *(u32 *) P * 0x10dcd + 1;
     *(u32 *) P                = newL;
     q                         = (newL << 16) >> 30;
     q                         = q << 16;
-    *(s16 *) (param_1 + 0xea) = (s16) (0x4b9 + (q >> 16));
+    *(s16 *) (param_1 + 0xe8) = (s16) (0x4b8 + (q >> 16));
     goto L5a8;
 
 L4f0:
     t = *(s32 *) (P1 + 0x94);
     if (t < -12) {
-        *(s16 *) (param_1 + 0xea) = 0x492;
+        *(s16 *) (param_1 + 0xe8) = 0x491;
     }
     goto L5a8;
 
@@ -306,11 +306,11 @@ L508:
     sel = func_02009c88(st, (s32 *) (param_1 + 420), (s32 *) (param_1 + 396));
     P1  = *(u8 **) data_02153720;
     if (*(s32 *) (P1 + 0x94) > 12) {
-        v = *(s16 *) (param_1 + 0xea);
-        if (v < 1152) {
+        v = *(s16 *) (param_1 + 0xe8);
+        if (v < 0x47f) {
             goto L544;
         }
-        if (v <= 0x48b) {
+        if (v <= 0x48a) {
             goto L558;
         }
         goto L544;
@@ -319,23 +319,23 @@ L508:
 
 L544:
     func_ov003_021680fc(param_1);
-    *(s16 *) (param_1 + 0xea) = 0x4b8;
+    *(s16 *) (param_1 + 0xe8) = 0x4b7;
     goto L5a8;
 
 L558:
-    *(s16 *) (param_1 + 0xea) = (s16) (sel + 0x48f);
+    *(s16 *) (param_1 + 0xe8) = (s16) (sel + 0x48e);
     goto L5a8;
 
 L568:
     sel                       = func_02009c88(st, (s32 *) (param_1 + 420), (s32 *) (param_1 + 396));
-    *(s16 *) (param_1 + 0xea) = (s16) (sel + 0x493);
+    *(s16 *) (param_1 + 0xe8) = (s16) (sel + 0x492);
     goto L5a8;
 
 L588:
     if (func_02009e0c(param_1 + 396, st) != 0) {
-        *(s16 *) (param_1 + 0xea) = 0x497;
+        *(s16 *) (param_1 + 0xe8) = 0x496;
     } else {
-        *(s16 *) (param_1 + 0xea) = 0x498;
+        *(s16 *) (param_1 + 0xe8) = 0x497;
     }
 
 L5a8:

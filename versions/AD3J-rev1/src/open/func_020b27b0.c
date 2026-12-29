@@ -19,16 +19,15 @@ extern void func_020ab43c(void);
 extern void func_020ab45c(void);
 extern void func_020ab46c(void);
 
-void func_020b27b0(u32 *param_1, u32 param_2, u32 param_3)
-{
+void func_020b27b0(u32 *param_1, u32 param_2, u32 param_3) {
     u32 pv;
     s32 iVar1;
     s32 iVar2;
     u32 *puVar3;
     s32 *piVar4;
 
-    piVar4 = (s32 *)((u8 *)param_1 + 0x1c5c);
-    iVar1 = func_020b86c0(2, param_2, param_3);
+    piVar4 = (s32 *) ((u8 *) param_1 + 0x8cc);
+    iVar1  = func_020b86c0(2, param_2, param_3);
     if (iVar1 < 0) {
         return;
     }
@@ -36,70 +35,94 @@ void func_020b27b0(u32 *param_1, u32 param_2, u32 param_3)
         return;
     }
     iVar2 = *piVar4;
-    if (iVar2 == 0) goto S0;
-    if (iVar2 == 1) goto S1;
-    if (iVar2 != 2) goto DFLT;
+    if (iVar2 == 0) {
+        goto S0;
+    }
+    if (iVar2 == 1) {
+        goto S1;
+    }
+    if (iVar2 != 2) {
+        goto DFLT;
+    }
     goto S2;
 S0:
-    *(u16 *)((u8 *)param_1 + 12) = data_021400a4[iVar1];
+    *(u16 *) ((u8 *) param_1 + 12) = data_021400a4[iVar1];
     goto JOIN;
 S1:
-    *(u16 *)((u8 *)param_1 + 12) = data_02140114[iVar1];
+    *(u16 *) ((u8 *) param_1 + 12) = data_02140114[iVar1];
     goto JOIN;
 S2:
-    *(u16 *)((u8 *)param_1 + 12) = data_02140184[iVar1];
+    *(u16 *) ((u8 *) param_1 + 12) = data_02140184[iVar1];
     goto JOIN;
 DFLT:
-    *(u16 *)((u8 *)param_1 + 12) = data_021400a4[iVar1];
+    *(u16 *) ((u8 *) param_1 + 12) = data_021400a4[iVar1];
 JOIN:
     param_1[2] = iVar1;
-    if (iVar1 > 49) goto HIGH;
-    if (iVar1 >= 49) goto TAIL;
-    if (iVar1 > 3) goto DEF;
-    if (iVar1 < 0) goto DEF;
-    if (iVar1 == 0) goto C0;
-    if (iVar1 == 1) goto C1;
-    if (iVar1 != 3) goto DEF;
+    if (iVar1 > 49) {
+        goto HIGH;
+    }
+    if (iVar1 >= 49) {
+        goto TAIL;
+    }
+    if (iVar1 > 3) {
+        goto DEF;
+    }
+    if (iVar1 < 0) {
+        goto DEF;
+    }
+    if (iVar1 == 0) {
+        goto C0;
+    }
+    if (iVar1 == 1) {
+        goto C1;
+    }
+    if (iVar1 != 3) {
+        goto DEF;
+    }
     goto C3;
 HIGH:
-    if (iVar1 > 50) goto SW;
-    if (iVar1 != 50) goto DEF;
+    if (iVar1 > 50) {
+        goto SW;
+    }
+    if (iVar1 != 50) {
+        goto DEF;
+    }
     goto TAIL;
 SW:
     switch (iVar1) {
-    case 51:
-        goto K51;
-    case 52:
-        goto K52;
-    case 53:
-        goto K53;
-    case 54:
-        goto K54;
-    case 55:
-        goto K55;
-    case 56:
-        goto TAIL;
-    default:
-        goto DEF;
+        case 51:
+            goto K51;
+        case 52:
+            goto K52;
+        case 53:
+            goto K53;
+        case 54:
+            goto K54;
+        case 55:
+            goto K55;
+        case 56:
+            goto TAIL;
+        default:
+            goto DEF;
     }
 C3:
-    if (*(u16 *)(param_1 + 0xc) != 0) {
+    if (*(u16 *) (param_1 + 0xc) != 0) {
         func_020b3688(param_1, param_1[2], 1);
-        pv = param_1[2];
+        pv     = param_1[2];
         puVar3 = param_1 + 0xe;
-        iVar2 = 0;
+        iVar2  = 0;
         do {
-            if (*(s16 *)((u8 *)puVar3 + 2) == 0) {
-                *(s16 *)puVar3 = (s16)pv;
-                *(u16 *)((u8 *)puVar3 + 2) = 5;
+            if (*(s16 *) ((u8 *) puVar3 + 2) == 0) {
+                *(s16 *) puVar3              = (s16) pv;
+                *(u16 *) ((u8 *) puVar3 + 2) = 5;
                 break;
             }
-            iVar2 = iVar2 + 1;
+            iVar2  = iVar2 + 1;
             puVar3 = puVar3 + 1;
         } while (iVar2 < 10);
         func_020ab43c();
-        *(u16 *)(param_1 + 0xc) = *(u16 *)(param_1 + 0xc) - 1;
-        *(u16 *)(data_0213c928 + *(u16 *)(param_1 + 0xc) * 2) = 0;
+        *(u16 *) (param_1 + 0xc)                                = *(u16 *) (param_1 + 0xc) - 1;
+        *(u16 *) (data_0213c928 + *(u16 *) (param_1 + 0xc) * 2) = 0;
         func_020b3794(param_1);
     } else {
         func_020ab42c();
@@ -158,9 +181,15 @@ DEF:
         func_020b3688(param_1, 1, 0);
     }
 TAIL:
-    if (piVar4[2] == 0) goto ZB;
-    if (iVar1 == 49) goto N49;
-    if (iVar1 == 50) goto N50;
+    if (piVar4[2] == 0) {
+        goto ZB;
+    }
+    if (iVar1 == 49) {
+        goto N49;
+    }
+    if (iVar1 == 50) {
+        goto N50;
+    }
     return;
 N49:
     func_020ab45c();

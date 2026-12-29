@@ -29,7 +29,7 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
     s32 g;
 
     qq = param_1 + 256;
-    if (*(u16 *) (qq + 18) != 0) {
+    if (*(u16 *) (qq + 32) != 0) {
         return 0;
     }
     x = *(s16 *) (param_1 + 240);
@@ -58,7 +58,7 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 g = 1;
                 goto g2b;
             }
-            iv5 = *(s16 *) (param_1 + 0xea);
+            iv5 = *(s16 *) (param_1 + 0xe8);
             if (iv5 < 15) {
                 goto g2c;
             }
@@ -81,19 +81,19 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 g = 0;
                 goto g2e;
             }
-            iv5 = *(s16 *) (param_1 + 0xea);
-            if (iv5 < 0x478) {
+            iv5 = *(s16 *) (param_1 + 0xe8);
+            if (iv5 < 0x477) {
                 goto g2f;
             }
-            if (iv5 <= 0x47e) {
+            if (iv5 <= 0x47d) {
                 g = 0;
                 goto g2e;
             }
         g2f:
-            if (iv5 < 0x4c7) {
+            if (iv5 < 0x4c6) {
                 goto g2g;
             }
-            if (iv5 <= 0x4ca) {
+            if (iv5 <= 0x4c9) {
                 g = 0;
                 goto g2e;
             }
@@ -109,10 +109,10 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
             }
             do {
                 u16 z = 0;
-                SwapByte(z, (vu8 *) ((param_1) + 168));
-                *(u16 *) ((param_1 + 256) + 18) = z;
+                SwapByte(z, (vu8 *) ((param_1) + 0xbe));
+                *(u16 *) ((param_1 + 256) + 32) = z;
                 *(s16 *) ((param_1) + 240)      = 75;
-                SwapByte((1), (vu8 *) ((param_1) + 165));
+                SwapByte((1), (vu8 *) ((param_1) + 0xc4));
             } while (0);
         E2:
             return 1;
@@ -136,7 +136,7 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 g = 1;
                 goto g3b;
             }
-            iv5 = *(s16 *) (param_1 + 0xea);
+            iv5 = *(s16 *) (param_1 + 0xe8);
             if (iv5 < 15) {
                 goto g3c;
             }
@@ -159,19 +159,19 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 g = 0;
                 goto g3e;
             }
-            iv5 = *(s16 *) (param_1 + 0xea);
-            if (iv5 < 0x478) {
+            iv5 = *(s16 *) (param_1 + 0xe8);
+            if (iv5 < 0x477) {
                 goto g3f;
             }
-            if (iv5 <= 0x47e) {
+            if (iv5 <= 0x47d) {
                 g = 0;
                 goto g3e;
             }
         g3f:
-            if (iv5 < 0x4c7) {
+            if (iv5 < 0x4c6) {
                 goto g3g;
             }
-            if (iv5 <= 0x4ca) {
+            if (iv5 <= 0x4c9) {
                 g = 0;
                 goto g3e;
             }
@@ -187,20 +187,20 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
             }
             do {
                 u16 z = 0;
-                SwapByte(z, (vu8 *) ((param_1) + 168));
-                *(u16 *) ((param_1 + 256) + 18) = z;
+                SwapByte(z, (vu8 *) ((param_1) + 0xbe));
+                *(u16 *) ((param_1 + 256) + 32) = z;
                 *(s16 *) ((param_1) + 240)      = 75;
-                SwapByte((2), (vu8 *) ((param_1) + 165));
+                SwapByte((2), (vu8 *) ((param_1) + 0xc4));
             } while (0);
             goto E3;
         L2a0:
             do {
                 u16 z = 0;
-                SwapByte(z, (vu8 *) ((param_1) + 168));
-                *(u16 *) ((param_1 + 256) + 18) = z;
+                SwapByte(z, (vu8 *) ((param_1) + 0xbe));
+                *(u16 *) ((param_1 + 256) + 32) = z;
                 *(s16 *) ((param_1) + 240)      = 111;
-                SwapByte(z, (vu8 *) ((param_1) + 165));
-                SwapByte(z, (vu8 *) ((param_1) + 163));
+                SwapByte(z, (vu8 *) ((param_1) + 0xc4));
+                SwapByte(z, (vu8 *) ((param_1) + 0xc5));
             } while (0);
         E3:
             return 1;
@@ -212,7 +212,7 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
             bv    = 1;
             r6v   = data_021386c4[param_2];
             if (cVar1 != func_021060cc(data_021386c4)) {
-                if (cVar1 != *(s8 *) (data_0214b484 + 7)) {
+                if (cVar1 != *(s8 *) (data_0214b484 + 12)) {
                     bv = 0;
                 }
             }
@@ -226,10 +226,10 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                     func_02105dbc(5, cVar1);
                     break;
                 case 1:
-                    if (*(u16 *) (param_1 + 0xf2) == 28) {
+                    if (*(u16 *) (param_1 + 0x7) == 9) {
                         func_02105dbc(11, cVar1);
                     } else {
-                        func_02105dbc(7, cVar1);
+                        func_02105dbc(12, cVar1);
                     }
                     break;
                 case 2:
@@ -238,12 +238,12 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 case 4:
                 case 5:
                 case 6:
-                case 7:
+                case 0xd5:
                 case 8:
-                    func_02105dbc(13, cVar1);
+                    func_02105dbc(11, cVar1);
                     break;
             }
-            if (*(s8 *) (param_1 + 0x88) == *(s8 *) (data_0214b484 + 7)) {
+            if (*(s8 *) (param_1 + 0x88) == *(s8 *) (data_0214b484 + 12)) {
                 u8 *o               = func_02106344() + 136;
                 *(s32 *) (o + 0x6c) = 1;
             } else {
@@ -251,65 +251,65 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 *(s32 *) (o + 0x6c) = 0;
             }
         L3dc:
-            *(u16 *) (param_1 + 0xea) = 548;
+            *(u16 *) (param_1 + 0xe8) = 548;
         E4:
             return 1;
         case 5:
             if (param_4 != 0) {
-                *(u16 *) (param_1 + 0xea) = param_2 + 31;
+                *(u16 *) (param_1 + 0xe8) = param_2 + 31;
                 do {
                     u16 z = 0;
-                    SwapByte(z, (vu8 *) ((param_1) + 168));
-                    *(u16 *) ((qq) + 18)       = z;
+                    SwapByte(z, (vu8 *) ((param_1) + 0xbe));
+                    *(u16 *) ((qq) + 32)       = z;
                     *(s16 *) ((param_1) + 240) = 111;
-                    SwapByte(z, (vu8 *) ((param_1) + 165));
-                    SwapByte(z, (vu8 *) ((param_1) + 163));
+                    SwapByte(z, (vu8 *) ((param_1) + 0xc4));
+                    SwapByte(z, (vu8 *) ((param_1) + 0xc5));
                 } while (0);
             }
             return 1;
         case 6:
             if (param_4 != 0) {
-                *(u16 *) (param_1 + 0xea) = param_2 + 46;
+                *(u16 *) (param_1 + 0xe8) = param_2 + 46;
                 do {
                     u16 z = 0;
-                    SwapByte(z, (vu8 *) ((param_1) + 168));
-                    *(u16 *) ((qq) + 18)       = z;
+                    SwapByte(z, (vu8 *) ((param_1) + 0xbe));
+                    *(u16 *) ((qq) + 32)       = z;
                     *(s16 *) ((param_1) + 240) = 111;
-                    SwapByte(z, (vu8 *) ((param_1) + 165));
-                    SwapByte(z, (vu8 *) ((param_1) + 163));
+                    SwapByte(z, (vu8 *) ((param_1) + 0xc4));
+                    SwapByte(z, (vu8 *) ((param_1) + 0xc5));
                 } while (0);
             }
             return 1;
-        case 7:
+        case 12:
             if (param_4 != 0) {
-                *(u16 *) (param_1 + 0xea) = param_2 + 61;
+                *(u16 *) (param_1 + 0xe8) = param_2 + 61;
                 do {
                     u16 z = 0;
-                    SwapByte(z, (vu8 *) ((param_1) + 168));
-                    *(u16 *) ((qq) + 18)       = z;
+                    SwapByte(z, (vu8 *) ((param_1) + 0xbe));
+                    *(u16 *) ((qq) + 32)       = z;
                     *(s16 *) ((param_1) + 240) = 111;
-                    SwapByte(z, (vu8 *) ((param_1) + 165));
-                    SwapByte(z, (vu8 *) ((param_1) + 163));
+                    SwapByte(z, (vu8 *) ((param_1) + 0xc4));
+                    SwapByte(z, (vu8 *) ((param_1) + 0xc5));
                 } while (0);
             }
             return 1;
         case 8:
             if (param_4 != 0) {
-                *(u16 *) (param_1 + 0xea) = param_2 + 16;
+                *(u16 *) (param_1 + 0xe8) = param_2 + 9;
                 do {
                     u16 z = 0;
-                    SwapByte(z, (vu8 *) ((param_1) + 168));
-                    *(u16 *) ((qq) + 18)       = z;
+                    SwapByte(z, (vu8 *) ((param_1) + 0xbe));
+                    *(u16 *) ((qq) + 32)       = z;
                     *(s16 *) ((param_1) + 240) = 111;
-                    SwapByte(z, (vu8 *) ((param_1) + 165));
-                    SwapByte(z, (vu8 *) ((param_1) + 163));
+                    SwapByte(z, (vu8 *) ((param_1) + 0xc4));
+                    SwapByte(z, (vu8 *) ((param_1) + 0xc5));
                 } while (0);
             }
             return 1;
         case 10:
         case 11:
             if (param_4 != 0) {
-                *(u16 *) (param_1 + 0xea) = 0x224;
+                *(u16 *) (param_1 + 0xe8) = 0x224;
             }
             return 1;
         case 0:
@@ -328,17 +328,17 @@ LDEF: {
         }
     }
     if (bl != 0) {
-        return func_0202d824(param_1, 0, param_2, (u16) (xl - 12), *(u8 *) (param_1 + 0xa5), param_4);
+        return func_0202d824(param_1, 0, param_2, (u16) (xl - 12), *(u8 *) (param_1 + 0xc4), param_4);
     }
 }
     if (param_4 != 0) {
         do {
             u16 z = 0;
-            SwapByte(z, (vu8 *) ((param_1) + 168));
-            *(u16 *) ((param_1 + 256) + 18) = z;
+            SwapByte(z, (vu8 *) ((param_1) + 0xbe));
+            *(u16 *) ((param_1 + 256) + 32) = z;
             *(s16 *) ((param_1) + 240)      = 111;
-            SwapByte(z, (vu8 *) ((param_1) + 165));
-            SwapByte(z, (vu8 *) ((param_1) + 163));
+            SwapByte(z, (vu8 *) ((param_1) + 0xc4));
+            SwapByte(z, (vu8 *) ((param_1) + 0xc5));
         } while (0);
     }
     return 0;

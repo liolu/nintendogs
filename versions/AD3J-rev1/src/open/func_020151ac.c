@@ -31,16 +31,16 @@ void func_020151ac(int param_1, int param_2) {
     }
     goto c7;
 c4:
-    if (*(s8 *) (param_1 + 0x8b) != 5) {
-        if (*(s8 *) (param_1 + 0x8b) != 4) {
-            *(u32 *) (param_1 + 0x948) = 1;
+    if (*(s8 *) (param_1 + 0xa4) != 5) {
+        if (*(s8 *) (param_1 + 0xa4) != 4) {
+            *(u32 *) (param_1 + 0x188) = 1;
         }
     }
     goto call;
 c7:
-    if (*(s8 *) (param_1 + 0x8b) != 5) {
-        if (*(s8 *) (param_1 + 0x8b) != 4) {
-            *(u32 *) (param_1 + 0x948) = 8;
+    if (*(s8 *) (param_1 + 0xa4) != 5) {
+        if (*(s8 *) (param_1 + 0xa4) != 4) {
+            *(u32 *) (param_1 + 0x188) = 8;
         }
     }
 call:
@@ -62,13 +62,13 @@ done:
     if (bVar1 != 0) {
         return;
     }
-    if (*(u16 *) (param_1 + 0xfc) > 100) {
+    if (*(u16 *) (param_1 + 0x100) > 100) {
         if (func_020352ec(param_1, 1) != 0) {
             func_0203e2b8(param_1, (s16) (param_2 + 76));
             return;
         }
     }
-    if (*(u16 *) (param_1 + 0xfc) > 100) {
+    if (*(u16 *) (param_1 + 0x100) > 100) {
         uVar3                            = *(u32 *) *(u32 *) &data_0214b484 * 0x10dcd + 1;
         *(u32 *) *(u32 *) &data_0214b484 = uVar3;
         if ((u16) (((u32) (u16) uVar3 * 100) >> 16) == 0) {
@@ -76,7 +76,7 @@ done:
             return;
         }
     }
-    if (*(u16 *) (param_1 + 0xfc) <= 150) {
+    if (*(u16 *) (param_1 + 0x100) <= 150) {
         return;
     }
     func_0203e2b8(param_1, (s16) (param_2 + 76));

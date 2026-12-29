@@ -16,8 +16,7 @@ extern s32 func_0211f070(void);
 extern void func_02067920(void);
 extern u32 func_0207f1c8(s32 a, s32 b);
 
-u32 func_020c1fac(u8 *param_1, s32 param_2)
-{
+u32 func_020c1fac(u8 *param_1, s32 param_2) {
     u8 acStack_98[64];
     s32 aiStack_58[18];
     s32 iVar3;
@@ -29,14 +28,14 @@ u32 func_020c1fac(u8 *param_1, s32 param_2)
 
     uVar5 = 0;
     func_0208ba94(aiStack_58);
-    uVar4 = *(u32 *)(data_0212d584 + param_2 * 28 + 8);
+    uVar4 = *(u32 *) (data_0212d584 + param_2 * 28 + 8);
     if (uVar4 != 0) {
         func_0205e950(acStack_98, 64, data_0214154c, uVar4);
         iVar3 = func_0208b744(aiStack_58, acStack_98);
         if (iVar3 != 0) {
-            size = aiStack_58[9] - aiStack_58[8];
+            size   = aiStack_58[9] - aiStack_58[8];
             puVar5 = func_02003844(param_1, size);
-            uVar5 = (u32)puVar5;
+            uVar5  = (u32) puVar5;
             func_0208b5e8(aiStack_58, puVar5, size);
             func_0208b6fc(aiStack_58);
         }

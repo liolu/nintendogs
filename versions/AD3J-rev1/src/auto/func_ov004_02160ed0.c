@@ -3,9 +3,8 @@
 #include "ctx.h"
 extern void func_0202649c(u8 *p);
 extern u8 func_0202554c(u8 *p);
-u8 func_ov004_02160ed0(u8 *p)
-{
-    *(u16 *)(p + 0x150) = 0x1a7;
+u8 func_ov004_02160ed0(u8 *p) {
+    *(u16 *) (p + 0x150) = 0x1a7;
     func_0202649c(p);
     return func_0202554c(p);
 }

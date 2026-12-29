@@ -8,8 +8,7 @@ extern s32 func_0202373c(u8 *p);
 extern u16 *func_020240d0(u8 *p, s32 n);
 extern u8 func_02028f90(u8 *p, s16 a, u8 b);
 
-u32 func_ov002_0216c31c(u8 *param_1)
-{
+u32 func_ov002_0216c31c(u8 *param_1) {
     u16 *psVar3;
     s32 iVar2;
     u8 bVar1;
@@ -19,11 +18,11 @@ u32 func_ov002_0216c31c(u8 *param_1)
         return iVar2;
     }
     func_0203e2b8(param_1, 0xf4);
-    iVar2 = func_0202373c(param_1);
+    iVar2  = func_0202373c(param_1);
     psVar3 = func_020240d0(param_1, iVar2);
     if (psVar3 == NULL) {
-        return (u32)psVar3;
+        return (u32) psVar3;
     }
-    bVar1 = func_02028f90(param_1, (s16)(psVar3[0] + 12), *((u8 *)psVar3 + 0x28));
+    bVar1 = func_02028f90(param_1, (s16) (psVar3[0] + 12), *((u8 *) psVar3 + 0x28));
     return bVar1;
 }

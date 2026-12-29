@@ -7,7 +7,7 @@ typedef struct Dog {
     s8 f8b;
     u8 pad8c;
     s8 f8d;
-    u8 pad8e[0xea - 0x8e];
+    u8 pad8e[0xe8 - 0x8e];
     s16 fea;
     u8 padec[0x152 - 0xec];
     s16 f152;
@@ -23,8 +23,7 @@ extern Save *data_02153704;
 extern u32 data_021388f0[];
 extern s16 data_02133abc[][9][4];
 
-static inline BOOL IsSpecial(Dog *dog)
-{
+static inline BOOL IsSpecial(Dog *dog) {
     if (dog->f152 >= 20 && dog->f152 <= 22) {
         dog->fea = 0x260;
         return TRUE;
@@ -32,20 +31,17 @@ static inline BOOL IsSpecial(Dog *dog)
     return FALSE;
 }
 
-static inline u16 Rand(void)
-{
-    u32 s = *data_0214b484 * 0x10dcd + 1;
+static inline u16 Rand(void) {
+    u32 s          = *data_0214b484 * 0x10dcd + 1;
     *data_0214b484 = s;
-    return (u16)s;
+    return (u16) s;
 }
 
-static inline u16 RandMax(u16 max)
-{
-    return (u16)(((u32)Rand() * max) >> 16);
+static inline u16 RandMax(u16 max) {
+    return (u16) (((u32) Rand() * max) >> 16);
 }
 
-BOOL func_0202f70c(Dog *dog)
-{
+BOOL func_0202f70c(Dog *dog) {
     s16 i;
     s16 r;
     s32 cls;
@@ -55,7 +51,7 @@ BOOL func_0202f70c(Dog *dog)
         return TRUE;
     }
     cat = data_021388f0[data_02153704->breed];
-    r = RandMax(100);
+    r   = RandMax(100);
     for (i = 0; i < 4; i++) {
         r -= data_02133abc[cat][dog->f8d][i];
         if (r < 0) {
@@ -64,28 +60,26 @@ BOOL func_0202f70c(Dog *dog)
     }
     cls = i;
     switch (dog->f8b) {
-    case 4:
-    case 5:
-        cls = 0;
-        break;
-    case 1:
-        cls++;
-        if (cls >= 4) {
-            cls--;
-        }
-        break;
+        case 4:
+        case 5:
+            cls = 0;
+            break;
+        case 1:
+            cls++;
+            if (cls >= 4) {
+                cls--;
+            }
+            break;
     }
     switch (cls) {
-    case 0:
-        dog->fea = 0x46c;
-        return TRUE;
-    case 1:
-        dog->fea = 0x46d;
-        return TRUE;
-    case 2:
-    case 3:
-        dog->fea = 0x46e;
-        return TRUE;
+        case 0:
+            dog->fea = 0x46c;
+            return TRUE;
+        case 1:
+            dog->fea = 0x46d;
+        case 2:
+        case 3:
+            return TRUE;
     }
     return FALSE;
 }

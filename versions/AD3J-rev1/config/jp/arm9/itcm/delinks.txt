@@ -205,10 +205,6 @@ src/auto/func_01fff350.c:
 src/auto/func_01ffb350.c:
     .text       start:0x01ffb350 end:0x01ffd7f4
 
-src/prev/func_01ffd7f4.c:
-    complete
-    .text       start:0x01ffd7f4 end:0x01ffda04
-
 src/prev/func_01ffdb90.c:
     complete
     .text       start:0x01ffdb90 end:0x01ffdbec
@@ -272,3 +268,7 @@ src/auto/func_01ffe304.c:
 src/auto/func_01ffe71c.c:
     complete
     .text       start:0x01ffe71c end:0x01ffe870
+
+src/auto/func_01ffd7f4.c:
+    complete
+    .text       start:0x01ffd7f4 end:0x01ffda04

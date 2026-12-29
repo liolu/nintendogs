@@ -18,6 +18,7 @@ typedef struct {
     s32 cur;        /* 0x14 */
     u8 pad18[0x94 - 0x18];
     Rec recs[70];   /* 0x94 */
+    unsigned int more_552[8];
     s16 slot[2][3]; /* 0x954 */
 } Board;
 
@@ -39,15 +40,13 @@ extern void func_020da290(s32 a);
 extern void func_020eef5c(s32 a);
 extern void func_020b716c(Board *a, s32 *b, Rec *c);
 
-
-s32 func_020b6cec(Board *b, s32 base)
-{
-    s32 ret = 0;
-    s32 n = 0;
+s32 func_020b6cec(Board *b, s32 base) {
+    s32 ret  = 0;
+    s32 n    = 0;
     Rec *rec = &b->recs[b->sel];
-    s32 who = func_020fa814(b->cur);
-    s32 h = func_020fa770(b->cur);
-    s32 old = b->slot[0][who];
+    s32 who  = func_020fa814(b->cur);
+    s32 h    = func_020fa770(b->cur);
+    s32 old  = b->slot[0][who];
     s32 buf[9];
     s32 i;
 
@@ -55,7 +54,7 @@ s32 func_020b6cec(Board *b, s32 base)
     {
         s32 one;
         s32 id;
-        i = 0;
+        i  = 0;
         id = rec->id;
         do {
             one = 1;

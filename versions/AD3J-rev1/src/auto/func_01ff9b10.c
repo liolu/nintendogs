@@ -57,7 +57,7 @@ void func_01ff9b10(s32 unused, s32 *o) {
     savedZ = o[11];
     savedY = o[10];
     savedX = o[9];
-    switch ((s8) s[0x93]) {
+    switch ((s8) s[0xac]) {
         case 0:
         case 1:
         case 14:
@@ -73,27 +73,27 @@ void func_01ff9b10(s32 unused, s32 *o) {
                 s32 c                = o[11];
                 s32 b                = o[10];
                 s32 a                = o[9];
-                *(s32 *) (s + 0x2dc) = a;
-                *(s32 *) (s + 0x2e0) = b;
-                *(s32 *) (s + 0x2e4) = c;
+                *(s32 *) (s + 0x2f4) = a;
+                *(s32 *) (s + 0x2f8) = b;
+                *(s32 *) (s + 0x2fc) = c;
             }
-            func_02069634(s + 0x3b4, s + 0x2dc, dir);
-            switch ((s8) s[0x95]) {
+            func_02069634(s + 0x3d8, s + 0x2f4, dir);
+            switch ((s8) s[0xae]) {
                 case 0:
                     dist  = func_020695f0(s + 0x1a4, dir);
                     limit = func_020280f8(s);
                     if (dist < limit) {
                         func_01ff832c(limit - dist, s + 0x1a4, dir, dir);
                     }
-                    dist  = func_020695f0(s + 0x7d8, dir);
+                    dist  = func_020695f0(s + 0x7f0, dir);
                     limit = func_020280f8(s) >> 4;
                     if (dist < limit) {
-                        func_01ff832c(limit - dist, s + 0x7d8, dir, dir);
+                        func_01ff832c(limit - dist, s + 0x7f0, dir, dir);
                     }
-                    dist  = func_020695f0(s + 0x7cc, dir);
+                    dist  = func_020695f0(s + 0x7e4, dir);
                     limit = func_020280f8(s);
                     if (dist < limit) {
-                        func_01ff832c(limit - dist, s + 0x7cc, dir, dir);
+                        func_01ff832c(limit - dist, s + 0x7e4, dir, dir);
                     }
                     break;
                 case 4:
@@ -102,10 +102,10 @@ void func_01ff9b10(s32 unused, s32 *o) {
                     if (dist < limit) {
                         func_01ff832c(limit - dist, s + 0x1a4, dir, dir);
                     }
-                    dist  = func_020695f0(s + 0x7cc, dir);
+                    dist  = func_020695f0(s + 0x7e4, dir);
                     limit = func_020280f8(s) << 2;
                     if (dist < limit) {
-                        func_01ff832c(limit - dist, s + 0x7cc, dir, dir);
+                        func_01ff832c(limit - dist, s + 0x7e4, dir, dir);
                     }
                     break;
                 case 5:
@@ -119,10 +119,10 @@ void func_01ff9b10(s32 unused, s32 *o) {
                     if (dist < limit) {
                         func_01ff832c(limit - dist, s + 0x1a4, dir, dir);
                     }
-                    dist  = func_020695f0(s + 0x7cc, dir);
+                    dist  = func_020695f0(s + 0x7e4, dir);
                     limit = func_020280f8(s) << 2;
                     if (dist < limit) {
-                        func_01ff832c(limit - dist, s + 0x7cc, dir, dir);
+                        func_01ff832c(limit - dist, s + 0x7e4, dir, dir);
                     }
                     break;
                 case 6:
@@ -136,22 +136,22 @@ void func_01ff9b10(s32 unused, s32 *o) {
                     if (dist < limit) {
                         func_01ff832c(limit - dist, s + 0x1a4, dir, dir);
                     }
-                    dist  = func_020695f0(s + 0x7cc, dir);
+                    dist  = func_020695f0(s + 0x7e4, dir);
                     limit = func_020280f8(s) << 2;
                     if (dist < limit) {
-                        func_01ff832c(limit - dist, s + 0x7cc, dir, dir);
+                        func_01ff832c(limit - dist, s + 0x7e4, dir, dir);
                     }
                     break;
                 case 1:
                 case 2:
-                    dist = func_020695f0(s + 0x7e4, dir);
-                    if ((s8) s[0x93] == 6) {
+                    dist = func_020695f0(s + 0x7fc, dir);
+                    if ((s8) s[0xac] == 6) {
                         limit = func_020280f8(s);
                     } else {
                         limit = func_020280f8(s) * 20;
                     }
                     if (dist < limit) {
-                        func_01ff832c(limit - dist, s + 0x7e4, dir, dir);
+                        func_01ff832c(limit - dist, s + 0x7fc, dir, dir);
                     }
                     break;
             }
@@ -173,7 +173,7 @@ void func_01ff9b10(s32 unused, s32 *o) {
             break;
     }
 
-    if (*(u16 *) (s + 0x12e) != 0) {
+    if (*(u16 *) (s + 0x108) != 0) {
         {
             s32 c   = o[2];
             s32 b   = o[1];
@@ -183,32 +183,32 @@ void func_01ff9b10(s32 unused, s32 *o) {
             axis[2] = c;
         }
         {
-            s32 idx = (*(u16 *) (s + 0x12e) >> 4) * 2;
+            s32 idx = (*(u16 *) (s + 0x108) >> 4) * 2;
             func_0206815c(rot, axis, data_02124ad8[idx], data_02124ad8[idx + 1]);
         }
         func_02067cc8(o, rot, o);
     }
-    if (*(s32 *) (s + 0x454) < 0x1000) {
-        func_01ff86bc(s + 0x4fc, o, o, *(s32 *) (s + 0x454));
+    if (*(s32 *) (s + 0x478) < 0x1000) {
+        func_01ff86bc(s + 0x514, o, o, *(s32 *) (s + 0x478));
     }
     o[9]  = savedX;
     o[10] = savedY;
     o[11] = savedZ;
-    func_0206e0d4(o, s + 0x4fc);
+    func_0206e0d4(o, s + 0x514);
 
     v1 = data_021382d0;
     v2 = data_021382b8;
-    v0 = data_02139354[**(u16 **) (s + 0x9e8)].pos;
+    v0 = data_02139354[**(u16 **) (s + 0x9e4)].pos;
     func_01ff810c(o, s + 0x1e0, world);
     {
         s32 c                = world[11];
         s32 b                = world[10];
         s32 a                = world[9];
-        *(s32 *) (s + 0x2dc) = a;
-        *(s32 *) (s + 0x2e0) = b;
-        *(s32 *) (s + 0x2e4) = c;
+        *(s32 *) (s + 0x2f4) = a;
+        *(s32 *) (s + 0x2f8) = b;
+        *(s32 *) (s + 0x2fc) = c;
     }
-    func_01ff8058(&v0, world, s + 0x2e8);
-    func_01ff8058(&v1, world, s + 0x36c);
-    func_01ff8058(&v2, world, s + 0x378);
+    func_01ff8058(&v0, world, s + 0x300);
+    func_01ff8058(&v1, world, s + 0x384);
+    func_01ff8058(&v2, world, s + 0x390);
 }

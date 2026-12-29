@@ -18,8 +18,7 @@ extern void func_020af78c(void);
 extern void func_020af848(void);
 extern void func_020ab34c(void);
 
-void func_020bb6c4(u32 *param_1)
-{
+void func_020bb6c4(u32 *param_1) {
     s32 iVar4;
     s32 iVar5;
     u32 uVar1;
@@ -29,30 +28,46 @@ void func_020bb6c4(u32 *param_1)
     s32 two;
     s32 one;
 
-    *param_1 = 0;
+    *param_1           = 0;
     param_1[0x2f4 / 4] = 0;
     param_1[0x2f8 / 4] = 0;
     param_1[0x2fc / 4] = 0;
-    iVar4 = *(s32 *)((u8 *)data_02153740 + 0xbc);
-    if (iVar4 > 10) goto gt10;
-    if (iVar4 >= 10) goto s10;
-    if (iVar4 != 4) goto dflt;
+    iVar4              = *(s32 *) ((u8 *) data_02153740 + 0xbc);
+    if (iVar4 > 10) {
+        goto gt10;
+    }
+    if (iVar4 >= 10) {
+        goto s10;
+    }
+    if (iVar4 != 4) {
+        goto dflt;
+    }
     goto g4;
 gt10:
-    if (iVar4 > 34) goto dflt;
-    if (iVar4 < 30) goto dflt;
-    if (iVar4 == 30) goto g4;
-    if (iVar4 != 34) goto dflt;
+    if (iVar4 > 34) {
+        goto dflt;
+    }
+    if (iVar4 < 30) {
+        goto dflt;
+    }
+    if (iVar4 == 30) {
+        goto g4;
+    }
+    if (iVar4 != 34) {
+        goto dflt;
+    }
     func_020bdf44(param_1 + 0x8d);
     func_020bdf44(param_1 + 0x95);
     func_020bdf44(param_1 + 0x9d);
-    sVar2 = *(s16 *)(param_1 + 0x24a);
-    if (sVar2 == 0) goto t22end;
+    sVar2 = *(s16 *) (param_1 + 0x24a);
+    if (sVar2 == 0) {
+        goto t22end;
+    }
     switch (sVar2) {
-    case 1:
-        goto t22_1;
-    case 2:
-        goto t22_2;
+        case 1:
+            goto t22_1;
+        case 2:
+            goto t22_2;
     }
     goto t22end;
 t22_1:
@@ -70,13 +85,15 @@ g4:
     func_020bdf44(param_1 + 0x8d);
     func_020bdf44(param_1 + 0x95);
     func_020bdf44(param_1 + 0x9d);
-    sVar2 = *(s16 *)(param_1 + 0x24a);
-    if (sVar2 == 0) goto tg4end;
+    sVar2 = *(s16 *) (param_1 + 0x24a);
+    if (sVar2 == 0) {
+        goto tg4end;
+    }
     switch (sVar2) {
-    case 1:
-        goto tg4_1;
-    case 2:
-        goto tg4_2;
+        case 1:
+            goto tg4_1;
+        case 2:
+            goto tg4_2;
     }
     goto tg4end;
 tg4_1:
@@ -94,13 +111,15 @@ dflt:
     func_020be13c(param_1 + 0x8d);
     func_020be13c(param_1 + 0x95);
     func_020be13c(param_1 + 0x9d);
-    sVar2 = *(s16 *)(param_1 + 0x24a);
-    if (sVar2 == 0) goto tdfend;
+    sVar2 = *(s16 *) (param_1 + 0x24a);
+    if (sVar2 == 0) {
+        goto tdfend;
+    }
     switch (sVar2) {
-    case 1:
-        goto tdf_1;
-    case 2:
-        goto tdf_2;
+        case 1:
+            goto tdf_1;
+        case 2:
+            goto tdf_2;
     }
     goto tdfend;
 tdf_1:
@@ -116,7 +135,7 @@ tdfend:
     func_020af848();
     func_020ab34c();
 after:
-    iVar4 = *(s32 *)((u8 *)data_02153740 + 0xa8);
+    iVar4 = *(s32 *) ((u8 *) data_02153740 + 0xa8);
     if (iVar4 == 4 || iVar4 == 10 || iVar4 == 14) {
         func_020afa0c(1);
         func_020bda9c(param_1 + 6);
@@ -124,17 +143,18 @@ after:
     } else if (iVar4 == 0) {
         func_020afa0c(0);
     }
-    i = 0;
+    i   = 0;
     two = 2;
     one = 1;
     do {
-        iVar5 = func_01ffda04((s16)i);
+        iVar5 = func_01ffda04((s16) i);
         if (iVar5 != 0) {
             iVar5 = func_020276d0(iVar5);
             iVar5 = func_02044670(iVar5);
-            uVar1 = (u16)(i + 6);
+            uVar1 = (u16) (i + 6);
             uVar6 = func_020b8bc8(two, uVar1);
-            func_020b5508(two, uVar1, uVar6, *(s32 *)(iVar5 + 0x88), *(s32 *)(iVar5 + 0x8c), *(s32 *)(iVar5 + 0x90), one, one);
+            func_020b5508(two, uVar1, uVar6, *(s32 *) (iVar5 + 0x88), *(s32 *) (iVar5 + 0x8c), *(s32 *) (iVar5 + 0x90), one,
+                          one);
         }
         i = i + 1;
     } while (i < 3);

@@ -8,15 +8,14 @@ extern u32 func_0207201c(void *p);
 extern void func_02072320(void *p, int n);
 extern void func_02072084(void *p, int n);
 
-void func_020ed874(int param_1)
-{
-    u8 *q = (u8 *)&data_02154dd8;
-    void *p = (void *)&data_02154ddc;
+void func_020ed874(int param_1) {
+    u8 *q   = (u8 *) &data_02154dd8;
+    void *p = (void *) &data_02154ddc;
 
-    if (*(int *)p == 0) {
+    if (*(int *) p == 0) {
         return;
     }
-    if (*(int *)(q + 0x2c) == 0) {
+    if (*(int *) (q + 0x2c) == 0) {
         return;
     }
     if (func_0207201c(p) != 0x7a) {
@@ -24,7 +23,7 @@ void func_020ed874(int param_1)
     }
     if (param_1 < 80) {
         func_02072320(p, 30);
-        *(int *)(q + 0x2c) = 0;
+        *(int *) (q + 0x2c) = 0;
         return;
     }
     func_02072084(p, param_1 >> 3);

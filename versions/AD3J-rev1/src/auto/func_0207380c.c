@@ -17,18 +17,15 @@ extern void func_020648a0(u32 *p);
 extern s32 func_020646ec(s32 a, u8 *b, u32 *c);
 extern s32 func_020738c8(s32 a, u32 b, u32 c, s32 *d);
 
-u32 func_0207380c(s32 param_1, s32 param_2, u32 param_3, u32 param_4, s32 *param_5)
-{
+u32 func_0207380c(s32 param_1, s32 param_2, u32 param_3, u32 param_4, s32 *param_5) {
     s32 iVar1;
     Frame F;
     u32 *pl;
 
     func_020648a0(&F.l38);
     F.l40 = F.l38;
-    F.l3c = F.l34;
-    pl = &F.l40;
+    pl    = &F.l40;
     if (param_2 == 0) {
-        return 0;
     }
     iVar1 = func_020646ec(param_2, F.ab, pl);
     while (iVar1 != 0) {

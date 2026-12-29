@@ -14,8 +14,7 @@ extern s32 func_020352ec(u8 *p, s32 a);
 extern void func_02035e20(u8 *p);
 extern void func_0202f8a4(u8 *p);
 
-void func_0204a360(u8 *param_1)
-{
+void func_0204a360(u8 *param_1) {
     u8 *iVar2;
     s32 iVar3;
     s32 bVar1;
@@ -43,7 +42,7 @@ void func_0204a360(u8 *param_1)
         return;
     }
     if (iVar2 != NULL) {
-        s16 v = *(s16 *)(iVar2 + 0xe8);
+        s16 v = *(s16 *) (iVar2 + 0xe8);
         if (v < 0x289) {
             goto zero;
         }
@@ -51,9 +50,9 @@ void func_0204a360(u8 *param_1)
             bVar1 = 1;
             goto test;
         }
-zero:
+    zero:
         bVar1 = 0;
-test:
+    test:
         if (bVar1) {
             return;
         }

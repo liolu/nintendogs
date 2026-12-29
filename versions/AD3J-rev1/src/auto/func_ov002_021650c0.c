@@ -6,9 +6,8 @@ extern void func_0202649c(u8 *p);
 extern u8 func_0202554c(u8 *p);
 extern void func_0202d6f8(u8 *p, s32 v);
 
-void func_ov002_021650c0(u8 *p)
-{
-    *(s16 *)(p + 0x150) = 0x125;
+void func_ov002_021650c0(u8 *p) {
+    *(s16 *) (p + 0x150) = 0x125;
     func_0202649c(p);
     func_0202554c(p);
     func_0202d6f8(p, 1);

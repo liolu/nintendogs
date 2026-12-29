@@ -31,8 +31,8 @@ void func_020794b0(s32 *param_1, s32 param_2, u32 *param_3, u8 *param_4) {
             idx = uVar1 >> 1;
             goto T;
         } else {
-            uVar1 >>= 1;
             goto P;
+            uVar1 >>= 1;
         }
     } else {
         if (uVar1 & 3) {
@@ -81,8 +81,8 @@ void func_020794b0(s32 *param_1, s32 param_2, u32 *param_3, u8 *param_4) {
                 goto T;
             }
         } else {
-            uVar1 >>= 2;
             goto P;
+            uVar1 >>= 2;
         }
     }
 

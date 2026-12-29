@@ -10,7 +10,6 @@ extern void func_0203dc78(u8 *p, u32 v);
 void func_ov002_021652e0(u8 *param_1)
 {
     *(u16 *)(param_1 + 0x152) = 0x4f;
-    *(u16 *)(param_1 + 0x154) = 0x43;
     func_0202649c(param_1);
     func_0202554c(param_1);
     func_0202d6f8(param_1, 4);

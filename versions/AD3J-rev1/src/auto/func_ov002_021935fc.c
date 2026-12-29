@@ -30,7 +30,7 @@ void func_ov002_021935fc(u8 *param_1) {
             u8 *q;
             q                   = func_02106344() + 136;
             *(u32 *) (q + 0x6c) = 0;
-            func_0203e2b8(param_1, 0x413);
+            func_0203e2b8(param_1, 0x412);
             return;
         }
         return;

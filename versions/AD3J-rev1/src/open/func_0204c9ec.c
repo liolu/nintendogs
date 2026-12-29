@@ -10,10 +10,11 @@ extern s32 func_02035268(u8 *p, s32 a);
 extern s32 func_020351a0(u8 *p);
 extern void func_0203e280(u8 *p, s32 a, s32 b);
 
-typedef struct { u32 a, b, c; } Trio;
+typedef struct {
+    u32 a, b, c;
+} Trio;
 
-void func_0204c9ec(u8 *param_1, s32 param_2)
-{
+void func_0204c9ec(u8 *param_1, s32 param_2) {
     u32 uVar2;
     u16 sel;
     u32 *rng;
@@ -22,7 +23,7 @@ void func_0204c9ec(u8 *param_1, s32 param_2)
     if (param_2 == 0) {
         return;
     }
-    st = *(s32 *)(param_1 + 0x488);
+    st = *(s32 *) (param_1 + 0x488);
     if (st == 1) {
         goto caseS1;
     }
@@ -31,12 +32,12 @@ void func_0204c9ec(u8 *param_1, s32 param_2)
     }
     func_02038ef8(param_1);
     func_0202761c(param_2, param_1 + 0x278);
-    *(Trio *)(param_1 + 0x3d8) = *(Trio *)(param_1 + 0x278);
+    *(Trio *) (param_1 + 0x3d8) = *(Trio *) (param_1 + 0x278);
     func_02036fbc(param_1, 0x300);
-    rng = data_0214b484;
+    rng   = data_0214b484;
     uVar2 = *rng * 0x10dcd + 1;
-    *rng = uVar2;
-    sel = (u16)(((u32)(u16)uVar2 * 10u) >> 16);
+    *rng  = uVar2;
+    sel   = (u16) (((u32) (u16) uVar2 * 10u) >> 16);
     if (sel == 0) {
         goto c0;
     }
@@ -46,16 +47,16 @@ void func_0204c9ec(u8 *param_1, s32 param_2)
     return;
 c0:
     func_0203e280(param_1, 0, 0xa7);
-    *(s32 *)(param_1 + 0x488) = 1;
+    *(s32 *) (param_1 + 0x488) = 1;
     return;
 c1:
     func_0203e280(param_1, 0, 0xa8);
-    *(s32 *)(param_1 + 0x488) = 2;
+    *(s32 *) (param_1 + 0x488) = 2;
     return;
 caseS1:
     func_02038ef8(param_1);
     func_0202761c(param_2, param_1 + 0x278);
-    *(Trio *)(param_1 + 0x3d8) = *(Trio *)(param_1 + 0x278);
+    *(Trio *) (param_1 + 0x3d8) = *(Trio *) (param_1 + 0x278);
     if (func_02035268(param_1, 0x1a) != 0) {
         func_02036fbc(param_1, 0x300);
     }
@@ -63,13 +64,13 @@ caseS1:
         return;
     }
     func_0203e280(param_1, 0, 8);
-    *(s32 *)(param_1 + 0x488) = 0;
-    *(s32 *)(param_1 + 0x48c) = *(s32 *)(param_1 + 0x48c) + 1;
+    *(s32 *) (param_1 + 0x488) = 0;
+    *(s32 *) (param_1 + 0x48c) = *(s32 *) (param_1 + 0x48c) + 1;
     return;
 caseS2:
     func_02038ef8(param_1);
     func_0202761c(param_2, param_1 + 0x278);
-    *(Trio *)(param_1 + 0x3d8) = *(Trio *)(param_1 + 0x278);
+    *(Trio *) (param_1 + 0x3d8) = *(Trio *) (param_1 + 0x278);
     if (func_02035268(param_1, 0x12) != 0) {
         func_02036fbc(param_1, 0x300);
     }
@@ -77,7 +78,7 @@ caseS2:
         return;
     }
     func_0203e280(param_1, 0, 8);
-    *(s32 *)(param_1 + 0x488) = 0;
-    *(s32 *)(param_1 + 0x48c) = *(s32 *)(param_1 + 0x48c) + 1;
+    *(s32 *) (param_1 + 0x488) = 0;
+    *(s32 *) (param_1 + 0x48c) = *(s32 *) (param_1 + 0x48c) + 1;
     return;
 }

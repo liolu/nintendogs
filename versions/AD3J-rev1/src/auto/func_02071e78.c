@@ -37,7 +37,6 @@ void func_02071e78(void) {
     }
     for (i = 0; i < 32; i++) {
         func_0207d87c(data_0214f37c[i].l0, 12);
-        func_0207d87c(data_0214f37c[i].l1, 0);
         data_0214f37c[i].b20 = 127;
         data_0214f37c[i].x18 = 1;
         data_0214f37c[i].x1c = 0;

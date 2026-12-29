@@ -15,14 +15,13 @@ void func_02035e20(void *p);
 int func_02053d6c(void *p);
 void func_0203e2b8(void *p, int v);
 
-void func_0204bcec(void *param_1, void *param_2, int param_3)
-{
+void func_0204bcec(void *param_1, void *param_2, int param_3) {
     s32 iVar2;
     s32 iVar3;
     s32 done;
     s32 t;
 
-    if (param_2 != 0 && *(s16 *)((u8 *)param_2 + 0xe8) == 0x27f) {
+    if (param_2 != 0 && *(s16 *) ((u8 *) param_2 + 0xe8) == 0x27f) {
         func_02025808(param_1);
         iVar2 = 2;
         iVar3 = 1;
@@ -31,9 +30,9 @@ void func_0204bcec(void *param_1, void *param_2, int param_3)
         iVar3 = 0;
     }
     func_0204d950(param_1, param_2, param_3, iVar2, iVar3);
-    if (param_2 != 0 && *(u16 *)((u8 *)param_1 + 0x10a) == 0x1e) {
-        t = *(s8 *)((u8 *)param_1 + 0x88);
-        func_02035e14(param_2, (s16)t);
+    if (param_2 != 0 && *(u16 *) ((u8 *) param_1 + 0x10a) == 0x1e) {
+        t = *(s8 *) ((u8 *) param_1 + 0x88);
+        func_02035e14(param_2, (s16) t);
         func_02027044(param_2, 8);
     }
     func_02035710(param_1);
@@ -63,16 +62,16 @@ J:
     if (func_02053d6c(param_1) != 0) {
         return;
     }
-    if (*(s16 *)((u8 *)param_1 + 0xfa) != 0x19) {
+    if (*(s16 *) ((u8 *) param_1 + 0xfa) != 0x19) {
         goto L26;
     }
     func_0203e2b8(param_1, 0x27a);
-    *(u16 *)((u8 *)param_1 + 0xfa) = 0;
+    *(u16 *) ((u8 *) param_1 + 0xfa) = 0;
     return;
 L26:
-    if (*(s16 *)((u8 *)param_1 + 0xfa) != 0x1a) {
+    if (*(s16 *) ((u8 *) param_1 + 0xfa) != 0x1a) {
         return;
     }
     func_0203e2b8(param_1, 0x27b);
-    *(u16 *)((u8 *)param_1 + 0xfa) = 0;
+    *(u16 *) ((u8 *) param_1 + 0xfa) = 0;
 }

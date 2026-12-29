@@ -35,7 +35,7 @@ void func_02103ccc(u8 *param_1) {
     s32 jIV7;
     s32 kIdx;
 
-    base  = data_02153740 + 0x1dec;
+    base  = data_02153740 + 0xa5c;
     base  = (u8 *) ((u32) base + 0x528);
     iVar1 = *(s32 *) (base + 0xc);
     iVar2 = *(s32 *) (base + 8);

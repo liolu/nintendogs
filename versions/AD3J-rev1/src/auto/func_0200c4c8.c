@@ -22,25 +22,25 @@ void func_0200c4c8(u8 *param_1, u32 *param_2) {
     idx          = (u16) idx;
     switch (idx) {
         case 0:
-            if (*(s8 *) (param_1 + 0x91) == 0 && *(s8 *) (param_1 + 0x92) == 0) {
-                SwapByte(2, param_1 + 0x91);
+            if (*(s8 *) (param_1 + 0xaa) == 0 && *(s8 *) (param_1 + 0xab) == 0) {
+                SwapByte(2, param_1 + 0xaa);
             }
             break;
         case 1:
-            if (*(s8 *) (param_1 + 0x91) == 0 && *(s8 *) (param_1 + 0x92) == 0) {
-                SwapByte(2, param_1 + 0x92);
+            if (*(s8 *) (param_1 + 0xaa) == 0 && *(s8 *) (param_1 + 0xab) == 0) {
+                SwapByte(2, param_1 + 0xab);
             }
             break;
         case 2:
         case 3:
-            if (*(s8 *) (param_1 + 0x91) != 0) {
-                SwapByte(0, param_1 + 0x91);
+            if (*(s8 *) (param_1 + 0xaa) != 0) {
+                SwapByte(0, param_1 + 0xaa);
             }
             break;
         case 4:
         case 5:
-            if (*(s8 *) (param_1 + 0x92) != 0) {
-                SwapByte(0, param_1 + 0x92);
+            if (*(s8 *) (param_1 + 0xab) != 0) {
+                SwapByte(0, param_1 + 0xab);
             }
             break;
         default:
@@ -49,8 +49,8 @@ void func_0200c4c8(u8 *param_1, u32 *param_2) {
     dst = param_1;
     i   = 0;
     do {
-        if (*(s8 *) (param_1 + i + 0x91) == 2) {
-            *(Tri *) (dst + 1008) = *(Tri *) param_2;
+        if (*(s8 *) (param_1 + i + 0xaa) == 2) {
+            *(Tri *) (dst + 0x414) = *(Tri *) param_2;
         }
         i   = i + 1;
         dst = dst + 12;

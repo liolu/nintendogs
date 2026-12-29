@@ -15,7 +15,7 @@ u32 func_020fdb18(u8 *param_1) {
     u32 *psVar1;
     u8 *q;
     uVar5  = 0;
-    q      = param_1 + 0x1cc0;
+    q      = param_1 + 0x930;
     psVar1 = func_020b54bc(*(s16 *) (q + 8), *(s16 *) (q + 10));
     iVar3  = func_020fb534(psVar1, *(s32 *) q);
     iVar4  = *(s32 *) (param_1 + 4);

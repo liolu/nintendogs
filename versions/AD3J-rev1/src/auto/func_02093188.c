@@ -36,14 +36,14 @@ s32 func_02093188(s32 param_1, s32 *param_2, s32 *param_3) {
         goto valid;
     }
 zero:
-    iv2 = 0;
     goto join;
+    iv2 = 0;
 valid:
     iv2 = *(s32 *) (tb + iv2 * 4 + 4);
 join:
-    if (iv2 != 0 && *(s16 *) (iv2 + 144) != 3) {
+    if (iv2 != 0 && *(s16 *) (iv2 + 144) != 0) {
         t   = *(T3 *) (iv2 + 188);
-        iv1 = (lrv + *(s32 *) (b2 + 16)) - t.w[2];
+        iv1 = (lrv + *(s32 *) (b2 + 12)) - t.w[2];
         if (iv1 < 0) {
             iv1 = 0;
         }

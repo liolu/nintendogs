@@ -6,8 +6,7 @@ extern int data_02153740;
 extern s16 func_020894dc(int a, int b);
 extern int func_020894b4(int a, int b);
 
-void func_020b8c1c(int param_1, int param_2, u32 param_3)
-{
+void func_020b8c1c(int param_1, int param_2, u32 param_3) {
     int cnt;
     int iVar2;
     int iVar3;
@@ -15,18 +14,18 @@ void func_020b8c1c(int param_1, int param_2, u32 param_3)
     u32 sh;
 
     iVar2 = data_02153740 + 0xa5c + param_1 * 0x294;
-    iVar3 = *(int *)(*(int *)(iVar2 + 8) + param_2 * 8 + 0xc);
-    uVar1 = func_020894dc(*(int *)(iVar2 + 0xc), iVar3);
-    iVar2 = func_020894b4(*(int *)(data_02153740 + param_1 * 0x294 + 0xa68), iVar3);
-    cnt = 0;
+    iVar3 = *(int *) (*(int *) (iVar2 + 8) + param_2 * 8 + 0xc);
+    uVar1 = func_020894dc(*(int *) (iVar2 + 0xc), iVar3);
+    iVar2 = func_020894b4(*(int *) (data_02153740 + param_1 * 0x294 + 0xa68), iVar3);
+    cnt   = 0;
     if (uVar1 > 0) {
         do {
-            sh = param_3;
-            sh = sh & 0xf;
-            sh = sh << 12;
-            cnt = cnt + 1;
-            *(u32 *)(iVar2 + 4) = (*(u32 *)(iVar2 + 4) & 0xffff0fff) | sh;
-            iVar2 = iVar2 + 12;
-        } while (cnt < (int)uVar1);
+            sh                   = param_3;
+            sh                   = sh & 0xf;
+            sh                   = sh << 12;
+            cnt                  = cnt + 1;
+            *(u32 *) (iVar2 + 4) = (*(u32 *) (iVar2 + 4) & 0xffff0fff) | sh;
+            iVar2                = iVar2 + 12;
+        } while (cnt < (int) uVar1);
     }
 }

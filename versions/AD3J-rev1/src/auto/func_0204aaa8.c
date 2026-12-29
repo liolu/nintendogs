@@ -15,8 +15,7 @@ extern int func_020352ec(u8 *p, int a);
 extern void func_02035e20(u8 *p);
 extern int func_0202f8a4(u8 *p);
 
-void func_0204aaa8(u8 *param_1)
-{
+void func_0204aaa8(u8 *param_1) {
     int iVar2;
     int iVar3;
     int iv;
@@ -27,8 +26,8 @@ void func_0204aaa8(u8 *param_1)
     iVar2 = func_020360a0(param_1);
     if (iVar2 != 0) {
         func_02027630(iVar2, aiStack_18);
-        func_02069634((int *)(param_1 + 0x2a0), aiStack_18, (int *)(param_1 + 0x26c));
-        func_0202761c(iVar2, (u32 *)(param_1 + 0x3d8));
+        func_02069634((int *) (param_1 + 0x2a0), aiStack_18, (int *) (param_1 + 0x26c));
+        func_0202761c(iVar2, (u32 *) (param_1 + 0x3d8));
         func_02038edc(param_1);
         func_02036fbc(param_1, 0x302);
     }
@@ -49,7 +48,7 @@ void func_0204aaa8(u8 *param_1)
         goto L2f0;
     }
     if (iVar2 != 0) {
-        iv = *(s16 *)(iVar2 + 0xe8);
+        iv = *(s16 *) (iVar2 + 0xe8);
         if (iv < 642) {
             goto z1;
         }
@@ -78,7 +77,7 @@ void func_0204aaa8(u8 *param_1)
         if (bv == 0) {
             goto L12c;
         }
-        iv2 = *(s16 *)(iVar2 + 0xec);
+        iv2 = *(s16 *) (iVar2 + 0xec);
         if (iv2 < 642) {
             goto z3;
         }
@@ -110,7 +109,7 @@ L2f0:
     if (iVar2 != 0) {
         return;
     }
-    if (*(u16 *)(param_1 + 0x10a) > 120) {
+    if (*(u16 *) (param_1 + 0x10a) > 120) {
         func_02035e20(param_1);
         func_0202f8a4(param_1);
     }

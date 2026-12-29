@@ -20,8 +20,7 @@ extern void func_02035e20(int a);
 extern void func_0202f8a4(int a);
 extern void func_02052db0(int a);
 
-void func_0204aff8(int param_1)
-{
+void func_0204aff8(int param_1) {
     int iVar2;
     int iVar4;
     u32 uVar3;
@@ -33,25 +32,25 @@ void func_0204aff8(int param_1)
         func_0202761c(iVar2, param_1 + 0x278);
         func_02036fbc(param_1, 0x302);
     }
-    switch (*(s16 *)(param_1 + 0x150)) {
-    case 0x166:
-        uVar3 = func_020280ec(param_1);
-        func_02025034(param_1, 9, 0x11, (u32)((((s64)(s32)uVar3) * -630 + 0x800) >> 12));
-        iVar4 = func_020351a0(param_1);
-        if (iVar4 != 0) {
-            func_0203e280(param_1, 0, 0x17d);
-            func_02026b54(param_1);
-        }
-        break;
-    case 0x17d:
-        iVar4 = func_020351a0(param_1);
-        if (iVar4 != 0) {
-            func_0203e280(param_1, 0, 0x17e);
-            func_02026bcc(param_1);
-        }
-        break;
-    default:
-        break;
+    switch (*(s16 *) (param_1 + 0x150)) {
+        case 0x166:
+            uVar3 = func_020280ec(param_1);
+            func_02025034(param_1, 9, 0x11, (u32) ((((s64) (s32) uVar3) * -630 + 0x800) >> 12));
+            iVar4 = func_020351a0(param_1);
+            if (iVar4 != 0) {
+                func_0203e280(param_1, 0, 0x17d);
+                func_02026b54(param_1);
+            }
+            break;
+        case 0x17d:
+            iVar4 = func_020351a0(param_1);
+            if (iVar4 != 0) {
+                func_0203e280(param_1, 0, 0x17e);
+                func_02026bcc(param_1);
+            }
+            break;
+        default:
+            break;
     }
     func_02035710(param_1);
     iVar4 = func_020286ec(param_1, 0, 1);

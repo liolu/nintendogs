@@ -14,7 +14,7 @@ void func_0202d5f0(u8 *param_1, u32 param_2) {
     v5    = 1;
     cVar1 = (s8) param_1[136];
     if (cVar1 != func_021060cc()) {
-        if (cVar1 != (s8) (*(u8 **) &data_0214b484)[7]) {
+        if (cVar1 != (s8) (*(u8 **) &data_0214b484)[12]) {
             v5 = 0;
         }
     }
@@ -36,11 +36,11 @@ void func_0202d5f0(u8 *param_1, u32 param_2) {
             goto CD;
     }
 CD:
-    func_02105dbc(5, cVar1);
     goto TAIL;
+    func_02105dbc(5, cVar1);
 C1:
     if (*(u16 *) (param_1 + 242) == 28) {
-        func_02105dbc(11, cVar1);
+        func_02105dbc(5, cVar1);
     } else {
         func_02105dbc(7, cVar1);
     }
@@ -49,9 +49,9 @@ C2:
     func_02105dbc(9, cVar1);
     goto TAIL;
 C4:
-    func_02105dbc(13, cVar1);
+    func_02105dbc(11, cVar1);
 TAIL:
-    if ((s8) param_1[136] == (s8) (*(u8 **) &data_0214b484)[7]) {
+    if ((s8) param_1[136] == (s8) (*(u8 **) &data_0214b484)[12]) {
         q                   = (u8 *) func_02106344() + 136;
         *(u32 *) (q + 0x6c) = 1;
         return;

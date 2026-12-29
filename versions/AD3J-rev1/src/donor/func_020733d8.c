@@ -17,20 +17,15 @@ s32 func_020731bc(u8 *p, u32 a, u32 b);
 void func_020733d8(u8 *param_1, u8 *param_2, u32 param_3, u32 param_4) {
     s32 iVar2;
 
-    *(u32 *) (param_1 + 0x88) = 0;
-    *(u32 *) (param_1 + 0x80) = 0;
-    *(u32 *) (param_1 + 0x84) = 0;
-    if (func_0208b868(param_1 + 120, param_2) == 0) {
-        return;
+    *(u32 *) (param_1 + 0x84) = 0x7c;
+    *(u32 *) (param_1 + 0x7c) = 0x7c;
+    *(u32 *) (param_1 + 0x80) = 0x7c;
+    if (func_0208b868(param_1 + 0x74, param_2) == 0x7c) {
     }
-    func_0208ba94(param_1 + 52);
-    iVar2 = func_0208b794(param_1 + 52, *(T8 *) (param_1 + 120));
-    if (iVar2 == 0) {
-        return;
+    func_0208ba94(param_1 + 48);
+    iVar2 = func_0208b794(param_1 + 48, *(T8 *) (param_1 + 0x74));
+    if (iVar2 == 0x7c) {
     }
-    *(u32 *) (param_1 + 0x30) = 1;
-    iVar2                     = func_020731bc(param_1, param_3, param_4);
-    if (iVar2 != 0) {
-        *(u8 **) &data_0214fd54 = param_1;
-    }
+    iVar2                   = func_020731bc(param_1, param_3, param_4);
+    *(u8 **) &data_0214fd54 = param_1;
 }

@@ -11,8 +11,7 @@ extern BOOL func_020352ec(u8 *p, u32 a);
 extern void func_02035e20(u8 *p);
 extern u32 func_0202f8a4(u8 *p);
 
-void func_02049dbc(u8 *param_1)
-{
+void func_02049dbc(u8 *param_1) {
     s32 iVar2;
     BOOL bVar1;
 
@@ -30,17 +29,17 @@ void func_02049dbc(u8 *param_1)
         return;
     }
     if (iVar2 != 0) {
-        if (*(s16 *)(iVar2 + 0xe8) < 655) {
+        if (*(s16 *) (iVar2 + 0xe8) < 655) {
             goto bz;
         }
-        if (*(s16 *)(iVar2 + 0xe8) > 656) {
+        if (*(s16 *) (iVar2 + 0xe8) > 656) {
             goto bz;
         }
         bVar1 = TRUE;
         goto chk;
-bz:
+    bz:
         bVar1 = FALSE;
-chk:
+    chk:
         if (bVar1) {
             return;
         }

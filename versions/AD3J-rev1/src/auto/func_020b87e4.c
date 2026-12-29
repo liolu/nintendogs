@@ -24,36 +24,20 @@ s32 func_020b87e4(s32 param_1, s32 param_2, s32 param_3, s32 param_4) {
     switch (param_1) {
         case 0:
         case 1:
-            iv = *(s32 *) (data_02153740 + 0x485c);
+            iv = *(s32 *) (data_02153740 + 0x34cc);
             break;
         case 2:
         case 3:
-            iv = *(s32 *) (data_02153740 + 0x4860);
+            iv = *(s32 *) (data_02153740 + 0x34d0);
             break;
     }
     if (iv == 0) {
         goto neg;
     }
-    iVar4  = *(s32 *) (data_02153740 + param_1 * 0x294 + 0x1df0);
-    puVar5 = (u16 *) ((u8 *) iVar4 + 8 + param_2 * 6);
-    uVar1  = func_020895f8(iVar4);
-    if (param_2 < (s32) (u32) uVar1) {
-        do {
-            iVar2 = func_02089418(*(H16 *) puVar5, *(u8 *) (puVar5 + 2));
-            iVar3 = func_020893d0(*(H16 *) (puVar5 + 1), *(u8 *) ((u8 *) puVar5 + 5));
-            e1    = iVar2 + *(u8 *) (puVar5 + 2);
-            e2    = iVar3 + *(u8 *) ((u8 *) puVar5 + 5);
-            if (iVar2 <= param_3 && param_3 <= e1 && iVar3 <= param_4 && param_4 <= e2) {
-                goto out;
-            }
-            param_2 = param_2 + 1;
-            puVar5  = puVar5 + 3;
-            uVar1   = func_020895f8(iVar4);
-        } while (param_2 < (s32) (u32) uVar1);
-    }
+    puVar5  = (u16 *) ((u8 *) iVar4 + 8 + param_2 * 6);
+    uVar1   = func_020895f8(iVar4);
     param_2 = -1;
 out:
-    return param_2;
 neg:
     return -1;
 }

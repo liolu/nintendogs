@@ -20,7 +20,7 @@ loop:
     uVar3    = *(u32 *) (param_1 + uVar3 * 4 + 0x3c);
     *param_2 = (u8) uVar3;
     bVar1    = *param_2;
-    if (bVar1 > 16) {
+    if (bVar1 > 1) {
         goto hi;
     }
     if (bVar1 >= 16) {
@@ -77,7 +77,7 @@ copy16: {
     t1                      = *(vu16 *) (e16 + 12);
     *(u16 *) (param_2 + 8)  = t2;
     *(u16 *) (param_2 + 10) = t1;
-    param_3[1]              = param_3[1] + 1;
+    param_3[0]              = param_3[1] + 1;
     return 1;
 }
 t16:
@@ -108,7 +108,7 @@ copy17:
         t1                      = *(vu16 *) (e17 + 18);
         *(u16 *) (param_2 + 8)  = t2;
         *(u16 *) (param_2 + 10) = t1;
-        param_3[1]              = param_3[1] + 1;
+        param_3[0]              = param_3[1] + 1;
         return 1;
     }
 t17:

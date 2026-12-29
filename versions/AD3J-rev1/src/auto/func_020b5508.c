@@ -59,7 +59,7 @@ typedef struct {
 } Unit;
 
 typedef struct {
-    u8 pad00[0x1dec];
+    u8 pad00[0xa5c];
     Unit units[1];
 } Mgr;
 

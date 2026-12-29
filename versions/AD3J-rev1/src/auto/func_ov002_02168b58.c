@@ -7,7 +7,7 @@ u8 func_020254f0(u8 *p);
 void func_0202d6f8(u8 *p, u32 a);
 
 void func_ov002_02168b58(u8 *param_1) {
-    *(u16 *) (param_1 + 0x152) = 0x127;
+    *(u16 *) (param_1 + 0x150) = 0x150;
     func_02026b54(param_1);
     func_020254f0(param_1);
     func_0202d6f8(param_1, 0);

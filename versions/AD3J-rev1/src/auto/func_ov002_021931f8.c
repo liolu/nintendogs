@@ -19,7 +19,7 @@ void func_ov002_021931f8(u32 param_1, u8 *param_2) {
     if (*(u16 *) (param_2 + 0x96) > 1) {
         return;
     }
-    if (*(u16 *) (param_1 + 0xfc) <= 200) {
+    if (*(u16 *) (param_1 + 0x10a) <= 200) {
         return;
     }
     uVar8          = *data_0214b484 * 0x10dcd + 1;
@@ -34,7 +34,7 @@ void func_ov002_021931f8(u32 param_1, u8 *param_2) {
         if (iVar10 != *(s8 *) (param_1 + 0x88)) {
             iVar5 = (s32) func_01ffda04(iVar10);
             if (iVar5 != 0) {
-                iVar7 = *(s16 *) (iVar5 + 0xea);
+                iVar7 = *(s16 *) (iVar5 + 0xe8);
                 if (iVar7 < 960) {
                     goto lowrange;
                 }
@@ -47,7 +47,7 @@ void func_ov002_021931f8(u32 param_1, u8 *param_2) {
                     goto zero;
                 }
             chk:
-                if (*(s8 *) (iVar5 + 0xaf) == 2) {
+                if (*(s8 *) (iVar5 + 0xbc) == 2) {
                     bVar1 = bVar9;
                     goto test;
                 }

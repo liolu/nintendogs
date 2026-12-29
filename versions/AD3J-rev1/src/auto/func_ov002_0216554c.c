@@ -10,8 +10,7 @@ typedef struct {
 extern void func_0202649c(Obj *o);
 extern void func_0202554c(Obj *o);
 extern void func_0202d6f8(Obj *o, u32 a);
-void func_ov002_0216554c(Obj *param_1)
-{
+void func_ov002_0216554c(Obj *param_1) {
     param_1->state = 0x4f;
     func_0202649c(param_1);
     func_0202554c(param_1);

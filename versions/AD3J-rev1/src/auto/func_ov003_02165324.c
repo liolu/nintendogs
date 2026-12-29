@@ -4,7 +4,6 @@
 
 extern void func_ov003_02165390(int, int, int, int);
 
-void func_ov003_02165324(int param_1)
-{
+void func_ov003_02165324(int param_1) {
     func_ov003_02165390(param_1, 2, 0x4b0, 1);
 }

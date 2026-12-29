@@ -3,11 +3,11 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad[0x93];
+    u8 pad[0xac];
     u8 lock;
     u8 pad2[0x4];
     u8 b98;
-    u8 pad3[0xb9];
+    u8 pad3[0x9d];
     u16 state;
     u8 pad4[2];
     u16 state2;
@@ -26,5 +26,4 @@ void func_0201d458(Obj *o) {
     o->b98    = (u8) one;
     func_02026b54(o);
     func_02025cbc(o);
-    o->flags |= 2;
 }

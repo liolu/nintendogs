@@ -44,7 +44,7 @@ void func_ov011_02158110(s32 *param_1, s32 param_2, s32 param_3, u32 param_4) {
             iVar2     = func_020a54d4(0, param_1);
             puVar1[6] = iVar2;
             break;
-        case 6:
+        case 7:
             iVar2     = func_020a54d4(1, param_1);
             puVar1[6] = iVar2;
             break;

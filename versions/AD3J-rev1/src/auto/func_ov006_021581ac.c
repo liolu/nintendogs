@@ -32,7 +32,7 @@ void func_ov006_021581ac(u8 *param_1) {
         return;
     }
     iVar7 = data_ov006_0215bb60;
-    iVar4 = *(s32 *) (iVar7 + 0x24);
+    iVar4 = *(s32 *) (iVar7 + 0x2c);
     if (iVar4 == 1) {
         goto S1;
     }
@@ -49,8 +49,8 @@ S1:
     return;
 
 S2:
-    *(u16 *) (iVar7 + 0x3c)               = 0;
-    *(u16 *) (data_ov006_0215bb60 + 0x3e) = 0x65;
+    *(u16 *) (iVar7 + 0x44)               = 0;
+    *(u16 *) (data_ov006_0215bb60 + 0x46) = 0x65;
     cnt                                   = 1;
     mask                                  = func_0211f3a4();
     if (mask == 0x8000) {
@@ -82,32 +82,32 @@ E0:
     if (sc != 22) {
         goto L12c;
     }
-    if (*(s32 *) (data_ov006_0215bb60 + 0x2c) == 1) {
+    if (*(s32 *) (data_ov006_0215bb60 + 0x34) == 1) {
         return;
     }
-    *(s32 *) (data_ov006_0215bb60 + 0x2c) = 1;
-    *(u16 *) (data_ov006_0215bb60 + 0x28) = sc;
-    *(u16 *) (data_ov006_0215bb60 + 0x2a) = 30;
+    *(s32 *) (data_ov006_0215bb60 + 0x34) = 1;
+    *(u16 *) (data_ov006_0215bb60 + 0x30) = sc;
+    *(u16 *) (data_ov006_0215bb60 + 0x32) = 30;
     return;
 L12c:
     if (sc == 2) {
         return;
     }
-    if (*(s32 *) (data_ov006_0215bb60 + 0x2c) == 1) {
+    if (*(s32 *) (data_ov006_0215bb60 + 0x34) == 1) {
         return;
     }
-    *(s32 *) (data_ov006_0215bb60 + 0x2c) = 1;
-    *(u16 *) (data_ov006_0215bb60 + 0x28) = sc;
-    *(u16 *) (data_ov006_0215bb60 + 0x2a) = 30;
+    *(s32 *) (data_ov006_0215bb60 + 0x34) = 1;
+    *(u16 *) (data_ov006_0215bb60 + 0x30) = sc;
+    *(u16 *) (data_ov006_0215bb60 + 0x32) = 30;
     return;
 
 S3:
-    iVar4 = func_0211f864((u32) func_ov006_02157f14, (*(s32 *) (iVar7 + 0x54) == 1) ? (u16 *) (iVar7 + 0x58) : 0, &sStack_e);
+    iVar4 = func_0211f864((u32) func_ov006_02157f14, (*(s32 *) (iVar7 + 0x1) == 1) ? (u16 *) (iVar7 + 0x1) : 0, &sStack_e);
     if (iVar4 == 0) {
         return;
     }
     rp                                    = func_02120154();
     v3                                    = *(u16 *) (rp + 0x36);
-    *(u16 *) (data_ov006_0215bb60 + 0x3c) = v3;
+    *(u16 *) (data_ov006_0215bb60 + 0x44) = v3;
     return;
 }

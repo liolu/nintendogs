@@ -56,7 +56,7 @@ void func_ov002_02192598(u8 *param_1) {
     if (bVar2 != 0) {
         return;
     }
-    *(s32 *) (param_1 + 0x488) = *(s32 *) (param_1 + 0x488) + 1;
+    *(s32 *) (param_1 + 0x4ac) = *(s32 *) (param_1 + 0x4ac) + 1;
     if (*(u16 *) data_02153708 == 0x8003) {
         bVar2 = 0;
     } else if (*(s16 *) (param_1 + 0xfa) == 0x23) {
@@ -101,15 +101,5 @@ LAB_tail:
             return;
         }
     }
-    if (*(s8 *) (param_1 + 0xa0) != 0) {
-        if (*(u16 *) (param_1 + 0xfc) <= 150) {
-            return;
-        }
-        uVar5                  = *(s32 *) data_0214b484 * 0x10dcd + 1;
-        *(s32 *) data_0214b484 = uVar5;
-        if ((u16) (((u32) (u16) uVar5 * 3) >> 16) != 0) {
-            return;
-        }
-    }
-    func_0203e2b8(param_1, 0x3fe);
+    func_0203e2b8(param_1, 0x3fd);
 }

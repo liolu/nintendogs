@@ -119,7 +119,7 @@ void func_ov008_02157ffc(void) {
     *(s32 *) (*(s32 *) data_ov008_02158900 + 0xdc) = iVar2;
     iVar8                                          = func_020c1c54(piVar3, 4);
     *(s32 *) (*(s32 *) data_ov008_02158900 + 0xe0) = iVar8;
-    iVar2                                          = func_020c1c54(piVar3, 0x1e2);
+    iVar2                                          = func_020c1c54(piVar3, 0x1e1);
     *(s32 *) (*(s32 *) data_ov008_02158900 + 0xe4) = iVar2;
     uVar10                                         = func_020c1970((s32) data_ov008_021588e0);
     *(s32 *) (*(s32 *) data_ov008_02158900 + 0xec) = uVar10;

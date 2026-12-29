@@ -16,15 +16,14 @@ extern void func_020b27b0(int *p, u32 a, u32 b);
 extern void func_020b2f58(int *p, u32 a, u32 b);
 extern void func_020b2c00(int *p, u32 a, u32 b);
 
-void func_020b2628(int *param_1)
-{
+void func_020b2628(int *param_1) {
     int *psw;
     Ent *e;
     int iVar3;
     u32 uVar1;
     u32 uVar2;
 
-    e = (Ent *)((u8 *)param_1 + 56);
+    e     = (Ent *) ((u8 *) param_1 + 56);
     iVar3 = 0;
     do {
         if (0 < e->timer) {
@@ -34,18 +33,18 @@ void func_020b2628(int *param_1)
             }
         }
         iVar3 = iVar3 + 1;
-        e = e + 1;
+        e     = e + 1;
     } while (iVar3 < 10);
-    func_020b8b0c(2, 0xe, *(u16 *)((u8 *)param_1 + 0x886) < 0x1e);
-    *(u16 *)((u8 *)param_1 + 0x886) = *(u16 *)((u8 *)param_1 + 0x886) + 1;
-    if (*(u16 *)((u8 *)param_1 + 0x886) >= 60) {
-        *(u16 *)((u8 *)param_1 + 0x886) = 0;
+    func_020b8b0c(2, 0xe, *(u16 *) ((u8 *) param_1 + 0x886) < 0x1e);
+    *(u16 *) ((u8 *) param_1 + 0x886) = *(u16 *) ((u8 *) param_1 + 0x886) + 1;
+    if (*(u16 *) ((u8 *) param_1 + 0x886) >= 60) {
+        *(u16 *) ((u8 *) param_1 + 0x886) = 0;
     }
-    if (*(u16 *)((u8 *)param_1 + 0x32) != 0) {
-        *(u16 *)((u8 *)param_1 + 0x32) = *(u16 *)((u8 *)param_1 + 0x32) - 1;
+    if (*(u16 *) ((u8 *) param_1 + 0x32) != 0) {
+        *(u16 *) ((u8 *) param_1 + 0x32) = *(u16 *) ((u8 *) param_1 + 0x32) - 1;
         return;
     }
-    if (*(int *)(data_02153740 + 0x34d0) == 0) {
+    if (*(int *) (data_02153740 + 0x34d0) == 0) {
         return;
     }
     if (*param_1 != 1) {
@@ -53,24 +52,24 @@ void func_020b2628(int *param_1)
     }
     uVar1 = data_0214b024[0];
     uVar2 = data_0214b024[1];
-    psw = (int *)((u8 *)param_1 + 0x8cc);
-    if ((*(u16 *)(data_0214b024 + 2) & 2) == 0) {
+    psw   = (int *) ((u8 *) param_1 + 0x8cc);
+    if ((*(u16 *) (data_0214b024 + 2) & 2) == 0) {
         return;
     }
     switch (*psw) {
-    case 0:
-    case 1:
-    case 2:
-        func_020b27b0(param_1, uVar1, uVar2);
-        return;
-    case 3:
-    case 4:
-        func_020b2f58(param_1, uVar1, uVar2);
-        return;
-    case 5:
-    case 6:
-    case 7:
-        func_020b2c00(param_1, uVar1, uVar2);
-        return;
+        case 0:
+        case 1:
+        case 2:
+            func_020b27b0(param_1, uVar1, uVar2);
+            return;
+        case 3:
+        case 4:
+            func_020b2f58(param_1, uVar1, uVar2);
+            return;
+        case 5:
+        case 6:
+        case 7:
+            func_020b2c00(param_1, uVar1, uVar2);
+            return;
     }
 }

@@ -62,7 +62,7 @@ static inline void SubSet(Sub *s, void *p) {
     s->ptr = p;
 }
 static inline u8 *GetW(void) {
-    u8 *b = (u8 *) ((u32) data_02153740 + 0x1dec);
+    u8 *b = (u8 *) ((u32) data_02153740 + 0xa5c);
     return (u8 *) ((u32) b + 0x528);
 }
 static inline Sub *GetSub(u8 *w) {
@@ -94,10 +94,10 @@ void func_020b3f68(u8 *param_1, s32 param_2, s32 param_3) {
     u32 lo;
     u32 hi;
 
-    r5                                        = param_2;
-    r6                                        = param_1;
-    *(s32 *) (data_02153740 + 0x1000 + 0xd20) = r5;
-    pq                                        = r6 + 0x1c5c;
+    r5                                       = param_2;
+    r6                                       = param_1;
+    *(s32 *) (data_02153740 + 0x990 + 0xd20) = r5;
+    pq                                       = r6 + 0x8cc;
     if (param_3 != 0) {
         func_020ab41c();
     }
@@ -117,8 +117,8 @@ void func_020b3f68(u8 *param_1, s32 param_2, s32 param_3) {
     func_020b91bc(2, e1);
     one                                       = 1;
     *(s32 *) (r6 + 0x86c)                     = one;
-    *(s32 *) (data_02153740 + 0xc000 + 0x838) = 2;
-    *(s32 *) (data_02153740 + 0xc000 + 0x83c) = one;
+    *(s32 *) (data_02153740 + 0xb000 + 0x4a8) = 2;
+    *(s32 *) (data_02153740 + 0xb000 + 0x4ac) = one;
     func_020b8c1c(2, 0, 0);
     func_020b8c1c(2, one, 0);
     func_020b8c1c(2, 2, 0);
@@ -157,7 +157,7 @@ void func_020b3f68(u8 *param_1, s32 param_2, s32 param_3) {
     }
     func_020a8500(0, *(s32 *) (r6 + 0x14), 0);
     func_020b4488(r6);
-    w = (u8 *) ((u32) data_02153740 + 0x1dec);
+    w = (u8 *) ((u32) data_02153740 + 0xa5c);
     {
         u8 *w2 = (u8 *) ((u32) w + 0x528);
         SubSet((Sub *) ((u32) w2 + 0x24), r6 + 100);
@@ -175,9 +175,9 @@ void func_020b3f68(u8 *param_1, s32 param_2, s32 param_3) {
         case 0:
             *(s32 *) (r6 + 0x864) = 0;
             func_020b3688(r6, 1, 0);
+            break;
             *(s32 *) (r6 + 0x868) = 0;
             func_020b3688(r6, 0, 0);
-            break;
     }
     func_020b3ca0(r6);
     v = *(s32 *) (pq + 8);

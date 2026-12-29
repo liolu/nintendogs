@@ -7,8 +7,7 @@ extern void func_ov002_021770e8(u32 p, int a, int b, int c, int d, int e, int f,
 extern int func_020352c0(u32 p, int a);
 extern s32 func_020280ec(int p);
 
-void func_ov002_02176e2c(u32 param_1)
-{
+void func_ov002_02176e2c(u32 param_1) {
     int iVar1;
     s32 uVar2;
     s64 v;
@@ -19,8 +18,8 @@ void func_ov002_02176e2c(u32 param_1)
     if (iVar1 == 0) {
         return;
     }
-    uVar2 = func_020280ec(param_1);
-    v = (s64)uVar2 * (s64)-64 + 0x800;
-    *(u32 *)(param_1 + 0x25c) = (u32)(v >> 12);
-    *(int *)(param_1 + 0x264) = *(int *)(param_1 + 0x25c) * -0x10;
+    uVar2                      = func_020280ec(param_1);
+    v                          = (s64) uVar2 * (s64) -64 + 0x800;
+    *(u32 *) (param_1 + 0x25c) = (u32) (v >> 12);
+    *(int *) (param_1 + 0x264) = *(int *) (param_1 + 0x25c) * -0x10;
 }

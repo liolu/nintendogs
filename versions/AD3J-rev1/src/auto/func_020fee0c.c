@@ -18,7 +18,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x68];
-    Entry entries[70];          /* 0x68 */
+    Entry entries[55];          /* 0x68 */
     u8 pad1[0x940 - 0x68 - 70 * 0x20];
     Item items[70];             /* 0x940 */
 } Sub;
@@ -72,7 +72,7 @@ void func_020fee0c(s32 x, s32 idx) {
     x5  = (u16) (x + 5);
     x6  = (u16) (x + 6);
     n   = idx;
-    if (idx < 0 || idx >= 70) {
+    if (idx < 0 || idx >= 55) {
         n = 0;
     }
     e = &s->entries[n];

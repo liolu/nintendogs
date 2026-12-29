@@ -8,18 +8,17 @@ extern void func_02069634(u32 *a, u8 *b, u32 *c);
 extern void func_ov002_021868b4(u8 *p, s32 a, s32 b, u8 *c, s32 d, s32 e);
 extern void func_0203e280(u8 *p, s32 a, s32 b);
 
-void func_ov002_021857dc(u8 *param_1)
-{
+void func_ov002_021857dc(u8 *param_1) {
     u32 aiStack_18[4];
 
     func_02092ee8(data_0214b480, aiStack_18, param_1 + 0x2dc);
     func_02069634(aiStack_18, param_1 + 0x2dc, aiStack_18);
     func_ov002_021868b4(param_1, 8, 0x7f, param_1 + 0x360, 0x14d2, 2);
-    if (*(u16 *)(param_1 + 0x12c) > 0x1e) {
+    if (*(u16 *) (param_1 + 0x12c) > 0x1e) {
         func_0203e280(param_1, 0, 0x18f);
         return;
     }
-    if (*(s16 *)(param_1 + 0xec) == 0x106) {
+    if (*(s16 *) (param_1 + 0xec) == 0x106) {
         func_0203e280(param_1, 0, 0x18d);
     }
 }

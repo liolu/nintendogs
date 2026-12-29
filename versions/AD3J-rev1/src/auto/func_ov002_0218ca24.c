@@ -42,15 +42,15 @@ void func_ov002_0218ca24(u8 *param_1, s32 param_2, s32 param_3, s32 param_4, s32
     s32 aQ[3];
 
     iVar4 = (u8 *) func_02035ff4(param_1);
-    iVar7 = *(s32 *) (param_1 + 0x484) >> 3;
+    iVar7 = *(s32 *) (param_1 + 0x4a8) >> 3;
     func_0202f588(param_1);
     if (*(s16 *) (iVar4 + 0x96) == 6) {
         func_0210b74c((s32) iVar4, aP);
     } else {
         *(T3 *) aP = *(T3 *) (data_02153720 + 0x9c);
     }
-    *(T3 *) (param_1 + 0x3b4) = *(T3 *) aP;
-    func_02069634((s32 *) (param_1 + 0x3b4), (s32 *) (param_1 + 0x2c4), aV);
+    *(T3 *) (param_1 + 0x3d8) = *(T3 *) aP;
+    func_02069634((s32 *) (param_1 + 0x3d8), (s32 *) (param_1 + 0x2dc), aV);
     {
         u32 v3, v2;
         v2                       = *(vu32 *) (data_02150330 + 0x58);
@@ -84,10 +84,10 @@ void func_ov002_0218ca24(u8 *param_1, s32 param_2, s32 param_3, s32 param_4, s32
     aRes[6] = ((s32) ((((s64) (s32) (aT[6])) * (s32) (uVar5) + 0x800) >> 12));
     aRes[7] = ((s32) ((((s64) (s32) (aT[7])) * (s32) (uVar5) + 0x800) >> 12));
     aRes[8] = ((s32) ((((s64) (s32) (aT[8])) * (s32) (uVar5) + 0x800) >> 12));
-    func_01ff832c(0x2008, &aRes[0], (s32 *) (param_1 + 0x2c4), (s32 *) (param_1 + 0x3b4));
-    func_01ff832c(0x300c, &aRes[3], (s32 *) (param_1 + 0x3b4), (s32 *) (param_1 + 0x3b4));
-    func_02069668(&aRes[6], (s32 *) (param_1 + 0x3b4), (s32 *) (param_1 + 0x3b4));
-    func_02069634(aP, (s32 *) (param_1 + 0x2e8), aV);
+    func_01ff832c(0x2008, &aRes[0], (s32 *) (param_1 + 0x2dc), (s32 *) (param_1 + 0x3d8));
+    func_01ff832c(0x300c, &aRes[3], (s32 *) (param_1 + 0x3d8), (s32 *) (param_1 + 0x3d8));
+    func_02069668(&aRes[6], (s32 *) (param_1 + 0x3d8), (s32 *) (param_1 + 0x3d8));
+    func_02069634(aP, (s32 *) (param_1 + 0x300), aV);
     uVar5 = func_020695f0(&aT[0], aV);
     if (param_3 != 0) {
         uVar6                      = func_020280ec(param_1);
@@ -118,8 +118,8 @@ void func_ov002_0218ca24(u8 *param_1, s32 param_2, s32 param_3, s32 param_4, s32
         *(s32 *) (param_1 + 0x268) = *(s32 *) (param_1 + 0x268) + (aV[2] >> 6);
     }
     func_0201419c(param_1, param_2);
-    func_020ead18(param_1 + 0x95c, 0x27);
-    *(s32 *) (param_1 + 0x48c) = *(s32 *) (param_1 + 0x48c) - 1;
+    func_020ead18(param_1 + 0x958, 0x27);
+    *(s32 *) (param_1 + 0x4b0) = *(s32 *) (param_1 + 0x4b0) - 1;
     iVar7                      = func_ov002_021939d8(param_1);
     if (iVar7 != 0) {
         return;
@@ -132,11 +132,11 @@ void func_ov002_0218ca24(u8 *param_1, s32 param_2, s32 param_3, s32 param_4, s32
         func_02035e20(param_1);
         return;
     }
-    if (*(s32 *) (param_1 + 0x48c) > 0) {
+    if (*(s32 *) (param_1 + 0x4b0) > 0) {
         goto L4e4;
     }
     func_02027e2c(param_1, 5, 0x19);
-    func_0203e2b8(param_1, 0x415);
+    func_0203e2b8(param_1, 0x414);
     return;
 L4e4:
     if (param_5 == 0) {
@@ -156,13 +156,10 @@ L4e4:
     func_0203e2b8(param_1, 0x419);
     return;
 L41a:
-    func_0203e2b8(param_1, 0x41a);
+    func_0203e2b8(param_1, 0x418);
     return;
 LCHK:
-    if (uVar5 <= 0) {
-        goto L41b;
-    }
-    func_0203e2b8(param_1, 0x41c);
+    func_0203e2b8(param_1, 0x41a);
     return;
 L41b:
     func_0203e2b8(param_1, 0x41b);

@@ -20,22 +20,22 @@ void func_020ff324(s32 *param_1) {
     int iVar4;
     s16 *psVar5;
 
-    psVar5 = (s16 *) ((u8 *) param_1 + 0x1ce8);
+    psVar5 = (s16 *) ((u8 *) param_1 + 0x958);
     switch (param_1[1]) {
         case 0: {
             s32 bVar2;
             u32 bVar1;
-            if (*(s32 *) ((u8 *) data_02153740 + 0x48b8) == 1) {
+            if (*(s32 *) ((u8 *) data_02153740 + 0x3528) == 1) {
                 u32 bVar1;
                 s32 bVar2;
-                param_1[1]                         = 3;
-                bVar1                              = data_0214b024[1];
-                bVar2                              = data_0214b024[0];
-                *(u16 *) ((u8 *) param_1 + 0x1c18) = bVar2;
-                *(u16 *) ((u8 *) param_1 + 0x1c1a) = bVar1;
+                param_1[1]                        = 3;
+                bVar1                             = data_0214b024[1];
+                bVar2                             = data_0214b024[0];
+                *(u16 *) ((u8 *) param_1 + 0x888) = bVar2;
+                *(u16 *) ((u8 *) param_1 + 0x88a) = bVar1;
                 return;
             }
-            if (*(s32 *) ((u8 *) data_02153740 + 0x4860) == 0) {
+            if (*(s32 *) ((u8 *) data_02153740 + 0x3000) == 0) {
                 return;
             }
             bVar2 = data_0214b024[0];
@@ -75,8 +75,8 @@ void func_020ff324(s32 *param_1) {
             func_020b8ce8(2, (u16) (*psVar5 + 9), 2, 2);
             func_020b8ce8(2, (u16) (*psVar5 * 2 + 12), 2, 2);
             func_020b8ce8(2, (u16) (*psVar5 * 2 + 13), 2, 2);
-            *(u16 *) ((u8 *) param_1 + 0x1c18) = bVar2;
-            *(u16 *) ((u8 *) param_1 + 0x1c1a) = (u16) bVar1;
+            *(u16 *) ((u8 *) param_1 + 0x888) = bVar2;
+            *(u16 *) ((u8 *) param_1 + 0x88a) = (u16) bVar1;
             func_020af728(0);
             return;
         }
@@ -103,7 +103,7 @@ void func_020ff324(s32 *param_1) {
             func_02105f84(*psVar5);
             return;
         case 3:
-            if (*(s32 *) ((u8 *) data_02153740 + 0x48bc) != 1) {
+            if (*(s32 *) ((u8 *) data_02153740 + 0x352c) != 1) {
                 return;
             }
             func_020ae700(4);

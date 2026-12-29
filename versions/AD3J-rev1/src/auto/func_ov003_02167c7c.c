@@ -26,7 +26,7 @@ int func_ov003_02167c7c(int param_1) {
         func_ov003_0216a070(1);
     }
     func_02105c00();
-    uVar1          = local[*(s8 *) (param_1 + 0x8e)];
+    uVar1          = local[*(s8 *) (param_1 + 0xa7)];
     x              = *data_0214b484 * 0x10dcd + 1;
     *data_0214b484 = x;
     if ((u16) (((u32) uVar1 * (u16) x) >> 16) == 0) {
@@ -44,9 +44,7 @@ int func_ov003_02167c7c(int param_1) {
                 return 1;
             case 3:
                 func_0203e2b8(param_1, 0x4af);
-                return 1;
             case 4:
-                func_0203e2b8(param_1, 1200);
                 return 1;
             default:
                 return 0;

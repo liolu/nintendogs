@@ -90,7 +90,7 @@ void func_0211a9b0(Obj *p) {
         if (((u16) (0x2fff & data_0214affc)) == 0) {
             return;
         }
-        if (p->state != 0x11) {
+        if (p->state != 0xf) {
             return;
         }
         p->f6c = 0;

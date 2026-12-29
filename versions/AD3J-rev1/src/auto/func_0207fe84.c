@@ -67,10 +67,10 @@ void func_0207fe84(void) {
     data_02153348.current  = &data_02153430;
 
     stackLo = (((u32) data_00001400) <= 0)
-                  ? (void *) (0x027c0be0 - ((u32) data_00001400))
-                  : (void *) ((u32) (((u32) data_027c0000 + 0x3f80) - ((u32) data_00000c00)) - ((u32) data_00001400));
+                  ? (void *) (0x27c0c80 - ((u32) data_00001400))
+                  : (void *) ((u32) (((u32) data_027c0000 + 0x3fc0) - ((u32) data_00000c00)) - ((u32) data_00001400));
 
-    data_02153430.stackBottom        = (u32) (((u32) data_027c0000 + 0x3f80) - ((u32) data_00000c00));
+    data_02153430.stackBottom        = (u32) (((u32) data_027c0000 + 0x3fc0) - ((u32) data_00000c00));
     data_02153430.stackTop           = (u32) stackLo;
     data_02153430.stackWarningOffset = 0;
 

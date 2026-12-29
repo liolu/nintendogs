@@ -11,28 +11,27 @@ extern s32 func_0202373c(u8 *p);
 extern u16 *func_020240d0(u8 *p, s32 v);
 extern u8 func_020290d8(u8 *p, s32 a, s32 b);
 
-u32 func_ov002_0216e2e8(u8 *param_1)
-{
+u32 func_ov002_0216e2e8(u8 *param_1) {
     s32 iVar2;
     u16 *psVar3;
     u8 bVar1;
 
-    iVar2 = func_ov002_02170464(param_1, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 10);
+    iVar2 = func_ov002_02170464(param_1, 0, 0x1ed, 0x1ee, 0x1f9, 0x1fa, 10);
     if (iVar2 == 0) {
-        return (u32)iVar2;
+        return (u32) iVar2;
     }
     iVar2 = func_02039764(param_1);
     if (iVar2 != 0) {
-        iVar2 = (s32)func_02106344() + 136;
-        *(u32 *)(iVar2 + 0x6c) = 0;
-        func_02105dbc(2, (s16)*(s8 *)(param_1 + 0x88));
+        iVar2                   = (s32) func_02106344() + 136;
+        *(u32 *) (iVar2 + 0x6c) = 0;
+        func_02105dbc(2, (s16) * (s8 *) (param_1 + 0x88));
     }
     func_0203e2b8(param_1, 0);
-    iVar2 = func_0202373c(param_1);
+    iVar2  = func_0202373c(param_1);
     psVar3 = func_020240d0(param_1, iVar2);
     if (psVar3 == NULL) {
-        return (u32)(u32)psVar3;
+        return (u32) (u32) psVar3;
     }
-    bVar1 = func_020290d8(param_1, (s16)(psVar3[0] + 0xc), *((u8 *)psVar3 + 0x28));
+    bVar1 = func_020290d8(param_1, (s16) (psVar3[0] + 0xc), *((u8 *) psVar3 + 0x28));
     return bVar1;
 }

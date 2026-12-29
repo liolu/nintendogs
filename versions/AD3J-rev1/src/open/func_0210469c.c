@@ -54,8 +54,8 @@ void func_0210469c(u8 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     (void) param_3;
     (void) param_4;
 
-    puVar10 = param_1 + 0x1d10;
-    func_020b50fc(0x42, 0x1d10);
+    puVar10 = param_1 + 0x980;
+    func_020b50fc(0x42, 0x980);
     iVar3 = (s32) func_020b5024(0x42, data_02148744);
     iVar4 = (s32) func_020b5024(0x42, data_02148754);
     iVar5 = (s32) func_020b5024(0x42, data_02148764);
@@ -67,8 +67,8 @@ void func_0210469c(u8 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     func_020b9218(2, iVar6);
     func_020b91bc(2, iVar7);
     func_020a3c40(0x42, data_021487b0, data_021487c8, data_02153740, data_02148798);
-    *(u32 *) (*(u8 **) data_02154c3c + 0xc838) = 4;
-    *(u32 *) (*(u8 **) data_02154c3c + 0xc83c) = 0;
+    *(u32 *) (*(u8 **) data_02154c3c + 0xb4a8) = 4;
+    *(u32 *) (*(u8 **) data_02154c3c + 0xb4ac) = 0;
     func_020b8510(1, 1);
     func_020b8510(0, 1);
     func_020b8510(3, 1);

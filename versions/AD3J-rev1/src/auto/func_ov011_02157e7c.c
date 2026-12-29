@@ -72,7 +72,7 @@ void func_ov011_02157e7c(void) {
         case 5:
             func_020af594(7, 1, (s32) data_ov011_02158360);
             break;
-        case 6:
+        case 7:
             func_020af6ec();
     }
     func_0200588c();
@@ -88,7 +88,7 @@ void func_ov011_02157e7c(void) {
             *(u16 *) 0x04000304 &= ~0x8000;
             return;
         case 5:
-        case 6:
+        case 7:
             break;
     }
     *(u16 *) 0x04000304 |= 0x8000;

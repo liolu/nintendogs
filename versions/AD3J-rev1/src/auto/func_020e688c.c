@@ -18,7 +18,7 @@ extern void func_020f07b4(u32 a);
 
 void func_020e688c(s32 *param_1) {
     s32 iVar4;
-    s32 *p4 = param_1 + 0x740;
+    s32 *p4 = param_1 + 0x25c;
     u32 bVar1, bVar2;
     u32 bVar3;
 
@@ -44,7 +44,6 @@ void func_020e688c(s32 *param_1) {
                 func_020bdca0(param_1 + 3, (s16) bVar1, (s16) bVar2);
                 param_1[0x12] = 0;
                 param_1[1]    = 1;
-                func_020af728(0);
                 func_020f07b4(0x2a);
                 return;
             }
@@ -67,7 +66,7 @@ void func_020e688c(s32 *param_1) {
             param_1[1] = 3;
             return;
         case 2:
-            if (*(s32 *) (data_02153740 + 0x48bc) != 1) {
+            if (*(s32 *) (data_02153740 + 0x352c) != 1) {
                 return;
             }
             param_1[0x12] = -1;

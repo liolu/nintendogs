@@ -16,7 +16,7 @@ extern void func_020416f8(u8 *p);
 extern void func_02084980(s32 a, s32 b, void *c);
 
 void func_0203ae9c(u8 *param_1) {
-    s16 asStack_20[10];
+    s16 asStack_20[24];
     u8 *obj;
     s32 sVar1;
     s32 iVar8;
@@ -27,11 +27,11 @@ void func_0203ae9c(u8 *param_1) {
     u32 uVar10;
     s32 iVar3;
 
-    obj                = *(u8 **) (param_1 + 0x9e8);
+    obj                = *(u8 **) (param_1 + 0x9e4);
     sVar1              = *(s16 *) (obj + 0x26) >> 9;
     *(H9 *) asStack_20 = *(H9 *) data_021384c4;
 
-    iVar6 = *(s16 *) (data_02133bdc + data_021340c4[*(s16 *) (param_1 + 0xea)] * 8);
+    iVar6 = *(s16 *) (data_02133bdc + data_021340c4[*(s16 *) (param_1 + 0xe8)] * 8);
     if (iVar6 < 0) {
         goto L_90;
     }
@@ -46,50 +46,50 @@ L_88:
     }
 L_90:
     iVar6                    = (s16) (iVar6 + *(s16 *) (obj + 0x18));
-    *(u8 *) (param_1 + 0xd2) = 1;
+    *(u8 *) (param_1 + 0x8b) = 1;
     if (iVar6 < 0) {
         iVar6 = 0;
     }
     if (iVar6 > 10000) {
         iVar6 = 10000;
     }
-    *(s16 *) (*(u8 **) (param_1 + 0x9e8) + 0x18) = (s16) iVar6;
+    *(s16 *) (*(u8 **) (param_1 + 0x9e4) + 0x18) = (s16) iVar6;
 L_c4:
-    iVar6                    = *(s16 *) (data_02133bde + data_021340c4[*(s16 *) (param_1 + 0xea)] * 8);
-    iVar6                    = (s16) (iVar6 + *(s16 *) (*(u8 **) (param_1 + 0x9e8) + 0x1a));
-    *(u8 *) (param_1 + 0xd2) = 1;
+    iVar6                    = *(s16 *) (data_02133bde + data_021340c4[*(s16 *) (param_1 + 0xe8)] * 8);
+    iVar6                    = (s16) (iVar6 + *(s16 *) (*(u8 **) (param_1 + 0x9e4) + 0x1a));
+    *(u8 *) (param_1 + 0x8b) = 1;
     if (iVar6 < 0) {
         iVar6 = 0;
     }
     if (iVar6 > 10000) {
         iVar6 = 10000;
     }
-    *(s16 *) (*(u8 **) (param_1 + 0x9e8) + 0x1a) = (s16) iVar6;
-    iVar6                                        = asStack_20[*(s8 *) (param_1 + 0x8d)];
-    iVar6                                        = (s16) (iVar6 + *(s16 *) (*(u8 **) (param_1 + 0x9e8) + 0x22));
-    *(u8 *) (param_1 + 0xd2)                     = 1;
+    *(s16 *) (*(u8 **) (param_1 + 0x9e4) + 0x1a) = (s16) iVar6;
+    iVar6                                        = asStack_20[*(s8 *) (param_1 + 0xa6)];
+    iVar6                                        = (s16) (iVar6 + *(s16 *) (*(u8 **) (param_1 + 0x9e4) + 0x22));
+    *(u8 *) (param_1 + 0x8b)                     = 1;
     if (iVar6 < 0) {
         iVar6 = 0;
     }
     if (iVar6 > 10000) {
         iVar6 = 10000;
     }
-    *(s16 *) (*(u8 **) (param_1 + 0x9e8) + 0x22) = (s16) iVar6;
+    *(s16 *) (*(u8 **) (param_1 + 0x9e4) + 0x22) = (s16) iVar6;
     func_020416f8(param_1);
-    if (*(u16 *) (param_1 + 0x112) != 0) {
-        *(u16 *) (param_1 + 0x112) = *(u16 *) (param_1 + 0x112) - 1;
+    if (*(u16 *) (param_1 + 0x120) != 0) {
+        *(u16 *) (param_1 + 0x120) = *(u16 *) (param_1 + 0x120) - 1;
     }
     i = 0;
     do {
         u8 *q1 = param_1 + i * 2;
-        sVar4  = *(s16 *) (q1 + 0x144);
+        sVar4  = *(s16 *) (q1 + 0x14c);
         if (sVar4 > 0) {
-            *(s16 *) (q1 + 0x144) = sVar4 - 1;
+            *(s16 *) (q1 + 0x14c) = sVar4 - 1;
         }
         {
             u8 *q2 = (u8 *) ((u32) param_1 + (u32) i * 2);
-            if (*(s16 *) (q2 + 0x144) == 0) {
-                *(s16 *) (q2 + 0x140) = -1;
+            if (*(s16 *) (q2 + 0x14c) == 0) {
+                *(s16 *) (q2 + 0x148) = -1;
             }
         }
         i = (s16) (i + 1);
@@ -97,11 +97,11 @@ L_c4:
     if (sVar1 >= 5) {
         return;
     }
-    if (*(u16 *) (param_1 + 0x10a) == 0) {
+    if (*(u16 *) (param_1 + 0x118) == 0) {
         goto L_230;
     }
-    *(u16 *) (param_1 + 0x10a) = *(u16 *) (param_1 + 0x10a) - 1;
-    if (*(u16 *) (param_1 + 0x10a) != 0) {
+    *(u16 *) (param_1 + 0x118) = *(u16 *) (param_1 + 0x118) - 1;
+    if (*(u16 *) (param_1 + 0x118) != 0) {
         return;
     }
     {
@@ -113,5 +113,5 @@ L_c4:
 L_230:
     uVar10                     = *data_0214b484 * 0x10dcd + 1;
     *data_0214b484             = uVar10;
-    *(u16 *) (param_1 + 0x10a) = (u16) ((sVar1 + 1) * 40 + (u16) ((((u16) uVar10) * 13u) >> 16));
+    *(u16 *) (param_1 + 0x118) = (u16) ((sVar1 + 1) * 40 + (u16) ((((u16) uVar10) * 13u) >> 16));
 }

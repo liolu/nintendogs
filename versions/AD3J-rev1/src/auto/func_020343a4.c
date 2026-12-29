@@ -54,7 +54,7 @@ L80:
 
 c0: {
     s32 x98 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (98)));
-    s32 x82 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (82)));
+    s32 x82 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (0x50)));
     u8 *t1;
     s32 x1;
     s32 a24;
@@ -70,14 +70,14 @@ c0: {
         goto c0y;
     }
     a24 = (*(volatile s16 *) ((u8 *) (t1) + (24)));
-    b78 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (78)));
+    b78 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (2)));
     if (b78 < a24 - 1) {
         goto c0x;
     }
     x1 = 1;
     goto c0j;
 c0y:
-    if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (78))) <= 1) {
+    if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (2))) <= 1) {
         x1 = 1;
         goto c0j;
     }
@@ -94,12 +94,12 @@ g1: {
     s32 f;
     s32 g;
     q   = (u8 *) p + 256;
-    x82 = (*(volatile s16 *) ((u8 *) (q) + (82)));
+    x82 = (*(volatile s16 *) ((u8 *) (q) + (0x50)));
     x98 = (*(volatile s16 *) ((u8 *) (q) + (98)));
     if (x98 != x82) {
         goto g1a0;
     }
-    f = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    f = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (f >= 25) {
         f = 1;
         goto g1a1;
@@ -115,7 +115,7 @@ g1a1:
         goto g1b0;
     }
     q = (u8 *) p + 256;
-    g = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    g = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (g <= 50) {
         g = 1;
         goto g1b1;
@@ -135,12 +135,12 @@ g3: {
     s32 f;
     s32 g;
     q   = (u8 *) p + 256;
-    x82 = (*(volatile s16 *) ((u8 *) (q) + (82)));
+    x82 = (*(volatile s16 *) ((u8 *) (q) + (0x50)));
     x98 = (*(volatile s16 *) ((u8 *) (q) + (98)));
     if (x98 != x82) {
         goto g3a0;
     }
-    f = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    f = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (f >= 10) {
         f = 1;
         goto g3a1;
@@ -156,8 +156,8 @@ g3a1:
         goto g3b0;
     }
     q = (u8 *) p + 256;
-    g = (*(volatile s16 *) ((u8 *) (q) + (78)));
-    if (g <= 39) {
+    g = (*(volatile s16 *) ((u8 *) (q) + (2)));
+    if (g <= 1) {
         g = 1;
         goto g3b1;
     }
@@ -176,12 +176,12 @@ g5: {
     s32 f;
     s32 g;
     q   = (u8 *) p + 256;
-    x82 = (*(volatile s16 *) ((u8 *) (q) + (82)));
+    x82 = (*(volatile s16 *) ((u8 *) (q) + (0x50)));
     x98 = (*(volatile s16 *) ((u8 *) (q) + (98)));
     if (x98 != x82) {
         goto g5a0;
     }
-    f = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    f = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (f >= 10) {
         f = 1;
         goto g5a1;
@@ -197,7 +197,7 @@ g5a1:
         goto g5b0;
     }
     q = (u8 *) p + 256;
-    g = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    g = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (g <= 37) {
         g = 1;
         goto g5b1;
@@ -217,12 +217,12 @@ g7: {
     s32 f;
     s32 g;
     q   = (u8 *) p + 256;
-    x82 = (*(volatile s16 *) ((u8 *) (q) + (82)));
+    x82 = (*(volatile s16 *) ((u8 *) (q) + (0x50)));
     x98 = (*(volatile s16 *) ((u8 *) (q) + (98)));
     if (x98 != x82) {
         goto g7a0;
     }
-    f = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    f = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (f >= 10) {
         f = 1;
         goto g7a1;
@@ -238,7 +238,7 @@ g7a1:
         goto g7b0;
     }
     q = (u8 *) p + 256;
-    g = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    g = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (g <= 50) {
         g = 1;
         goto g7b1;
@@ -253,7 +253,7 @@ g7r:
 
 s8: {
     s32 x98 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (98)));
-    s32 x82 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (82)));
+    s32 x82 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (0x50)));
     u8 *t1;
     s32 x1;
     s32 a24;
@@ -269,14 +269,14 @@ s8: {
         goto s8y;
     }
     a24 = (*(volatile s16 *) ((u8 *) (t1) + (24)));
-    b78 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (78)));
+    b78 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (2)));
     if (b78 < a24 - 1) {
         goto s8x;
     }
     x1 = 1;
     goto s8j;
 s8y:
-    if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (78))) <= 1) {
+    if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (2))) <= 1) {
         x1 = 1;
         goto s8j;
     }
@@ -293,12 +293,12 @@ g9: {
     s32 f;
     s32 g;
     q   = (u8 *) p + 256;
-    x82 = (*(volatile s16 *) ((u8 *) (q) + (82)));
+    x82 = (*(volatile s16 *) ((u8 *) (q) + (0x50)));
     x98 = (*(volatile s16 *) ((u8 *) (q) + (98)));
     if (x98 != x82) {
         goto g9a0;
     }
-    f = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    f = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (f >= 16) {
         f = 1;
         goto g9a1;
@@ -314,7 +314,7 @@ g9a1:
         goto g9b0;
     }
     q = (u8 *) p + 256;
-    g = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    g = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (g <= 26) {
         g = 1;
         goto g9b1;
@@ -329,12 +329,12 @@ g9r:
 
 z10: {
     s32 x98 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (98)));
-    s32 x82 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (82)));
+    s32 x82 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (0x50)));
     s32 f1;
     if (x98 != x82) {
         goto z10a0;
     }
-    f1 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (78)));
+    f1 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (2)));
     if (f1 >= 10) {
         f1 = 1;
         goto z10a1;
@@ -351,7 +351,7 @@ z10a1:
         s32 x1;
         s32 a24;
         s32 b78;
-        if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (98))) != (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (82)))) {
+        if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (98))) != (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (0x50)))) {
             goto z10x;
         }
         t1 = *(u8 **) (p + 0x74);
@@ -362,14 +362,14 @@ z10a1:
             goto z10y;
         }
         a24 = (*(volatile s16 *) ((u8 *) (t1) + (24)));
-        b78 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (78)));
+        b78 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (2)));
         if (b78 < a24 - 1) {
             goto z10x;
         }
         x1 = 1;
         goto z10j;
     z10y:
-        if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (78))) <= 1) {
+        if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (2))) <= 1) {
             x1 = 1;
             goto z10j;
         }
@@ -389,12 +389,12 @@ g11: {
     s32 f;
     s32 g;
     q   = (u8 *) p + 256;
-    x82 = (*(volatile s16 *) ((u8 *) (q) + (82)));
+    x82 = (*(volatile s16 *) ((u8 *) (q) + (0x50)));
     x98 = (*(volatile s16 *) ((u8 *) (q) + (98)));
     if (x98 != x82) {
         goto g11a0;
     }
-    f = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    f = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (f >= 20) {
         f = 1;
         goto g11a1;
@@ -410,7 +410,7 @@ g11a1:
         goto g11b0;
     }
     q = (u8 *) p + 256;
-    g = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    g = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (g <= 30) {
         g = 1;
         goto g11b1;
@@ -430,12 +430,12 @@ g12: {
     s32 f;
     s32 g;
     q   = (u8 *) p + 256;
-    x82 = (*(volatile s16 *) ((u8 *) (q) + (82)));
+    x82 = (*(volatile s16 *) ((u8 *) (q) + (0x50)));
     x98 = (*(volatile s16 *) ((u8 *) (q) + (98)));
     if (x98 != x82) {
         goto g12a0;
     }
-    f = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    f = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (f >= 20) {
         f = 1;
         goto g12a1;
@@ -451,7 +451,7 @@ g12a1:
         goto g12b0;
     }
     q = (u8 *) p + 256;
-    g = (*(volatile s16 *) ((u8 *) (q) + (78)));
+    g = (*(volatile s16 *) ((u8 *) (q) + (2)));
     if (g <= 30) {
         g = 1;
         goto g12b1;
@@ -466,7 +466,7 @@ g12r:
 
 s16: {
     s32 x98 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (98)));
-    s32 x82 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (82)));
+    s32 x82 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (0x50)));
     u8 *t1;
     s32 x1;
     s32 a24;
@@ -482,14 +482,14 @@ s16: {
         goto s16y;
     }
     a24 = (*(volatile s16 *) ((u8 *) (t1) + (24)));
-    b78 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (78)));
+    b78 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (2)));
     if (b78 < a24 - 1) {
         goto s16x;
     }
     x1 = 1;
     goto s16j;
 s16y:
-    if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (78))) <= 1) {
+    if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (2))) <= 1) {
         x1 = 1;
         goto s16j;
     }
@@ -501,12 +501,12 @@ s16j:
 
 z20: {
     s32 x98 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (98)));
-    s32 x82 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (82)));
+    s32 x82 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (0x50)));
     s32 f1;
     if (x98 != x82) {
         goto z20a0;
     }
-    f1 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (78)));
+    f1 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (2)));
     if (f1 >= 20) {
         f1 = 1;
         goto z20a1;
@@ -523,7 +523,7 @@ z20a1:
         s32 x1;
         s32 a24;
         s32 b78;
-        if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (98))) != (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (82)))) {
+        if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (98))) != (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (0x50)))) {
             goto z20x;
         }
         t1 = *(u8 **) (p + 0x74);
@@ -534,14 +534,14 @@ z20a1:
             goto z20y;
         }
         a24 = (*(volatile s16 *) ((u8 *) (t1) + (24)));
-        b78 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (78)));
+        b78 = (*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (2)));
         if (b78 < a24 - 1) {
             goto z20x;
         }
         x1 = 1;
         goto z20j;
     z20y:
-        if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (78))) <= 1) {
+        if ((*(volatile s16 *) ((u8 *) ((u8 *) p + 256) + (2))) <= 1) {
             x1 = 1;
             goto z20j;
         }

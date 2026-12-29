@@ -90,7 +90,7 @@ typedef struct {
     s8 f7;
     s8 f8;
     s8 f9;
-    u8 pad0a[0x19 - 0xa];
+    u8 pad0a[0x16 - 0xa];
     s8 active[3];
     s8 f1c[3];
     u8 pad1f[0x40 - 0x1f];
@@ -148,7 +148,7 @@ typedef struct {
     u8 fce[4];
     u8 padd2[0x1];
     u8 fd3[20];
-    u8 pade7[0x4b];
+    u8 pade7[0x45];
     u16 f132[3];
     u16 f138[3];
     u8 pad13e[0x2];

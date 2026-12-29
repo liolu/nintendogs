@@ -1,3 +1,4 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 #include "m2c.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
@@ -36,20 +37,20 @@ asm void func_020b20ac(void) {
     bl func_020893d0
     mov r6, r0
     cmp r7, #0x100
-    bge L_020b2134
+    bge L_020e4f5c
     cmp r6, #0xc0
-    bge L_020b2134
+    bge L_020e4f5c
     adds r0, r7, r8
-    bmi L_020b2134
+    bmi L_020e4f5c
     adds r0, r6, r5
-    bpl L_020b2148
-L_020b2134:
+    bpl L_020e4f70
+L_020e4f5c:
     add sp, sp, #0xc
     mov r0, #0x0
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
     add sp, sp, #0x10
     bx lr
-L_020b2148:
+L_020e4f70:
     ldr r1, [sp, #0x40]
     mov r0, r4
     bl func_020894dc
@@ -60,12 +61,12 @@ L_020b2148:
     mov r5, r0
     cmp r8, #0x0
     mov r9, #0x0
-    ble L_020b2220
+    ble L_020e5048
     ldr r0, [sp, #0x48]
     add r4, sp, #0x4
     mov r0, r0, lsl #0xa
     str r0, [sp, #0x0]
-L_020b2184:
+L_020e4fac:
     ldr r2, [r5, #0x0]
     ldr r1, [r5, #0x4]
     mov r0, #0x400
@@ -97,16 +98,16 @@ L_020b2184:
     swpb r0, r0, [r4]
     ldrh r0, [r10, #0x2]
     cmp r0, #0x78
-    bhi L_020b2210
+    bhi L_020e5038
     mov r0, r10
     mov r1, r4
     bl func_02006c00
-L_020b2210:
+L_020e5038:
     add r9, r9, #0x1
     cmp r9, r8
     add r5, r5, #0xc
-    blt L_020b2184
-L_020b2220:
+    blt L_020e4fac
+L_020e5048:
     mov r0, r8
     add sp, sp, #0xc
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}

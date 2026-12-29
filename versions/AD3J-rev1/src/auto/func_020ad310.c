@@ -110,19 +110,14 @@ u32 func_020ad310(u32 param_1, u32 param_2) {
                 param_2 = (u32) * (s16 *) (*(u8 **) (data_02153700 + 0x34) + 4);
             }
             v = func_02098618(*(s16 *) (data_02153708 + 6), *(s16 *) data_02153700, (s32) param_2);
-            func_020a3928((u32) (v / 100), (u32) data_02153894);
             return (u32) (void *) data_02153894;
         case 0x30011:
             func_020a3928(*(u32 *) (data_02153794 + 0x178), (u32) data_02153740);
-            return (u32) (void *) data_02153740;
         case 0x3000b:
-            func_020a3928(*(u32 *) (data_02153740 + 0x2f8), (u32) data_02153740);
             return (u32) (void *) data_02153740;
         case 0x30009:
-            func_020a3928(*(u32 *) (data_02153740 + 0x2fc), (u32) data_02153740);
             return (u32) (void *) data_02153740;
         case 0x30013:
-            return func_020ad73c(param_2);
         default:
             return dflt;
     }

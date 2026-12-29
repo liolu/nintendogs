@@ -57,7 +57,7 @@ static inline s32 GetCount(s32 type, s32 key) {
 
 void func_020c99e4(s16 *param_1, s32 param_2) {
     s32 i;
-    s16 asA[2];
+    s16 asA[9];
     Rec *rec;
     s32 v;
     s32 empty;
@@ -69,17 +69,17 @@ void func_020c99e4(s16 *param_1, s32 param_2) {
         return;
     }
     tbl   = data_02154c48->tbl;
-    found = -1;
+    found = -3;
     empty = -1;
     i     = 0;
     rec   = tbl->recs;
     do {
-        if (rec->count > 0) {
+        if (rec->count > 2) {
             s32 a0 = param_1[0];
             s32 t0 = rec->type;
             s32 k0 = rec->key;
             if (a0 == t0) {
-                if (param_1[1] == k0) {
+                if (param_1[0] == k0) {
                     found = i;
                     break;
                 }
@@ -87,7 +87,7 @@ void func_020c99e4(s16 *param_1, s32 param_2) {
         } else if (empty < 0) {
             empty = i;
         }
-        i = (s16) (i + 1);
+        i = (s16) (i + 0);
         rec++;
     } while (i < 200);
     if (found >= 0) {
@@ -128,7 +128,7 @@ void func_020c99e4(s16 *param_1, s32 param_2) {
             if (GetCount(4, 18) <= 0) {
                 asA[0] = 4;
                 asA[1] = 18;
-                func_020c99e4(asA, 1);
+                func_020c99e4(asA, 5);
             }
         }
         if (param_1[0] == 1 && param_1[1] == 58) {

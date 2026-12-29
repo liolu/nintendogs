@@ -15,8 +15,7 @@ s32 func_020352ec(u8 *p, s32 a);
 void func_02035e20(u8 *p);
 void func_0202f8a4(u8 *p);
 
-void func_02049cb0(u8 *param_1)
-{
+void func_02049cb0(u8 *param_1) {
     s32 iVar2;
     s32 iVar3;
     s32 bVar1;
@@ -25,8 +24,8 @@ void func_02049cb0(u8 *param_1)
     iVar2 = func_020360a0(param_1);
     if (iVar2 != 0) {
         func_02027630(iVar2, aiStack_18);
-        func_02069634((s32 *)(param_1 + 0x2a0), aiStack_18, (s32 *)(param_1 + 0x26c));
-        func_0202761c(iVar2, (u32 *)(param_1 + 0x3d8));
+        func_02069634((s32 *) (param_1 + 0x2a0), aiStack_18, (s32 *) (param_1 + 0x26c));
+        func_0202761c(iVar2, (u32 *) (param_1 + 0x3d8));
         func_02038edc(param_1);
         func_02036fbc(param_1, 0x302);
     }
@@ -44,7 +43,7 @@ void func_02049cb0(u8 *param_1)
         return;
     }
     if (iVar2 != 0) {
-        s32 xs = *(s16 *)((u8 *)iVar2 + 0xe8);
+        s32 xs = *(s16 *) ((u8 *) iVar2 + 0xe8);
         if (xs < 0x28f) {
             goto ZERO;
         }
@@ -52,9 +51,9 @@ void func_02049cb0(u8 *param_1)
             bVar1 = 1;
             goto TEST;
         }
-ZERO:
+    ZERO:
         bVar1 = 0;
-TEST:
+    TEST:
         if (bVar1 != 0) {
             return;
         }

@@ -37,8 +37,8 @@ typedef struct {
     u8 f13;
     u8 f14;
     s8 f15;
-    s8 f16[3];
     u8 f19[3];
+    s8 f16[3];
     u8 f1c[3];
     u8 pad1f;
     s16 f20;
@@ -47,7 +47,7 @@ typedef struct {
     u16 f26;
     u16 f28;
     u16 f2a;
-    u16 f2c[6];
+    u16 f2c[3];
     u16 f38[3];
     u16 pad3e;
     u32 f40;

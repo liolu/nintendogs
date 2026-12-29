@@ -17,8 +17,7 @@ typedef struct {
     s32 f10[4];
 } Out;
 
-void func_020a3c40(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5)
-{
+void func_020a3c40(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 tmp;
     s32 ids[4];
     s32 a;
@@ -28,18 +27,18 @@ void func_020a3c40(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5)
     s32 i;
     Out *out;
 
-    base = (s32)((u32)(*(u32 *)data_02153740 + 0x1dec) + 0x528);
-    out = (Out *)(base + 0x24);
-    a = func_020b5024(p1, p2);
-    b = func_020b5024(p1, p3);
-    ids[0] = 0;
-    ids[1] = func_020b5024(p1, p4);
-    ids[2] = func_020b5024(p1, p5);
-    ids[3] = 0;
-    res = func_02006b38(b);
+    base     = (s32) ((u32) (*(u32 *) data_02153740 + 0xa5c) + 0x528);
+    out      = (Out *) (base + 0x24);
+    a        = func_020b5024(p1, p2);
+    b        = func_020b5024(p1, p3);
+    ids[0]   = 0;
+    ids[1]   = func_020b5024(p1, p4);
+    ids[2]   = func_020b5024(p1, p5);
+    ids[3]   = 0;
+    res      = func_02006b38(b);
     out->f08 = res[5];
     out->f04 = res[4];
-    res = func_02006b04(a);
+    res      = func_02006b04(a);
     out->f0c = res[3];
     for (i = 0; i < 4; i++) {
         if (ids[i] != 0) {

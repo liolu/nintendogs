@@ -19,8 +19,7 @@ extern s32 func_020352ec(int a, int b);
 extern void func_02035e20(int a);
 extern void func_0202f8a4(int a);
 
-void func_02049a40(int param_1)
-{
+void func_02049a40(int param_1) {
     int iVar2;
     int iVar4;
     u32 uVar3;
@@ -33,9 +32,9 @@ void func_02049a40(int param_1)
         func_0202761c(iVar2, param_1 + 0x278);
         func_02036fbc(param_1, 0x302);
     }
-    if (*(s16 *)(param_1 + 0x150) == 0x166) {
+    if (*(s16 *) (param_1 + 0x150) == 0x166) {
         uVar3 = func_020280ec(param_1);
-        func_02025034(param_1, 9, 0x11, (u32)((((s64)(s32)uVar3) * -630 + 0x800) >> 12));
+        func_02025034(param_1, 9, 0x11, (u32) ((((s64) (s32) uVar3) * -630 + 0x800) >> 12));
         iVar4 = func_020351a0(param_1);
         if (iVar4 != 0) {
             func_0203e280(param_1, 0, 0x111);
@@ -56,7 +55,7 @@ void func_02049a40(int param_1)
         return;
     }
     if (iVar2 != 0) {
-        sVar = *(s16 *)(iVar2 + 0xe8);
+        sVar = *(s16 *) (iVar2 + 0xe8);
         if (sVar < 0x28f) {
             goto zero;
         }

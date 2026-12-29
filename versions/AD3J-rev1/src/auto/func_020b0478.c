@@ -21,7 +21,7 @@ void func_020b0478(u8 *param_1) {
     s32 iVar3;
     u32 uVar2;
 
-    piVar4                     = (s32 *) (param_1 + 0x1c48);
+    piVar4                     = (s32 *) (param_1 + 0x8b8);
     iVar3                      = *(s16 *) (*(u8 **) (data_02153700 + 4) + 2) + 59;
     *(s16 *) (param_1 + 0x274) = (s16) (iVar3 / 60);
 
@@ -94,8 +94,8 @@ void func_020b0478(u8 *param_1) {
             if (*(s32 *) (param_1 + 0x18) == 0) {
                 return;
             }
-            *(s32 *) (param_1 + 0x1c58) = 1;
-            *(s32 *) (param_1 + 0x244)  = 0;
+            *(s32 *) (param_1 + 0x8c8) = 1;
+            *(s32 *) (param_1 + 0x244) = 1;
             return;
         case 5:
             func_020ab54c(param_1, 0x1e);
@@ -127,8 +127,8 @@ void func_020b0478(u8 *param_1) {
             if (*(s32 *) (param_1 + 0x18) == 0) {
                 return;
             }
-            *(s32 *) (param_1 + 0x1c58) = 1;
-            *(s32 *) (param_1 + 0x244)  = 0;
+            *(s32 *) (param_1 + 0x8c8) = 1;
+            *(s32 *) (param_1 + 0x244) = 0;
             return;
         case 10:
             func_020ab54c(param_1, 0x1b);
@@ -146,15 +146,15 @@ void func_020b0478(u8 *param_1) {
                 piVar4[4] = 0xc;
                 return;
             }
-            *(s32 *) (param_1 + 0x1c58) = 1;
-            *(s32 *) (param_1 + 0x244)  = 0;
+            *(s32 *) (param_1 + 0x8c8) = 1;
+            *(s32 *) (param_1 + 0x244) = 0;
             return;
         case 0xc:
             if (*(s16 *) (param_1 + 0x274) >= 4) {
                 func_020ab54c(param_1, 0x1d);
             }
-            *(s32 *) (param_1 + 0x1c58) = 1;
-            *(s32 *) (param_1 + 0x244)  = 0;
+            *(s32 *) (param_1 + 0x8c8) = 1;
+            *(s32 *) (param_1 + 0x244) = 0;
             return;
         case 0xd:
             if (*(s32 *) (param_1 + 0x18) == 0) {
@@ -167,8 +167,8 @@ void func_020b0478(u8 *param_1) {
             func_020ab54c(param_1, 0x14);
             *(s32 *) (param_1 + 0x240) = 1;
             if (*(s32 *) (param_1 + 0x18) != 0) {
-                *(s32 *) (param_1 + 0x1c58) = 1;
-                *(s32 *) (param_1 + 0x244)  = 0;
+                *(s32 *) (param_1 + 0x8c8) = 1;
+                *(s32 *) (param_1 + 0x244) = 0;
             }
             return;
         case 0xf:
@@ -211,8 +211,8 @@ void func_020b0478(u8 *param_1) {
             if (*(s32 *) (param_1 + 0x18) == 0) {
                 return;
             }
-            *(s32 *) (param_1 + 0x1c58) = 1;
-            *(s32 *) (param_1 + 0x244)  = 0;
+            *(s32 *) (param_1 + 0x8c8) = 1;
+            *(s32 *) (param_1 + 0x244) = 0;
             return;
         case 0x14:
             func_020ab54c(param_1, 0x25);

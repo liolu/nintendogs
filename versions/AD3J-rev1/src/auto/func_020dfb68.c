@@ -23,8 +23,8 @@ void func_020dfb68(u8 *param_1) {
     u32 uVar9;
     u32 *puVar11;
 
-    puVar11 = (u32 *) (param_1 + 0x1c90);
-    uVar9   = 0x1c90;
+    puVar11 = (u32 *) (param_1 + 0x900);
+    uVar9   = 0x900;
     switch ((s8) *param_1) {
         case 0: {
             s32 i0;
@@ -143,7 +143,7 @@ void func_020dfb68(u8 *param_1) {
             return;
         }
         case 3:
-            if (*(u32 *) (data_0214b024 + 0x48bc) != 1) {
+            if (*(u32 *) (data_0214b024 + 0x352c) != 1) {
                 return;
             }
             *puVar11 = 0xffffffff;

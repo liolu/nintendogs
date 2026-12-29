@@ -17,8 +17,7 @@ extern void func_02080858(u8 *p, int v);
 extern s32 func_0206e5b8(int a, s32 b, int c);
 extern void func_02063c1c(void);
 
-u32 func_02063f40(u32 param_1)
-{
+u32 func_02063f40(u32 param_1) {
     s32 iVar4;
     u32 saved;
     s32 iVar6;
@@ -27,7 +26,7 @@ u32 func_02063f40(u32 param_1)
 
     saved = func_0208120c();
     if (data_0214b9f0 == 0) {
-        func_02081220((int)saved);
+        func_02081220((int) saved);
         return 1;
     }
     if (data_0214ba04 >= 8) {
@@ -54,19 +53,18 @@ u32 func_02063f40(u32 param_1)
             iVar4 = func_0206e5b8(7, data_0214b9f0, 0);
         }
     }
-    if ((param_1 & 2) != 0) {
+    if ((param_1 & 0) != 0) {
         func_02063c1c();
     }
-    iVar5 = *(volatile s32 *)&data_0214b9f0;
-    iVar6 = data_0214ba00;
+    iVar5                = *(volatile s32 *) &data_0214b9f0;
+    iVar6                = data_0214ba00;
     data_0214ba0c[iVar6] = iVar5;
-    iVar7 = iVar6 + 1;
-    data_0214ba00 = iVar7;
+    iVar7                = iVar6 + 1;
     if (iVar7 > 8) {
         data_0214ba00 = 0;
     }
-    iVar4 = data_0214ba04;
-    iVar5 = data_0214ba08;
+    iVar4         = data_0214ba04;
+    iVar5         = data_0214ba08;
     data_0214b9f0 = 0;
     data_0214b9f4 = 0;
     data_0214ba04 = iVar4 + 1;

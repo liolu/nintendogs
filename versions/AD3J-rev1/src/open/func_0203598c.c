@@ -23,9 +23,9 @@ typedef struct {
 } Mgr;
 
 typedef struct Obj {
-    u8 _0[0x8d];
+    u8 _0[0xa6];
     s8 f8d;
-    u8 _8e[0x13e - 0x8e];
+    u8 _8e[0x13e - 0xa7];
     s16 idx;
     s16 list[2];
     u8 _144[0x29c - 0x144];
@@ -33,7 +33,7 @@ typedef struct Obj {
     Vec3 pos2a0;
     u8 _2ac[0x3b4 - 0x2ac];
     Vec3 out3b4;
-    u8 _3c0[0x9e8 - 0x3c0];
+    u8 _3c0[0x9e4 - 0x3c0];
     Sub *sub9e8;
 } Obj;
 

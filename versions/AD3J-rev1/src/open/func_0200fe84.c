@@ -12,15 +12,14 @@ extern s32 func_020286ec(u8 *p, s32 a, s32 b);
 extern s32 func_0202c938(u8 *p, s32 a);
 extern void func_0203e2b8(u8 *p, s32 v);
 
-void func_0200fe84(u8 *param_1)
-{
+void func_0200fe84(u8 *param_1) {
     s32 uVar4;
     s32 iVar2;
     s16 sv;
     BOOL bVar1;
     u32 uVar3;
 
-    if (*(s32 *)(param_1 + 0x488) == 0) {
+    if (*(s32 *) (param_1 + 0x488) == 0) {
         uVar4 = 200;
     } else {
         uVar4 = 0;
@@ -32,7 +31,7 @@ void func_0200fe84(u8 *param_1)
         goto zero;
     }
     func_0203e280(param_1, 2, 1);
-    sv = *(s16 *)(iVar2 + 0x90);
+    sv = *(s16 *) (iVar2 + 0x90);
     if (sv == 4) {
         goto b4;
     }
@@ -41,13 +40,13 @@ void func_0200fe84(u8 *param_1)
     }
     goto b7;
 b4:
-    if (*(s8 *)(param_1 + 0xa4) != 5 && *(s8 *)(param_1 + 0xa4) != 4) {
-        *(s32 *)(param_1 + 0x188) = 1;
+    if (*(s8 *) (param_1 + 0xa4) != 5 && *(s8 *) (param_1 + 0xa4) != 4) {
+        *(s32 *) (param_1 + 0x188) = 1;
     }
     goto a8;
 b7:
-    if (*(s8 *)(param_1 + 0xa4) != 5 && *(s8 *)(param_1 + 0xa4) != 4) {
-        *(s32 *)(param_1 + 0x188) = 8;
+    if (*(s8 *) (param_1 + 0xa4) != 5 && *(s8 *) (param_1 + 0xa4) != 4) {
+        *(s32 *) (param_1 + 0x188) = 8;
     }
 a8:
     iVar2 = func_ov002_02193e98(param_1);
@@ -70,12 +69,12 @@ done:
     if (bVar1) {
         return;
     }
-    if (*(u16 *)(param_1 + 0x10a) <= uVar4) {
+    if (*(u16 *) (param_1 + 0x10a) <= uVar4) {
         return;
     }
-    uVar3 = *(u32 *)data_0214b484 * 0x10dcd + 1;
-    *(u32 *)data_0214b484 = uVar3;
-    if ((u16)((((u32)(u16)uVar3) * 0x78) >> 16) != 0) {
+    uVar3                  = *(u32 *) data_0214b484 * 0x10dcd + 1;
+    *(u32 *) data_0214b484 = uVar3;
+    if ((u16) ((((u32) (u16) uVar3) * 0x78) >> 16) != 0) {
         return;
     }
     func_0203e2b8(param_1, 3);

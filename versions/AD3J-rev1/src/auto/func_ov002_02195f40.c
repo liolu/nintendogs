@@ -12,8 +12,7 @@ extern s32 func_02038358(u8 *p, s32 a);
 extern void func_0203e2b8(u8 *p, s32 a);
 extern s32 func_02037e64(u8 *p);
 
-s32 func_ov002_02195f40(u8 *param_1)
-{
+s32 func_ov002_02195f40(u8 *param_1) {
     u32 iv;
     u8 *iVar3;
     s32 v;
@@ -27,7 +26,7 @@ s32 func_ov002_02195f40(u8 *param_1)
     if (iVar3 == NULL) {
         goto zero;
     }
-    x90 = *(s16 *)(iVar3 + 0x90);
+    x90 = *(s16 *) (iVar3 + 0x90);
     if (x90 == 0) {
         goto Ltrue;
     }
@@ -38,7 +37,7 @@ Ltrue:
     bz = 1;
     goto join;
 L34:
-    if (*(s16 *)(iVar3 + 0x94) != 0x35) {
+    if (*(s16 *) (iVar3 + 0x94) != 0x35) {
         goto Lfalse;
     }
     if (func_0210beb4(iVar3) == 0) {
@@ -61,29 +60,29 @@ join:
     if (func_02039038(param_1) != 0) {
         return 1;
     }
-    u = func_ov002_021960e8(param_1, iVar3, *(u32 *)(param_1 + 0x4ac));
+    u = func_ov002_021960e8(param_1, iVar3, *(u32 *) (param_1 + 0x4ac));
     if (u == 0) {
         goto L104;
     }
     iv = func_02027e90(param_1, 0);
     sv = func_02038358(param_1, iv);
-    v = sv;
+    v  = sv;
     if (v > 2) {
         v = 2;
     }
-    func_0203e2b8(param_1, (s16)(v + 0x3c7));
+    func_0203e2b8(param_1, (s16) (v + 0x3c7));
     return 1;
 L104:
     iv = func_02027e90(param_1, 1);
-    v = func_02038358(param_1, iv);
-    func_0203e2b8(param_1, (s16)(v + 0x3c0));
+    v  = func_02038358(param_1, iv);
+    func_0203e2b8(param_1, (s16) (v + 0x3c0));
     return 1;
 L140:
     if (func_02039038(param_1) != 0) {
         return 1;
     }
     v = func_02037e64(param_1);
-    func_0203e2b8(param_1, (s16)(0x3cd + v));
+    func_0203e2b8(param_1, (s16) (0x3cd + v));
     return 1;
 zero:
     return 0;

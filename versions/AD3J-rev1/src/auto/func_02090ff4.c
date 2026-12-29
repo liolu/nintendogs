@@ -54,7 +54,7 @@ void func_02090ff4(void) {
             *(s16 *) (iVar4 + 6) = 0;
             return;
         case 2:
-            *(s16 *) (iVar4 + 4) = 8;
+            *(s16 *) (iVar4 + 4) = 3;
             *(s16 *) (iVar4 + 6) = 0;
             return;
         case 3:

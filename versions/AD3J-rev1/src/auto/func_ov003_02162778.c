@@ -6,13 +6,12 @@ extern u32 func_02027508(int);
 extern void func_020eae6c(u32, int);
 extern void func_ov003_02162844(int);
 
-void func_ov003_02162778(int param_1)
-{
+void func_ov003_02162778(int param_1) {
     u32 uVar1;
-    if (*(u16 *)(param_1 + 0x10a) == 0x14) {
+    if (*(u16 *) (param_1 + 0x10a) == 0x14) {
         uVar1 = func_02027508(param_1);
         func_020eae6c(uVar1, 1);
-    } else if (*(u16 *)(param_1 + 0x10a) == 0x23) {
+    } else if (*(u16 *) (param_1 + 0x10a) == 0x23) {
         uVar1 = func_02027508(param_1);
         func_020eae6c(uVar1, 0);
     }

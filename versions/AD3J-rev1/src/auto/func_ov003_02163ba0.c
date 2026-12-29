@@ -38,21 +38,21 @@ void func_ov003_02163ba0(u8 *param_1) {
     } else {
         iVar7 = *(s32 *) (data_02156080 + iVar7 * 4 + 4);
     }
-    *(u32 *) (param_1 + 0x484) = 0;
-    *(s32 *) (param_1 + 0x2a0) = *(s32 *) (param_1 + 0x2a0) - *(s32 *) (param_1 + 0x484);
-    *(s32 *) (param_1 + 0x3f0) = *(s32 *) (param_1 + 0x3f0) - *(s32 *) (param_1 + 0x484);
-    *(s32 *) (param_1 + 0x3fc) = *(s32 *) (param_1 + 0x3fc) - *(s32 *) (param_1 + 0x484);
-    *(s32 *) (param_1 + 0x488) = *(s32 *) (param_1 + 0x488) + 1;
+    *(u32 *) (param_1 + 0x4a8) = 0;
+    *(s32 *) (param_1 + 0x2a0) = *(s32 *) (param_1 + 0x2a0) - *(s32 *) (param_1 + 0x4a8);
+    *(s32 *) (param_1 + 0x414) = *(s32 *) (param_1 + 0x414) - *(s32 *) (param_1 + 0x4a8);
+    *(s32 *) (param_1 + 0x420) = *(s32 *) (param_1 + 0x420) - *(s32 *) (param_1 + 0x4a8);
+    *(s32 *) (param_1 + 0x4ac) = *(s32 *) (param_1 + 0x4ac) + 1;
     bVar3                      = func_020e2e1c();
     if (bVar3 != 0) {
-        func_020e17d8(*(s32 *) (param_1 + 0x484));
+        func_020e17d8(*(s32 *) (param_1 + 0x4a8));
     }
     if (iVar7 != 0) {
         *(T3 *) (param_1 + 0x26c) = *(T3 *) (iVar7 + 0xbc);
         *(T3 *) (param_1 + 0x278) = *(T3 *) (param_1 + 0x26c);
         func_02036fbc(param_1, 0x300);
     }
-    if (*(u16 *) (param_1 + 0x112) != 0) {
+    if (*(u16 *) (param_1 + 0x120) != 0) {
         iVar5 = 0;
         goto gate_done;
     }
@@ -67,7 +67,7 @@ void func_ov003_02163ba0(u8 *param_1) {
         gate_call:
             if (func_02022d8c(param_1) != 0) {
                 sVar4 = func_0203b6e4(param_1);
-                iVar5 = func_0202d824(param_1, 0, 0, sVar4, *(u8 *) (param_1 + 0xa5), 1);
+                iVar5 = func_0202d824(param_1, 0, 0, sVar4, *(u8 *) (param_1 + 0xc4), 1);
             } else {
                 func_02029204(param_1);
                 iVar5 = 0;
@@ -89,7 +89,7 @@ gate_done:
             func_ov003_0216a070(1);
         }
         func_02105c00();
-        uVar1          = local_18[*(s8 *) (param_1 + 0x8e)];
+        uVar1          = local_18[*(s8 *) (param_1 + 0xa7)];
         uVar9          = *data_0214b484 * 0x10dcd + 1;
         *data_0214b484 = uVar9;
         if ((u16) (((u32) uVar1 * (u16) uVar9) >> 16) == 0) {
@@ -109,7 +109,6 @@ gate_done:
                     func_0203e2b8(param_1, 0x4af);
                     return;
                 case 4:
-                    func_0203e2b8(param_1, 0x4b0);
                     return;
                 default:
                     goto fin;
@@ -122,6 +121,6 @@ gate_done:
     if (bVar3 != 0) {
         return;
     }
-    func_0203e2b8(param_1, 0x4bd);
+    func_0203e2b8(param_1, 0x4bc);
 fin:;
 }

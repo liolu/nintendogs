@@ -2,8 +2,9 @@
 /* func_ov003_02196bc0 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-
-typedef struct { s32 v[3]; } V3;
+typedef struct {
+    s32 v[3];
+} V3;
 
 typedef struct Obj {
     u8 g0[0xb9];
@@ -54,8 +55,7 @@ extern void func_02035e20(Obj *);
 extern void func_0203e2b8(Obj *, s32);
 extern void func_ov002_02195f40(Obj *);
 
-void func_ov002_021927c4(Obj *p)
-{
+void func_ov002_021927c4(Obj *p) {
     V3 a0;
     s32 v1;
     s32 t[6];
@@ -81,26 +81,26 @@ void func_ov002_021927c4(Obj *p)
     u32 uVar8;
     s32 bVar5;
 
-    bVar4 = 0;
+    bVar4  = 0;
     iVar11 = 0;
     func_020355c8(p);
     iVar6 = func_02035ff4(p);
     if (iVar6 != 0) {
-        a36 = p->v2a0;
-        iVar11 = *(s32 *)(data_02153720 + 0x1c);
-        a0 = *(V3 *)(iVar11 + 0x30);
-        v0 = *(s32 *)(data_02150330 + 0x4c);
-        t[0] = v0;
-        v1 = *(s32 *)(data_02150330 + 0x58);
-        t[1] = v1;
-        v2 = *(s32 *)(data_02150330 + 0x64);
-        t[2] = v2;
-        v3 = *(s32 *)(data_02150330 + 0x54);
-        t[3] = v3;
-        v4 = *(s32 *)(data_02150330 + 0x60);
-        t[4] = v4;
-        v5 = *(s32 *)(data_02150330 + 0x6c);
-        t[5] = v5;
+        a36    = p->v2a0;
+        iVar11 = *(s32 *) (data_02153720 + 0x1c);
+        a0     = *(V3 *) (iVar11 + 0x30);
+        v0     = *(s32 *) (data_02150330 + 0x4c);
+        t[0]   = v0;
+        v1     = *(s32 *) (data_02150330 + 0x58);
+        t[1]   = v1;
+        v2     = *(s32 *) (data_02150330 + 0x64);
+        t[2]   = v2;
+        v3     = *(s32 *) (data_02150330 + 0x54);
+        t[3]   = v3;
+        v4     = *(s32 *) (data_02150330 + 0x60);
+        t[4]   = v4;
+        v5     = *(s32 *) (data_02150330 + 0x6c);
+        t[5]   = v5;
         func_01ff832c(0x3000, &t[0], &t[3], aS54.v);
         func_01ff832c(-0x3000, &t[0], &t[3], aS48.v);
         func_02069634(a36.v, a0.v, aS60.v);
@@ -109,13 +109,13 @@ void func_ov002_021927c4(Obj *p)
         if (0 < uVar7) {
             func_01ff832c(-uVar7, aS54.v, a36.v, a36.v);
         }
-        if (0 < (s32)uVar8) {
+        if (0 < (s32) uVar8) {
             func_01ff832c(-uVar8, aS48.v, a36.v, a36.v);
         }
         iVar12 = a36.v[0] - a0.v[0];
         iVar11 = a36.v[2] - a0.v[2];
-        iVar10 = ((s32)(((s64)(iVar12) * (iVar12) + 0x800) >> 12)) + ((s32)(((s64)(iVar11) * (iVar11) + 0x800) >> 12));
-        iVar9 = func_020280ec(p);
+        iVar10 = ((s32) (((s64) (iVar12) * (iVar12) + 0x800) >> 12)) + ((s32) (((s64) (iVar11) * (iVar11) + 0x800) >> 12));
+        iVar9  = func_020280ec(p);
         if (iVar10 < 0xe1000 - 0x32 * iVar9) {
             p->v26c.v[0] = a36.v[0] + iVar12;
             p->v26c.v[1] = 0;
@@ -135,7 +135,7 @@ void func_ov002_021927c4(Obj *p)
         a108 = iVar6->vbc;
         func_02069634(a108.v, p->v2a0.v, aS3c.v);
         func_02069634(a0.v, p->v2a0.v, aS30.v);
-        bVar4 = !func_02009e8c(aS3c.v, aS30.v);
+        bVar4  = !func_02009e8c(aS3c.v, aS30.v);
         iVar11 = (0x800 > a108.v[1]) ? 1 : 0;
         if (iVar6->f90 != 3) {
             p->f464 = p->f464 + 1;
@@ -150,7 +150,7 @@ void func_ov002_021927c4(Obj *p)
         return;
     }
     p->f488 = p->f488 + 1;
-    if (*(u16 *)data_02153708 == 0x8003) {
+    if (*(u16 *) data_02153708 == 0x8003) {
         bVar5 = 0;
     } else if (p->ffa == 0x23) {
         bVar5 = 0;
@@ -171,7 +171,7 @@ void func_ov002_021927c4(Obj *p)
         func_02035e20(p);
         bVar5 = 1;
         goto LAB;
-P26c:
+    P26c:
         bVar5 = func_02026c08(p, iVar6);
         if (bVar5) {
             func_0202f960(p);

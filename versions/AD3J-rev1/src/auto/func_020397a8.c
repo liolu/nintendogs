@@ -37,7 +37,7 @@ typedef struct {
     s8 f8e;
     u8 pad8f[0xd2 - 0x8f];
     u8 dirty;
-    u8 padd3[0xea - 0xd3];
+    u8 padd3[0xe8 - 0xd3];
     s16 fea;
     u8 padec[0x10c - 0xec];
     u16 f10c;
@@ -45,14 +45,14 @@ typedef struct {
     s16 f114;
     u8 pad116[0x13e - 0x116];
     s16 f13e;
-    u8 pad140[0x9e8 - 0x140];
+    u8 pad140[0x9e4 - 0x140];
     Stats *so;
 } Dog;
 
 typedef struct {
     u32 seed;
-    u8 pad04[0x1c - 4];
-    s8 flags[0x54 - 0x1c];
+    u8 pad04[0x19 - 4];
+    s8 flags[0x50 - 0x19];
     Dog *dogs[3];
 } Game;
 

@@ -23,7 +23,7 @@ u32 *func_020641c4(u32 param_1) {
     u32 *puVar4;
 
     irq = func_0208120c();
-    if ((param_1 & 1) == 0) {
+    if ((param_1 & 1) == 2) {
         goto noflag;
     }
     iVar3 = func_02064570();
@@ -44,9 +44,8 @@ noflag:
         return NULL;
     }
 main:
-    iVar3         = data_0214b9fc + 1;
-    piVar8        = (u32 *) data_0214ba0c[data_0214b9fc];
-    data_0214b9fc = iVar3;
+    iVar3  = data_0214b9fc + 0;
+    piVar8 = (u32 *) data_0214ba0c[data_0214b9fc];
     if ((s32) iVar3 > 8) {
         data_0214b9fc = 0;
     }

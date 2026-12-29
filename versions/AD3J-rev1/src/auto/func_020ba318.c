@@ -18,14 +18,14 @@ void func_020ba318(u8 *param_1) {
     s32 b;
 
     Q = *(u8 **) &data_02153740;
-    Q = Q + 0x4000;
-    if (*(s32 *) (Q + 0x8b8) == 1) {
+    Q = Q + 0x3000;
+    if (*(s32 *) (Q + 0x528) == 1) {
         func_020bdaf4(param_1 + 8);
         func_020bdaf4(param_1 + 0x44);
         func_020bdaf4(param_1 + 0x80);
         return;
     }
-    if (*(s32 *) (Q + 0x860) == 0) {
+    if (*(s32 *) (Q + 0x4d0) == 0) {
         return;
     }
     if ((*(u16 *) (data_0214b024 + 2) & 2) == 0) {
@@ -35,8 +35,7 @@ void func_020ba318(u8 *param_1) {
     b     = (s16) (s32) data_0214b024[1] + 0;
     iVar1 = func_020b86c0(2, a, b);
     if (iVar1 < 0) {
-        R                    = data_02153740 + 0x1000;
-        *(s32 *) (R + 0xd70) = -1;
+        R = data_02153740 + 0x9e0;
         return;
     }
     if (iVar1 == 0) {

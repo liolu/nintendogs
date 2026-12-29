@@ -10,8 +10,7 @@ extern void func_0203e2b8(u8 *p, s32 v);
 extern void func_02035e20(u8 *p);
 extern u32 func_0202f8a4(u8 *p);
 
-u32 func_0204b7a8(u8 *param_1, u8 *param_2, s32 param_3)
-{
+u32 func_0204b7a8(u8 *param_1, u8 *param_2, s32 param_3) {
     BOOL bVar1;
     s32 iVar2;
 
@@ -28,9 +27,9 @@ u32 func_0204b7a8(u8 *param_1, u8 *param_2, s32 param_3)
     if (bVar1) {
         return 1;
     }
-    if (*(s16 *)(param_1 + 250) == 27) {
+    if (*(s16 *) (param_1 + 250) == 27) {
         func_0203e2b8(param_1, 0x281);
-        *(s16 *)(param_1 + 250) = 0;
+        *(s16 *) (param_1 + 250) = 0;
         goto ret0;
     }
     if (param_2 == 0) {
@@ -39,10 +38,10 @@ u32 func_0204b7a8(u8 *param_1, u8 *param_2, s32 param_3)
     if (param_3 == 0) {
         goto ret0;
     }
-    if (*(s16 *)(param_2 + 0xe8) < 632) {
+    if (*(s16 *) (param_2 + 0xe8) < 632) {
         goto bz;
     }
-    if (*(s16 *)(param_2 + 0xe8) > 635) {
+    if (*(s16 *) (param_2 + 0xe8) > 635) {
         goto bz;
     }
     bVar1 = TRUE;

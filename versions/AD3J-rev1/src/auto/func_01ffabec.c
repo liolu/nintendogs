@@ -23,7 +23,7 @@ void func_01ffabec(u32 param_0, u32 *param_1, u32 param_2) {
     base = data_027c0408;
     idx  = param_2;
     p    = param_1;
-    kind = *(s8 *) (base + idx + 0x91);
+    kind = *(s8 *) (base + idx + 0xaa);
     a4   = p[11];
     a5   = p[10];
     a6   = p[9];
@@ -37,7 +37,7 @@ void func_01ffabec(u32 param_0, u32 *param_1, u32 param_2) {
             tmp[7] = b;
             tmp[8] = c;
         }
-        func_02069634(base + 0x3f0 + idx * 12, base + 0x408 + idx * 12, tmp);
+        func_02069634(base + 0x414 + idx * 12, base + 0x42c + idx * 12, tmp);
         func_01ff89d0(tmp);
         func_02069504(tmp + 6, tmp, tmp + 3);
         func_01ff89d0(tmp + 3);
@@ -53,11 +53,11 @@ void func_01ffabec(u32 param_0, u32 *param_1, u32 param_2) {
         p[8] = tmp[8];
         func_01ff810c(p, base + 0x210, p);
     }
-    if (*(s32 *) (base + idx * 4 + 0x440) < 0x1000) {
-        func_01ff86bc(base + 0x70c + idx * 48, p, p, *(s32 *) (base + idx * 4 + 0x440));
+    if (*(s32 *) (base + idx * 4 + 0x464) < 0x1000) {
+        func_01ff86bc(base + 0x724 + idx * 48, p, p, *(s32 *) (base + idx * 4 + 0x464));
     }
     p[9]  = a6;
     p[10] = a5;
     p[11] = a4;
-    func_0206e0d4(p, base + 0x70c + idx * 48);
+    func_0206e0d4(p, base + 0x724 + idx * 48);
 }

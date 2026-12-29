@@ -5,10 +5,9 @@
 extern void func_02027ea8(u8 *p, s32 a, s32 b);
 extern void func_0203e2b8(u8 *p, s16 v);
 
-void func_ov004_0215925c(u8 *p)
-{
+void func_ov004_0215925c(u8 *p) {
     func_02027ea8(p, 5, -50);
-    if (*(u16 *)(p + 0x10a) > 80) {
+    if (*(u16 *) (p + 0x10a) > 80) {
         func_0203e2b8(p, 0x43c);
     }
 }

@@ -10,15 +10,14 @@ extern s32 func_020352ec(u8 *p, s32 a);
 extern s32 func_020280ec(u8 *p);
 extern void func_0202f8a4(u8 *p);
 
-void func_ov002_02179fd8(u8 *param_1)
-{
+void func_ov002_02179fd8(u8 *param_1) {
     s32 iVar1;
     s32 iVar2;
 
     func_02038edc(param_1);
     iVar1 = func_02036fbc(param_1, 0x392);
     func_020357c0(param_1, 1);
-    if (*(u16 *)(param_1 + 0x10a) > 40) {
+    if (*(u16 *) (param_1 + 0x10a) > 40) {
         if (func_020286ec(param_1, 0, 1) != 0) {
             return;
         }
@@ -34,7 +33,7 @@ void func_ov002_02179fd8(u8 *param_1)
     func_0202f8a4(param_1);
     return;
 late:
-    if (*(u16 *)(param_1 + 0x10a) <= 400) {
+    if (*(u16 *) (param_1 + 0x10a) <= 400) {
         return;
     }
     func_0202f8a4(param_1);

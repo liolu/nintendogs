@@ -16,13 +16,13 @@ typedef struct {
     u8 ba5;
     u8 pada6[2];
     u8 ba8;
-    u8 pada9[0xea - 0xa9];
+    u8 pada9[0xe8 - 0xa9];
     s16 anim;
-    u8 padec[4];
+    u8 padec[0x6];
     s16 state;
     u8 padf2[0x112 - 0xf2];
     s16 h112;
-    u8 pad114[0x9e8 - 0x114];
+    u8 pad114[0x9e4 - 0x114];
     Owner *owner;
 } Dog;
 
@@ -53,10 +53,10 @@ static inline BOOL CanReact(Dog *d) {
     if (IsBusy(d)) {
         return FALSE;
     }
-    if (d->anim >= 0x478 && d->anim <= 0x47e) {
+    if (d->anim >= 0x477 && d->anim <= 0x47d) {
         return FALSE;
     }
-    if (d->anim >= 0x4c7 && d->anim <= 0x4ca) {
+    if (d->anim >= 0x4c6 && d->anim <= 0x4c9) {
         return FALSE;
     }
     if (d->state == 83) {

@@ -16,14 +16,14 @@ typedef struct {
 } Mtx43;
 
 typedef struct {
-    u8 unk_000[0x91];
-    s8 legState[0x1e0 - 0x91];
+    u8 unk_000[0xaa];
+    s8 legState[0x1e0 - 0xaa];
     u8 toBody[0x30];
-    u8 fromBody[0x3f0 - 0x210];
+    u8 fromBody[0x414 - 0x210];
     Vec boneEnd[2];
     Vec joint[2];
     u8 unk_420[0x20];
-    s32 blend[(0x6ac - 0x440) / 4];
+    s32 blend[(0x6c4 - 0x464) / 4];
     Mtx43 legMtx[2];
 } Dog;
 
@@ -77,7 +77,7 @@ void func_01ffad94(u32 unused, Vec *p, u32 idx) {
         lower      = data_0213848c[func_02027430(base)].lower;
         upperScale = func_020280f8(base);
         upper      = data_0213848c[func_02027430(base)].upper;
-        func_0200ba10((Vec *) ((u8 *) base + 0x408 + idx * 12), m[3].x, m[3].y, m[3].z, base->boneEnd[idx].x,
+        func_0200ba10((Vec *) ((u8 *) base + 0x42c + idx * 12), m[3].x, m[3].y, m[3].z, base->boneEnd[idx].x,
                       base->boneEnd[idx].y, base->boneEnd[idx].z, FxMul(upper, upperScale), FxMul(lower, lowerScale), -m[1].x,
                       -m[1].y, -m[1].z);
         func_02069634(&base->joint[idx], &m[3], &m[0]);

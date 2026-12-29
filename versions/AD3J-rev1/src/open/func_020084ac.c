@@ -18,27 +18,27 @@ void func_020084ac(u8 *param_1, s32 param_2, u8 *param_3) {
     switch (param_2) {
         case 0:
             if (param_3 != 0) {
-                *(s32 *) (param_3 + 0x20) = *(s32 *) (iVar1 + 0x2dc) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 4);
-                *(s32 *) (param_3 + 0x24) = *(s32 *) (iVar1 + 0x2e0) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 8);
-                *(s32 *) (param_3 + 0x28) = *(s32 *) (iVar1 + 0x2e4) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 12);
+                *(s32 *) (param_3 + 0x20) = *(s32 *) (iVar1 + 0x2f4) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 4);
+                *(s32 *) (param_3 + 0x20) = *(s32 *) (iVar1 + 0x2f8) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 8);
+                *(s32 *) (param_3 + 0x28) = *(s32 *) (iVar1 + 0x2fc) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 4);
                 uVar2                     = func_020280f8(iVar1);
                 *(s32 *) (param_3 + 0x54) = (s16) uVar2;
             }
             break;
         case 1:
             if (param_3 != 0) {
-                *(s32 *) (param_3 + 0x20) = *(s32 *) (iVar1 + 0x2c4) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 4);
-                *(s32 *) (param_3 + 0x24) = *(s32 *) (iVar1 + 0x2c8) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 8);
-                *(s32 *) (param_3 + 0x28) = *(s32 *) (iVar1 + 0x2cc) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 12);
+                *(s32 *) (param_3 + 0x20) = *(s32 *) (iVar1 + 0x2dc) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 4);
+                *(s32 *) (param_3 + 0x20) = *(s32 *) (iVar1 + 0x2e0) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 4);
+                *(s32 *) (param_3 + 0x28) = *(s32 *) (iVar1 + 0x2e4) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 4);
                 uVar2                     = func_020280f8(iVar1);
                 *(s32 *) (param_3 + 0x54) = (s16) uVar2;
             }
             break;
         case 2:
             if (param_3 != 0) {
-                *(s32 *) (param_3 + 0x20) = *(s32 *) (iVar1 + 0x348) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 4);
-                *(s32 *) (param_3 + 0x24) = *(s32 *) (iVar1 + 0x34c) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 8);
-                *(s32 *) (param_3 + 0x28) = *(s32 *) (iVar1 + 0x350) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 12);
+                *(s32 *) (param_3 + 0x20) = *(s32 *) (iVar1 + 0x360) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 4);
+                *(s32 *) (param_3 + 0x20) = *(s32 *) (iVar1 + 0x364) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 4);
+                *(s32 *) (param_3 + 0x28) = *(s32 *) (iVar1 + 0x364) + *(s32 *) (*(u8 **) (*(u8 **) (param_3 + 0x18)) + 4);
                 uVar2                     = func_020280f8(iVar1);
                 *(s32 *) (param_3 + 0x54) = (s16) uVar2;
             }

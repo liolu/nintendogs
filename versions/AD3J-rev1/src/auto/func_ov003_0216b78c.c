@@ -6,8 +6,7 @@ extern u32 *data_027c0408;
 extern void func_02068408(void *, int, int, int);
 extern void func_01ff810c(void *, void *, void *);
 
-void func_ov003_0216b78c(int param_1, u32 *param_2)
-{
+void func_ov003_0216b78c(int param_1, u32 *param_2) {
     u8 buf[52];
     u32 *p = data_027c0408;
     u32 t2, t1;
@@ -22,9 +21,9 @@ void func_ov003_0216b78c(int param_1, u32 *param_2)
     param_2[8] = p[53];
     func_02068408(buf, 0x666, 0x666, 0x666);
     func_01ff810c(buf, param_2, param_2);
-    t2 = p[44];
-    t1 = p[43];
-    param_2[9] = p[42];
+    t2          = p[44];
+    t1          = p[43];
+    param_2[9]  = p[42];
     param_2[10] = t1;
     param_2[11] = t2;
 }

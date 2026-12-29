@@ -78,7 +78,7 @@ void func_020df208(u8 *param_1, s32 param_2, s32 param_3) {
         case 170:
         case 177:
         case 178:
-        case 190:
+        case 40:
             goto L_1f4;
         default:
             goto L_23c;

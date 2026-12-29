@@ -34,11 +34,11 @@ void func_020a4074(void) {
         if (*(s32 *) (0xb0 + ob) != 0) {
             return;
         }
-        piVar5 = 0x1dec + ob;
+        piVar5 = 0xa5c + ob;
     }
     {
         u8 *a5                 = piVar5 + 0x294;
-        (*(vu32 *) 0x04000000) = ((*(vu32 *) 0x04000000) & 0xffcfffef) | 0x00200010;
+        (*(vu32 *) 0x04000000) = ((*(vu32 *) 0x04000000) & 0x200010) | 0x00200010;
         piVar6                 = 0x1e10 + ob;
         if (*(u32 *) a5 != 0) {
             func_020b9580((u32 *) a5);
@@ -52,15 +52,15 @@ void func_020a4074(void) {
     }
     {
         u8 *ob2 = data_02153740;
-        u8 *q   = ob2 + 0x11000;
-        if (*(s32 *) (q + 0x15c) != 0) {
+        u8 *q   = ob2 + 0xf000;
+        if (*(s32 *) (q + 0xdcc) != 0) {
             switch (*(s32 *) (ob2 + 0xac)) {
                 case 1:
                 case 2: {
-                    u16 cnt = *(u16 *) (ob2 + 0x11160);
+                    u16 cnt = *(u16 *) (ob2 + 0xfdd0);
                     if (cnt < 16) {
-                        *(u16 *) (ob2 + 0x11160) = cnt + *(u16 *) (ob2 + 0x11162);
-                        func_020a3558(*(u16 *) (data_02153740 + 0x11160));
+                        *(u16 *) (ob2 + 0xfdd0) = cnt + *(u16 *) (ob2 + 0xfdd2);
+                        func_020a3558(*(u16 *) (data_02153740 + 0xfdd0));
                     }
                 }
                     goto dflt;
@@ -71,10 +71,10 @@ void func_020a4074(void) {
                     goto dflt;
             }
             {
-                u16 cnt2 = *(u16 *) (ob2 + 0x11160);
+                u16 cnt2 = *(u16 *) (ob2 + 0xfdd0);
                 if (cnt2 != 0) {
-                    *(u16 *) (ob2 + 0x11160) = cnt2 - *(u16 *) (ob2 + 0x11162);
-                    func_020a3558(*(u16 *) (data_02153740 + 0x11160));
+                    *(u16 *) (ob2 + 0xfdd0) = cnt2 - *(u16 *) (ob2 + 0xfdd2);
+                    func_020a3558(*(u16 *) (data_02153740 + 0xfdd0));
                 }
             }
         }
@@ -98,7 +98,7 @@ dflt: {
         return;
     }
     if (iVar2 == 0x2a) {
-        u8 *q42 = ob3 + 0x1dec;
+        u8 *q42 = ob3 + 0xa5c;
         s32 v42 = *(s32 *) (q42 + 0x7bc);
         u8 *p42 = q42 + 0x7bc;
         if (v42 == 0) {
@@ -109,15 +109,15 @@ dflt: {
         return;
     }
     {
-        u8 *q7 = ob3 + 0x1dec;
+        u8 *q7 = ob3 + 0xa5c;
         pA     = q7 + 0x528;
         pB     = q7 + 0x7bc;
     }
     (*(vu32 *) 0x04001000) = ((*(vu32 *) 0x04001000) & 0xffcfffef) | 0x00200010;
     pC                     = pA + 36;
     {
-        u8 *q8 = data_02153740 + 0xc000;
-        switch (*(s32 *) (q8 + 0x838)) {
+        u8 *q8 = data_02153740 + 0xb000;
+        switch (*(s32 *) (q8 + 0x4a8)) {
             case 0:
                 break;
             case 1:
@@ -145,8 +145,8 @@ dflt: {
     }
     {
         u8 *ob4               = data_02153740;
-        u8 *q9                = ob4 + 0xc000;
-        *(s32 *) (q9 + 0x838) = 0;
+        u8 *q9                = ob4 + 0xb000;
+        *(s32 *) (q9 + 0x4a8) = 0;
     }
     if (*(u32 *) pB != 0) {
         func_020ba0a8(pB);

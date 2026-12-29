@@ -44,8 +44,7 @@ extern void func_020a82fc(s32 a, s32 b, u16 c, u16 d, void *e);
 extern void func_020afc00(void);
 extern void func_020af728(s32 a);
 
-void func_020b4dc8(Work *w)
-{
+void func_020b4dc8(Work *w) {
     s32 j;
 
     s32 a;
@@ -80,8 +79,8 @@ void func_020b4dc8(Work *w)
         s32 h;
         void *q;
         id = i;
-        h = func_020a8a64(0, d, b, id, 0);
-        q = func_020a3dfc(2, 0, 4000, i);
+        h  = func_020a8a64(0, d, b, id, 0);
+        q  = func_020a3dfc(2, 0, 4000, i);
         func_020a8db4(h, 0);
         func_020a89a4(0, h, 14);
         if (q != NULL) {

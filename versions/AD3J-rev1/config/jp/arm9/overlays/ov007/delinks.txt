@@ -43,6 +43,6 @@ src/auto/func_ov007_02157fc4.c:
     complete
     .text       start:0x02157fc4 end:0x021581dc
 
-src/prev/func_ov007_02157e3c.c:
+src/auto/func_ov007_02157e3c.c:
     complete
     .text       start:0x02157e3c end:0x02157fc4

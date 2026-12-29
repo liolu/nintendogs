@@ -16,7 +16,7 @@ u32 func_020809f8(u32 param_1) {
 
     switch (param_1) {
         case 0:
-            return 0x023e0000;
+            return 0x23c0000;
         case 2:
             if (data_027c0000 == 0) {
                 goto zero;
@@ -36,7 +36,7 @@ u32 func_020809f8(u32 param_1) {
             t  = (d4 + 0x3f80) - (s32) (u32) data_00000c00;
             d8 = (s32) (u32) data_00001400;
             if (d8 == 0) {
-                e0    = 0x027c0be0;
+                e0    = 0x27c0c80;
                 uVar1 = d4;
                 if (d4 < e0) {
                     uVar1 = e0;

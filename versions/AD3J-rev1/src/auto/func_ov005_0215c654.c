@@ -46,10 +46,10 @@ void func_ov005_0215c654(u8 *param_1) {
     s32 uVar8;
 
     local_20[0]                = 0;
-    uVar2                      = *(s16 *) (param_1 + 0x13e);
-    *(s16 *) (0x13e + param_1) = -1;
+    uVar2                      = *(s16 *) (param_1 + 0x146);
+    *(s16 *) (0x146 + param_1) = -1;
     func_ov005_0215d0a0((u32) param_1, local_20, 1, 1);
-    piVar9 = (s32 *) (0x74 + data_0214b484);
+    piVar9 = (s32 *) (0x70 + data_0214b484);
     if (piVar9 != 0) {
         int dist = func_02009b24(piVar9, (s32 *) (0x2a0 + param_1));
         dist     = dist - *(s32 *) ((u8 *) piVar9 + 0x24);
@@ -60,17 +60,17 @@ void func_ov005_0215c654(u8 *param_1) {
                 func_02035e14((u32) param_1, 12);
             }
             uVar8                     = *(u32 *) (data_0214b484 + 0x7c);
-            *(V3 *) (0x3b4 + param_1) = *(V3 *) piVar9;
+            *(V3 *) (0x3d8 + param_1) = *(V3 *) piVar9;
         }
     }
-    if (*(s16 *) (0x13e + param_1) == -1) {
+    if (*(s16 *) (0x146 + param_1) == -1) {
         func_02035e14((u32) param_1, (u32) uVar2);
         uVar7 = *(u32 *) (data_0214b484 + 0x78);
     }
     piVar6 = (s32 *) func_02035fd0((u32) param_1);
-    bVar11 = *(s16 *) (param_1 + 0x13e) == 12;
+    bVar11 = *(s16 *) (param_1 + 0x146) == 12;
     if (bVar11) {
-        piVar9 = (s32 *) (0x74 + data_0214b484);
+        piVar9 = (s32 *) (0x70 + data_0214b484);
     } else {
         piVar9 = 0;
     }
@@ -95,11 +95,11 @@ void func_ov005_0215c654(u8 *param_1) {
     func_02036fbc((u32) param_1, 0x310);
     func_020379f8((u32) param_1, iVar3);
     if ((*(u16 *) (0x84 + data_02153720) & 1) == 0) {
-        *(s32 *) (param_1 + 0x464) = *(s32 *) (param_1 + 0x464) + 1;
+        *(s32 *) (param_1 + 0x488) = *(s32 *) (param_1 + 0x488) + 1;
     } else {
-        *(s32 *) (0x464 + param_1) = 0;
+        *(s32 *) (0x488 + param_1) = 0;
     }
-    if (*(s32 *) (param_1 + 0x464) > 300 && *(s16 *) data_02153700 == 0) {
+    if (*(s32 *) (param_1 + 0x488) > 300 && *(s16 *) data_02153700 == 0) {
         uVar1                  = *(u16 *) (*(u8 **) (0x20 + data_0214b47c) + 0x2e);
         uVar10                 = *(u32 *) data_0214b484 * 0x10dcd + 1;
         *(u32 *) data_0214b484 = uVar10;
@@ -118,7 +118,6 @@ void func_ov005_0215c654(u8 *param_1) {
                     func_0203e2b8((u32) param_1, 0x4d7);
                     return;
                 case 3:
-                    func_0203e2b8((u32) param_1, 0x4d8);
                     return;
             }
         }
@@ -138,11 +137,11 @@ void func_ov005_0215c654(u8 *param_1) {
             goto ZERO;
         case 1:
         case 2:
-            func_0203e2b8((u32) param_1, 0x4e3);
+            func_0203e2b8((u32) param_1, 0x4e2);
             bVar11 = 1;
             goto CHK;
         case 3:
-            func_0203e2b8((u32) param_1, 0x4e8);
+            func_0203e2b8((u32) param_1, 0x4e7);
             bVar11 = 1;
             goto CHK;
         case 4:
@@ -150,7 +149,6 @@ void func_ov005_0215c654(u8 *param_1) {
             uVar10                 = *(u32 *) data_0214b484 * 0x10dcd + 1;
             *(u32 *) data_0214b484 = uVar10;
             if (iVar3 < (u16) ((((u16) uVar10) * 1000u) >> 16)) {
-                func_0203e2b8((u32) param_1, 0x4ed);
                 bVar11 = 1;
                 goto CHK;
             }
@@ -158,7 +156,7 @@ void func_ov005_0215c654(u8 *param_1) {
             bVar11 = 1;
             goto CHK;
         case 5:
-            func_0203e2b8((u32) param_1, 0x4ee);
+            func_0203e2b8((u32) param_1, 0x4eb);
             bVar11 = 1;
             goto CHK;
     }

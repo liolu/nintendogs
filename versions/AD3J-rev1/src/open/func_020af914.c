@@ -3,17 +3,16 @@
 #include "ctx.h"
 extern u8 data_02153740[];
 extern void func_020be07c(u8 *p);
-void func_020af914(void)
-{
+void func_020af914(void) {
     u8 *iVar1;
     u8 *base;
     u32 v;
-    base = *(u8 **)data_02153740;
+    base  = *(u8 **) data_02153740;
     iVar1 = base + 0x3c98;
-    if (*(u32 *)(base + 0x3c98) == 0) {
+    if (*(u32 *) (base + 0x3c98) == 0) {
         return;
     }
-    v = *(u32 *)(iVar1 + 0x1ac);
+    v = *(u32 *) (iVar1 + 0x1ac);
     if (v == 2) {
         goto CALL1;
     }
@@ -23,7 +22,7 @@ void func_020af914(void)
 CALL1:
     func_020be07c(iVar1 + 0x198);
 SKIP1:
-    v = *(u32 *)(iVar1 + 0x1cc);
+    v = *(u32 *) (iVar1 + 0x1cc);
     if (v == 2) {
         goto CALL2;
     }

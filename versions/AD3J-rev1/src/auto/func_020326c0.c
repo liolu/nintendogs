@@ -33,7 +33,7 @@ typedef struct {
     u8 pad210[0x2d0 - 0x210];
     VecFx32 v2d0;
     VecFx32 v2dc;
-    u8 pad2e8[0x9e8 - 0x2e8];
+    u8 pad2e8[0x9e4 - 0x2e8];
     Sub *sub;
 } Obj;
 

@@ -44,8 +44,8 @@ typedef struct {
     u16 f11e;        /* 0x11e */
     u8 pad120[2];
     u16 f122;        /* 0x122 */
-    u8 pad124[0x9e8 - 0x124];
-    Save *save;      /* 0x9e8 */
+    u8 pad124[0x9e4 - 0x124];
+    Save *save;      /* 0x9e4 */
 } Dog;
 
 typedef struct {

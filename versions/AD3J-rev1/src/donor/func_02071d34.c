@@ -51,17 +51,15 @@ void func_02071d34(void) {
         func_02074be8(puVar7 + 28);
         sVar1  = data_02124704[*(u8 *) (puVar7 + 0x41)];
         sVar2  = data_02124704[*(u8 *) (puVar7 + 0x40)];
-        sVar3  = data_02124704[*(u8 *) (*(s32 *) (puVar7 + 4) + 0x20)];
         iVar9  = func_02074c00(puVar7 + 28);
         iVar10 = data_02124704[iVar9 >> 8] + (sVar3 + (sVar2 + sVar1));
         if (iVar10 < -723) {
-            iVar10 = -723;
         } else if (iVar10 > 0) {
             iVar10 = 0;
         }
         if (iVar10 != *(s16 *) (puVar7 + 0x3e)) {
-            func_02063a94(*(u8 *) (puVar7 + 0x3c), iVar10);
             *(s16 *) (puVar7 + 0x3e) = (s16) iVar10;
+            func_02063a94(*(u8 *) (puVar7 + 0x3c), iVar10);
         }
         if (*(u8 *) (puVar7 + 0x2c) == 2) {
             bVar5 = func_02074bd0(puVar7 + 28);
@@ -69,10 +67,7 @@ void func_02071d34(void) {
                 func_020719d0(puVar7);
             }
         }
-        if (*(u8 *) (puVar7 + 0x2f) != 0) {
-            func_02063af0(*(u8 *) (puVar7 + 0x3c));
-            *(u8 *) (puVar7 + 0x2f) = 0;
-        }
+        *(u8 *) (puVar7 + 0x2f) = 0;
     next:
         puVar7 = puVar8;
     } while (puVar8 != 0);

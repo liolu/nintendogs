@@ -11,15 +11,14 @@ extern s32 func_020352ec(u8 *p, u32 a);
 extern void func_02035e20(u8 *p);
 extern void func_0202f8a4(u8 *p);
 
-void func_0204ac4c(u8 *param_1)
-{
+void func_0204ac4c(u8 *param_1) {
     u8 *obj;
     s32 iVar2;
     s32 iVar3;
     s32 t;
     s32 bres;
 
-    obj = param_1;
+    obj   = param_1;
     iVar2 = func_020360a0(obj);
     func_0204d224(obj, iVar2);
     func_02035710(obj);
@@ -36,7 +35,7 @@ void func_0204ac4c(u8 *param_1)
     if (iVar2 == 0) {
         goto tail;
     }
-    iVar3 = *(s16 *)(iVar2 + 0xe8);
+    iVar3 = *(s16 *) (iVar2 + 0xe8);
     if (iVar3 < 0x282) {
         goto z1;
     }
@@ -64,7 +63,7 @@ j2:
     if (t == 0) {
         goto l108;
     }
-    iVar3 = *(s16 *)(iVar2 + 0xec);
+    iVar3 = *(s16 *) (iVar2 + 0xec);
     if (iVar3 < 0x282) {
         goto z3;
     }

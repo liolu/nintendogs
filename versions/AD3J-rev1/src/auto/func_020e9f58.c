@@ -56,18 +56,18 @@ void func_020e9f58(u32 param_1) {
             func_02074110(uVar8, piVar6);
         }
         if ((uVar1 & 0x1f00) != 0 || (uVar1 & 0x7c0000) != 0) {
-            func_02074110(0x37, piVar7);
+            func_02074110(0x36, piVar7);
         } else if ((uVar1 & 0x3e000) != 0) {
             if (*(u32 *) ((u8 *) &data_02154cb8 + 0x40) != 0) {
                 func_020ee8c8(0x26, 0x7f, 0);
-                func_02074110(0x3d, piVar7);
+                func_02074110(0x3c, piVar7);
             } else {
-                func_02074110(0x37, piVar7);
+                func_02074110(0x36, piVar7);
             }
         }
     } else {
         if (param_1 == 0x18) {
-            func_02074110(0x4a, piVar6);
+            func_02074110(0x49, piVar6);
             func_020ef7f4();
         }
         if (uVar8 != 0xff) {
@@ -96,13 +96,13 @@ void func_020e9f58(u32 param_1) {
         case 28:
             func_020ee8c8(0x1c, 0x7f, 0);
             break;
-        case 30:
+        case 29:
             func_020ee8c8(0x17, 0x7f, 300);
             func_020f0ea8(0x44, 1, 0x7f, 0x3c);
             break;
         case 27:
             func_020efb78(4);
-            func_020ee8c8(0x7d, 0x7f, 0);
+            func_020ee8c8(0x78, 0x7f, 0);
             break;
         case 24:
             *(u32 *) ((u8 *) &data_02154cb8 + 0x40) = 1;
@@ -115,7 +115,7 @@ void func_020e9f58(u32 param_1) {
         case 5:
         case 6:
         case 7:
-        case 31:
+        case 30:
             *(u32 *) ((u8 *) &data_02154cb8 + 0x40) = 0;
             break;
     }

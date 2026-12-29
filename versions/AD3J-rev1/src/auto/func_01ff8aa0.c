@@ -4,9 +4,9 @@
 #include "globals.h"
 
 typedef struct {
-    u8 unk_00[0x99];
+    u8 unk_00[0xb2];
     signed char unk_99;
-    u8 unk_9a[0x3c2];
+    u8 unk_9a[0x3ca];
     s32 unk_45c;
 } Unk1;
 
@@ -51,7 +51,7 @@ void func_01ff8aa0(u32 unused, Obj *p) {
         func_01ff9178((u8 *) g, (u8 *) p, 1);
     } else {
         func_01ff810c((u8 *) p, (u8 *) g + 0x1e0, (u8 *) p);
-        func_02069634((u8 *) g + 0x420, (u8 *) g + 0x42c, A);
+        func_02069634((u8 *) g + 0x450, (u8 *) g + 0x480, A);
         {
             u32 c2 = p->unk_20;
             u32 c1 = p->unk_1c;
@@ -85,14 +85,14 @@ void func_01ff8aa0(u32 unused, Obj *p) {
         func_01ff810c((u8 *) p, (u8 *) g + 0x210, (u8 *) p);
     }
     if (g->unk_45c < 0x1000) {
-        func_01ff86bc((u8 *) g + 0x79c, (u8 *) p, (u8 *) p, g->unk_45c);
+        func_01ff86bc((u8 *) g + 0x7b4, (u8 *) p, (u8 *) p, g->unk_45c);
     }
     p->unk_24 = s0;
     p->unk_28 = s4;
     p->unk_2c = s8;
-    func_0206e0d4((u8 *) p, (u8 *) g + 0x79c);
+    func_0206e0d4((u8 *) p, (u8 *) g + 0x7b4);
     if (func_020273f0((u8 *) g) != 1) {
         return;
     }
-    func_01ff8894((u8 *) p, (u8 *) g + 0x1e0, (u8 *) g + 0x360);
+    func_01ff8894((u8 *) p, (u8 *) g + 0x1e0, (u8 *) g + 0x378);
 }

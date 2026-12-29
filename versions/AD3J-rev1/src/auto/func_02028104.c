@@ -2,16 +2,14 @@
 /* func_0202813c from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-static inline u8 SwapByte(u32 v, vu8 *p)
-{
+static inline u8 SwapByte(u32 v, vu8 *p) {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) (p) = (u8) (v);
     return old;
 }
 
-u8 func_02028104(u8 *param_1)
-{
-    u8 *a = *(u8 **)(param_1 + 0x9e4);
+u8 func_02028104(u8 *param_1) {
+    u8 *a = *(u8 **) (param_1 + 0x9e4);
     u8 *s = param_1 + 0x8b;
     u8 *b;
     u8 *c;

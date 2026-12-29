@@ -11,8 +11,7 @@ extern s32 func_020352ec(u8 *p, u32 a);
 extern void func_02035e20(u8 *p);
 extern void func_0202f8a4(u8 *p);
 
-void func_0204a960(u8 *p)
-{
+void func_0204a960(u8 *p) {
     u8 *q = p;
     u8 *r4;
     s32 b;
@@ -34,7 +33,7 @@ void func_0204a960(u8 *p)
     if (r4 == 0) {
         goto tail;
     }
-    s1 = *(s16 *)(r4 + 0xe8);
+    s1 = *(s16 *) (r4 + 0xe8);
     if (s1 < 642) {
         goto z1;
     }
@@ -64,7 +63,7 @@ t3:
     if (b == 0) {
         goto zb;
     }
-    s2 = *(s16 *)(r4 + 0xec);
+    s2 = *(s16 *) (r4 + 0xec);
     if (s2 < 642) {
         goto z2;
     }

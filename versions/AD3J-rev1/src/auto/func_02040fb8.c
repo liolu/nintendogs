@@ -26,11 +26,11 @@ typedef struct {
 } Stat;
 
 typedef struct {
-    u8 pad00[0x8e];
+    u8 pad00[0xa7];
     s8 type;
-    u8 pad8f[0xd2 - 0x8f];
+    u8 pad8f[0xd2 - 0xa8];
     u8 dirty;
-    u8 padd3[0x9e8 - 0xd3];
+    u8 padd3[0x9e4 - 0xd3];
     Stat *st;
 } Dog;
 

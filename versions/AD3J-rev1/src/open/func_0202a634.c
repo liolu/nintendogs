@@ -20,7 +20,7 @@ u32 func_0202a634(int param_1) {
     int iVar4;
     int iVar3;
 
-    *(Trip *) (param_1 + 0x260) = *(Trip *) (param_1 + 0x490);
+    *(Trip *) (param_1 + 0x260) = *(Trip *) (param_1 + 0x3a8);
     iVar3                       = *(int *) (param_1 + 0x264);
     iVar4                       = *(int *) (param_1 + 0x260);
     if (iVar3 <= 0) {
@@ -34,7 +34,7 @@ u32 func_0202a634(int param_1) {
     if (iVar6 <= 0) {
         iVar6 = -iVar6;
     }
-    func_020f0050(0x2a, 2, iVar6 + iVar5, (int *) (param_1 + 0x950));
+    func_020f0050(0x2a, 2, iVar6 + iVar5, (int *) (param_1 + 0x2c4));
     if (*(int *) (param_1 + 0x2a4) > 0x400) {
         *(int *) (param_1 + 0x260) = *(int *) (param_1 + 0x260) >> 2;
         *(int *) (param_1 + 0x264) = *(int *) (param_1 + 0x264) + 0x400;
@@ -50,18 +50,17 @@ u32 func_0202a634(int param_1) {
         }
         goto s432;
     s431:
-        *(s16 *) (param_1 + 0xea) = 0x431;
         return 1;
     s432:
-        *(s16 *) (param_1 + 0xea) = 0x432;
+        *(s16 *) (param_1 + 0xe8) = 0x431;
         return 1;
     }
     bVar2 = func_02009e8c((int *) (param_1 + 0x260), (int *) (param_1 + 0x18c));
     if (bVar2) {
-        *(s16 *) (param_1 + 0xea) = 0x434;
+        *(s16 *) (param_1 + 0xe8) = 0x433;
         return 1;
     }
-    *(s16 *) (param_1 + 0xea) = 0x435;
+    *(s16 *) (param_1 + 0xe8) = 0x434;
     return 1;
 zero:
     return 0;

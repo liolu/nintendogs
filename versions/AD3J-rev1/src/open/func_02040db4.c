@@ -20,14 +20,12 @@ typedef struct {
 
 extern Tbl *data_02153708;
 
-static inline s16 GetType(s16 idx)
-{
+static inline s16 GetType(s16 idx) {
     return data_02153708->ent[idx].type;
 }
 
 /* func_02027a84, inlined */
-static inline void SetValue(Work *w, s32 idx, s32 val)
-{
+static inline void SetValue(Work *w, s32 idx, s32 val) {
     s16 hi = w->in[idx] + 5000;
     s16 lo = w->in[idx] - 5000;
 
@@ -46,24 +44,23 @@ static inline void SetValue(Work *w, s32 idx, s32 val)
     w->out[idx] = val;
 }
 
-u32 func_02040db4(Work *w)
-{
+u32 func_02040db4(Work *w) {
     s8 i;
     u32 ret = 1;
 
     for (i = 0; i < 3; i++) {
         switch (GetType(i)) {
-        case 0:
-            SetValue(w, i, 0);
-            ret = 0;
-            break;
-        case 1:
-            SetValue(w, i, 5000);
-            break;
-        case 2:
-            SetValue(w, i, 10000);
-            ret = 2;
-            break;
+            case 0:
+                SetValue(w, i, 0);
+                ret = 0;
+                break;
+            case 1:
+                SetValue(w, i, 5000);
+                break;
+            case 2:
+                SetValue(w, i, 10000);
+                ret = 2;
+                break;
         }
     }
     return ret;

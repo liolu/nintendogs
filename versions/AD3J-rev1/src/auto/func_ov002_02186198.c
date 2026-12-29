@@ -30,13 +30,13 @@ typedef struct {
 typedef struct {
     u8 pad0[0x12e];
     u16 ang;
-    u8 pad130[0x2d0 - 0x130];
+    u8 pad130[0x2e8 - 0x130];
     VecFx32 v2d0;
     u8 pad2dc[0x33c - 0x2dc];
     VecFx32 v33c;
     u8 pad348[0x384 - 0x348];
     VecFx32 pos;
-    u8 pad390[0x3b4 - 0x390];
+    u8 pad390[0x30];
     VecFx32 eye;
     u8 pad3c0[0x450 - 0x3c0];
     s32 rate;
@@ -159,8 +159,8 @@ b78: {
     if (func_020695f0(&dir, &col1) > 0) {
         obj->ang = (s16) obj->ang + ((obj->rate * -(s16) obj->ang) >> 12);
     } else {
-        a        = obj->ang;
         k        = neg ? -0x1800 : 0x1800;
+        a        = obj->ang;
         obj->ang = a + ((obj->rate * (k - a)) >> 12);
     }
 }

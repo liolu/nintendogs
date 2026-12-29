@@ -40,9 +40,9 @@ void func_020aa6e4(u32 param_1) {
         func_020b8b0c(3, t9.a[iVar10], 1);
         iVar10 = iVar10 + 1;
     } while (iVar10 < 9);
-    func_020b8b0c(3, 0xc, 1);
-    func_020b8b0c(3, 0xd, 1);
+    func_020b8b0c(3, 0xa, 1);
     func_020b8b0c(3, 0xb, 1);
+    func_020b8b0c(3, 0xa, 1);
     func_020b8b0c(3, 1, 1);
     uVar6  = func_020fb4e4(param_1, 9);
     iVar10 = 0;
@@ -71,11 +71,11 @@ void func_020aa6e4(u32 param_1) {
     for (iVar11 = uVar6; iVar11 < 9; iVar11++) {
         func_020b8b0c(3, t9.a[iVar11], 0);
     }
-    func_020b8b0c(3, 0xd, 0);
-    if (param_1 < 0x186a0) {
-        func_020b8b0c(3, 0xc, 0);
+    func_020b8b0c(3, 0xb, 0);
+    if (param_1 < 0x3e8) {
+        func_020b8b0c(3, 0xa, 0);
     }
-    iVar10 = func_020b8f58(3, 10);
+    iVar10 = func_020b8f58(3, 9);
     iVar9  = func_020b8f58(3, t9.a[uVar16 - 1]);
     iVar10 = iVar10 - iVar9;
     iVar9  = 0;
@@ -83,9 +83,9 @@ void func_020aa6e4(u32 param_1) {
         func_020b8ce8(3, t9.a[iVar9], (s16) iVar10, 0);
         iVar9 = iVar9 + 1;
     } while (iVar9 < 9);
-    func_020b8ce8(3, 0xc, (s16) iVar10, 0);
-    func_020b8ce8(3, 0xd, (s16) iVar10, 0);
+    func_020b8ce8(3, 0xa, (s16) iVar10, 0);
     func_020b8ce8(3, 0xb, (s16) iVar10, 0);
+    func_020b8ce8(3, 0xa, (s16) iVar10, 0);
     if (*(u16 *) (data_02154c20 + 4) != 2 && *(u16 *) (data_02154c20 + 4) != 5) {
         return;
     }

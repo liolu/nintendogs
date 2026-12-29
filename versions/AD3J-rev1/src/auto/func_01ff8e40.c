@@ -32,7 +32,7 @@ typedef struct {
     u8 unk_9a[0x146];
     s32 worldMtx[12];
     s32 invMtx[12];
-    u8 unk_240[0x44];
+    u8 unk_240[0x68];
     s32 unk_284;
     u8 unk_288[0xcc];
     Vec unk_354;
@@ -42,7 +42,7 @@ typedef struct {
     Vec unk_42c;
     u8 unk_438[0x24];
     s32 unk_45c;
-    u8 unk_460[0x30c];
+    u8 unk_460[0x300];
     s32 unk_76c[12];
     u8 unk_79c[0x24c];
     u16 *unk_9e8;

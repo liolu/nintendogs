@@ -4,9 +4,8 @@
 
 extern u8 *data_0214b484;
 
-void func_020442e8(u8 v)
-{
-    if (*(s8 *)(data_0214b484 + 20) == 3) {
-        *(u8 *)(data_0214b484 + 20) = v;
+void func_020442e8(u8 v) {
+    if (*(s8 *) (data_0214b484 + 20) == 3) {
+        *(u8 *) (data_0214b484 + 20) = v;
     }
 }

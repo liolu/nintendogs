@@ -5,16 +5,15 @@
 extern u32 *data_0214b484;
 extern void func_ov002_021770e8(u32 p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 
-void func_ov002_02176b4c(u32 param_1)
-{
+void func_ov002_02176b4c(u32 param_1) {
     s32 iVar1;
     u32 uVar2;
 
     iVar1 = 0;
-    if (*(u16 *)(param_1 + 0x10a) >= 60) {
-        uVar2 = *data_0214b484 * 0x10dcd + 1;
+    if (*(u16 *) (param_1 + 0x10a) >= 60) {
+        uVar2          = *data_0214b484 * 0x10dcd + 1;
         *data_0214b484 = uVar2;
-        if ((u16)(((u32)(u16)uVar2 * 0x50) >> 16) == 0) {
+        if ((u16) (((u32) (u16) uVar2 * 0x50) >> 16) == 0) {
             iVar1 = 1;
         }
     }

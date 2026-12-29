@@ -22,14 +22,14 @@ void func_ov003_02161d44(int param_1) {
     func_02025034(param_1, 1, 0x17, (u32) ((((s64) v * 0xba) + 0x800) >> 12));
     v = func_020280ec(param_1);
     func_02024ce8(param_1, 3, 0x18, -(u32) ((((s64) v * 0x3a) + 0x800) >> 12));
-    *(int *) (param_1 + 0x484) = 0;
-    *(int *) (param_1 + 0x2a0) = *(int *) (param_1 + 0x2a0) - *(int *) (param_1 + 0x484);
-    *(int *) (param_1 + 0x3f0) = *(int *) (param_1 + 0x3f0) - *(int *) (param_1 + 0x484);
-    *(int *) (param_1 + 0x3fc) = *(int *) (param_1 + 0x3fc) - *(int *) (param_1 + 0x484);
-    *(int *) (param_1 + 0x488) = *(int *) (param_1 + 0x488) + 1;
+    *(int *) (param_1 + 0x4a8) = 0;
+    *(int *) (param_1 + 0x2a0) = *(int *) (param_1 + 0x2a0) - *(int *) (param_1 + 0x4a8);
+    *(int *) (param_1 + 0x414) = *(int *) (param_1 + 0x414) - *(int *) (param_1 + 0x4a8);
+    *(int *) (param_1 + 0x420) = *(int *) (param_1 + 0x420) - *(int *) (param_1 + 0x4a8);
+    *(int *) (param_1 + 0x4ac) = *(int *) (param_1 + 0x4ac) + 1;
     iVar2                      = func_020e2e1c();
     if (iVar2 != 0) {
-        func_020e17d8(*(int *) (param_1 + 0x484));
+        func_020e17d8(*(int *) (param_1 + 0x4a8));
     }
     iVar2 = func_020351a0(param_1);
     if (iVar2 == 0) {
@@ -44,7 +44,6 @@ void func_ov003_02161d44(int param_1) {
             func_0203e2b8(param_1, 0x48d);
             return;
         case 1:
-            func_0203e2b8(param_1, 0x48e);
             return;
     }
 }

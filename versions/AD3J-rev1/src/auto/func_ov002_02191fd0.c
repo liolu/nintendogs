@@ -35,26 +35,26 @@ void func_ov002_02191fd0(u8 *p1) {
     iv3 = func_02035ff4(p1);
     iv4 = func_0203606c(p1);
     if (iv4 != 0) {
-        func_0202761c(iv4, (s32 *) (p1 + 948));
-        st = *(s16 *) (p1 + 0x152);
-        if (st == 0x17e) {
+        func_0202761c(iv4, (s32 *) (p1 + 0x3d8));
+        st = *(s16 *) (p1 + 0x150);
+        if (st == 0x17d) {
             goto L17e;
         }
-        if (st == 0x17f) {
+        if (st == 0x17e) {
             goto L17f;
         }
-        if (st != 0x182) {
+        if (st != 0x181) {
             goto Ltail;
         }
         goto L182;
     L17e:
         func_02038ef8(p1);
-        *(T12 *) (p1 + 632) = *(T12 *) (p1 + 948);
+        *(T12 *) (p1 + 632) = *(T12 *) (p1 + 0x3d8);
         if (func_02035268(p1, 13) != 0) {
             func_02036fbc(p1, 0x300);
         }
         if (func_020351a0(p1) != 0) {
-            func_0203e280(p1, 0, 0x17f);
+            func_0203e280(p1, 0, 0x17e);
         }
         goto Ltail;
     L17f: {
@@ -63,23 +63,23 @@ void func_ov002_02191fd0(u8 *p1) {
         tq                     = (u16) ((((u32) (u16) tv) * (u32) (20)) >> 16);
     };
         if (tq == 0) {
-            func_0203e280(p1, 0, 0x182);
+            func_0203e280(p1, 0, 0x181);
             func_02025dfc(p1);
         }
         goto Ltail;
     L182:
         func_02038ef8(p1);
-        *(T12 *) (p1 + 632) = *(T12 *) (p1 + 948);
+        *(T12 *) (p1 + 632) = *(T12 *) (p1 + 0x3d8);
         if (func_02035294(p1, 20) != 0 && func_02035268(p1, 40) != 0) {
             func_02036fbc(p1, 0x300);
         }
         if (func_020351a0(p1) != 0) {
-            func_0203e280(p1, 0, 0x17f);
+            func_0203e280(p1, 0, 0x17e);
             func_0202643c(p1);
         }
     }
 Ltail:
-    *(s32 *) (p1 + 0x488) = *(s32 *) (p1 + 0x488) + 1;
+    *(s32 *) (p1 + 0x4ac) = *(s32 *) (p1 + 0x488) + 1;
     if (func_020286ec(p1, 0, 1) != 0) {
         return;
     }
@@ -89,7 +89,7 @@ Ltail:
     if (func_ov002_021939d8(p1) != 0) {
         return;
     }
-    if (*(u16 *) (p1 + 252) > 200) {
+    if (*(u16 *) (p1 + 0x10a) > 200) {
         {
             tv                     = *(u32 *) data_0214b484 * 0x10dcd + 1;
             *(u32 *) data_0214b484 = tv;
@@ -101,7 +101,7 @@ Ltail:
             return;
         }
     }
-    if (*(u16 *) (p1 + 252) > 200) {
+    if (*(u16 *) (p1 + 0x10a) > 200) {
         {
             tv                     = *(u32 *) data_0214b484 * 0x10dcd + 1;
             *(u32 *) data_0214b484 = tv;
@@ -112,7 +112,7 @@ Ltail:
             return;
         }
     }
-    if (*(u16 *) (p1 + 252) <= 200) {
+    if (*(u16 *) (p1 + 0x10a) <= 200) {
         return;
     }
     {
@@ -123,6 +123,6 @@ Ltail:
     if (tq != 0) {
         return;
     }
-    *(s32 *) (p1 + 0x948) = 0;
+    *(s32 *) (p1 + 0x188) = 0;
     func_0203e2b8(p1, 0x3da);
 }

@@ -16,21 +16,21 @@ typedef struct Dog {
     s8 f8b;
     u8 pad8c;
     s8 f8d;
-    u8 pad8e[0x13e - 0x8e];
+    u8 pad8e[0x146 - 0x8e];
     s16 f13e;
     s16 f140[2];
-    u8 pad144[0x260 - 0x144];
+    u8 pad144[0x114];
     VecFx32 f260;
     u8 pad26c[0x2a0 - 0x26c];
     VecFx32 f2a0;
-    u8 pad2ac[0x2dc - 0x2ac];
+    u8 pad2ac[0x2f4 - 0x2ac];
     VecFx32 f2dc;
-    u8 pad2e8[0x3b4 - 0x2e8];
+    u8 pad2e8[0xd8];
     VecFx32 f3b4;
 } Dog;
 
 typedef struct {
-    u8 pad00[0x54];
+    u8 pad00[0x50];
     Dog *dogs[3];
 } DogMgr;
 

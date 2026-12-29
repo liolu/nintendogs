@@ -16,7 +16,7 @@ void func_020acc80(s32 *param_1) {
     s32 gflag;
 
     iVar1  = *(s32 *) &data_02153740;
-    psVar2 = (s16 *) ((u8 *) iVar1 + 0x4cc8);
+    psVar2 = (s16 *) ((u8 *) iVar1 + 0x3938);
     if (*param_1 == 0) {
         return;
     }
@@ -27,7 +27,7 @@ void func_020acc80(s32 *param_1) {
     }
     iVar1 = func_020c6818(psVar2);
     if (iVar1 != 0) {
-        func_020a8fa0(0, 4, 2, 2, 1, 3, (u8 *) (*(s32 *) &data_02153740 + 0x4d22), psVar2[10], psVar2[0x2c], 0);
+        func_020a8fa0(0, 4, 2, 2, 1, 3, (u8 *) (*(s32 *) &data_02153740 + 0x3992), psVar2[10], psVar2[0x2c], 0);
         func_020ab4f4(param_1[7]);
     }
     func_020acdb4((u8 *) param_1, psVar2);

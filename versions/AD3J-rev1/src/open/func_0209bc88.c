@@ -14,8 +14,7 @@ extern s32 func_020ae7e0(void);
 extern void func_02097610(u8 *p);
 extern void func_020961d4(u8 *p);
 
-void func_0209bc88(u8 *p)
-{
+void func_0209bc88(u8 *p) {
     s32 sub;
     s32 st;
     s32 r0;
@@ -23,7 +22,7 @@ void func_0209bc88(u8 *p)
     u8 *bb;
     u32 v;
 
-    st = *(s16 *)(p + 46);
+    st = *(s16 *) (p + 46);
     if (st == 0) {
         goto s0;
     }
@@ -36,11 +35,11 @@ void func_0209bc88(u8 *p)
     return;
 s0:
     if (func_02095610(p) != 0) {
-        *(s16 *)(p + 42) = 0;
+        *(s16 *) (p + 42) = 0;
     }
     return;
 s1:
-    sub = *(s16 *)(p + 42);
+    sub = *(s16 *) (p + 42);
     if (sub == 0) {
         goto s1a;
     }
@@ -51,20 +50,20 @@ s1:
 s1a:
     bb = data_02153740;
     bb += 0x3000;
-    v = *(u32 *)(bb + 0x52c);
+    v = *(u32 *) (bb + 0x52c);
     if (v == 1) {
-        *(s16 *)(p + 46) = 2;
-        *(s16 *)(p + 48) = 0;
-        *(s16 *)(p + 256) = 7;
+        *(s16 *) (p + 46)  = 2;
+        *(s16 *) (p + 48)  = 0;
+        *(s16 *) (p + 256) = 7;
         return;
     }
     if (func_ov004_02160770(v) == 0) {
         goto fc;
     }
-    *(s16 *)(p + 42) = 1;
-    *(s16 *)(p + 48) = 0;
-    func_020cd3d0(2, 0xdba, 0, (u32)func_0209be44, 1);
-    *(u32 *)(data_02153720 + 0x20) = *(u32 *)(data_02153720 + 0x20) & ~1u;
+    *(s16 *) (p + 42) = 1;
+    *(s16 *) (p + 48) = 0;
+    func_020cd3d0(2, 0xdba, 0, (u32) func_0209be44, 1);
+    *(u32 *) (data_02153720 + 0x20) = *(u32 *) (data_02153720 + 0x20) & ~1u;
     return;
 fc:
     r0 = func_020ae7e0();
@@ -82,18 +81,18 @@ Aafter:
     if (r5 == -1) {
         return;
     }
-    if (*(s16 *)(p + 124) == r5) {
+    if (*(s16 *) (p + 124) == r5) {
         return;
     }
     func_02097610(p);
-    *(s16 *)(p + 124) = (s16)r5;
+    *(s16 *) (p + 124) = (s16) r5;
     func_020961d4(p);
     return;
 s1b:
-    if (*(u32 *)(data_02154c70 + 0xa4) == 0) {
+    if (*(u32 *) (data_02154c70 + 0xa4) == 0) {
         return;
     }
-    *(s16 *)(p + 46) = 2;
-    *(s16 *)(p + 48) = 0;
-    *(s16 *)(p + 256) = 7;
+    *(s16 *) (p + 46)  = 2;
+    *(s16 *) (p + 48)  = 0;
+    *(s16 *) (p + 256) = 7;
 }

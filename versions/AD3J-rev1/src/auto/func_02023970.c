@@ -41,12 +41,12 @@ void func_02023970(u8 *p, s32 param_2) {
     u32 st;
 
     uVar2  = *(u16 *) (p + 0xf4);
-    bVar11 = p[0xa7];
+    bVar11 = p[0xc8];
     sVar4  = *(s16 *) (p + 0xf6);
     if (sVar4 < 0 || sVar4 >= 20) {
         pe = 0;
     } else {
-        pe = &(*(Sub **) ((p) + 0x9e8))->el[sVar4];
+        pe = &(*(Sub **) ((p) + 0x9e4))->el[sVar4];
     }
 
     if (param_2 == 0) {
@@ -60,7 +60,7 @@ void func_02023970(u8 *p, s32 param_2) {
             } else {
                 pA = data_021377bc[uA];
             }
-            if ((s32) uC < (s32) data_02133928[pA[2] - 1][(*(Sub **) ((p) + 0x9e8))->f13 - 1] - 1) {
+            if ((s32) uC < (s32) data_02133928[pA[2] - 1][(*(Sub **) ((p) + 0x9e4))->f13 - 1] - 1) {
                 bA = 1;
                 goto J1;
             }
@@ -72,7 +72,7 @@ void func_02023970(u8 *p, s32 param_2) {
         }
     }
 
-    p[0xd2] = 1;
+    p[0x8b] = 1;
     {
         u32 uP;
         uP = pe->cnt;
@@ -99,11 +99,11 @@ void func_02023970(u8 *p, s32 param_2) {
         s8 cVar3;
         u8 *puVar8;
         u8 *puVar13;
-        (p + sVar4)[0xd3] = 1;
+        (p + sVar4)[0x8c] = 1;
         cVar3             = (s8) p[0x88];
         puVar8            = func_020f1554();
-        if (*(s8 *) (data_0214b484 + cVar3 + 0x19) != 0) {
-            puVar13 = data_0214b484 + 0x64c8 + cVar3 * 0x500 + sVar4 * 64;
+        if (*(s8 *) (data_0214b484 + cVar3 + 0x16) != 0) {
+            puVar13 = data_0214b484 + 0x64c4 + cVar3 * 0x500 + sVar4 * 64;
         } else {
             puVar13 = 0;
         }
@@ -115,7 +115,7 @@ void func_02023970(u8 *p, s32 param_2) {
         if (sVar4 < 0 || sVar4 >= 20) {
             pp = 0;
         } else {
-            pp = &(*(Sub **) ((p) + 0x9e8))->el[sVar4];
+            pp = &(*(Sub **) ((p) + 0x9e4))->el[sVar4];
         }
         if (pp != 0) {
             u8 *q     = pp->pts;
@@ -139,7 +139,7 @@ void func_02023970(u8 *p, s32 param_2) {
             } else {
                 pe2 = data_021377bc[uB];
             }
-            if ((s32) uC2 < (s32) data_02133928[pe2[2] - 1][(*(Sub **) ((p) + 0x9e8))->f13 - 1]) {
+            if ((s32) uC2 < (s32) data_02133928[pe2[2] - 1][(*(Sub **) ((p) + 0x9e4))->f13 - 1]) {
                 st = 1;
             } else {
                 st = 2;
@@ -163,7 +163,7 @@ void func_02023970(u8 *p, s32 param_2) {
             if (iVar12 < 0 || iVar12 >= 20) {
                 pz = 0;
             } else {
-                pz = &(*(Sub **) ((p) + 0x9e8))->el[(s16) iVar12];
+                pz = &(*(Sub **) ((p) + 0x9e4))->el[(s16) iVar12];
             }
             if (pz == 0) {
                 iVar10 = 0;
@@ -179,7 +179,7 @@ void func_02023970(u8 *p, s32 param_2) {
                     } else {
                         pe = data_021377bc[uV];
                     }
-                    if ((s32) uD < (s32) data_02133928[pe[2] - 1][(*(Sub **) ((p) + 0x9e8))->f13 - 1]) {
+                    if ((s32) uD < (s32) data_02133928[pe[2] - 1][(*(Sub **) ((p) + 0x9e4))->f13 - 1]) {
                         iVar10 = 1;
                     } else {
                         iVar10 = 2;
@@ -211,30 +211,30 @@ void func_02023970(u8 *p, s32 param_2) {
             pe->pts[0] = (u8) uMaxI;
 
             if (uVar2 >= 28 && uVar2 <= 34) {
-                p[0xd2]                                                                                        = 1;
-                *(u16 *) ((u8 *) (*(Sub **) ((p) + 0x9e8)) + (((s32) ((uVar2 - 28) * 0x10000)) >> 15) + 0x7e8) = uVar2;
+                p[0x8b]                                                                                        = 1;
+                *(u16 *) ((u8 *) (*(Sub **) ((p) + 0x9e4)) + (((s32) ((uVar2 - 28) * 0x10000)) >> 15) + 0x7e8) = uVar2;
             }
             func_020231e8(p);
-            p[0xa8]              = 0;
-            *(u16 *) (p + 0x112) = 0;
+            p[0xbe]              = 0;
+            *(u16 *) (p + 0x120) = 0;
             *(u16 *) (p + 0xf0)  = 8;
-            p[0xa5]              = 0;
-            data_0214b484[0xf]   = 5;
+            p[0xc4]              = 0;
+            data_0214b484[0x9]   = 5;
             return;
         } else {
             pe->cnt            = pe->cnt - 1;
-            data_0214b484[0xf] = 6;
+            data_0214b484[0x9] = 6;
             return;
         }
     } else {
         if (param_2 == 0) {
             return;
         }
-        p[0xa8]              = 0;
-        *(u16 *) (p + 0x112) = 0;
+        p[0xbe]              = 0;
+        *(u16 *) (p + 0x120) = 0;
         *(u16 *) (p + 0xf0)  = 5;
-        p[0xa5]              = 0;
-        SwPB0((vu8 *) (data_0214b484 + 0xf), 3);
+        p[0xc4]              = 0;
+        SwPB0((vu8 *) (data_0214b484 + 0x9), 3);
         return;
     }
 }

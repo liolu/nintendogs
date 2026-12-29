@@ -25,7 +25,7 @@ void func_ov002_0219349c(u8 *param_1) {
         if (iVar2 < iVar3 * 16) {
             u8 *q               = func_02106344() + 136;
             *(u32 *) (q + 0x6c) = 0;
-            func_0203e2b8(param_1, 0x413);
+            func_0203e2b8(param_1, 0x412);
         }
     }
 }

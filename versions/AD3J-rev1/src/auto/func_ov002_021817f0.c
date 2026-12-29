@@ -13,11 +13,11 @@ void func_ov002_021817f0(int param_1) {
 
     iVar1 = func_02035268(param_1, 6);
     if (iVar1 != 0) {
-        switch (*(s16 *) (param_1 + 0x152)) {
+        switch (*(s16 *) (param_1 + 0x150)) {
             case 0x1e3:
                 func_02038e88(param_1, 0x23c);
                 break;
-            case 0x1e4:
+            case 0x1e2:
                 func_02038e88(param_1, 0xfdc4);
                 break;
         }

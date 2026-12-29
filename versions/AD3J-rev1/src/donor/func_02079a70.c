@@ -70,7 +70,6 @@ void func_02079a70(fx32 *s_invs, fx32 Frame, const u32 *pData, const void *pArra
                 goto interp2;
             }
             idx = frame >> 2;
-            goto noninterp;
         }
     }
     idx = frame;

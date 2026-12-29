@@ -13,7 +13,7 @@ u32 func_ov005_0215cf60(u8 *param_1) {
     s32 iVar1;
     u32 uVar2;
     if (*(s16 *) (*(u8 **) &data_02153700) != 0 && *(s8 *) (param_1 + 0x89) >= *(s16 *) (*(u8 **) &data_0214b484 + 0x32)) {
-        func_0203e2b8(param_1, 0x4d4);
+        func_0203e2b8(param_1, 0x4d3);
         return 1;
     }
     iVar1 = func_02027e14(param_1, 0);
@@ -33,9 +33,7 @@ u32 func_ov005_0215cf60(u8 *param_1) {
             return 1;
         case 4:
             func_0203e2b8(param_1, 0x4e1);
-            return 1;
         case 5:
-            func_0203e2b8(param_1, 0x4e2);
             return 1;
         default:
             return 0;

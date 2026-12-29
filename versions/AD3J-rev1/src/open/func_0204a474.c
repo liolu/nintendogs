@@ -11,8 +11,7 @@ extern int func_020352ec(int a, int b);
 extern void func_02035e20(int a);
 extern void func_0202f8a4(int a);
 
-void func_0204a474(int param_1)
-{
+void func_0204a474(int param_1) {
     int iVar2;
 
     iVar2 = func_020360a0(param_1);
@@ -30,7 +29,7 @@ void func_0204a474(int param_1)
     if (iVar2 != 0) {
         int bVar1;
         s16 sVar3;
-        sVar3 = *(s16 *)(iVar2 + 0xe8);
+        sVar3 = *(s16 *) (iVar2 + 0xe8);
         if (sVar3 < 0x289) {
             goto zero;
         }
@@ -38,9 +37,9 @@ void func_0204a474(int param_1)
             bVar1 = 1;
             goto test;
         }
-zero:
+    zero:
         bVar1 = 0;
-test:
+    test:
         if (bVar1) {
             return;
         }

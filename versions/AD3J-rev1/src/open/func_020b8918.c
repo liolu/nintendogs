@@ -4,8 +4,7 @@
 
 extern u8 *data_02153740;
 
-void func_020b8918(s32 param_1, u16 *param_2, s16 param_3, s16 param_4)
-{
+void func_020b8918(s32 param_1, u16 *param_2, s16 param_3, s16 param_4) {
     u32 first;
     s32 a;
     s32 b;
@@ -21,9 +20,9 @@ void func_020b8918(s32 param_1, u16 *param_2, s16 param_3, s16 param_4)
     S = param_1 << 11;
     p = param_2;
     do {
-        u8 *e = data_02153740 + 0x283c + S + (*p << 4);
-        *(s16 *)(e + 10) = a;
-        *(s16 *)(e + 12) = b;
-        p = p + 1;
+        u8 *e             = data_02153740 + 0x14ac + S + (*p << 4);
+        *(s16 *) (e + 10) = a;
+        *(s16 *) (e + 12) = b;
+        p                 = p + 1;
     } while (*p != 0xffff);
 }

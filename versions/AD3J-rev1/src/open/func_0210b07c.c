@@ -10,11 +10,12 @@ extern void func_02068408(s32 *m, s32 a, s32 b, s32 c);
 extern void func_0206e0d4(u8 *a, u32 *b);
 extern void func_01ff810c(s32 *a, u32 *b, u32 *c);
 
-typedef struct { u8 pad[0x30]; u8 rest[4]; } Sub30;
+typedef struct {
+    u8 pad[0x30];
+    u8 rest[4];
+} Sub30;
 
-
-void func_0210b07c(u32 param_1, u32 *param_2)
-{
+void func_0210b07c(u32 param_1, u32 *param_2) {
     u8 *iVar4;
     Sub30 *sp30;
     s32 uVar2;
@@ -26,21 +27,21 @@ void func_0210b07c(u32 param_1, u32 *param_2)
     s32 aiStack_24[3];
     s32 t0, t1, t2;
 
-    iVar4 = *(u8 **)(data_027c0408 + 0x214);
+    iVar4 = *(u8 **) (data_027c0408 + 0x214);
     func_0211c8e0(iVar4, 1, local_30);
     func_0211c8e0(iVar4, 2, aiStack_24);
     uVar2 = func_02069098(0x1000, 0x1000);
-    lVar1 = (s64)0xb33 * uVar2 + 0x800;
-    uVar5 = (s32)(lVar1 >> 12);
+    lVar1 = (s64) 0xb33 * uVar2 + 0x800;
+    uVar5 = (s32) (lVar1 >> 12);
     iVar3 = func_020690b4(aiStack_24, local_30);
-    func_02068408(aiStack_60, uVar5, uVar5, ((s32)(((s64)(iVar3) * (uVar2) + 0x800) >> 12)));
-    sp30 = (Sub30 *)(iVar4 + 0x20);
-    func_0206e0d4((u8 *)sp30 + 0x30, param_2);
+    func_02068408(aiStack_60, uVar5, uVar5, ((s32) (((s64) (iVar3) * (uVar2) + 0x800) >> 12)));
+    sp30 = (Sub30 *) (iVar4 + 0x20);
+    func_0206e0d4((u8 *) sp30 + 0x30, param_2);
     func_01ff810c(aiStack_60, param_2, param_2);
-    t2 = local_30[2];
-    t1 = local_30[1];
-    t0 = local_30[0];
-    param_2[9] = t0;
+    t2          = local_30[2];
+    t1          = local_30[1];
+    t0          = local_30[0];
+    param_2[9]  = t0;
     param_2[10] = t1;
     param_2[11] = t2;
 }

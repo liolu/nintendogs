@@ -36,7 +36,7 @@ void func_020095fc(u8 *param_1) {
     idx = 0;
     pp  = param_1;
     do {
-        obj = *(u8 **) (param_1 + idx * 4 + 0x8fc);
+        obj = *(u8 **) (param_1 + idx * 4 + 0x914);
         if (obj != 0) {
             q = param_1 + idx;
             switch (*(s8 *) (q + 0x838)) {
@@ -44,9 +44,9 @@ void func_020095fc(u8 *param_1) {
                     (*(s32 *) ((u8 *) (obj) + (0x20))) =
                         (*(s32 *) ((u8 *) (pp) + (0x8a8))) + (*(s32 *) ((u8 *) (**(u8 ***) (obj + 0x18)) + (4)));
                     (*(s32 *) ((u8 *) (obj) + (0x24))) =
-                        (*(s32 *) ((u8 *) (pp) + (0x8ac))) + (*(s32 *) ((u8 *) (**(u8 ***) (obj + 0x18)) + (8)));
+                        (*(s32 *) ((u8 *) (pp) + (0x8c4))) + (*(s32 *) ((u8 *) (**(u8 ***) (obj + 0x18)) + (8)));
                     (*(s32 *) ((u8 *) (obj) + (0x28))) =
-                        (*(s32 *) ((u8 *) (pp) + (0x8b0))) + (*(s32 *) ((u8 *) (**(u8 ***) (obj + 0x18)) + (0xc)));
+                        (*(s32 *) ((u8 *) (pp) + (0x8c8))) + (*(s32 *) ((u8 *) (**(u8 ***) (obj + 0x18)) + (0xc)));
                     break;
                 case 1:
                     A[0]   = (*(s32 *) ((u8 *) (data_02150330) + (0x4c)));
@@ -61,16 +61,16 @@ void func_020095fc(u8 *param_1) {
                     p9     = func_02106344();
                     p1     = func_02106344();
                     ret    = func_02069098(*(s16 *) ((u8 *) p9 + 0x6c), *(s16 *) ((u8 *) p1 + 0x6e));
-                    t      = (s64) (-(*(s32 *) ((u8 *) (pp) + (0x8b0)))) * (s64) ret + 0x800;
+                    t      = (s64) (-(*(s32 *) ((u8 *) (pp) + (0x8c8)))) * (s64) ret + 0x800;
                     uVar10 = (u32) (t >> 12);
                     t      = (s64) (s32) uVar10 * 43 + 0x800;
                     uVar9  = (u32) (t >> 12);
                     scale  = *(s32 *) (*(u8 **) data_02153720 + 0x1c);
                     D      = *(V3 *) ((u8 *) scale + 0x30);
                     func_01ff832c((s32) (uVar9 * (*(s32 *) ((u8 *) (pp) + (0x8a8)))) >> 12, A, &D, &D);
-                    func_01ff832c((s32) (uVar9 * (*(s32 *) ((u8 *) (pp) + (0x8ac)))) >> 12, B, &D, &D);
-                    func_01ff832c((*(s32 *) ((u8 *) (pp) + (0x8b0))), C, &D, &D);
-                    obj                                = *(u8 **) (param_1 + idx * 4 + 0x8fc);
+                    func_01ff832c((s32) (uVar9 * (*(s32 *) ((u8 *) (pp) + (0x8c4)))) >> 12, B, &D, &D);
+                    func_01ff832c((*(s32 *) ((u8 *) (pp) + (0x8c8))), C, &D, &D);
+                    obj                                = *(u8 **) (param_1 + idx * 4 + 0x914);
                     (*(s32 *) ((u8 *) (obj) + (0x20))) = D.x + (*(s32 *) ((u8 *) (**(u8 ***) (obj + 0x18)) + (4)));
                     (*(s32 *) ((u8 *) (obj) + (0x24))) = D.y + (*(s32 *) ((u8 *) (**(u8 ***) (obj + 0x18)) + (8)));
                     (*(s32 *) ((u8 *) (obj) + (0x28))) = D.z + (*(s32 *) ((u8 *) (**(u8 ***) (obj + 0x18)) + (0xc)));
@@ -101,7 +101,7 @@ void func_020095fc(u8 *param_1) {
                     break;
                 case 5:
                     func_020852d4(obj, param_1 + 0x2c4, param_1 + 0x354);
-                    (*(s32 *) ((u8 *) (*(u8 **) (param_1 + idx * 4 + 0x8fc)) + (0x44))) = (s16) func_020280f8(param_1);
+                    (*(s32 *) ((u8 *) (*(u8 **) (param_1 + idx * 4 + 0x914)) + (0x44))) = (s16) func_020280f8(param_1);
                     break;
             }
             if (*(s8 *) (q + 0x831) == 1) {
@@ -120,7 +120,7 @@ void func_020095fc(u8 *param_1) {
                 l2     = *(volatile s32 *) &local30[2];
                 tmp[1] = (s16) l1;
                 tmp[2] = (s16) l2;
-                obj    = *(u8 **) (param_1 + idx * 4 + 0x8fc);
+                obj    = *(u8 **) (param_1 + idx * 4 + 0x914);
                 {
                     s16 w0                = tmp[0];
                     s16 w1                = tmp[1];
@@ -131,10 +131,10 @@ void func_020095fc(u8 *param_1) {
             }
             switch (*(s8 *) (q + 0x82a)) {
                 case 1:
-                    (*(s32 *) ((u8 *) (*(u8 **) (param_1 + idx * 4 + 0x8fc)) + (0x54))) = *(s16 *) (param_1 + idx * 2 + 0x846);
+                    (*(s32 *) ((u8 *) (*(u8 **) (param_1 + idx * 4 + 0x914)) + (0x54))) = *(s16 *) (param_1 + idx * 2 + 0x846);
                     break;
                 case 2:
-                    (*(s32 *) ((u8 *) (*(u8 **) (param_1 + idx * 4 + 0x8fc)) + (0x54))) = (s16) func_020280f8(param_1);
+                    (*(s32 *) ((u8 *) (*(u8 **) (param_1 + idx * 4 + 0x914)) + (0x54))) = (s16) func_020280f8(param_1);
                     break;
             }
         }

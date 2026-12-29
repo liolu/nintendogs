@@ -6,19 +6,18 @@ extern u32 data_02153740;
 extern void func_020b8d24(s32 a, s32 b, s32 c, s32 d);
 extern void func_020b8dbc(s32 a, s32 b, s32 c, s32 d);
 
-void func_020b81a0(u32 param_1, u32 param_2)
-{
+void func_020b81a0(u32 param_1, u32 param_2) {
     s32 iVar3;
 
-    if (*(u8 **)&data_02153740 == 0) {
+    if (*(u8 **) &data_02153740 == 0) {
         return;
     }
-    *(u32 *)(*(u8 **)&data_02153740 + 0x3500) = param_1;
-    *(u32 *)(*(u8 **)&data_02153740 + 0x3504) = param_2;
-    iVar3 = 4;
-    if ((s32)(*(vu16 *)0x04000304 & 0x8000) >> 15 == 1) {
+    *(u32 *) (*(u8 **) &data_02153740 + 0x3500) = param_1;
+    *(u32 *) (*(u8 **) &data_02153740 + 0x3504) = param_2;
+    iVar3                                       = 4;
+    if ((s32) (*(vu16 *) 0x04000304 & 0x8000) >> 15 == 1) {
         iVar3 = 3;
-    } else if ((s32)(*(vu16 *)0x04000304 & 0x8000) >> 15 == 0) {
+    } else if ((s32) (*(vu16 *) 0x04000304 & 0x8000) >> 15 == 0) {
         iVar3 = 1;
     }
     if (iVar3 != 4) {

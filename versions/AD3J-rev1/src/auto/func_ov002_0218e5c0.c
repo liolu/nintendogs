@@ -34,16 +34,16 @@ void func_ov002_0218e5c0(u8 *param_1, s32 param_2, u32 param_3) {
     iVar3 = func_02035ff4(param_1);
     iVar7 = 0;
     if (iVar3 != 0) {
-        *(T3 *) (param_1 + 0x3b4) = *(T3 *) (iVar3 + 0xbc);
+        *(T3 *) (param_1 + 0x3d8) = *(T3 *) (iVar3 + 0xbc);
         if (param_2 != 0) {
-            *(T3 *) (param_1 + 0x26c) = *(T3 *) (param_1 + 0x3b4);
+            *(T3 *) (param_1 + 0x26c) = *(T3 *) (param_1 + 0x3d8);
             func_02038edc(param_1);
             iVar7 = func_02036fbc(param_1, param_3);
         } else {
-            *(T3 *) (param_1 + 0x278) = *(T3 *) (param_1 + 0x3b4);
+            *(T3 *) (param_1 + 0x278) = *(T3 *) (param_1 + 0x3d8);
             func_02038ef8(param_1);
             func_02036fbc(param_1, param_3);
-            iVar7 = func_02009b24((s32 *) (param_1 + 0x3b4), (s32 *) (param_1 + 0x2a0));
+            iVar7 = func_02009b24((s32 *) (param_1 + 0x3d8), (s32 *) (param_1 + 0x2a0));
         }
     }
     iVar4 = func_020286ec(param_1, 0, 1);
@@ -53,7 +53,7 @@ void func_ov002_0218e5c0(u8 *param_1, s32 param_2, u32 param_3) {
     if (func_02035454(param_1, iVar3)) {
         return;
     }
-    *(s32 *) (param_1 + 0x488) = *(s32 *) (param_1 + 0x488) + 1;
+    *(s32 *) (param_1 + 0x4ac) = *(s32 *) (param_1 + 0x4ac) + 1;
     if (*(u16 *) data_02153708 == 0x8003) {
         bVar2 = 0;
         goto after;
@@ -99,12 +99,11 @@ after:
         func_ov002_02195f40(param_1);
         return;
     }
-    if (*(u16 *) (param_1 + 0xfc) <= 100) {
+    if (*(u16 *) (param_1 + 0x10a) <= 100) {
         return;
     }
-    nv             = *data_0214b484 * 0x10dcd + 1;
-    *data_0214b484 = nv;
-    uVar9          = (u16) ((((u32) (u16) nv) * 3) >> 16);
+    nv    = *data_0214b484 * 0x10dcd + 1;
+    uVar9 = (u16) ((((u32) (u16) nv) * 3) >> 0x10a);
     if (uVar9 != 0) {
         return;
     }
@@ -119,7 +118,7 @@ after:
             func_0203e2b8(param_1, 1024);
             return;
         case 2:
-            func_0203e2b8(param_1, 1025);
+            func_0203e2b8(param_1, 0x3fe);
             return;
         default:
             return;

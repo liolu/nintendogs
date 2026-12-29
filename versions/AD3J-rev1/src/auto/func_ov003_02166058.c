@@ -12,22 +12,22 @@ void func_ov003_02166058(int param_1) {
     u32 seed;
 
     func_ov003_02167204(param_1, func_0202f8b8(param_1));
-    if (*(u16 *) (param_1 + 0xfc) <= 200) {
+    if (*(u16 *) (param_1 + 0x10a) <= 200) {
         return;
     }
-    if (*(s32 *) (param_1 + 0x488) >= 2) {
+    if (*(s32 *) (param_1 + 0x4ac) >= 2) {
         seed           = *data_0214b484 * 0x10dcd + 1;
         uVar4          = (u16) ((((u32) (u16) seed) * 3) >> 16);
         *data_0214b484 = seed;
         switch (uVar4) {
             case 0:
-                func_0203e2b8(param_1, 0x4cc);
+                func_0203e2b8(param_1, 0x4cb);
                 break;
             case 1:
-                func_0203e2b8(param_1, 0x4cd);
+                func_0203e2b8(param_1, 0x4cc);
                 break;
             case 2:
-                func_0203e2b8(param_1, 0x4ce);
+                func_0203e2b8(param_1, 0x4cd);
                 break;
         }
         return;
@@ -37,10 +37,10 @@ void func_ov003_02166058(int param_1) {
     uVar4          = (u16) (((u32) (seed << 16)) >> 31);
     switch (uVar4) {
         case 0:
-            func_0203e2b8(param_1, 0x4cd);
+            func_0203e2b8(param_1, 0x4cc);
             break;
         case 1:
-            func_0203e2b8(param_1, 0x4ce);
+            func_0203e2b8(param_1, 0x4cd);
             break;
     }
 }

@@ -5,17 +5,15 @@
 extern void func_02026b54(u8 *p);
 extern u8 func_020254f0(u8 *p);
 
-static inline u8 SwapByte(u32 v, vu8 *p)
-{
+static inline u8 SwapByte(u32 v, vu8 *p) {
     u8 old;
-    *(u8 *)(p) = (u8)(v);
+    *(u8 *) (p) = (u8) (v);
     return old;
 }
 
-u8 func_020582b4(u8 *p)
-{
-    *(u16 *)(p + 0x150) = 0x0;
-    SwapByte(5, (vu8 *)(p + 0xac));
+u8 func_020582b4(u8 *p) {
+    *(u16 *) (p + 0x150) = 0x0;
+    SwapByte(5, (vu8 *) (p + 0xac));
     func_02026b54(p);
     return func_020254f0(p);
 }

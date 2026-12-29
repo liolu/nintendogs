@@ -36,8 +36,7 @@ extern void func_020a3f64(void);
 extern void func_ov000_02157e18(void);
 extern void func_ov000_02157d9c(void);
 
-u32 func_ov000_02157c20(u32 param_1, u32 param_2, s32 *param_3, s32 param_4)
-{
+u32 func_ov000_02157c20(u32 param_1, u32 param_2, s32 *param_3, s32 param_4) {
     s32 bVar1;
     s32 bVar6;
     u16 *puVar7;
@@ -53,22 +52,22 @@ u32 func_ov000_02157c20(u32 param_1, u32 param_2, s32 *param_3, s32 param_4)
         if (bVar6 != 0) {
             func_020df828(bVar6);
         }
-        puVar7 = *(u16 **)data_ov000_021581a4;
+        puVar7    = *(u16 **) data_ov000_021581a4;
         puVar7[1] = 0;
-        vk = 0xc0;
-        func_0206dff0(vk, *(u32 **)(puVar7 + 2), (u32)*puVar7 << 3);
-        puVar7 = *(u16 **)(data_ov000_021581a4 + 4);
+        vk        = 0xc0;
+        func_0206dff0(vk, *(u32 **) (puVar7 + 2), (u32) *puVar7 << 3);
+        puVar7    = *(u16 **) (data_ov000_021581a4 + 4);
         puVar7[1] = 0;
-        vk2 = 0xc0;
-        func_0206dff0(vk2, *(u32 **)(puVar7 + 2), (u32)*puVar7 << 3);
+        vk2       = 0xc0;
+        func_0206dff0(vk2, *(u32 **) (puVar7 + 2), (u32) *puVar7 << 3);
         func_020a442c();
         func_020c5010(data_ov000_021581a0);
-        if (*(s32 *)(*(u8 **)data_02153740 + 0xa0c) != 0) {
+        if (*(s32 *) (*(u8 **) data_02153740 + 0xa0c) != 0) {
             bVar1 = 0;
         }
         func_02003f40();
-        func_0206cf14(*(u32 *)(*(u16 **)data_ov000_021581a4 + 2), 0, (u32)**(u16 **)data_ov000_021581a4 << 3);
-        func_0206ceac(*(u32 *)(*(u16 **)(data_ov000_021581a4 + 4) + 2), 0, (u32)**(u16 **)(data_ov000_021581a4 + 4) << 3);
+        func_0206cf14(*(u32 *) (*(u16 **) data_ov000_021581a4 + 2), 0, (u32) * *(u16 **) data_ov000_021581a4 << 3);
+        func_0206ceac(*(u32 *) (*(u16 **) (data_ov000_021581a4 + 4) + 2), 0, (u32) * *(u16 **) (data_ov000_021581a4 + 4) << 3);
         func_020a4074();
         {
             void (*cbf)(u8 *) = *(void (**)(u8 *))(data_0214b158 + 0x14);
@@ -81,7 +80,7 @@ u32 func_ov000_02157c20(u32 param_1, u32 param_2, s32 *param_3, s32 param_4)
         func_02003e88();
     } while (bVar1 != 0);
     func_02003c2c(30);
-    func_02003a3c((u8 *)func_ov000_02157e18, (u8 *)func_ov000_02157d9c);
+    func_02003a3c((u8 *) func_ov000_02157e18, (u8 *) func_ov000_02157d9c);
     func_020df964();
     func_02007540();
     func_020c3cd0();

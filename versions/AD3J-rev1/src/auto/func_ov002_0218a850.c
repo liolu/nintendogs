@@ -15,7 +15,7 @@ void func_ov002_0218a850(int param_1) {
 
     iVar1 = func_02041f34((int) *(s8 *) (param_1 + 0x88));
     if (iVar1 == 0) {
-        func_0203e2b8(param_1, 0x43a);
+        func_0203e2b8(param_1, 0x439);
         return;
     }
     iVar4 = iVar1 - 1;
@@ -28,5 +28,5 @@ void func_ov002_0218a850(int param_1) {
         iVar3 = (s8) (iVar3 + 1);
     } while (iVar3 < 3);
     func_02035e14(param_1, (s16) iVar3);
-    func_0203e2b8(param_1, 0x43b);
+    func_0203e2b8(param_1, 0x43a);
 }

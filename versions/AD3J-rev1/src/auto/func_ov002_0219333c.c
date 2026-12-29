@@ -11,8 +11,7 @@ extern s32 func_020280ec(u8 *p);
 extern u8 *func_02106344(void);
 extern void func_0203e2b8(u8 *p, u32 a);
 
-void func_ov002_0219333c(u8 *param_1)
-{
+void func_ov002_0219333c(u8 *param_1) {
     s32 iVar3;
     s32 iVar2;
     u8 *q;
@@ -25,14 +24,14 @@ void func_ov002_0219333c(u8 *param_1)
     if (iVar3 != 0) {
         return;
     }
-    if ((s32)(*(u16 *)0x04000304 & 0x8000) >> 15) {
+    if ((s32) (*(u16 *) 0x04000304 & 0x8000) >> 15) {
         return;
     }
     iVar3 = func_020280ec(param_1);
     if (iVar2 >= iVar3 * 16) {
         return;
     }
-    q = func_02106344() + 136;
-    *(u32 *)(q + 0x6c) = 0;
+    q                   = func_02106344() + 136;
+    *(u32 *) (q + 0x6c) = 0;
     func_0203e2b8(param_1, 0x412);
 }

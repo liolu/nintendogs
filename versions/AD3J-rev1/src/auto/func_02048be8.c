@@ -16,16 +16,16 @@ typedef struct {
     u32 seed;
 } RandState;
 typedef struct {
-    u8 pad0[0x91];
-    u8 f91[2]; /* 0x91 */
+    u8 pad0[0xaa];
+    u8 f91[2]; /* 0xaa */
     u8 f93; /* 0x93 */
     u8 pad94[0x3];
     u8 f97; /* 0x97 */
-    u8 pad98[0x17];
+    u8 pad98[0xb];
     u8 faf; /* 0xaf */
     u8 padb0[0x4c];
     u16 ffc; /* 0xfc */
-    u8 padfe[0x30];
+    u8 padfe[0x20];
     u16 f12e; /* 0x12e */
     u8 pad130[0x24];
     s16 f154; /* 0x154 */
@@ -48,9 +48,9 @@ typedef struct {
     Anim a3f0[2]; /* 0x3f0 */
 } Dog;
 typedef struct {
-    u8 pad[0xea];
+    u8 pad[0xe8];
     s16 fea;
-    u8 pad2[0x484 - 0xec];
+    u8 pad2[0x4a8 - 0xec];
     s32 f484;
 } Obj;
 

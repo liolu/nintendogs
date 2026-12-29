@@ -33,8 +33,7 @@ extern void func_0200420c(void);
 extern void func_02006830(void);
 extern void func_02002708(void);
 
-int func_0209e4a4(void)
-{
+int func_0209e4a4(void) {
     u32 loc[2];
     s16 *p9;
     s32 r8;
@@ -46,60 +45,60 @@ int func_0209e4a4(void)
     func_02003d84(30);
     do {
         func_020040c8();
-        p9 = *(s16 **)&data_02153738;
+        p9 = *(s16 **) &data_02153738;
         switch (*p9) {
-        case 0:
-            r8 = func_020e98bc();
-            if (func_0200399c() != 0 && *(s16 *)(*(u8 **)&data_02154c70 + 108) == 2) {
-                p9[0] = 2;
-                p9[1] = 0;
-                if (r8 != 0) {
-                    func_020c890c(r8);
-                }
-                func_020cc194(0);
-                func_020cb0cc(1);
-            }
-            break;
-        case 2:
-            p9[1] = p9[1] + 1;
-            if (func_020cb05c() != 0) {
-                p9[0] = 3;
-                p9[1] = 0;
-            }
-            break;
-        case 3:
-            p9[1] = p9[1] + 1;
-            p9[0] = 4;
-            p9[1] = 0;
-            func_020cd3d0(0, 0x4c5, 0, 0, 0);
-            func_020f0750(loc[0], loc[1]);
-            break;
-        case 4:
-            if (*(u32 *)(*(u8 **)&data_02154c70 + 0xa4) != 0) {
-                sVar = *(s16 *)(*(u8 **)&data_02154c70 + 0x9a);
-                if (sVar != 0) {
-                    if (sVar == 1) {
-                        *(u32 *)((u8 *)p9 + 4) = 0;
+            case 0:
+                r8 = func_020e98bc();
+                if (func_0200399c() != 0 && *(s16 *) (*(u8 **) &data_02154c70 + 108) == 2) {
+                    p9[0] = 2;
+                    p9[1] = 0;
+                    if (r8 != 0) {
+                        func_020c890c(r8);
                     }
-                } else {
-                    *(u32 *)((u8 *)p9 + 4) = 1;
+                    func_020cc194(0);
+                    func_020cb0cc(1);
                 }
-                p9[0] = 5;
+                break;
+            case 2:
+                p9[1] = p9[1] + 1;
+                if (func_020cb05c() != 0) {
+                    p9[0] = 3;
+                    p9[1] = 0;
+                }
+                break;
+            case 3:
+                p9[1] = p9[1] + 1;
+                p9[0] = 4;
                 p9[1] = 0;
-                *(u32 *)((u8 *)p9 + 8) = 1;
-            }
-            break;
+                func_020cd3d0(0, 0x4c5, 0, 0, 0);
+                func_020f0750(loc[0], loc[1]);
+                break;
+            case 4:
+                if (*(u32 *) (*(u8 **) &data_02154c70 + 0xa4) != 0) {
+                    sVar = *(s16 *) (*(u8 **) &data_02154c70 + 0x9a);
+                    if (sVar != 0) {
+                        if (sVar == 1) {
+                            *(u32 *) ((u8 *) p9 + 4) = 0;
+                        }
+                    } else {
+                        *(u32 *) ((u8 *) p9 + 4) = 1;
+                    }
+                    p9[0]                    = 5;
+                    p9[1]                    = 0;
+                    *(u32 *) ((u8 *) p9 + 8) = 1;
+                }
+                break;
         }
         func_02003f40();
         func_0207d160();
         func_02003e88();
-    } while (*(u32 *)(*(u8 **)&data_02153738 + 8) == 0);
-    if (*(u32 *)(*(u8 **)&data_02153738 + 4) != 0) {
+    } while (*(u32 *) (*(u8 **) &data_02153738 + 8) == 0);
+    if (*(u32 *) (*(u8 **) &data_02153738 + 4) != 0) {
         func_02003c8c(60);
     } else {
         func_02003c2c(60);
     }
-    func_02003a3c((u32)func_0209e6b4, (u32)func_0209e6a8);
+    func_02003a3c((u32) func_0209e6b4, (u32) func_0209e6a8);
     func_020cb050();
     func_020cd37c();
     func_020c21d4();
@@ -107,9 +106,9 @@ int func_0209e4a4(void)
     func_02007540();
     func_0200420c();
     func_02006830();
-    if (*(u32 *)(*(u8 **)&data_02153738 + 4) != 0) {
+    if (*(u32 *) (*(u8 **) &data_02153738 + 4) != 0) {
         func_02002708();
     }
-    *(vu32 *)&data_02153738 = 0;
+    *(vu32 *) &data_02153738 = 0;
     return 0;
 }

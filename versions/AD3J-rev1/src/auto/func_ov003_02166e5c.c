@@ -20,35 +20,35 @@ void func_ov003_02166e5c(int param_1) {
             uVar1 = func_02034c88(param_1);
             func_0203e280(param_1, 3, uVar1);
             func_02026420(param_1);
-            *(u32 *) (param_1 + 0x46c) = 1;
+            *(u32 *) (param_1 + 0x490) = 1;
             return;
         case 1:
-            func_0203e280(param_1, 0, 0x180);
+            func_0203e280(param_1, 0, 0x164);
             func_0203e280(param_1, 3, 0);
             func_02026420(param_1);
-            *(u32 *) (param_1 + 0x46c) = 2;
+            *(u32 *) (param_1 + 0x490) = 2;
             return;
         case 2:
         case 3:
         case 4:
             break;
         case 5:
-            func_0203e280(param_1, 0, 0x165);
+            func_0203e280(param_1, 0, 0x17f);
             func_0203e280(param_1, 3, 0);
             func_02026420(param_1);
-            *(u32 *) (param_1 + 0x46c) = 6;
+            *(u32 *) (param_1 + 0x490) = 6;
             return;
         case 6:
+            func_0203e280(param_1, 0, 0x167);
+            func_0203e280(param_1, 3, 0);
+            func_02026420(param_1);
+            *(u32 *) (param_1 + 0x490) = 7;
+            return;
+        case 7:
             func_0203e280(param_1, 0, 0x168);
             func_0203e280(param_1, 3, 0);
             func_02026420(param_1);
-            *(u32 *) (param_1 + 0x46c) = 7;
-            return;
-        case 7:
-            func_0203e280(param_1, 0, 0x169);
-            func_0203e280(param_1, 3, 0);
-            func_02026420(param_1);
-            *(u32 *) (param_1 + 0x46c) = 8;
+            *(u32 *) (param_1 + 0x490) = 8;
             return;
     }
 }

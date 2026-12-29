@@ -15,7 +15,7 @@ u32 func_020352ec(u8 *param_1, s32 param_2) {
     if (param_2 == 0) {
         goto zero;
     }
-    v = *(s16 *) (param_1 + 0x13e);
+    v = *(s16 *) (param_1 + 0x146);
     if (v >= 45) {
         return 0;
     }
@@ -31,20 +31,20 @@ mid:
     if (v < 3) {
         goto low;
     }
-    *(u32 *) (param_1 + 0x488) = 0;
-    *(u16 *) (param_1 + 0xea)  = 0x3f0;
+    *(u32 *) (param_1 + 0x4ac) = 0;
+    *(u16 *) (param_1 + 0xe8)  = 0x3ef;
     return 1;
 low:
     if (v < 0) {
         goto fail;
     }
-    t = *(volatile s16 *) (param_1 + 0x13e);
+    t = *(volatile s16 *) (param_1 + 0x146);
     if (t < 0 || t >= 3) {
         t = 0;
     } else {
-        t = *(s32 *) (*(u8 **) &data_0214b484 + t * 4 + 0x54);
+        t = *(s32 *) (*(u8 **) &data_0214b484 + t * 4 + 0x50);
     }
-    if (t == 0 || (*(u8 *) (t + 0xb5) & 2) != 0) {
+    if (t == 0 || (*(u8 *) (t + 0xcc) & 2) != 0) {
         t = 0;
     }
     if (t != 0) {
@@ -57,15 +57,15 @@ low:
     }
     goto fail;
 zero:
-    v = *(s16 *) (param_1 + 0x13e);
+    v = *(s16 *) (param_1 + 0x146);
     if (v < 3) {
         goto fail;
     }
     if (v >= 10) {
         goto fail;
     }
-    *(u32 *) (param_1 + 0x488) = 0;
-    *(u16 *) (param_1 + 0xea)  = 0x3f0;
+    *(u32 *) (param_1 + 0x4ac) = 0;
+    *(u16 *) (param_1 + 0xe8)  = 0x3ef;
     return 1;
 fail:
     return 0;

@@ -19,12 +19,12 @@ void func_ov002_02173930(void *param_1) {
     u32 uVar3;
 
     func_ov002_02175634(param_1);
-    switch (*(s16 *) ((u8 *) param_1 + 0x152)) {
+    switch (*(s16 *) ((u8 *) param_1 + 0x150)) {
         case 0x168:
             uVar3 = func_020280ec(param_1);
             func_02024ec0(param_1, 1, ((s32) (((s64) ((s32) uVar3) * (0x1eb) + 0x800) >> 12)));
             break;
-        case 0x169:
+        case 0x167:
             uVar3 = func_020280ec(param_1);
             func_02024ec0(param_1, 1, -((s32) (((s64) ((s32) uVar3) * (0x1eb) + 0x800) >> 12)));
             break;
@@ -39,15 +39,15 @@ void func_ov002_02173930(void *param_1) {
         }
         switch (uVar3) {
             case 0:
-                func_0203e280(param_1, 0, 0x168);
+                func_0203e280(param_1, 0, 0x167);
                 func_0203e280(param_1, 3, 0);
                 break;
             case 1:
-                func_0203e280(param_1, 0, 0x169);
+                func_0203e280(param_1, 0, 0x168);
                 func_0203e280(param_1, 3, 0);
                 break;
             case 2:
-                func_0203e280(param_1, 0, 0x165);
+                func_0203e280(param_1, 0, 0x164);
                 func_0203e280(param_1, 3, 0);
                 break;
             default:
@@ -58,7 +58,7 @@ void func_ov002_02173930(void *param_1) {
         }
     }
     iVar2 = 0;
-    if (0x3c < *(u16 *) ((u8 *) param_1 + 0xfc) && bVar1) {
+    if (0x3c < *(u16 *) ((u8 *) param_1 + 0x10a) && bVar1) {
         u32 t2         = *data_0214b484 * 0x10dcd + 1;
         *data_0214b484 = t2;
         iVar2          = (u16) (((u32) t2 << 16) >> 31) == 0;

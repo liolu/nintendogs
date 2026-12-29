@@ -15,7 +15,7 @@ void func_020ab54c(u8 *param_1, s32 param_2) {
     s32 iv;
     u32 uv1;
 
-    iVar2 = param_1 + 0x1c48;
+    iVar2 = param_1 + 0x8b8;
     if (*(s32 *) (iVar2 + 0xc) == param_2) {
         return;
     }

@@ -49,14 +49,11 @@ void func_020fb934(u8 *param_1) {
             if ((*(u16 *) (2 + data_0214b024) & 2) == 0) {
                 return;
             }
-            if (iVar4 == 0) {
-                return;
-            }
             if (1 != iVar4) {
                 return;
             }
             *(u16 *) (0x1c18 + param_1) = bVar2;
-            *(u16 *) (param_1 + 0x1c1a) = (u32) bVar1;
+            *(u16 *) (param_1 + 0x88a)  = (u32) bVar1;
             func_020b8b0c(2, 3, 1);
             func_020af728(0);
             func_020f07b4(0x22);
@@ -87,7 +84,7 @@ void func_020fb934(u8 *param_1) {
             *(s16 *) (*(u8 **) (*(u8 **) data_02153700 + 4) + 10) = -3;
             return;
         case 5:
-            if (*(s32 *) (*(u8 **) data_02153740 + 0x48bc) != 1) {
+            if (*(s32 *) (*(u8 **) data_02153740 + 0x352c) != 1) {
                 return;
             }
             *(s16 *) (*(u8 **) (*(u8 **) data_02153700 + 4) + 10) = -2;

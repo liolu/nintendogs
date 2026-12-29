@@ -44,7 +44,7 @@ void func_020b2c00(u32 *param_1, s32 param_2, s32 param_3) {
     s32 iVar2;
     s32 *piVar4;
 
-    piVar4 = (s32 *) ((u8 *) param_1 + 0x1c5c);
+    piVar4 = (s32 *) ((u8 *) param_1 + 0x8cc);
     iVar1  = func_020b86c0(2, param_2, param_3);
     if (iVar1 < 0) {
         return;

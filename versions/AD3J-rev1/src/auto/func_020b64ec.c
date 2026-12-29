@@ -38,10 +38,10 @@ typedef struct {
     s32 f01c;           /* 0x01c */
     u8 pad020[4];
     s32 f024;           /* 0x024 */
-    u8 pad028[4];
+    u8 pad028[0x24];
     u8 f02c[0x68];     /* 0x02c */
     u8 f094[0x8c0];    /* 0x094 */
-    s16 hw[9];          /* 0x954 */
+    s16 hw[9];          /* 0x774 */
 } Obj;
 
 extern void func_020b50fc(s32 a);
@@ -94,8 +94,8 @@ void func_020b64ec(Obj *p, s32 param_2, s32 param_3, u32 param_4) {
     T4 local_34;
     u16 uVar1;
 
-    q80 = (u8 *) p + 0x1c80;
-    q6c = (u8 *) p + 0x1c6c;
+    q80 = (u8 *) p + 0x8f0;
+    q6c = (u8 *) p + 0x8dc;
     func_020b50fc(5);
     func_020b50fc(14);
     iVar8  = func_020b5024(14, data_0213f08c);
@@ -109,8 +109,8 @@ void func_020b64ec(Obj *p, s32 param_2, s32 param_3, u32 param_4) {
     func_020b9218(2, iVar11);
     func_020b91bc(2, iVar12);
     func_020a3c40(14, data_0213f11c, data_0213f13c, data_0213f15c, data_0213f180);
-    *(s32 *) (*(u8 **) data_02153740 + 0xc838) = 7;
-    *(s32 *) (*(u8 **) data_02153740 + 0xc83c) = 1;
+    *(s32 *) (*(u8 **) data_02153740 + 0xb4a8) = 7;
+    *(s32 *) (*(u8 **) data_02153740 + 0xb4ac) = 1;
     p->f01c                                    = 0;
     p->f024                                    = 0;
     func_020a3d7c(2, 0, 3);
@@ -130,7 +130,7 @@ void func_020b64ec(Obj *p, s32 param_2, s32 param_3, u32 param_4) {
     func_020b8cc8(2, 0x18, 1);
     func_020b8cc8(2, 0x52, 1);
     func_020b8cc8(2, 0x53, 1);
-    sVar7    = func_020b534c(4, (u8 *) p + 0x94, 70);
+    sVar7    = func_020b534c(4, (u8 *) p + 0x94, 55);
     p->f004  = sVar7;
     p->count = 0;
     iVar8    = 0;
@@ -206,10 +206,10 @@ void func_020b64ec(Obj *p, s32 param_2, s32 param_3, u32 param_4) {
                 goto neg3;
             }
         pos3:
-            *(s16 *) ((u8 *) p + (u32) ci * 2 + 0x95a) = ((s16 *) pu)[3];
+            *(s16 *) ((u8 *) p + (u32) ci * 2 + 0x77a) = ((s16 *) pu)[3];
             goto next3;
         neg3:
-            *(s16 *) ((u8 *) p + (u32) ci * 2 + 0x95a) = -1;
+            *(s16 *) ((u8 *) p + (u32) ci * 2 + 0x77a) = -1;
         next3:
             ci = ci + 1;
         } while (ci < 3);
@@ -245,10 +245,10 @@ void func_020b64ec(Obj *p, s32 param_2, s32 param_3, u32 param_4) {
             goto neg4;
         }
         iVar9                                         = func_020280a0(iVar9);
-        *(s16 *) ((u8 *) p + (u32) iVar8 * 2 + 0x960) = (s16) iVar9;
+        *(s16 *) ((u8 *) p + (u32) iVar8 * 2 + 0x780) = (s16) iVar9;
         goto next4;
     neg4:
-        *(s16 *) ((u8 *) p + (u32) iVar8 * 2 + 0x960) = -1;
+        *(s16 *) ((u8 *) p + (u32) iVar8 * 2 + 0x780) = -1;
     next4:
         iVar8 = iVar8 + 1;
     } while (iVar8 < 3);

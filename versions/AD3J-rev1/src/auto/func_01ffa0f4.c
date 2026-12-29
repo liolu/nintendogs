@@ -4,7 +4,7 @@
 #include "globals.h"
 
 typedef struct {
-    u8 unk_00[0x2d0];
+    u8 unk_00[0x2e8];
     s32 unk_2d0;
     s32 unk_2d4;
     s32 unk_2d8;
@@ -38,7 +38,7 @@ void func_01ffa0f4(s32 unused, s32 *o) {
 
     s = data_027c0408;
     func_0206e0d4(o, &L[0]);
-    x = (s8) s[0x93];
+    x = (s8) s[0xac];
     switch (x) {
         case 0:
         case 1:
@@ -73,8 +73,8 @@ L1ac:
         L[16] = b;
         L[17] = c;
     }
-    func_02069634(s + 0x3a8, s + 0x2d0, &L[12]);
-    x = (s8) s[0x95];
+    func_02069634(s + 0x3cc, s + 0x2e8, &L[12]);
+    x = (s8) s[0xae];
     switch (x) {
         case 0:
             goto L228;
@@ -169,7 +169,7 @@ L3ec:
 
 L474:
     v = ((Obj *) s)->unk_450;
-    func_01ff838c(s + 0x4cc, o, &L[0], o, (s32) (((s64) v * 0x802 + 0x800) >> 12), (s32) (((s64) v * 0x7fe + 0x800) >> 12));
+    func_01ff838c(s + 0x4e4, o, &L[0], o, (s32) (((s64) v * 0x802 + 0x800) >> 12), (s32) (((s64) v * 0x7fe + 0x800) >> 12));
     {
         s32 c = L[11];
         s32 b = L[10];
@@ -178,8 +178,8 @@ L474:
         o[10] = b;
         o[11] = c;
     }
-    func_0206e0d4(o, (s32 *) (s + 0x4cc));
-    if ((s8) s[0x95] == 0) {
+    func_0206e0d4(o, (s32 *) (s + 0x4e4));
+    if ((s8) s[0xae] == 0) {
         func_01ff810c(o, s + 0x1e0, &L[21]);
         {
             s32 c                = L[32];
@@ -198,6 +198,6 @@ L474:
             ((Obj *) s)->unk_7e0 = c;
         }
     } else {
-        func_01ff8894(o, s + 0x1e0, s + 0x2d0);
+        func_01ff8894(o, s + 0x1e0, s + 0x2e8);
     }
 }

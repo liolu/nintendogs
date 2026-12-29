@@ -16,18 +16,17 @@ extern s32 func_0202f960(u8 *p);
 extern s32 func_02053168(u8 *p, s32 a);
 extern void func_0203e2b8(u8 *p, int a);
 
-void func_0204b198(u8 *param_1)
-{
+void func_0204b198(u8 *param_1) {
     s32 bVar1;
     s32 iVar2;
     s32 iVar3;
 
     iVar2 = func_020360a0(param_1);
     func_0204d394(param_1, iVar2, 1);
-    if (iVar2 != 0 && *(u16 *)(param_1 + 0x10a) == 0x1e) {
+    if (iVar2 != 0 && *(u16 *) (param_1 + 0x10a) == 0x1e) {
         {
-            s8 c88 = *(s8 *)(param_1 + 0x88);
-            func_02035e14(iVar2, (s16)(s32)c88);
+            s8 c88 = *(s8 *) (param_1 + 0x88);
+            func_02035e14(iVar2, (s16) (s32) c88);
         }
         func_02027044(iVar2, 10);
     }
@@ -59,13 +58,13 @@ test:
         return;
     }
     iVar2 = func_020360a0(param_1);
-    if (*(u16 *)(param_1 + 0x10a) > 500) {
+    if (*(u16 *) (param_1 + 0x10a) > 500) {
         func_02035e20(param_1);
         iVar3 = func_0202f960(param_1);
     } else if (iVar2 == 0) {
         func_02035e20(param_1);
         iVar3 = func_0202f8a4(param_1);
-    } else if (*(u16 *)(param_1 + 0x10a) == 500) {
+    } else if (*(u16 *) (param_1 + 0x10a) == 500) {
         iVar3 = func_02053168(param_1, iVar2);
     } else {
         iVar3 = 0;
@@ -73,13 +72,13 @@ test:
     if (iVar3 != 0) {
         return;
     }
-    if (*(s16 *)(param_1 + 0xfa) == 0x1c) {
+    if (*(s16 *) (param_1 + 0xfa) == 0x1c) {
         func_0203e2b8(param_1, 0x283);
-        *(u16 *)(param_1 + 0xfa) = 0;
+        *(u16 *) (param_1 + 0xfa) = 0;
         return;
     }
-    if (*(s16 *)(param_1 + 0xfa) == 29) {
+    if (*(s16 *) (param_1 + 0xfa) == 29) {
         func_0203e2b8(param_1, 0x284);
-        *(u16 *)(param_1 + 0xfa) = 0;
+        *(u16 *) (param_1 + 0xfa) = 0;
     }
 }

@@ -230,8 +230,8 @@ L_390:
     func_020c67a8(piVar5, 3);
     func_020c67a8(piVar5, 11);
     func_020c67a8(piVar5, 13);
-    func_020c67a8(piVar5, 8);
     goto L_418;
+    func_020c67a8(piVar5, 8);
 L_3dc:
     func_020c2274(piVar5, 2);
     func_020c67a8(piVar5, 2);
@@ -315,7 +315,7 @@ L_544:
     }
     func_020a54d4(7, piVar5);
     func_020ae8ec(16);
-    *(u32 *) (data_02153740 + 0x5030) = 1;
+    *(u32 *) (data_02153740 + 0x3ca0) = 1;
     goto L_5a48;
 L_59c:
     func_020a54d4(6, piVar5);
@@ -336,7 +336,7 @@ L_5e8:
 L_600:
     func_020a54d4(0, piVar5);
     func_020ae938();
-    *(u32 *) (data_02153740 + 0x5030) = 1;
+    *(u32 *) (data_02153740 + 0x3ca0) = 1;
     goto L_5a48;
 L_628:
     func_020a54d4(3, piVar5);
@@ -354,7 +354,7 @@ L_658:
 L_668:
     func_020a54d4(11, piVar5);
     func_020afc00();
-    *(u32 *) (data_02153740 + 0x5030) = 1;
+    *(u32 *) (data_02153740 + 0x3ca0) = 1;
     func_020af8cc();
     goto L_5a48;
 L_694:
@@ -379,14 +379,14 @@ L_6e4:
 L_6f4:
     func_020a54d4(0, piVar5);
     func_020ae938();
-    *(u32 *) (data_02153740 + 0x5030) = 1;
-    *(u32 *) (data_02153740 + 0x5034) = 1;
+    *(u32 *) (data_02153740 + 0x3ca0) = 1;
+    *(u32 *) (data_02153740 + 0x3ca4) = 1;
     goto L_5a48;
 L_728:
     func_020a54d4(0, piVar5);
     func_020ae938();
-    *(u32 *) (data_02153740 + 0x5030) = 1;
-    *(u32 *) (data_02153740 + 0x5034) = 1;
+    *(u32 *) (data_02153740 + 0x3ca0) = 1;
+    *(u32 *) (data_02153740 + 0x3ca4) = 1;
     goto L_5a48;
 L_75c:
     func_020a54d4(0, piVar5);
@@ -536,7 +536,7 @@ L_a38:
     }
     goto L_b5c;
 L_a58:
-    sa = *(s16 *) (puVar11 + 20 * *(s16 *) (puVar11 + 28) + 48);
+    sa = *(s16 *) (puVar11 + 20 * *(s16 *) (puVar11 + 28) + 0x30);
     switch (sa) {
         case 2:
             func_020ee8c8(35, 127, 0);
