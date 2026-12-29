@@ -16,7 +16,7 @@ void func_020f3670(int param_1) {
     s32 iVar2;
     u32 local_18[3];
 
-    puVar3 = (u32 *) ((u8 *) (*(u32 **) &data_02154940) + 0x53f4);
+    puVar3 = (u32 *) ((u8 *) (*(u32 **) &data_02154940) + 0x4218);
     if (puVar3[10] != 0) {
         func_020d9600((void *) (param_1 + 8), puVar3[0]);
         func_020d9600((void *) (param_1 + 0x30), puVar3[1]);

@@ -13,7 +13,7 @@ void func_020eeca8(u32 param_1, vu16 *param_2, u16 param_3, u16 param_4) {
         return;
     }
     sh = param_1 << 11;
-    k  = 0x283c;
+    k  = 0x1660;
     do {
         r5               = (u32) data_02154940 + k;
         r5               = r5 + sh;

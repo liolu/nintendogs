@@ -1,6 +1,8 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0205e208 from club-house-games/src/auto/func_0205e208.c (close code in another game of this workspace), adapted by gamesim.py */
-/* there: OS_ReleaseLockID from https://github.com/Yokimitsuro/khdays-decomp libs/nitro/os/asm_stubs/auto/OS_ReleaseLockID.c (license: CC0-1.0), reused by tools/donor_match.py */
+/* func_0205e208 from club-house-games/src/auto/func_0205e208.c (close code in another game of this workspace), adapted by
+ * gamesim.py */
+/* there: OS_ReleaseLockID from https://github.com/Yokimitsuro/khdays-decomp libs/nitro/os/asm_stubs/auto/OS_ReleaseLockID.c
+ * (license: CC0-1.0), reused by tools/donor_match.py */
 // clang-format off
 #pragma cplusplus off
 #pragma ipa file

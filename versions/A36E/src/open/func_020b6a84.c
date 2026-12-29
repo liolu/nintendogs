@@ -35,13 +35,13 @@ u32 func_020b6a84(s32 param_1) {
         do {
             func_020a58f0();
             func_02002fc0(auStack_40, (void *) func_020a2254);
-            iVar3 = func_02002e60(auStack_40, 0);
+            iVar3 = func_02002e60(auStack_40, 1);
             if (iVar3 == 0x19) {
                 func_020a4d38();
                 func_02002fc0(auStack_40, (void *) func_020a2254);
                 func_02002e60(auStack_40, 0);
             } else {
-                bVar1 = 0;
+                bVar1 = 1;
             }
         } while (bVar1);
     }
@@ -51,8 +51,8 @@ u32 func_020b6a84(s32 param_1) {
         iVar3 = func_02002e60(auStack_40, 0);
         if (iVar3 == 0x17) {
             func_020a4dd0();
-            func_02002fc0(auStack_40, (void *) func_020a2254);
             iVar3 = func_02002e60(auStack_40, 0);
+            func_02002fc0(auStack_40, (void *) func_020a2254);
             func_020979c0(iVar3);
         } else {
             bVar2 = 0;

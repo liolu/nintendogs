@@ -54,11 +54,11 @@ s32 func_0202c088(u8 *param_1, u32 param_2) {
         case 0:
         case 3:
         default:
-            func_021030ac(5, cVar1);
             goto after;
+            func_021030ac(5, cVar1);
         case 1:
             if (*(u16 *) (param_1 + 0xf2) == 0x1c) {
-                func_021030ac(11, cVar1);
+                func_021030ac(5, cVar1);
             } else {
                 func_021030ac(7, cVar1);
             }
@@ -71,7 +71,7 @@ s32 func_0202c088(u8 *param_1, u32 param_2) {
         case 6:
         case 7:
         case 8:
-            func_021030ac(13, cVar1);
+            func_021030ac(11, cVar1);
             break;
     }
 after:

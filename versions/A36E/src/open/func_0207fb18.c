@@ -5,14 +5,14 @@ u32 func_0207f4a0(void);
 u32 func_0207fb18(u32 arg0) {
     switch (arg0) {
         case 0:
-            return 0x02198860;
+            return 0x2196740;
         case 2:
             if (data_02151f40 == 0 || (func_0207f4a0() & 3) == 1) {
                 return 0;
             }
             return 0x02400000;
         case 3:
-            return 0x01FFEB00;
+            return 0x1ffee20;
         case 4:
             return 0x027C0BE0;
         case 5:

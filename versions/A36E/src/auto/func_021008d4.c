@@ -76,7 +76,7 @@ typedef struct {
     u8 pad8c[0x60];
     Slot sa[3];
     Slot sb[5];
-    u8 pad16c[0x1cf4 - 0x16c];
+    u8 pad16c[0xb18 - 0x16c];
     s32 mode;
 } Obj;
 
@@ -106,8 +106,8 @@ void func_021008d4(Obj *p) {
     func_020ef4f8(2, iVar8);
     func_020ef4a4(2, iVar9);
     func_020d9c9c(0x2e, data_02148acc, data_02148aec, data_02148b0c, data_02148b10);
-    *(s32 *) ((u8 *) data_02154940 + 0xc838) = 5;
-    *(s32 *) ((u8 *) data_02154940 + 0xc83c) = 1;
+    *(s32 *) ((u8 *) data_02154940 + 0xb65c) = 5;
+    *(s32 *) ((u8 *) data_02154940 + 0xb660) = 1;
     p->n4                                    = func_02092aa8();
     p->n8                                    = func_020905f0();
     p->n10                                   = -1;
@@ -211,15 +211,15 @@ void func_021008d4(Obj *p) {
     func_020e5cc8();
     func_020e57f0(0);
 
-    *(s32 *) ((u8 *) data_02154940 + 0x1e30) = 3;
-    rec                                      = (u8 *) &p->sa[0];
+    *(s32 *) ((u8 *) data_02154940 + 0xc54) = 3;
+    rec                                     = (u8 *) &p->sa[0];
     for (i = 0; i < 3; i++) {
         id = func_020f7998(i);
         if (id != 0) {
             func_0206c230(id + 120, rec, 16);
         } else {
             z40 = 0;
-            func_0206c218(z40, rec, 16);
+            func_0206c218(z40, rec, 0);
         }
         rec += 16;
     }

@@ -40,8 +40,8 @@ void func_0211fd88(s32 *param_1, s32 param_2) {
             loc.c = iVar1;
             switch (param_1[0x11]) {
                 case 0:
-                    func_02112514(loc.arr, &loc.a, *(s16 *) ((u8 *) param_1 + 0x42));
                     break;
+                    func_02112514(loc.arr, &loc.a, *(s16 *) ((u8 *) param_1 + 0x42));
                 case 1:
                     func_02112514(loc.arr, &loc.a, *(s16 *) ((u8 *) param_1 + 0x42));
                     break;

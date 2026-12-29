@@ -12,7 +12,7 @@ void func_020ee868(void) {
     off  = 0;
     zero = 0;
     do {
-        p = *(u8 **) &data_02154940 + 0x283c + off;
+        p = *(u8 **) &data_02154940 + 0x1660 + off;
         j = 0;
         do {
             *(u16 *) (p + 6)  = zero;

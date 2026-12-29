@@ -24,8 +24,7 @@ void func_0208e55c(u8 *param_1, u32 param_2) {
     }
     piVar1 = func_020038a8(param_1, 44);
     uVar3  = ((u32 *) &data_0213e4c4)[idx];
-    func_0208e604((u8 *) buf32, 64, uVar3);
-    iVar2 = func_0208a1a8(pp, (u8 *) buf32);
+    iVar2  = func_0208a1a8(pp, (u8 *) buf32);
     func_0208e334(piVar1, iVar2);
     *(u32 *) ((u8 *) *(u8 **) &data_021534c4 + (idx << 2) + 4) = (u32) piVar1;
 }

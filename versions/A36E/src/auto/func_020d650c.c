@@ -17,7 +17,7 @@ extern void func_0209edb4(u32 a);
 
 void func_020d650c(s32 *param_1) {
     s32 iVar4;
-    s32 *p4 = param_1 + 0x740;
+    s32 *p4 = param_1 + 0x2c9;
     u32 bVar1, bVar2;
     u32 bVar3;
 

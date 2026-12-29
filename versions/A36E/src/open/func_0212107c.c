@@ -87,7 +87,6 @@ L170:
     *(s32 *) (iVar4 + 4) = (iVar2 / 49) + 100;
     *(u32 *) (iVar4 + 8) = 0;
 L19c:
-    iVar4_               = *(s32 *) (iVar4 + 4);
-    *(s32 *) (iVar4 + 4) = iVar4_ / 5;
+    iVar4_ = *(s32 *) (iVar4 + 4);
     func_0209a9d8(param_1 + 400, *(s16 *) (param_1 + 0x94));
 }

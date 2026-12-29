@@ -103,7 +103,7 @@ void func_020d8600(Obj *param_1) {
                     } else if ((s16) puVar4[11] == 1) {
                         psVar6 = func_0208e2e4(*(s32 *) ((u8 *) data_021534c4 + 4), 0x588, 1);
                     } else {
-                        psVar6 = func_0208e2e4(*(s32 *) ((u8 *) data_021534c4 + 4), 0x588, 2);
+                        psVar6 = func_0208e2e4(*(s32 *) ((u8 *) data_021534c4 + 4), 0x588, 1);
                     }
                     sVar2 = *psVar6;
                     iVar3 = local_100;

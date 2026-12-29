@@ -20,19 +20,19 @@ void func_020fc5f8(s32 *param_1) {
     int iVar4;
     s16 *psVar5;
 
-    psVar5 = (s16 *) ((u8 *) param_1 + 0x1ce8);
+    psVar5 = (s16 *) ((u8 *) param_1 + 0xb0c);
     switch (param_1[1]) {
         case 0: {
             s32 bVar2;
             u32 bVar1;
-            if (*(s32 *) ((u8 *) data_02154940 + 0x48b8) == 1) {
+            if (*(s32 *) ((u8 *) data_02154940 + 0x36dc) == 1) {
                 u32 bVar1;
                 s32 bVar2;
-                param_1[1]                         = 3;
-                bVar1                              = data_0214b4a4[1];
-                bVar2                              = data_0214b4a4[0];
-                *(u16 *) ((u8 *) param_1 + 0x1c18) = bVar2;
-                *(u16 *) ((u8 *) param_1 + 0x1c1a) = bVar1;
+                param_1[1]                        = 3;
+                bVar1                             = data_0214b4a4[1];
+                bVar2                             = data_0214b4a4[0];
+                *(u16 *) ((u8 *) param_1 + 0xa3c) = bVar2;
+                *(u16 *) ((u8 *) param_1 + 0xa3e) = bVar1;
                 return;
             }
             if (*(s32 *) ((u8 *) data_02154940 + 0x4860) == 0) {
@@ -75,8 +75,8 @@ void func_020fc5f8(s32 *param_1) {
             func_020eefe8(2, (u16) (*psVar5 + 9), 2, 2);
             func_020eefe8(2, (u16) (*psVar5 * 2 + 12), 2, 2);
             func_020eefe8(2, (u16) (*psVar5 * 2 + 13), 2, 2);
-            *(u16 *) ((u8 *) param_1 + 0x1c18) = bVar2;
-            *(u16 *) ((u8 *) param_1 + 0x1c1a) = (u16) bVar1;
+            *(u16 *) ((u8 *) param_1 + 0xa3c) = bVar2;
+            *(u16 *) ((u8 *) param_1 + 0xa3e) = (u16) bVar1;
             func_020e57f0(0);
             return;
         }
@@ -103,7 +103,7 @@ void func_020fc5f8(s32 *param_1) {
             func_02103274(*psVar5);
             return;
         case 3:
-            if (*(s32 *) ((u8 *) data_02154940 + 0x48bc) != 1) {
+            if (*(s32 *) ((u8 *) data_02154940 + 0x36e0) != 1) {
                 return;
             }
             func_020e47c8(4);

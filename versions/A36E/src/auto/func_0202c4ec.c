@@ -68,7 +68,6 @@ s32 func_0202c4ec(u8 *p, s32 param_2) {
                     break;
                 case 1:
                     if (*(u16 *) ((u8 *) p + 0xf2) == 0x1c) {
-                        func_021030ac(11, cVar1);
                     } else {
                         func_021030ac(7, cVar1);
                     }
@@ -81,7 +80,7 @@ s32 func_0202c4ec(u8 *p, s32 param_2) {
                 case 6:
                 case 7:
                 case 8:
-                    func_021030ac(13, cVar1);
+                    func_021030ac(11, cVar1);
                     break;
             }
             if ((*(s8 *) ((u8 *) (p) + (0x88))) == *(s8 *) (data_0214b904 + 7)) {

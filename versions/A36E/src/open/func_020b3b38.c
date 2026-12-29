@@ -64,11 +64,11 @@ void func_020b3b38(void) {
                 goto one;
             }
             if (sVar1 == 1) {
-                *(s32 *) (puVar4 + 4) = 0;
+                *(s32 *) (puVar4 + 4) = 1;
             }
             goto join;
         one:
-            *(s32 *) (puVar4 + 4) = 1;
+            *(s32 *) (puVar4 + 4) = 0;
         join:
             *(s16 *) puVar4       = 5;
             *(s16 *) (puVar4 + 2) = 0;

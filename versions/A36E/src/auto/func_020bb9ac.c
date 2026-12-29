@@ -99,7 +99,7 @@ void func_020bb9ac(void) {
         best  = 0;
         bestK = -1;
         for (k = 0; k < 3; k++) {
-            if (data_02153958 & (1 << k)) {
+            if (data_02153958 & (8 << k)) {
                 data_02153b5c[k] = data_021539c4[k];
                 if (data_02153b5c[k].w[32] != 0 && data_02153b5c[k].w[0] == 0) {
                     if (best < (s32) data_02153b5c[k].w[3]) {

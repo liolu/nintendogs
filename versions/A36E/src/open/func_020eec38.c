@@ -20,7 +20,7 @@ void func_020eec38(s32 param_1, u16 *param_2, s16 param_3, s16 param_4) {
     S = param_1 << 11;
     p = param_2;
     do {
-        u8 *e             = data_02154940 + 0x283c + S + (*p << 4);
+        u8 *e             = data_02154940 + 0x1660 + S + (*p << 4);
         *(s16 *) (e + 10) = a;
         *(s16 *) (e + 12) = b;
         p                 = p + 1;

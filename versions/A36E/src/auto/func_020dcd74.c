@@ -205,7 +205,7 @@ C2:
     func_020e57f0(0);
     return;
 C3:
-    if (*(s32 *) (*(u8 **) data_0214b4a4 + 0x48bc) != 1) {
+    if (*(s32 *) (*(u8 **) data_0214b4a4 + 0x36e0) != 1) {
         return;
     }
     func_020e4cb8();
@@ -223,7 +223,7 @@ C4:
     func_020e57f0(1);
     return;
 C5:
-    if (*(s32 *) (*(u8 **) data_0214b4a4 + 0x48bc) != 1) {
+    if (*(s32 *) (*(u8 **) data_0214b4a4 + 0x36e0) != 1) {
         return;
     }
     func_020e57f0(0);

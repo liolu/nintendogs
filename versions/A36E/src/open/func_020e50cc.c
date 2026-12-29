@@ -20,15 +20,15 @@ void func_020e50cc(int *param_1, int param_2) {
     if ((*(int *) (*(u8 **) data_02154940 + 0xa8) == 6) && (**(int **) data_02154a94 != 9)) {
         func_020e71d0(9);
     }
-    *(int *) (*(u8 **) data_02154940 + 0x1d1c) = 8;
+    *(int *) (*(u8 **) data_02154940 + 0xb40) = 8;
     func_020e6c24(param_2);
     func_020e71d0(9);
     iVar2 = (int) *(u8 **) data_02154940;
     if (*(int *) (iVar2 + 0xb8) == 2) {
-        *(int *) (iVar2 + 0x1d0c) = 1;
-        off                       = 0x1d0c;
-        q                         = (int *) (iVar2 + off);
-        rv                        = *(int *) (iVar2 + 0x1d0c);
+        *(int *) (iVar2 + 0xb30) = 1;
+        off                      = 0xb30;
+        q                        = (int *) (iVar2 + off);
+        rv                       = *(int *) (iVar2 + 0xb30);
         if (rv != 4) {
             q[1] = rv;
         }

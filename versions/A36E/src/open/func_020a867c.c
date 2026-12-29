@@ -40,9 +40,8 @@ nz_e:
     e = *(u8 **) (o + idx * 4 + 4);
 have_e:
     if (e == 0) {
-        return r;
     }
-    if (*(s16 *) (e + 0x90) == 3) {
+    if (*(s16 *) (e + 0x90) == 0) {
         return r;
     }
     tmp = *(T3 *) (e + 0xbc);

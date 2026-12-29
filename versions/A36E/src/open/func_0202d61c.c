@@ -36,11 +36,11 @@ void func_0202d61c(u8 *param_1, u32 param_2) {
             goto CD;
     }
 CD:
-    func_021030ac(5, cVar1);
     goto TAIL;
+    func_021030ac(5, cVar1);
 C1:
     if (*(u16 *) (param_1 + 242) == 28) {
-        func_021030ac(11, cVar1);
+        func_021030ac(5, cVar1);
     } else {
         func_021030ac(7, cVar1);
     }
@@ -49,7 +49,7 @@ C2:
     func_021030ac(9, cVar1);
     goto TAIL;
 C4:
-    func_021030ac(13, cVar1);
+    func_021030ac(11, cVar1);
 TAIL:
     if ((s8) param_1[136] == (s8) (*(u8 **) &data_0214b904)[7]) {
         q                   = (u8 *) func_02103634() + 136;

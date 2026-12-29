@@ -17,7 +17,7 @@ void func_021030ac(u32 param_1, s32 param_2) {
     if (iVar2 == 0 || (u32) (iVar2 - 3) <= 1) {
         switch (param_1) {
             case 0:
-                unaff_r4 = 0x11;
+                unaff_r4 = 0xf;
                 param_2  = -1;
                 break;
             case 1:
@@ -64,13 +64,13 @@ void func_021030ac(u32 param_1, s32 param_2) {
                 unaff_r4 = 0xf;
                 break;
             case 15:
-                unaff_r4 = 0x13;
+                unaff_r4 = 0x11;
         }
         func_02116574(data_02154ae4 + 0x88, unaff_r4, param_2, 0);
-        if (unaff_r4 != 0x13) {
+        if (unaff_r4 != 0x11) {
             return;
         }
-        if (*(s32 *) (data_02154ae4 + 0xbc) == 0x14) {
+        if (*(s32 *) (data_02154ae4 + 0xbc) == 0x12) {
             return;
         }
         func_021052ec();

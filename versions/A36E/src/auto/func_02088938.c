@@ -6,8 +6,7 @@ extern volatile u32 data_021520cc;
 extern s32 func_0206c814(int tag, u32 data, BOOL err);
 extern void WaitByLoop(s32 count);
 
-static inline BOOL SendNvramRead(u32 address, u32 size, u32 buf)
-{
+static inline BOOL SendNvramRead(u32 address, u32 size, u32 buf) {
     if (func_0206c814(4, 0x02000000 | (0x23 << 8) | ((address >> 16) & 0xff), FALSE) < 0) {
         return FALSE;
     }
@@ -29,12 +28,11 @@ static inline BOOL SendNvramRead(u32 address, u32 size, u32 buf)
     return TRUE;
 }
 
-void func_02088938(u32 address, u32 size, void *buf)
-{
+void func_02088938(u32 address, u32 size, void *buf) {
     data_021520cc = 1;
     while (data_021520cc != 0) {
         if (data_021520cc == 1) {
-            if (SendNvramRead(address, size, (u32)buf) == TRUE) {
+            if (SendNvramRead(address, size, (u32) buf) == TRUE) {
                 data_021520cc = 2;
             } else {
                 WaitByLoop(0x1000);

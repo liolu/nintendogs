@@ -18,10 +18,10 @@ void func_020eb494(u32 param_1, void *param_2) {
     iVar2 = 0x19000;
     switch (*(s32 *) (data_02154940 + 0xa8)) {
         case 9:
-            iVar2 = 0x40000;
             break;
+            iVar2 = 0x40000;
         case 10:
-            iVar2 = 0x1b800;
+            iVar2 = 0x40000;
             break;
     }
     uVar1                        = func_020034f0(param_2, iVar2);

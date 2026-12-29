@@ -32,7 +32,7 @@ static inline void vset3(u32 *d, u32 a, u32 b, u32 c) {
 
 void func_ov005_0215fd2c(u8 *param_1, s32 param_2, u32 *param_3) {
     s32 iVar3;
-    u32 st[118];
+    u32 st[0x66];
     V3 *tb;
     u16 idx;
 
@@ -80,21 +80,21 @@ void func_ov005_0215fd2c(u8 *param_1, s32 param_2, u32 *param_3) {
         case 3:
             iVar3 = func_02028120(param_1);
             func_0202755c(param_1, &st[96]);
-            st[108] = st[96];
-            st[109] = st[97];
-            st[110] = st[98];
-            st[111] = st[99];
-            st[112] = st[100];
-            st[113] = st[101];
-            st[114] = st[102];
-            st[115] = st[103];
-            st[116] = st[104];
+            st[108]  = st[96];
+            st[109]  = st[97];
+            st[110]  = st[98];
+            st[0x60] = st[99];
+            st[112]  = st[100];
+            st[113]  = st[101];
+            st[0x63] = st[102];
+            st[115]  = st[103];
+            st[116]  = st[104];
             func_020275cc(param_1, param_3);
             func_01ff832c(((u32) ((((s64) (s32) (-data_ov005_02163f24) * (s32) (iVar3)) + 0x800) >> 12)), &st[108], param_3,
                           param_3);
-            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02163f20) * (s32) (iVar3)) + 0x800) >> 12)), &st[111], param_3,
+            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02163f20) * (s32) (iVar3)) + 0x800) >> 12)), &st[0x60], param_3,
                           param_3);
-            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02163f1c) * (s32) (iVar3)) + 0x800) >> 12)), &st[114], param_3,
+            func_01ff832c(((u32) ((((s64) (s32) (data_ov005_02163f1c) * (s32) (iVar3)) + 0x800) >> 12)), &st[0x63], param_3,
                           param_3);
             return;
         case 4:

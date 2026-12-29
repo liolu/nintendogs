@@ -18,7 +18,7 @@ void func_0208e4a8(u8 *p) {
     Tbl *t;
     s16 i;
     u32 *v;
-    char buf[68];
+    char buf[4];
 
     t      = (Tbl *) func_020038a8(p, 60);
     t->pad = 0;
@@ -32,7 +32,6 @@ void func_0208e4a8(u8 *p) {
         return;
     }
     v = func_020038a8(p, 44);
-    func_0208e604((u8 *) buf, 64, data_0213e4c4);
     func_0208e334(v, func_0208a1a8(p, (u8 *) buf));
     data_021534c4[1] = (u32) v;
     *data_021534c4   = *data_021534c4 | 1;

@@ -26,8 +26,8 @@ typedef struct {
 typedef struct {
     u8 pad0[0xc4];
     Sub sub;                    /* 0xc4 */
-    u8 pad1[0x1d84 - 0xc4 - sizeof(Sub)];
-    s32 state;                  /* 0x1d84 */
+    u8 pad1[0x1150 - 0xc4 - sizeof(Sub)];
+    s32 state;                  /* 0x1150 */
     s32 state2;                 /* 0x1d88 */
     u8 pad2[0x232c - 0x1d8c];
     u32 font;                   /* 0x232c */

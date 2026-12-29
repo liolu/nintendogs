@@ -58,14 +58,14 @@ void func_020d609c(u8 *param_1) {
     u8 buf[12];
 
     func_01ffdb08((s16) * (s32 *) (param_1 + (u32) data_00001d08 + 4));
-    b                           = func_0202816c();
-    arr[0]                      = b + 2000;
-    arr[1]                      = b + 0x7d8;
-    arr[2]                      = b + 2016;
-    *(u32 *) (param_1 + 8)      = 0;
-    *(u32 *) (param_1 + 0)      = 0;
-    *(u32 *) (param_1 + 4)      = *(u32 *) (param_1 + 0);
-    *(s32 *) (param_1 + 0x1d08) = -2;
+    b                          = func_0202816c();
+    arr[0]                     = b + 2000;
+    arr[1]                     = b + 0x7d8;
+    arr[2]                     = b + 2016;
+    *(u32 *) (param_1 + 8)     = 0;
+    *(u32 *) (param_1 + 0)     = 0;
+    *(u32 *) (param_1 + 4)     = *(u32 *) (param_1 + 0);
+    *(s32 *) (param_1 + 0xb2c) = -2;
     func_020eb2b4(65);
     c4  = func_020eb1dc(65, data_02140da8);
     c10 = func_020eb1dc(65, data_02140db8);
@@ -158,7 +158,7 @@ void func_020d609c(u8 *param_1) {
         r10 += 3;
         sp8++;
     } while (sp8 < 3);
-    *(u32 *) (*(u8 **) data_02154940 + 0xc000 + 0x838) = 3;
-    *(u32 *) (*(u8 **) data_02154940 + 0xc000 + 0x83c) = 0;
+    *(u32 *) (*(u8 **) data_02154940 + 0xb000 + 0x65c) = 3;
+    *(u32 *) (*(u8 **) data_02154940 + 0xb000 + 0x660) = 0;
     func_020d9c9c(65, (u32) data_02140e0c, (u32) data_02140e24, (u32) data_02140e3c, (u32) data_02140e40);
 }

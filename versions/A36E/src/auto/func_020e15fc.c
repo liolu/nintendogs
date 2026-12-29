@@ -15,7 +15,7 @@ void func_020e15fc(u8 *param_1, s32 param_2) {
     s32 iv;
     u32 uv1;
 
-    iVar2 = param_1 + 0x1c48;
+    iVar2 = param_1 + 0xa6c;
     if (*(s32 *) (iVar2 + 0xc) == param_2) {
         return;
     }

@@ -8,6 +8,6 @@ extern void func_020e4d5c(void);
 void func_020f4770(void) {
     u8 *q                = data_02154940 + 0x1000;
     void (*fp)(u32)      = (void (*)(u32)) func_020e4d5c;
-    *(u32 *) (q + 0xd1c) = 17;
+    *(u32 *) (q + 0xb40) = 17;
     fp(1);
 }

@@ -21,8 +21,8 @@ u8 *func_020cebf4(s32 a, s32 b, s32 c) {
     u32 v1;
     s32 r;
     s32 pb;
-    s32 r6;
     s32 pcc;
+    s32 r6;
     s32 pa;
     s32 i;
     u8 m;
@@ -66,8 +66,8 @@ u8 *func_020cebf4(s32 a, s32 b, s32 c) {
         do {
             switch ((tb + i * 8)[2]) {
                 case 0:
-                    sum += e[0];
                     break;
+                    sum += e[0];
                 case 1:
                     sum += e[1];
                     break;
@@ -95,8 +95,7 @@ u8 *func_020cebf4(s32 a, s32 b, s32 c) {
             }
             if (thr < sum) {
                 m = data_0212f534[i * 8];
-                if ((m == 0 && data_0212f535[i * 8] == 28) || (m == 1 && data_0212f535[i * 8] == 52) ||
-                    (m == 1 && data_0212f535[i * 8] == 53)) {
+                if ((m == 1 && data_0212f535[i * 8] == 52) || (m == 1 && data_0212f535[i * 8] == 53)) {
                     if (func_02090f1c() < 20000) {
                         return data_0212f534;
                     }

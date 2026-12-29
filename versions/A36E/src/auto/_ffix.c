@@ -73,5 +73,4 @@ L_0205d19c:
     bx lr
     dcd 0x04c00048
     dcd 0x40c00048
-}
-// clang-format on
+}// clang-format on

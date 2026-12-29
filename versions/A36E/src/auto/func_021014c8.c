@@ -31,7 +31,7 @@ void func_021014c8(u8 *param_1) {
 
     p  = param_1;
     st = *(s32 *) (p + 0x94);
-    pr = p + 0x1d10;
+    pr = p + 0xb34;
     switch (st) {
         case 0:
             goto S0;
@@ -57,11 +57,10 @@ S0:
     }
     func_02094fe0(2, 0xf6f, 0, (u32) func_02101d98, 1);
 L74:
-    if (*(s32 *) (data_02154940 + 0x48b8) == 1) {
+    if (*(s32 *) (data_02154940 + 0x36dc) == 1) {
         *(s32 *) (p + 0x94) = 3;
-        return;
     }
-    if (*(s32 *) (data_02154940 + 0x4860) == 0) {
+    if (*(s32 *) (data_02154940 + 0x684) == 0) {
         return;
     }
     r = func_020ee9e0(2, data_0214b4a4[0], data_0214b4a4[1]);
@@ -138,7 +137,7 @@ S2:
     *(s32 *) (p + 0x94) = 4;
     return;
 S3:
-    if (*(s32 *) (data_02154940 + 0x48bc) != 1) {
+    if (*(s32 *) (data_02154940 + 0x36e0) != 1) {
         return;
     }
     func_020e4aa0(*(u32 *) pr);
@@ -166,7 +165,7 @@ S5:
     }
     func_020e57f0(1);
     idx = func_020fd534(p, *(s32 *) (p + 0x8c));
-    func_020240d0(func_01ffdb08((s16) * (s32 *) (p + 0x1d10)), *(s16 *) (p + idx * 2 + 104));
+    func_020240d0(func_01ffdb08((s16) * (s32 *) (p + 0xb34)), *(s16 *) (p + idx * 2 + 104));
     n = *(s32 *) (p + 0x88) - 1;
     if (idx >= n) {
         goto L408;
@@ -186,7 +185,7 @@ L408:
     return;
 S6:
     func_020fd568(p);
-    if (*(s32 *) (data_02154940 + 0x48bc) != 1) {
+    if (*(s32 *) (data_02154940 + 0x36e0) != 1) {
         return;
     }
     func_020e4aa0(*(u32 *) pr);

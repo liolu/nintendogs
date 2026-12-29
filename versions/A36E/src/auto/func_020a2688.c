@@ -315,7 +315,7 @@ L_544:
     }
     func_020db4fc(7, piVar5);
     func_020e49b4(16);
-    *(u32 *) (data_02154940 + 0x5030) = 1;
+    *(u32 *) (data_02154940 + 0x3e54) = 1;
     goto L_5a48;
 L_59c:
     func_020db4fc(6, piVar5);
@@ -336,7 +336,7 @@ L_5e8:
 L_600:
     func_020db4fc(0, piVar5);
     func_020e4a00();
-    *(u32 *) (data_02154940 + 0x5030) = 1;
+    *(u32 *) (data_02154940 + 0x3e54) = 1;
     goto L_5a48;
 L_628:
     func_020db4fc(3, piVar5);
@@ -354,7 +354,7 @@ L_658:
 L_668:
     func_020db4fc(11, piVar5);
     func_020e5cc8();
-    *(u32 *) (data_02154940 + 0x5030) = 1;
+    *(u32 *) (data_02154940 + 0x3e54) = 1;
     func_020e5994();
     goto L_5a48;
 L_694:
@@ -379,14 +379,14 @@ L_6e4:
 L_6f4:
     func_020db4fc(0, piVar5);
     func_020e4a00();
-    *(u32 *) (data_02154940 + 0x5030) = 1;
-    *(u32 *) (data_02154940 + 0x5034) = 1;
+    *(u32 *) (data_02154940 + 0x3e54) = 1;
+    *(u32 *) (data_02154940 + 0x3e58) = 1;
     goto L_5a48;
 L_728:
     func_020db4fc(0, piVar5);
     func_020e4a00();
-    *(u32 *) (data_02154940 + 0x5030) = 1;
-    *(u32 *) (data_02154940 + 0x5034) = 1;
+    *(u32 *) (data_02154940 + 0x3e54) = 1;
+    *(u32 *) (data_02154940 + 0x3e58) = 1;
     goto L_5a48;
 L_75c:
     func_020db4fc(0, piVar5);
@@ -536,7 +536,7 @@ L_a38:
     }
     goto L_b5c;
 L_a58:
-    sa = *(s16 *) (puVar11 + 20 * *(s16 *) (puVar11 + 28) + 48);
+    sa = *(s16 *) (puVar11 + 20 * *(s16 *) (puVar11 + 28) + 0xe54);
     switch (sa) {
         case 2:
             func_0209cec8(35, 127, 0);

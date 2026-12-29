@@ -41,7 +41,7 @@ void func_020f3250(void) {
         }
         iVar7 += 1;
     } while (iVar7 < 3);
-    pb     = (Blk *) ((u8 *) data_02154940 + 0x1113c);
+    pb     = (Blk *) ((u8 *) data_02154940 + 0xff60);
     piVar3 = (int *) func_02006b68(pb->wc);
     iVar7  = func_020e86b0();
     if (iVar7 != 0) {

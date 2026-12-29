@@ -139,7 +139,6 @@ L264:
             goto L348;
         case 1:
             if (*(u16 *) (p1 + 0xf2) == 28) {
-                func_021030ac(11, r6);
             } else {
                 func_021030ac(7, r6);
             }
@@ -152,7 +151,7 @@ L264:
         case 6:
         case 7:
         case 8:
-            func_021030ac(13, r6);
+            func_021030ac(11, r6);
             goto L348;
     }
 L348:

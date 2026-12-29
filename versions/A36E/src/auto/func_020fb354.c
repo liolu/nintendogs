@@ -37,7 +37,7 @@ void func_020fb354(u32 *param_1) {
     s32 iVar6;
     int h2;
 
-    piVar11 = 0x730 + param_1;
+    piVar11 = 0x2b9 + param_1;
     switch (param_1[0x24e]) {
         case 0:
             if (*(s32 *) ((*(u8 **) &data_021534f4) + 0xa4) == 0) {
@@ -102,8 +102,8 @@ void func_020fb354(u32 *param_1) {
             }
             func_020eefe8(2, *(u16 *) ((u8 *) param_1 + 0x93c), 0, (s16) (48 * iVar9));
             func_020eee24(2, *(u16 *) ((u8 *) param_1 + 0x93c), 1);
-            *(u16 *) ((u8 *) param_1 + 0x1c18) = bVar3;
-            *(u16 *) ((u8 *) param_1 + 0x1c1a) = bVar2;
+            *(u16 *) ((u8 *) param_1 + 0xa3c) = bVar3;
+            *(u16 *) ((u8 *) param_1 + 0xa3e) = bVar2;
             func_020e57f0(0);
             h1                             = *(vu16 *) ((u8 *) param_1 + iVar6 * 32 + 0x68);
             h2                             = *(vu16 *) ((u8 *) param_1 + iVar6 * 32 + 0x6a);
@@ -137,9 +137,9 @@ void func_020fb354(u32 *param_1) {
                     base = (u16) (((u32) a * 3) >> 16);
                     c    = 0;
                     do {
-                        s32 iv                                           = base + c;
-                        *(s16 *) ((u8 *) param_1 + (u32) c * 2 + 0x1cea) = (s16) (iv % 3);
-                        c                                                = c + 1;
+                        s32 iv                                          = base + c;
+                        *(s16 *) ((u8 *) param_1 + (u32) c * 2 + 0xb0e) = (s16) (iv % 3);
+                        c                                               = c + 1;
                     } while (c < 3);
                 }
                     func_020e46cc();
@@ -162,7 +162,7 @@ void func_020fb354(u32 *param_1) {
             }
             return;
         case 4:
-            if (*(s32 *) ((*(u8 **) &data_021534f4) + 0x48bc) != 1) {
+            if (*(s32 *) ((*(u8 **) &data_021534f4) + 0x36e0) != 1) {
                 return;
             }
             switch (piVar11[0]) {

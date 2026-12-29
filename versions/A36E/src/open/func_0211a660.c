@@ -17,7 +17,7 @@ u8 func_0211a660(u8 param_1) {
         param_1 += 1;
     }
     param_1 += 6;
-    if (*(s32 *) (data_02154b50 + 0x40) == 1 && *(s32 *) (data_02154b50 + 0x20) == 2) {
+    if (*(s32 *) (data_02154b50 + 0x48) == 1 && *(s32 *) (data_02154b50 + 0x28) == 2) {
         param_1 += 1;
     }
     return (u8) (param_1 + 1);

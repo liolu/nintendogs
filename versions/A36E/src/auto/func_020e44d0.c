@@ -61,16 +61,14 @@ void func_020e44d0(u32 *param_1, s32 param_2, s32 param_3, u32 param_4) {
     func_020e650c();
     pcVar2                             = data_02142610;
     piVar1                             = &data_02154940;
-    *(u32 *) ((u8 *) *piVar1 + 0xc838) = 1;
+    *(u32 *) ((u8 *) *piVar1 + 0xb65c) = 1;
     pcVar3                             = data_021425ec;
-    *(u32 *) ((u8 *) *piVar1 + 0xc83c) = 1;
+    *(u32 *) ((u8 *) *piVar1 + 0xb660) = 1;
     func_020d9c9c(9, pcVar3, data_021425fc, data_0214260c, pcVar2);
     func_020e647c(1);
-    func_020d9dd0(2, 2, 5);
     *param_1                           = 0;
-    *(u16 *) (param_1 + 3)             = 500;
-    *(u16 *) ((u8 *) param_1 + 0xe)    = 0;
-    param_1[0x704]                     = 0;
+    *(u16 *) (param_1 + 2)             = 500;
+    *(u16 *) ((u8 *) param_1 + 0xa)    = 0;
     *(u16 *) ((u8 *) param_1 + 0x1c16) = 0;
     *(u16 *) (param_1 + 0x705)         = 0;
 }

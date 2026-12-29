@@ -35,10 +35,10 @@ void func_020dff44(int param_1, int param_2, u16 param_3, u16 param_4) {
         if (param_1 == 1) {
             iVar1 = func_020f3f08((int *) (param_2 + 0xa8), param_3, param_4);
             if (iVar1 != 0) {
-                *(u32 *) (data_02154940 + 0x48b8) = 1;
+                *(u32 *) (data_02154940 + 0x36dc) = 1;
             }
         } else if ((param_1 == 3) && (iVar1 = func_020f3f08((int *) (param_2 + 0x6c), param_3, param_4), iVar1 != 0)) {
-            *(u32 *) (data_02154940 + 0x48b8) = 1;
+            *(u32 *) (data_02154940 + 0x36dc) = 1;
         }
         *(u32 *) (param_2 + 4) = 0;
         return;

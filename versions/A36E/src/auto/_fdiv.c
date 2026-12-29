@@ -489,5 +489,4 @@ L_0205d0a0:
     bx lr
     dcd 0x08000004
     dcd 0x04000004
-}
-// clang-format on
+}// clang-format on

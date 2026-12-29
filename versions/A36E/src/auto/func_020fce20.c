@@ -16,7 +16,7 @@ extern void func_020e57f0(u32 a);
 void func_020fce20(s32 *param_1) {
     u32 bVar1, bVar2;
     s32 iVar5;
-    s32 *p4 = (s32 *) ((u8 *) param_1 + 0x1cc0);
+    s32 *p4 = (s32 *) ((u8 *) param_1 + 0xae4);
 
     iVar5 = param_1[1];
     switch (iVar5) {
@@ -26,13 +26,12 @@ void func_020fce20(s32 *param_1) {
                 bVar3 = 0;
             }
             if (bVar3) {
-                return;
             }
-            if (*(s32 *) (data_021534f4 + 0x48b8) == 1) {
+            if (*(s32 *) (data_021534f4 + 0x0) == 1) {
                 param_1[1] = 2;
                 return;
             }
-            if (*(s32 *) (data_021534f4 + 0x4860) == 0) {
+            if (*(s32 *) (data_021534f4 + 0x684) == 0) {
                 return;
             }
             bVar2      = data_02154940[1];
@@ -74,9 +73,9 @@ void func_020fce20(s32 *param_1) {
             if (param_1[2] == -1) {
                 return;
             }
-            *(u16 *) (param_1 + 0x706)         = bVar1;
-            *(u16 *) ((u8 *) param_1 + 0x1c1a) = bVar2;
-            param_1[1]                         = 1;
+            *(u16 *) (param_1 + 0x28f)        = bVar1;
+            *(u16 *) ((u8 *) param_1 + 0xa3e) = bVar2;
+            param_1[1]                        = 1;
             func_020eee24(2, *(u16 *) (param_1 + 3), 1);
             func_0209edb4(0x17);
             func_020e57f0(0);
@@ -91,7 +90,7 @@ void func_020fce20(s32 *param_1) {
             func_020e4788(param_1[2]);
             break;
         case 2:
-            if (*(s32 *) (data_021534f4 + 0x48bc) != 1) {
+            if (*(s32 *) (data_021534f4 + 0x36e0) != 1) {
                 return;
             }
             func_0209817c(0x1e);

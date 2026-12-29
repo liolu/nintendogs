@@ -44,7 +44,7 @@ void func_020e87f4(int *param_1) {
         *(u16 *) ((u8 *) param_1 + 0x32) = *(u16 *) ((u8 *) param_1 + 0x32) - 1;
         return;
     }
-    if (*(int *) (data_02154940 + 0x4860) == 0) {
+    if (*(int *) (data_02154940 + 0x3684) == 0) {
         return;
     }
     if (*param_1 != 1) {
@@ -52,7 +52,7 @@ void func_020e87f4(int *param_1) {
     }
     uVar1 = data_0214b4a4[0];
     uVar2 = data_0214b4a4[1];
-    psw   = (int *) ((u8 *) param_1 + 0x1c5c);
+    psw   = (int *) ((u8 *) param_1 + 0xa80);
     if ((*(u16 *) (data_0214b4a4 + 2) & 2) == 0) {
         return;
     }

@@ -30,7 +30,7 @@ void func_020d7374(s32 *param_1) {
     s32 bVar2;
     s32 bVar1;
 
-    pS       = (u8 *) param_1 + 0x1ca8;
+    pS       = (u8 *) param_1 + 0xacc;
     *param_1 = param_1[1];
     switch (*param_1) {
         case 0:
@@ -54,10 +54,10 @@ void func_020d7374(s32 *param_1) {
             } else {
                 flag = 0;
             }
-            param_1[8] = param_1[8] - 0xa000;
-            iVar4      = param_1[8];
+            param_1[7] = param_1[7] - 0xa000;
+            iVar4      = param_1[7];
             if (iVar4 <= 0) {
-                param_1[8] = 0;
+                param_1[7] = 0;
             } else {
                 flag = 0;
             }
@@ -84,8 +84,8 @@ void func_020d7374(s32 *param_1) {
                 bVar1 = data_0214b4a4[1];
                 iVar6 = func_020ee9e0(2, bVar2, bVar1);
                 if ((*(u16 *) (data_0214b4a4 + 2) & 2) != 0 && iVar6 == 0) {
-                    func_020f3fb0((s32) (param_1 + 9), 2, 0x37, 0, 0, 0, 1, 2, 2, 10, 0);
-                    func_020f3f08((s32) ((u8 *) param_1 + 36), (s16) bVar2, (s16) bVar1);
+                    func_020f3fb0((s32) (param_1 + 8), 2, 0x37, 0, 0, 0, 1, 2, 2, 10, 0);
+                    func_020f3f08((s32) ((u8 *) param_1 + 32), (s16) bVar2, (s16) bVar1);
                     param_1[1] = 5;
                     func_020e57f0(0);
                     func_0209edb4(0x2a);
@@ -101,10 +101,10 @@ void func_020d7374(s32 *param_1) {
             } else {
                 flag = 0;
             }
-            param_1[8] = param_1[8] + 0xa000;
-            iVar4      = param_1[8];
+            param_1[7] = param_1[7] + 0xa000;
+            iVar4      = param_1[7];
             if (iVar4 >= 0x3c000) {
-                param_1[8] = 0x3c000;
+                param_1[7] = 0x3c000;
             } else {
                 flag = 0;
             }
@@ -123,13 +123,13 @@ void func_020d7374(s32 *param_1) {
             if (flag) {
                 func_020e4674();
                 func_02097d60();
-                if (param_1[0x18] != 0) {
+                if (param_1[0x17] != 0) {
                     func_0208ffe4(*(s16 *) pS);
                 }
             }
             break;
         case 5:
-            iVar6 = func_020f3e00((s32) (param_1 + 9));
+            iVar6 = func_020f3e00((s32) (param_1 + 8));
             if (iVar6 != 0) {
                 func_02094fe0(0xb, 0x2fa9, 0, 0, 0);
                 param_1[1] = 6;
@@ -138,7 +138,7 @@ void func_020d7374(s32 *param_1) {
         case 6:
             if (*(s32 *) (*(u8 **) &data_021534f4 + 0xa4) != 0) {
                 if (*(s16 *) (*(u8 **) &data_021534f4 + 0x9a) == 0) {
-                    param_1[0x18] = 1;
+                    param_1[0x17] = 1;
                     param_1[1]    = 3;
                     func_020e59dc();
                 } else {

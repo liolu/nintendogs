@@ -22,7 +22,7 @@ void func_020dfc10(u8 *param_1) {
 
     pbVar3                            = data_0214b4a4;
     bVar1                             = 0;
-    *(s32 *) (data_02154940 + 0x48b8) = 0;
+    *(s32 *) (data_02154940 + 0x36dc) = 0;
     if ((*(u16 *) (pbVar3 + 2) & 2) == 0) {
         return;
     }
@@ -47,22 +47,22 @@ void func_020dfc10(u8 *param_1) {
                     } else {
                         func_020e15f0(0x24);
                     }
-                    *(s32 *) (data_02154940 + 0x48b8) = 2;
-                    *(s32 *) (data_02154940 + 0x48bc) = 2;
+                    *(s32 *) (data_02154940 + 0x36dc) = 2;
+                    *(s32 *) (data_02154940 + 0x36e0) = 2;
                 }
                 break;
             case 2:
                 if (*(s32 *) (param_1 + 0x5c) != 0 && func_020db778() != 0 &&
                     func_020f3f08(param_1 + 0x15c, iVar7, iVar8) != 0) {
                     func_020e15f0(0x29);
-                    *(s32 *) (data_02154940 + 0x4858) = 1;
+                    *(s32 *) (data_02154940 + 0x367c) = 1;
                 }
                 break;
             case 3:
                 if (*(s32 *) (param_1 + 0xc) == 0 && func_020f3f08(param_1 + 0x120, iVar7, iVar8) != 0) {
                     func_020e141c();
                     *(s32 *) (param_1 + 4)            = 0;
-                    *(s32 *) (data_02154940 + 0x48b8) = 4;
+                    *(s32 *) (data_02154940 + 0x36dc) = 4;
                 }
                 break;
             default:
@@ -74,7 +74,7 @@ void func_020dfc10(u8 *param_1) {
         if (bRes == 0) {
             return;
         }
-        *(s32 *) (data_02154940 + 0x48b8) = 5;
+        *(s32 *) (data_02154940 + 0x36dc) = 5;
         return;
     }
     iVar6 = func_020ee9e0(3, iVar7, iVar8);
@@ -89,14 +89,14 @@ void func_020dfc10(u8 *param_1) {
         case 2:
             if (*(s32 *) (param_1 + 0x60) != 0 && func_020db778() != 0 && func_020f3f08(param_1 + 0x15c, iVar7, iVar8) != 0) {
                 func_020e15f0(0x29);
-                *(s32 *) (data_02154940 + 0x4858) = 1;
+                *(s32 *) (data_02154940 + 0x367c) = 1;
             }
             break;
         case 3:
             if (*(s32 *) (param_1 + 0xc) == 0 && func_020f3f08(param_1 + 0xe4, iVar7, iVar8) != 0) {
                 func_020e141c();
                 *(s32 *) (param_1 + 4)            = 0;
-                *(s32 *) (data_02154940 + 0x48b8) = 4;
+                *(s32 *) (data_02154940 + 0x36dc) = 4;
             }
             break;
         default:
@@ -106,6 +106,6 @@ void func_020dfc10(u8 *param_1) {
         return;
     }
     if (bRes != 0) {
-        *(s32 *) (data_02154940 + 0x48b8) = 5;
+        *(s32 *) (data_02154940 + 0x36dc) = 5;
     }
 }

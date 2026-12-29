@@ -16,7 +16,7 @@ void func_020d9bb4(u8 *param_1, u8 *param_2, u8 *param_3, u8 *param_4, u8 *param
     u32 iVar1;
     u32 iVar2;
     u32 local_28[3];
-    puVar4      = (u32 *) (*(u8 **) &data_02154940 + 0x1e10);
+    puVar4      = (u32 *) (*(u8 **) &data_02154940 + 0xc34);
     iVar1       = func_020eb1dc(param_1, param_2);
     iVar2       = func_020eb1dc(param_1, param_3);
     local_28[0] = func_020eb1dc(param_1, param_4);

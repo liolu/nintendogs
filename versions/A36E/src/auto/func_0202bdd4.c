@@ -90,11 +90,9 @@ C5:
     func_021030ac(5, cls);
     goto L13c;
 C1:
-    if (*(u16 *) (param_1 + 0xf2) != 0x1c) {
-        goto C7;
-    }
-    func_021030ac(11, cls);
+    goto C7;
     goto L13c;
+    func_021030ac(11, cls);
 C7:
     func_021030ac(7, cls);
     goto L13c;
@@ -102,7 +100,7 @@ C9:
     func_021030ac(9, cls);
     goto L13c;
 C13:
-    func_021030ac(13, cls);
+    func_021030ac(11, cls);
 L13c:
     if (*(s8 *) (param_1 + 0x88) != *(s8 *) (data_0214b904 + 7)) {
         goto L168;

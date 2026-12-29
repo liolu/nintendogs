@@ -92,11 +92,9 @@ Lf4:
     func_021030ac(5, r4);
     goto L14c;
 L104:
-    if (*(u16 *) (p + 242) != 28) {
-        goto L120;
-    }
-    func_021030ac(11, r4);
+    goto L120;
     goto L14c;
+    func_021030ac(11, r4);
 L120:
     func_021030ac(7, r4);
     goto L14c;
@@ -104,7 +102,7 @@ L130:
     func_021030ac(9, r4);
     goto L14c;
 L140:
-    func_021030ac(13, r4);
+    func_021030ac(11, r4);
 L14c:
     if (*(s8 *) (p + 136) != *(s8 *) (data_0214b904 + 7)) {
         goto L178;

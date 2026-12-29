@@ -30,18 +30,18 @@ void func_020ef274(int param_1, int param_2, u32 param_3, u32 param_4, u32 param
     switch (param_1) {
         case 0:
         case 1:
-            iVar3 = *(int *) (data_02154940 + 0x1de4);
+            iVar3 = *(int *) (data_02154940 + 0xc08);
             break;
         case 2:
         case 3:
-            iVar3 = *(int *) (data_02154940 + 0x1de8);
+            iVar3 = *(int *) (data_02154940 + 0xc0c);
             break;
     }
     iVar4 = *(int *) (iVar3 + 4) + param_8 * 0x20;
     func_02065d6c(aiStack_50, data_02123800[((s32) param_7 >> 4) * 2], data_02123800[((s32) param_7 >> 4) * 2 + 1]);
     func_02065d60(auStack_40, param_5, param_6);
     func_02065d78(aiStack_50, auStack_40, tmp);
-    iVar3                = (int) data_02154940 + 0x1dec + param_1 * 0x294;
+    iVar3                = (int) data_02154940 + 0xc10 + param_1 * 0x294;
     puVar2               = (u32 *) func_0208560c(*(u32 *) (iVar3 + 0xc), *(u32 *) (*(int *) (iVar3 + 8) + param_2 * 8 + 0xc));
     uVar1                = 0xc1fffcff;
     *puVar2              = (*puVar2 & 0xfe00ff00) | (param_4 & 0xff) | ((param_3 & 0x1ff) << 16);

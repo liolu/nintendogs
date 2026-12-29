@@ -84,7 +84,7 @@ void func_020d0848(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     *(u8 *) ((u8 *) param_1 + 40) = m2;
     m1                            = 0xffffffff;
     *(u8 *) ((u8 *) param_1 + 42) = m1;
-    param_1[0x725]                = 0xfffffffe;
+    param_1[0x2ae]                = 0xfffffffe;
     func_020eb2b4(0x12, param_1 + 0x400, 0xfffffffe, param_4);
     iVar3 = func_020eb1dc(0x12, (u32) data_021407c8);
     iVar4 = func_020eb1dc(0x12, (u32) data_021407dc);
@@ -109,8 +109,8 @@ void func_020d0848(u32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
         pbVar14 = pbVar14 + 1;
         uVar17  = uVar17 + 1;
     } while ((s32) uVar17 < 2);
-    *(u32 *) (*(u8 **) &data_02154940 + 0xc838) = 4;
-    *(u32 *) (*(u8 **) &data_02154940 + 0xc83c) = 0;
+    *(u32 *) (*(u8 **) &data_02154940 + 0xb65c) = 4;
+    *(u32 *) (*(u8 **) &data_02154940 + 0xb660) = 0;
     func_020d9c9c(0x12, (u32) data_0214083c, (u32) data_02140858, (u32) data_02140874, (u32) data_02140890);
     i  = 0;
     pb = data_0212f254;

@@ -3,7 +3,7 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad0[0x20];
+    u8 pad0[0x28];
     s32 f20;
     s32 f24;
     u8 pad1[0x08];
@@ -49,7 +49,6 @@ void func_0211c344(void) {
         return;
     }
     if ((*(G **) &data_02154b50)->f50 > 0) {
-        return;
     }
     (*(G **) &data_02154b50)->f70 = (*(G **) &data_02154b50)->f70 - 16;
     if ((*(G **) &data_02154b50)->f70 < 0) {

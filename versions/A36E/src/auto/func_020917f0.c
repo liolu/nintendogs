@@ -57,7 +57,7 @@ static inline s32 GetCount(s32 type, s32 key) {
 
 void func_020917f0(s16 *param_1, s32 param_2) {
     s32 i;
-    s16 asA[2];
+    s16 asA[9];
     Rec *rec;
     s32 v;
     s32 empty;

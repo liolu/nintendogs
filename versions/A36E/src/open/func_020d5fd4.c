@@ -11,10 +11,10 @@ void func_020d5fd4(s32 *param_1) {
     u8 *r5;
 
     param_1[0] = param_1[1];
-    r5         = (u8 *) param_1 + 0x1d08;
+    r5         = (u8 *) param_1 + 0xb2c;
     switch (param_1[0]) {
         case 0:
-            if (*(s32 *) (data_02154940 + 0x48bc) == 1) {
+            if (*(s32 *) (data_02154940 + 0x36e0) == 1) {
                 param_1[0x12] = -1;
                 param_1[1]    = 1;
                 func_02003c00(0x14);

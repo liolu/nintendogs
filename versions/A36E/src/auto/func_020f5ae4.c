@@ -4,11 +4,10 @@
 
 extern u8 *data_02154940;
 
-void func_020f5ae4(s32 *param_1)
-{
+void func_020f5ae4(s32 *param_1) {
     param_1[0xa] = param_1[0xa] + 1;
     if (param_1[0xa] > 0) {
-        u8 *q = data_02154940 + 0x3000;
-        *(u32 *)(q + 0x68c) = 1;
+        u8 *q                = data_02154940 + 0x3000;
+        *(u32 *) (q + 0x68c) = 1;
     }
 }

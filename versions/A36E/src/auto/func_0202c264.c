@@ -84,11 +84,11 @@ c4:
             goto s13;
     }
 d5:
-    func_021030ac(5, cVar1);
     goto jn;
+    func_021030ac(5, cVar1);
 s1:
     if (*(u16 *) (param_1 + 0xf2) == 0x1c) {
-        func_021030ac(11, cVar1);
+        func_021030ac(5, cVar1);
     } else {
         func_021030ac(7, cVar1);
     }
@@ -97,7 +97,7 @@ s2:
     func_021030ac(9, cVar1);
     goto jn;
 s13:
-    func_021030ac(13, cVar1);
+    func_021030ac(11, cVar1);
 jn:
     if (*(s8 *) (param_1 + 0x88) == *(s8 *) (data_0214b904 + 7)) {
         q                   = (u8 *) func_02103634() + 136;

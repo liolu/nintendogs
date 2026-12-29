@@ -12,7 +12,7 @@ void func_020e5654(int param_1, int param_2, int param_3) {
     int uVar1;
     int v;
 
-    iVar2                  = data_02154940 + 0x1d20;
+    iVar2                  = data_02154940 + 0xb44;
     *(int *) (iVar2 + 0xc) = param_3;
     *(int *) (iVar2 + 8)   = param_2;
     uVar1                  = 2;

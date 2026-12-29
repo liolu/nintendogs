@@ -25,7 +25,7 @@ u32 func_020b8724(u8 *param_1) {
             if (r != 0) {
                 return r;
             }
-            if (*(u32 *) (*(u8 **) &data_02154940 + 0x1dc4) != 0xffffffff) {
+            if (*(u32 *) (*(u8 **) &data_02154940 + 0xbe8) != 0xffffffff) {
                 return *(u32 *) (*(u8 **) &data_02154940 + 0x1dc4);
             }
             func_020aaa40(param_1, 2);

@@ -23,7 +23,7 @@ typedef struct Ctx {
     s32 f8;
     s32 flag;
     s32 state;
-    u8 gap14[0x1c18 - 0x14];
+    u8 gap14[0xa3c - 0x14];
     u16 h1c18;
     u16 h1c1a;
 } Ctx;
@@ -36,7 +36,7 @@ void func_020ff0f4(s32 param_1) {
     s32 bVar3;
     s32 iVar4;
 
-    piVar5 = (s32 *) ((u8 *) p + 0x1cf4);
+    piVar5 = (s32 *) ((u8 *) p + 0xb18);
     switch (p->state) {
         case 0:
         case 1:
@@ -52,11 +52,10 @@ void func_020ff0f4(s32 param_1) {
                 return;
             }
             func_020e57f0(1);
-            if (*(s32 *) (data_02154940 + 0x48b8) == 1) {
+            if (*(s32 *) (data_02154940 + 0x36dc) == 1) {
                 p->state = 6;
-                return;
             }
-            if (*(s32 *) (data_02154940 + 0x4860) == 0) {
+            if (*(s32 *) (data_02154940 + 0x684) == 0) {
                 return;
             }
             bVar1 = data_0214b4a4[0];
@@ -150,7 +149,7 @@ void func_020ff0f4(s32 param_1) {
             func_02094fb4();
             return;
         case 6:
-            if (*(s32 *) (data_02154940 + 0x48bc) == 1) {
+            if (*(s32 *) (data_02154940 + 0x36e0) == 1) {
                 *(s32 *) (*(s32 *) (data_021538b8 + 4) + 0x1c) = 1;
             }
             break;

@@ -24,8 +24,7 @@ extern void func_020d9c9c(s32 a, u8 *b, u8 *c, u8 *d, u8 *e);
 extern void func_020eee44(s32 a, s32 b, s32 c);
 extern void func_020eee24(s32 a, s32 b, s32 c);
 
-void func_020f8e5c(void)
-{
+void func_020f8e5c(void) {
     s32 iVar2;
     s32 iVar3;
     s32 iVar4;
@@ -44,8 +43,8 @@ void func_020f8e5c(void)
     func_020ef4f8(2, iVar5);
     func_020ef4a4(2, iVar6);
     func_020d9c9c(0x29, data_02147964, data_02147980, data_0214799c, data_021479a0);
-    *(u32 *)(data_02154940 + 0xb65c) = 5;
-    *(u32 *)(data_02154940 + 0xb660) = 1;
+    *(u32 *) (data_02154940 + 0xb65c) = 5;
+    *(u32 *) (data_02154940 + 0xb660) = 1;
     func_020eee44(2, 0, 1);
     func_020eee44(2, 2, 1);
     func_020eee24(2, 0, 0);

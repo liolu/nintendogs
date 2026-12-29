@@ -31,8 +31,8 @@ void func_020f1d94(u8 *p) {
     s32 uVar3;
     s16 uVar4;
 
-    *(s32 *) (p + 0x1cbc) = 0;
-    if (*(s32 *) (data_02154940 + 0x4860) != 0 && (*(u16 *) (data_0214b4a4 + 2) & 2) != 0) {
+    *(s32 *) (p + 0xae0) = 0;
+    if (*(s32 *) (data_02154940 + 0x3684) != 0 && (*(u16 *) (data_0214b4a4 + 2) & 2) != 0) {
         uVar3 = (s16) (s32) * (vu8 *) data_0214b4a4;
         uVar4 = (s16) (s32) * (vu8 *) (data_0214b4a4 + 1);
         r     = func_020ee9e0(2, uVar3, uVar4);
@@ -301,10 +301,10 @@ void func_020f1d94(u8 *p) {
             do {
                 func_020f3d5c(a_);
                 func_020f3d5c(b_);
-                k_ = k_ + 1;
-                a_ = a_ + 0x3c;
-                b_ = b_ + 0x3c;
             } while (k_ < 3);
+            k_ = k_ + 1;
+            a_ = a_ + 0x3c;
+            b_ = b_ + 0x3c;
         }
     }
     func_020f2c84(p);

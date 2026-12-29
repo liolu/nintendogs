@@ -9,7 +9,7 @@ extern void func_020e6540(u32 a);
 void func_020e6060(u32 param_1) {
     u8 *iVar2;
     u32 iVar1;
-    iVar2 = (u8 *) (param_1 + 0x1c48);
+    iVar2 = (u8 *) (param_1 + 0xa6c);
     iVar1 = *(u32 *) (iVar2 + 8);
     if (iVar1 != 0) {
         func_020e15fc(param_1, iVar1);

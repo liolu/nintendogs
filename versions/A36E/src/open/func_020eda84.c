@@ -10,7 +10,7 @@ void func_020eda84(u8 *param_1) {
     s32 i;
     u8 *iVar3;
     u32 *piVar2;
-    iVar3 = param_1 + 0x1c84;
+    iVar3 = param_1 + 0xaa8;
     func_020f4020(param_1 + 0xb8, 0);
     func_020f4020(param_1 + 0xd8, 0);
     func_020f4020(param_1 + 0xf8, 0);

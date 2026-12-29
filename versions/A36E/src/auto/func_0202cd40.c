@@ -223,11 +223,11 @@ s32 func_0202cd40(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 default:
                 case 0:
                 case 3:
-                    func_021030ac(5, cVar1);
                     break;
+                    func_021030ac(5, cVar1);
                 case 1:
                     if (*(u16 *) (param_1 + 0xf2) == 28) {
-                        func_021030ac(11, cVar1);
+                        func_021030ac(5, cVar1);
                     } else {
                         func_021030ac(7, cVar1);
                     }
@@ -240,7 +240,7 @@ s32 func_0202cd40(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 case 6:
                 case 7:
                 case 8:
-                    func_021030ac(13, cVar1);
+                    func_021030ac(11, cVar1);
                     break;
             }
             if (*(s8 *) (param_1 + 0x88) == *(s8 *) (data_0214b904 + 7)) {

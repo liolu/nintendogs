@@ -11,8 +11,7 @@ extern u32 func_02122588(void);
 extern void func_021226e8(s32 a);
 extern void func_02122658(u32 a);
 
-void func_0206f84c(void)
-{
+void func_0206f84c(void) {
     u32 uVar1;
     u64 uVar2;
 

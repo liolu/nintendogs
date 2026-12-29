@@ -5,7 +5,7 @@ extern u8 *data_02154940;
 void func_020ee830(s32 idx, u16 v) {
     u8 *p = data_02154940;
     s32 i = 0;
-    p     = p + 0x283c + (idx << 11);
+    p     = p + 0x1660 + (idx << 11);
     do {
         i++;
         *(u16 *) (p + 4) = v;

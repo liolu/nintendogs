@@ -4,9 +4,8 @@
 
 extern u32 data_02154940;
 
-void func_020cfe88(void)
-{
+void func_020cfe88(void) {
     u8 *q;
-    q = (u8 *)data_02154940 + 0x3000;
-    *(u32 *)(q + 0x68c) = 1;
+    q                    = (u8 *) data_02154940 + 0x3000;
+    *(u32 *) (q + 0x68c) = 1;
 }

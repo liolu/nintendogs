@@ -8,7 +8,7 @@ extern void func_020e15fc(u8 *p, u32 n);
 
 void func_020e6c74(u8 *param_1) {
     u8 *iVar1;
-    iVar1 = param_1 + 0x1c48;
+    iVar1 = param_1 + 0xa6c;
     if (*(u32 *) (param_1 + 0x18) == 0) {
         return;
     }

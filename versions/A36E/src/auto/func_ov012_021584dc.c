@@ -19,7 +19,6 @@ void func_ov012_021584dc(s32 *param_1, s32 param_2, s32 param_3, u32 param_4) {
     puVar1    = func_020038a8(param_1, 0x24);
     puVar1[0] = 0;
     puVar1[1] = 0;
-    puVar1[2] = 0;
     puVar1[3] = 0;
     puVar1[4] = 0;
     puVar1[5] = 0;
@@ -44,7 +43,7 @@ void func_ov012_021584dc(s32 *param_1, s32 param_2, s32 param_3, u32 param_4) {
             iVar2     = func_020db4fc(0, param_1);
             puVar1[6] = iVar2;
             break;
-        case 6:
+        case 7:
             iVar2     = func_020db4fc(1, param_1);
             puVar1[6] = iVar2;
             break;

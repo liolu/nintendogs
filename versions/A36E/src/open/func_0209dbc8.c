@@ -25,8 +25,8 @@ void func_0209dbc8(int param_1, u32 param_2) {
     *(u16 *) puVar1          = (u16) param_1;
     *(u32 *) (puVar1 + 0x18) = param_2;
     if (iVar5 != -1) {
-        bVar2  = func_020a0a34(param_1);
         uVar3  = (u32) bVar2;
+        bVar2  = func_020a0a34(param_1);
         piVar6 = (int *) (puVar1 + 8);
         if ((*(int *) (puVar1 + 8) != 0) && (uVar4 = func_02070330(piVar6), uVar3 != uVar4)) {
             func_02070678(piVar6, data_0213ebc4);

@@ -199,7 +199,6 @@ void func_020a6438(void) {
                 return;
             }
         case 10:
-            func_02094640(iVar4);
             return;
         case 13:
             iVar3 = func_020912ec();

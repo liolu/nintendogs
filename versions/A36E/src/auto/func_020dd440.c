@@ -44,7 +44,7 @@ typedef struct {
     u32 w[4];
 } Quad;
 typedef struct {
-    u16 h[4];
+    u16 h[2];
 } H4;
 
 void func_020dd440(s32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
@@ -61,10 +61,10 @@ void func_020dd440(s32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     u16 local_3c[4];
     Quad local_34;
 
-    piVar9     = (s32 *) ((u8 *) param_1 + 0x1c28);
+    piVar9     = (s32 *) ((u8 *) param_1 + 0xa4c);
     iVar1      = 0x1c6c;
     pb         = (u8 *) param_1 + iVar1;
-    iVar4      = func_020ebaec(param_1[0x70a]);
+    iVar4      = func_020ebaec(param_1[0x293]);
     param_1[0] = iVar4;
     func_020eb2b4(param_1[0]);
     func_020eb2b4(0xb);
@@ -80,8 +80,8 @@ void func_020dd440(s32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     func_020ef4a4(2, iVar8);
     func_020d9dd0(2, 0, 3);
     func_020d9c9c(0xb, (s32) data_02142360, (s32) data_02142374, (s32) data_02154940, (s32) data_0214234c);
-    *(u32 *) ((u8 *) data_02142280 + 0xc838) = 7;
-    *(u32 *) ((u8 *) data_02142280 + 0xc83c) = 1;
+    *(u32 *) ((u8 *) data_02142280 + 0xb65c) = 7;
+    *(u32 *) ((u8 *) data_02142280 + 0xb660) = 1;
     param_1[0x250]                           = 0;
     param_1[0x252]                           = 0;
     func_020deef0();

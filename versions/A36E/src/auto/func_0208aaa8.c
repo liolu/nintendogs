@@ -27,6 +27,6 @@ void func_0208aaa8(void) {
             func_020879c0(r9, acStack_a8);
         }
         uVar6 = (u16) (uVar6 + 1);
-    } while (uVar6 < 0x267);
+    } while (uVar6 < 0x266);
     data_02152170 = 1;
 }
