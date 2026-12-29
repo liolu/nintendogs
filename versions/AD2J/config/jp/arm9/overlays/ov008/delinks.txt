@@ -5,3 +5,31 @@
 src/data/ov008_bss_02158440.c:
     complete
     .bss        start:0x02158440 end:0x02158460
+
+src/auto/func_ov008_02156b1c.c:
+    complete
+    .text       start:0x02156b1c end:0x02156b50
+
+src/auto/func_ov008_02158420.c:
+    complete
+    .text       start:0x02158420 end:0x02158424
+
+src/auto/func_ov008_02156a60.c:
+    complete
+    .text       start:0x02156a60 end:0x02156b1c
+
+src/auto/func_ov008_02157d3c.c:
+    complete
+    .text       start:0x02157d3c end:0x02157f58
+
+src/auto/func_ov008_02157f58.c:
+    complete
+    .text       start:0x02157f58 end:0x02158164
+
+src/auto/func_ov008_02158164.c:
+    complete
+    .text       start:0x02158164 end:0x02158420
+
+src/auto/func_ov008_02156b50.c:
+    complete
+    .text       start:0x02156b50 end:0x02157d3c

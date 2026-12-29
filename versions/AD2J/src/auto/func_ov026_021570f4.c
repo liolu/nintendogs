@@ -1,0 +1,96 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+#include "globals.h"
+
+extern u64 data_ov026_02158998;
+
+typedef struct {
+    s32 unk_00;
+    u8 unk_04[0x102];
+    u16 unk_106;
+    s32 unk_108;
+    s32 unk_10c;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x4];
+    s32 unk_04;
+    u16 unk_08;
+    u16 unk_0a;
+    u8 unk_0c[0x8];
+    u32 unk_14;
+} Obj;
+
+extern s32 func_020a103c(s32);
+extern s32 func_020a0e0c(u16, s32, void *, s32);
+extern s32 func_020a0db4(u16, s32, void *, s32, void *, s32);
+extern u64 func_020b0bd0(void);
+extern void func_ov026_021570f4(void *);
+
+void func_ov026_021570f4(void *arg0) {
+    Obj *a = (Obj *) ((u8 *) arg0);
+    s32 idx;
+    s32 r;
+    u32 *e;
+    u64 v;
+
+    idx = func_020a103c(a->unk_0a);
+    switch (a->unk_04) {
+        case 8:
+            if (a->unk_14 < 1000) {
+                return;
+            }
+            ((Unk1 *) data_ov026_02158994)->unk_00  = 0;
+            ((Unk1 *) data_ov026_02158994)->unk_108 = 1;
+            return;
+        case 3:
+            if (a->unk_08 != 0) {
+                return;
+            }
+            r = func_020a0e0c(((Unk1 *) data_ov026_02158994)->unk_106, 0, data_ov026_02158994 + 0x7C,
+                              (s32) func_ov026_021570f4);
+            if (r == 0) {
+                ((Unk1 *) data_ov026_02158994)->unk_00 = 2;
+            }
+            return;
+        case 7:
+            if (a->unk_08 != 0) {
+                return;
+            }
+            e = *(u32 **) (data_ov026_02158994 + 0x7C + idx * 4);
+            r = func_020a0db4(((Unk1 *) data_ov026_02158994)->unk_106, e[0], data_ov026_02158994 + 0x3C, e[1],
+                              data_ov026_02158994 + 0xBC, (s32) func_ov026_021570f4);
+            if (r == 0) {
+                ((Unk1 *) data_ov026_02158994)->unk_00 = 2;
+                return;
+            }
+            v                   = func_020b0bd0();
+            data_ov026_02158998 = v;
+            return;
+        case 5:
+            if (a->unk_08 != 0) {
+                return;
+            }
+            ((Unk1 *) data_ov026_02158994)->unk_00  = 0;
+            ((Unk1 *) data_ov026_02158994)->unk_10c = 1;
+            return;
+        case 16:
+            ((Unk1 *) data_ov026_02158994)->unk_00 = 0;
+            return;
+        case 0:
+        case 1:
+        case 2:
+        case 4:
+        case 6:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        default:
+            return;
+    }
+}

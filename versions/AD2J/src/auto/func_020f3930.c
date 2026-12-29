@@ -1,0 +1,17 @@
+/* compiler: 1.2/sp2p3 */
+/* compiler: 1.2/sp2p3 */
+#include "engine.h"
+#include "m2c.h"
+
+extern s32 data_021554e8;
+
+void func_020f3930(s32 arg0, s32 arg1) {
+    s32 temp_r2;
+
+    temp_r2 = (arg0 * 0x294) + (data_021554e8 + 0xa58);
+    if (arg1 == 0) {
+        M2C_FIELD(temp_r2, s32 *, 0x18) = 0;
+        return;
+    }
+    M2C_FIELD(temp_r2, s32 *, 0x18) = arg1;
+}

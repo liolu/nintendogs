@@ -1,11 +1,9 @@
-/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-
-const u32 data_0212ad50[6] = {
-    0x00100008, 0x00400020, 0x00200010, 0x00400020,
-    0x00080008, 0x00200010
-};
-const u32 data_0212ad68[8] = {
-    0x00000000, 0x00007FFF, 0x7FFF0000, 0x7FFF7FFF,
-    0x00008000, 0x0000FFFF, 0x7FFF8000, 0x7FFFFFFF
-};
+extern u8 func_02091848[];
+extern u8 func_02091c40[];
+extern u8 func_02091cc0[];
+extern u8 func_02092c24[];
+extern u8 func_02092c38[];
+extern u8 func_02092cb4[];
+extern u8 func_02092d08[];
+const u32 data_0212ad50[6] = {0x00100008, 0x00400020, 0x00200010, 0x00400020, 0x00080008, 0x00200010};

@@ -5,6 +5,4 @@ extern u8 func_02011b0c[];
 extern u8 func_02011b24[];
 extern u8 func_02011b3c[];
 
-u32 data_02135fc8[3] = {
-    (u32)&func_02011b3c, (u32)&func_02011b24, (u32)&func_02011b0c
-};
+u32 data_02135fc8[3] = {(u32) &func_02011b3c, (u32) &func_02011b24, (u32) &func_02011b0c};

@@ -183,7 +183,7 @@ func_ov004_0216256c kind:function(arm,size=0x16c) addr:0x0216256c
 func_ov004_021626d8 kind:function(arm,size=0x140) addr:0x021626d8
 func_ov004_02162818 kind:function(arm,size=0xf8) addr:0x02162818
 data_ov004_02162910 kind:data(any) addr:0x02162910
-data_ov004_02162950 kind:data(any) addr:0x02162950 ambiguous
+data_ov004_02162940 kind:data(any) addr:0x02162940 ambiguous
 data_ov004_0216295c kind:data(any) addr:0x0216295c
 data_ov004_0216296c kind:data(any) addr:0x0216296c
 data_ov004_02162980 kind:data(any) addr:0x02162980
@@ -203,10 +203,10 @@ data_ov004_021629b4 kind:data(any) addr:0x021629b4
 data_ov004_021629b8 kind:data(any) addr:0x021629b8
 data_ov004_021629c4 kind:data(any) addr:0x021629c4
 data_ov004_021629c8 kind:data(any) addr:0x021629c8
-data_ov004_021629d8 kind:data(any) addr:0x021629d8 ambiguous
 data_ov004_021629e0 kind:data(any) addr:0x021629e0
 data_ov004_021629f4 kind:data(any) addr:0x021629f4
 data_ov004_021629f8 kind:data(any) addr:0x021629f8
+data_ov004_021629fc kind:data(any) addr:0x021629fc ambiguous
 data_ov004_02162a0c kind:data(any) addr:0x02162a0c
 data_ov004_02162a10 kind:data(any) addr:0x02162a10
 data_ov004_02162a14 kind:data(any) addr:0x02162a14
