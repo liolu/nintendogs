@@ -46,7 +46,7 @@ void func_0211ccfc(Obj *param_1) {
             if (bv != 0) {
                 return;
             }
-            if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x48b8) == 1) {
+            if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x48bc) == 1) {
                 param_1->unk_0c = 5;
                 return;
             }
@@ -104,7 +104,7 @@ void func_0211ccfc(Obj *param_1) {
             *(s16 *) (*(u8 **) (*(u8 **) data_0215b874 + 4) + 10) = -3;
             return;
         case 5:
-            if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x48bc) != 1) {
+            if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x48c0) != 1) {
                 return;
             }
             *(s16 *) (*(u8 **) (*(u8 **) data_0215b874 + 4) + 10) = -2;

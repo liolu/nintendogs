@@ -16,8 +16,7 @@ extern s32 func_020aa9f4(void);
 extern void func_020668f4(void);
 extern void func_0207f0d8(u32 a, u32 b);
 
-u32 func_020b2d0c(u8 *p, u32 p2)
-{
+u32 func_020b2d0c(u8 *p, u32 p2) {
     u8 buf[64];
     u32 st[18];
     u32 r4;
@@ -27,7 +26,7 @@ u32 func_020b2d0c(u8 *p, u32 p2)
 
     r5 = 0;
     func_02088ad4(st);
-    uVar4 = *(u32 *)(data_021305b8 + p2 * 28 + 4);
+    uVar4 = *(u32 *) (data_021305b8 + p2 * 28 + 4);
     if (uVar4 != 0) {
         func_020b2dfc(buf, 64, uVar4, p2);
         if (func_02088784(st, buf) != 0) {

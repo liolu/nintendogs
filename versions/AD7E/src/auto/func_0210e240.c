@@ -2,7 +2,7 @@
 /* func_020f88cc from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 data_00001d08[];
+extern u8 data_00001d0c[];
 extern u8 data_0214c28c[];
 extern u8 data_0214c29c[];
 extern u8 data_0214c2ac[];
@@ -57,7 +57,7 @@ void func_0210e240(u8 *param_1) {
     u32 ret;
     u8 buf[12];
 
-    func_01ffdb08((s16) * (s32 *) (param_1 + (u32) data_00001d08 + 4));
+    func_01ffdb08((s16) * (s32 *) (param_1 + (u32) data_00001d0c + 4));
     b                           = func_020281ec();
     arr[0]                      = b + 2000;
     arr[1]                      = b + 0x7d8;
@@ -65,7 +65,7 @@ void func_0210e240(u8 *param_1) {
     *(u32 *) (param_1 + 8)      = 0;
     *(u32 *) (param_1 + 0)      = 0;
     *(u32 *) (param_1 + 4)      = *(u32 *) (param_1 + 0);
-    *(s32 *) (param_1 + 0x1d08) = -2;
+    *(s32 *) (param_1 + 0x1d0c) = -2;
     func_020eba8c(65);
     c4  = func_020eb9b4(65, data_0214c28c);
     c10 = func_020eb9b4(65, data_0214c29c);
@@ -158,7 +158,7 @@ void func_0210e240(u8 *param_1) {
         r10 += 3;
         sp8++;
     } while (sp8 < 3);
-    *(u32 *) (*(u8 **) data_0215b8b4 + 0xc000 + 0x838) = 3;
-    *(u32 *) (*(u8 **) data_0215b8b4 + 0xc000 + 0x83c) = 0;
+    *(u32 *) (*(u8 **) data_0215b8b4 + 0xc000 + 0x83c) = 3;
+    *(u32 *) (*(u8 **) data_0215b8b4 + 0xc000 + 0x840) = 0;
     func_020d924c(65, (u32) data_0214c2f0, (u32) data_0214c308, (u32) data_0214c320, (u32) data_0214c324);
 }

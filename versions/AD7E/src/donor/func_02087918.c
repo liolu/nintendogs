@@ -12,7 +12,7 @@ struct FSArchive {
     u16 sync_q;
     u16 stat_q;
     u32 flag;
-    u8 pad14[0x44 - 0x14];
+    u8 pad14[0x50 - 0x14];
     FS_ARCHIVE_READ_FUNC read_func;
 };
 
@@ -44,7 +44,6 @@ void func_02087918(FSiSyncReadParam *p, void *dst, u32 len) {
             while (FSi_IsArchiveSync(arc)) {
                 func_0207fc88(&arc->sync_q);
             }
-            (void) func_02081360(bak_psr);
         } break;
     }
     p->pos += len;

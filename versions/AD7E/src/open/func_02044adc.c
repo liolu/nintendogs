@@ -1,6 +1,7 @@
 #include "engine.h"
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 s32 func_02044adc(s32 arg0, s32 arg1) {
     s8 *base = (s8 *) data_0214fb88;

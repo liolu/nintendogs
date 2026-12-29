@@ -44,7 +44,7 @@ void func_020dc5bc(s32 *p) {
     u16 *puVar8;
     u32 uVar4;
     u8 *pA = (u8 *) p + 0x1c28;
-    u8 *pB = (u8 *) p + 0x1c6c;
+    u8 *pB = (u8 *) p + 0x1c70;
 
     switch ((((s32 *) p)[0x253])) {
         case 0:
@@ -77,7 +77,7 @@ TAIL:
     }
     func_020e5890(1);
     func_0212182c((u8 *) (p + 1));
-    if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x48b8) == 1) {
+    if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x48bc) == 1) {
         {
             u32 b1                       = data_0214f728[1];
             u32 b0                       = data_0214f728[0];
@@ -171,7 +171,7 @@ C1:
         (((s32 *) p)[0x253]) = -1;
         func_020ef63c(2, 0x1d, 0);
         func_020e4b80(ep->a, ep->b);
-        *(s32 *) (*(u8 **) data_0215b8b4 + 0x486c) = 2;
+        *(s32 *) (*(u8 **) data_0215b8b4 + 0x4870) = 2;
         return;
     }
     if ((((s32 *) p)[0x24d]) < 0) {
@@ -205,7 +205,7 @@ C2:
     func_020e5890(0);
     return;
 C3:
-    if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x48bc) != 1) {
+    if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x48c0) != 1) {
         return;
     }
     func_020e4d34();
@@ -223,7 +223,7 @@ C4:
     func_020e5890(1);
     return;
 C5:
-    if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x48bc) != 1) {
+    if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x48c0) != 1) {
         return;
     }
     func_020e5890(0);

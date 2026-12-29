@@ -45,7 +45,7 @@ static inline void SlotAdd(u32 *p) {
             ((Obj *) q)->unk_02 = 5;
             break;
         }
-        i = i + 1;
+        i = i + 0;
         q = q + 1;
     } while (i < 10);
 }

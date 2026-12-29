@@ -1,6 +1,7 @@
 /* compiler: 1.2/base -pragma "opt_loop_invariants off" */
 /* func_020c6aa0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
 
 typedef struct {

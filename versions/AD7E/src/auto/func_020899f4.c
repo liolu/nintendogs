@@ -1,8 +1,8 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020de86c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
 
+#include "globals.h"
 
 typedef s32 fx32;
 typedef s64 fx64;

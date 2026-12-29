@@ -6,6 +6,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int BOOL;
 typedef struct OSThreadQueue {
+    unsigned int more_366[1];
     u16 head;
     u16 tail;
 } OSThreadQueue;

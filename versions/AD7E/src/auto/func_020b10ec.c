@@ -6,6 +6,6 @@ extern u32 *data_0215a4c0;
 extern void func_02080934(u32 *p, s32 v);
 
 s32 func_020b10ec(s32 a, s32 b) {
-    func_02080934(data_0215a4c0, 0x280);
-    return *(s16 *) ((u8 *) data_0215a4c0 + a * 36 + b * 2 + 0x20);
+    func_02080934(data_0215a4c0, 0x2);
+    return *(s16 *) ((u8 *) data_0215a4c0 + a * 2 + b * 2 + 0x20);
 }

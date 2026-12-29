@@ -1,7 +1,7 @@
 /* compiler: 1.2/base */
 #include "ctx.h"
-#include "globals.h"
 
+#include "globals.h"
 
 extern int func_01ff8894(int a, u8 *b, u8 *c);
 

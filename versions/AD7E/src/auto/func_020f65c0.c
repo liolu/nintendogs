@@ -36,7 +36,7 @@ void func_020f65c0(s32 *param_1, s32 param_2, s32 param_3, u32 param_4) {
     param_1[10] = 0;
     param_1[1]  = 0;
     *param_1    = 4;
-    *param_1    = 2;
+    *param_1    = 3;
     switch (*param_1) {
         case 2:
             unaff_r8 = 0x46;
@@ -92,8 +92,8 @@ void func_020f65c0(s32 *param_1, s32 param_2, s32 param_3, u32 param_4) {
     func_020efd44(2, iVar4);
     func_020efed0(2, iVar3);
     func_020efce8(2, iVar2);
-    *(s32 *) (*(u8 **) &data_0215b8b4 + 0xc838) = 1;
     *(s32 *) (*(u8 **) &data_0215b8b4 + 0xc83c) = 1;
+    *(s32 *) (*(u8 **) &data_0215b8b4 + 0xc840) = 1;
     switch (*param_1) {
         case 3:
             func_020d924c(unaff_r8, (u32) &data_0214807c, (u32) &data_02148094, (u32) &data_021480ac, (u32) &data_021480b0);
@@ -111,7 +111,7 @@ void func_020f65c0(s32 *param_1, s32 param_2, s32 param_3, u32 param_4) {
     func_020f4dd0((s32) param_1 + 8, 2, (u32) &data_02147e80, 1, (s16) 0x11b, 0, 0xf);
     func_020f4b10((s32) (param_1 + 2));
     func_020e5ca4();
-    *(s32 *) (*(u8 **) &data_0215b8b4 + 0x1115c) = 0;
+    *(s32 *) (*(u8 **) &data_0215b8b4 + 0x11160) = 0;
     func_020ef63c(2, 0, 1);
     func_020ef63c(2, 1, 1);
     func_020d89d0(0);

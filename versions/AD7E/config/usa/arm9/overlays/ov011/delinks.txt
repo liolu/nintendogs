@@ -68,14 +68,6 @@ src/auto/func_ov011_0215bf44.c:
     complete
     .text       start:0x0215bf44 end:0x0215c52c
 
-src/auto/func_ov011_0215c9ec.c:
-    complete
-    .text       start:0x0215c9ec end:0x0215cb24
-
-src/auto/func_ov011_0215c68c.c:
-    complete
-    .text       start:0x0215c68c end:0x0215c85c
-
 src/auto/func_ov011_0215c908.c:
     complete
     .text       start:0x0215c908 end:0x0215c9ec
@@ -91,3 +83,11 @@ src/auto/func_ov011_0215be60.c:
 src/auto/func_ov011_0215bf28.c:
     complete
     .text       start:0x0215bf28 end:0x0215bf44
+
+src/auto/func_ov011_0215c9ec.c:
+    complete
+    .text       start:0x0215c9ec end:0x0215cb24
+
+src/auto/func_ov011_0215c68c.c:
+    complete
+    .text       start:0x0215c68c end:0x0215c85c

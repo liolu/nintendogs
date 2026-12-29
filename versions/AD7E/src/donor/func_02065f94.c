@@ -3,14 +3,14 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad0[0x18];
+    u8 pad0[0x1c];
     u32 f18;
     u32 f1c;
     u32 f20;
     s32 f24;
     u32 f28;
     u32 f2c;
-    u8 pad30[4];
+    u8 pad30[0xe0];
     u32 f34;
 } Obj;
 

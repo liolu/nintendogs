@@ -67,8 +67,8 @@ void func_020f40fc(u32 *param_1) {
     func_020efd44(2, iVar6);
     func_020efce8(2, iVar7);
     func_020efed0(2, iVar8);
-    *(s32 *) (*(u8 **) &data_0215b8b4 + 0xc838) = 1;
     *(s32 *) (*(u8 **) &data_0215b8b4 + 0xc83c) = 1;
+    *(s32 *) (*(u8 **) &data_0215b8b4 + 0xc840) = 1;
     func_020d924c(0x1c, data_02147920, data_02147934, data_02147948, data_0214794c);
     func_020ef030(2, 2);
     *param_1 = 0;
@@ -77,7 +77,7 @@ void func_020f40fc(u32 *param_1) {
     iVar5 = func_020efcc8(2);
     iVar6 = func_020efc88(2);
     for (i = 0; i < 3; i++) {
-        iVar8 = func_020de340(0, iVar4, iVar5, i + 10, *(s32 *) (*(u8 **) &data_0215b8b4 + 0x4844));
+        iVar8 = func_020de340(0, iVar4, iVar5, i + 10, *(s32 *) (*(u8 **) &data_0215b8b4 + 0x4848));
         func_020de690(iVar8, 0);
         func_020de280(0, iVar8, 14);
     }
@@ -103,7 +103,7 @@ void func_020f40fc(u32 *param_1) {
             func_020ef5e8(2, ((u8 **) data_0214787c)[i], 1);
         }
     }
-    g = (u32 *) (*(u8 **) &data_0215b8b4 + 0x53f4);
+    g = (u32 *) (*(u8 **) &data_0215b8b4 + 0x53f8);
     func_020d8ba4((u8 *) param_1 + 8, 2, 0x15, 0x20, 4, g[0], 0, 0);
     func_020d8ba4((u8 *) param_1 + 48, 2, 0x15, 0x24, 2, g[1], 0, 0);
     func_020d8ba4((u8 *) param_1 + 88, 2, 0x15, 0x27, 2, g[2], 0, 0);
@@ -124,7 +124,6 @@ void func_020f40fc(u32 *param_1) {
         goto Z4;
     }
     if (iv == 14) {
-        *(s32 *) ((u8 *) g + 0x5034) = 0;
     }
     return;
 Z0:
@@ -136,11 +135,11 @@ Z0:
         goto S0;
     }
 S1:
-    *(s32 *) (*(u8 **) &data_0215b8b4 + 0x5034) = 1;
+    *(s32 *) (*(u8 **) &data_0215b8b4 + 0x5038) = 1;
     return;
 S0:
-    *(s32 *) (*(u8 **) &data_0215b8b4 + 0x5034) = 0;
+    *(s32 *) (*(u8 **) &data_0215b8b4 + 0x5038) = 0;
     return;
 Z4:
-    *(s32 *) ((u8 *) g + 0x5034) = 0;
+    *(s32 *) ((u8 *) g + 0x5038) = 0;
 }

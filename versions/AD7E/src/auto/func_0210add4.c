@@ -93,7 +93,7 @@ static inline BOOL HitBox(u8 *o, s32 off, u32 px, u32 py) {
 }
 
 void func_0210add4(Obj *self) {
-    vs32 *pv = (vs32 *) ((u8 *) self + 0x1c98);
+    vs32 *pv = (vs32 *) ((u8 *) self + 0x1c9c);
     s32 i;
 
     self->state = self->next;
@@ -154,7 +154,7 @@ void func_0210add4(Obj *self) {
             s32 bVar1, bVar2;
             s32 bVar5;
             func_020e5890(1);
-            if (*(s32 *) (data_0215b8b4 + 0x48b8) == 1) {
+            if (*(s32 *) (data_0215b8b4 + 0x48bc) == 1) {
                 self->next = 3;
                 return;
             }
@@ -173,13 +173,13 @@ void func_0210add4(Obj *self) {
                 }
                 if ((*(u16 *) (data_0214f728 + 2) & 2) != 0) {
                     bVar5 = 1;
-                    if (HitBox(*(u8 **) (data_0215b8b4 + 0x2318) + 8, 30, bVar1, bVar2)) {
+                    if (HitBox(*(u8 **) (data_0215b8b4 + 0x231c) + 8, 30, bVar1, bVar2)) {
                         self->sel = 0;
-                    } else if (HitBox(*(u8 **) (data_0215b8b4 + 0x2318) + 8, 36, bVar1, bVar2)) {
+                    } else if (HitBox(*(u8 **) (data_0215b8b4 + 0x231c) + 8, 36, bVar1, bVar2)) {
                         self->sel = 1;
-                    } else if (HitBox(*(u8 **) (data_0215b8b4 + 0x2318) + 8, 42, bVar1, bVar2)) {
+                    } else if (HitBox(*(u8 **) (data_0215b8b4 + 0x231c) + 8, 42, bVar1, bVar2)) {
                         self->sel = 2;
-                    } else if (HitBox(*(u8 **) (data_0215b8b4 + 0x2318) + 8, 48, bVar1, bVar2)) {
+                    } else if (HitBox(*(u8 **) (data_0215b8b4 + 0x231c) + 8, 48, bVar1, bVar2)) {
                         self->sel = 3;
                     } else {
                         bVar5 = 0;
@@ -203,7 +203,7 @@ void func_0210add4(Obj *self) {
             break;
         }
         case 3:
-            if (*(s32 *) (data_0215b8b4 + 0x48bc) == 1) {
+            if (*(s32 *) (data_0215b8b4 + 0x48c0) == 1) {
                 self->next = 9;
                 func_020e5a7c();
                 func_021189f0(0x35);
@@ -299,7 +299,7 @@ void func_0210add4(Obj *self) {
             s32 bVar1, bVar2;
             s32 bVar5;
             func_020e5890(1);
-            if (*(s32 *) (data_0215b8b4 + 0x48b8) == 1) {
+            if (*(s32 *) (data_0215b8b4 + 0x48bc) == 1) {
                 func_021189f0(0x41);
                 self->next = 8;
                 return;
@@ -309,13 +309,13 @@ void func_0210add4(Obj *self) {
                 bVar2 = data_0214f728[1];
                 if ((*(u16 *) (data_0214f728 + 2) & 2) != 0) {
                     bVar5 = 1;
-                    if (HitBox(*(u8 **) (data_0215b8b4 + 0x2318) + 8, 6, bVar1, bVar2)) {
+                    if (HitBox(*(u8 **) (data_0215b8b4 + 0x231c) + 8, 6, bVar1, bVar2)) {
                         self->sel = 0;
-                    } else if (HitBox(*(u8 **) (data_0215b8b4 + 0x2318) + 8, 12, bVar1, bVar2)) {
+                    } else if (HitBox(*(u8 **) (data_0215b8b4 + 0x231c) + 8, 12, bVar1, bVar2)) {
                         self->sel = 1;
-                    } else if (HitBox(*(u8 **) (data_0215b8b4 + 0x2318) + 8, 18, bVar1, bVar2)) {
+                    } else if (HitBox(*(u8 **) (data_0215b8b4 + 0x231c) + 8, 18, bVar1, bVar2)) {
                         self->sel = 2;
-                    } else if (HitBox(*(u8 **) (data_0215b8b4 + 0x2318) + 8, 24, bVar1, bVar2)) {
+                    } else if (HitBox(*(u8 **) (data_0215b8b4 + 0x231c) + 8, 24, bVar1, bVar2)) {
                         self->sel = 3;
                     } else {
                         bVar5 = 0;
@@ -346,7 +346,7 @@ void func_0210add4(Obj *self) {
             }
             break;
         case 8:
-            if (*(s32 *) (data_0215b8b4 + 0x48bc) == 1) {
+            if (*(s32 *) (data_0215b8b4 + 0x48c0) == 1) {
                 self->next = 11;
                 func_020e5890(0);
             }

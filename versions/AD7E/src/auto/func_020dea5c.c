@@ -46,10 +46,11 @@ extern s32 func_020b6df0(void *font, const u16 *str, s32 space, void *cb);
 extern s32 func_02086600(void *font, const u16 *str, s32 space);
 extern void func_020df154(void *font, TextItem *item, TextPos x, TextPos y, s32 p6, s32 p7, const u16 *str, s32 p9, s32 p10);
 extern void func_020def10(void *font, TextItem *item, TextPos x, TextPos y, s32 p6, s32 p7, const u16 *str, s32 p9, s32 p11);
-extern void func_020b6878(void *buf, void *font, TextItem *item, TextPos x, TextPos y, s32 p6, s32 p7, const u16 *str, u32 p9, void *cb, ...);
+extern void func_020b6878(void *buf, void *font, TextItem *item, TextPos x, TextPos y, s32 p6, s32 p7, const u16 *str, u32 p9,
+                          void *cb, ...);
 
-void func_020dea5c(s32 id, TextWin *win, s32 key, TextPos px, TextPos py, s32 p6, s32 p7, const u16 *str, s32 p9, s32 p10, s32 p11, void *cb)
-{
+void func_020dea5c(s32 id, TextWin *win, s32 key, TextPos px, TextPos py, s32 p6, s32 p7, const u16 *str, s32 p9, s32 p10,
+                   s32 p11, void *cb) {
     void *font = data_0215b85c;
     s32 idx;
     TextSub *sub;
@@ -60,9 +61,9 @@ void func_020dea5c(s32 id, TextWin *win, s32 key, TextPos px, TextPos py, s32 p6
     s32 w;
 
     dx.mode = px.mode;
-    idx = -1;
+    idx     = -1;
     if (cb == NULL) {
-        cb = (void *)func_020dd2dc;
+        cb = (void *) func_020dd2dc;
     }
     for (i = 0; i < 24; i++, win++) {
         if (win->id == id && win->unk04 != 0 && win->unk08 != 0 && key == win->sub.key) {
@@ -75,36 +76,36 @@ void func_020dea5c(s32 id, TextWin *win, s32 key, TextPos px, TextPos py, s32 p6
     }
     sub = &win->sub;
     switch (px.align) {
-    case 0:
-        break;
-    case 1:
-        if (p11 > 0) {
-            w = func_02062708(str);
-            w = p11 * w + (w - 1) * p6;
-        } else {
-            w = func_020b6df0(font, str, p6, cb);
-        }
-        px.x += (win->w - w + 1) >> 1;
-        break;
-    case 2:
-        if (p11 > 0) {
-            w = func_02062708(str);
-            w = p11 * w + (w - 1) * p6;
-        } else {
-            w = func_020b6df0(font, str, p6, cb);
-        }
-        px.x += win->w - w;
-        break;
+        case 0:
+            break;
+        case 1:
+            if (p11 > 0) {
+                w = func_02062708(str);
+                w = p11 * w + (w - 1) * p6;
+            } else {
+                w = func_020b6df0(font, str, p6, cb);
+            }
+            px.x += (win->w - w + 1) >> 1;
+            break;
+        case 2:
+            if (p11 > 0) {
+                w = func_02062708(str);
+                w = p11 * w + (w - 1) * p6;
+            } else {
+                w = func_020b6df0(font, str, p6, cb);
+            }
+            px.x += win->w - w;
+            break;
     }
     switch (py.align) {
-    case 1:
-        w = func_02086600(font, str, p7);
-        py.x += (win->h - w + 1) >> 1;
-        break;
-    case 2:
-        w = func_02086600(font, str, p7);
-        py.x += win->h - w;
-        break;
+        case 1:
+            w = func_02086600(font, str, p7);
+            py.x += (win->h - w + 1) >> 1;
+            break;
+        case 2:
+            w = func_02086600(font, str, p7);
+            py.x += win->h - w;
+            break;
     }
     for (i = 0; i < sub->count; i++) {
         dx.x = px.x - sub->xs[i];
@@ -114,7 +115,7 @@ void func_020dea5c(s32 id, TextWin *win, s32 key, TextPos px, TextPos py, s32 p6
         } else if (p11 > 0) {
             func_020def10(font, &sub->items[i], dx, dy, p6, p7, str, p9, p11);
         } else {
-            func_020b6878(buf, font, &sub->items[i], dx, dy, p6, p7, str, (u32)p9, cb);
+            func_020b6878(buf, font, &sub->items[i], dx, dy, p6, p7, str, (u32) p9, cb);
         }
     }
     data_0215b8b8[idx].dirty = 1;

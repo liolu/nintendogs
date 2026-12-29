@@ -1,5 +1,6 @@
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 extern u64 _u32_div_f(u32 arg0, u32 arg1);
 extern void func_0206d17c(u8 *arg0, u16 *arg1, s32 arg2);

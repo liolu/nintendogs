@@ -1,8 +1,8 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020ecea4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
 
+#include "globals.h"
 
 static inline u8 SwapByte(u32 v, u8 *p) {
     u8 old;

@@ -1,7 +1,7 @@
 #include "engine.h"
 #include "m2c.h"
-#include "globals.h"
 
+#include "globals.h"
 
 void func_0206c89c(u32, void *, void *, u32, void *, void *);
 void func_0206cfc8(void *, void *, u32);

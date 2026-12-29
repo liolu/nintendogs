@@ -315,7 +315,7 @@ L_544:
     }
     func_020dab18(7, piVar5);
     func_020e4a10(16);
-    *(u32 *) (data_0215b8b4 + 0x5030) = 1;
+    *(u32 *) (data_0215b8b4 + 0x5034) = 1;
     goto L_5a48;
 L_59c:
     func_020dab18(6, piVar5);
@@ -336,7 +336,7 @@ L_5e8:
 L_600:
     func_020dab18(0, piVar5);
     func_020e4a60();
-    *(u32 *) (data_0215b8b4 + 0x5030) = 1;
+    *(u32 *) (data_0215b8b4 + 0x5034) = 1;
     goto L_5a48;
 L_628:
     func_020dab18(3, piVar5);
@@ -354,7 +354,7 @@ L_658:
 L_668:
     func_020dab18(11, piVar5);
     func_020e5d68();
-    *(u32 *) (data_0215b8b4 + 0x5030) = 1;
+    *(u32 *) (data_0215b8b4 + 0x5034) = 1;
     func_020e5a34();
     goto L_5a48;
 L_694:
@@ -379,14 +379,14 @@ L_6e4:
 L_6f4:
     func_020dab18(0, piVar5);
     func_020e4a60();
-    *(u32 *) (data_0215b8b4 + 0x5030) = 1;
     *(u32 *) (data_0215b8b4 + 0x5034) = 1;
+    *(u32 *) (data_0215b8b4 + 0x5038) = 1;
     goto L_5a48;
 L_728:
     func_020dab18(0, piVar5);
     func_020e4a60();
-    *(u32 *) (data_0215b8b4 + 0x5030) = 1;
     *(u32 *) (data_0215b8b4 + 0x5034) = 1;
+    *(u32 *) (data_0215b8b4 + 0x5038) = 1;
     goto L_5a48;
 L_75c:
     func_020dab18(0, piVar5);

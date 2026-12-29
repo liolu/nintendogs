@@ -49,7 +49,7 @@ u32 func_02080b1c(u32 param_1) {
             }
             return t - d8;
         case 5:
-            return 0x027ff800;
+            return 0x27ff680;
         case 6:
             return 0x037f8000;
         default:

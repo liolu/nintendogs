@@ -14,23 +14,23 @@ u32 func_02088594(u32 *param_1, s32 param_2, s32 param_3) {
     }
     goto b2;
 b0:
-    param_2 = param_2 + (s32) param_1[8];
+    param_2 = param_2 + (s32) param_1[9];
     goto clamp;
 b1:
-    param_2 = param_2 + (s32) param_1[10];
+    param_2 = param_2 + (s32) param_1[11];
     goto clamp;
 b2:
-    param_2 = param_2 + (s32) param_1[9];
+    param_2 = param_2 + (s32) param_1[10];
     goto clamp;
 ret0:
     return 0;
 clamp:
-    if (param_2 < (s32) param_1[8]) {
-        param_2 = (s32) param_1[8];
+    if (param_2 < (s32) param_1[9]) {
+        param_2 = (s32) param_1[9];
     }
     if (param_2 > (s32) param_1[9]) {
         param_2 = (s32) param_1[9];
     }
-    param_1[10] = (u32) param_2;
+    param_1[11] = (u32) param_2;
     return 1;
 }

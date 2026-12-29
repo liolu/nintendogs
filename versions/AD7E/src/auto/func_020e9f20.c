@@ -27,9 +27,9 @@ void func_020e9f20(u32 param_1, s32 param_2, s32 param_3) {
     s32 xoff;
     s32 yoff;
 
-    iVar8  = (u8 *) ((u32) (data_0215b8b4 + 0x1dec) + 0x528);
+    iVar8  = (u8 *) ((u32) (data_0215b8b4 + 0x1df0) + 0x528);
     pD     = iVar8 + 36;
-    psVar6 = func_02086570(*(u32 *) (data_0215b8b4 + 0x2318), param_2);
+    psVar6 = func_02086570(*(u32 *) (data_0215b8b4 + 0x4), param_2);
     sVar3  = psVar6[0];
     sVar4  = psVar6[1];
     uVar1  = *((u8 *) psVar6 + 5);

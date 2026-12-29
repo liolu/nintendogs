@@ -1,5 +1,6 @@
 /* compiler: 2.0/sp1p5 */
-/* func_01ffa490 from tom-and-jerry-tales-usa/src/auto/func_01ffa490.c (close code in another game of this workspace), adapted by gamesim.py */
+/* func_01ffa490 from tom-and-jerry-tales-usa/src/auto/func_01ffa490.c (close code in another game of this workspace), adapted
+ * by gamesim.py */
 extern char data_0215638c[];
 extern char data_027c0000[];
 extern void func_02066a54(void);

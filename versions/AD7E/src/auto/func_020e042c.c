@@ -4,8 +4,7 @@
 
 extern void func_020ef63c(s32 a, s32 b, s32 c);
 
-void func_020e042c(void)
-{
+void func_020e042c(void) {
     s32 i;
 
     func_020ef63c(3, 0x1a, 0);
@@ -35,7 +34,7 @@ void func_020e042c(void)
     func_020ef63c(3, 0x26, 0);
     i = 0;
     do {
-        func_020ef63c(3, (u16)(i + 0xe), 0);
+        func_020ef63c(3, (u16) (i + 0xe), 0);
         i = i + 1;
     } while (i < 10);
     func_020ef63c(1, 0x20, 0);
@@ -47,7 +46,7 @@ void func_020e042c(void)
     func_020ef63c(1, 0x26, 0);
     i = 0;
     do {
-        func_020ef63c(1, (u16)(i + 0xe), 0);
+        func_020ef63c(1, (u16) (i + 0xe), 0);
         i = i + 1;
     } while (i < 10);
 }

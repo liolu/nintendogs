@@ -1,5 +1,6 @@
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 extern void func_020813c8(void);
 void func_0208ac7c(void) {

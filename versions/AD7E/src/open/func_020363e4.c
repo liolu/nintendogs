@@ -1,5 +1,6 @@
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 void func_020363e4(void) {
     s16 i;

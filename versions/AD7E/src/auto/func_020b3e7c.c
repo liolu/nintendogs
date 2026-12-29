@@ -39,39 +39,39 @@ u32 func_020b3e7c(u8 *param_1, u16 param_2, s32 param_3, u32 param_4) {
     if (0 < iVar5) {
         iVar7 = param_1;
         do {
-            iVar4 = func_02062394(*(u32 **) (iVar7 + 0x7c), puVar10);
+            iVar4 = func_02062394(*(u32 **) (iVar7 + 0x80), puVar10);
             if (iVar4 == 0) {
                 local_68 = iVar9;
                 break;
             }
             iVar9 = (s16) (iVar9 + 1);
-            iVar7 = iVar7 + 0x4c;
+            iVar7 = iVar7 + 0x50;
         } while (iVar9 < iVar5);
     }
     if (local_68 < 0) {
         *(s16 *) (param_1 + 0x32) = *(s16 *) (param_1 + 0x32) + 1;
-        piVar8                    = (u32 *) (param_1 + 0x38 + sVar1 * 76);
-        piVar8[0x11]              = *piVar3;
+        piVar8                    = (u32 *) (param_1 + 0x38 + sVar1 * 0x50);
+        piVar8[0x12]              = *piVar3;
         local_68                  = iVar5;
-        func_020b405c(acStack_64, 0x40, piVar8[0x11], piVar3[2]);
+        func_020b405c(acStack_64, 0x40, piVar8[0x12], piVar3[2]);
         iVar9 = func_02088784(piVar8, acStack_64);
         if (iVar9 != 0) {
-            len   = piVar8[9] - piVar8[8];
-            iVar9 = (s32) func_020038d0(*(u32 **) (param_1 + 0x28), ((u32) (len + 15) & 0xfffffff0u) + 0x60, 16);
-            func_02088610(piVar8, (u32) iVar9 + 96, len);
-            piVar8[0x12] = iVar9;
+            len   = piVar8[10] - piVar8[9];
+            iVar9 = (s32) func_020038d0(*(u32 **) (param_1 + 0x28), ((u32) (len + 15) & 0xfffffff0u) + 0x70, 16);
+            func_02088610(piVar8, (u32) iVar9 + 0x70, len);
+            piVar8[0x13] = iVar9;
             local_70     = 1;
         }
     }
     sOld                               = *(s16 *) (param_1 + 0x34);
-    recBase                            = param_1 + 0x168;
+    recBase                            = param_1 + 0x178;
     *(s16 *) (param_1 + 0x34)          = (s16) (sOld + 1);
     *(s16 *) (recBase + sOld * 16)     = (s16) local_68;
     *(s32 *) (recBase + sOld * 16 + 4) = piVar3[1];
     {
         iTail = *(s16 *) (param_1 + 0x36);
         if (iTail < iTail + param_3) {
-            puVar6 = (u16 *) (param_1 + 0x1a8 + *(s16 *) (param_1 + 0x36) * 12);
+            puVar6 = (u16 *) (param_1 + 0x1b8 + *(s16 *) (param_1 + 0x36) * 12);
             do {
                 puVar6[0]             = param_2;
                 *(s16 *) (puVar6 + 1) = sOld;

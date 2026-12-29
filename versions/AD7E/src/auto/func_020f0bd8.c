@@ -1,8 +1,8 @@
 /* compiler: 1.2/sp2p3  */
 #include "engine.h"
 #include "m2c.h"
-#include "globals.h"
 
+#include "globals.h"
 
 typedef struct {
     s32 unk_00;

@@ -1,6 +1,7 @@
 /* compiler: 1.2/sp2p3 */
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 typedef struct {
     u8 unk_00[0x1c];

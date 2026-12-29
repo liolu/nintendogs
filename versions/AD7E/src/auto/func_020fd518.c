@@ -1,9 +1,8 @@
 /* compiler: 1.2/base */
 /* func_020eb694 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
 #include "globals.h"
-
-
 
 typedef s32 fx32;
 typedef s64 fx64;

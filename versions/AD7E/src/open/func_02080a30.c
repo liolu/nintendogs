@@ -10,7 +10,7 @@ u32 func_02080a30(u32 param_1) {
 
     switch (param_1) {
         case 0:
-            return 0x0219a7c0;
+            return 0x219a620;
         case 2:
             if (data_021565e8 != 0) {
                 uVar1 = func_02080400();
@@ -21,9 +21,9 @@ u32 func_02080a30(u32 param_1) {
         zero:
             return 0;
         big:
-            return 0x2400000;
+            return 0x1ffeb00;
         case 3:
-            return 0x01ffee20;
+            return 0x1ffeb00;
         case 4:
             return 0x027c0be0;
         case 5:

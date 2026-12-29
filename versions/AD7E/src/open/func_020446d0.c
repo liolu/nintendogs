@@ -1,5 +1,6 @@
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 s32 func_020446d0(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2 >= 0 && arg2 < 8) {

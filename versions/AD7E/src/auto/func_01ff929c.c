@@ -1,5 +1,6 @@
 /* compiler: 1.2/base */
 #include "ctx.h"
+
 #include "globals.h"
 
 extern void func_01ff8894(u8 *m, u8 *v, u8 *o);

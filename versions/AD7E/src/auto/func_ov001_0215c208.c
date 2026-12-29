@@ -1,8 +1,8 @@
 /* compiler: 1.2/base -pragma "opt_strength_reduction off" -pragma "opt_loop_invariants off" */
 /* func_ov001_0215c3a8_usa from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
 
+#include "globals.h"
 
 typedef struct {
     u8 unk_00[0x1de8];

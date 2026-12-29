@@ -120,7 +120,6 @@ void func_020024d4(u32 trigger, u32 logic, u16 keyPattern) {
     if (!powerOffFlag) {
         if (isLCDOn == TRUE) {
             (void) func_020023e4(1, 1, TRUE, FALSE);
-            func_02068bbc();
         } else {
             (void) func_0200290c(1);
         }

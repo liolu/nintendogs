@@ -117,7 +117,7 @@ void func_020ea7c0(u8 *param_1, s32 param_2, s32 param_3) {
     func_020efce8(2, e1);
     one                                       = 1;
     *(s32 *) (r6 + 0x86c)                     = one;
-    *(s32 *) (data_0215b8b4 + 0xc000 + 0x838) = 2;
+    *(s32 *) (data_0215b8b4 + 0xc000 + 0x838) = 1;
     *(s32 *) (data_0215b8b4 + 0xc000 + 0x83c) = one;
     func_020e9d9c(2, 0, 0);
     func_020e9d9c(2, one, 0);

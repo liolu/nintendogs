@@ -49,9 +49,9 @@ M2C_UNK func_020bd47c(Unk1 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     func_02065ccc(arg3, arg0->unk_10, var_r6, var_r5, var_r5, 1);
     func_02065b78();
     var_r4 = func_0206562c();
-    func_02065ccc(arg3 + 0x20000, arg0->unk_14, var_r6, var_r5, var_r5, 1);
-    func_02065b78();
+    func_02065ccc(arg3 + 0x20000, arg0->unk_14, var_r6, var_r5, var_r5, 6);
     temp_r0 = func_0206562c();
+    func_02065b78();
     if (var_r4 != 0 || temp_r0 != 0) {
         var_r5 = 3;
     }

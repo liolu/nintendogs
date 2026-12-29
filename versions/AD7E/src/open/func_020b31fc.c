@@ -14,8 +14,7 @@ extern u32 func_02088600(void *a, void *b, u32 c);
 extern s32 func_0207e6bc(void *a, void *b, void *c);
 extern void func_0208873c(void *p);
 
-void *func_020b31fc(int param_1, u32 *param_2, u32 *param_3, u32 param_4)
-{
+void *func_020b31fc(int param_1, u32 *param_2, u32 *param_3, u32 param_4) {
     s32 bVar1;
     s32 iVar3;
     u32 *puVar4;
@@ -46,8 +45,8 @@ void *func_020b31fc(int param_1, u32 *param_2, u32 *param_3, u32 param_4)
     }
     iVar3 = func_02088784(aiStack_60, param_3);
     if (iVar3 != 0) {
-        sz = aiStack_60[10] - aiStack_60[9];
-        puVar4 = (u32 *)func_020038d0(param_1, ((sz + 15) & 0xfffffff0) + 0x70, 16);
+        sz     = aiStack_60[10] - aiStack_60[9];
+        puVar4 = (u32 *) func_020038d0(param_1, ((sz + 15) & 0xfffffff0) + 0x70, 16);
         if (puVar4 != 0) {
             puVar7 = puVar4 + 28;
             if (func_02088600(aiStack_60, puVar7, sz) == sz) {

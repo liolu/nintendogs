@@ -117,10 +117,6 @@ src/auto/func_01ffe4a8.c:
     complete
     .text       start:0x01ffe4a8 end:0x01ffe6a0
 
-src/auto/func_01ffdc94.c:
-    complete
-    .text       start:0x01ffdc94 end:0x01ffdcec
-
 src/auto/func_01ffab98.c:
     complete
     .text       start:0x01ffab98 end:0x01ffabc0
@@ -232,3 +228,7 @@ src/auto/func_01ffd8f8.c:
 src/auto/func_01ffdb08.c:
     complete
     .text       start:0x01ffdb08 end:0x01ffdb38
+
+src/auto/func_01ffdc94.c:
+    complete
+    .text       start:0x01ffdc94 end:0x01ffdcec

@@ -1,6 +1,6 @@
 #include "m2c.h"
-#include "globals.h"
 
+#include "globals.h"
 
 static inline void set_value(s32 arg0, s32 i, s32 x) {
     u16 v  = ((u16 *) arg0)[i + 0x9C];

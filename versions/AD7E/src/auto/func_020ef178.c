@@ -1,7 +1,7 @@
 /* compiler: 1.2/sp2p3  */
 #include "m2c.h"
-#include "globals.h"
 
+#include "globals.h"
 
 M2C_UNK func_020e8060(s32, s32, M2C_UNK);           /* extern */
 

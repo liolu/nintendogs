@@ -3,8 +3,9 @@
 #define M2C_SELF_func_020b602c
 #define M2C_SELF_func_02090978
 #define M2C_SELF_func_0209081c
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 typedef struct {
     u8 unk_00[0x34];

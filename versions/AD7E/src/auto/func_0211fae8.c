@@ -40,7 +40,7 @@ typedef struct {
     u16 cursorObj;
     u8 pad93e[2];
     ItemName names[70];
-    u8 padc88[0x1038];
+    u8 padc88[0x103c];
     ListState state;
 } ListScreen;
 
@@ -73,12 +73,12 @@ extern void func_020ef81c(s32 a, s32 b, s32 c, s32 d);
 extern void func_020e5d68(void);
 extern void func_020e4888(void);
 extern void func_020e5890(s32 a);
-extern void func_0209ea14_usa(void);
-extern u8 data_0212bf34_usa[];
+extern void func_02120388(void);
+extern u8 data_0213701c[];
 extern u32 data_0214e368, data_0214e37c, data_0214e390, data_0214e3a4;
 extern u32 data_0214e3d8, data_0214e3c0;
 extern u8 *data_0215b8b4;
-extern u32 data_0212bf04_usa[3], data_0212bf10_usa[3], data_0212bf1c_usa[3], data_0212bf28_usa[3];
+extern u32 data_02136fec[3], data_02136ff8[3], data_02137004[3], data_02137010[3];
 extern u16 data_0214e0b0[];
 extern T16 data_0214e0a0;
 
@@ -103,7 +103,7 @@ void func_0211fae8(ListScreen *screen) {
 
     points    = func_020ba4fc();
     state     = &screen->state;
-    resources = (u32 *) (data_0212bf34_usa + state->mode * 12);
+    resources = (u32 *) (data_0213701c + state->mode * 12);
     if (state->needsReset != 0) {
         func_0211bc6c(points);
         state->needsReset = 0;
@@ -212,26 +212,26 @@ void func_0211fae8(ListScreen *screen) {
     func_020efd44(2, objData);
     func_020efce8(2, extraData);
     func_020d924c(bgId, resources[1], resources[2], (s32) &data_0214e3c0, (s32) &data_0214e3d8);
-    *(u32 *) ((data_0215b8b4 + 0xc000) + 0x838) = 6;
-    *(u32 *) ((data_0215b8b4 + 0xc000) + 0x83c) = 1;
+    *(u32 *) ((data_0215b8b4 + 0xc000) + 0x83c) = 6;
+    *(u32 *) ((data_0215b8b4 + 0xc000) + 0x840) = 1;
 
     if ((u32) state->mode <= 3) {
         switch (state->mode) {
             case 0:
                 titleId  = 47;
-                titleRes = data_0212bf04_usa;
+                titleRes = data_02136fec;
                 break;
             case 2:
                 titleId  = 51;
-                titleRes = data_0212bf10_usa;
+                titleRes = data_02136ff8;
                 break;
             case 3:
                 titleId  = 53;
-                titleRes = data_0212bf1c_usa;
+                titleRes = data_02137004;
                 break;
             case 1:
                 titleId  = 49;
-                titleRes = data_0212bf28_usa;
+                titleRes = data_02137010;
                 break;
         }
         func_020eba8c(titleId);
@@ -256,7 +256,7 @@ void func_0211fae8(ListScreen *screen) {
     }
     colors = *(H8 *) data_0214e0b0;
     layout = data_0214e0a0;
-    func_021218a0(screen, (s32) func_0209ea14_usa, (s32) &layout, (s32) &colors, 8, 5, 0x30, screen->itemCount, state->startIndex);
+    func_021218a0(screen, (s32) func_02120388, (s32) &layout, (s32) &colors, 8, 5, 0x30, screen->itemCount, state->startIndex);
 
     mode = state->mode;
     if (mode == 1) {
@@ -325,7 +325,7 @@ void func_0211fae8(ListScreen *screen) {
     func_020e4888();
     func_020e5890(0);
     if (state->mode == 1 && *(s32 *) (data_0215b8b4 + 0xbc) == 0) {
-        *(u16 *) (data_0215b8b4 + 0x11160) = 16;
+        *(u16 *) (data_0215b8b4 + 0x11164) = 16;
     }
-    *(u32 *) ((data_0215b8b4 + 0x1000) + 0xe30) = 3;
+    *(u32 *) ((data_0215b8b4 + 0x1000) + 0xe34) = 3;
 }

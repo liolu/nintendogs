@@ -5,7 +5,7 @@
 typedef struct {
     u8 unk_00[0x2];
     u16 unk_02;
-    u8 unk_04[0xc];
+    u8 unk_04[0xe];
     u32 unk_10;
     u8 unk_14[0x66];
     u16 unk_7a;
@@ -38,12 +38,12 @@ void func_020b38d8(Obj *arg0) {
     if (flag != 0) {
         return;
     }
-    fnt = arg0->unk_84 + 0x60;
+    fnt = arg0->unk_84 + 0x70;
     func_0208873c((void *) ((s32) arg0 + 4));
     func_0207e6bc(arg0->unk_84, data_02141798, fnt);
     func_020b29c8(name, 0x10, arg0->unk_7a, arg0->unk_7c);
     func_0205f0c0(path, 0x40, data_021417a0, data_02141798, name);
-    func_020b5d74((s32 *) ((s32) arg0 + 0x98), func_0207e638(path));
+    func_020b5d74((s32 *) ((s32) arg0 + 0x9c), func_0207e638(path));
     func_0205f0c0(path, 0x40, data_021417ac, data_02141798, name);
     arg0->unk_88 = func_0207e638(path);
     func_0205f0c0(path, 0x40, data_021417b8, data_02141798, name);

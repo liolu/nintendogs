@@ -58,7 +58,7 @@ loop:
     if (p == 0) {
         return 0;
     }
-    flag = (p[4] & 2) != 0;
+    flag = (p[7] & 2) != 0;
     if (flag == 0) {
         return 0;
     }
@@ -82,10 +82,10 @@ after:
     q           = param_1 + 11;
     *(T12 *) q  = *(T12 *) loc;
     if (param_4 != 0) {
-        param_1[15] = 1;
+        param_1[16] = 1;
         param_1[16] = param_4;
     } else {
-        param_1[15] = 0;
+        param_1[16] = 0;
         param_1[16] = param_3;
     }
     return func_02088018(param_1, 4);

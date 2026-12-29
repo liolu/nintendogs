@@ -1,6 +1,7 @@
 #include "engine.h"
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 void func_0206cf80(M2C_UNK, void *, M2C_UNK);
 #pragma opt_strength_reduction off

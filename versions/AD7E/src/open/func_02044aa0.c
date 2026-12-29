@@ -1,6 +1,7 @@
 #include "engine.h"
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 void func_0206cf98(s32, s32, s32);
 void func_02044aa0(s16 arg0, s32 arg1) {

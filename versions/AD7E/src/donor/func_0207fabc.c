@@ -4,9 +4,9 @@
 
 typedef struct {
     u16 state;
-    u16 pad1;
+
     u16 flag;
-    u16 pad2;
+
     u32 ptr;
     u32 pad3;
     u32 cb;

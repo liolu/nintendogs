@@ -1,8 +1,8 @@
 /* compiler: 1.2/base */
 /* func_020ef548 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-#include "globals.h"
 
+#include "globals.h"
 
 typedef u32 NNSGfdTexKey;
 typedef u32 NNSGfdPlttKey;

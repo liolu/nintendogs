@@ -6,11 +6,11 @@ extern u8 data_0214ea80_usa[];
 extern u8 data_0214eac0_usa[];
 
 typedef struct {
-    u8 unk_00[0x10];
+    u8 unk_00[0x14];
     u16 unk_10;
     u8 unk_12[0x2];
     u32 unk_14;
-    u8 unk_18[0x20];
+    u8 unk_18[0xec];
     u32 unk_38;
     u8 unk_3c[0x98];
     u16 unk_d4;
@@ -53,8 +53,8 @@ void func_02065704(void) {
     ((Obj *) puVar1)->unk_10 = 0;
     ((Obj *) puVar1)->unk_d4 = 0;
     ((Obj *) puVar1)->unk_38 = 4;
-    func_0207fe08(puVar1 + 60, (void *) func_020667e4, 0, data_021511e0, 1024, ((Obj *) puVar1)->unk_38);
-    func_0207fbd4(puVar1 + 60);
+    func_0207fe08(puVar1 + 0x44, (void *) func_020667e4, 0, data_021511e0, 1024, ((Obj *) puVar1)->unk_38);
+    func_0207fbd4(puVar1 + 0x44);
     func_0206d658(11, (void *) func_02066840);
     if (*(u16 *) 0x027ffc40 == 2) {
         return;

@@ -1,5 +1,6 @@
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 void func_0200dad0(int, int, int);
 void func_0200d730(s32 arg0) {

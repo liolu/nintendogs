@@ -38,7 +38,7 @@ typedef struct {
     s32 x48;            /* 0x48 */
     s32 x4c;            /* 0x4c */
     u8 pad50[0x40];     /* 0x50 */
-    u8 o90[0x28];       /* 0x90 */
+    u8 o90[0x28];       /* 0x94 */
     u8 ob8[0x28];       /* 0xb8 */
     u8 oe0[0x28];       /* 0xe0 */
     s32 x108[4];        /* 0x108 */
@@ -54,8 +54,8 @@ typedef struct {
     u8 b17a;            /* 0x17a */
     u8 b17b;            /* 0x17b */
     VecFx32 v17c;       /* 0x17c */
-    u8 pad188[0x1c98 - 0x188];
-    Sub sub;            /* 0x1c98 */
+    u8 pad188[0x1c9c - 0x188];
+    Sub sub;            /* 0x1c9c */
 } Work;
 
 typedef struct {
@@ -64,14 +64,14 @@ typedef struct {
 } Glb30;
 
 typedef struct {
-    u8 pad[0x88];
+    u8 pad[0x8c];
     VecFx32 pos;
 } Obj88;
 
 typedef struct {
     u8 pad[0xbc];
     s32 xbc;
-    u8 pad2[0xc838 - 0xc0];
+    u8 pad2[0xc83c - 0xc0];
     s32 xc838;
     s32 xc83c;
 } Glbbe48;

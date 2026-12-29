@@ -1,5 +1,6 @@
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 typedef struct {
     u32 flag;                /* 0x00 */

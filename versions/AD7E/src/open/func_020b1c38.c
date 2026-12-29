@@ -25,10 +25,12 @@ extern void func_020b1eb0(u8 *a, s32 b, u32 c);
 typedef struct {
     u8 acStack_e8[64];
     s32 aiStack_a8[8];
+    unsigned int more_849[1];
     s32 local_88;
     s32 local_84;
     s32 pad1[7];
     s32 aiStack_64[8];
+    unsigned int more_955[1];
     s32 local_44;
     s32 local_40;
     s32 pad2[7];

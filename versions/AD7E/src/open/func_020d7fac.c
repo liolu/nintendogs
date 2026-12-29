@@ -7,13 +7,12 @@ extern s32 func_01ffdb08(s32 a);
 extern s32 func_020281ec(s32 a);
 extern void func_020badd4(s16 *a, s32 b);
 
-void func_020d7fac(void)
-{
+void func_020d7fac(void) {
     s32 iVar1;
     s16 local_10[4];
 
-    iVar1 = func_01ffdb08(*(s16 *)(data_0215b894 + 0x11c));
-    iVar1 = func_020281ec(iVar1);
+    iVar1       = func_01ffdb08(*(s16 *) (data_0215b894 + 0x11c));
+    iVar1       = func_020281ec(iVar1);
     local_10[0] = 0;
     local_10[1] = 100;
     func_020badd4(local_10, 1);
@@ -44,15 +43,15 @@ void func_020d7fac(void)
     local_10[0] = 0;
     local_10[1] = 0;
     func_020badd4(local_10, 1);
-    switch (*(u8 *)(iVar1 + 3)) {
-    case 1:
-        local_10[0] = 1;
-        local_10[1] = 5;
-        break;
-    default:
-        local_10[0] = 1;
-        local_10[1] = 4;
-        break;
+    switch (*(u8 *) (iVar1 + 3)) {
+        case 1:
+            local_10[0] = 1;
+            local_10[1] = 5;
+            break;
+        default:
+            local_10[0] = 1;
+            local_10[1] = 4;
+            break;
     }
     func_020badd4(local_10, 1);
     local_10[0] = 0;

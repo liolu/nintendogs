@@ -8,6 +8,7 @@ typedef struct {
     u32 f8;
     u32 fc;
     u32 f10;
+    unsigned int more_188[1];
     u32 f14;
 } Grp;
 

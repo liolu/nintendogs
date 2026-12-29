@@ -1,6 +1,6 @@
 #include "m2c.h"
-#include "globals.h"
 
+#include "globals.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
 // clang-format off

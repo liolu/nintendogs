@@ -1,6 +1,6 @@
 #include "m2c.h"
-#include "globals.h"
 
+#include "globals.h"
 
 typedef struct {
     s32 x;

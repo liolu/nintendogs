@@ -3,7 +3,7 @@
 #include "ctx.h"
 
 typedef struct S {
-    u8 pad0[12];
+    u8 pad0[0x18];
     u8 b12[4];
     vu32 flags;
     u32 f14;
@@ -27,8 +27,8 @@ void func_02087a20(S *param_1, int param_2) {
     bVar = (param_1->flags & 0x100) ? 1 : 0;
     if (bVar) {
         f              = param_1->flags;
-        p              = param_1->ptr;
         param_1->flags = f & ~0x100;
+        p              = param_1->ptr;
         func_02086fe0(p, param_2);
         r = func_020882c0(param_1);
         if (r == 0) {

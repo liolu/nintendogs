@@ -1,5 +1,6 @@
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 /* Uses instructions the compiler never generates: written in assembly. */
 extern char func_01ffdcec[];

@@ -19,7 +19,6 @@ s32 func_02086e64(s32 *param_1, u32 param_2) {
     u32 one;
     u32 zero;
 
-    iVar4 = (u8 *) param_1[2];
     uVar1 = 1u << param_2;
     f1    = 1;
     if ((param_1[3] & 4) == 0) {

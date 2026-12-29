@@ -1,5 +1,6 @@
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 s32 func_02027904(M2C_UNK, M2C_UNK);                /* extern */
 s64 func_02081488();

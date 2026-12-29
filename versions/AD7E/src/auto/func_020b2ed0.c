@@ -19,8 +19,8 @@ void func_020b2ed0(s32 *param_1, s32 param_2, s32 param_3, s32 param_4) {
     s32 iVar3;
     u8 *pcVar4;
     u32 name;
-    s32 aiStack_98[17];
-    s32 aiStack_54[17];
+    s32 aiStack_98[18];
+    s32 aiStack_54[18];
 
     piVar1 = func_02003928(param_1, 0x1c);
     if (piVar1 == 0) {
@@ -40,7 +40,7 @@ void func_020b2ed0(s32 *param_1, s32 param_2, s32 param_3, s32 param_4) {
     name = (u32) data_02141724;
     func_02088ad4(aiStack_98);
     func_02088784(aiStack_98, (u8 *) name);
-    iVar3 = aiStack_98[9] - aiStack_98[8];
+    iVar3 = aiStack_98[10] - aiStack_98[9];
     iVar2 = (s32) func_02003928(param_1, iVar3);
     func_02088600(aiStack_98, iVar2, iVar3);
     piVar1[5] = iVar2;

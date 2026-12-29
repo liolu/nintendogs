@@ -1,6 +1,7 @@
 #include "m2c.h"
 
 #include "stdarg.h"
+
 #include "globals.h"
 s32 func_0205f0f0(char *, u32, const char *, va_list);
 void func_02005ee8(s32 arg0, s32 arg1, const char *fmt, ...) {

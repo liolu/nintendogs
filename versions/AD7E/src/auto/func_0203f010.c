@@ -190,7 +190,7 @@ typedef struct {
 } Dog;
 
 typedef struct {
-    u8 pad00[0x6c];
+    u8 pad00[0x70];
     void *f6c;
     u8 pad70[0x78 - 0x70];
     s16 idx;

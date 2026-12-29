@@ -1,5 +1,6 @@
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 s32 func_02006fc4(s32 arg0) {
     s32 i;

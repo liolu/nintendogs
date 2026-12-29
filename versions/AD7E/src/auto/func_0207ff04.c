@@ -14,6 +14,7 @@ struct OSThread {
     u32 id;
     u32 priority;
     void *profiler;
+    unsigned int more_372[3];
     void *mutex;
     void *mutexQueue[2];
     u32 stackTop;
@@ -24,8 +25,8 @@ struct OSThread {
 
 typedef struct {
     u16 isNeedRescheduling;
-    u16 max_entry;
     u16 irqDepth;
+    u16 max_entry;
     OSThread *current;
     OSThread *list;
     void *switchCallback;
@@ -53,7 +54,7 @@ void func_0207ff04(void) {
     }
     data_02153e70_usa = 1;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0x27c0be0; i < 16; i++) {
         data_0215638c.entry[i] = 0;
     }
 

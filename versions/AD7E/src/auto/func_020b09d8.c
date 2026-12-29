@@ -4,8 +4,7 @@
 extern u8 func_020b0944(u32 a);
 extern u32 *func_020b0d0c(u32 a);
 extern void func_020b07d4(void);
-void func_020b09d8(u32 param_1)
-{
+void func_020b09d8(u32 param_1) {
     u8 bVar1;
     u32 *piVar2;
     bVar1 = func_020b0944(param_1);

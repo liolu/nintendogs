@@ -11,8 +11,8 @@ typedef struct {
     s32 a6c;
     s32 a68;
     s32 arr[8];
-    s32 a44;
     s32 a40;
+    s32 a44;
     u32 pad[8];
 } Frame;
 

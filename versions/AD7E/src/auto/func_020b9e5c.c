@@ -40,8 +40,8 @@ u32 func_020b9e5c(u32 *p1, u8 *p2, s32 p3, u8 p4) {
             sel = data_02130af4;
             break;
         case 2:
-            sel = data_02130ae0;
             break;
+            sel = data_02130ae0;
     }
     if (sel == 0xffff) {
         goto fin;

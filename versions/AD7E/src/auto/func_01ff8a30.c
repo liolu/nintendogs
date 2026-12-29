@@ -1,7 +1,7 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
 #include "ctx.h"
-#include "globals.h"
 
+#include "globals.h"
 
 typedef struct {
     u8 unk_00[0x99];

@@ -23,7 +23,7 @@ u8 func_02088018(s32 *param_1, u32 param_2, u32 param_3, s32 param_4) {
     param_1[5] = 2;
     param_1[3] = param_1[3] | 1;
     r          = func_0208134c();
-    if ((iVar4[4] & 0x80) != 0) {
+    if ((iVar4[7] & 0x80) != 0) {
         func_02086fe0(param_1, 3);
         func_02081360(r);
         return 0;
@@ -32,11 +32,11 @@ u8 func_02088018(s32 *param_1, u32 param_2, u32 param_3, s32 param_4) {
         param_1[3] = param_1[3] | 4;
     }
     func_02088b38(param_1, iVar4 + 5);
-    f = (iVar4[4] & 8) != 0;
+    f = (iVar4[7] & 8) != 0;
     if (f != 0) {
         goto elsepart;
     }
-    f = (((vu32 *) iVar4)[4] & 0x10) != 0;
+    f = (((vu32 *) iVar4)[7] & 0x10) != 0;
     if (f != 0) {
         goto elsepart;
     }

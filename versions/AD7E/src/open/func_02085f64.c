@@ -1,5 +1,6 @@
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 void func_02066bb8(s16 *, s32, s32);
 void func_02066bd4(s16 *, s32, s32);

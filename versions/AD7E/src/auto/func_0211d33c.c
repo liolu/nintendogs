@@ -30,9 +30,8 @@ void func_0211d33c(s32 *param_1) {
     s16 lo;
     s16 st[2];
 
-    piVar8 = (s32 *) ((u8 *) param_1 + 0x1ce0);
-    piVar6 = param_1 + 0x730;
-    puVar5 = (s16 *) ((u8 *) param_1 + 0x1ce8);
+    piVar8 = (s32 *) ((u8 *) param_1 + 0x1ce4);
+    puVar5 = (s16 *) ((u8 *) param_1 + 0x1cc4);
     switch (param_1[7]) {
         case 0:
             func_0211e6a8(param_1);
@@ -46,7 +45,7 @@ void func_0211d33c(s32 *param_1) {
                 param_1[5] = 0;
                 iVar4      = 2;
                 param_1[7] = 2;
-                if (param_1[0x738] == 0) {
+                if (param_1[0x739] == 0) {
                     if (param_1[9] == 0) {
                         iVar4 = 9;
                     } else {
@@ -137,7 +136,7 @@ void func_0211d33c(s32 *param_1) {
             return;
         }
         one_arm:
-            if (param_1[0x738] == 0) {
+            if (param_1[0x739] == 0) {
                 if (param_1[9] == 0) {
                     iVar4 = 9;
                 } else {

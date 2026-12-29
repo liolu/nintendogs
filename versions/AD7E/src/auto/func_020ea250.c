@@ -12,13 +12,13 @@ typedef struct {
     u32 w0;
     u32 w4;
     u32 w8;
-    u8 pad0c[0x18 - 0x0c];
+    u8 pad0c[0x17 - 0x0c];
     u32 w18;
     u32 w1c;
     u16 h20;
     u16 h22;
     u16 h24;
-    u8 pad26[0x30 - 0x26];
+    u8 pad26[0x2e - 0x26];
     u16 cnt;
     u16 h32;
     u8 pad34[0x38 - 0x34];

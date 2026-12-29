@@ -16,8 +16,7 @@ s32 func_020aa9f4(void);
 void func_020668f4(void);
 u64 func_0207f0d8(u32 a, u32 b);
 
-s32 func_020b2b18(s32 *param_1, s32 param_2, u32 param_3, u32 param_4)
-{
+s32 func_020b2b18(s32 *param_1, s32 param_2, u32 param_3, u32 param_4) {
     s32 iVar5;
     u8 *pcVar4;
     s32 buf[18];
@@ -25,7 +24,7 @@ s32 func_020b2b18(s32 *param_1, s32 param_2, u32 param_3, u32 param_4)
     s32 bVar1;
     u64 uVar6;
 
-    iVar5 = 0;
+    iVar5  = 0;
     pcVar4 = 0;
     if (param_2 != 27) {
         if (param_2 == 31) {
@@ -41,19 +40,19 @@ s32 func_020b2b18(s32 *param_1, s32 param_2, u32 param_3, u32 param_4)
     func_02088ad4(buf);
     if (func_02088784(buf, pcVar4) != 0) {
         param_3 = buf[10] - buf[9];
-        h = func_02003928(param_1, param_3);
+        h       = func_02003928(param_1, param_3);
         func_02088600(buf, h, param_3);
         func_0208873c(buf);
         iVar5 = func_02078cac(h, 0);
     }
     uVar6 = func_02066934();
-    if ((s32)uVar6 == 0) {
+    if ((s32) uVar6 == 0) {
         goto done;
     }
     bVar1 = 0;
     for (;;) {
         if (!bVar1) {
-            if (func_020aaa10((s32)uVar6, (s32)(uVar6 >> 32)) != 0) {
+            if (func_020aaa10((s32) uVar6, (s32) (uVar6 >> 32)) != 0) {
                 bVar1 = 1;
             }
         }

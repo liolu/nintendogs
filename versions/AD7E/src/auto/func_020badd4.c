@@ -57,7 +57,7 @@ static inline s32 GetCount(s32 type, s32 key) {
 
 void func_020badd4(s16 *param_1, s32 param_2) {
     s32 i;
-    s16 asA[2];
+    s16 asA[4];
     Rec *rec;
     s32 v;
     s32 empty;
@@ -132,9 +132,9 @@ void func_020badd4(s16 *param_1, s32 param_2) {
             }
         }
         if (param_1[0] == 1 && param_1[1] == 58) {
-            if (GetCount(4, 19) <= 0) {
+            if (GetCount(4, 4) <= 0) {
                 asB[0] = 4;
-                asB[1] = 19;
+                asB[1] = 4;
                 func_020badd4(asB, 1);
             }
         }

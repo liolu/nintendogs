@@ -101,7 +101,7 @@ void func_020e8c4c(Unk1 *arg0, s32 arg1, s32 arg2) {
             }
             break;
         case 0x34:
-            func_020ea7c0(arg0, 3, 1);
+            func_020ea7c0(arg0, 1, 1);
             break;
         case 0x33:
             func_020e0f30();

@@ -1,6 +1,7 @@
 #include "engine.h"
-#include "globals.h"
 #include "m2c.h"
+
+#include "globals.h"
 
 void func_02064cc0(M2C_UNK);
 M2C_UNK func_020ab9b4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);

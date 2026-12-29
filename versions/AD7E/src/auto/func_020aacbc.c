@@ -1,7 +1,7 @@
 #include "engine.h"
 #include "m2c.h"
-#include "globals.h"
 
+#include "globals.h"
 
 extern u32 data_02141158[];
 

@@ -3,8 +3,8 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad00[0xc];
-    u32 stat;          /* 0x0c */
+    u8 pad00[0xe];
+    u32 stat;          /* 0xe */
     u8 pad10[0x38];
 } FSFile;              /* 0x48 */
 
@@ -18,7 +18,7 @@ typedef struct {
     u16 pad;
     const char *name;  /* 0x04 */
     void *data;        /* 0x08 */
-    void *res;         /* 0x0c */
+    void *res;         /* 0xe */
 } ResEnt;              /* 0x10 */
 
 typedef struct {
@@ -26,7 +26,7 @@ typedef struct {
     s16 idx;           /* 0x02 */
     void *src;         /* 0x04 */
     void *obj;         /* 0x08 */
-} ObjEnt;              /* 0x0c */
+} ObjEnt;              /* 0xe */
 
 typedef struct Loader {
     s16 state;         /* 0x00 */
@@ -93,7 +93,7 @@ void func_020b411c(Loader *p) {
             for (i = 0; i < p->numArc; i++) {
                 ArcEnt *a = &p->arc[i];
                 if (FS_IsFile(&a->file) && !FS_IsBusy(&a->file)) {
-                    void *bin = (u8 *) a->arc + 0x60;
+                    void *bin = (u8 *) a->arc + 0x70;
                     func_0208873c(&a->file);
                     func_0207e6bc(a->arc, data_021417fc[i], bin);
                 } else {

@@ -183,7 +183,7 @@ u32 func_02114538(Obj *p, s16 param_2) {
                 }
                 if (e->a0 != 255) {
                     if (param_2 == 73 && func_02111930() == 0 && data_0215ba8c.p30 == 0) {
-                        func_02073450(96, heapB);
+                        func_02073450(0x68, heapB);
                         k = 1;
                     } else {
                         func_02073450(e->a0, heapB);
@@ -221,7 +221,7 @@ u32 func_02114538(Obj *p, s16 param_2) {
                         func_0211a5ac(func_020726a0(heapB, func_0211a198(k), 0, 0, 0), k);
                     } else if (param_2 == 51 && (func_02111930() != 0 || data_0215ba8c.p30 != 0)) {
                         s32 a = func_020726a0(heapB, 40960, 0, 0, 0);
-                        func_0208e75c(a, func_021119c8(), 146, 0, 10, 0);
+                        func_0208e75c(a, func_021119c8(), 0x9a, 0, 10, 0);
                     }
                 }
                 if (sid != -1) {
