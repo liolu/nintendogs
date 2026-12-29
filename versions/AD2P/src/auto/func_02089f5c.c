@@ -9,8 +9,7 @@ void func_02089d54(u32 v);
 void func_02089ac0(void);
 u32 func_02089ff8(u32 v);
 
-u32 func_02089f5c(u32 param_1)
-{
+u32 func_02089f5c(u32 param_1) {
     u32 piVar2;
     s32 iVar3;
 
