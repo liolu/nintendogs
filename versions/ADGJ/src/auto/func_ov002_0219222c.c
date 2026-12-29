@@ -1,4 +1,5 @@
 /* compiler: 1.2/base */
+/* compiler: 1.2/base */
 /* func_ov003_021977ec from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
@@ -33,6 +34,6 @@ void func_ov002_0219222c(u8 *param_1) {
     if (iVar2 < iVar3 * 0x10) {
         iVar4                   = (s32) func_0206baec() + 136;
         *(u32 *) (iVar4 + 0x6c) = 0;
-        func_02047c30(p, 0x413);
+        func_02047c30(p, 0x412);
     }
 }

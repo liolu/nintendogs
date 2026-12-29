@@ -1,5 +1,6 @@
 /* compiler: 1.2/base */
-/* func_02117220 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base */
+/* func_0207c9c0 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_021554e8;
@@ -67,8 +68,8 @@ void func_020f7ac0(u32 *param_1) {
     func_020f37a8(2, iVar6);
     func_020f374c(2, iVar7);
     func_020f3930(2, iVar8);
-    *(s32 *) (*(u8 **) &data_021554e8 + 0xc838) = 1;
-    *(s32 *) (*(u8 **) &data_021554e8 + 0xc83c) = 1;
+    *(s32 *) (*(u8 **) &data_021554e8 + 0xb3a0) = 1;
+    *(s32 *) (*(u8 **) &data_021554e8 + 0xb3a4) = 1;
     func_020de60c(0x1c, data_02142d14, data_02142d28, data_02142d3c, data_02142d40);
     func_020f2b14(2, 2);
     *param_1 = 0;
@@ -77,9 +78,9 @@ void func_020f7ac0(u32 *param_1) {
     iVar5 = func_020f3730(2);
     iVar6 = func_020f36f8(2);
     for (i = 0; i < 3; i++) {
-        iVar8 = func_020e344c(0, iVar4, iVar5, i + 10, *(s32 *) (*(u8 **) &data_021554e8 + 0x4844));
+        iVar8 = func_020e344c(0, iVar4, iVar5, i + 10, *(s32 *) (*(u8 **) &data_021554e8 + 0x34b0));
         func_020e379c(iVar8, 0);
-        func_020e338c(0, iVar8, 14);
+        func_020e338c(0, iVar8, 0xe);
     }
     for (i = 0; i < 3; i++) {
         puVar9 = (u8 *) (u32) func_020ea2d4((s16) i);
@@ -103,7 +104,7 @@ void func_020f7ac0(u32 *param_1) {
             func_020f3048(2, ((u8 **) data_02142c70)[i], 1);
         }
     }
-    g = (u32 *) (*(u8 **) &data_021554e8 + 0x53f4);
+    g = (u32 *) (*(u8 **) &data_021554e8 + 0x3f5c);
     func_020de0bc((u8 *) param_1 + 8, 2, 0x15, 0x20, 4, g[0], 0, 0);
     func_020de0bc((u8 *) param_1 + 48, 2, 0x15, 0x24, 2, g[1], 0, 0);
     func_020de0bc((u8 *) param_1 + 88, 2, 0x15, 0x27, 2, g[2], 0, 0);
@@ -123,8 +124,7 @@ void func_020f7ac0(u32 *param_1) {
     if (iv == 4) {
         goto Z4;
     }
-    if (iv == 14) {
-        *(s32 *) ((u8 *) g + 0x5034) = 0;
+    if (iv == 0xe) {
     }
     return;
 Z0:
@@ -136,11 +136,11 @@ Z0:
         goto S0;
     }
 S1:
-    *(s32 *) (*(u8 **) &data_021554e8 + 0x5034) = 1;
+    *(s32 *) (*(u8 **) &data_021554e8 + 0x3b9c) = 1;
     return;
 S0:
-    *(s32 *) (*(u8 **) &data_021554e8 + 0x5034) = 0;
+    *(s32 *) (*(u8 **) &data_021554e8 + 0x3b9c) = 0;
     return;
 Z4:
-    *(s32 *) ((u8 *) g + 0x5034) = 0;
+    *(s32 *) ((u8 *) g + 0x3b9c) = 0;
 }

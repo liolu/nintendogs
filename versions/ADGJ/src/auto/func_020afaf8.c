@@ -1,5 +1,6 @@
 /* compiler: 1.2/base */
-/* func_0207f720 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base */
+/* func_020af394 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct OSThread OSThread;
@@ -67,10 +68,10 @@ void func_020afaf8(void) {
     data_021550e8.current  = &data_021551d0;
 
     stackLo = (((u32) data_00001400) <= 0)
-                  ? (void *) (0x027c0be0 - ((u32) data_00001400))
-                  : (void *) ((u32) (((u32) data_027c0000 + 0x3f80) - ((u32) data_00000c00)) - ((u32) data_00001400));
+                  ? (void *) (0x27c0c80 - ((u32) data_00001400))
+                  : (void *) ((u32) (((u32) data_027c0000 + 0x3fc0) - ((u32) data_00000c00)) - ((u32) data_00001400));
 
-    data_021551d0.stackBottom        = (u32) (((u32) data_027c0000 + 0x3f80) - ((u32) data_00000c00));
+    data_021551d0.stackBottom        = (u32) (((u32) data_027c0000 + 0x3fc0) - ((u32) data_00000c00));
     data_021551d0.stackTop           = (u32) stackLo;
     data_021551d0.stackWarningOffset = 0;
 

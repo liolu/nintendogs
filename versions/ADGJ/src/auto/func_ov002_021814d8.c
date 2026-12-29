@@ -5,9 +5,8 @@
 extern void func_0202cf88(u32 a, u32 b, u32 c);
 extern void func_ov002_02181768(u32 a, u32 b, u32 c);
 
-void func_ov002_021814d8(u32 param_1)
-{
-    if (*(u16 *)(param_1 + 0x10a) > 0x1e) {
+void func_ov002_021814d8(u32 param_1) {
+    if (*(u16 *) (param_1 + 0x10a) > 0x1e) {
         func_0202cf88(param_1, 0xd, 1);
     }
     func_ov002_02181768(param_1, 5, 1);

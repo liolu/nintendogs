@@ -11,14 +11,13 @@ extern void func_02040934(int, int);
 extern int func_ov003_02166854(int, int);
 extern void func_02047c30(int, int);
 
-void func_ov003_02166260(int param_1)
-{
+void func_ov003_02166260(int param_1) {
     u16 uVar1;
     int iVar2;
     int flag;
 
-    uVar1 = *(u16 *)(param_1 + 0x10a);
-    flag = uVar1 > 200;
+    uVar1 = *(u16 *) (param_1 + 0x10a);
+    flag  = uVar1 > 200;
     iVar2 = func_02039230(param_1);
     if (iVar2 != 0) {
         func_02030f94(iVar2, param_1 + 0x3d8);

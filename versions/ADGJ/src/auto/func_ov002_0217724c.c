@@ -7,10 +7,9 @@ typedef signed int s32;
 extern s32 func_0203e8b8(u32 p);
 extern s32 func_0203668c(u32 a, u32 b, s32 c, u32 d);
 extern void func_0203921c(u32 p);
-void func_ov002_0217724c(u32 param_1)
-{
+void func_ov002_0217724c(u32 param_1) {
     s32 iVar1;
-    if (*(u16 *)(param_1 + 0x10a) <= 30) {
+    if (*(u16 *) (param_1 + 0x10a) <= 30) {
         return;
     }
     iVar1 = func_0203e8b8(param_1);

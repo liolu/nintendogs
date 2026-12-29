@@ -1,10 +1,11 @@
 /* compiler: 1.2/base */
+/* compiler: 1.2/base */
 #include "ctx.h"
 
 #include "globals.h"
 
 typedef struct {
-    u8 unk_00[0x808];
+    u8 unk_00[0x820];
     u32 unk_808;
 } Obj;
 
@@ -39,7 +40,7 @@ void func_01ff9178(Obj *param_1, u32 *param_2, s32 param_3) {
     }
 
     q = (u16) param_1->unk_808;
-    w = *(u32 *) ((u8 *) param_1 + param_3 * 4 + 0x80c);
+    w = *(u32 *) ((u8 *) param_1 + param_3 * 4 + 0x824);
     if (param_3 == 0) {
         q = (u32) ((s32) ((u32) q << 16) >> 1) >> 16;
     }

@@ -4,7 +4,6 @@
 
 extern u32 data_0214b6f4;
 
-u32 func_020823f0(void)
-{
-    return *(u32 *)(*(u32 *)&data_0214b6f4 + 0x4);
+u32 func_020823f0(void) {
+    return *(u32 *) (*(u32 *) &data_0214b6f4 + 0x4);
 }

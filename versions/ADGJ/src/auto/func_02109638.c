@@ -1,21 +1,56 @@
 /* compiler: 1.2/base */
-/* func_02099ffc from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base */
+/* func_020d4d38 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 data_02156a1c[];
-extern u8 *data_02146a10;
-extern u8 *data_02149e64;
-extern u8 *data_021554b0;
-extern u8 *data_02149f90;
-extern u8 *data_021495d8;
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+    s32 unk_08;
+} Unk5;
 
-extern s32 func_02067788(void);
-extern void func_020a1264(void);
-extern u32 func_020af298(void);
-extern void func_020961e0(u32 a);
-extern void func_020961c0(u32 a);
-extern void func_020c75d4(void);
-extern void func_0200275c(s32 a);
+typedef struct {
+    u8 unk_00[0x10];
+    s32 unk_10;
+} Unk4;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk3;
+
+typedef struct {
+    u8 unk_00[0x2];
+    u16 unk_02;
+} Unk2;
+
+typedef struct {
+    u8 unk_00[0x2];
+    s16 unk_02;
+    s16 unk_04;
+    s16 unk_06;
+    s32 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x6];
+    s16 unk_06;
+} Obj;
+
+extern u8 *data_02156a1c;
+extern u8 *data_02146a10;
+extern u8 data_02149e3c[];
+extern u8 data_02149e64[];
+extern u8 *data_02155684;
+extern u8 *data_021554b0;
+extern u8 *data_021495d8;
+extern u8 *data_02156a20;
+extern u8 *data_02149f90;
+extern u8 *data_0214a674;
+
+extern s32 func_0200275c(s32 a, s32 b);
 extern void func_0200ecb4(s32 a);
 extern s32 func_02007fe0(s32 a);
 extern void func_02101de8(u8 *a, u8 *b, u8 *c);
@@ -37,9 +72,9 @@ static inline u32 ModeV(void) {
 }
 
 static inline s32 Cond(void) {
-    u8 *SS  = data_02149e64;
+    u8 *SS  = data_02156a1c;
     s32 lim = (ModeV() == 0) ? 180 : 60;
-    if (*(s16 *) (SS + 6) < lim) {
+    if (((Obj *) SS)->unk_06 < lim) {
         return 0;
     }
     if (func_021058dc() != 0) {
@@ -58,100 +93,129 @@ static inline s32 Sel(void) {
     if (func_02085ea4() == 0) {
         return 2;
     }
-    if (data_021495d8 != NULL) {
+    if (data_02156a20 != NULL) {
         return 2;
     }
     return 1;
 }
 
 void func_02109638(void) {
-    u32 uVar6;
-    u32 uVar5;
+    u8 *G;
+    s16 st;
+    s32 bVar8;
     s32 iVar7;
     s32 iVar4;
-    u8 *P;
-    s32 *pp;
-    u8 *S;
-    s32 bVar8;
-    s32 bVar2;
 
-    uVar6 = *(u16 *) (data_02156a1c + 2);
-    P     = data_02146a10;
-    pp    = *(s32 **) (P + 0xc);
-    if ((u16) (uVar6 & 0xcf3) != 0 || (*(u16 *) (data_02149e64 + 2) & 1) != 0 || *(s32 *) (P + 0x10) != 0 || *pp != 0 ||
-        func_02067788() != 0) {
-        *(s32 *) (data_02149e64 + 0xc) = 0;
-    } else {
-        *(s32 *) (data_02149e64 + 0xc) = *(s32 *) (data_02149e64 + 0xc) + 1;
+    G = data_02156a1c;
+    if ((*(u16 *) G & 1) == 0) {
+        goto L51e4;
     }
-    if (*(s32 *) (data_02149e64 + 0xc) < 0x1c20) {
-        goto Lcc;
+    if ((s32) data_02146a10 != 1) {
+        goto L51e4;
     }
-    func_020a1264();
-    uVar5 = func_020af298();
-    func_020961e0((u16) uVar5);
-    func_020961c0((u16) uVar5);
-    func_020c75d4();
-    func_0200275c(0);
-Lcc:
-    S = data_02149e64;
-    if (*(s16 *) (S + 4) == 0) {
-        goto L0;
+    st = ((Unk1 *) G)->unk_02;
+    if (st == 0) {
+        goto L5174;
     }
-    if (*(s16 *) (S + 4) == 1) {
-        goto L1;
+    if (st != 1) {
+        goto L51e4;
+    }
+    if ((u16) (((Unk2 *) data_02149e3c)->unk_02 & 0xcf3) != 0) {
+        goto L5120;
+    }
+    if ((((Unk3 *) data_02149e64)->unk_02 & 1) != 0) {
+        goto L5120;
+    }
+    if (((Unk4 *) data_02155684)->unk_10 == 0) {
+        goto L512c;
+    }
+L5120:
+    ((Unk1 *) G)->unk_08 = 0;
+    goto L5138;
+L512c:
+    ((Unk1 *) G)->unk_08 = ((Unk1 *) G)->unk_08 + 1;
+L5138:
+    if (((Unk5 *) data_02156a1c)->unk_08 < 0x8ca0) {
+        goto L51e4;
+    }
+    if (func_0200275c(2, 0) == 0) {
+        ((Unk5 *) data_02156a1c)->unk_02 = 0;
+    }
+    goto L51e4;
+L5174:
+    if ((u16) (((Unk2 *) data_02149e3c)->unk_02 & 0xcf3) != 0) {
+        goto L51b4;
+    }
+    if ((((Unk3 *) data_02149e64)->unk_02 & 1) != 0) {
+        goto L51b4;
+    }
+    if (((Unk4 *) data_02155684)->unk_10 == 0) {
+        goto L51e4;
+    }
+L51b4:
+    if (func_0200275c(2, 1) != 0) {
+        goto L51e4;
+    }
+    ((Unk5 *) data_02156a1c)->unk_02 = 1;
+    ((Unk5 *) data_02156a1c)->unk_08 = 0;
+L51e4:
+    G  = data_02156a1c;
+    st = ((Unk1 *) G)->unk_04;
+    if (st == 0) {
+        goto L5208;
+    }
+    if (st == 1) {
+        goto L52a0;
     }
     return;
-L0: {
+L5208:
     if (((s32) (*(u16 *) 0x027fffa8 & 0x8000) >> 15) == 0) {
         return;
     }
-    *(s16 *) (S + 4)             = 1;
-    *(s16 *) (data_02149e64 + 6) = 0;
+    ((Unk5 *) data_02156a1c)->unk_04 = 1;
+    ((Unk5 *) data_02156a1c)->unk_06 = 0;
     func_0200ecb4(0x7f);
     iVar7 = (ModeV() == 0) ? 180 : 60;
     func_02007fe0(iVar7);
-    func_02101de8(data_02149e64 + 0x10, data_02149f90 + 0x1c, data_02149f90 + 0x2c);
-    if (data_02149f90 == NULL) {
+    func_02101de8(data_02156a1c + 0xc, data_02149f90 + 0x1c, data_02149f90 + 0x2c);
+    if (data_0214a674 == NULL) {
         return;
     }
     func_0204c754();
     return;
-}
-L1:
-    if (*(s16 *) (S + 6) < 0x1770) {
-        *(s16 *) (S + 6) = *(s16 *) (S + 6) + 1;
+L52a0:
+    if (((Unk1 *) G)->unk_06 < 0x1770) {
+        ((Unk1 *) G)->unk_06 = ((Unk1 *) G)->unk_06 + 1;
     }
     bVar8 = 0;
     if (((s32) (*(u16 *) 0x027fffa8 & 0x8000) >> 15) == 0) {
         bVar8 = 1;
-    } else {
-        bVar2 = Cond();
-        if (bVar2) {
-            func_02068804();
-            func_021095e8();
-            iVar4 = Sel();
-            switch (iVar4) {
-                case 1:
-                    func_020023f8(0x1c, 0, 0);
-                    break;
-                case 2:
-                    func_021099c4();
-                    break;
-            }
-            func_021095d4();
-            func_020687e0();
-            bVar8 = 1;
-        }
+        goto L53a8;
     }
+    if (Cond()) {
+        func_02068804();
+        func_021095e8();
+        iVar4 = Sel();
+        switch (iVar4) {
+            case 1:
+                func_020023f8(0x1c, 0, 0);
+                break;
+            case 2:
+                func_021099c4();
+                break;
+        }
+        func_021095d4();
+        func_020687e0();
+        bVar8 = 1;
+    }
+L53a8:
     if (!bVar8) {
         return;
     }
-    S                            = data_02149e64;
-    *(s16 *) (S + 4)             = 0;
-    *(s16 *) (data_02149e64 + 6) = 0;
+    ((Unk5 *) data_02156a1c)->unk_04 = 0;
+    ((Unk5 *) data_02156a1c)->unk_06 = 0;
     func_0200ecb4(0x80);
-    if (data_02149f90 != NULL) {
+    if (data_0214a674 != NULL) {
         func_0204c54c();
     }
     func_02007f88();

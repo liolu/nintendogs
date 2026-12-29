@@ -1,5 +1,6 @@
 /* compiler: 1.2/base -pragma "opt_common_subs off" -pragma "opt_propagation off" -pragma "opt_strength_reduction off" */
-/* func_ov008_0215c3dc from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "opt_common_subs off" -pragma "opt_propagation off" -pragma "opt_strength_reduction off" */
+/* func_ov009_0215c3dc from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 data_ov007_02157740[];
@@ -119,7 +120,7 @@ void func_ov007_02156e3c(void) {
     *(s32 *) (*(s32 *) data_ov007_02157740 + 0xdc) = iVar2;
     iVar8                                          = func_020fbdb4(piVar3, 4);
     *(s32 *) (*(s32 *) data_ov007_02157740 + 0xe0) = iVar8;
-    iVar2                                          = func_020fbdb4(piVar3, 0x1e2);
+    iVar2                                          = func_020fbdb4(piVar3, 0x1e1);
     *(s32 *) (*(s32 *) data_ov007_02157740 + 0xe4) = iVar2;
     uVar10                                         = func_020fbad0((s32) data_ov007_02157720);
     *(s32 *) (*(s32 *) data_ov007_02157740 + 0xec) = uVar10;

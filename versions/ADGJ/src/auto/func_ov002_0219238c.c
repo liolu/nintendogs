@@ -1,4 +1,5 @@
 /* compiler: 1.2/base */
+/* compiler: 1.2/base */
 /* func_ov003_0219794c from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
@@ -33,5 +34,5 @@ void func_ov002_0219238c(u8 *param_1) {
     }
     base                   = (s32) func_0206baec() + 136;
     *(u32 *) (base + 0x6c) = 0;
-    func_02047c30(param_1, 0x413);
+    func_02047c30(param_1, 0x412);
 }

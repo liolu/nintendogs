@@ -23,9 +23,6 @@ src/auto/func_ov010_02156bb8.c:
     complete
     .text       start:0x02156bb8 end:0x02156bd8
 
-src/auto/func_ov010_02156ed0.c:
-    .text       start:0x02156ed0 end:0x02156fd0
-
 src/auto/func_ov010_02156bd8.c:
     complete
     .text       start:0x02156bd8 end:0x02156cb8
@@ -34,5 +31,6 @@ src/auto/func_ov010_02156e3c.c:
     complete
     .text       start:0x02156e3c end:0x02156ed0
 
-src/auto/func_ov010_02156fd0.c:
-    .text       start:0x02156fd0 end:0x021570b0
+src/auto/func_ov010_02156a60.c:
+    complete
+    .text       start:0x02156a60 end:0x02156bb8

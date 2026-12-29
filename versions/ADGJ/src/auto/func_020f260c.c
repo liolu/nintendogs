@@ -13,8 +13,7 @@ extern u32 func_020f36d4(u32 a, u32 b);
 extern void func_020f36b0(u32 a, u32 b, u32 c);
 extern void func_020f3278(u32 a, u32 b, u32 c, u32 d);
 
-void func_020f260c(u32 param_1)
-{
+void func_020f260c(u32 param_1) {
     u8 *P;
     u32 uVar6;
     u32 uVar7;
@@ -29,15 +28,15 @@ void func_020f260c(u32 param_1)
     if (P == 0) {
         return;
     }
-    uVar6 = 0;
-    uVar7 = 0;
-    *(u32 *)(P + 0x3504) = param_1;
+    uVar6                 = 0;
+    uVar7                 = 0;
+    *(u32 *) (P + 0x3504) = param_1;
     if (param_1 != 0) {
-        if (((*(vu16 *)0x04000304 & 0x8000) >> 15) == 1) {
+        if (((*(vu16 *) 0x04000304 & 0x8000) >> 15) == 1) {
             uVar6 = 1;
         } else {
-            if (((*(vu16 *)0x04000304 & 0x8000) >> 15) != 0) {
-                *(u32 *)(data_021554e8 + 0x3504) = 0;
+            if (((*(vu16 *) 0x04000304 & 0x8000) >> 15) != 0) {
+                *(u32 *) (data_021554e8 + 0x3504) = 0;
             } else {
                 uVar7 = 1;
             }

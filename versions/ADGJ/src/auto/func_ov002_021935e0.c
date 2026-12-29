@@ -1,4 +1,5 @@
 /* compiler: 1.2/base */
+/* compiler: 1.2/base */
 /* func_ov003_02198ba0 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
@@ -40,13 +41,13 @@ C1:
     if ((u16) t <= 1) {
         return 0;
     }
-    bVar1          = data_0213796c[*(s8 *) (p + 0x8d)];
+    bVar1          = data_0213796c[*(s8 *) (p + 0xa6)];
     m              = (u16) (6 - bVar1);
     A              = (u16) (m * 50);
     uv             = *data_0214a674 * 0x10dcd + 1;
     *data_0214a674 = uv;
     uv4            = (u16) (((u32) A * (u16) uv) >> 16);
-    if (*(s16 *) (p + 0xea) == 0x3f8) {
+    if (*(s16 *) (p + 0xe8) == 0x3f7) {
         uv4 = (u16) (uv4 + 1);
     }
     if (r5 == 0) {
@@ -64,27 +65,7 @@ C1:
     }
     switch (uv4) {
         case 0:
-            func_02047c30(p, 0x3f8);
-            return 1;
-        case 1:
-            func_02047c30(p, 0x3fa);
-            return 1;
-        case 2:
-            func_02047c30(p, 0x3fb);
-            return 1;
-        case 3:
-            func_02047c30(p, 0x3fc);
-            return 1;
-        case 4:
-            func_02047c30(p, 0x3fd);
-            return 1;
-        default:
-            return 0;
-    }
-S2:
-    switch (uv4) {
-        case 0:
-            func_02047c30(p, 0x3f8);
+            func_02047c30(p, 0x3f7);
             return 1;
         case 1:
             func_02047c30(p, 0x3f9);
@@ -98,8 +79,28 @@ S2:
         case 4:
             func_02047c30(p, 0x3fc);
             return 1;
+        default:
+            return 0;
+    }
+S2:
+    switch (uv4) {
+        case 0:
+            func_02047c30(p, 0x3f7);
+            return 1;
+        case 1:
+            func_02047c30(p, 0x3f8);
+            return 1;
+        case 2:
+            func_02047c30(p, 0x3f9);
+            return 1;
+        case 3:
+            func_02047c30(p, 0x3fa);
+            return 1;
+        case 4:
+            func_02047c30(p, 0x3fb);
+            return 1;
         case 5:
-            func_02047c30(p, 0x3fd);
+            func_02047c30(p, 0x3fc);
             return 1;
         default:
             return 0;
@@ -113,10 +114,10 @@ Z:
     }
     goto B;
 A:
-    func_02047c30(p, 0x3f8);
+    func_02047c30(p, 0x3f7);
     return 1;
 B:
-    func_02047c30(p, 0x3fb);
+    func_02047c30(p, 0x3fa);
     return 1;
 R2:
     return 0;

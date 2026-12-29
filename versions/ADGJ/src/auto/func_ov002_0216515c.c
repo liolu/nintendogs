@@ -7,9 +7,8 @@ extern void func_0202eec4(u8 *p);
 extern void func_0202cf88(u8 *p, u32 a, u32 b);
 extern void func_02037070(u8 *p, u32 n);
 
-void func_ov002_0216515c(u8 *param_1)
-{
-    *(u16 *)(param_1 + 0x150) = 0x1cc;
+void func_ov002_0216515c(u8 *param_1) {
+    *(u16 *) (param_1 + 0x150) = 0x1cc;
     func_0202fe14(param_1);
     func_0202eec4(param_1);
     func_0202cf88(param_1, 13, 2);

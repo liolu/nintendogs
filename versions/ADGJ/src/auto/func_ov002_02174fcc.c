@@ -4,12 +4,11 @@
 extern s32 func_0203eb18(u8 *p);
 extern void func_ov002_02175f28(u8 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern void func_02042c40(u8 *p);
-void func_ov002_02174fcc(u8 *param_1)
-{
+void func_ov002_02174fcc(u8 *param_1) {
     u8 uVar2;
     s32 iVar1;
     s8 v;
-    v = *(s8 *)(param_1 + 0xa4);
+    v = *(s8 *) (param_1 + 0xa4);
     if (v == 4) {
         goto A;
     }

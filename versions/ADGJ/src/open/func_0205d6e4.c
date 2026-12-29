@@ -10,13 +10,12 @@ extern u32 func_0205e110(u8 *p, s32 a);
 extern u32 func_0205dbb0(u8 *p, s32 a);
 extern u32 func_0205d78c(u8 *p, s32 a);
 
-u32 func_0205d6e4(u8 *param_1)
-{
+u32 func_0205d6e4(u8 *param_1) {
     s32 iVar2;
     u16 uVar1;
 
     iVar2 = func_0203fa18(param_1);
-    uVar1 = *(u16 *)(param_1 + 0x10a);
+    uVar1 = *(u16 *) (param_1 + 0x10a);
     if (uVar1 > 800) {
         func_0203f798(param_1);
         return func_020392d8(param_1);

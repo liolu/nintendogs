@@ -643,10 +643,6 @@ src/auto/func_ov017_02159870.c:
     complete
     .text       start:0x02159870 end:0x02159898
 
-src/auto/func_ov017_0215952c.c:
-    complete
-    .text       start:0x0215952c end:0x02159710
-
 src/auto/func_ov017_02159710.c:
     complete
     .text       start:0x02159710 end:0x02159714
@@ -1226,3 +1222,7 @@ src/auto/func_ov017_0215993c.c:
 src/auto/func_ov017_0215a788.c:
     complete
     .text       start:0x0215a788 end:0x0215af88
+
+src/auto/func_ov017_0215952c.c:
+    complete
+    .text       start:0x0215952c end:0x02159710

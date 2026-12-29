@@ -4,7 +4,6 @@
 
 extern s8 data_027c0c60;
 
-s32 func_02110dbc(void)
-{
+s32 func_02110dbc(void) {
     return data_027c0c60;
 }

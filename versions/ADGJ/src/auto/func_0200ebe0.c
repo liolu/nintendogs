@@ -7,8 +7,7 @@ extern u32 func_020a1c48(u32 *p);
 extern void func_0200cb10(u32 a, u32 b);
 extern void func_020a43a0(u32 *p, u32 a, u32 b);
 
-u32 func_0200ebe0(void)
-{
+u32 func_0200ebe0(void) {
     u32 v;
 
     v = (data_0214a4f8 != 0);

@@ -10,8 +10,7 @@ extern void func_ov002_021891bc(u8 *p);
 extern s32 func_0203eb18(u8 *p);
 extern void func_02047c30(u8 *p, s32 v);
 
-void func_ov002_0218c3a8(u8 *param_1)
-{
+void func_ov002_0218c3a8(u8 *param_1) {
     s32 iVar1;
 
     func_02038f00(param_1);
@@ -26,7 +25,7 @@ void func_ov002_0218c3a8(u8 *param_1)
     if (iVar1 != 0) {
         func_02032b7c(param_1);
         func_0203d650(param_1);
-        *(u32 *)(param_1 + 0x4ac) = 0;
+        *(u32 *) (param_1 + 0x4ac) = 0;
         func_02047c30(param_1, 0x3ef);
         return;
     }

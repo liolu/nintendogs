@@ -1,5 +1,6 @@
 /* compiler: 1.2/base */
-/* func_ov906_021611a0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base */
+/* func_ov006_021611a0 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u32 *data_0214a674;
@@ -28,20 +29,20 @@ u32 func_ov005_0215bbfc(u8 *param_1) {
             uVar5          = *data_0214a674 * 69069 + 1;
             rv             = (u32) (u16) uVar5 * 50000u >> 16;
             *data_0214a674 = uVar5;
-            return (iVar2 + 40000 >= rv) ? 1254 : 1253;
+            return (iVar2 + 40000 >= rv) ? 0x4e5 : 0x4e4;
         }
         uVar5          = *data_0214a674 * 69069 + 1;
         rv             = (u32) (u16) uVar5 * 10000u >> 16;
         *data_0214a674 = uVar5;
-        return (iVar2 + 4000 >= rv) ? 1254 : 1253;
+        return (iVar2 + 4000 >= rv) ? 0x4e5 : 0x4e4;
     }
     if (iVar2 >= 3000) {
-        return 1253;
+        return 0x4e4;
     }
     uVar5          = *data_0214a674 * 69069 + 1;
     rv             = (u32) (u16) uVar5 * 10000u >> 16;
     *data_0214a674 = uVar5;
-    return (iVar2 + 7000 >= rv) ? 1253 : 1252;
+    return (iVar2 + 7000 >= rv) ? 0x4e4 : 0x4e3;
 ret1252:
-    return 1252;
+    return 0x4e3;
 }

@@ -49,9 +49,6 @@ src/auto/func_01ff832c.c:
     complete
     .text       start:0x01ff832c end:0x01ff838c
 
-src/auto/func_01ffda04.c:
-    .text       start:0x01ffda04 end:0x01ffda34
-
 src/auto/func_01ffec30.c:
     complete
     .text       start:0x01ffec30 end:0x01ffec9c
@@ -76,15 +73,9 @@ src/auto/func_01ffab80.c:
     complete
     .text       start:0x01ffab80 end:0x01ffaba8
 
-src/auto/func_01ff9268.c:
-    .text       start:0x01ff9268 end:0x01ff9290
-
 src/auto/func_01ffdacc.c:
     complete
     .text       start:0x01ffdacc end:0x01ffdb40
-
-src/auto/func_01ff9290.c:
-    .text       start:0x01ff9290 end:0x01ff92b4
 
 src/auto/func_01ffdb40.c:
     complete
@@ -114,15 +105,9 @@ src/auto/func_01ff8a30.c:
     complete
     .text       start:0x01ff8a30 end:0x01ff8aa0
 
-src/auto/func_01ff8aa0.c:
-    .text       start:0x01ff8aa0 end:0x01ff8e40
-
 src/auto/func_01ff8894.c:
     complete
     .text       start:0x01ff8894 end:0x01ff8930
-
-src/auto/func_01ff9178.c:
-    .text       start:0x01ff9178 end:0x01ff9268
 
 src/auto/func_01ffabec.c:
     complete
@@ -131,9 +116,6 @@ src/auto/func_01ffabec.c:
 src/auto/func_01ffda34.c:
     complete
     .text       start:0x01ffda34 end:0x01ffda94
-
-src/auto/func_01ffa0f4.c:
-    .text       start:0x01ffa0f4 end:0x01ffa578
 
 src/auto/func_01ff8020.c:
     complete
@@ -175,25 +157,13 @@ src/auto/func_01ff86bc.c:
     complete
     .text       start:0x01ff86bc end:0x01ff8894
 
-src/auto/func_01ff8e40.c:
-    .text       start:0x01ff8e40 end:0x01ff9178
-
 src/auto/func_01ff92b4.c:
     complete
     .text       start:0x01ff92b4 end:0x01ff93b4
 
-src/auto/func_01ff95f4.c:
-    .text       start:0x01ff95f4 end:0x01ff9b10
-
-src/auto/func_01ff9b10.c:
-    .text       start:0x01ff9b10 end:0x01ffa0f4
-
 src/auto/func_01ffad94.c:
     complete
     .text       start:0x01ffad94 end:0x01ffb014
-
-src/auto/func_01ffb034.c:
-    .text       start:0x01ffb034 end:0x01ffb350
 
 src/auto/func_01ffeaf8.c:
     complete
@@ -210,13 +180,6 @@ src/auto/func_01fff158.c:
 src/auto/func_01fff350.c:
     complete
     .text       start:0x01fff350 end:0x01fff7ac
-
-src/auto/func_01ffb350.c:
-    .text       start:0x01ffb350 end:0x01ffd7f4
-
-src/prev/func_01ffd7f4.c:
-    complete
-    .text       start:0x01ffd7f4 end:0x01ffda04
 
 src/prev/func_01ffdb90.c:
     complete
@@ -281,3 +244,19 @@ src/auto/func_01ffe304.c:
 src/auto/func_01ffe71c.c:
     complete
     .text       start:0x01ffe71c end:0x01ffe870
+
+src/auto/func_01ff9178.c:
+    complete
+    .text       start:0x01ff9178 end:0x01ff9268
+
+src/auto/func_01ff9b10.c:
+    complete
+    .text       start:0x01ff9b10 end:0x01ffa0f4
+
+src/auto/func_01ffb034.c:
+    complete
+    .text       start:0x01ffb034 end:0x01ffb350
+
+src/auto/func_01ffd7f4.c:
+    complete
+    .text       start:0x01ffd7f4 end:0x01ffda04

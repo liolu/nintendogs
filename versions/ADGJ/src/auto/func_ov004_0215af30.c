@@ -1,5 +1,6 @@
 /* compiler: 1.2/base */
-/* func_ov005_0216047c from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base */
+/* func_ov005_0215f2bc from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_021554c8;
@@ -94,54 +95,21 @@ chk:
     if (param_2 == 1) {
         iVar3 = func_02031a70(param_1);
         iVar5 = func_02031a70(param_1);
-        iVar4 = func_0201516c((s32 *) (param_1 + 756), aiStack_38, aiStack_2c);
+        iVar4 = func_0201516c((s32 *) (param_1 + 0x30c), aiStack_38, aiStack_2c);
         uVar6 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
         if (iVar4 < ((s32) (((s64) (uVar6) * (1230) + 0x800) >> 12))) {
-            func_02047c30(param_1, 0x468);
+            func_02047c30(param_1, 0x467);
             return 1;
         }
     }
     iVar3 = func_02031a70(param_1);
     iVar5 = func_02031a70(param_1);
-    iVar4 = func_0201516c((s32 *) (param_1 + 780), aiStack_38, aiStack_2c);
+    iVar4 = func_0201516c((s32 *) (param_1 + 0x324), aiStack_38, aiStack_2c);
     uVar6 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
     if (iVar4 < ((s32) (((s64) (uVar6) * (820) + 0x800) >> 12))) {
         switch (param_2) {
             case 1:
-                func_02047c30(param_1, 0x46a);
-                break;
-            case 2:
-                func_02047c30(param_1, 0x457);
-                break;
-            case 3:
-                pp  = data_0214a674;
-                x   = *pp * 0x10dcd + 1;
-                *pp = x;
-                if ((u16) ((((u16) x) * 3u) >> 16) == 0) {
-                    func_02047c30(param_1, 0x45e);
-                } else {
-                    func_02047c30(param_1, 0x457);
-                }
-                break;
-        }
-        return 1;
-    }
-    iVar3 = func_02031a70(param_1);
-    iVar5 = func_02031a70(param_1);
-    iVar4 = func_0201516c((s32 *) (param_1 + 864), aiStack_38, aiStack_2c);
-    uVar6 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
-    if (iVar4 < ((s32) (((s64) (uVar6) * (2050) + 0x800) >> 12))) {
-        func_02047c30(param_1, 0x469);
-        return 1;
-    }
-    iVar3 = func_02031a70(param_1);
-    iVar5 = func_02031a70(param_1);
-    iVar4 = func_0201516c((s32 *) (param_1 + 840), aiStack_38, aiStack_2c);
-    uVar6 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
-    if (iVar4 < ((s32) (((s64) (uVar6) * (2050) + 0x800) >> 12))) {
-        switch (param_2) {
-            case 1:
-                func_02047c30(param_1, 0x467);
+                func_02047c30(param_1, 0x469);
                 break;
             case 2:
                 func_02047c30(param_1, 0x456);
@@ -151,9 +119,9 @@ chk:
                 x   = *pp * 0x10dcd + 1;
                 *pp = x;
                 if ((u16) ((((u16) x) * 3u) >> 16) == 0) {
-                    func_02047c30(param_1, 0x45a);
+                    func_02047c30(param_1, 0x45d);
                 } else {
-                    func_02047c30(param_1, 0x457);
+                    func_02047c30(param_1, 0x456);
                 }
                 break;
         }
@@ -161,43 +129,76 @@ chk:
     }
     iVar3 = func_02031a70(param_1);
     iVar5 = func_02031a70(param_1);
-    iVar4 = func_0201516c((s32 *) (param_1 + 900), aiStack_38, aiStack_2c);
+    iVar4 = func_0201516c((s32 *) (param_1 + 0x378), aiStack_38, aiStack_2c);
     uVar6 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
     if (iVar4 < ((s32) (((s64) (uVar6) * (2050) + 0x800) >> 12))) {
-        switch (param_2) {
-            case 1:
-                func_02047c30(param_1, 0x467);
-                break;
-            case 2:
-                func_02047c30(param_1, 0x456);
-                break;
-            case 3:
-                pp  = data_0214a674;
-                x   = *pp * 0x10dcd + 1;
-                *pp = x;
-                if ((u16) ((((u16) x) * 3u) >> 16) == 0) {
-                    func_02047c30(param_1, 0x461);
-                } else {
-                    func_02047c30(param_1, 0x457);
-                }
-                break;
-        }
+        func_02047c30(param_1, 0x468);
         return 1;
     }
     iVar3 = func_02031a70(param_1);
     iVar5 = func_02031a70(param_1);
-    iVar4 = func_0201516c((s32 *) (param_1 + 732), aiStack_38, aiStack_2c);
-    uVar7 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
-    if (iVar4 < ((s32) (((s64) (uVar7) * (1640) + 0x800) >> 12))) {
+    iVar4 = func_0201516c((s32 *) (param_1 + 0x360), aiStack_38, aiStack_2c);
+    uVar6 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
+    if (iVar4 < ((s32) (((s64) (uVar6) * (2050) + 0x800) >> 12))) {
         switch (param_2) {
             case 1:
                 func_02047c30(param_1, 0x466);
                 break;
             case 2:
-                func_02047c30(param_1, 0x456);
+                func_02047c30(param_1, 0x455);
                 break;
             case 3:
-                func_02047c30(param_1, 0x457);
+                pp  = data_0214a674;
+                x   = *pp * 0x10dcd + 1;
+                *pp = x;
+                if ((u16) ((((u16) x) * 3u) >> 16) == 0) {
+                    func_02047c30(param_1, 0x459);
+                } else {
+                    func_02047c30(param_1, 0x456);
+                }
+                break;
+        }
+        return 1;
+    }
+    iVar3 = func_02031a70(param_1);
+    iVar5 = func_02031a70(param_1);
+    iVar4 = func_0201516c((s32 *) (param_1 + 0x39c), aiStack_38, aiStack_2c);
+    uVar6 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
+    if (iVar4 < ((s32) (((s64) (uVar6) * (2050) + 0x800) >> 12))) {
+        switch (param_2) {
+            case 1:
+                func_02047c30(param_1, 0x466);
+                break;
+            case 2:
+                func_02047c30(param_1, 0x455);
+                break;
+            case 3:
+                pp  = data_0214a674;
+                x   = *pp * 0x10dcd + 1;
+                *pp = x;
+                if ((u16) ((((u16) x) * 3u) >> 16) == 0) {
+                    func_02047c30(param_1, 0x460);
+                } else {
+                    func_02047c30(param_1, 0x456);
+                }
+                break;
+        }
+        return 1;
+    }
+    iVar3 = func_02031a70(param_1);
+    iVar5 = func_02031a70(param_1);
+    iVar4 = func_0201516c((s32 *) (param_1 + 0x2f4), aiStack_38, aiStack_2c);
+    uVar7 = ((s32) (((s64) (iVar5) * (iVar3) + 0x800) >> 12));
+    if (iVar4 < ((s32) (((s64) (uVar7) * (1640) + 0x800) >> 12))) {
+        switch (param_2) {
+            case 1:
+                func_02047c30(param_1, 0x465);
+                break;
+            case 2:
+                func_02047c30(param_1, 0x455);
+                break;
+            case 3:
+                func_02047c30(param_1, 0x456);
                 break;
         }
         return 1;

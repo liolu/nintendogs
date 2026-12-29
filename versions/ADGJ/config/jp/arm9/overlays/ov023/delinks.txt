@@ -23,18 +23,6 @@ src/auto/func_ov023_02157424.c:
     complete
     .text       start:0x02157424 end:0x02157454
 
-src/auto/func_ov023_02157454.c:
-    .text       start:0x02157454 end:0x02157644
-
-src/auto/func_ov023_02156a60.c:
-    .text       start:0x02156a60 end:0x02156dbc
-
-src/auto/func_ov023_02156dbc.c:
-    .text       start:0x02156dbc end:0x02156f28
-
-src/auto/func_ov023_0215714c.c:
-    .text       start:0x0215714c end:0x02157354
-
 src/auto/func_ov023_02157354.c:
     complete
     .text       start:0x02157354 end:0x02157420

@@ -11,8 +11,7 @@ extern s32 func_ov003_02166854(int, s32);
 extern s32 func_0203eb18(int);
 extern void func_02047c30(int, s32);
 
-void func_ov003_02165468(int param_1)
-{
+void func_ov003_02165468(int param_1) {
     s32 iVar1;
 
     iVar1 = func_02039230();

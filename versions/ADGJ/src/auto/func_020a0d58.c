@@ -1,6 +1,8 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0206053c from children-of-mana/src/donor/func_0206053c.c (close code in another game of this workspace), adapted by gamesim.py */
-/* there: func_020656d4 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0206/func_020656d4.c (license: MIT), reused by tools/donor_match.py */
+/* func_0206053c from children-of-mana/src/donor/func_0206053c.c (close code in another game of this workspace), adapted by
+ * gamesim.py */
+/* there: func_020656d4 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0206/func_020656d4.c (license: MIT),
+ * reused by tools/donor_match.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

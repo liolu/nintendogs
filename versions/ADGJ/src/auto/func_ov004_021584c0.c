@@ -1,5 +1,6 @@
 /* compiler: 1.2/base */
-/* func_ov005_0215da28 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base */
+/* func_ov005_0215c868 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_021554c8;
@@ -19,11 +20,11 @@ void func_ov004_021584c0(u8 *param_1, int *param_2, int param_3) {
     int aiStack_24[3];
 
     if ((*(u16 *) (data_021554c8 + 0x84) & 1) == 0) {
-        *(u16 *) (param_1 + 0x11a) = *(u16 *) (param_1 + 0x11a) + 1;
+        *(u16 *) (param_1 + 0x128) = *(u16 *) (param_1 + 0x128) + 1;
     } else {
-        *(u16 *) (param_1 + 0x11a) = 0;
+        *(u16 *) (param_1 + 0x128) = 0;
     }
-    *(u16 *) (param_1 + 0x11c) = *(u16 *) (param_1 + 0x11c) + 1;
+    *(u16 *) (param_1 + 0x12a) = *(u16 *) (param_1 + 0x12a) + 1;
     iVar6                      = *(s16 *) (data_021554c8 + 0x7a);
     if (iVar6 < 0 || *(s16 *) (data_0214b68c + 0x20) <= iVar6) {
         iVar4 = 0;
@@ -55,7 +56,7 @@ chkflag:
                 lVar1  = (s64) (s32) (t1 >> 12) * param_3 + 0x800;
             }
             if (iVar5 < (s32) (lVar1 >> 12)) {
-                *(u16 *) (param_1 + 0x11c) = 0;
+                *(u16 *) (param_1 + 0x12a) = 0;
             }
         }
     }
@@ -68,10 +69,10 @@ chkflag:
         iVar4 = -iVar4;
     }
     if (iVar4 + iVar6 > 2) {
-        *(u16 *) (param_1 + 0x11e) = *(u16 *) (param_1 + 0x11e) + 1;
+        *(u16 *) (param_1 + 0x12c) = *(u16 *) (param_1 + 0x12c) + 1;
         return;
     }
-    if (*(u16 *) (param_1 + 0x11e) != 0) {
-        *(u16 *) (param_1 + 0x11e) = *(u16 *) (param_1 + 0x11e) - 1;
+    if (*(u16 *) (param_1 + 0x12c) != 0) {
+        *(u16 *) (param_1 + 0x12c) = *(u16 *) (param_1 + 0x12c) - 1;
     }
 }

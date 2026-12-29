@@ -8,8 +8,7 @@ extern void func_020786f4(s32 *p, s32 v);
 extern void func_02078590(s32 *p, s32 v);
 extern void func_0207f350(s32 *p, s32 v);
 
-void func_02087310(s32 *param_1, s32 param_2)
-{
+void func_02087310(s32 *param_1, s32 param_2) {
     s32 iVar1;
     s32 iVar2;
 

@@ -60,8 +60,7 @@ extern s32 func_020ef600(void);
 extern void func_020ae080(s32 a, s32 b);
 extern void func_0200ecb4(s32 a);
 
-void func_02122d38(Obj *o)
-{
+void func_02122d38(Obj *o) {
     s32 i;
     s32 j;
     s32 z;
@@ -76,10 +75,10 @@ void func_02122d38(Obj *o)
     o->a8 = 0;
     o->a0 = 0;
     o->a4 = o->a0;
-    i = 0;
-    z = i;
+    i     = 0;
+    z     = i;
     do {
-        j = i;
+        j          = i;
         o->pr[j].v = data_021327c4[j];
         i++;
         o->pr[j].z = z;
@@ -87,7 +86,7 @@ void func_02122d38(Obj *o)
     o->k34 = 0x64000;
     o->k38 = z;
     o->k3c = z;
-    i = z;
+    i      = z;
     do {
         o->z8c[i] = 0;
         i++;
@@ -119,14 +118,14 @@ void func_02122d38(Obj *o)
         } while (i < 4);
     }
 
-    *(s32 *)(data_021554e8 + 0xb3a0) = 4;
-    *(s32 *)(data_021554e8 + 0xb3a4) = 0;
+    *(s32 *) (data_021554e8 + 0xb3a0) = 4;
+    *(s32 *) (data_021554e8 + 0xb3a4) = 0;
     func_020de60c(0x17, data_0214939c, data_021493b4, data_021493cc, data_021493e4);
     o->k4c = func_020f34bc(2, 0x1b) << 12;
-    pb = data_02132798;
+    pb     = data_02132798;
     for (i = 0; i < 3; i++) {
         o->t40[i] = func_020f34bc(2, *pb) << 12;
-        diff = o->t40[i] - o->k4c;
+        diff      = o->t40[i] - o->k4c;
         o->t28[i] = diff / 20;
         pb++;
     }

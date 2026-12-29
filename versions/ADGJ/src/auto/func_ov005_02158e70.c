@@ -1,5 +1,6 @@
 /* compiler: 1.2/base */
-/* func_ov906_0215e404 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base */
+/* func_ov006_0215e404 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef s32 fx32;
@@ -20,9 +21,9 @@ typedef struct {
 } Obj;
 
 typedef struct {
-    u8 pad00[0x148];
-    s16 f148;        /* 0x148 */
-    u8 pad14a[0x26c - 0x14a];
+    u8 pad00[0xfc];
+    s16 f148;        /* 0xfc */
+    u8 pad14a[0x16e];
     VecFx32 f26c;    /* 0x26c */
     u8 pad278[0x2a0 - 0x278];
     VecFx32 f2a0;    /* 0x2a0 */
@@ -35,8 +36,8 @@ typedef struct {
 
 typedef struct {
     u32 seed;        /* 0x00 */
-    u8 pad04[0x70];
-    VecFx32 f74;     /* 0x74 */
+    u8 pad04[0x6c];
+    VecFx32 f74;     /* 0x70 */
 } Game;
 
 extern RangeTbl data_ov005_0216083c;
@@ -128,9 +129,9 @@ void func_ov005_02158e70(Dog *dog) {
         s32 v;
         v = func_0203178c(dog, 2);
         if (v < RandMax(1000)) {
-            func_02047c30(dog, 0x4ed);
-        } else {
             func_02047c30(dog, 0x4ec);
+        } else {
+            func_02047c30(dog, 0x4eb);
         }
         return;
     }

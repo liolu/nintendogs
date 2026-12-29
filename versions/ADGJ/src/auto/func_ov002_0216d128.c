@@ -1,4 +1,5 @@
 /* compiler: 1.2/base */
+/* compiler: 1.2/base */
 /* func_ov003_02172700 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
@@ -16,7 +17,7 @@ u32 func_ov002_0216d128(u8 *param_1) {
     u16 *psVar3;
     u8 bVar1;
 
-    iVar2 = func_ov002_0216f2a4(param_1, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 10);
+    iVar2 = func_ov002_0216f2a4(param_1, 0, 0x1ed, 0x1ee, 0x1f9, 0x1fa, 10);
     if (iVar2 == 0) {
         return (u32) iVar2;
     }

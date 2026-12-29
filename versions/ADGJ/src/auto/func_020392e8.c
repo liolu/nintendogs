@@ -1,5 +1,6 @@
 /* compiler: 1.2/base */
-/* func_0202fd8c from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base */
+/* func_02039704 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 data_02136a28[];
@@ -29,13 +30,13 @@ s32 func_020392e8(u8 *param_1, u32 param_2) {
     u32 uVar6;
     int cVar1;
 
-    if (*(u16 *) (param_1 + 0x104) != 0) {
+    if (*(u16 *) (param_1 + 0x112) != 0) {
         return func_020395dc(param_1, param_2);
     }
-    x = *(s16 *) (0x152 + param_1);
+    x = *(s16 *) (0x150 + param_1);
     if (20 <= x && x <= 22) {
         f                         = 1;
-        *(u16 *) (param_1 + 0xea) = 0x260;
+        *(u16 *) (param_1 + 0xe8) = 0x260;
     } else {
         f = 0;
     }
@@ -54,7 +55,7 @@ s32 func_020392e8(u8 *param_1, u32 param_2) {
 LZ:
     if (f2 != 0) {
         uVar5 = (u16) (x - 12);
-        bp    = *(u8 *) (param_1 + 0xa5);
+        bp    = *(u8 *) (param_1 + 0xc4);
         if (uVar5 < 79) {
             goto LB0;
         }
@@ -65,13 +66,13 @@ LZ:
     LB0:
         iVar5 = (bp * 10) + *(s32 *) (data_02136a28 + uVar5 * 4);
     LC0:
-        if (iVar5 != 0 && *(s16 *) (param_1 + 0xea) == *(s16 *) (iVar5 + 8) &&
-            *(s8 *) (param_1 + 0x88) == *(s8 *) (*(u8 **) data_0214a674 + 7) && *(u8 *) (4 + iVar5) == 0) {
-            *(u16 *) (param_1 + 0xea) = param_2;
+        if (iVar5 != 0 && *(s16 *) (param_1 + 0xe8) == *(s16 *) (iVar5 + 8) &&
+            *(s8 *) (param_1 + 0x88) == *(s8 *) (*(u8 **) data_0214a674 + 12) && *(u8 *) (4 + iVar5) == 0) {
+            *(u16 *) (param_1 + 0xe8) = param_2;
             return 1;
         }
     }
-    cVar1 = *(s8 *) (param_1 + 0x8b);
+    cVar1 = *(s8 *) (param_1 + 0xa4);
     if (cVar1 == 3) {
         goto C3;
     }
@@ -82,7 +83,7 @@ LZ:
         goto C5;
     }
     {
-        u8 *r9p = *(u8 **) (param_1 + 0x9e8);
+        u8 *r9p = *(u8 **) (param_1 + 0x9e4);
         if (*(s16 *) (r9p + 38) < 1000) {
             return func_0203b0d0(param_1, param_2);
         }
@@ -92,15 +93,15 @@ LZ:
         return func_0203b7e8(param_1, param_2);
     }
 C3: {
-    u8 *r4p = *(u8 **) (param_1 + 0x9e8);
-    if (*(s16 *) (36 + r4p) <= (*(u16 *) (data_0213771c + *(s8 *) (0x8d + param_1) * 2) + 240)) {
+    u8 *r4p = *(u8 **) (param_1 + 0x9e4);
+    if (*(s16 *) (36 + r4p) <= (*(u16 *) (data_0213771c + *(s8 *) (0xa6 + param_1) * 2) + 240)) {
         goto C3b;
     }
     Q          = *(u8 **) data_0214a674;
     xv         = *(u32 *) Q * 0x10dcd + 1;
     uVar5      = (u16) xv * 1500;
     *(u32 *) Q = xv;
-    if ((u16) (uVar5 >> 16) > *(u16 *) (data_02137744 + *(s8 *) (param_1 + 0x8d) * 2)) {
+    if ((u16) (uVar5 >> 16) > *(u16 *) (data_02137744 + *(s8 *) (param_1 + 0xa6) * 2)) {
         return func_0203a9c8(param_1, param_2);
     }
     return func_0203b7e8(param_1, param_2);
@@ -109,7 +110,7 @@ C3b:
     xv         = *(u32 *) Q * 0x10dcd + 1;
     *(u32 *) Q = xv;
     uVar6      = (u32) (u16) (u32) xv * 1000;
-    if ((u16) (uVar6 >> 16) > *(u16 *) (data_02137744 + *(s8 *) (param_1 + 0x8d) * 2)) {
+    if ((u16) (uVar6 >> 16) > *(u16 *) (data_02137744 + *(s8 *) (param_1 + 0xa6) * 2)) {
         return func_0203a9c8(param_1, param_2);
     }
     return func_0203b7e8(param_1, param_2);
@@ -117,7 +118,7 @@ C3b:
 C4:
     return func_0203a5d8(param_1, param_2);
 C5: {
-    u8 *r12p = *(u8 **) (0x9e8 + param_1);
+    u8 *r12p = *(u8 **) (0x9e4 + param_1);
     if (*(s16 *) (r12p + 28) > (s32) (*(u16 *) (data_02137620 + (*(u8 *) (0x11 + r12p) - 1) * 2) + 1000)) {
         return func_0203993c(param_1, param_2);
     }

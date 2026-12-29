@@ -1,3 +1,5 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 #include "m2c.h"
 
 #include "globals.h"
@@ -19,22 +21,22 @@ asm void func_021017e0(void) {
     add r2, sp, #0x8
     mov r4, #0x1
     mov r3, #0x0
-L_02101808:
+L_020cd044:
     add r0, r10, r3
     ldrb r1, [r2, #0x0]
     ldrb r0, [r0, #0x8]
     cmp r1, r0
     movne r4, #0x0
-    bne L_02101838
+    bne L_020cd074
     add r0, r3, #0x1
     mov r0, r0, lsl #0x10
     mov r3, r0, asr #0x10
     cmp r3, #0x6
     add r2, r2, #0x1
-    blt L_02101808
-L_02101838:
+    blt L_020cd044
+L_020cd074:
     cmp r4, #0x0
-    beq L_02101a04
+    beq L_020cd240
     bl func_020b0fbc
     ldr r4, [r10, #0x4]
     ldr r2, [r10, #0x0]
@@ -52,7 +54,7 @@ L_02101838:
     ldrb r6, [r10, #0x10]
     ldrb r5, [r10, #0xf]
     ldrb r4, [r10, #0xe]
-    bne L_02101918
+    bne L_020cd154
     ldr r0, [r9, #0x0]
     mov lr, #0x180
     mul r1, r0, lr
@@ -69,7 +71,7 @@ L_02101838:
     add r0, r11, r1
     cmp r2, r0
     movlt r5, r7
-    blt L_02101b2c
+    blt L_020cd368
     add r0, sp, #0x10
     mov r1, r9
     bl func_02101bdc
@@ -88,8 +90,8 @@ L_02101838:
     sub r2, r5, r2
     mla r7, r0, r1, r2
     mov r5, r7, asr #0x1f
-    b L_02101b2c
-L_02101918:
+    b L_020cd368
+L_020cd154:
     subs r0, r0, lr
     str r0, [sp, #0x0]
     sbc r0, r1, ip
@@ -120,7 +122,7 @@ L_02101918:
     cmp r1, r0
     movlt r1, #0x0
     movlt r2, r1
-    blt L_021019dc
+    blt L_020cd218
     add r0, sp, #0x10
     mov r1, r9
     bl func_02101bdc
@@ -139,7 +141,7 @@ L_02101918:
     sub r2, r5, r2
     mla r1, r0, r1, r2
     mov r2, r1, asr #0x1f
-L_021019dc:
+L_020cd218:
     ldr r0, [sp, #0x0]
     subs r7, r1, r0
     ldr r0, [sp, #0x4]
@@ -149,8 +151,8 @@ L_021019dc:
     sbcs r0, r5, r1
     movlt r7, r1
     movlt r5, r1
-    b L_02101b2c
-L_02101a04:
+    b L_020cd368
+L_020cd240:
     bl func_020b0fbc
     mov r4, r0
     add r0, sp, #0x20
@@ -203,7 +205,7 @@ L_02101a04:
     cmp r2, r1
     movlt r7, #0x0
     movlt r5, r7
-    blt L_02101b2c
+    blt L_020cd368
     mov r1, r9
     bl func_02101bdc
     ldr r2, =data_021569f4
@@ -225,11 +227,11 @@ L_02101a04:
     sub r2, r3, r2
     mla r7, r0, r1, r2
     mov r5, r7, asr #0x1f
-L_02101b2c:
+L_020cd368:
     mov r1, #0x0
     subs r0, r1, r7
     sbcs r0, r1, r5
-    blt L_02101bbc
+    blt L_020cd3f8
     mov r7, r1
     mov r5, r1
     bl func_020b0fbc
@@ -262,7 +264,7 @@ L_02101b2c:
     swpb r0, r0, [r3]
     ldr r0, [r9, #0x0]
     swpb r0, r0, [r2]
-L_02101bbc:
+L_020cd3f8:
     mov r0, r7
     mov r1, r5
     add sp, sp, #0xc4
