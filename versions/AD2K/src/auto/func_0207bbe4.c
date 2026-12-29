@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* compiler: 1.2/sp2p3 */
-/* OS_GetInitArenaHi from seiken-densetsu-heroes-of-mana/src/auto/OS_GetInitArenaHi.c (close code in another game of this workspace), adapted by gamesim.py */
+/* OS_GetInitArenaHi from seiken-densetsu-heroes-of-mana/src/auto/OS_GetInitArenaHi.c (close code in another game of this
+ * workspace), adapted by gamesim.py */
 typedef unsigned char u8;
 typedef long s32;
 typedef unsigned long u32;

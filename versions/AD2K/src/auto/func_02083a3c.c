@@ -1,6 +1,7 @@
 /* compiler: 1.2/base */
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02100650 from sims-2-the/src/donor/func_02100650.c (close code in another game of this workspace), adapted by gamesim.py */
+/* func_02100650 from sims-2-the/src/donor/func_02100650.c (close code in another game of this workspace), adapted by
+ * gamesim.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

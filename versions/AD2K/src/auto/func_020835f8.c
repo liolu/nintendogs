@@ -5,8 +5,8 @@ typedef unsigned char u8;
 typedef int s32;
 extern u32 func_020835f8(const char *name, s32 nameLen);
 
-/* func_02060548_usa from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fs/fs_archive.c (license: none), reused by
- * tools/donor_match.py */
+/* func_02060548_usa from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fs/fs_archive.c (license: none),
+ * reused by tools/donor_match.py */
 u32 func_020835f8(const char *name, s32 nameLen) {
     u32 ret = 0;
     if (nameLen <= 3) {

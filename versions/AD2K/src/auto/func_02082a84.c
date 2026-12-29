@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0200a9d0 from atama-de-do-kotencotenco/src/donor/func_0200a9d0.c (close code in another game of this workspace), adapted by gamesim.py */
+/* func_0200a9d0 from atama-de-do-kotencotenco/src/donor/func_0200a9d0.c (close code in another game of this workspace),
+ * adapted by gamesim.py */
 typedef unsigned int u32;
 typedef unsigned char u8;
 int func_02082a84(const char *a, const char *b, u32 len) {

@@ -86,7 +86,7 @@ struct FSFile {
             union {
                 FSFileID *file;
             } result;
-                FSDirPos *dir;
+            FSDirPos *dir;
         } findPath;
         FSGetPathInfo getPath;
     } arg;

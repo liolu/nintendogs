@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp2p3 */
-/* func_020a458c from sims-2-the-castaway/src/donor/func_020a458c.c (close code in another game of this workspace), adapted by gamesim.py */
+/* func_020a458c from sims-2-the-castaway/src/donor/func_020a458c.c (close code in another game of this workspace), adapted by
+ * gamesim.py */
 typedef unsigned long u32;
 typedef int BOOL;
 typedef void (*MIDmaCallback)(void *);

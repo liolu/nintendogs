@@ -15,8 +15,7 @@ int func_0207b640(char *q, void *msg, int flags) {
         }
         func_0207ace8(q);
     }
-    (*(void ***) (q + 0x10))[(int) (_s32_div_f(*(int *) (q + 0x18) + *(int *) (q + 0x1c), *(int *) (q + 0x14)) >> 32)] =
-        msg;
+    (*(void ***) (q + 0x10))[(int) (_s32_div_f(*(int *) (q + 0x18) + *(int *) (q + 0x1c), *(int *) (q + 0x14)) >> 32)] = msg;
     *(int *) (q + 0x1c) = *(int *) (q + 0x1c) + 1;
     func_0207ac68(q + 8);
     func_0207c428(enabled);

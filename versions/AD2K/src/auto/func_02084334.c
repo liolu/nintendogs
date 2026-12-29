@@ -1,5 +1,6 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02013084 from thrillville-off-the-rails/src/donor/func_02013084.c (close code in another game of this workspace), adapted by gamesim.py */
+/* func_02013084 from thrillville-off-the-rails/src/donor/func_02013084.c (close code in another game of this workspace),
+ * adapted by gamesim.py */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long u32;

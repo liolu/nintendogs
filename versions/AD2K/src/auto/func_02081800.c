@@ -23,7 +23,9 @@ typedef struct {
 
 typedef struct Canvas Canvas;
 
-typedef struct { u16 v; } Align;
+typedef struct {
+    u16 v;
+} Align;
 
 extern s32 func_020816f4(Font *font, const u16 *str, s32 hspace);
 extern s32 func_020816c8(Font *font, const u16 *str, s32 vspace);
@@ -34,8 +36,7 @@ extern void func_02081750(Font *font, const u16 *str, s32 *w, s32 hspace);
 extern s32 func_02081c40(Font *font, u16 ch);
 extern void func_02081a10(Font *font, Canvas *cv, s32 x, s32 y, u16 code, u32 color);
 
-void func_02081800(Font *font, Canvas *cv, Align h, Align v, s32 hspace, s32 vspace, const u16 *str, u32 color)
-{
+void func_02081800(Font *font, Canvas *cv, Align h, Align v, s32 hspace, s32 vspace, const u16 *str, u32 color) {
     s32 w;
     s32 hgt;
     s32 x;
@@ -44,10 +45,10 @@ void func_02081800(Font *font, Canvas *cv, Align h, Align v, s32 hspace, s32 vsp
     s32 lineW;
     u16 ch;
 
-    w = func_020816f4(font, str, hspace);
+    w   = func_020816f4(font, str, hspace);
     hgt = func_020816c8(font, str, vspace);
-    x = func_02081ee4(h, w);
-    y = func_02081e9c(v, hgt);
+    x   = func_02081ee4(h, w);
+    y   = func_02081e9c(v, hgt);
     x += func_020819d4(h, w);
     baseX = x;
     func_02081750(font, str, &lineW, hspace);

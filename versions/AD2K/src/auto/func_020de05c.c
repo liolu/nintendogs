@@ -2,15 +2,18 @@
 /* func_020dcfa4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-typedef struct { s32 w[4]; } Slot;
-typedef struct { s32 w[6]; } Ent;
+typedef struct {
+    s32 w[4];
+} Slot;
+typedef struct {
+    s32 w[6];
+} Ent;
 typedef volatile s32 vs32;
 
 extern s32 func_020dd360(u8 *p, Ent *e);
 extern s32 func_020dc6c4(u8 *p, Ent *e);
 
-u8 *func_020de05c(u8 *param_1, u8 *param_2)
-{
+u8 *func_020de05c(u8 *param_1, u8 *param_2) {
     s32 k;
     s32 pos;
     s32 cnt;
@@ -27,9 +30,9 @@ u8 *func_020de05c(u8 *param_1, u8 *param_2)
     s32 v;
     u32 uv;
 
-    arr = (Ent *)(param_2 + 148);
-    tab = (Slot *)(param_2 + 8);
-    cnt = 0;
+    arr   = (Ent *) (param_2 + 148);
+    tab   = (Slot *) (param_2 + 8);
+    cnt   = 0;
     scale = 0;
     for (i = 0; i < 8; i++) {
         tab[i].w[0] = -1;
@@ -41,13 +44,13 @@ u8 *func_020de05c(u8 *param_1, u8 *param_2)
     tab[8].w[1] = -1;
 
     ui = 0;
-    if (ui < *(u32 *)param_2) {
+    if (ui < *(u32 *) param_2) {
         zero = 0;
-        e = arr;
+        e    = arr;
         do {
             if (e->w[0] != 0) {
                 if (e->w[1] != 0) {
-                    d = func_020dd360(param_1, e);
+                    d       = func_020dd360(param_1, e);
                     e->w[3] = d;
                     e->w[4] = zero;
                     if (d >= 2048) {
@@ -59,7 +62,7 @@ u8 *func_020de05c(u8 *param_1, u8 *param_2)
                                     if (k > pos) {
                                         do {
                                             if (k < 8) {
-                                                pk = (Slot *)((u32)tab + (u32)k * 16);
+                                                pk  = (Slot *) ((u32) tab + (u32) k * 16);
                                                 *pk = *(pk - 1);
                                             }
                                             k--;
@@ -80,13 +83,13 @@ u8 *func_020de05c(u8 *param_1, u8 *param_2)
             }
             ui++;
             e++;
-        } while (ui < *(u32 *)param_2);
+        } while (ui < *(u32 *) param_2);
     }
 
     tab[8].w[0] = cnt;
-    uv = *(u16 *)(*(u8 **)(param_1 + 0x14));
+    uv          = *(u16 *) (*(u8 **) (param_1 + 0x14));
     if (uv > 8000) {
-        scale = scale + (((s32)(uv - 8000) / 500) << 10);
+        scale = scale + (((s32) (uv - 8000) / 500) << 10);
         if (scale > 10240) {
             scale = 10240;
         }
@@ -96,7 +99,7 @@ u8 *func_020de05c(u8 *param_1, u8 *param_2)
         v = func_020dc6c4(param_1, &arr[tab[i].w[0]]);
         v += scale;
         if (v >= 17408) {
-            tab[i].w[2] = v;
+            tab[i].w[2]           = v;
             arr[tab[i].w[0]].w[4] = v;
         }
     }
@@ -106,7 +109,7 @@ u8 *func_020de05c(u8 *param_1, u8 *param_2)
         if (tab[i].w[2] != 0) {
             d = tab[i].w[1];
             nz++;
-            tab[i].w[3] = tab[i].w[2] + ((d + (s32)((u32)(d >> 2) >> 29)) >> 3);
+            tab[i].w[3] = tab[i].w[2] + ((d + (s32) ((u32) (d >> 2) >> 29)) >> 3);
         }
     }
 
@@ -117,7 +120,7 @@ u8 *func_020de05c(u8 *param_1, u8 *param_2)
             if (k < tab[8].w[0]) {
                 do {
                     if (tab[i].w[3] < tab[k].w[3]) {
-                        tmp = tab[i];
+                        tmp    = tab[i];
                         tab[i] = tab[k];
                         tab[k] = tmp;
                     }
@@ -131,7 +134,7 @@ u8 *func_020de05c(u8 *param_1, u8 *param_2)
     if (nz == 0) {
         goto else_arm;
     }
-    if (tab[0].w[3] >= *(s32 *)(param_2 + 4) + 0x4800) {
+    if (tab[0].w[3] >= *(s32 *) (param_2 + 4) + 0x4800) {
         goto then_arm;
     }
 else_arm:
