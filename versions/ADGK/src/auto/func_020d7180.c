@@ -5,17 +5,16 @@
 extern s32 data_0215caf8;
 extern s32 data_0215cafc;
 
-u32 func_020d7180(u8 *p)
-{
+u32 func_020d7180(u8 *p) {
     s32 v;
-    if (*(u16 *)(p + 2) != 0) {
+    if (*(u16 *) (p + 2) != 0) {
         goto nz;
     }
-    if (*(u16 *)(p + 4) != 10) {
+    if (*(u16 *) (p + 4) != 10) {
         goto ret1;
     }
     data_0215cafc = 0;
-    v = data_0215caf8;
+    v             = data_0215caf8;
     if (v == 8) {
         data_0215caf8 = 9;
     } else if (v == 4) {
@@ -24,7 +23,7 @@ u32 func_020d7180(u8 *p)
 ret1:
     return 1;
 nz:
-    if (*(u16 *)(p + 4) == 10) {
+    if (*(u16 *) (p + 4) == 10) {
         data_0215cafc = 0;
     }
     return 0;

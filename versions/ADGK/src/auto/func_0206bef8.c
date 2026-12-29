@@ -61,8 +61,8 @@ extern UnkSndPlayerGroupState data_02154544[32];
 extern void func_020787fc(UnkFndList *list, u16 offset);
 extern void func_02078768(UnkFndList *list, void *object);
 
-/* func_02073598_usa from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/snd/snd_player_init.c (license: none),
- * reused by tools/donor_match.py */
+/* func_02073598_usa from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/snd/snd_player_init.c (license:
+ * none), reused by tools/donor_match.py */
 void func_0206bef8(void) {
     int i;
     UnkSndSeqPlayer *player;
