@@ -8,3 +8,4 @@ func_ov010_02156fd0 kind:function(arm,size=0xe0) addr:0x02156fd0
 func_ov010_021570b0 kind:function(arm,size=0x4) addr:0x021570b0
 data_ov010_021570c0 kind:data(any) addr:0x021570c0
 data_ov010_021570e0 kind:bss addr:0x021570e0
+data_ov010_021570f4 kind:bss addr:0x021570f4 ambiguous

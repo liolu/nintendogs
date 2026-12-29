@@ -1,0 +1,80 @@
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
+/* func_020e9a54 from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+extern u32 data_02149f90;
+extern u8 data_027c0c5c[];
+extern u8 data_027c0c6c[];
+extern u8 data_027c0c68[];
+extern u8 data_027c0c60[];
+extern u8 data_027c0c58[];
+extern void func_0200dbc8(s32 a);
+
+static inline u8 SwapByte(u32 v, vu8 *p) {
+    u8 old;
+    *(u8 *) (p) = (u8) (v);
+    return old;
+}
+
+static inline u32 SwapByteU(u32 v, vu8 *p) {
+    u32 old;
+    *(u8 *) (p) = (u8) (v);
+    return old;
+}
+
+void func_021115c0(void) {
+    u8 cVar1;
+    u32 uVar4;
+    u32 uVar6;
+    s32 iVar5;
+
+    iVar5                  = (s32) data_02149f90;
+    cVar1                  = *(u8 *) data_027c0c5c;
+    uVar6                  = *(u32 *) (iVar5 + 0x2c);
+    *(u32 *) data_027c0c6c = uVar6;
+    uVar4                  = *(u32 *) (iVar5 + 0x30);
+    *(u32 *) data_027c0c68 = uVar4;
+    if (cVar1 == 0) {
+        goto c0;
+    }
+    if (cVar1 == 1) {
+        goto c1;
+    }
+    if (cVar1 == 2) {
+        SwapByte(1, (vu8 *) data_027c0c60);
+    }
+    goto tail;
+c0:
+    if (uVar6 < 6) {
+        SwapByte(3, (vu8 *) data_027c0c60);
+    } else if (uVar6 < 7) {
+        SwapByte(0, (vu8 *) data_027c0c60);
+    } else if (uVar6 < 0x12) {
+        SwapByte(1, (vu8 *) data_027c0c60);
+    } else if (uVar6 < 0x13) {
+        SwapByte(2, (vu8 *) data_027c0c60);
+    } else {
+        SwapByte(3, (vu8 *) data_027c0c60);
+    }
+    goto tail;
+c1:
+    if (uVar6 < 6) {
+        SwapByte(3, (vu8 *) data_027c0c60);
+    } else if (uVar6 < 7 && uVar4 < 0x1e) {
+        SwapByte(3, (vu8 *) data_027c0c60);
+    } else if (uVar6 < 0x12) {
+        SwapByte(1, (vu8 *) data_027c0c60);
+    } else if (uVar6 < 0x13 && *(u32 *) data_027c0c68 < 0x1e) {
+        SwapByte(1, (vu8 *) data_027c0c60);
+    } else {
+        SwapByte(3, (vu8 *) data_027c0c60);
+    }
+tail:
+    if (*(s8 *) data_027c0c60 == *(s8 *) data_027c0c58) {
+        (u32)(s32) * (s8 *) data_027c0c58;
+        return;
+    }
+    func_0200dbc8((s32) (u16) (s32) * (s8 *) data_027c0c60);
+    SwapByteU(*(s8 *) data_027c0c60, (vu8 *) data_027c0c58);
+    return;
+}

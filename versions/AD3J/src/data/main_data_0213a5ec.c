@@ -1,6 +1,3 @@
-/* compiler: 2.0/sp1p5 */
 #include "m2c.h"
-
-u32 data_0213a5ec[1] = {
-    0x00000008
-};
+extern u8 data_02155d98_usa[];
+u32 data_0213a5ec[1] = {0x00000008};

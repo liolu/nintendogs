@@ -12,8 +12,6 @@ extern u8 data_0213de60[];
 extern u8 data_0213de68[];
 extern u8 data_0213de70[];
 
-u32 data_0213de78[10] = {
-    (u32)&data_0213de70, (u32)&data_0213de28, (u32)&data_0213de58, (u32)&data_0213de38,
-    (u32)&data_0213de50, (u32)&data_0213de68, (u32)&data_0213de40, (u32)&data_0213de48,
-    (u32)&data_0213de30, (u32)&data_0213de60
-};
+u32 data_0213de78[10] = {(u32) &data_0213de70, (u32) &data_0213de28, (u32) &data_0213de58, (u32) &data_0213de38,
+                         (u32) &data_0213de50, (u32) &data_0213de68, (u32) &data_0213de40, (u32) &data_0213de48,
+                         (u32) &data_0213de30, (u32) &data_0213de60};

@@ -3,8 +3,5 @@
 
 extern u8 func_02011ddc[];
 extern u8 func_02011df4[];
-extern u8 func_02011e0c[];
 
-u32 data_02135fec[3] = {
-    (u32)&func_02011e0c, (u32)&func_02011df4, (u32)&func_02011ddc
-};
+u32 data_02135fec[3] = {0x02011E0C, (u32) &func_02011df4, (u32) &func_02011ddc};

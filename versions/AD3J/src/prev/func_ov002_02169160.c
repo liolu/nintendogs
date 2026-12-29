@@ -1,0 +1,11 @@
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
+
+extern void func_02030544(void *);
+extern void func_0202f400(void *);
+
+void func_ov002_02169160(void *arg0) {
+    *(s16 *) ((u8 *) arg0 + 0x150) = 0x84;
+    func_02030544(arg0);
+    func_0202f400(arg0);
+}

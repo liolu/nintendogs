@@ -1,0 +1,20 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_0215c84c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+static inline u8 SwapByte(u32 v, u8 *p) {
+    u8 old;
+    *(u8 *) p = (u8) v;
+    return old;
+}
+
+void func_ov003_021572ac(void) {
+    u8 *g = data_ov003_0216ac60;
+    u32 r = (s8) *g;
+    if (r == 2) {
+        u8 *q = g + 0x3000;
+        r     = SwapByte(1, (u8 *) (q + 0x6cc));
+    }
+}

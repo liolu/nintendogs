@@ -1,0 +1,156 @@
+/* compiler: 1.2/base */
+/* func_ov006_02164fb0 from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    s8 x, y;
+} Off;
+typedef struct {
+    s16 x, y;
+} Pos;
+
+typedef struct {
+    u8 count;            /* 0x000 */
+    u8 pad0[41];
+    s16 cnt[20];         /* 0x02a */
+    s8 t2[20];           /* 0x052 */
+    s8 m[20][2];         /* 0x066 */
+    s8 n[20][2];         /* 0x08e */
+    Pos pos[20];         /* 0x0b6 */
+    u8 w[20];            /* 0x106 */
+    u8 p11a[20][2];      /* 0x11a */
+    u8 rr[20];           /* 0x142 */
+    u8 pad1[2];
+    u32 c158;            /* 0x158 */
+    u32 c15c;            /* 0x15c */
+    u8 pad2[36];
+    u32 f184;            /* 0x184 */
+} Work;
+
+typedef struct {
+    u8 pad[0x66];
+    s16 r;
+    u8 pad68[2];
+    s16 flag;
+} ObjB;
+typedef struct {
+    u8 pad[0xc];
+    s32 v;
+} ObjX;
+typedef struct {
+    u8 pad[0xa54];
+    u32 v;
+} ObjG;
+
+typedef struct {
+    u32 f0;
+    u16 a4;
+    s16 x6;
+    s16 y8;
+    u16 z10;
+    u16 z12;
+} Blk;
+
+extern Work *data_ov005_02160c04;
+extern s16 *data_021554a8;
+extern ObjB *data_021554c8;
+extern ObjX *data_021554ac;
+extern ObjG *data_021554e8;
+extern Off data_ov005_02160730[][8][2];
+
+extern void *func_01ffda04(s16 i);
+extern void func_02030fa8(void *e, s32 *out);
+extern void func_020ec3d0(u32 a, u32 b, u32 c, Blk *d, s32 e, s32 f);
+
+void func_ov005_0215fa0c(void) {
+    s32 selI;
+    s32 selJ;
+    s32 i;
+    s32 j;
+    s32 none;
+    Blk blk;
+    s32 out[3];
+
+    selI = -1;
+    selJ = -1;
+    if (data_ov005_02160c04->f184 == 0) {
+        return;
+    }
+    if (*data_021554a8 != 0) {
+        for (i = 0; i < data_ov005_02160c04->count; i++) {
+            none = 1;
+            for (j = 0; j < 2; j++) {
+                s32 m;
+                if (data_021554c8->flag == 1) {
+                    continue;
+                }
+                m = data_ov005_02160c04->m[i][j];
+                if (m != data_021554c8->r) {
+                    continue;
+                }
+                selI = i;
+                selJ = j;
+                data_ov005_02160c04->cnt[i]++;
+                none = 0;
+            }
+            if (none) {
+                data_ov005_02160c04->cnt[i] = 0;
+            }
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        void *e = func_01ffda04(i);
+        if (e == NULL) {
+            continue;
+        }
+        func_02030fa8(e, out);
+        blk.x6  = out[0] * 132 / data_021554ac->v + 128;
+        blk.y8  = out[2] * 100 / data_021554ac->v + 96;
+        blk.f0  = 1;
+        blk.z10 = 0;
+        blk.z12 = 0;
+        blk.a4  = 1;
+        func_020ec3d0(data_ov005_02160c04->c15c, data_ov005_02160c04->c158, data_021554e8->v, &blk, 0, 40);
+    }
+    if (*data_021554a8 != 0) {
+        for (i = data_ov005_02160c04->count - 1; i >= 0; i--) {
+            for (j = 0; j < 2; j++) {
+                if (data_ov005_02160c04->m[i][j] < 0) {
+                    continue;
+                }
+                if (i == selI && j == selJ) {
+                    blk.f0 = ((data_ov005_02160c04->cnt[i] >> 4) & 1) ? 0 : 1;
+                } else {
+                    blk.f0 = 1;
+                }
+                blk.x6 =
+                    data_ov005_02160c04->pos[i].x +
+                    data_ov005_02160730[data_ov005_02160c04->t2[i]][data_ov005_02160c04->rr[i]][data_ov005_02160c04->n[i][j]]
+                        .x;
+                blk.y8 =
+                    data_ov005_02160c04->pos[i].y +
+                    data_ov005_02160730[data_ov005_02160c04->t2[i]][data_ov005_02160c04->rr[i]][data_ov005_02160c04->n[i][j]]
+                        .y;
+                blk.z10 = 0;
+                blk.z12 = 0;
+                blk.a4  = 1;
+                func_020ec3d0(data_ov005_02160c04->c15c, data_ov005_02160c04->c158, data_021554e8->v, &blk, 0,
+                              data_ov005_02160c04->p11a[i][j]);
+            }
+        }
+    }
+    for (i = data_ov005_02160c04->count - 1; i >= 0; i--) {
+        if (i == selI) {
+            blk.f0 = ((data_ov005_02160c04->cnt[i] >> 4) & 1) ? 0 : 1;
+        } else {
+            blk.f0 = 1;
+        }
+        blk.x6  = data_ov005_02160c04->pos[i].x;
+        blk.y8  = data_ov005_02160c04->pos[i].y;
+        blk.z10 = 0;
+        blk.z12 = 0;
+        blk.a4  = 1;
+        func_020ec3d0(data_ov005_02160c04->c15c, data_ov005_02160c04->c158, data_021554e8->v, &blk, 0,
+                      data_ov005_02160c04->w[i]);
+    }
+}

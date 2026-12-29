@@ -1,4 +1,4 @@
 /* compiler: 2.0/sp1p5 */
 #include "m2c.h"
 
-char data_ov005_02160978[24] = "%s:Ag_Tunnnel_a.nsbmd";
+u32 data_ov005_02160978[1] = {0x413A7325};

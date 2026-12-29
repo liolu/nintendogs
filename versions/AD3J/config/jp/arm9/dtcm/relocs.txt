@@ -1,4 +1,3 @@
-from:0x027c0804 kind:load to:0x01ffddc4 module:itcm
 from:0x027c0814 kind:load to:0x01ffdc64 module:itcm
 from:0x027c0824 kind:load to:0x020a7a0c module:main
 from:0x027c0828 kind:load to:0x020a79e0 module:main
