@@ -52,9 +52,6 @@ src/auto/func_ov001_021593f8.c:
     complete
     .text       start:0x021593f8 end:0x02159a64
 
-src/auto/func_ov001_02157fc8.c:
-    .text       start:0x02157fc8 end:0x021581d8
-
 src/auto/func_ov001_021581d8.c:
     complete
     .text       start:0x021581d8 end:0x021582ac

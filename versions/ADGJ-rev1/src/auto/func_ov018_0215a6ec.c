@@ -1,3 +1,5 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 #include "m2c.h"
 /* Uses instructions the compiler never generates: written in assembly. */
 extern void func_ov018_02158648();
@@ -15,7 +17,7 @@ asm void func_ov018_0215a6ec(void) {
     mov r0, r9
     bl func_ov018_021588f8
     cmp r0, #0x0
-    beq L_0215626c
+    beq L_0215cbb0
     ldrh r2, [r0, #0x20]
     add r1, r0, #0x1
     bic r2, r2, #0x1
@@ -23,7 +25,7 @@ asm void func_ov018_0215a6ec(void) {
     ldrb r0, [r0, #0x1]
     bic r0, r0, #0x1
     swpb r0, r0, [r1]
-L_0215626c:
+L_0215cbb0:
     cmp r4, #0x0
     addeq sp, sp, #0xc
     ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
@@ -39,40 +41,40 @@ L_0215626c:
     mov r5, r8
     mov r4, r8
     mvn r6, #0x0
-L_021562a8:
+L_0215cbec:
     cmp r8, #0x0
-    blt L_021562b8
+    blt L_0215cbfc
     cmp r8, #0x32
-    blt L_021562c0
-L_021562b8:
+    blt L_0215cc04
+L_0215cbfc:
     mov r3, r7
-    b L_021562cc
-L_021562c0:
+    b L_0215cc10
+L_0215cc04:
     bl func_ov018_0215cdc0
     add r0, r0, r8, lsl #0x2
     ldr r3, [r0, #0x4]
-L_021562cc:
+L_0215cc10:
     ldrsh r0, [r9, #0x1c]
     cmp r8, r0
-    beq L_021563ec
+    beq L_0215cd30
     cmp r3, #0x0
-    beq L_021563ec
+    beq L_0215cd30
     cmp r3, #0x0
     ldrnesh r0, [r3, #0x24]
     moveq r0, r6
     cmp r0, #0x7
-    bne L_021563ec
+    bne L_0215cd30
     cmp r3, #0x0
     ldrnesh r0, [r3, #0x1e]
     moveq r0, r6
     cmp r0, #0x1
-    beq L_0215631c
+    beq L_0215cc60
     cmp r3, #0x0
     ldrnesh r0, [r3, #0x1e]
     moveq r0, r6
     cmp r0, #0x3
-    bne L_021563ec
-L_0215631c:
+    bne L_0215cd30
+L_0215cc60:
     cmp r3, #0x0
     addne r0, r3, #0x3c
     ldmneia r0, {r0, r1, r2}
@@ -96,44 +98,44 @@ L_0215631c:
     orr r0, r0, r1, lsl #0x14
     add r0, r2, r0
     cmp r0, #0x2400
-    bge L_021563ec
+    bge L_0215cd30
     ldrsh lr, [r3, #0x1c]
     ldr r10, [r9, #0xac]
     mov ip, r5
-L_02156388:
+L_0215cccc:
     add r2, r10, ip, lsl #0x1
     ldrsh r1, [r2, #0x8]
     mvn r0, #0x0
     cmp r1, r0
     streqh lr, [r2, #0x8]
-    beq L_021563b4
+    beq L_0215ccf8
     add r0, ip, #0x1
     mov r0, r0, lsl #0x10
     mov ip, r0, asr #0x10
     cmp ip, #0x8
-    blt L_02156388
-L_021563b4:
+    blt L_0215cccc
+L_0215ccf8:
     ldrsh r1, [r9, #0x1c]
     ldr r0, [r3, #0xac]
     mov ip, r4
-L_021563c0:
+L_0215cd04:
     add r10, r0, ip, lsl #0x1
     ldrsh r3, [r10, #0x8]
     mvn r2, #0x0
     cmp r3, r2
     streqh r1, [r10, #0x8]
-    beq L_021563ec
+    beq L_0215cd30
     add r2, ip, #0x1
     mov r2, r2, lsl #0x10
     mov ip, r2, asr #0x10
     cmp ip, #0x8
-    blt L_021563c0
-L_021563ec:
+    blt L_0215cd04
+L_0215cd30:
     add r0, r8, #0x1
     mov r0, r0, lsl #0x10
     mov r8, r0, asr #0x10
     cmp r8, #0x32
-    blt L_021562a8
+    blt L_0215cbec
     add sp, sp, #0xc
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
     bx lr

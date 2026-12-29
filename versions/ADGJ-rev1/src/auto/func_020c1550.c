@@ -1,3 +1,5 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 #include "m2c.h"
 
 #include "globals.h"
@@ -55,7 +57,7 @@ asm void func_020c1550(void) {
     add r1, sp, #0xa
     bl func_0208b744
     cmp r0, #0x0
-    beq L_020c1640
+    beq L_020c6b6c
     ldr r2, [sp, #0x70]
     ldr r1, [sp, #0x6c]
     mov r0, r7
@@ -66,24 +68,24 @@ asm void func_020c1550(void) {
     mov r2, #0x10
     bl func_020037ec
     movs r7, r0
-    beq L_020c1638
+    beq L_020c6b64
     add r9, r7, #0x60
     add r0, sp, #0x4c
     mov r1, r9
     mov r2, r8
     bl func_0208b5e8
     cmp r8, r0
-    bne L_020c1638
+    bne L_020c6b64
     mov r0, r7
     mov r1, r5
     mov r2, r9
     bl func_0207e79c
     cmp r0, #0x0
     movne r4, r7
-L_020c1638:
+L_020c6b64:
     add r0, sp, #0x4c
     bl func_0208b6fc
-L_020c1640:
+L_020c6b6c:
     ldr r2, =data_021413f8
     add r7, sp, #0x4
     add r0, sp, #0xa

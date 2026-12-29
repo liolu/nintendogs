@@ -4,7 +4,6 @@
 
 extern void func_ov002_0218370c(u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
 
-void func_ov002_0218315c(u8 *param_1)
-{
-    func_ov002_0218370c((u32)param_1, 3, 11, 3, 21, 4, 0, 33, 0x1bd, 0x1bf);
+void func_ov002_0218315c(u8 *param_1) {
+    func_ov002_0218370c((u32) param_1, 3, 11, 3, 21, 4, 0, 33, 0x1bd, 0x1bf);
 }

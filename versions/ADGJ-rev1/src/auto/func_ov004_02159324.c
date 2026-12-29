@@ -1,4 +1,5 @@
 /* compiler: 1.2/base */
+/* compiler: 1.2/base */
 /* func_ov005_0215d6cc from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 extern u8 data_02153720[];
@@ -48,9 +49,9 @@ Ljoin:
     }
     return;
 L43e:
-    func_0203e2b8(param_1, 0x43e);
+    func_0203e2b8(param_1, 0x43d);
     return;
 L43f:
-    func_0203e2b8(param_1, 0x43f);
+    func_0203e2b8(param_1, 0x43e);
     return;
 }

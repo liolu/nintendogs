@@ -4,7 +4,6 @@
 
 extern void func_ov004_02158490(u8 *a, u32 b);
 
-void func_ov004_02158470(u8 *p)
-{
-    func_ov004_02158490(p, *(u16 *)(p + 0x10a) > 60);
+void func_ov004_02158470(u8 *p) {
+    func_ov004_02158490(p, *(u16 *) (p + 0x10a) > 60);
 }

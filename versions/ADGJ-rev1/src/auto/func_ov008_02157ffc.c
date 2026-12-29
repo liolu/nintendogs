@@ -1,4 +1,5 @@
 /* compiler: 1.2/base -pragma "opt_common_subs off" -pragma "opt_propagation off" -pragma "opt_strength_reduction off" */
+/* compiler: 1.2/base -pragma "opt_common_subs off" -pragma "opt_propagation off" -pragma "opt_strength_reduction off" */
 /* func_ov009_0215c3dc from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
@@ -119,7 +120,7 @@ void func_ov008_02157ffc(void) {
     *(s32 *) (*(s32 *) data_ov008_02158900 + 0xdc) = iVar2;
     iVar8                                          = func_020c1c58(piVar3, 4);
     *(s32 *) (*(s32 *) data_ov008_02158900 + 0xe0) = iVar8;
-    iVar2                                          = func_020c1c58(piVar3, 0x1e2);
+    iVar2                                          = func_020c1c58(piVar3, 0x1e1);
     *(s32 *) (*(s32 *) data_ov008_02158900 + 0xe4) = iVar2;
     uVar10                                         = func_020c1974((s32) data_ov008_021588e0);
     *(s32 *) (*(s32 *) data_ov008_02158900 + 0xec) = uVar10;

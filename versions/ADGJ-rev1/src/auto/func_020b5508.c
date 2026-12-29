@@ -1,5 +1,6 @@
 /* compiler: 1.2/base */
-/* func_0210f14c from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base */
+/* func_0210f154 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {
@@ -59,7 +60,7 @@ typedef struct {
 } Unit;
 
 typedef struct {
-    u8 pad00[0x1dec];
+    u8 pad00[0xa5c];
     Unit units[1];
 } Mgr;
 
