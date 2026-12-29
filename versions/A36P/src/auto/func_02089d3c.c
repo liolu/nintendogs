@@ -8,11 +8,10 @@ extern BOOL func_02089c68(void);
 extern BOOL func_0206ce6c(int a, int b);
 extern void func_02080b78(int a);
 
-void func_02089d3c(void)
-{
+void func_02089d3c(void) {
     BOOL bVar1;
 
-    func_0206ce94(7, (void *)func_02089da8);
+    func_0206ce94(7, (void *) func_02089da8);
     bVar1 = func_02089c68();
     if (!bVar1) {
         return;

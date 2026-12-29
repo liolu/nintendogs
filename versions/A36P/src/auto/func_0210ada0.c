@@ -13,17 +13,16 @@ extern void func_02112e74(s32 a, s32 b);
 extern void func_02112798(s32 a, s32 b, s32 c);
 extern void func_021121a4(void);
 
-void func_0210ada0(s32 *param_1)
-{
+void func_0210ada0(s32 *param_1) {
     s32 iVar1;
     s32 iVar2;
     s32 iVar3;
 
     param_1[1] = 0;
     param_1[0] = 0;
-    iVar1 = func_0210e968(0, data_02148078);
-    iVar2 = func_0210e968(0, data_02148088);
-    iVar3 = func_0210e968(0, data_0214809c);
+    iVar1      = func_0210e968(0, data_02148078);
+    iVar2      = func_0210e968(0, data_02148088);
+    iVar3      = func_0210e968(0, data_0214809c);
     func_02113090(0, 0);
     func_021130c4(0, iVar1);
     func_02112ed0(0, iVar2);
