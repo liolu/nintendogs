@@ -17,7 +17,7 @@ No game assets in this repository: see `extract/README.md`.
 | Game code: `src/data/` | 5066 | 0/0 | 0.00% |
 | NitroSDK (Nintendo's system library) | 1 | 0/2 | 0.00% |
 
-*Updated 2026-12-28 by `python tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+*Updated 2026-12-29 by `python tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
 <!-- progress:end -->
 
 ```shell
