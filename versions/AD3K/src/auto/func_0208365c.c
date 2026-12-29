@@ -1,5 +1,6 @@
 /* compiler: 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto */
-/* func_0200b33c from atama-de-do-kotencotenco/src/donor/func_0200b33c.c (close code in another game of this workspace), adapted by gamesim.py */
+/* func_0200b33c from atama-de-do-kotencotenco/src/donor/func_0200b33c.c (close code in another game of this workspace),
+ * adapted by gamesim.py */
 typedef unsigned char u8;
 typedef unsigned short int u16;
 typedef unsigned long u32;

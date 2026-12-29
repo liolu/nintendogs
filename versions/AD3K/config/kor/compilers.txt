@@ -6714,4 +6714,6 @@ src/auto/func_0210f14c.c 1.2/base
 src/auto/func_02115144.c 1.2/base
 src/auto/func_ov007_02162e8c.c 1.2/base -pragma "opt_propagation off"
 src/auto/func_ov007_0216329c.c 1.2/b56 -pragma "opt_propagation off"
+src/auto/func_0207baf8.c 1.2/base
+src/auto/func_02110a50.c 1.2/base
 

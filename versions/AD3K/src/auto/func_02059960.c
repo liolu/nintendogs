@@ -1,10 +1,11 @@
 /* compiler: 1.2/base */
 /* func_0205e890 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-typedef struct { u32 w[2]; } Pair;
+typedef struct {
+    u32 w[2];
+} Pair;
 extern void func_02059b34(void *out, Pair a, Pair b, u32 e);
-u32 func_02059960(u32 param_1, u32 param_2, u32 param_3, u32 param_4, u32 param_5)
-{
+u32 func_02059960(u32 param_1, u32 param_2, u32 param_3, u32 param_4, u32 param_5) {
     Pair a;
     Pair b;
     u32 local[2];

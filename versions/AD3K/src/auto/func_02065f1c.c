@@ -17,8 +17,8 @@ extern s32 func_02063614(const UnkVec32 *a, const UnkVec32 *b);
 extern void func_02063528(const UnkVec32 *a, const UnkVec32 *b, UnkVec32 *dest);
 extern void func_02063314(const UnkVec32 *src, UnkVec32 *dest);
 
-/* func_02065a98_usa from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/gx/g3_util.c (license: none), reused by
- * tools/donor_match.py */
+/* func_02065a98_usa from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/gx/g3_util.c (license: none), reused
+ * by tools/donor_match.py */
 void func_02065f1c(const UnkVec32 *camPos, const UnkVec32 *camUp, const UnkVec32 *target, BOOL draw, UnkMtx43 *mtx) {
     UnkVec32 vLook, vRight, vUp;
     s32 tx, ty, tz;

@@ -1,7 +1,9 @@
 /* compiler: 1.2/base */
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_02104294 from sims-2-the/src/auto/func_02104294.c (close code in another game of this workspace), adapted by gamesim.py */
-/* there: func_0205b1e8 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0206/func_0205b1e8.c (license: MIT), reused by tools/donor_match.py */
+/* func_02104294 from sims-2-the/src/auto/func_02104294.c (close code in another game of this workspace), adapted by gamesim.py
+ */
+/* there: func_0205b1e8 from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0206/func_0205b1e8.c (license: MIT),
+ * reused by tools/donor_match.py */
 extern unsigned int func_0207c414(void);
 extern void func_0207c428(unsigned int);
 extern void func_0207c490(void);

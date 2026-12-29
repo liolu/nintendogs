@@ -8,8 +8,7 @@ extern int func_02078600(u32 *p, int a);
 extern void func_02078618(u32 *p, int a);
 extern void func_0206e900(int a);
 
-void func_0206e938(u32 *param_1, int param_2)
-{
+void func_0206e938(u32 *param_1, int param_2) {
     u32 uVar3;
     int iVar1;
     int iVar2;
@@ -18,7 +17,7 @@ void func_0206e938(u32 *param_1, int param_2)
     iVar1 = func_02078600(param_1, 0);
     while (iVar1 != 0) {
         iVar2 = func_02078600(param_1, iVar1);
-        if (*(int *)(iVar1 + 8) == param_2) {
+        if (*(int *) (iVar1 + 8) == param_2) {
             func_02078618(param_1, iVar1);
             func_0206e900(iVar1);
         }
