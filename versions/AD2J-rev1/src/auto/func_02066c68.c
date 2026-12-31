@@ -1,0 +1,52 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
+
+#include "globals.h"
+
+typedef struct {
+    u8 pad_0[0x8];
+    s32 unk_08;
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0xd0];
+    int unk_d0;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x28];
+    int unk_28;
+    int unk_2c;
+    u8 pad_30[0x4];
+    u32 unk_34;
+} Obj;
+
+void func_020666cc(void);
+u32 func_0208120c(void);
+M2C_UNK func_0207fcb8(M2C_UNK);
+void func_02081220(u32);
+void func_02066a78(int type);
+s32 func_02067780(void *, s32 *, s32);
+int func_02067048(void *);
+
+int func_02066c68(int type) {
+    Obj *g;
+    unsigned int irq;
+
+    g = (Obj *) ((char *) &data_0214e180);
+    func_020666cc();
+    irq = func_0208120c();
+    if (g->unk_34 & 4) {
+        do {
+            func_0207fcb8((M2C_UNK) ((char *) g + 0xd4));
+        } while (g->unk_34 & 4);
+    }
+    g->unk_34 |= 4;
+    func_02081220(irq);
+    func_02066a78(type);
+    g->unk_28                         = 0;
+    g->unk_2c                         = 0;
+    ((Unk1 *) &data_0214e180)->unk_d0 = ((Unk2 *) &data_02153348)->unk_08;
+    func_02067780((char *) g, (s32 *) 2, 1);
+    return func_02067048((char *) g);
+}

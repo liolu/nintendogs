@@ -1,235 +1,75 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* compiler: 1.2/base -pragma "avoid_byte strb" */
-#include "m2c.h"
+#include "ctx.h"
 
-#include "globals.h"
+extern s8 data_027c045c;
+extern u32 data_027c0464;
+extern int data_027c0468;
+extern u8 data_0212db2c[][4][3][3];
 
-/* Uses instructions the compiler never generates: written in assembly. */
-// clang-format off
-asm void func_020d73c8(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0xc
-    ldr r2, =data_027c045c
-    ldrsb r8, [r2, #0x0]
-    cmp r8, #0x3
-    beq L_020fb3d8
-    cmp r8, #0x1
-    bne L_020fb43c
-L_020fb3d8:
-    mov r3, #0x24
-    mul r6, r0, r3
-    mov r2, #0x9
-    mov r4, #0x3
-    ldr r0, =data_0212db2d
-    mul r7, r8, r2
-    ldr r3, =data_0212db2c
-    add r0, r0, r6
-    mul r4, r1, r4
-    add r2, r3, r6
-    ldr r5, =data_0212db2e
-    add r1, r7, r2
-    add r3, r5, r6
-    add r0, r7, r0
-    add r2, r7, r3
-    ldrb r1, [r4, r1]
-    ldrb r0, [r4, r0]
-    ldrb r2, [r4, r2]
-    add sp, sp, #0xc
-    orr r0, r1, r0, lsl #0x5
-    orr r0, r0, r2, lsl #0xa
-    mov r0, r0, lsl #0x10
-    mov r0, r0, lsr #0x10
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
-L_020fb43c:
-    ldr r2, =data_027c0464
-    ldr ip, [r2, #0x0]
-    cmp ip, #0x1e
-    mov lr, ip, lsl #0x7
-    subhs r2, ip, #0x1e
-    movhs lr, r2, lsl #0x7
-    ldr r2, =data_027c0468
-    ldr r3, [r2, #0x0]
-    cmp r3, #0x6
-    bne L_020fb580
-    cmp ip, #0x1e
-    bhs L_020fb4f8
-    mov r4, #0x24
-    mov r2, #0x3
-    mul r7, r0, r4
-    ldr r4, =data_0212db48
-    mul r2, r1, r2
-    add r4, r4, r7
-    ldr r5, =data_0212db47
-    ldr r8, =data_0212db2d
-    add r5, r5, r7
-    ldr r9, =data_0212db49
-    ldr r6, =data_0212db2c
-    ldrb r4, [r2, r4]
-    add r11, sp, #0x1
-    ldr r10, =data_0212db2e
-    swpb r4, r4, [r11]
-    add r8, r8, r7
-    ldrb r4, [r2, r8]
-    add r8, sp, #0x7
-    ldrb r5, [r2, r5]
-    add r9, r9, r7
-    add r6, r6, r7
-    add r7, r10, r7
-    add r10, sp, #0x0
-    swpb r5, r5, [r10]
-    ldrb r10, [r2, r9]
-    ldrb r9, [r2, r6]
-    ldrb r7, [r2, r7]
-    add r5, sp, #0x2
-    swpb r4, r4, [r8]
-    add r2, sp, #0x8
-    add r6, sp, #0x6
-    swpb r10, r10, [r5]
-    swpb r5, r9, [r6]
-    swpb r4, r7, [r2]
-    b L_020fb580
-L_020fb4f8:
-    mov r4, #0x24
-    mov r2, #0x3
-    mul r7, r0, r4
-    ldr r4, =data_0212db2d
-    mul r2, r1, r2
-    add r4, r4, r7
-    ldr r5, =data_0212db2c
-    ldr r8, =data_0212db36
-    add r5, r5, r7
-    ldr r9, =data_0212db2e
-    ldr r6, =data_0212db35
-    ldrb r4, [r2, r4]
-    add r11, sp, #0x1
-    ldr r10, =data_0212db37
-    swpb r4, r4, [r11]
-    add r8, r8, r7
-    ldrb r4, [r2, r8]
-    add r8, sp, #0x7
-    ldrb r5, [r2, r5]
-    add r9, r9, r7
-    add r6, r6, r7
-    add r7, r10, r7
-    add r10, sp, #0x0
-    swpb r5, r5, [r10]
-    ldrb r10, [r2, r9]
-    ldrb r9, [r2, r6]
-    ldrb r7, [r2, r7]
-    add r5, sp, #0x2
-    swpb r4, r4, [r8]
-    add r2, sp, #0x8
-    add r6, sp, #0x6
-    swpb r10, r10, [r5]
-    swpb r5, r9, [r6]
-    swpb r4, r7, [r2]
-L_020fb580:
-    cmp r3, #0x12
-    bne L_020fb6a4
-    cmp ip, #0x1e
-    bhs L_020fb61c
-    mov r3, #0x24
-    mul r6, r0, r3
-    mov r2, #0x3
-    ldr r0, =data_0212db3f
-    ldr r4, =data_0212db35
-    ldr r3, =data_0212db36
-    ldr r7, =data_0212db40
-    mul r5, r1, r2
-    add r11, r7, r6
-    add r0, r0, r6
-    ldr r9, =data_0212db37
-    ldr r8, =data_0212db3e
-    add r2, r9, r6
-    add r1, r8, r6
-    add r4, r4, r6
-    add r3, r3, r6
-    ldrb r0, [r5, r0]
-    add r10, sp, #0x7
-    ldrb r4, [r5, r4]
-    add r6, sp, #0x0
-    ldrb r3, [r5, r3]
-    add r7, sp, #0x1
-    ldrb r2, [r5, r2]
-    add r8, sp, #0x2
-    ldrb r1, [r5, r1]
-    ldrb r11, [r5, r11]
-    add r9, sp, #0x6
-    swpb r0, r0, [r10]
-    add r5, sp, #0x8
-    swpb r4, r4, [r6]
-    swpb r3, r3, [r7]
-    swpb r2, r2, [r8]
-    swpb r1, r1, [r9]
-    swpb r0, r11, [r5]
-    b L_020fb6a4
-L_020fb61c:
-    mov r3, #0x24
-    mul r6, r0, r3
-    mov r2, #0x3
-    ldr r0, =data_0212db48
-    ldr r4, =data_0212db3e
-    ldr r3, =data_0212db3f
-    ldr r7, =data_0212db49
-    mul r5, r1, r2
-    add r11, r7, r6
-    add r0, r0, r6
-    ldr r9, =data_0212db40
-    ldr r8, =data_0212db47
-    add r2, r9, r6
-    add r1, r8, r6
-    add r4, r4, r6
-    add r3, r3, r6
-    ldrb r0, [r5, r0]
-    add r10, sp, #0x7
-    ldrb r4, [r5, r4]
-    add r6, sp, #0x0
-    ldrb r3, [r5, r3]
-    add r7, sp, #0x1
-    ldrb r2, [r5, r2]
-    add r8, sp, #0x2
-    ldrb r1, [r5, r1]
-    ldrb r11, [r5, r11]
-    add r9, sp, #0x6
-    swpb r0, r0, [r10]
-    add r5, sp, #0x8
-    swpb r4, r4, [r6]
-    swpb r3, r3, [r7]
-    swpb r2, r2, [r8]
-    swpb r1, r1, [r9]
-    swpb r0, r11, [r5]
-L_020fb6a4:
-    add r7, sp, #0x6
-    add r6, sp, #0x0
-    add r5, sp, #0x3
-    rsb r4, lr, #0x1000
-    mov r8, #0x0
-    mov r1, #0x1f
-L_020fb6bc:
-    ldrb r0, [r7, #0x0]
-    ldrb r3, [r6, #0x0]
-    add r8, r8, #0x1
-    mul r2, r0, lr
-    mla r0, r3, r4, r2
-    mov r0, r0, asr #0xc
-    cmp r0, #0x1f
-    movgt r0, r1
-    swpb r0, r0, [r5]
-    cmp r8, #0x3
-    add r7, r7, #0x1
-    add r6, r6, #0x1
-    add r5, r5, #0x1
-    blt L_020fb6bc
-    ldrb r1, [sp, #0x3]
-    ldrb r0, [sp, #0x4]
-    ldrb r2, [sp, #0x5]
-    orr r0, r1, r0, lsl #0x5
-    orr r0, r0, r2, lsl #0xa
-    mov r0, r0, lsl #0x10
-    mov r0, r0, lsr #0x10
-    add sp, sp, #0xc
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+u16 func_020d73c8(s32 kind, s32 part) {
+    u8 a[3];
+    u8 out[3];
+    u8 b[3];
+    s8 season;
+    u32 frame;
+    s32 t;
+    s32 i;
+    s32 v;
+
+    season = data_027c045c;
+    if (season == 3 || season == 1) {
+        return data_0212db2c[kind][season][part][0] | (data_0212db2c[kind][season][part][1] << 5) |
+               (data_0212db2c[kind][season][part][2] << 10);
+    }
+
+    frame = data_027c0464;
+    t     = frame << 7;
+    if (frame >= 30) {
+        t = (frame - 30) << 7;
+    }
+
+    if (data_027c0468 == 6) {
+        if (frame < 30) {
+            a[0] = data_0212db2c[kind][3][part][0];
+            a[1] = data_0212db2c[kind][3][part][1];
+            a[2] = data_0212db2c[kind][3][part][2];
+            b[0] = data_0212db2c[kind][0][part][0];
+            b[1] = data_0212db2c[kind][0][part][1];
+            b[2] = data_0212db2c[kind][0][part][2];
+        } else {
+            a[0] = data_0212db2c[kind][0][part][0];
+            a[1] = data_0212db2c[kind][0][part][1];
+            a[2] = data_0212db2c[kind][0][part][2];
+            b[0] = data_0212db2c[kind][1][part][0];
+            b[1] = data_0212db2c[kind][1][part][1];
+            b[2] = data_0212db2c[kind][1][part][2];
+        }
+    }
+    if (data_027c0468 == 18) {
+        if (frame < 30) {
+            a[0] = data_0212db2c[kind][1][part][0];
+            a[1] = data_0212db2c[kind][1][part][1];
+            a[2] = data_0212db2c[kind][1][part][2];
+            b[0] = data_0212db2c[kind][2][part][0];
+            b[1] = data_0212db2c[kind][2][part][1];
+            b[2] = data_0212db2c[kind][2][part][2];
+        } else {
+            a[0] = data_0212db2c[kind][2][part][0];
+            a[1] = data_0212db2c[kind][2][part][1];
+            a[2] = data_0212db2c[kind][2][part][2];
+            b[0] = data_0212db2c[kind][3][part][0];
+            b[1] = data_0212db2c[kind][3][part][1];
+            b[2] = data_0212db2c[kind][3][part][2];
+        }
+    }
+
+    for (i = 0; i < 3; i++) {
+        v = (a[i] * (0x1000 - t) + b[i] * t) >> 12;
+        if (v > 31) {
+            v = 31;
+        }
+        out[i] = v;
+    }
+
+    return out[0] | (out[1] << 5) | (out[2] << 10);
 }
-// clang-format on

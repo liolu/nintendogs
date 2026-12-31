@@ -1,87 +1,78 @@
-/* compiler: 1.2/b56 */
-/* func_020c5b00 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/b56 -pragma "opt_common_subs off" -pragma "opt_dead_assignments off" */
+/* from func_020c5b00 of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
 #include "ctx.h"
 
 typedef struct {
-    u32 a;
-    u32 b;
-    u32 c;
-} T3;
+    s32 x, y, z;
+} Vec;
+typedef struct {
+    s32 rot[9];
+    Vec pos;
+} Mtx43;
+typedef struct {
+    u8 unk_000[0x214];
+    Vec *points;
+} Work;
 
-extern u8 *data_027c0408;
+extern Work *data_027c0408;
 extern s16 data_02124ae0[];
 
-extern void func_02069634(s32 *a, s32 *b, s32 *c);
-extern s32 func_02069430(s32 *a);
-extern s32 func_0206902c(s32 a);
-extern s32 func_0206969c(s32 a, s32 b);
-extern void func_01ff8000(s32 *a, s32 b, s32 c);
-extern void func_01ff8020(u32 *a, s32 b, s32 c);
-extern void func_01ff803c(s32 *a, s32 b, s32 c);
-extern void func_01ff810c(s32 *a, u32 *b, u32 *c);
-extern s32 func_02069098(s32 a, s32 b);
-extern void func_02068408(s32 *a, s32 b, s32 c, s32 d);
-extern void func_0206e0d4(u32 *a, u32 *b);
+extern void func_02069634(Vec *a, Vec *b, Vec *out);
+extern s32 func_02069430(Vec *v);
+extern s32 func_0206902c(s32 value);
+extern s32 func_0206969c(s32 y, s32 x);
+extern void func_01ff8000(Mtx43 *m, s32 sin, s32 cos);
+extern void func_01ff8020(Mtx43 *m, s32 sin, s32 cos);
+extern void func_01ff803c(Mtx43 *m, s32 sin, s32 cos);
+extern void func_01ff810c(Mtx43 *a, Mtx43 *b, Mtx43 *ab);
+extern s32 func_02069098(s32 numer, s32 denom);
+extern void func_02068408(Mtx43 *m, s32 x, s32 y, s32 z);
+extern void func_0206e0d4(Mtx43 *src, Mtx43 *dst);
 
-void func_0210f8dc(u32 param_1, u32 *param_2, s32 param_3) {
-    s32 u8;
-    s32 iVar5;
-    s32 b;
-    s32 a;
-    s32 iVar10;
-    s32 off;
-    u16 u6;
-    s32 gp;
-    s32 gv;
-    s32 k12;
-    u16 u5;
-    s32 l2;
-    s32 l0;
-    s32 *a0;
-    s32 local_120[3];
-    u32 local_114[3];
-    u32 auStack_108[12];
-    s32 aiStack_d8[12];
-    s32 aiStack_a8[12];
-    u32 auStack_78[12];
-    s32 aiStack_48[12];
-    u32 *pOut;
+/* 20.12 fixed-point product, rounded */
+static inline s32 mul(s32 a, s32 b) {
+    return (s32) (((s64) a * b + 0x800) >> 12);
+}
+/* radians (20.12) to a 16-bit angle */
+static inline u16 toIndex(s32 rad) {
+    return (u16) ((rad * 0x28be60db9391LL + ((s64) 0x800 << 32)) >> 44);
+}
 
-    asm { ldr gp, =data_027c0408 }
-    asm {
-        mov k12, #12
-    }
-    asm { ldr gv, [gp] }
-    iVar10 = *(s32 *) (gv + 0x214);
-    off    = param_3 * k12;
-    a0     = (s32 *) ((param_3 + 1) * k12 + iVar10);
-    asm { mov pOut, param_2 }
-    func_02069634(a0, (s32 *) (iVar10 + off), local_120);
-    iVar5             = func_02069430(local_120);
-    *(T3 *) local_114 = *(T3 *) (iVar10 + off);
-    l2                = local_120[2];
-    l0                = local_120[0];
-    iVar10            = func_0206902c(((s32) ((((s64) (l2) * (s64) (l2)) + 0x800) >> 12)) +
-                                      ((s32) ((((s64) (l0) * (s64) (l0)) + 0x800) >> 12)));
-    a                 = func_0206969c(local_120[1], iVar10);
-    u6                = (u16) (-(u16) ((((s64) a * 0x28be60db9391LL) + ((s64) 0x800 << 32)) >> 44));
-    b                 = func_0206969c(local_120[0], local_120[2]);
-    u5                = (u16) ((((s64) b * 0x28be60db9391LL) + ((s64) 0x800 << 32)) >> 44);
-    if (local_120[1] > 0) {
-        u8 = -u5;
-    } else {
-        u8 = u5;
-    }
-    func_01ff8000(aiStack_a8, data_02124ae0[(u6 >> 4) * 2], data_02124ae0[(u6 >> 4) * 2 + 1]);
-    func_01ff8020(auStack_78, data_02124ae0[(u5 >> 4) * 2], data_02124ae0[(u5 >> 4) * 2 + 1]);
-    func_01ff803c(aiStack_48, data_02124ae0[((u16) u8 >> 4) * 2], data_02124ae0[((u16) u8 >> 4) * 2 + 1]);
-    func_01ff810c(aiStack_a8, auStack_78, auStack_108);
-    func_01ff810c(aiStack_48, auStack_108, auStack_108);
-    iVar10 = func_02069098(iVar5, 0x2000);
-    func_02068408(aiStack_d8, 0x1000, 0x1000, iVar10);
-    func_0206e0d4(auStack_108, pOut);
-    func_01ff810c(aiStack_d8, pOut, pOut);
-    pOut[9]  = local_114[0];
-    pOut[10] = local_114[1];
-    pOut[11] = local_114[2];
+/* Builds the matrix that stretches and turns an object to span points n and n + 1 */
+void func_0210f8dc(u32 unused, Mtx43 *out, s32 n) {
+    Vec d;
+    Vec pos;
+    Mtx43 rot;
+    Mtx43 scale;
+    Mtx43 rx;
+    Mtx43 ry;
+    Mtx43 rz;
+    Vec *p  = data_027c0408->points;
+    s32 off = n * sizeof(Vec);
+    s32 length;
+    u16 pitch;
+    u16 yaw;
+    s32 dx;
+    s32 dz;
+    s32 roll;
+
+    func_02069634(&p[n + 1], (Vec *) ((u8 *) p + off), &d);
+    length = func_02069430(&d);
+    pos    = *(Vec *) ((u8 *) p + off);
+    dz     = d.z;
+    dx     = d.x;
+    pitch  = -toIndex(func_0206969c(d.y, func_0206902c(mul(dz, dz) + mul(dx, dx))));
+    yaw    = toIndex(func_0206969c(d.x, d.z));
+    roll   = d.y > 0 ? -yaw : yaw;
+    func_01ff8000(&rx, data_02124ae0[(pitch >> 4) * 2], data_02124ae0[(pitch >> 4) * 2 + 1]);
+    func_01ff8020(&ry, data_02124ae0[(yaw >> 4) * 2], data_02124ae0[(yaw >> 4) * 2 + 1]);
+    func_01ff803c(&rz, data_02124ae0[((u16) roll >> 4) * 2], data_02124ae0[((u16) roll >> 4) * 2 + 1]);
+    func_01ff810c(&rx, &ry, &rot);
+    func_01ff810c(&rz, &rot, &rot);
+    func_02068408(&scale, 0x1000, 0x1000, func_02069098(length, 0x2000));
+    func_0206e0d4(&rot, out);
+    func_01ff810c(&scale, out, out);
+    out->pos.x = pos.x;
+    out->pos.y = pos.y;
+    out->pos.z = pos.z;
 }
