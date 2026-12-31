@@ -2387,7 +2387,7 @@ src/open/func_0205a05c.c 1.2/sp2p3
 src/open/func_0205ed50.c 1.2/sp2p3
 src/open/func_020603ec.c 1.2/sp2p3
 src/open/func_02060644.c 1.2/sp2p3
-src/open/func_02062718.c 1.2/sp2p3
+src/open/func_02062718.c 1.2/sp2p3 -O4,p
 src/open/func_02063d10.c 1.2/sp2p3
 src/open/func_020663d4.c 1.2/sp2p3
 src/open/func_020671f4.c 1.2/sp2p3
