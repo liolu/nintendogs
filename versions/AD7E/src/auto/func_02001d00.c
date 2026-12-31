@@ -1,60 +1,28 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* MicStartAutoSampling from https://github.com/ntrtwl/NitroSDK libraries/spi/src/mic.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned long u32;
-typedef int BOOL;
-typedef enum {
-    PXI_FIFO_TAG_EX = 0,
-    PXI_FIFO_TAG_USER_0,
-    PXI_FIFO_TAG_USER_1,
-    PXI_FIFO_TAG_SYSTEM,
-    PXI_FIFO_TAG_NVRAM,
-    PXI_FIFO_TAG_RTC,
-    PXI_FIFO_TAG_TOUCHPANEL,
-    PXI_FIFO_TAG_SOUND,
-    PXI_FIFO_TAG_PM,
-    PXI_FIFO_TAG_MIC,
-    PXI_FIFO_TAG_WM,
-    PXI_FIFO_TAG_FS,
-    PXI_FIFO_TAG_OS,
-    PXI_FIFO_TAG_CTRDG,
-    PXI_FIFO_TAG_CARD,
-    PXI_FIFO_TAG_WVR,
-    PXI_FIFO_TAG_CTRDG_Ex,
-    PXI_FIFO_TAG_CTRDG_PHI,
-    PXI_MAX_FIFO_TAG = 32
-} PXIFifoTag;
-extern int func_0206d57c(int fifotag, u32 data, BOOL err);
-extern BOOL func_02001d00(void *buf, u32 size, u32 span, u8 flags);
-BOOL func_02001d00(void *buf, u32 size, u32 span, u8 flags) {
-    if (0 > func_0206d57c(PXI_FIFO_TAG_MIC, 0x02000000 | (0 << 16) | (0x0041 << 8) | (u32) flags, 0)) {
+#include "m2c.h"
+
+extern s32 func_0206d57c(s32 channel, u32 word, s32 flag);
+
+/* Send a command and three 32-bit values, each split in two 16-bit halves.
+   Bits 16 and up carry the index of the half, bit 24 marks the last one. */
+s32 func_02001d00(u32 first, u32 second, u32 third, u32 mode) {
+    if (func_0206d57c(9, mode | 0x02004100, 0) < 0) {
         return 0;
     }
-
-    if (0 > func_0206d57c(PXI_FIFO_TAG_MIC, (1 << 16) | ((u32) buf >> 16), 0)) {
+    if (func_0206d57c(9, (first >> 16) | 0x10000, 0) < 0) {
         return 0;
     }
-
-    if (0 > func_0206d57c(PXI_FIFO_TAG_MIC, (2 << 16) | ((u32) buf & 0x0000ffff), 0)) {
+    if (func_0206d57c(9, (first & 0xffff) | 0x20000, 0) < 0) {
         return 0;
     }
-
-    if (0 > func_0206d57c(PXI_FIFO_TAG_MIC, (3 << 16) | (size >> 16), 0)) {
+    if (func_0206d57c(9, (second >> 16) | 0x30000, 0) < 0) {
         return 0;
     }
-
-    if (0 > func_0206d57c(PXI_FIFO_TAG_MIC, (4 << 16) | (size & 0x0000ffff), 0)) {
+    if (func_0206d57c(9, (second & 0xffff) | 0x40000, 0) < 0) {
         return 0;
     }
-
-    if (0 > func_0206d57c(PXI_FIFO_TAG_MIC, (5 << 16) | (span >> 16), 0)) {
+    if (func_0206d57c(9, (third >> 16) | 0x50000, 0) < 0) {
         return 0;
     }
-
-    if (0 > func_0206d57c(PXI_FIFO_TAG_MIC, 0x01000000 | (6 << 16) | (span & 0x0000ffff), 0)) {
-        return 0;
-    }
-
-    return 1;
+    return func_0206d57c(9, (third & 0xffff) | 0x01060000, 0) >= 0;
 }
