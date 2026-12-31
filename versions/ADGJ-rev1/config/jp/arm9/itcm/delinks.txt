@@ -260,3 +260,35 @@ src/auto/func_01ffb034.c:
 src/auto/func_01ffd7f4.c:
     complete
     .text       start:0x01ffd7f4 end:0x01ffda04
+
+src/auto/func_01ff9268.c:
+    complete
+    .text       start:0x01ff9268 end:0x01ff9290
+
+src/auto/func_01ff9290.c:
+    complete
+    .text       start:0x01ff9290 end:0x01ff92b4
+
+src/auto/func_01ff95f4.c:
+    complete
+    .text       start:0x01ff95f4 end:0x01ff9b10
+
+src/auto/func_01ffa0f4.c:
+    complete
+    .text       start:0x01ffa0f4 end:0x01ffa578
+
+src/auto/func_01ffda04.c:
+    complete
+    .text       start:0x01ffda04 end:0x01ffda34
+
+src/auto/func_01ff8aa0.c:
+    complete
+    .text       start:0x01ff8aa0 end:0x01ff8e40
+
+src/auto/func_01ff8e40.c:
+    complete
+    .text       start:0x01ff8e40 end:0x01ff9178
+
+src/auto/func_01ffb350.c:
+    complete
+    .text       start:0x01ffb350 end:0x01ffd7f4

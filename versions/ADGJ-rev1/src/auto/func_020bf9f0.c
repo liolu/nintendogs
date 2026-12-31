@@ -1,0 +1,103 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02097f74 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+#include "globals.h"
+
+extern char data_02140ecc[], data_02140ee0[], data_02140ef4[], data_02140f10[], data_02140f24[], data_02140f3c[],
+    data_02140f50[], data_02140f64[], data_02140f80[], data_02140f94[], data_02140fac[], data_02140fc0[], data_02140fd4[],
+    data_02140ff0[], data_02141004[], data_0214101c[], data_02141034[], data_0214104c[], data_02141050[], data_02141068[],
+    data_02141080[], data_02141098[], data_0214109c[], data_021410b4[], data_021410cc[], data_021410e4[], data_021410e8[];
+
+extern void func_020b50fc(s32 a);
+extern s32 func_020b5024(s32 a, u32 b);
+extern void func_020b93d4(s32 a, s32 b);
+extern void func_020b9408(s32 a, s32 b);
+extern void func_020b9218(s32 a, s32 b);
+extern void func_020b93a0(s32 a, s32 b);
+extern void func_020b91bc(s32 a, s32 b);
+extern void func_020a3c40(s32 a, u32 b, u32 c, u32 d, u32 e);
+extern void func_020be204(s32 a, s32 b, u32 c, s32 d, s16 e, s32 f, s32 g);
+extern void func_020bdf44(s32 a);
+extern void func_020afb3c(void);
+extern void func_020b8b0c(s32 a, s32 b, s32 c);
+extern void func_020a3524(s32 a);
+
+void func_020bf9f0(s32 *param_1) {
+    s32 unaff_r8;
+    s32 iVar6;
+    s32 iVar5;
+    s32 iVar4;
+    s32 iVar3;
+    s32 iVar2;
+
+    param_1[10] = 0;
+    param_1[1]  = 0;
+    *param_1    = 3;
+    *param_1    = 2;
+    switch (*param_1) {
+        case 0:
+            unaff_r8 = 0x44;
+            break;
+        case 1:
+            unaff_r8 = 0x45;
+            break;
+        case 2:
+            unaff_r8 = 0x46;
+            break;
+    }
+    func_020b50fc(unaff_r8);
+    iVar6 = 0;
+    iVar5 = 0;
+    iVar4 = 0;
+    iVar3 = 0;
+    iVar2 = 0;
+    switch (*param_1) {
+        case 0:
+            iVar6 = func_020b5024(unaff_r8, (u32) &data_02140ecc);
+            iVar5 = func_020b5024(unaff_r8, (u32) &data_02140ee0);
+            iVar4 = func_020b5024(unaff_r8, (u32) &data_02140ef4);
+            iVar3 = func_020b5024(unaff_r8, (u32) &data_02140f10);
+            iVar2 = func_020b5024(unaff_r8, (u32) &data_02140f24);
+            break;
+        case 1:
+            iVar6 = func_020b5024(unaff_r8, (u32) &data_02140f3c);
+            iVar5 = func_020b5024(unaff_r8, (u32) &data_02140f50);
+            iVar4 = func_020b5024(unaff_r8, (u32) &data_02140f64);
+            iVar3 = func_020b5024(unaff_r8, (u32) &data_02140f80);
+            iVar2 = func_020b5024(unaff_r8, (u32) &data_02140f94);
+            break;
+        case 2:
+            iVar6 = func_020b5024(unaff_r8, (u32) &data_02140fac);
+            iVar5 = func_020b5024(unaff_r8, (u32) &data_02140fc0);
+            iVar4 = func_020b5024(unaff_r8, (u32) &data_02140fd4);
+            iVar3 = func_020b5024(unaff_r8, (u32) &data_02140ff0);
+            iVar2 = func_020b5024(unaff_r8, (u32) &data_02141004);
+            break;
+    }
+    func_020b93d4(2, iVar6);
+    func_020b9408(2, iVar5);
+    func_020b9218(2, iVar4);
+    func_020b93a0(2, iVar3);
+    func_020b91bc(2, iVar2);
+    *(s32 *) (*(u8 **) &data_02153740 + 0xb4a8) = 1;
+    *(s32 *) (*(u8 **) &data_02153740 + 0xb4ac) = 1;
+    switch (*param_1) {
+        case 0:
+            func_020a3c40(unaff_r8, (u32) &data_0214101c, (u32) &data_02141034, (u32) &data_0214104c, (u32) &data_02141050);
+            break;
+        case 1:
+            func_020a3c40(unaff_r8, (u32) &data_02141068, (u32) &data_02141080, (u32) &data_02141098, (u32) &data_0214109c);
+            break;
+        case 2:
+            func_020a3c40(unaff_r8, (u32) &data_021410b4, (u32) &data_021410cc, (u32) &data_021410e4, (u32) &data_021410e8);
+            break;
+    }
+    func_020be204((s32) param_1 + 8, 2, (u32) &data_02140e90, 1, (s16) 0x11b, 0, 0xf);
+    func_020bdf44((s32) (param_1 + 2));
+    func_020afb3c();
+    *(s32 *) (*(u8 **) &data_02153740 + 0xfdcc) = 0;
+    func_020b8b0c(2, 0, 1);
+    func_020b8b0c(2, 1, 1);
+    func_020a3524(0);
+}

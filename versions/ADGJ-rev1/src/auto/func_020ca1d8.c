@@ -1,51 +1,76 @@
-/* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_02094b54 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern s32 func_020c7f7c(u8 *p);
-extern s32 func_020c77e4(u8 *p, u32 *a, s32 *b);
+typedef struct {
+    u32 year;
+    u32 month;
+    u32 day;
+    u32 week;
+} RTCDate;
+
+typedef struct {
+    u32 hour;
+    u32 minute;
+    u32 second;
+} RTCTime;
+
+typedef struct {
+    u32 lo;
+    u32 hi;
+    u8 mac[6];
+    u8 second;
+    u8 minute;
+    u8 hour;
+    u8 day;
+    u8 month;
+    u8 year;
+} Stamp;
+
+typedef struct {
+    u8 unk_00[0x8a];
+    s8 count;
+    u8 unk_8b[0x7f8 - 0x8b];
+    Stamp stamp;
+} Obj;
+
+extern s32 func_020c7f7c(Stamp *p);
+extern s32 func_020c77e4(Stamp *p, RTCDate *date, RTCTime *time);
 extern u64 func_02081348(void);
 extern void func_0208135c(u8 *p);
 extern void func_020813d8(u8 *p);
 
-void func_020ca1d8(u8 *param_1, u32 *param_2, s32 *param_3) {
-    u8 *puVar4;
-    s32 iVar3;
-    u64 uVar5;
-    u8 abStack_68[80];
+static inline void SetStamp(Stamp *p, RTCDate *date, RTCTime *time) {
+    u8 info[80];
+    u64 t;
 
-    puVar4 = param_1 + 0x7f8;
-    iVar3  = func_020c7f7c(puVar4);
-    if (iVar3 == 0) {
-        goto zero;
+    t = func_02081348();
+    func_0208135c(info);
+    p->lo = (u32) (t & 0xffffffff);
+    p->hi = (u32) ((t >> 32) & 0xffffffff);
+    func_020813d8(p->mac);
+    p->second = time->second;
+    p->minute = time->minute;
+    p->hour   = time->hour;
+    p->day    = date->day;
+    p->month  = date->month;
+    p->year   = date->year;
+}
+
+void func_020ca1d8(Obj *obj, RTCDate *date, RTCTime *time) {
+    Stamp *stamp = &obj->stamp;
+
+    if (func_020c7f7c(stamp) != 0) {
+        if (func_020c77e4(stamp, date, time) != 0) {
+            obj->count = 1;
+        } else {
+            obj->count++;
+            if (obj->count >= 3) {
+                obj->count = 3;
+            }
+        }
+    } else {
+        obj->count = 1;
     }
-    if (func_020c77e4(puVar4, param_2, param_3) != 0) {
-        ((s8 *) param_1)[138] = 1;
-        goto join;
-    }
-    ((s8 *) param_1)[138] = ((s8 *) param_1)[138] + 1;
-    if (((s8 *) param_1)[138] >= 3) {
-        ((s8 *) param_1)[138] = 3;
-    }
-    goto join;
-zero:
-    ((s8 *) param_1)[138] = 1;
-join:
-    uVar5 = func_02081348();
-    func_0208135c(abStack_68);
-    {
-        u32 s = (u32) uVar5;
-        u32 lo;
-        u32 m;
-        asm { mvn m, #0 }
-        asm {and lo, s, m} * (u32 *) puVar4 = lo;
-        *(u32 *) (puVar4 + 4)               = (u32) (uVar5 >> 32) & m;
-    }
-    func_020813d8(puVar4 + 8);
-    puVar4[14] = (u8) param_3[2];
-    puVar4[15] = (u8) param_3[1];
-    puVar4[16] = (u8) param_3[0];
-    puVar4[17] = (u8) param_2[2];
-    puVar4[18] = (u8) param_2[1];
-    puVar4[19] = (u8) param_2[0];
+    SetStamp(stamp, date, time);
 }

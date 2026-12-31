@@ -1,92 +1,56 @@
-/* compiler: 1.2/b56 */
-/* func_02028db0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" */
+/* func_02028db0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 data_02138efc[];
-extern u8 data_02138b4c[];
+extern s16 data_02138efc[][15];
+extern s16 data_02138b4c[][15];
 extern u32 func_0202d824(u8 *p, u32 a, u32 b, u32 c, u32 d, u32 e);
 
-u32 func_02028ab0(u8 *param_1, u32 param_2) {
-    s16 sVar1;
-    s32 bVar2;
-    u32 uVar3;
-    s32 iVar4;
-    u32 rv;
+static inline void SetState(u8 *p, s16 state, u8 arg) {
+    p[0xbe]              = 0;
+    *(u16 *) (p + 0x120) = 0;
+    *(s16 *) (p + 0xf0)  = state;
+    p[0xc4]              = arg;
+    p[0xc5]              = 0;
+}
 
-    if (*(u16 *) (param_1 + 0x120) != 0) {
+static inline BOOL SetAction(u8 *p, s16 action) {
+    if (action != -1) {
+        *(s16 *) (p + 0xe8) = action;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u32 func_02028ab0(u8 *p, u32 n) {
+    if (*(u16 *) (p + 0x120) != 0) {
         return 0;
     }
-    sVar1 = *(s16 *) (param_1 + 0xf0);
-    switch (sVar1) {
+    switch (*(s16 *) (p + 0xf0)) {
         case 111:
             return 0;
         case 0:
             break;
         case 10:
-            sVar1 = *(s16 *) (param_2 * 2 + ((s16) (u16) param_1[0xc4] * 0x1e + (u32) data_02138efc));
-            bVar2 = (sVar1 != -1);
-            asm { strneh sVar1, [r0, #0xe8] }
-            if (bVar2) {
+            if (SetAction(p, data_02138efc[(s16) p[0xc4]][n])) {
                 return 1;
             }
-            asm { add r2, r0, #0xbe }
-            asm {
-                mov r3, #0
-            }
-            asm { swpb r1, r3, [r2] }
-            asm {
-                add r2, r0, #0xc5
-            }
-            asm { add r1, r0, #256 }
-            asm {
-                strh r3, [ r1, #32 ]
-            }
-            asm { mov r1, #111 }
-            asm {
-                strh r1, [ r0, #240 ]
-            }
-            asm { add r1, r0, #0xc4 }
-            asm {
-                swpb r0, r3, [r1]
-            }
-            asm { swpb r1, r3, [r2] }
+            SetState(p, 111, 0);
             return 1;
         case 11:
-            *(s16 *) (param_1 + 0xe8) = *(s16 *) (param_2 * 2 + ((s16) (u16) param_1[0xc4] * 0x1e + (u32) data_02138b4c));
+            *(s16 *) (p + 0xe8) = data_02138b4c[(s16) p[0xc4]][n];
             return 1;
     }
-    iVar4 = (s32) * (s16 *) (param_1 + 0xf0);
-    bVar2 = 0;
-    if (iVar4 > 0xc && iVar4 < 0x6f) {
-        bVar2 = 1;
+    {
+        s32 st = *(s16 *) (p + 0xf0);
+        s32 r  = 0;
+        if (st > 12) {
+            r = (st < 111) ? 1 : r;
+        }
+        if (r) {
+            return func_0202d824(p, 0, n, (u16) (st - 12), p[0xc4], 1);
+        }
     }
-    if (bVar2) {
-        uVar3 = func_0202d824(param_1, 0, param_2, (u16) (iVar4 - 0xc), param_1[0xc4], 1);
-        return uVar3;
-    }
-    asm { add r2, r0, #0xbe }
-    asm {
-        mov r3, #0
-    }
-    asm { swpb r1, r3, [r2] }
-    asm {
-        add r1, r0, #256
-    }
-    asm { strh r3, [r1, #32] }
-    asm {
-        mov r1, #111
-    }
-    asm { strh r1, [r0, #240] }
-    asm {
-        add r1, r0, #0xc4
-    }
-    asm { add r2, r0, #0xc5 }
-    asm {
-        swpb r0, r3, [r1]
-    }
-    asm { mov rv, r3 }
-    asm {
-        swpb r1, r3, [r2]
-    }
-    return rv;
+    SetState(p, 111, 0);
+    return 0;
 }
