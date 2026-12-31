@@ -1,65 +1,63 @@
 # NAME  reason. Functions written in assembly by their author; the proof is on the line.
-func_01ff8000  NitroSDK MTX_RotX43_ (`asm void` in fx_mtx43.c, same instructions one by one; mwcc never emits stm with writeback for single stores)
-func_01ff8020  NitroSDK MTX_RotY43_ (`asm void` in fx_mtx43.c, same instructions one by one)
-func_01ff803c  NitroSDK MTX_RotZ43_ (`asm void` in fx_mtx43.c, same instructions one by one)
-func_0209771c  NitroSDK MTX_Scale22_ (`asm void` in fx_mtx22.c, same instructions one by one)
-func_02097828  NitroSDK MTX_RotY33_ (`asm void` in fx_mtx33.c, same instructions one by one)
-func_02097844  NitroSDK MTX_RotZ33_ (`asm void` in fx_mtx33.c, same instructions one by one)
-func_02098020  NitroSDK MTX_Scale43_ (`asm void` in fx_mtx43.c, same instructions one by one)
+func_01ff8000  MTX_RotX43_: same routine as the `asm` MTX_RotX43_ of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/FX_mtx43.c; mwcc never emits stm with writeback for single stores
+func_01ff8020  MTX_RotY43_: same routine as the `asm` MTX_RotY43_ of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/FX_mtx43.c
+func_01ff803c  MTX_RotZ43_: hand-written like its twin MTX_RotX43_, `asm` in github.com/pret/pokediamond/arm9/lib/NitroSDK/src/FX_mtx43.c: stm with writeback on single stores, which the compiler does not give
+func_0209771c  MTX_Scale22_: hand-written like its twin MTX_Scale43_, `asm` in github.com/pret/pokediamond/arm9/lib/NitroSDK/src/FX_mtx43.c: stm with writeback, which the compiler does not give
+func_02097828  MTX_RotY33_: same routine as the `asm` MTX_RotY33_ of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/FX_mtx33.c
+func_02097844  MTX_RotZ33_: same routine as the `asm` MTX_RotZ33_ of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/FX_mtx33.c
+func_02098020  MTX_Scale43_: same routine as the `asm` MTX_Scale43_ of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/FX_mtx43.c
 func_0209df00  NitroSDK MI_Zero36B (`asm void` in mi, same instructions one by one)
-func_01ffe9a4  NitroSDK OS_IrqHandler_ThreadSwitch (`asm void` in os_irqHandler.c: 80 of 81 instructions identical, the last ldmib only has a writeback mark more; msr/mrs and ldm^ exist in no C)
-func_02000900  NitroSDK INITi_CpuClear32, `asm` in github.com/ntrtwl/NitroSDK/libraries/init/src/crt0.c, same code (fingerprint)
-func_02000914  NitroSDK MIi_UncompressBackward, `asm` in github.com/ntrtwl/NitroSDK/libraries/init/src/crt0.c, same code (fingerprint)
-func_020009b8  NitroSDK do_autoload, `asm` in github.com/ntrtwl/NitroSDK/libraries/init/src/crt0.c, same code (fingerprint)
-func_02000a14  NitroSDK init_cp15, `asm` in github.com/ntrtwl/NitroSDK/libraries/init/src/crt0.c, same code (fingerprint)
-func_02001bc8  NitroSDK RtcWaitBusy, `asm` in github.com/ntrtwl/NitroSDK/libraries/rtc/src/external.c, same code (fingerprint)
-func_020977e8  NitroSDK MTX_Identity33_, `asm` in github.com/ntrtwl/NitroSDK/libraries/fx/src/fx_mtx33.c, same code (fingerprint)
-func_02097f98  NitroSDK MTX_Identity43_, `asm` in github.com/ntrtwl/NitroSDK/libraries/fx/src/fx_mtx43.c, same code (fingerprint)
-func_02097fc0  NitroSDK MTX_Copy43To44_, `asm` in github.com/ntrtwl/NitroSDK/libraries/fx/src/fx_mtx43.c, same code (fingerprint)
-func_020987bc  NitroSDK MTX_Identity44_, `asm` in github.com/ntrtwl/NitroSDK/libraries/fx/src/fx_mtx44.c, same code (fingerprint)
-func_0209b510  NitroSDK GXi_NopClearFifo128_, `asm` in github.com/ntrtwl/NitroSDK/libraries/gx/src/g3x.c, same code (fingerprint)
-func_0209d2ac  NitroSDK GX_SendFifo64B, `asm` in github.com/ntrtwl/NitroSDK/libraries/gx/src/gxasm.c, same code (fingerprint)
-func_0209dc08  NitroSDK INITi_CpuClear32, `asm` in github.com/ntrtwl/NitroSDK/libraries/init/src/crt0.c, same code (fingerprint)
-func_0209dc1c  NitroSDK MIi_CpuCopy32, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_memory.c, same code (fingerprint)
-func_0209dc34  NitroSDK MIi_CpuSend32, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_memory.c, same code (fingerprint)
-func_0209dc4c  NitroSDK MIi_CpuClearFast, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_memory.c, same code (fingerprint)
-func_0209dc98  NitroSDK MIi_CpuCopyFast, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_memory.c, same code (fingerprint)
-func_0209dd3c  NitroSDK MI_CpuFill8, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_memory.c, same code (fingerprint)
-func_0209c9d8_usa  NitroSDK MI_CpuCopy8, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_memory.c, same code (fingerprint)
-func_0209df18  NitroSDK MI_UncompressLZ16, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_uncompress.c, same code (fingerprint)
-func_0209e424  NitroSDK RtcWaitBusy, `asm` in github.com/ntrtwl/NitroSDK/libraries/rtc/src/external.c, same code (fingerprint)
-func_020af28c  NitroSDK OS_UnLockCartridge, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_spinLock.c, same code (fingerprint)
-func_020af298  NitroSDK OS_GetLockID, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_spinLock.c, same code (fingerprint)
-func_020afd58  NitroSDK OS_InitContext, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_context.c, same code (fingerprint)
-func_020afdbc  NitroSDK OS_SaveContext, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_context.c, same code (fingerprint)
-func_020afe08  NitroSDK OS_LoadContext, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_context.c, same code (fingerprint)
-func_020b043c  NitroSDK DC_StoreAll, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_cache.c, same code (fingerprint)
-func_020b095c  NitroSDK OS_EnableProtectionUnit, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_protectionUnit.c, same code (fingerprint)
-func_020b096c  NitroSDK OS_DisableProtectionUnit, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_protectionUnit.c, same code (fingerprint)
-func_020b0984  NitroSDK OSi_ExceptionHandler, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_exception.c, same code (fingerprint)
-func_020b0a0c  NitroSDK OSi_SetExContext, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_exception.c, same code (fingerprint)
-func_020b0e94  NitroSDK OS_RestoreInterrupts, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_system.c, same code (fingerprint)
-func_020b0ec0  NitroSDK OS_RestoreInterrupts_IrqAndFiq, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_system.c, same code (fingerprint)
-func_01ffe94c  NitroSDK OS_IrqHandler, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_irqHandler.c, same code (fingerprint)
-Mod  BIOS call, SVC_DivRem in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-CpuFastSet  BIOS call, SVC_CpuSetFast in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-Halt  BIOS call, SVC_Halt in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-Div  BIOS call, SVC_Div in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-RLUnCompReadNormalWrite8bit  BIOS call, SVC_UncompressRL8 in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-Sqrt  BIOS call, SVC_Sqrt in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-SoftReset  BIOS call, SVC_SoftReset in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-RLUnCompReadByCallbackWrite16bit  BIOS call, SVC_UncompressRL16FromDevice in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-GetCRC16  BIOS call, SVC_GetCRC16 in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-BitUnPack  BIOS call, SVC_UnpackBits in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-VBlankIntrWait  BIOS call, SVC_WaitVBlankIntr in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-WaitByLoop  BIOS call, SVC_WaitByLoop in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-LZ77UnCompReadByCallbackWrite16bit  BIOS call, SVC_UncompressLZ16FromDevice in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-CpuSet  BIOS call, SVC_CpuSet in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-LZ77UnCompReadNormalWrite8bit  BIOS call, SVC_UncompressLZ8 in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-HuffUnCompReadByCallback  BIOS call, SVC_UncompressHuffmanFromDevice in github.com/ntrtwl/NitroSDK/libraries/syscall/asm/subpsyscall.s (assembly source)
-func_0209df10  NitroSDK MI_SwapWord, `asm` in github.com/ntrtwl/NitroSDK/libraries/mi/src/mi_swap.c, same two instructions
-func_020b0398_usa  NitroSDK OS_GetProtectionRegion2, `asm` in github.com/ntrtwl/NitroSDK/libraries/os/src/os_protectionRegion.c, same two instructions
-func_020b1068  NitroSDK MATH_CountLeadingZerosFunc, `asm` block in github.com/ntrtwl/NitroSDK/libraries/math/src/math.c, same instruction
+func_01ffe9a4  OS_IrqHandler_ThreadSwitch: same routine as the `asm` OS_IrqHandler_ThreadSwitch of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_irqHandler.c; msr/mrs and ldm^ exist in no C
+func_02000900  INITi_CpuClear32: same routine as the `asm` INITi_CpuClear32 of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/crt0.c
+func_02000914  MIi_UncompressBackward: mcr in the ROM code, which no C operator gives; same routine as the `asm` MIi_UncompressBackward of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/crt0.c
+func_020009b8  do_autoload: same routine as the `asm` do_autoload of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/crt0.c
+func_02000a14  init_cp15: mcr/mrc in the ROM code, which no C operator gives; same routine as the `asm` init_cp15 of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/crt0.c
+func_02001bc8  RtcWaitBusy: busy loop with its pointer in ip while r1-r3 are free: the compiler gives r1 for every C form tried; still assembly in github.com/pret/pmd-sky/lib/NitroSDK/asm/rtc_external.s
+func_020977e8  MTX_Identity33_: same routine as the `asm` MTX_Identity33_ of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/FX_mtx33.c
+func_02097f98  MTX_Identity43_: same routine as the `asm` MTX_Identity43_ of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/FX_mtx43.c
+func_02097fc0  MTX_Copy43To44_: same routine as the `asm` MTX_Copy43To44_ of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/FX_mtx43.c
+func_020987bc  MTX_Identity44_: same routine as the `asm` MTX_Identity44_ of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/FX_mtx44.c
+func_0209b510  GXi_NopClearFifo128_: same routine as the `asm` GXi_NopClearFifo128_ of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/GX_g3x.c
+func_0209d2ac  GX_SendFifo64B: same routine as the `asm` GX_SendFifo64B of github.com/pret/pmd-sky/lib/NitroSDK/src/gxasm.c
+func_0209dc08  INITi_CpuClear32: same routine as the `asm` INITi_CpuClear32 of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/crt0.c
+func_0209dc1c  MIi_CpuCopy32: same routine as the `asm` MIi_CpuCopy32 of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/MI_memory.c
+func_0209dc34  MIi_CpuSend32: same routine as the `asm` MIi_CpuSend32 of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/MI_memory.c
+func_0209dc4c  MIi_CpuClearFast: same routine as the `asm` MIi_CpuClearFast of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/MI_memory.c
+func_0209dc98  MIi_CpuCopyFast: same routine as the `asm` MIi_CpuCopyFast of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/MI_memory.c
+func_0209dd3c  MI_CpuFill8: same routine as the `asm` MI_CpuFill8 of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/MI_memory.c
+func_0209df18  MI_UncompressLZ16: hand-written like its twin MI_UncompressLZ8, `asm` in github.com/pret/pokediamond/arm9/lib/NitroSDK/src/MI_uncompress.c; marked `asm` in github.com/pret/pmd-sky/lib/NitroSDK/src/mi/mi_uncompress.c
+func_0209e424  RtcWaitBusy: busy loop with its pointer in ip while r1-r3 are free: the compiler gives r1 for every C form tried; still assembly in github.com/pret/pmd-sky/lib/NitroSDK/asm/rtc_external.s
+func_020af28c  OS_UnLockCartridge: same routine as the `asm` OS_UnLockCartridge of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_spinLock.c
+func_020af298  OS_GetLockID: clz in the ROM code, which no C operator gives; same routine as the `asm` OS_GetLockID of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_spinLock.c
+func_020afd58  OS_InitContext: same routine as the `asm` OS_InitContext of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_context.c
+func_020afdbc  OS_SaveContext: mrs/msr in the ROM code, which no C operator gives; same routine as the `asm` OS_SaveContext of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_context.c
+func_020afe08  OS_LoadContext: mrs/msr in the ROM code, which no C operator gives; same routine as the `asm` OS_LoadContext of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_context.c
+func_020b043c  DC_StoreAll: mcr in the ROM code, which no C operator gives; same routine as the `asm` DC_StoreAll of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_cache.c
+func_020b095c  OS_EnableProtectionUnit: mcr/mrc in the ROM code, which no C operator gives; same routine as the `asm` OS_EnableProtectionUnit of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_protectionUnit.c
+func_020b096c  OS_DisableProtectionUnit: mcr/mrc in the ROM code, which no C operator gives; same routine as the `asm` OS_DisableProtectionUnit of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_protectionUnit.c
+func_020b0984  OSi_ExceptionHandler: mrs in the ROM code, which no C operator gives; same routine as the `asm` OSi_ExceptionHandler of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_exception.c
+func_020b0a0c  OSi_SetExContext: mrs/msr in the ROM code, which no C operator gives; same routine as the `asm` OSi_SetExContext of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_exception.c
+func_020b0e94  OS_RestoreInterrupts: mrs/msr in the ROM code, which no C operator gives; same routine as the `asm` OS_RestoreInterrupts of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_system.c
+func_020b0ec0  OS_RestoreInterrupts_IrqAndFiq: mrs/msr in the ROM code, which no C operator gives; same routine as the `asm` OS_RestoreInterrupts_IrqAndFiq of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_system.c
+func_01ffe94c  OS_IrqHandler: clz in the ROM code, which no C operator gives; same routine as the `asm` OS_IrqHandler of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/OS_irqHandler.c
+Mod  BIOS call: `swi 9` in the ROM code, an instruction the compiler never emits
+CpuFastSet  BIOS call: `swi 12` in the ROM code, an instruction the compiler never emits
+Halt  BIOS call: `swi 6` in the ROM code, an instruction the compiler never emits
+Div  BIOS call: `swi 9` in the ROM code, an instruction the compiler never emits
+RLUnCompReadNormalWrite8bit  BIOS call: `swi 20` in the ROM code, an instruction the compiler never emits
+Sqrt  BIOS call: `swi 13` in the ROM code, an instruction the compiler never emits
+SoftReset  BIOS call: `swi 0` in the ROM code, an instruction the compiler never emits
+RLUnCompReadByCallbackWrite16bit  BIOS call: `swi 21` in the ROM code, an instruction the compiler never emits
+GetCRC16  BIOS call: `swi 14` in the ROM code, an instruction the compiler never emits
+BitUnPack  BIOS call: `swi 16` in the ROM code, an instruction the compiler never emits
+VBlankIntrWait  BIOS call: `swi 5` in the ROM code, an instruction the compiler never emits
+WaitByLoop  BIOS call: `swi 3` in the ROM code, an instruction the compiler never emits
+LZ77UnCompReadByCallbackWrite16bit  BIOS call: `swi 18` in the ROM code, an instruction the compiler never emits
+CpuSet  BIOS call: `swi 11` in the ROM code, an instruction the compiler never emits
+LZ77UnCompReadNormalWrite8bit  BIOS call: `swi 17` in the ROM code, an instruction the compiler never emits
+HuffUnCompReadByCallback  BIOS call: `swi 19` in the ROM code, an instruction the compiler never emits
+func_0209df10  MI_SwapWord: swp in the ROM code, which no C operator gives; same routine as the `asm` MI_SwapWord of github.com/pret/pokediamond/arm9/lib/NitroSDK/src/MI_swap.c
+func_020b1068  MATH_CountLeadingZerosFunc: clz in the ROM code, which no C operator gives
 FCmp_ThreeWay  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
 FCmp_ThreeWaySignaling  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
 _fneq  Metrowerks runtime, hand-written assembly: software float and double comparisons; result in the flags, shared special cases; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fp_compare.c
