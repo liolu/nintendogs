@@ -1,13 +1,14 @@
 /* compiler: 1.2/base */
-/* func_0209af44 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0209b1d8 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 data_02159758[];
+extern u8 data_021596f0[];
 extern s16 data_02159830[];
 extern u8 data_02159880[];
-extern u8 data_021596f0[];
-extern u8 *data_0215986c;
-extern u8 data_0214f954[];
+extern u8 data_0215986c[];
+extern u8 *data_0214f954;
+extern u8 data_02159760[];
 
 extern void func_020a1b50(u32);
 extern void func_0209b030(u32);
@@ -33,26 +34,58 @@ void func_0209b1ac(u32 param_1) {
         case 0:
             func_0209b030(0);
             *(u16 *) (data_02159758 + 24) = 29;
-            func_0209fecc(126, 127, 0);
+            func_0209fecc(0x7d, 127, 0);
             return;
-        case 1:
-            func_02073450(80, *(int **) data_02159758);
+        case 1: {
+            u32 msg = 80;
+            switch (*(u16 *) (data_021596f0 + 4)) {
+                case 2:
+                    msg = 81;
+                    break;
+                case 3:
+                    msg = 82;
+                    break;
+                case 4:
+                    msg = 83;
+                    break;
+                case 5:
+                    msg = 84;
+                    break;
+            }
+            func_02073450(msg, *(int **) data_02159758);
+        }
             func_02070f50(9, -1);
-            *(u32 *) (data_021596f0 + 0x10) = 1;
+            *(u32 *) (data_0215986c + 0x10) = 1;
             return;
-        case 2:
-            func_02073450(81, *(int **) data_02159758);
+        case 2: {
+            u32 msg = 85;
+            switch (*(u16 *) (data_021596f0 + 4)) {
+                case 2:
+                    msg = 86;
+                    break;
+                case 3:
+                    msg = 87;
+                    break;
+                case 4:
+                    msg = 88;
+                    break;
+                case 5:
+                    msg = 89;
+                    break;
+            }
+            func_02073450(msg, *(int **) data_02159758);
+        }
             func_02070f50(9, -1);
-            *(u32 *) (data_021596f0 + 0x10) = 1;
+            *(u32 *) (data_0215986c + 0x10) = 1;
             return;
         case 3:
-            uVar4 = *(u32 *) (data_0215986c + 0x2c);
+            uVar4 = *(u32 *) (data_0214f954 + 0x2c);
             func_0207255c((int *) *(u32 *) (data_02159758 + 4), *(s16 *) (data_02159758 + 20));
             *(s16 *) (data_02159758 + 22) = -1;
             func_020a1b50(100);
             func_0209b030(0);
             func_02073450(79, *(int **) data_02159758);
-            iVar2                 = (int) data_0214f954;
+            iVar2                 = (int) data_02159760;
             uVar3                 = func_02072648(*(int **) data_02159758);
             *(s16 *) (iVar2 + 2)  = (s16) uVar3;
             *(s16 *) (iVar2 + 10) = 1;
@@ -68,12 +101,12 @@ void func_0209b1ac(u32 param_1) {
             *(s16 *) (data_02159758 + 22) = -1;
             func_020a1b50(100);
             func_0209b030(0);
-            func_02073450(82, *(int **) data_02159758);
-            iVar2                 = (int) data_0214f954;
+            func_02073450(90, *(int **) data_02159758);
+            iVar2                 = (int) data_02159760;
             uVar3                 = func_02072648(*(int **) data_02159758);
             *(s16 *) (iVar2 + 2)  = (s16) uVar3;
             *(s16 *) (iVar2 + 10) = 1;
-            func_020a26b8(71, 0);
+            func_020a26b8(79, 0);
             func_0209fecc(39, 127, 0);
             return;
         default:

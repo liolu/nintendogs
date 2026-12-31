@@ -16,9 +16,6 @@ src/auto/func_02000b44.c:
     complete
     .text       start:0x02000b44 end:0x02000b48
 
-src/nitro/init/module_params.c:
-    .text       start:0x02000b48 end:0x02000b88
-
 src/auto/func_02000c14.c:
     complete
     .text       start:0x02000c14 end:0x02000c3c
@@ -5524,6 +5521,7 @@ src/auto/func_020808d4.c:
     .text       start:0x020808d4 end:0x02080900
 
 src/auto/func_02080900.c:
+    complete
     .text       start:0x02080900 end:0x02080934
 
 src/auto/func_02080934.c:
@@ -16911,6 +16909,7 @@ src/open/func_020a2204.c:
     .text       start:0x020a2204 end:0x020a229c
 
 src/open/func_020a22a8.c:
+    complete
     .text       start:0x020a22a8 end:0x020a2460
 
 src/open/func_020a2460.c:
@@ -17074,6 +17073,7 @@ src/open/func_020e263c.c:
     .text       start:0x020e263c end:0x020e2710
 
 src/open/func_0211b600.c:
+    complete
     .text       start:0x0211b600 end:0x0211b8bc
 
 src/open/func_0211b8bc.c:
@@ -40266,6 +40266,7 @@ src/auto/func_02103588.c:
     .text       start:0x02103588 end:0x021036f8
 
 src/auto/func_0209b1ac.c:
+    complete
     .text       start:0x0209b1ac end:0x0209b488
 
 src/auto/func_020dd2a0.c:
@@ -42001,6 +42002,7 @@ src/auto/func_0210d788.c:
     .text       start:0x0210d788 end:0x0210d8a4
 
 src/auto/func_0211292c.c:
+    complete
     .text       start:0x0211292c end:0x02112974
 
 src/auto/func_021132fc.c:
@@ -42034,3 +42036,135 @@ src/auto/func_020a49b0.c:
 src/auto/func_0210ead8.c:
     complete
     .text       start:0x0210ead8 end:0x0210eafc
+
+src/auto/Entry.c:
+    complete
+    .text       start:0x02000800 end:0x02000920
+
+src/auto/func_0203f010.c:
+    complete
+    .text       start:0x0203f010 end:0x020411d8
+
+src/auto/func_02065704.c:
+    complete
+    .text       start:0x02065704 end:0x0206580c
+
+src/auto/func_020662e4.c:
+    complete
+    .text       start:0x020662e4 end:0x02066440
+
+src/auto/func_0207ea8c.c:
+    complete
+    .text       start:0x0207ea8c end:0x0207ec98
+
+src/auto/func_02086e64.c:
+    complete
+    .text       start:0x02086e64 end:0x02086fe0
+
+src/auto/func_020882c0.c:
+    complete
+    .text       start:0x020882c0 end:0x020884b8
+
+src/auto/func_0208c348.c:
+    complete
+    .text       start:0x0208c348 end:0x0208c4b8
+
+src/auto/func_020932c8.c:
+    complete
+    .text       start:0x020932c8 end:0x0209346c
+
+src/auto/func_0209422c.c:
+    complete
+    .text       start:0x0209422c end:0x02094610
+
+src/auto/func_020968d4.c:
+    complete
+    .text       start:0x020968d4 end:0x020969f8
+
+src/auto/func_0209d91c.c:
+    complete
+    .text       start:0x0209d91c end:0x0209df78
+
+src/auto/func_020c5e0c.c:
+    complete
+    .text       start:0x020c5e0c end:0x020c6034
+
+src/auto/func_020fd5ec.c:
+    complete
+    .text       start:0x020fd5ec end:0x020fdb60
+
+src/auto/func_0210397c.c:
+    complete
+    .text       start:0x0210397c end:0x02103c94
+
+src/auto/func_02109780.c:
+    complete
+    .text       start:0x02109780 end:0x0210989c
+
+src/auto/func_0210c0e8.c:
+    complete
+    .text       start:0x0210c0e8 end:0x0210c1f0
+
+src/auto/func_0210c3a4.c:
+    complete
+    .text       start:0x0210c3a4 end:0x0210c4b4
+
+src/auto/func_0210c4b4.c:
+    complete
+    .text       start:0x0210c4b4 end:0x0210c984
+
+src/auto/func_0210c984.c:
+    complete
+    .text       start:0x0210c984 end:0x0210ce48
+
+src/auto/func_0210ce48.c:
+    complete
+    .text       start:0x0210ce48 end:0x0210d4d8
+
+src/auto/func_0210d604.c:
+    complete
+    .text       start:0x0210d604 end:0x0210d788
+
+src/auto/func_0210dab8.c:
+    complete
+    .text       start:0x0210dab8 end:0x0210dd5c
+
+src/auto/func_0210de5c.c:
+    complete
+    .text       start:0x0210de5c end:0x0210e028
+
+src/auto/func_0210e028.c:
+    complete
+    .text       start:0x0210e028 end:0x0210e624
+
+src/auto/func_0210e624.c:
+    complete
+    .text       start:0x0210e624 end:0x0210ead8
+
+src/auto/func_0211274c.c:
+    complete
+    .text       start:0x0211274c end:0x02112800
+
+src/auto/func_0211d430.c:
+    complete
+    .text       start:0x0211d430 end:0x0211d7f8
+
+src/auto/func_020f574c.c:
+    complete
+    .text       start:0x020f574c end:0x020f66f4
+
+src/auto/func_02096efc.c:
+    complete
+    .text       start:0x02096efc end:0x020972d8
+
+src/auto/func_02000b48.c:
+    complete
+    .text       start:0x02000b48 end:0x02000b4c
+
+src/nitro/init/module_params.c:
+    complete
+    .text       start:0x02000b4c end:0x02000b88
+
+src/auto/func_0200a6b8.c:
+    complete
+    .text       start:0x0200a6b8 end:0x0200aae4

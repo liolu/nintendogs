@@ -5,18 +5,14 @@
 #pragma define_section TEXTDATA ".text" \
                                 ".text"
 
-extern char data_02155ba0_eu[]; /* SDK_AUTOLOAD_LIST */
-extern char data_02156424[]; /* SDK_AUTOLOAD_LIST_END */
-extern char data_0214edc0[]; /* SDK_AUTOLOAD_START, SDK_STATIC_BSS_START */
+extern char data_021564a0[];
+extern char data_021564b8[];
+extern char data_0214edc0[];
 
 __declspec(TEXTDATA) void *BuildInfo[] = {
-    (void *) data_02155ba0_eu,
-    (void *) data_02156424,
-    (void *) data_0214edc0,
-    (void *) data_0214edc0,
-    (void *) 0x0215bf20, /* SDK_STATIC_BSS_END */
-    (void *) 0, /* CompressedStaticEnd */
-    (void *) 0x030028a0, /* SDK version 3.0.10400 */
-    (void *) 0xdec00621, /* SDK_NITROCODE_BE */
-    (void *) 0x2106c0de, /* SDK_NITROCODE_LE */
+    (void *) data_021564a0, (void *) data_021564b8, (void *) data_0214edc0,
+    (void *) data_0214edc0, (void *) 0x0215bf20,    (void *) 0,
+    (void *) 0x030028a0,    (void *) 0xdec00621,    (void *) 0x2106c0de,
+    (void *) 0x4b44535b,    (void *) 0x4e494e2b,    (void *) 0x444e4554,
+    (void *) 0x41423a4f,    (void *) 0x50554b43,    (void *) 0x0000005d,
 };

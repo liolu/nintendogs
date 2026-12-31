@@ -1,45 +1,144 @@
-/* compiler: 1.2/b56 */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
 /* func_0203b794 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern s8 data_02137a14[];
-extern u8 data_021374b8[];
+typedef struct {
+    u8 pad_0[0x4];
+    u8 unk_4;
+    u8 pad_5[0x3];
+    s16 unk_8;
+} Step; /* 10 bytes */
+
+typedef struct {
+    s16 unk_0;
+    s16 unk_2;
+    s16 unk_4;
+    s16 unk_6;
+} Gain;
+
+typedef struct {
+    s8 unk_0;
+    u8 pad_1[0x7];
+} Item;
 
 typedef void (*StateFn)(u8 *p);
 
-static inline u8 SwapByte(vu8 *p, u32 v) {
-    u8 old;
-    asm { swpb old, v, [p] }
-    return old;
-}
-
-static inline void SwapR0(vu8 *p, u32 v) {
-    asm { swpb r0, v, [p] }
-}
-
-static inline void SwapR1(vu8 *p, u32 v) {
-    asm { swpb r1, v, [p] }
-}
-
-static inline void SwapR2(vu8 *p, u32 v) {
-    asm { swpb r2, v, [p] }
-}
-
-extern s32 data_0213b114[];
-extern u8 data_0214fc88[];
-extern s8 data_0213d627[];
+extern Step *data_0213b114[];
+extern u8 *data_0214fc88;
+extern Item data_0213d627[];
 extern s32 data_0213c010[];
 extern StateFn data_02137f04[];
+extern s8 data_02137a14[];
+extern Gain data_021374b8[];
+
+static inline void SetState(u8 *p, s16 state, u8 arg) {
+    p[0xa8]              = 0;
+    *(u16 *) (p + 0x112) = 0;
+    *(s16 *) (p + 0xf0)  = state;
+    p[0xa5]              = arg;
+}
+
+static inline Step *GetStep(u32 a, u8 n) {
+    if (a >= 79 && a < 99) {
+        return &data_0213b114[79][n];
+    }
+    return &data_0213b114[a][n];
+}
+
+static inline s32 IsBusy(u8 *p, s32 st) {
+    s32 an;
+    if (st >= 4 && st <= 8) {
+        return 1;
+    }
+    if (st == 0x57) {
+        return 1;
+    }
+    an = *(s16 *) (p + 0xea);
+    if (an >= 15 && an <= 75) {
+        return 1;
+    }
+    if (an >= 0x119 && an <= 0x13c) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline s32 IsFree(u8 *p) {
+    s32 an;
+    const s16 *ps = (s16 *) (p + 0xf0);
+    s32 st        = *ps;
+    if (IsBusy(p, st)) {
+        return 0;
+    }
+    an = *(s16 *) (p + 0xea);
+    if (an >= 0x478 && an <= 0x47e) {
+        return 0;
+    }
+    if (an >= 0x4c7 && an <= 0x4ca) {
+        return 0;
+    }
+    if (st == 0x53) {
+        return 0;
+    }
+    if (st == 0x54) {
+        return 0;
+    }
+    return 1;
+}
+
+static inline s32 IsStill(s32 an) {
+    if (an >= 0 && an <= 227) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline s32 KeepsPose(u8 *p) {
+    s32 an = *(s16 *) (p + 0xea);
+    if (IsStill(an)) {
+        return 1;
+    }
+    if (an >= 792 && an <= 827 && IsStill(*(s16 *) (p + 0xee))) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline s32 IsFull(u8 *p) {
+    u8 *q = *(u8 **) (p + 0x9e8);
+    if (*(s16 *) (q + 0x1e) >= 10000) {
+        return 1;
+    }
+    if (*(s16 *) (q + 0x20) >= 10000) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline void AddGain(u8 *p, s32 off, s32 d) {
+    s32 v   = (s16) (d + *(s16 *) (*(u8 **) (p + 0x9e8) + off));
+    p[0xd2] = 1;
+    if (v < 0) {
+        v = 0;
+    }
+    if (v > 10000) {
+        v = 10000;
+    }
+    *(s16 *) (*(u8 **) (p + 0x9e8) + off) = v;
+}
+
+static inline s32 InRange(u8 *p) {
+    s32 r = 0;
+    s16 v = *(s16 *) (p + 0xf0);
+    if (v > 12 && v < 111) {
+        r = 1;
+    }
+    return r;
+}
 
 void func_0203b804(u8 *p) {
-    s32 i;
-    s32 st;
-    s32 ea;
-    s32 bv;
-    s32 t;
-    s32 uVar5;
-    s8 *ap;
-    u8 *bp;
+    s16 i;
+    s32 d;
 
     if (*(s16 *) (p + 0xec) == *(s16 *) (p + 0xea)) {
         return;
@@ -47,79 +146,21 @@ void func_0203b804(u8 *p) {
     *(u16 *) (p + 0xfc) = 0;
     i                   = 0;
     do {
-        *(s32 *) (p + i * 4 + 0x464) = 0;
-        i                            = (s16) (i + 1);
+        ((s32 *) (p + 0x464))[i] = 0;
+        i++;
     } while (i < 8);
     *(s16 *) (p + 0xee) = *(s16 *) (p + 0xec);
     *(s16 *) (p + 0xec) = *(s16 *) (p + 0xea);
-    st                  = *(s16 *) (p + 0xf0);
-    bv                  = 0;
-    if (st > 12 && st < 111) {
-        bv = 1;
-    }
-    if (bv != 0) {
-        u32 uVar2 = (u16) (st - 12);
-        s32 a     = *(u8 *) (p + 0xa5);
-        if (uVar2 < 79) {
-            goto LA;
-        }
-        if (uVar2 < 99) {
-            t = a * 10 + data_0213b114[79];
-            goto LB;
-        }
-    LA:
-        t = a * 10 + data_0213b114[uVar2];
-    LB:
-        if (t != 0 && *(s16 *) (p + 0xee) == *(s16 *) (t + 8)) {
-            SwapR1((vu8 *) (p + 0xa8), 0);
-            *(u16 *) (p + 0x112) = 0;
-            *(s16 *) (p + 0xf0)  = 111;
-            SwapR2((vu8 *) (p + 0xa5), 0);
-            SwapR2((vu8 *) (p + 0xa3), 0);
-            if (*(s8 *) (p + 0x88) == *(s8 *) (*(u8 **) data_0214fc88 + 7) && *(u8 *) (t + 4) == 0) {
-                s32 ss = *(s16 *) (p + 0xf0);
-                s32 f1;
-                uVar5 = (u8) (s16) data_0213c010[data_0213d627[*(s16 *) (p + 0x152) * 8]];
-                if (ss >= 4 && ss <= 8) {
-                    f1 = 1;
-                    goto J1;
-                }
-                if (ss == 87) {
-                    f1 = 1;
-                    goto J1;
-                }
-                ea = *(s16 *) (p + 0xea);
-                if (ea >= 15 && ea <= 75) {
-                    f1 = 1;
-                    goto J1;
-                }
-                if (ea >= 281 && ea <= 316) {
-                    f1 = 1;
-                    goto J1;
-                }
-                f1 = 0;
-            J1:
-                if (f1) {
-                    ss = 0;
-                } else {
-                    ea = *(s16 *) (p + 0xea);
-                    if (ea >= 0x478 && ea <= 0x47e) {
-                        ss = 0;
-                    } else if (ea >= 0x4c7 && ea <= 0x4ca) {
-                        ss = 0;
-                    } else if (ss == 83) {
-                        ss = 0;
-                    } else if (ss == 84) {
-                        ss = 0;
-                    } else {
-                        ss = 1;
-                    }
-                }
-                if (ss) {
-                    SwapR0((vu8 *) (p + 0xa8), 0);
-                    *(u16 *) (p + 0x112) = 0;
-                    *(s16 *) (p + 0xf0)  = 11;
-                    SwapR0((vu8 *) (p + 0xa5), uVar5);
+
+    if (InRange(p)) {
+        Step *s = GetStep((u16) (*(s16 *) (p + 0xf0) - 12), p[0xa5]);
+        if (s != 0 && *(s16 *) (p + 0xee) == s->unk_8) {
+            SetState(p, 111, 0);
+            p[0xa3] = 0;
+            if (*(s8 *) (p + 0x88) == *(s8 *) (data_0214fc88 + 7) && s->unk_4 == 0) {
+                u8 k = (s16) data_0213c010[data_0213d627[*(s16 *) (p + 0x152)].unk_0];
+                if (IsFree(p)) {
+                    SetState(p, 11, k);
                 }
                 *(u16 *) (p + 0x13e) = 10;
             }
@@ -128,104 +169,30 @@ void func_0203b804(u8 *p) {
     *(u16 *) (p + 0x154) = 0;
     *(u16 *) (p + 0x156) = 0;
     *(u16 *) (p + 0x158) = 0;
-    SwapR2((vu8 *) (p + 0x8f), 0);
-    SwapR2((vu8 *) (p + 0x90), 0);
-    SwapR2((vu8 *) (p + 0x91), 0);
-    SwapR2((vu8 *) (p + 0x92), 0);
-    SwapR2((vu8 *) (p + 0x93), 0);
-    SwapR2((vu8 *) (p + 0x97), 0);
-    SwapR2((vu8 *) (p + 0x98), 0);
-    SwapR2((vu8 *) (p + 0x99), 0);
-    SwapR2((vu8 *) (p + 0x9e), 0);
+    p[0x8f]              = 0;
+    p[0x90]              = 0;
+    p[0x91]              = 0;
+    p[0x92]              = 0;
+    p[0x93]              = 0;
+    p[0x97]              = 0;
+    p[0x98]              = 0;
+    p[0x99]              = 0;
+    p[0x9e]              = 0;
     *(u16 *) (p + 0x12e) = 0;
     *(s32 *) (p + 0x25c) = -328;
-    SwapR0((vu8 *) (p + 0xab), 0);
-    SwapR0((vu8 *) (p + 0xa4), 0);
+    p[0xab]              = 0;
+    p[0xa4]              = 0;
     *(s32 *) (p + 0x948) = 0;
-    SwapR0((vu8 *) (p + 0xb9), 0);
-
-    {
-        s32 b2;
-        s32 eb;
-        s32 ee;
-        eb = *(s16 *) (p + 0xea);
-        if (eb >= 0 && eb <= 227) {
-            b2 = 1;
-            goto K1;
-        }
-        b2 = 0;
-    K1:
-        if (b2 != 0) {
-            b2 = 1;
-            goto KE;
-        }
-        if (eb < 792 || eb > 827) {
-            goto KZ;
-        }
-        ee = *(s16 *) (p + 0xee);
-        if (ee >= 0 && ee <= 227) {
-            b2 = 1;
-            goto K2;
-        }
-        b2 = 0;
-    K2:
-        if (b2 != 0) {
-            b2 = 1;
-            goto KE;
-        }
-    KZ:
-        b2 = 0;
-    KE:
-        if (b2 == 0) {
-            SwapR0((vu8 *) (p + 0x8c), *(s8 *) (p + 0x8b));
-        }
+    p[0xb9]              = 0;
+    if (!KeepsPose(p)) {
+        p[0x8c] = *(s8 *) (p + 0x8b);
     }
-    (data_02137f04[*(s16 *) (p + 0xea)])(p);
+    data_02137f04[*(s16 *) (p + 0xea)](p);
     *(s16 *) (p + 0x148) = *(s16 *) (p + 0x152);
-    ap                   = data_02137a14;
-    bp                   = data_021374b8;
-    SwapR0((vu8 *) (p + 0x94), *(s8 *) (p + 0x93));
-    ea = *(s16 *) (p + 0xea);
-    {
-        s32 idx = ap[ea];
-        s32 t3  = *(s16 *) (bp + idx * 8);
-        s32 hit;
-        if (t3 < 0) {
-            goto BODY;
-        }
-        if (*(s16 *) (*(s32 *) (p + 0x9e8) + 0x1e) >= 10000) {
-            hit = 1;
-            goto JH;
-        }
-        hit = (*(s16 *) (*(s32 *) (p + 0x9e8) + 0x20) >= 10000);
-    JH:
-        if (hit != 0) {
-            goto SKIP;
-        }
-    BODY: {
-        s32 v = (s16) (t3 + *(s16 *) (*(s32 *) (p + 0x9e8) + 0x18));
-        SwapR0((vu8 *) (p + 0xd2), 1);
-        if (v < 0) {
-            v = 0;
-        }
-        if (v > 10000) {
-            v = 10000;
-        }
-        *(s16 *) (*(s32 *) (p + 0x9e8) + 0x18) = v;
+    p[0x94]              = *(s8 *) (p + 0x93);
+    d                    = data_021374b8[data_02137a14[*(s16 *) (p + 0xea)]].unk_0;
+    if (d < 0 || !IsFull(p)) {
+        AddGain(p, 0x18, d);
     }
-    SKIP:;
-    }
-    {
-        s32 idx2 = data_02137a14[*(s16 *) (p + 0xea)];
-        s32 t4   = *(s16 *) (data_021374b8 + 2 + idx2 * 8);
-        s32 v2   = (s16) (t4 + *(s16 *) (*(s32 *) (p + 0x9e8) + 0x1a));
-        SwapR0((vu8 *) (p + 0xd2), 1);
-        if (v2 < 0) {
-            v2 = 0;
-        }
-        if (v2 > 10000) {
-            v2 = 10000;
-        }
-        *(s16 *) (*(s32 *) (p + 0x9e8) + 0x1a) = v2;
-    }
+    AddGain(p, 0x1a, data_021374b8[data_02137a14[*(s16 *) (p + 0xea)]].unk_2);
 }
