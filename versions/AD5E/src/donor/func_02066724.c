@@ -1,48 +1,34 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* MTX_Concat22 from https://github.com/ntrtwl/NitroSDK libraries/fx/src/fx_mtx22.c (license: none), reused by
- * tools/donor_match.py */
-typedef signed long s32;
-typedef signed long long int s64;
-typedef s32 fx32;
-typedef s64 fx64;
-typedef union {
-    struct {
-        fx32 _00, _01;
-        fx32 _10, _11;
-    };
-    fx32 m[2][2];
-    fx32 a[4];
-} MtxFx22;
-extern void func_02066724(const MtxFx22 *a, const MtxFx22 *b, MtxFx22 *ab);
-void func_02066724(const MtxFx22 *a, const MtxFx22 *b, MtxFx22 *ab) {
-    MtxFx22 tmp;
-    MtxFx22 *p;
+#include "m2c.h"
 
-    register fx32 x, y;
+typedef struct {
+    s32 m[4];
+} Mat22;
 
-    ((void) 0);
-    ((void) 0);
-    ((void) 0);
+/* 2x2 matrix product in 20.12 fixed point; out may be the same matrix as b. */
+void func_02066724(const Mat22 *a, const Mat22 *b, Mat22 *out) {
+    Mat22 tmp;
+    Mat22 *dst;
+    s32 x;
+    s32 y;
 
-    if (ab == b) {
-        p = &tmp;
+    if (out == b) {
+        dst = &tmp;
     } else {
-        p = ab;
+        dst = out;
     }
 
-    x = a->_00;
-    y = a->_01;
+    x         = a->m[0];
+    y         = a->m[1];
+    dst->m[0] = (s32) (((s64) x * b->m[0] + (s64) y * b->m[2]) >> 12);
+    dst->m[1] = (s32) (((s64) x * b->m[1] + (s64) y * b->m[3]) >> 12);
 
-    p->_00 = (fx32) (((fx64) x * b->_00 + (fx64) y * b->_10) >> 12);
-    p->_01 = (fx32) (((fx64) x * b->_01 + (fx64) y * b->_11) >> 12);
+    x         = a->m[2];
+    y         = a->m[3];
+    dst->m[2] = (s32) (((s64) x * b->m[0] + (s64) y * b->m[2]) >> 12);
+    dst->m[3] = (s32) (((s64) x * b->m[1] + (s64) y * b->m[3]) >> 12);
 
-    x = a->_10;
-    y = a->_11;
-
-    p->_10 = (fx32) (((fx64) x * b->_00 + (fx64) y * b->_10) >> 12);
-    p->_11 = (fx32) (((fx64) x * b->_01 + (fx64) y * b->_11) >> 12);
-
-    if (p == &tmp) {
-        *ab = tmp;
+    if (dst == &tmp) {
+        *out = tmp;
     }
 }
