@@ -1,140 +1,85 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* MIC_StartAutoSamplingAsync from https://github.com/ntrtwl/NitroSDK libraries/spi/src/mic.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned long u32;
-typedef int BOOL;
-typedef u32 OSIntrMode;
-extern OSIntrMode func_02080c28(void);
-extern OSIntrMode func_02080c3c(OSIntrMode state);
-typedef enum MICResult {
-    MIC_RESULT_SUCCESS = 0,
-    MIC_RESULT_BUSY,
-    MIC_RESULT_ILLEGAL_PARAMETER,
-    MIC_RESULT_SEND_ERROR,
-    MIC_RESULT_INVALID_COMMAND,
-    MIC_RESULT_ILLEGAL_STATUS,
-    MIC_RESULT_FATAL_ERROR,
-    MIC_RESULT_MAX
-} MICResult;
-typedef enum MICSamplingType {
-    MIC_SAMPLING_TYPE_8BIT = 0,
-    MIC_SAMPLING_TYPE_12BIT,
-    MIC_SAMPLING_TYPE_SIGNED_8BIT,
-    MIC_SAMPLING_TYPE_SIGNED_12BIT,
-    MIC_SAMPLING_TYPE_12BIT_FILTER_OFF,
-    MIC_SAMPLING_TYPE_SIGNED_12BIT_FILTER_OFF,
-    MIC_SAMPLING_TYPE_MAX
-} MICSamplingType;
-typedef enum MICSamplingRate {
-    MIC_SAMPLING_RATE_8K    = (33513982 / 8000),
-    MIC_SAMPLING_RATE_11K   = (33513982 / 11025),
-    MIC_SAMPLING_RATE_16K   = (33513982 / 16000),
-    MIC_SAMPLING_RATE_22K   = (33513982 / 22050),
-    MIC_SAMPLING_RATE_32K   = (33513982 / 32000),
-    MIC_SAMPLING_RATE_LIMIT = 1024
-} MICSamplingRate;
-typedef void (*MICCallback)(MICResult result, void *arg);
-typedef struct MICAutoParam {
-    MICSamplingType type;
-    void *buffer;
+#include "m2c.h"
+
+typedef void (*DoneFn)(s32 result, void *arg);
+
+typedef struct Request {
+    s32 busy;
+    DoneFn done;
+    void *doneArg;
+    s32 unk_0c;
+    DoneFn notify;
+    void *notifyArg;
+    u16 *valueOut;
+} Request;
+
+extern Request data_0214cce0;
+
+typedef struct Params {
+    u32 kind;
+    u32 buffer;
+    u32 work;
     u32 size;
-    u32 rate;
-    BOOL loop_enable;
-    MICCallback full_callback;
-    void *full_arg;
-} MICAutoParam;
-extern MICResult func_02001ffc(const MICAutoParam *param, MICCallback callback, void *arg);
-typedef enum MICLock {
-    MIC_LOCK_OFF = 0,
-    MIC_LOCK_ON,
-    MIC_LOCK_MAX
-} MICLock;
-typedef struct MICWork {
-    MICLock lock;
-    MICCallback callback;
-    void *callbackArg;
-    MICResult commonResult;
-    MICCallback full;
-    void *fullArg;
-    void *dst_buf;
-} MICWork;
-extern MICWork data_0214cce0;
-extern BOOL func_02001c88(void *buf, u32 size, u32 span, u8 flags);
-MICResult func_02001ffc(const MICAutoParam *param, MICCallback callback, void *arg) {
-    OSIntrMode enabled;
-    u8 flags;
+    s32 flag;
+    DoneFn notify;
+    void *notifyArg;
+} Params;
 
-    ((void) 0);
-    ((void) 0);
+extern u32 func_02080c28(void);
+extern void func_02080c3c(u32 state);
+extern s32 func_02001c88(u32 first, u32 second, u32 third, u32 mode);
 
-    {
+/* Check the parameters, take the busy flag and send the start command. */
+s32 func_02001ffc(Params *params, DoneFn done, void *doneArg) {
+    u32 code;
+    u8 mode;
+    u32 irq_state;
 
-        if ((u32) (param->buffer) & 0x01f) {
-
-            return MIC_RESULT_ILLEGAL_PARAMETER;
-        }
-
-        if (param->size & 0x01f) {
-
-            return MIC_RESULT_ILLEGAL_PARAMETER;
-        }
-
-        if (param->size <= 0) {
-            return MIC_RESULT_ILLEGAL_PARAMETER;
-        }
-
-        if (param->rate < MIC_SAMPLING_RATE_LIMIT) {
-            return MIC_RESULT_ILLEGAL_PARAMETER;
-        }
-
-        switch (param->type) {
-            case MIC_SAMPLING_TYPE_8BIT:
-                flags = 0x0000;
-                break;
-            case MIC_SAMPLING_TYPE_12BIT:
-                flags = 0x0001;
-                break;
-            case MIC_SAMPLING_TYPE_SIGNED_8BIT:
-                flags = 0x0002;
-                break;
-            case MIC_SAMPLING_TYPE_SIGNED_12BIT:
-                flags = 0x0003;
-                break;
-            case MIC_SAMPLING_TYPE_12BIT_FILTER_OFF:
-                flags = (0x0001 | 0x0004);
-                break;
-            case MIC_SAMPLING_TYPE_SIGNED_12BIT_FILTER_OFF:
-                flags = (0x0003 | 0x0004);
-                break;
-            default:
-                return MIC_RESULT_ILLEGAL_PARAMETER;
-        }
-
-        if (param->loop_enable) {
-            flags = (u8) (flags | 0x0010);
-        } else {
-            flags = (u8) (flags | 0x0000);
-        }
-
-        flags = (u8) (flags | 0x0000);
+    if (params->buffer & 0x1f) {
+        return 2;
     }
-
-    enabled = func_02080c28();
-    if (data_0214cce0.lock != MIC_LOCK_OFF) {
-        (void) func_02080c3c(enabled);
-        return MIC_RESULT_BUSY;
+    if (params->work & 0x1f) {
+        return 2;
     }
-    data_0214cce0.lock = MIC_LOCK_ON;
-    (void) func_02080c3c(enabled);
-
-    data_0214cce0.callback    = callback;
-    data_0214cce0.callbackArg = arg;
-    data_0214cce0.full        = param->full_callback;
-    data_0214cce0.fullArg     = param->full_arg;
-    if (func_02001c88(param->buffer, param->size, param->rate, flags)) {
-        return MIC_RESULT_SUCCESS;
+    if (params->work == 0) {
+        return 2;
     }
-    return MIC_RESULT_SEND_ERROR;
+    if (params->size < 0x400) {
+        return 2;
+    }
+    switch (params->kind) {
+        case 0:
+            code = 0;
+            break;
+        case 1:
+            code = 1;
+            break;
+        case 2:
+            code = 2;
+            break;
+        case 3:
+            code = 3;
+            break;
+        case 4:
+            code = 5;
+            break;
+        case 5:
+            code = 7;
+            break;
+        default:
+            return 2;
+    }
+    mode      = params->flag ? (code | 0x10) & 0xff : code & 0xff;
+    irq_state = func_02080c28();
+    if (data_0214cce0.busy) {
+        func_02080c3c(irq_state);
+        return 1;
+    }
+    data_0214cce0.busy = 1;
+    func_02080c3c(irq_state);
+    data_0214cce0.done      = done;
+    data_0214cce0.doneArg   = doneArg;
+    data_0214cce0.notify    = params->notify;
+    data_0214cce0.notifyArg = params->notifyArg;
+    return func_02001c88(params->buffer, params->work, params->size, mode) ? 0 : 3;
 }
-BOOL func_02001c88(void *buf, u32 size, u32 span, u8 flags);

@@ -1,113 +1,78 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* NNSi_G3dSendTexSRTSi3d from https://github.com/ntrtwl/NitroSystem libraries/g3d/src/cgtool/si3d.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned short int u16;
-typedef unsigned long u32;
-typedef signed short int s16;
-typedef signed long s32;
-typedef signed long long int s64;
-typedef s32 fx32;
-typedef s64 fx64;
-typedef s16 fx16;
-typedef union {
-    struct {
-        fx32 _00, _01, _02;
-        fx32 _10, _11, _12;
-        fx32 _20, _21, _22;
-        fx32 _30, _31, _32;
-    };
-    fx32 m[4][3];
-    fx32 a[12];
-} MtxFx43;
-typedef enum {
-    GX_MTXMODE_PROJECTION      = 0,
-    GX_MTXMODE_POSITION        = 1,
-    GX_MTXMODE_POSITION_VECTOR = 2,
-    GX_MTXMODE_TEXTURE         = 3
-} GXMtxMode;
-extern const u16(*ctrdgi_fl_maxtime);
-typedef enum {
-    NNS_G3D_MATANM_RESULTFLAG_TEXMTX_SCALEONE  = 0x00000001,
-    NNS_G3D_MATANM_RESULTFLAG_TEXMTX_ROTZERO   = 0x00000002,
-    NNS_G3D_MATANM_RESULTFLAG_TEXMTX_TRANSZERO = 0x00000004,
-    NNS_G3D_MATANM_RESULTFLAG_TEXMTX_SET       = 0x00000008,
-    NNS_G3D_MATANM_RESULTFLAG_TEXMTX_MULT      = 0x00000010,
-    NNS_G3D_MATANM_RESULTFLAG_WIREFRAME        = 0x00000020
-} NNSG3dMatAnmResultFlag;
-typedef struct NNSG3dMatAnmResult_ {
-    NNSG3dMatAnmResultFlag flag;
-    u32 prmMatColor0;
-    u32 prmMatColor1;
-    u32 prmPolygonAttr;
-    u32 prmTexImage;
-    u32 prmTexPltt;
-    fx32 scaleS, scaleT;
-    fx16 sinR, cosR;
-    fx32 transS, transT;
-    u16 origWidth, origHeight;
-    fx32 magW, magH;
-} NNSG3dMatAnmResult;
-extern void func_0207b2cc(const NNSG3dMatAnmResult *anm);
-extern inline void NNS_G3dGeBufferData_N(const u32 *args, u32 num);
-extern void func_0207782c(u32 op, const u32 *args, u32 num);
-inline void NNS_G3dGeBufferData_N(const u32 *args, u32 num) {
-    ((void) 0);
-    func_0207782c(*args, args + 1, num - 1);
-}
-void func_0207b2cc(const NNSG3dMatAnmResult *anm) {
-    struct {
-        u32 cmd;
-        u32 mode_tex;
-        MtxFx43 m;
-        u32 mode_pos_vec;
-    } data;
+#include "m2c.h"
 
-    ((void) 0);
-    ((void) 0);
+typedef struct {
+    u32 flags;       /* 1: scale is one, 4: no translation, 8: load */
+    u8 unk4[0x14];
+    s32 scale_x;
+    s32 scale_y;
+    u32 unk20;
+    s32 offset_x;
+    s32 offset_y;
+    u16 width;
+    u16 height;
+    s32 ratio_x;
+    s32 ratio_y;
+} TexturePlacement;
 
-    if (anm->flag & NNS_G3D_MATANM_RESULTFLAG_TEXMTX_SET) {
-        data.cmd = ((u32) ((0x10) | ((0x17) << 8) | ((0x10) << 16) | ((0x00) << 24)));
+typedef struct {
+    u32 commands;
+    u32 mode_before;
+    s32 rows[4][3];
+    u32 mode_after;
+} MatrixPacket;
+
+void func_0207782c(u32 command, const void *words, u32 count);
+
+/* Build the texture matrix (scale + translation) and send it. */
+void func_0207b2cc(const TexturePlacement *placement) {
+    MatrixPacket packet;
+
+    if (placement->flags & 8) {
+        packet.commands = 0x101710;
     } else {
-        data.cmd = ((u32) ((0x10) | ((0x19) << 8) | ((0x10) << 16) | ((0x00) << 24)));
+        packet.commands = 0x101910;
     }
+    packet.mode_before = 3;
+    packet.mode_after  = 2;
+    packet.rows[3][2]  = 0;
+    packet.rows[2][2]  = 0;
+    packet.rows[2][1]  = 0;
+    packet.rows[2][0]  = 0;
+    packet.rows[1][2]  = 0;
+    packet.rows[1][0]  = 0;
+    packet.rows[0][2]  = 0;
+    packet.rows[0][1]  = 0;
 
-    data.mode_tex     = GX_MTXMODE_TEXTURE;
-    data.mode_pos_vec = GX_MTXMODE_POSITION_VECTOR;
-
-    data.m._01 = data.m._02 = data.m._10 = data.m._12 = data.m._20 = data.m._21 = data.m._22 = data.m._32 = 0;
-
-    if (anm->flag & NNS_G3D_MATANM_RESULTFLAG_TEXMTX_TRANSZERO) {
-        data.m._30 = 0;
-        data.m._31 = 0;
-
-        if (anm->flag & NNS_G3D_MATANM_RESULTFLAG_TEXMTX_SCALEONE) {
-            data.m._00 = ((fx32) 0x0000000000001000L);
-            data.m._11 = ((fx32) 0x0000000000001000L);
+    if (placement->flags & 4) {
+        packet.rows[3][0] = 0;
+        packet.rows[3][1] = 0;
+        if (placement->flags & 1) {
+            packet.rows[0][0] = 0x1000;
+            packet.rows[1][1] = 0x1000;
         } else {
-            data.m._00 = anm->scaleS;
-            data.m._11 = anm->scaleT;
+            packet.rows[0][0] = placement->scale_x;
+            packet.rows[1][1] = placement->scale_y;
         }
-    } else if (anm->flag & NNS_G3D_MATANM_RESULTFLAG_TEXMTX_SCALEONE) {
-        data.m._30 = -(anm->transS << 4) * anm->origWidth;
-        data.m._31 = -(anm->transT << 4) * anm->origHeight;
-        data.m._00 = ((fx32) 0x0000000000001000L);
-        data.m._11 = ((fx32) 0x0000000000001000L);
+    } else if (placement->flags & 1) {
+        packet.rows[3][0] = -(placement->offset_x << 4) * placement->width;
+        packet.rows[3][1] = -(placement->offset_y << 4) * placement->height;
+        packet.rows[0][0] = 0x1000;
+        packet.rows[1][1] = 0x1000;
     } else {
-        data.m._30 = -(fx32) ((fx64) anm->scaleS * anm->transS >> (12 - 4)) * anm->origWidth;
-        data.m._31 = -(fx32) ((fx64) anm->scaleT * anm->transT >> (12 - 4)) * anm->origHeight;
-        data.m._00 = anm->scaleS;
-        data.m._11 = anm->scaleT;
+        packet.rows[3][0] = -(s32) ((s64) placement->scale_x * placement->offset_x >> 8) * placement->width;
+        packet.rows[3][1] = -(s32) ((s64) placement->scale_y * placement->offset_y >> 8) * placement->height;
+        packet.rows[0][0] = placement->scale_x;
+        packet.rows[1][1] = placement->scale_y;
     }
 
-    if (anm->magW != ((fx32) 0x0000000000001000L)) {
-        data.m._00 = (fx32) ((fx64) anm->magW * data.m._00 >> 12);
-        data.m._30 = (fx32) ((fx64) anm->magW * data.m._30 >> 12);
+    if (placement->ratio_x != 0x1000) {
+        packet.rows[0][0] = (s32) ((s64) placement->ratio_x * packet.rows[0][0] >> 12);
+        packet.rows[3][0] = (s32) ((s64) placement->ratio_x * packet.rows[3][0] >> 12);
     }
-
-    if (anm->magH != ((fx32) 0x0000000000001000L)) {
-        data.m._11 = (fx32) ((fx64) anm->magH * data.m._11 >> 12);
-        data.m._31 = (fx32) ((fx64) anm->magH * data.m._31 >> 12);
+    if (placement->ratio_y != 0x1000) {
+        packet.rows[1][1] = (s32) ((s64) placement->ratio_y * packet.rows[1][1] >> 12);
+        packet.rows[3][1] = (s32) ((s64) placement->ratio_y * packet.rows[3][1] >> 12);
     }
-
-    NNS_G3dGeBufferData_N((u32 *) &data.cmd, sizeof(data) / 4);
+    func_0207782c(packet.commands, (const u32 *) &packet + 1, 14);
 }
