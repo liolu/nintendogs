@@ -8065,7 +8065,7 @@ src/auto/func_020e0bf0.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_020e4cb4.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_020e6b28.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_020e7dd0.c 1.2/base -pragma "avoid_byte strb"
-src/auto/func_02124584.c 1.2/sp2p3 
+src/auto/func_02124584.c 1.2/sp2p3
 src/auto/func_ov002_0215fd44.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_ov002_0216517c.c 1.2/b56 -pragma "avoid_byte strb"
 src/auto/func_ov002_021685c0.c 1.2/b56 -pragma "avoid_byte strb"

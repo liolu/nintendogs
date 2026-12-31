@@ -7943,7 +7943,7 @@ src/auto/func_0208242c.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_020829f4.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_02086b68.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_020880c0.c 1.2/base -pragma "avoid_byte strb"
-src/auto/func_02089fe4.c 1.2/sp2p3 
+src/auto/func_02089fe4.c 1.2/sp2p3
 src/auto/func_0208a5ac.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0208dbc0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0208dbf4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto

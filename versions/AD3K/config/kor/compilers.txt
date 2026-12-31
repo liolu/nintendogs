@@ -6749,7 +6749,7 @@ src/auto/func_020977dc.c 1.2/base
 src/auto/func_0209e790.c 1.2/base -pragma "opt_dead_assignments off"
 src/auto/func_020fe360.c 1.2/base -pragma "opt_propagation off"
 src/auto/func_021044c0.c 1.2/base
-src/auto/func_02104720.c 1.2/sp2p3 
+src/auto/func_02104720.c 1.2/sp2p3
 src/auto/func_0210caf8.c 1.2/base
 src/auto/func_0210cc68.c 1.2/base
 src/auto/func_0210cdf0.c 1.2/base

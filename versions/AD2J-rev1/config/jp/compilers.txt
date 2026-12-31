@@ -8044,7 +8044,7 @@ src/auto/func_021182e0.c 1.2/base -pragma "avoid_byte strb" -pragma "opt_propaga
 src/auto/func_02118d14.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_0211cf48.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_02122668.c 1.2/base -pragma "avoid_byte strb"
-src/auto/func_0212458c.c 1.2/sp2p3 
+src/auto/func_0212458c.c 1.2/sp2p3
 src/auto/func_ov002_0215fd44.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_ov002_0216517c.c 1.2/b56 -pragma "avoid_byte strb"
 src/auto/func_ov002_021685c0.c 1.2/b56 -pragma "avoid_byte strb"
