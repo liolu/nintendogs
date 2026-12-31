@@ -1,85 +1,67 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* MTX_Inverse33 from https://github.com/ntrtwl/NitroSDK libraries/fx/src/fx_mtx33.c (license: none), reused by
- * tools/donor_match.py */
-typedef signed long s32;
-typedef signed long long int s64;
-typedef s32 fx32;
-typedef s64 fx64;
-typedef union {
-    struct {
-        fx32 _00, _01, _02;
-        fx32 _10, _11, _12;
-        fx32 _20, _21, _22;
-    };
-    fx32 m[3][3];
-    fx32 a[9];
-} MtxFx33;
-extern void func_0206d07c(register const void *pSrc, register void *pDest);
-extern int func_02066e28(const MtxFx33 *pSrc, MtxFx33 *pDst);
-extern fx32 func_02067f8c(void);
-extern void func_02067f50(fx32 denom);
-int func_02066e28(const MtxFx33 *pSrc, MtxFx33 *pDst) {
-    MtxFx33 tmp;
-    MtxFx33 *p;
-    fx32 det;
-    fx32 det00, det10, det20;
-    fx32 tmp01, tmp02, tmp11, tmp12;
-    fx32 tmp21, tmp22;
+#include "m2c.h"
 
-    ((void) 0);
-    ((void) 0);
+extern void func_02067f50(s32 divisor);
+extern s32 func_02067f8c(void);
+extern void func_0206d07c(const s32 *src, s32 *dst);
 
-    if (pSrc == pDst) {
-        p = &tmp;
+/* Inverse of a 3x3 matrix in 20.12 fixed point.
+ * Returns -1 when the determinant is zero, else 0. */
+s32 func_02066e28(const s32 *src, s32 *dst) {
+    s32 tmp[9];
+    s32 *out;
+    s32 minor0;
+    s32 minor1;
+    s32 minor2;
+    s32 det;
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 e;
+    s32 inv;
+
+    if (src == dst) {
+        out = tmp;
     } else {
-        p = pDst;
+        out = dst;
     }
 
-    det00 =
-        (fx32) (((fx64) pSrc->_11 * pSrc->_22 - (fx64) pSrc->_12 * pSrc->_21 + (fx64) (((fx32) 0x0000000000001000L) >> 1)) >>
-                12);
-    det10 =
-        (fx32) (((fx64) pSrc->_10 * pSrc->_22 - (fx64) pSrc->_12 * pSrc->_20 + (fx64) (((fx32) 0x0000000000001000L) >> 1)) >>
-                12);
-    det20 =
-        (fx32) (((fx64) pSrc->_10 * pSrc->_21 - (fx64) pSrc->_11 * pSrc->_20 + (fx64) (((fx32) 0x0000000000001000L) >> 1)) >>
-                12);
+    /* 2x2 determinants for the first row, rounded */
+    minor0 = (s32) (((s64) src[4] * src[8] - (s64) src[5] * src[7] + 0x800) >> 12);
+    minor1 = (s32) (((s64) src[3] * src[8] - (s64) src[5] * src[6] + 0x800) >> 12);
+    minor2 = (s32) (((s64) src[3] * src[7] - (s64) src[4] * src[6] + 0x800) >> 12);
 
-    det = (fx32) (((fx64) pSrc->_00 * det00 - (fx64) pSrc->_01 * det10 + (fx64) pSrc->_02 * det20 +
-                   (fx64) (((fx32) 0x0000000000001000L) >> 1)) >>
-                  12);
-
-    if (0 == det) {
+    det = (s32) (((s64) src[0] * minor0 - (s64) src[1] * minor1 + (s64) src[2] * minor2 + 0x800) >> 12);
+    if (det == 0) {
         return -1;
     }
 
+    /* the hardware divider works while the other terms are computed */
     func_02067f50(det);
 
-    tmp01 = (fx32) (((fx64) pSrc->_01 * pSrc->_22 - (fx64) pSrc->_21 * pSrc->_02) >> 12);
-    tmp02 = (fx32) (((fx64) pSrc->_01 * pSrc->_12 - (fx64) pSrc->_11 * pSrc->_02) >> 12);
-    tmp11 = (fx32) (((fx64) pSrc->_00 * pSrc->_22 - (fx64) pSrc->_20 * pSrc->_02) >> 12);
-    tmp12 = (fx32) (((fx64) pSrc->_00 * pSrc->_12 - (fx64) pSrc->_10 * pSrc->_02) >> 12);
+    a = (s32) (((s64) src[1] * src[8] - (s64) src[7] * src[2]) >> 12);
+    b = (s32) (((s64) src[1] * src[5] - (s64) src[4] * src[2]) >> 12);
+    c = (s32) (((s64) src[0] * src[8] - (s64) src[6] * src[2]) >> 12);
+    d = (s32) (((s64) src[0] * src[5] - (s64) src[3] * src[2]) >> 12);
 
-    det    = func_02067f8c();
-    p->_00 = (fx32) (((fx64) det * det00) >> 12);
-    p->_01 = -(fx32) (((fx64) det * tmp01) >> 12);
-    p->_02 = (fx32) (((fx64) det * tmp02) >> 12);
+    inv = func_02067f8c();
 
-    p->_10 = -(fx32) (((fx64) det * det10) >> 12);
-    p->_11 = (fx32) (((fx64) det * tmp11) >> 12);
-    p->_12 = -(fx32) (((fx64) det * tmp12) >> 12);
+    out[0] = (s32) (((s64) inv * minor0) >> 12);
+    out[1] = -(s32) (((s64) inv * a) >> 12);
+    out[2] = (s32) (((s64) inv * b) >> 12);
+    out[3] = -(s32) (((s64) inv * minor1) >> 12);
+    out[4] = (s32) (((s64) inv * c) >> 12);
+    out[5] = -(s32) (((s64) inv * d) >> 12);
+    out[6] = (s32) (((s64) inv * minor2) >> 12);
 
-    p->_20 = (fx32) (((fx64) det * det20) >> 12);
+    e      = (s32) (((s64) src[0] * src[7] - (s64) src[6] * src[1]) >> 12);
+    out[7] = -(s32) (((s64) inv * e) >> 12);
+    e      = (s32) (((s64) src[0] * src[4] - (s64) src[3] * src[1]) >> 12);
+    out[8] = (s32) (((s64) inv * e) >> 12);
 
-    tmp21  = (fx32) (((fx64) pSrc->_00 * pSrc->_21 - (fx64) pSrc->_20 * pSrc->_01) >> 12);
-    p->_21 = -(fx32) (((fx64) det * tmp21) >> 12);
-
-    tmp22  = (fx32) (((fx64) pSrc->_00 * pSrc->_11 - (fx64) pSrc->_10 * pSrc->_01) >> 12);
-    p->_22 = (fx32) (((fx64) det * tmp22) >> 12);
-
-    if (p == &tmp) {
-        func_0206d07c(&tmp, pDst);
+    if (out == tmp) {
+        func_0206d07c(tmp, dst);
     }
-
     return 0;
 }

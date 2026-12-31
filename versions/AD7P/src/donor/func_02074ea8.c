@@ -1,163 +1,43 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* NNS_G3dGlbFlushWVP from https://github.com/ntrtwl/NitroSystem libraries/g3d/src/glbstate.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned long u32;
-typedef signed long s32;
-typedef s32 fx32;
-typedef struct {
-    fx32 x;
-    fx32 y;
-    fx32 z;
-} VecFx32;
-typedef union {
-    struct {
-        fx32 _00, _01, _02, _03;
-        fx32 _10, _11, _12, _13;
-        fx32 _20, _21, _22, _23;
-        fx32 _30, _31, _32, _33;
-    };
-    fx32 m[4][4];
-    fx32 a[16];
-} MtxFx44;
-typedef union {
-    struct {
-        fx32 _00, _01, _02;
-        fx32 _10, _11, _12;
-        fx32 _20, _21, _22;
-        fx32 _30, _31, _32;
-    };
-    fx32 m[4][3];
-    fx32 a[12];
-} MtxFx43;
-typedef union {
-    struct {
-        fx32 _00, _01, _02;
-        fx32 _10, _11, _12;
-        fx32 _20, _21, _22;
-    };
-    fx32 m[3][3];
-    fx32 a[9];
-} MtxFx33;
-typedef enum {
-    GX_MTXMODE_PROJECTION      = 0,
-    GX_MTXMODE_POSITION        = 1,
-    GX_MTXMODE_POSITION_VECTOR = 2,
-    GX_MTXMODE_TEXTURE         = 3
-} GXMtxMode;
-extern int func_02066e28(const MtxFx33 *pSrc, MtxFx33 *pDst);
-typedef enum {
-    NNS_G3D_GLB_FLAG_FLUSH_WVP              = 0x00000001,
-    NNS_G3D_GLB_FLAG_FLUSH_VP               = 0x00000002,
-    NNS_G3D_GLB_FLAG_INVBASE_UPTODATE       = 0x00000004,
-    NNS_G3D_GLB_FLAG_INVCAMERA_UPTODATE     = 0x00000008,
-    NNS_G3D_GLB_FLAG_INVPROJ_UPTODATE       = 0x00000010,
-    NNS_G3D_GLB_FLAG_INVBASECAMERA_UPTODATE = 0x00000020,
-    NNS_G3D_GLB_FLAG_INVCAMERAPROJ_UPTODATE = 0x00000040,
-    NNS_G3D_GLB_FLAG_BASECAMERA_UPTODATE    = 0x00000080,
-    NNS_G3D_GLB_FLAG_SRTCAMERA_UPTODATE     = NNS_G3D_GLB_FLAG_BASECAMERA_UPTODATE,
-    NNS_G3D_GLB_FLAG_FLUSH_ALT              = NNS_G3D_GLB_FLAG_FLUSH_WVP
-} NNSG3dGlbFlag;
-typedef struct {
-    u32 cmd0;
-    u32 mtxmode_proj;
-    MtxFx44 projMtx;
-    u32 mtxmode_posvec;
-    MtxFx43 cameraMtx;
-    u32 cmd1;
-    u32 lightVec[4];
-    u32 cmd2;
-    u32 prmMatColor0;
-    u32 prmMatColor1;
-    u32 prmPolygonAttr;
-    u32 prmViewPort;
-    u32 cmd3;
-    u32 lightColor[4];
-    u32 cmd4;
-    MtxFx33 prmBaseRot;
-    VecFx32 prmBaseTrans;
-    VecFx32 prmBaseScale;
-    u32 prmTexImageParam;
-    u32 flag;
-    MtxFx43 invCameraMtx;
-    MtxFx43 srtCameraMtx;
-    MtxFx43 invSrtCameraMtx;
-    MtxFx43 invBaseMtx;
-    MtxFx44 invProjMtx;
-    MtxFx44 invCameraProjMtx;
-    VecFx32 camPos;
-    VecFx32 camUp;
-    VecFx32 camTarget;
-} NNSG3dGlb;
-extern void func_02074ea8(void);
-extern NNSG3dGlb data_02153468;
-extern inline void NNS_G3dGeBufferData_N(const u32 *args, u32 num);
-extern inline void NNS_G3dGeMtxMode(GXMtxMode mode);
-extern inline void NNS_G3dGeIdentity(void);
-extern inline void NNS_G3dGeLoadMtx43(const MtxFx43 *m);
-extern void func_02077dc4(u32 op, const u32 *args, u32 num);
-inline void NNS_G3dGeBufferData_N(const u32 *args, u32 num) {
-    ((void) 0);
-    func_02077dc4(*args, args + 1, num - 1);
-}
-inline void NNS_G3dGeMtxMode(GXMtxMode mode) {
-    ((void) 0);
-    func_02077dc4(0x10, (u32 *) &mode, 1);
-}
-inline void NNS_G3dGeIdentity(void) {
-    func_02077dc4(0x15, 0, 0);
-}
-inline void NNS_G3dGeLoadMtx43(const MtxFx43 *m) {
-    ((void) 0);
+#include "m2c.h"
 
-    func_02077dc4(0x17, (u32 *) m, 12);
-}
+typedef struct {
+    u8 unk0[0x7c];
+    u32 viewport;
+    u8 unk80[0x7c];
+    u32 flags;
+} RenderState;
+
+typedef struct {
+    u32 unk0;
+    s32 values[12];
+} LightBlock;
+
+extern RenderState data_02153468;
+extern s32 data_0215346c[];
+extern s32 data_021534b4[];
+extern LightBlock data_021534e4;
+extern s32 data_02153524[];
+extern s32 data_02153560[];
+
+void func_02077dc4(u32 command, const void *words, u32 count);
+void func_02066e28(const s32 *src, s32 *dst);
+
+/* Send the whole saved render state to the geometry engine again. */
 void func_02074ea8(void) {
-    static const u32 sz =
-        (sizeof(data_02153468.cmd1) + sizeof(data_02153468.lightVec[0]) * 4 + sizeof(data_02153468.cmd2) +
-         sizeof(data_02153468.prmMatColor0) + sizeof(data_02153468.prmMatColor1) + sizeof(data_02153468.prmPolygonAttr) +
-         sizeof(data_02153468.prmViewPort) + sizeof(data_02153468.cmd3) + sizeof(data_02153468.lightColor[0]) * 4) /
-        4;
+    s32 mode;
+    s32 matrix[12];
 
-    ((void) 0);
-    ((void) 0);
-    ((void) 0);
-    ((void) 0)
-
-        ;
-    ((void) 0)
-
-        ;
-    ((void) 0)
-
-        ;
-    ((void) 0)
-
-        ;
-
-    func_02077dc4(((u32) ((0x10) | ((0x16) << 8) | ((0x00) << 16) | ((0x00) << 24))), (u32 *) &data_02153468.mtxmode_proj,
-                  (sizeof(data_02153468.mtxmode_proj) + sizeof(data_02153468.projMtx)) / 4);
-
-    func_02077dc4((0x19 << 0), (u32 *) &data_02153468.cameraMtx, sizeof(data_02153468.cameraMtx) / 4);
-
-    func_02077dc4(
-        ((u32) ((0x19) | ((0x1b) << 8) | ((0x00) << 16) | ((0x00) << 24))), (u32 *) &data_02153468.prmBaseRot,
-        (sizeof(data_02153468.prmBaseRot) + sizeof(data_02153468.prmBaseTrans) + sizeof(data_02153468.prmBaseScale)) / 4);
-
-    NNS_G3dGeMtxMode(GX_MTXMODE_POSITION_VECTOR);
-
-    {
-        MtxFx43 inv;
-        int result;
-        result = func_02066e28(&data_02153468.prmBaseRot, (MtxFx33 *) &inv);
-        ((void) 0);
-        NNS_G3dGeLoadMtx43(&inv);
-    }
-
-    NNS_G3dGeBufferData_N((u32 *) &data_02153468.cmd1, sz);
-    NNS_G3dGeIdentity();
-    func_02077dc4(0x2a, &data_02153468.prmTexImageParam, 1);
-
-    data_02153468.flag |= NNS_G3D_GLB_FLAG_FLUSH_WVP;
-    data_02153468.flag &= ~NNS_G3D_GLB_FLAG_FLUSH_VP;
+    func_02077dc4(0x1610, data_0215346c, 17);
+    func_02077dc4(0x19, data_021534b4, 12);
+    func_02077dc4(0x1b19, data_02153524, 15);
+    mode = 2;
+    func_02077dc4(0x10, &mode, 1);
+    func_02066e28(data_02153524, matrix);
+    func_02077dc4(0x17, matrix, 12);
+    func_02077dc4(data_02153468.viewport, (const u32 *) &data_021534e4 + 1, 14);
+    func_02077dc4(0x15, 0, 0);
+    func_02077dc4(0x2a, data_02153560, 1);
+    data_02153468.flags |= 1;
+    data_02153468.flags &= ~2;
 }
-extern NNSG3dGlb data_02153468;

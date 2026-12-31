@@ -1,24 +1,16 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* NNS_G3dSearchSbcCmd from https://github.com/ntrtwl/NitroSystem libraries/g3d/src/util.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-extern int func_02078394(const u8 *c);
-extern const u8 *func_02078334(const u8 *c, u8 cmd);
-int func_02078394(const u8 *c);
-const u8 *func_02078334(const u8 *c, u8 cmd) {
-    int x;
-    ((void) 0);
-    ((void) 0);
+#include "m2c.h"
 
-    cmd &= 0x1f;
-    while ((x = (*c & 0x1f)) != 0x01) {
-        if (cmd == x) {
-            return c;
-        } else {
-            int cmdLen = func_02078394(c);
-            ((void) 0);
-            c += cmdLen;
+int func_02078394(u8 *record);
+
+/* Walk a list of variable-length records until one of the wanted type (low
+   5 bits of the first byte) is found. Type 1 ends the list. */
+u8 *func_02078334(u8 *record, int type) {
+    while ((*record & 0x1f) != 1) {
+        if ((u8) (type & 0x1f) == (*record & 0x1f)) {
+            return record;
         }
+        record += func_02078394(record);
     }
     return 0;
 }

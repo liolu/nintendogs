@@ -2413,7 +2413,7 @@ src/open/func_020655e4.c 1.2/sp2p3
 src/open/func_020667e4.c 1.2/sp2p3
 src/open/func_02065ccc.c 1.2/sp2p3
 src/open/func_02066018.c 1.2/sp2p3
-src/open/func_020676b8.c 1.2/sp2p3
+src/open/func_020676b8.c 1.2/sp2p3 -O4,p
 src/open/func_02068cb0.c 1.2/sp2p3
 src/open/func_0206b374.c 1.2/sp2p3
 src/open/func_0206c194.c 1.2/sp2p3
