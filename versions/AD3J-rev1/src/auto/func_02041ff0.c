@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_02042644 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_02042410 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {
@@ -26,7 +26,7 @@ void func_02041ff0(void) {
     s32 iVar10;
     u16 *lp;
     u16 zz;
-    u16 local_18[11];
+    u16 local_18[6];
     s32 bVar4;
     s32 v;
     u8 *pbVar6;

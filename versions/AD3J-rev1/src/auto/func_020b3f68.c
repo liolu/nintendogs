@@ -1,34 +1,69 @@
-/* compiler: 1.2/base */
-/* func_0210d860 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020e9454 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 *data_02153740;
+#include "globals.h"
+
 extern s32 data_0213c8d4[];
 extern s32 data_0213c960[];
 extern s32 data_0213c968[];
 extern s32 data_0213c970[];
 extern s32 data_0213c978[];
 extern s32 data_0213c994[];
-extern s32 data_0213c9dc[];
 extern s32 data_0213c9ac[];
 extern s32 data_0213c9c4[];
 extern s32 data_0213c9d8[];
-extern s32 data_0213ca28[];
+extern s32 data_0213c9dc[];
 extern s32 data_0213c9f8[];
 extern s32 data_0213ca10[];
 extern s32 data_0213ca24[];
-extern s32 data_0213ca78[];
+extern s32 data_0213ca28[];
 extern s32 data_0213ca48[];
 extern s32 data_0213ca60[];
 extern s32 data_0213ca74[];
-extern s32 data_0213cac4[];
+extern s32 data_0213ca78[];
 extern s32 data_0213ca94[];
 extern s32 data_0213caac[];
 extern s32 data_0213cac0[];
-extern s32 data_0213cb10[];
+extern s32 data_0213cac4[];
 extern s32 data_0213cae0[];
 extern s32 data_0213caf8[];
 extern s32 data_0213cb0c[];
+extern s32 data_0213cb10[];
+
+typedef struct {
+    u8 pad_0[0x8];
+    s32 unk_08;
+} Unk3;
+
+typedef struct {
+    u8 pad_0[0x14];
+    s32 unk_14;
+    u8 pad_18[0x18];
+    u16 unk_30;
+    u8 pad_32[0x832];
+    s32 unk_864;
+    s32 unk_868;
+    s32 unk_86c;
+    u8 pad_870[0x4];
+    s32 unk_874;
+    u16 unk_878;
+    u16 unk_87a;
+    u8 pad_87c[0x4];
+    u16 unk_880;
+    u16 unk_882;
+    u16 unk_884;
+    u8 pad_886[0x2];
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0x990];
+    s32 unk_990;
+    u8 pad_1994[0xab14];
+    s32 unk_b4a8;
+    s32 unk_b4ac;
+    u8 pad_b4b0[0x1390];
+} Unk1;
 
 extern void func_020ab41c(void);
 extern void func_0205e950(u8 *d, u32 n, s32 *src, s32 ctx);
@@ -51,11 +86,11 @@ extern s64 _s32_div_f(s32 a, s32 b);
 
 typedef struct {
     s32 flag;
-    u8 pad[0x10];
+    u8 unk_04[0x10];
     void *ptr;
 } Sub;
 typedef struct {
-    u8 pad[0x24];
+    u8 unk_00[0x24];
     Sub sub;
 } Obj;
 static inline void SubSet(Sub *s, void *p) {
@@ -84,7 +119,6 @@ void func_020b3f68(u8 *param_1, s32 param_2, s32 param_3) {
     s32 k;
     u32 u880;
     u8 *w;
-    s32 *q;
     s32 x3;
     s32 x4;
     s32 blkA[16];
@@ -94,10 +128,10 @@ void func_020b3f68(u8 *param_1, s32 param_2, s32 param_3) {
     u32 lo;
     u32 hi;
 
-    r5                                       = param_2;
-    r6                                       = param_1;
-    *(s32 *) (data_02153740 + 0x990 + 0xd20) = r5;
-    pq                                       = r6 + 0x8cc;
+    r5                                = param_2;
+    r6                                = param_1;
+    ((Unk1 *) data_02153740)->unk_990 = r5;
+    pq                                = r6 + 0x8cc;
     if (param_3 != 0) {
         func_020ab41c();
     }
@@ -115,10 +149,10 @@ void func_020b3f68(u8 *param_1, s32 param_2, s32 param_3) {
     func_020b9408(2, b1);
     func_020b9218(2, d1);
     func_020b91bc(2, e1);
-    one                                       = 1;
-    *(s32 *) (r6 + 0x86c)                     = one;
-    *(s32 *) (data_02153740 + 0xb000 + 0x4a8) = 2;
-    *(s32 *) (data_02153740 + 0xb000 + 0x4ac) = one;
+    one                                = 1;
+    ((Unk2 *) r6)->unk_86c             = one;
+    ((Unk1 *) data_02153740)->unk_b4a8 = 2;
+    ((Unk1 *) data_02153740)->unk_b4ac = one;
     func_020b8c1c(2, 0, 0);
     func_020b8c1c(2, one, 0);
     func_020b8c1c(2, 2, 0);
@@ -155,7 +189,7 @@ void func_020b3f68(u8 *param_1, s32 param_2, s32 param_3) {
         default:
             break;
     }
-    func_020a8500(0, *(s32 *) (r6 + 0x14), 0);
+    func_020a8500(0, ((Unk2 *) r6)->unk_14, 0);
     func_020b4488(r6);
     w = (u8 *) ((u32) data_02153740 + 0xa5c);
     {
@@ -172,15 +206,9 @@ void func_020b3f68(u8 *param_1, s32 param_2, s32 param_3) {
             func_020b3688(r6, 21, 1);
             func_020b3688(r6, 9, 0);
             break;
-        case 0:
-            *(s32 *) (r6 + 0x864) = 0;
-            func_020b3688(r6, 1, 0);
-            break;
-            *(s32 *) (r6 + 0x868) = 0;
-            func_020b3688(r6, 0, 0);
     }
     func_020b3ca0(r6);
-    v = *(s32 *) (pq + 8);
+    v = ((Unk3 *) pq)->unk_08;
     func_020b8b0c(2, 5, v);
     func_020b8b0c(2, 7, v);
     func_020b8b0c(2, 6, v);
@@ -191,24 +219,24 @@ void func_020b3f68(u8 *param_1, s32 param_2, s32 param_3) {
     func_020b8c1c(2, 5, 0);
     func_020b8c1c(2, 6, 0);
     func_020b8c1c(2, 9, 0);
-    k = *(s32 *) (r6 + 0x874) - 2;
-    n = *(u16 *) (r6 + 48);
+    k = ((Unk2 *) r6)->unk_874 - 2;
+    n = ((Unk2 *) r6)->unk_30;
     if (n >= k) {
         n = k;
     }
-    u880 = *(u16 *) (r6 + 0x800 + 128);
+    u880 = ((Unk2 *) r6)->unk_880;
     t    = _s32_div_f(n, u880);
     hi   = (u32) (t >> 32);
     hi <<= 16;
-    x3 = *(u16 *) (r6 + 0x800 + 120);
+    x3 = ((Unk2 *) r6)->unk_878;
     x3 <<= 3;
-    *(u16 *) (r6 + 0x800 + 130) = (u16) (x3 + (hi >> 12));
-    t                           = _s32_div_f(n, u880);
-    lo                          = (u32) t;
+    ((Unk2 *) r6)->unk_882 = (u16) (x3 + (hi >> 12));
+    t                      = _s32_div_f(n, u880);
+    lo                     = (u32) t;
     lo <<= 16;
-    x4 = *(u16 *) (r6 + 0x800 + 122);
+    x4 = ((Unk2 *) r6)->unk_87a;
     x4 <<= 3;
-    *(u16 *) (r6 + 0x800 + 132) = (u16) (x4 + (lo >> 12) + 3);
+    ((Unk2 *) r6)->unk_884 = (u16) (x4 + (lo >> 12) + 3);
     func_020b8d24(2, 14, 0, 0);
-    func_020b8ce8(2, 14, *(s16 *) (r6 + 0x800 + 130), *(s16 *) (r6 + 0x800 + 132));
+    func_020b8ce8(2, 14, (s16) ((Unk2 *) r6)->unk_882, (s16) ((Unk2 *) r6)->unk_884);
 }

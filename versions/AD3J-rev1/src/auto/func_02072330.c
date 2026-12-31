@@ -1,31 +1,37 @@
-/* compiler: 1.2/base */
-/* func_02070c28 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "engine.h"
+#include "m2c.h"
 
-extern u32 func_0207186c;
-extern u8 data_0214f37c;
-extern s32 *func_02073638(s32 *a, u32 b, u32 c, u32 d, u32 e);
-extern s32 func_02073770(u8 *a, s32 b);
-extern void func_0207d7e8(s32 *a, s32 *b);
+#include "globals.h"
 
-u32 func_02072330(s32 param_1, s32 *param_2, s32 param_3) {
-    s32 *iVar1;
-    s32 iVar2;
-    s32 iVar4;
+typedef struct {
+    u8 pad_0[0x8];
+    u32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+} Obj;
 
-    iVar1 = func_02073638(param_2, param_3 + 0x14, (u32) &func_0207186c, 0, 0);
-    if (iVar1 == NULL) {
+void func_0207186c(void *);
+void *func_02073638(s32 *, s32, s32, s32, s32);
+u32 func_02073770(s32, s32);
+M2C_UNK func_0207d7e8(s32, void *);
+
+s32 func_02072330(s32 arg0, s32 *arg1, s32 arg2) {
+    u32 temp_r0_2;
+    Obj *temp_r0;
+
+    temp_r0 = (Obj *) (func_02073638(arg1, arg2 + 0x14, (s32) func_0207186c, 0, 0));
+    if (temp_r0 == NULL) {
         return 0;
     }
-    iVar1[3] = 0;
-    iVar1[4] = param_1;
-    iVar1[2] = 0;
-    iVar2    = func_02073770((u8 *) iVar1 + 0x14, param_3);
-    if (iVar2 != 0) {
-        iVar4    = param_1 * 0x24 + (s32) &data_0214f37c;
-        iVar1[2] = iVar2;
-        func_0207d7e8((s32 *) (iVar4 + 0xc), iVar1);
-        return 1;
+    temp_r0->unk_0c = 0;
+    temp_r0->unk_10 = arg0;
+    temp_r0->unk_08 = 0U;
+    temp_r0_2       = func_02073770((s32) ((u8 *) temp_r0 + 0x14), arg2);
+    if (temp_r0_2 == 0) {
+        return 0;
     }
-    return 0;
+    temp_r0->unk_08 = temp_r0_2;
+    func_0207d7e8((arg0 * 0x20) + (s32) &data_0214f37c + 0xC, temp_r0);
+    return 1;
 }

@@ -1,5 +1,5 @@
-/* compiler: 1.2/base -pragma "opt_strength_reduction off" */
-/* func_0210f818 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_strength_reduction off" */
+/* func_0210f820 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_02153740;

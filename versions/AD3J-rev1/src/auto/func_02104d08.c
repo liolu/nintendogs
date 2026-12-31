@@ -1,6 +1,11 @@
-/* compiler: 1.2/base */
-/* func_02125bb8 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02125bb8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+typedef struct {
+    u8 pad_0[0x2];
+    u16 unk_02;
+} Obj;
 
 extern u8 data_02153740[];
 extern u8 data_0214b024[];
@@ -121,15 +126,15 @@ C1:
 
 C2:
     func_0210028c(param_1);
-    if (*(s32 *) (*(u8 **) data_02153740 + 0x48b8) == 1) {
+    if (*(s32 *) (*(u8 **) data_02153740 + 0x3528) == 1) {
         P[0x3c] = 5;
         goto END;
     }
-    if (*(s32 *) (*(u8 **) data_02153740 + 0x4860) == 0) {
+    if (*(s32 *) (*(u8 **) data_02153740 + 0x34d0) == 0) {
         goto END;
     }
     iVar3 = func_020b86c0(2, data_0214b024[0], data_0214b024[1]);
-    if ((*(u16 *) (data_0214b024 + 2) & 2) == 0) {
+    if ((((Obj *) data_0214b024)->unk_02 & 2) == 0) {
         goto END;
     }
     switch (iVar3) {
@@ -242,5 +247,4 @@ C7:
     goto END;
 
 END:
-    return;
 }

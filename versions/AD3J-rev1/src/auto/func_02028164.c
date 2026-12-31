@@ -1,414 +1,139 @@
-/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
-/* func_0202819c from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* from func_02028174 of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
 #include "ctx.h"
 
-/* frame: 0 l28, 4 u24, 8 u20, 12 i1c, 16 u18, 20 u14 */
 typedef struct {
-    s32 l28;
-    u32 u24;
-    u32 u20;
-    s32 i1c;
-    u32 u18;
-    u32 u14;
-} Fr;
-typedef struct {
-    u32 w[3];
-} T3;
+    s32 x;
+    s32 y;
+    s32 z;
+} Vec;
 
-extern s32 func_ov003_0216a0cc(s32 a);
-extern void func_02069634(void *a, void *b, void *c);
-extern s32 func_02069430(void *a);
+typedef struct {
+    u8 pad_0[0x22];
+    s16 score;
+} DogStats;
+
+typedef struct {
+    u8 pad_0[0x88];
+    s8 targetId;
+    u8 pad_89[0x2];
+    u8 moved;
+    u8 pad_8c[0x46];
+    u8 unk_d2;
+    u8 pad_d3[0x15];
+    s16 motion;
+    u8 pad_ea[0x4];
+    s16 state;
+    s16 unk_f0;
+    u8 pad_f2[0x6];
+    s16 request;
+    s16 unk_fa;
+    u8 pad_fc[0x164];
+    Vec velocity;
+    u8 pad_26c[0x64];
+    Vec pos;
+    u8 pad_2dc[0xc];
+    Vec unk_2e8;
+    u8 pad_2f4[0xb4];
+    Vec toTarget;
+    u8 pad_3b4[0xdc];
+    Vec unk_490;
+    u8 pad_49c[0x548];
+    DogStats *stats;
+} Dog;
+
+typedef struct {
+    u8 pad_0[0xa8];
+    Vec pos;
+    u8 pad_b4[0x24];
+    s32 radius;
+} Target;
+
+extern Target *func_ov003_0216a0cc(s32 id);
+extern void func_02069634(Vec *a, Vec *b, Vec *out);
+extern s32 func_02069430(Vec *v);
 extern s32 func_02069098(s32 a, s32 b);
-extern void func_01ff832c(s32 a, void *b, void *c, void *d);
-extern u8 *data_02138740;
+extern void func_01ff832c(s32 scale, Vec *v, Vec *add, Vec *out);
+extern u16 data_02138740[];
 
-/* X: the first gate (sVar1 in 4..8, 87, ea in 15..75 or 0x119..316); value in bv */
+static inline BOOL IsBusy(Dog *dog) {
+    if (dog->unk_f0 >= 4 && dog->unk_f0 <= 8) {
+        return TRUE;
+    }
+    if (dog->unk_f0 == 0x57) {
+        return TRUE;
+    }
+    if (dog->motion >= 15 && dog->motion <= 75) {
+        return TRUE;
+    }
+    if (dog->motion >= 0x119 && dog->motion <= 316) {
+        return TRUE;
+    }
+    return FALSE;
+}
 
-/* Y: the second gate, value in bv (1 = keep going) */
+static inline BOOL CanMove(Dog *dog) {
+    if (IsBusy(dog)) {
+        return FALSE;
+    }
+    if (dog->motion >= 0x477 && dog->motion <= 0x47d) {
+        return FALSE;
+    }
+    if (dog->motion >= 0x4c6 && dog->motion <= 0x4c9) {
+        return FALSE;
+    }
+    if (dog->unk_f0 == 83) {
+        return FALSE;
+    }
+    if (dog->unk_f0 == 84) {
+        return FALSE;
+    }
+    return TRUE;
+}
 
-/* the 0x260 / 0xfa table test and the 0xd2 swap + clamp, shared by the three copies */
+static inline void AddScore(Dog *dog, s32 amount) {
+    s16 score  = dog->stats->score + amount;
+    dog->moved = 1;
+    if (score < 0) {
+        score = 0;
+    }
+    if (score > 10000) {
+        score = 10000;
+    }
+    dog->stats->score = score;
+}
 
-void func_02028164(u8 *p) {
-    Fr F;
-    s32 iVar3;
-    s32 iVar4;
-    s32 bVar2;
-    s16 sVar1;
+/* Pulls the dog toward its target while it is out of reach, and updates its score. */
+void func_02028164(Dog *dog) {
+    Vec diff;
+    Vec pos;
+    s32 dist;
+    s32 gap;
+    Target *target = func_ov003_0216a0cc(dog->targetId);
 
-    iVar3 = func_ov003_0216a0cc(*(s8 *) (p + 0x88));
-    sVar1 = *(s16 *) (p + 0xf0);
-    {
-        if (sVar1 < 4) {
-            goto g30_a1;
+    if (!CanMove(dog)) {
+        return;
+    }
+    if (dog->motion >= 0x4a4 && dog->motion <= 0x4a5) {
+        return;
+    }
+    if (target == NULL) {
+        return;
+    }
+
+    pos = target->pos;
+    func_02069634(&pos, &dog->unk_2e8, &diff);
+    dist = func_02069430(&diff);
+    gap  = dist - target->radius * 2;
+    if (gap > 0) {
+        diff.y = 0;
+        func_01ff832c(func_02069098(gap, dist) >> 6, &diff, &dog->velocity, &dog->velocity);
+        if (CanMove(dog) && data_02138740[dog->unk_fa] <= data_02138740[6]) {
+            dog->unk_fa = 6;
         }
-        if (sVar1 > 8) {
-            goto g30_a1;
-        }
-        bVar2 = 1;
-        goto g70_a1;
-    g30_a1:
-        if (sVar1 == 0x57) {
-            bVar2 = 1;
-            goto g70_a1;
-        }
-        iVar4 = *(s16 *) (p + 0xea);
-        if (iVar4 < 15) {
-            goto g54_a1;
-        }
-        if (iVar4 > 75) {
-            goto g54_a1;
-        }
-        bVar2 = 1;
-        goto g70_a1;
-    g54_a1:
-        if (iVar4 < 0x119) {
-            goto g6c_a1;
-        }
-        if (iVar4 > 316) {
-            goto g6c_a1;
-        }
-        bVar2 = 1;
-        goto g70_a1;
-    g6c_a1:
-        bVar2 = 0;
-    g70_a1:;
-    };
-    if (bVar2) {
-        bVar2 = 0;
+        AddScore(dog, 5);
     } else {
-        {
-            iVar4 = *(s16 *) (p + 0xea);
-            if (iVar4 < 0x478) {
-                goto y9c_a2;
-            }
-            if (iVar4 <= 0x47e) {
-                bVar2 = 0;
-                goto yd0_a2;
-            }
-        y9c_a2:
-            if (iVar4 < 0x4c7) {
-                goto yb8_a2;
-            }
-            if (iVar4 <= 0x4ca) {
-                bVar2 = 0;
-                goto yd0_a2;
-            }
-        yb8_a2:
-            if (sVar1 == 83) {
-                bVar2 = 0;
-                goto yd0_a2;
-            }
-            if (sVar1 == 84) {
-                bVar2 = 0;
-            } else {
-                bVar2 = 1;
-            }
-        yd0_a2:;
-        };
+        AddScore(dog, -1);
     }
-    if (bVar2) {
-        iVar4 = *(s16 *) (p + 0xea);
-        if (!(iVar4 >= 0x4a5 && iVar4 <= 0x4a6) && iVar3 != 0) {
-            *(T3 *) &F.i1c = *(T3 *) (iVar3 + 0xa8);
-            func_02069634(&F.i1c, p + 0x2d0, &F.l28);
-            iVar4 = func_02069430(&F.l28);
-            iVar3 = iVar4 - *(s32 *) (iVar3 + 0xd8) * 2;
-            if (iVar3 > 0) {
-                bVar2 = 0;
-                F.u24 = 0;
-                if (*(u16 *) data_02138740 == 9) {
-                    {
-                        iVar3 = func_02069098(iVar3, iVar4);
-                        func_01ff832c(iVar3 >> 6, &(F).l28, p + 0x260, p + 0x260);
-                        sVar1 = *(s16 *) (p + 0xf0);
-                        {
-                            if (sVar1 < 4) {
-                                goto g30_b1x;
-                            }
-                            if (sVar1 > 8) {
-                                goto g30_b1x;
-                            }
-                            bVar2 = 1;
-                            goto g70_b1x;
-                        g30_b1x:
-                            if (sVar1 == 0x57) {
-                                bVar2 = 1;
-                                goto g70_b1x;
-                            }
-                            iVar4 = *(s16 *) (p + 0xea);
-                            if (iVar4 < 15) {
-                                goto g54_b1x;
-                            }
-                            if (iVar4 > 75) {
-                                goto g54_b1x;
-                            }
-                            bVar2 = 1;
-                            goto g70_b1x;
-                        g54_b1x:
-                            if (iVar4 < 0x119) {
-                                goto g6c_b1x;
-                            }
-                            if (iVar4 > 316) {
-                                goto g6c_b1x;
-                            }
-                            bVar2 = 1;
-                            goto g70_b1x;
-                        g6c_b1x:
-                            bVar2 = 0;
-                        g70_b1x:;
-                        };
-                        if (bVar2) {
-                            bVar2 = 0;
-                        } else {
-                            {
-                                iVar4 = *(s16 *) (p + 0xea);
-                                if (iVar4 < 0x478) {
-                                    goto y9c_b1y;
-                                }
-                                if (iVar4 <= 0x47e) {
-                                    bVar2 = 0;
-                                    goto yd0_b1y;
-                                }
-                            y9c_b1y:
-                                if (iVar4 < 0x4c7) {
-                                    goto yb8_b1y;
-                                }
-                                if (iVar4 <= 0x4ca) {
-                                    bVar2 = 0;
-                                    goto yd0_b1y;
-                                }
-                            yb8_b1y:
-                                if (sVar1 == 83) {
-                                    bVar2 = 0;
-                                    goto yd0_b1y;
-                                }
-                                if (sVar1 == 84) {
-                                    bVar2 = 0;
-                                } else {
-                                    bVar2 = 1;
-                                }
-                            yd0_b1y:;
-                            };
-                        }
-                        if ((bVar2) && (data_02138740[*(s16 *) (p + 0xfa)] <= data_02138740[6])) {
-                            *(s16 *) (p + 0xfa) = 6;
-                        }
-                        {
-                            u8 one  = 1;
-                            iVar3   = (*(s16 *) (*(s32 *) (p + 0x9e8) + 0x22) + 5) * 0x10000 >> 0x10;
-                            p[0xd2] = one;
-                            if (iVar3 < 0) {
-                                iVar3 = 0;
-                            }
-                            if (iVar3 > 0x2710) {
-                                iVar3 = 0x2710;
-                            }
-                            *(s16 *) (*(s32 *) (p + 0x9e8) + 0x22) = (s16) iVar3;
-                        }
-                    };
-                } else {
-                    {
-                        s32 q = *(s16 *) (p + 0xea);
-                        if (q >= 0x480 && q <= 0x4d2) {
-                            bVar2 = 1;
-                        }
-                    }
-                    if (bVar2) {
-                        {
-                            iVar3 = func_02069098(iVar3, iVar4);
-                            func_01ff832c(iVar3 >> 6, &(F).l28, p + 0x260, p + 0x260);
-                            sVar1 = *(s16 *) (p + 0xf0);
-                            {
-                                if (sVar1 < 4) {
-                                    goto g30_b2x;
-                                }
-                                if (sVar1 > 8) {
-                                    goto g30_b2x;
-                                }
-                                bVar2 = 1;
-                                goto g70_b2x;
-                            g30_b2x:
-                                if (sVar1 == 0x57) {
-                                    bVar2 = 1;
-                                    goto g70_b2x;
-                                }
-                                iVar4 = *(s16 *) (p + 0xea);
-                                if (iVar4 < 15) {
-                                    goto g54_b2x;
-                                }
-                                if (iVar4 > 75) {
-                                    goto g54_b2x;
-                                }
-                                bVar2 = 1;
-                                goto g70_b2x;
-                            g54_b2x:
-                                if (iVar4 < 0x119) {
-                                    goto g6c_b2x;
-                                }
-                                if (iVar4 > 316) {
-                                    goto g6c_b2x;
-                                }
-                                bVar2 = 1;
-                                goto g70_b2x;
-                            g6c_b2x:
-                                bVar2 = 0;
-                            g70_b2x:;
-                            };
-                            if (bVar2) {
-                                bVar2 = 0;
-                            } else {
-                                {
-                                    iVar4 = *(s16 *) (p + 0xea);
-                                    if (iVar4 < 0x478) {
-                                        goto y9c_b2y;
-                                    }
-                                    if (iVar4 <= 0x47e) {
-                                        bVar2 = 0;
-                                        goto yd0_b2y;
-                                    }
-                                y9c_b2y:
-                                    if (iVar4 < 0x4c7) {
-                                        goto yb8_b2y;
-                                    }
-                                    if (iVar4 <= 0x4ca) {
-                                        bVar2 = 0;
-                                        goto yd0_b2y;
-                                    }
-                                yb8_b2y:
-                                    if (sVar1 == 83) {
-                                        bVar2 = 0;
-                                        goto yd0_b2y;
-                                    }
-                                    if (sVar1 == 84) {
-                                        bVar2 = 0;
-                                    } else {
-                                        bVar2 = 1;
-                                    }
-                                yd0_b2y:;
-                                };
-                            }
-                            if ((bVar2) && (data_02138740[*(s16 *) (p + 0xfa)] <= data_02138740[6])) {
-                                *(s16 *) (p + 0xfa) = 6;
-                            }
-                            {
-                                u8 one  = 1;
-                                iVar3   = (*(s16 *) (*(s32 *) (p + 0x9e8) + 0x22) + 5) * 0x10000 >> 0x10;
-                                p[0xd2] = one;
-                                if (iVar3 < 0) {
-                                    iVar3 = 0;
-                                }
-                                if (iVar3 > 0x2710) {
-                                    iVar3 = 0x2710;
-                                }
-                                *(s16 *) (*(s32 *) (p + 0x9e8) + 0x22) = (s16) iVar3;
-                            }
-                        };
-                    } else if (iVar3 > 0x5000) {
-                        {
-                            iVar3 = func_02069098(iVar3, iVar4);
-                            func_01ff832c(iVar3 >> 6, &(F).l28, p + 0x260, p + 0x260);
-                            sVar1 = *(s16 *) (p + 0xf0);
-                            {
-                                if (sVar1 < 4) {
-                                    goto g30_b3x;
-                                }
-                                if (sVar1 > 8) {
-                                    goto g30_b3x;
-                                }
-                                bVar2 = 1;
-                                goto g70_b3x;
-                            g30_b3x:
-                                if (sVar1 == 0x57) {
-                                    bVar2 = 1;
-                                    goto g70_b3x;
-                                }
-                                iVar4 = *(s16 *) (p + 0xea);
-                                if (iVar4 < 15) {
-                                    goto g54_b3x;
-                                }
-                                if (iVar4 > 75) {
-                                    goto g54_b3x;
-                                }
-                                bVar2 = 1;
-                                goto g70_b3x;
-                            g54_b3x:
-                                if (iVar4 < 0x119) {
-                                    goto g6c_b3x;
-                                }
-                                if (iVar4 > 316) {
-                                    goto g6c_b3x;
-                                }
-                                bVar2 = 1;
-                                goto g70_b3x;
-                            g6c_b3x:
-                                bVar2 = 0;
-                            g70_b3x:;
-                            };
-                            if (bVar2) {
-                                bVar2 = 0;
-                            } else {
-                                {
-                                    iVar4 = *(s16 *) (p + 0xea);
-                                    if (iVar4 < 0x478) {
-                                        goto y9c_b3y;
-                                    }
-                                    if (iVar4 <= 0x47e) {
-                                        bVar2 = 0;
-                                        goto yd0_b3y;
-                                    }
-                                y9c_b3y:
-                                    if (iVar4 < 0x4c7) {
-                                        goto yb8_b3y;
-                                    }
-                                    if (iVar4 <= 0x4ca) {
-                                        bVar2 = 0;
-                                        goto yd0_b3y;
-                                    }
-                                yb8_b3y:
-                                    if (sVar1 == 83) {
-                                        bVar2 = 0;
-                                        goto yd0_b3y;
-                                    }
-                                    if (sVar1 == 84) {
-                                        bVar2 = 0;
-                                    } else {
-                                        bVar2 = 1;
-                                    }
-                                yd0_b3y:;
-                                };
-                            }
-                            if ((bVar2) && (data_02138740[*(s16 *) (p + 0xfa)] <= data_02138740[6])) {
-                                *(s16 *) (p + 0xfa) = 6;
-                            }
-                            {
-                                u8 one  = 1;
-                                iVar3   = (*(s16 *) (*(s32 *) (p + 0x9e8) + 0x22) + 5) * 0x10000 >> 0x10;
-                                p[0xd2] = one;
-                                if (iVar3 < 0) {
-                                    iVar3 = 0;
-                                }
-                                if (iVar3 > 0x2710) {
-                                    iVar3 = 0x2710;
-                                }
-                                *(s16 *) (*(s32 *) (p + 0x9e8) + 0x22) = (s16) iVar3;
-                            }
-                        };
-                    }
-                }
-            } else {
-                u8 one  = 1;
-                iVar3   = (*(s16 *) (*(s32 *) (p + 0x9e8) + 0x22) - 1) * 0x10000 >> 0x10;
-                p[0xd2] = one;
-                if (iVar3 < 0) {
-                    iVar3 = 0;
-                }
-                if (iVar3 > 0x2710) {
-                    iVar3 = 0x2710;
-                }
-                *(s16 *) (*(s32 *) (p + 0x9e8) + 0x22) = (s16) iVar3;
-            }
-            *(T3 *) (p + 0x490) = *(T3 *) &F.l28;
-        }
-    }
-    return;
+    dog->toTarget = diff;
 }

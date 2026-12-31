@@ -1,4 +1,4 @@
-/* compiler: 1.2/base */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_021045fc from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 

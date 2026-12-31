@@ -1,53 +1,53 @@
 /* compiler: 1.2/base */
-/* func_02038054 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_02037e4c from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u32 func_02037fdc(u8 *p);
+u32 func_02037fdc(u8 *p);
 
 void func_02037b24(u8 *param_1) {
-    s32 c;
-    s32 cls;
-    u32 v;
-    switch (func_02037fdc(param_1)) {
+    u32 uVar1;
+    u16 uVar2;
+    s32 iVar3;
+
+    uVar1 = func_02037fdc(param_1);
+    switch (uVar1) {
         case 0:
+            *(u16 *) (param_1 + 0xfc) = 0x11;
             return;
         case 1:
+            *(u16 *) (param_1 + 0xfc) = 0x12;
             return;
         case 2:
+            *(u16 *) (param_1 + 0xfc) = 0x13;
             return;
         case 3:
-            c = *(s32 *) (*(u8 **) (param_1 + 0x9e4) + 12);
-            if (c < 0xccd) {
-                cls = 0;
+            iVar3 = *(s32 *) (*(u8 **) (param_1 + 0x9e4) + 0xc);
+            if (iVar3 < 0xccd) {
+                iVar3 = 0;
+            } else if (iVar3 <= 0x119a) {
+                iVar3 = 1;
             } else {
-                if (c <= 0x119a) {
-                    cls = 1;
-                } else {
-                    cls = 2;
-                }
+                iVar3 = 2;
             }
-            if (cls == 0) {
-                goto b22;
+            if (iVar3 == 0) {
+                goto c22;
             }
-            if (cls == 1) {
-                goto b21;
+            if (iVar3 == 1) {
+                goto c21;
             }
-            if (cls != 2) {
-                goto b21;
+            if (iVar3 != 2) {
+                goto c21;
             }
-            goto b20;
-        b22:
-            v = 22;
+            goto c20;
+        c22:
+            uVar2 = 0x16;
             goto st;
-        b21:
-            v = 21;
+        c21:
+            uVar2 = 0x15;
             goto st;
-        b20:
-            v = 20;
+        c20:
+            uVar2 = 0x14;
         st:
-            *(u16 *) (param_1 + 0xfc + 72) = (u16) v;
-            return;
-        default:
-            return;
+            *(u16 *) (param_1 + 0xfc) = uVar2;
     }
 }

@@ -1,10 +1,13 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 #include "ctx.h"
 
 typedef s32 fx32;
 typedef s64 fx64;
 
 typedef struct {
-    fx32 x, y, z;
+    fx32 x;
+    fx32 y;
+    fx32 z;
 } VecFx32;
 
 typedef struct {
@@ -17,11 +20,11 @@ typedef struct {
 
 /* one layer of the skeleton animation */
 typedef struct {
-    u8 unk_00[0x6];
+    u8 pad_0[0x6];
     s16 blend;
-    u8 unk_08[0x10];
+    u8 pad_8[0x10];
     s16 length;
-    u8 unk_1a[0x6];
+    u8 pad_1a[0x6];
     fx32 frame;
 } Anim;
 
@@ -30,40 +33,40 @@ typedef struct {
     s8 kind;
     s8 unk_01;
     s16 start;
-    u8 unk_04[0x4];
+    u8 pad_4[0x4];
     fx32 speed;
     fx32 frame;
 } FaceAnim;
 
 typedef struct {
     u16 breed;
-    u8 unk_02[0x6];
+    u8 pad_2[0x6];
     fx32 scale;
-    u8 unk_0c[0xe];
+    u8 pad_c[0xe];
     s16 unk_1a;
-    u8 unk_1c[0xa];
+    u8 pad_1c[0xa];
     s16 unk_26;
-    u8 unk_28[0x626];
+    u8 pad_28[0x626];
     u16 unk_64e;
 } DogData;
 
 typedef struct {
-    u8 unk_00[0x10];
+    u8 pad_0[0x10];
     s8 unk_10;
     s8 unk_11;
-    u8 unk_12[0x2];
+    u8 pad_12[0x2];
     s8 unk_14;
-    u8 unk_15;
+    u8 pad_15[0x1];
     s16 unk_16[10][3];
-    u8 unk_52[0x2];
+    u8 pad_52[0x2];
     fx32 unk_54;
-    u8 unk_58[0xc];
+    u8 pad_58[0xc];
 } BreedInfo;
 
 typedef struct {
-    u8 unk_00[0x90];
+    u8 pad_0[0x90];
     s16 type;
-    u8 unk_92[0x92];
+    u8 pad_92[0x92];
     fx32 unk_124;
 } Pet;
 
@@ -71,31 +74,33 @@ typedef struct {
     u32 unk_00;
     Pet *pets[7];
     s16 count;
+    u8 pad_22[0x2];
 } PetList;
 
 typedef struct {
-    u8 unk_00[0x6c];
+    u8 pad_0[0x6c];
     s32 unk_6c;
 } Link;
 
 typedef struct {
     u32 seed;
-    u8 unk_04[0x3];
+    u8 pad_4[0x8];
     s8 leader;
     s8 nextLeader;
-    u8 unk_09[0x7];
+    u8 pad_e[0x2];
     s8 loading;
-    u8 unk_11[0x4];
+    u8 pad_11[0x2];
     s8 activeCount;
+    u8 pad_14[0x8];
     s8 active[3];
-    u8 unk_19[0x1f];
+    u8 pad_1f[0x19];
     u16 unk_38;
     u16 unk_3a;
     u16 unk_3c;
-    u8 unk_3e[0xa];
+    u8 pad_3e[0x6];
     void *actors[3];
-    u8 unk_54[0x73cc];
-    void *unk_7420;
+    u8 pad_50[0x73cc];
+    void *unk_741c;
 } Game;
 
 typedef struct {
@@ -103,7 +108,7 @@ typedef struct {
     s16 start;
     s8 speed;
     s8 mode;
-    u8 unk_06[0x2];
+    u8 pad_6[0x2];
 } BodyMotion;
 
 typedef struct {
@@ -120,7 +125,7 @@ typedef struct {
     u8 common;
     u8 unk_07;
     u8 head[4];
-    u8 unk_0c[0xc];
+    u8 pad_c[0xc];
 } MotionFile;
 
 typedef struct {
@@ -146,93 +151,93 @@ typedef struct Dog Dog;
 typedef void (*DogFunc)(Dog *d);
 
 struct Dog {
-    u8 unk_00[0x30];
+    u8 pad_0[0x30];
     VecFx32 pos;
     MtxFx33 rot;
-    u8 unk_60[0x14];
+    u8 pad_60[0x14];
     Anim *anim;
-    u8 unk_78[0x4];
+    u8 pad_78[0x4];
     FaceAnim *face;
-    u8 unk_80[0x8];
+    u8 pad_80[0x8];
     s8 index;
-    u8 unk_89[0x2];
-    s8 unk_8b;
-    u8 unk_8c;
-    s8 unk_8d;
-    u8 unk_8e;
+    u8 pad_89[0x17];
+    s8 unk_a0;
+    s8 unk_a1;
+    u8 unk_a2;
+    u8 pad_a3[0x1];
+    s8 unk_a4;
+    u8 pad_a5[0x1];
+    s8 unk_a6;
+    u8 pad_a7[0x1];
     s8 earState[2];
     s8 footState[2];
-    s8 unk_93;
-    u8 unk_94[0x3];
+    s8 unk_ac;
+    u8 pad_ad[0x3];
     s8 faceState;
     s8 headMove;
-    s8 unk_99;
+    s8 unk_b2;
     u8 headPose;
     u8 oldHeadPose;
-    s8 unk_9c;
-    u8 unk_9d;
+    s8 unk_b5;
+    u8 unk_b6;
     s8 upMode;
     s8 oldUpMode;
-    u8 unk_a0[0x3];
-    u8 unk_a3;
-    u8 unk_a4;
-    u8 unk_a5;
-    u8 unk_a6;
-    u8 unk_a7;
-    u8 unk_a8;
-    u8 unk_a9[0x2];
-    u8 unk_ab;
-    u8 unk_ac;
-    u8 unk_ad;
-    u8 unk_ae;
-    u8 unk_af[0x2];
-    s8 unk_b1;
-    s8 unk_b2;
-    u8 unk_b3;
-    u8 unk_b4;
-    u8 unk_b5[0x4];
-    u8 unk_b9;
+    u8 pad_b9[0x4];
+    u8 unk_bd;
+    u8 unk_be;
+    u8 unk_bf;
+    u8 pad_c0[0x2];
+    u8 unk_c2;
+    u8 unk_c3;
+    u8 unk_c4;
+    u8 unk_c5;
+    u8 unk_c6;
+    u8 unk_c7;
+    u8 pad_c8[0x2];
+    u8 unk_ca;
+    u8 unk_cb;
+    u8 pad_cc[0x3];
     s8 motionLoaded[4];
     s8 motionSpeed[4];
     s8 loadState[4];
     s8 motionKind[4];
     u8 nextIsAlt[4];
     u8 isAlt[4];
-    u8 unk_d2[0x18];
+    u8 pad_e7[0x1];
     s16 action;
-    u8 unk_ec[0x4];
+    u8 pad_ea[0x6];
     s16 state;
     s16 unk_f2;
-    u8 unk_f4[0x4];
+    u8 pad_f4[0x4];
     s16 unk_f8;
     s16 unk_fa;
-    u16 actionTime;
-    u16 unk_fe;
-    u16 motionTime;
-    u8 unk_102[0xc];
-    u16 faceTime;
-    u8 unk_110[0x2];
-    u16 unk_112;
-    u8 unk_114[0x2];
-    s16 unk_116;
-    s16 unk_118;
-    u8 unk_11a[0x12];
-    u16 unk_12c;
-    u8 unk_12e[0x2];
-    s16 unk_130;
-    u8 unk_132[0xc];
-    s16 unk_13e;
-    u8 unk_140[0xc];
-    s16 unk_14c;
+    u8 pad_fc[0x4];
+    s16 unk_100;
     s16 bodyFrame;
-    s16 tailFrame;
+    u8 pad_104[0x2];
+    u16 unk_106;
+    u8 pad_108[0x2];
+    u16 actionTime;
+    u16 unk_10c;
+    u16 motionTime;
+    u8 pad_110[0xc];
+    u16 faceTime;
+    u8 pad_11e[0x2];
+    u16 unk_120;
+    u8 pad_122[0x2];
+    s16 unk_124;
+    s16 unk_126;
+    u8 pad_128[0x1c];
+    s16 unk_144;
+    s16 unk_146;
+    u8 pad_148[0x8];
     s16 wantedMotion[4];
     s16 loadedMotion[4];
     s16 motion[4];
     u16 loadedFile[4];
     u16 motionFile[4];
-    u8 unk_17a[0x2];
     s32 motionData[4];
+    u8 pad_188[0x4];
     VecFx32 right;
     VecFx32 up;
     VecFx32 forward;
@@ -250,46 +255,47 @@ struct Dog {
     fx32 unk_258;
     fx32 unk_25c;
     VecFx32 velocity;
-    u8 unk_26c[0x18];
+    u8 pad_26c[0x18];
     fx32 unk_284;
     fx32 unk_288;
     fx32 unk_28c;
     fx32 unk_290;
     fx32 unk_294;
     fx32 unk_298;
-    u8 unk_29c[0x4];
+    u8 pad_29c[0x4];
     VecFx32 root;
     VecFx32 oldRoot;
-    u8 unk_2b8[0x18];
+    u8 pad_2b8[0xc];
+    VecFx32 unk_2c4;
     VecFx32 unk_2d0;
-    u8 unk_2dc[0x30];
-    VecFx32 unk_30c[2];
-    u8 unk_324[0x6c];
-    VecFx32 unk_390;
-    u8 unk_39c[0x5f];
-    VecFx32 unk_3f0[2];
-    u8 unk_408[0x30];
-    fx32 unk_438[2];
-    fx32 unk_440[2];
-    fx32 unk_448[2];
-    fx32 unk_450;
-    fx32 unk_454;
-    fx32 unk_458;
-    fx32 unk_45c;
-    fx32 unk_460;
-    u8 unk_464[0x3a4];
+    u8 pad_2dc[0xc];
+    VecFx32 unk_2e8;
+    u8 pad_2f4[0x30];
+    VecFx32 unk_324[2];
+    u8 pad_33c[0x78];
+    VecFx32 unk_3b4;
+    u8 pad_3c0[0x54];
+    VecFx32 unk_414[2];
+    u8 pad_42c[0x30];
+    fx32 unk_45c[2];
+    fx32 unk_464[2];
+    fx32 unk_46c[2];
+    fx32 unk_474;
+    fx32 unk_478;
+    fx32 unk_47c;
+    fx32 unk_480;
+    fx32 unk_484;
+    u8 pad_488[0x398];
     fx32 headRoll;
     fx32 headOffset[3];
-    fx32 unk_818;
-    u8 unk_81c[0x100];
-    fx32 unk_91c;
-    fx32 unk_920;
-    u32 unk_924;
-    VecFx32 unk_928;
-    u8 unk_934[0x18];
-    Pet *unk_94c;
-    VecFx32 unk_950;
-    u8 unk_95c[0x8c];
+    fx32 unk_830;
+    u8 pad_834[0x100];
+    fx32 unk_934;
+    fx32 unk_938;
+    u32 unk_93c;
+    u8 pad_940[0x14];
+    Pet *unk_954;
+    u8 unk_958[0x8c];
     DogData *data;
 };
 
@@ -297,7 +303,7 @@ extern Game *data_0214b484;
 extern s32 data_0214b480;
 extern PetList *data_02156080;
 extern DogFunc data_02138a94[];
-extern DogFunc data_0213596c[];
+extern DogFunc data_02135970[];
 extern DogFunc data_0213879c[];
 extern FootBlend data_02138800[];
 extern EarBlend data_02138d6c[];
@@ -397,16 +403,16 @@ static inline BOOL CanReact(Dog *d) {
     if (IsBusy(d)) {
         return FALSE;
     }
-    if (d->action >= 0x477 && d->action <= 0x47e) {
+    if (d->action >= 0x477 && d->action <= 0x47d) {
         return FALSE;
     }
-    if (d->action >= 0x4c7 && d->action <= 0x4ca) {
+    if (d->action >= 0x4c6 && d->action <= 0x4c9) {
         return FALSE;
     }
     if (d->state == 83) {
         return FALSE;
     }
-    if (d->state == 0x5f) {
+    if (d->state == 84) {
         return FALSE;
     }
     return TRUE;
@@ -429,9 +435,6 @@ static inline BOOL IsActing(Dog *d) {
 
 static inline BOOL IsOccupied(Dog *d) {
     if (IsActing(d)) {
-        return TRUE;
-    }
-    if (d->state >= 4 && d->state <= 8) {
         return TRUE;
     }
     if (d->action >= 0x37c && d->action <= 0x3af) {
@@ -488,16 +491,16 @@ static inline void RemoveActive(s32 index) {
 }
 
 static inline void ResetState(Dog *d) {
-    d->unk_a8  = 0;
-    d->unk_112 = 0;
+    d->unk_be  = 0;
+    d->unk_120 = 0;
     d->state   = 111;
-    d->unk_a5  = 0;
-    d->unk_a3  = 0;
+    d->unk_c4  = 0;
+    d->unk_c5  = 0;
 }
 
 static inline void SetFoot(Dog *d, s32 i, s8 v) {
     if (d->footState[i] != v) {
-        d->unk_3f0[i] = d->unk_30c[i];
+        d->unk_414[i] = d->unk_324[i];
     }
     d->footState[i] = v;
 }
@@ -522,17 +525,10 @@ static inline Anim *GetAnim(Dog *d, s32 i) {
     return &d->anim[i];
 }
 
-static inline void SaveTailFrame(Dog *d) {
-    Anim *a = GetAnim(d, 2);
-    if (a != NULL) {
-        d->tailFrame = a->frame >> 12;
-    }
-}
-
 static inline void StartTail(Dog *d, s16 v) {
     if (d->wantedMotion[2] != d->motion[2]) {
         if (d->wantedMotion[2] != v) {
-            d->unk_14c         = d->wantedMotion[2];
+            d->unk_100         = d->wantedMotion[2];
             d->wantedMotion[2] = v;
         }
     }
@@ -540,8 +536,8 @@ static inline void StartTail(Dog *d, s16 v) {
 
 static inline void KeepTail(Dog *d) {
     if (d->wantedMotion[2] != d->motion[2]) {
-        if (d->wantedMotion[2] != d->unk_14c) {
-            d->unk_14c         = d->wantedMotion[2];
+        if (d->wantedMotion[2] != d->unk_100) {
+            d->unk_100         = d->wantedMotion[2];
             d->wantedMotion[2] = d->motion[2];
         }
     }
@@ -567,10 +563,10 @@ static inline BOOL IsAnimEnd(Dog *d, s32 slot) {
 
 static inline void EndTail(Dog *d) {
     if (IsAnimEnd(d, 2)) {
-        d->unk_ad = 1;
+        d->unk_bd = 1;
     }
-    if (d->unk_ad == 1) {
-        d->wantedMotion[2] = d->unk_14c;
+    if (d->unk_bd == 1) {
+        d->wantedMotion[2] = d->unk_100;
     }
 }
 
@@ -611,22 +607,22 @@ static inline u16 GetMotionFile(s16 slot, s16 motion) {
 }
 
 static inline u8 GetMotionKind(u16 file) {
-    if (file < 0x267) {
+    if (file < 0x266) {
         return data_02129280[file].kind;
     }
     return 0;
 }
 
 static inline u8 GetMotionHead(u16 file, s32 size) {
-    return file < 0x267 ? data_02129280[file].head[size] : 0;
+    return file < 0x266 ? data_02129280[file].head[size] : 0;
 }
 
 static inline void LatchB1(Dog *d) {
-    if (d->unk_b2 != 0) {
-        d->unk_b1 = d->unk_b2;
-        d->unk_b2 = 0;
+    if (d->unk_a1 != 0) {
+        d->unk_a0 = d->unk_a1;
+        d->unk_a1 = 0;
     } else {
-        d->unk_b1 = 0;
+        d->unk_a0 = 0;
     }
 }
 
@@ -636,9 +632,9 @@ static inline void *GetActor(s8 index) {
 
 /* Update of a dog, once per frame: physics, blends, head, tail, face, motions, orientation. */
 void func_01ffb350(Dog *d) {
-    s8 old93 = d->unk_93;
+    s8 old93 = d->unk_ac;
     s8 old98 = d->headMove;
-    s8 old99 = d->unk_99;
+    s8 old99 = d->unk_b2;
     s8 old97 = d->faceState;
     s16 old8f[2];
     s16 old91[2];
@@ -661,8 +657,8 @@ void func_01ffb350(Dog *d) {
         }
     }
     d->oldRoot = d->root;
-    d->unk_12c = d->data->unk_64e;
-    d->unk_ac  = 1;
+    d->unk_106 = d->data->unk_64e;
+    d->unk_c3  = 1;
 
     if (data_02138a94[d->unk_fa] != NULL) {
         if (CanReact(d)) {
@@ -678,14 +674,14 @@ void func_01ffb350(Dog *d) {
         }
     }
 
-    d->unk_94c = func_02106a58(d->index);
+    d->unk_954 = func_02106a58(d->index);
     func_0203b234(d);
     anim = d->anim;
     face = d->face;
     func_0203b6f8(d);
 
     d->velocity.y += d->unk_25c;
-    if ((d->unk_924 & 0x40000000) || d->unk_ab != 0) {
+    if ((d->unk_93c & 0x40000000) || d->unk_bf != 0) {
         d->velocity.x = FX_Mul(d->velocity.x, d->unk_258);
         d->velocity.z = FX_Mul(d->velocity.z, d->unk_258);
         if ((d->velocity.x > 0 ? d->velocity.x : -d->velocity.x) <= 2) {
@@ -696,37 +692,25 @@ void func_01ffb350(Dog *d) {
         }
     }
 
-    d->unk_9c    = 0;
+    d->unk_b5    = 0;
     d->bodyFrame = anim->frame >> 12;
-    data_0213596c[d->action](d);
+    data_02135970[d->action](d);
     func_01ff832c(d->speed, &d->forward, &d->velocity, &d->velocity);
     func_02069668(&d->root, &d->velocity, &d->root);
 
-    if (d->unk_91c > d->unk_920) {
-        d->unk_91c -= 0xcd;
-        if (d->unk_91c < d->unk_920) {
-            d->unk_91c = d->unk_920;
+    if (d->unk_934 > d->unk_938) {
+        d->unk_934 -= 0xcd;
+        if (d->unk_934 < d->unk_938) {
+            d->unk_934 = d->unk_938;
         }
-    } else if (d->unk_91c < d->unk_920) {
-        d->unk_91c += 0xcd;
-        if (d->unk_91c > d->unk_920) {
-            d->unk_91c = d->unk_920;
+    } else if (d->unk_934 < d->unk_938) {
+        d->unk_934 += 0xcd;
+        if (d->unk_934 > d->unk_938) {
+            d->unk_934 = d->unk_938;
         }
     }
 
     switch (d->motion[0]) {
-        case 0x10:
-            if (d->motionTime > 10 && d->bodyFrame < 0x1c) {
-                SetFoot(d, 0, 6);
-            } else {
-                d->footState[0] = 8;
-            }
-            if (d->motionTime > 10 && d->bodyFrame >= 0x1e) {
-                SetFoot(d, 1, 6);
-            } else {
-                d->footState[1] = 8;
-            }
-            break;
         case 0x11:
             if (d->motionTime > 10 && d->bodyFrame < 0x12) {
                 SetFoot(d, 0, 6);
@@ -766,8 +750,8 @@ void func_01ffb350(Dog *d) {
         }
     }
 
-    if (d->unk_9c == 0) {
-        d->unk_818 = FX_Mul(d->unk_818, 0xcd0);
+    if (d->unk_b5 == 0) {
+        d->unk_830 = FX_Mul(d->unk_830, 0xcd0);
         d->unk_248 = FX_Mul(d->unk_248, 0xcd0);
     }
 
@@ -787,12 +771,12 @@ void func_01ffb350(Dog *d) {
             /* the game really tests 8 twice */
             if (kind != 0 || (old91[i] != 8 && old91[i] != 8)) {
                 if (kind != old91[i]) {
-                    d->unk_440[i] = 0;
-                    d->unk_448[i] = 0;
+                    d->unk_464[i] = 0;
+                    d->unk_46c[i] = 0;
                 }
             }
-            Approach(&d->unk_440[i], limit, stepA);
-            Approach(&d->unk_448[i], limit, stepB);
+            Approach(&d->unk_464[i], limit, stepA);
+            Approach(&d->unk_46c[i], limit, stepB);
         }
     }
 
@@ -816,14 +800,14 @@ void func_01ffb350(Dog *d) {
             }
 
             if (kind != old8f[i]) {
-                d->unk_438[i] = 0;
+                d->unk_45c[i] = 0;
             }
-            Approach(&d->unk_438[i], limit, step);
+            Approach(&d->unk_45c[i], limit, step);
         }
     }
 
     {
-        s32 kind    = d->unk_93;
+        s32 kind    = d->unk_ac;
         DogFunc f   = data_0213879c[kind];
         fx32 limitA = data_02138d6c[kind].limitA;
         fx32 stepA  = data_02138d6c[kind].stepA;
@@ -833,12 +817,12 @@ void func_01ffb350(Dog *d) {
         if (f != NULL) {
             f(d);
         }
-        if (d->unk_93 != old93) {
-            d->unk_450 = 0;
-            d->unk_454 = 0;
+        if (d->unk_ac != old93) {
+            d->unk_474 = 0;
+            d->unk_478 = 0;
         }
-        Approach(&d->unk_450, limitA, stepA);
-        Approach(&d->unk_454, limitB, stepB);
+        Approach(&d->unk_474, limitA, stepA);
+        Approach(&d->unk_478, limitB, stepB);
     }
 
     func_020362c4(d);
@@ -850,16 +834,16 @@ void func_01ffb350(Dog *d) {
         case 0:
             break;
         case 1:
-            angle = FX_Mul(FX_Sin((d->unk_fe + d->index * 2) % 24 * 0xaaa), 0x2000);
+            angle = FX_Mul(FX_Sin((d->unk_10c + d->index * 2) % 24 * 0xaaa), 0x2000);
             break;
         case 2:
-            angle = FX_Mul(FX_Sin((d->unk_fe + d->index * 2) % 16 * 0x1000), 0x3000);
+            angle = FX_Mul(FX_Sin((d->unk_10c + d->index * 2) % 16 * 0x1000), 0x3000);
             break;
         case 3:
-            angle = FX_Mul(FX_Sin((d->unk_fe + d->index * 2) % 8 * 0x2000), 0x4000);
+            angle = FX_Mul(FX_Sin((d->unk_10c + d->index * 2) % 8 * 0x2000), 0x4000);
             break;
         case 4:
-            ofs[0] = FX_Mul(FX_Sin((d->unk_fe + d->index * 2) % 32 * 0x800), 0x1000);
+            ofs[0] = FX_Mul(FX_Sin((d->unk_10c + d->index * 2) % 32 * 0x800), 0x1000);
             for (axis = 1; axis < 3; axis++) {
                 (&pOfs->x)[axis] = ofs[0];
             }
@@ -877,7 +861,7 @@ void func_01ffb350(Dog *d) {
             angle = 0x1800;
             break;
         case 9:
-            switch (d->unk_8b) {
+            switch (d->unk_a4) {
                 case 4:
                 case 5:
                     ofs[0] = -0x800;
@@ -887,13 +871,13 @@ void func_01ffb350(Dog *d) {
                     break;
                 default: {
                     s32 v     = d->data->unk_1a;
-                    s32 limit = data_0213849c[d->unk_8d];
+                    s32 limit = data_0213849c[d->unk_a6];
                     if (v > limit) {
-                        angle = FX_Mul(FX_Sin((d->unk_fe + d->index * 2) % 16 * 0x1000), 0x3000);
+                        angle = FX_Mul(FX_Sin((d->unk_10c + d->index * 2) % 16 * 0x1000), 0x3000);
                     } else if (v > limit >> 1) {
-                        angle = FX_Mul(FX_Sin((d->unk_fe + d->index * 2) % 20 * 0xccc), 0x280a);
+                        angle = FX_Mul(FX_Sin((d->unk_10c + d->index * 2) % 20 * 0xccc), 0x280a);
                     } else if (v > limit >> 2) {
-                        angle = FX_Mul(FX_Sin((d->unk_fe + d->index * 2) % 24 * 0xaaa), 0x2000);
+                        angle = FX_Mul(FX_Sin((d->unk_10c + d->index * 2) % 24 * 0xaaa), 0x2000);
                     }
                     break;
                 }
@@ -901,18 +885,18 @@ void func_01ffb350(Dog *d) {
             break;
     }
     if (d->headMove != old98 || d->headPose != d->oldHeadPose) {
-        d->unk_458 = 0;
+        d->unk_47c = 0;
     }
-    if (d->unk_458 < 0x1000) {
-        d->unk_458 += 0x40;
-        d->headRoll = d->headRoll + FX_Mul(angle - d->headRoll, d->unk_458);
+    if (d->unk_47c < 0x1000) {
+        d->unk_47c += 0x40;
+        d->headRoll = d->headRoll + FX_Mul(angle - d->headRoll, d->unk_47c);
         {
             s16 i;
 
             for (i = 0; i < 3; i++) {
                 d->headOffset[i] =
                     d->headOffset[i] +
-                    FX_Mul(ofs[i] + GetHeadOffset(d->data->breed, d->headPose, i) - d->headOffset[i], d->unk_458);
+                    FX_Mul(ofs[i] + GetHeadOffset(d->data->breed, d->headPose, i) - d->headOffset[i], d->unk_47c);
             }
         }
     } else {
@@ -926,16 +910,16 @@ void func_01ffb350(Dog *d) {
         }
     }
 
-    if (d->unk_99 != old99) {
-        d->unk_45c = 0;
+    if (d->unk_b2 != old99) {
+        d->unk_480 = 0;
     }
-    if (d->unk_45c < 0x1000) {
-        d->unk_45c += 0x100;
+    if (d->unk_480 < 0x1000) {
+        d->unk_480 += 0x100;
     }
 
     switch (d->motion[2]) {
         case 1: {
-            Pet *pet = GetPet(d->unk_13e - 3);
+            Pet *pet = GetPet(d->unk_146 - 3);
             Anim *tail;
             fx32 height;
             fx32 scale;
@@ -955,53 +939,46 @@ void func_01ffb350(Dog *d) {
                 }
                 a += 0x4bd;
             }
-            tail->frame  = i << 12;
-            d->unk_9d    = 0;
-            d->tailFrame = 0;
+            tail->frame = i << 12;
+            d->unk_b6   = 0;
             break;
         }
         case 0x11:
-            d->unk_9d = 1;
-            SaveTailFrame(d);
-            func_0203de10(data_0214b484->unk_7420, d->index);
+            d->unk_b6 = 1;
+            func_0203de10(data_0214b484->unk_741c, d->index);
             StartTail(d, 0x13);
             break;
         case 0x12:
-            d->unk_9d = 2;
-            SaveTailFrame(d);
-            func_0203de10(data_0214b484->unk_7420, d->index);
+            d->unk_b6 = 2;
+            func_0203de10(data_0214b484->unk_741c, d->index);
             StartTail(d, 0x13);
             break;
         case 0x13:
-            d->unk_9d = 3;
-            SaveTailFrame(d);
-            func_0203de10(data_0214b484->unk_7420, d->index);
+            d->unk_b6 = 3;
+            func_0203de10(data_0214b484->unk_741c, d->index);
             KeepTail(d);
             EndTail(d);
             break;
         case 0x14:
-            d->unk_9d = 4;
-            SaveTailFrame(d);
-            func_0203de10(data_0214b484->unk_7420, d->index);
+            d->unk_b6 = 4;
+            func_0203de10(data_0214b484->unk_741c, d->index);
             StartTail(d, 0x14);
             KeepTail(d);
             EndTail(d);
             break;
         case 0x15:
-            d->unk_9d = 5;
-            SaveTailFrame(d);
-            func_0203de10(data_0214b484->unk_7420, d->index);
+            d->unk_b6 = 5;
+            func_0203de10(data_0214b484->unk_741c, d->index);
             StartTail(d, 0x15);
             KeepTail(d);
             EndTail(d);
             break;
         default:
-            d->unk_9d    = 0;
-            d->tailFrame = 0;
+            d->unk_b6 = 0;
             break;
     }
 
-    if (d->unk_b3 != 0) {
+    if (d->unk_ca != 0) {
         switch (data_0213930c[d->data->breed].unk_11) {
             case 1:
                 d->wantedMotion[3] = 0x11;
@@ -1013,11 +990,11 @@ void func_01ffb350(Dog *d) {
                 d->wantedMotion[3] = 0x13;
                 break;
         }
-    } else if (d->unk_b4 != 0) {
+    } else if (d->unk_cb != 0) {
         d->wantedMotion[3] = data_0213930c[d->data->breed].unk_11 + 12;
         if (IsAnimEnd(d, 3)) {
             d->wantedMotion[3] = 0;
-            d->unk_b4          = 0;
+            d->unk_cb          = 0;
         }
     }
 
@@ -1033,7 +1010,7 @@ void func_01ffb350(Dog *d) {
         case 0:
         case 5:
             if (face->speed == 0 && d->faceTime > 60) {
-                if (FX_Mul((s16) (u16) (Rand32() & 0xfff), data_021383f0[d->unk_8b]) == 0) {
+                if (FX_Mul((s16) (u16) (Rand32() & 0xfff), data_021383f0[d->unk_a4]) == 0) {
                     d->faceTime  = 0;
                     face->frame  = face->start << 12;
                     face->speed  = 0x1000;
@@ -1078,7 +1055,7 @@ void func_01ffb350(Dog *d) {
                 alt  = 0;
                 info = NULL;
                 file = GetMotionFile(i, next);
-                if (file < 0x267) {
+                if (file < 0x266) {
                     info = &data_02129280[file];
                     if (data_0213930c[d->data->breed].unk_10 == 1) {
                         alt = info->alt;
@@ -1088,8 +1065,8 @@ void func_01ffb350(Dog *d) {
                         }
                     }
                 }
-                if (data_0214b484->loading == 0 || file == 0x267 || info->common != 0) {
-                    if (file == 0x267) {
+                if (data_0214b484->loading == 0 || file == 0x266 || info->common != 0) {
+                    if (file == 0x266) {
                         d->loadState[i] = 3;
                     } else if (info->common != 0) {
                         func_0205e950(path, 0x80, data_0213afe8, info->path);
@@ -1167,7 +1144,7 @@ void func_01ffb350(Dog *d) {
                                 break;
                             }
                             case 2:
-                                d->unk_ad = 0;
+                                d->unk_bd = 0;
                             /* fallthrough */
                             default:
                                 motion = d->motionData[i];
@@ -1206,9 +1183,9 @@ void func_01ffb350(Dog *d) {
                                 d->motionSpeed[i] = speed;
                                 break;
                         }
-                        if (d->unk_ae != 0) {
-                            d->unk_ae = 0;
-                            if (d->unk_fe < 5) {
+                        if (d->unk_c2 != 0) {
+                            d->unk_c2 = 0;
+                            if (d->unk_10c < 5) {
                                 start = 1;
                             }
                         }
@@ -1241,7 +1218,7 @@ void func_01ffb350(Dog *d) {
 
     LatchB1(d);
     d->actionTime++;
-    d->unk_fe++;
+    d->unk_10c++;
     d->motionTime++;
     d->faceTime++;
     if (d->index == data_0214b484->unk_38) {
@@ -1253,21 +1230,21 @@ void func_01ffb350(Dog *d) {
     if (d->index == data_0214b484->unk_3c) {
         func_020397a8(d);
     }
-    if (d->unk_a4 == 0 && d->unk_116 > 0) {
-        d->unk_116--;
-        if (d->unk_116 == 0) {
+    if (d->unk_c6 == 0 && d->unk_124 > 0) {
+        d->unk_124--;
+        if (d->unk_124 == 0) {
             d->unk_f2 = 0;
-            d->unk_a6 = 0;
+            d->unk_c7 = 0;
         }
     }
-    if (d->unk_a3 == 0 && d->unk_118 > 0) {
-        d->unk_118--;
-        if (d->unk_118 == 0) {
+    if (d->unk_c5 == 0 && d->unk_126 > 0) {
+        d->unk_126--;
+        if (d->unk_126 == 0) {
             d->unk_f8 = -1;
         }
     }
     if (d->index != data_0214b484->nextLeader) {
-        d->unk_b9 = 0;
+        d->unk_a2 = 0;
     }
     if (d->root.y < 0) {
         d->root.y = 0;
@@ -1282,14 +1259,14 @@ void func_01ffb350(Dog *d) {
             func_02069504(&d->right, &d->up, &d->forward);
             break;
         case 3:
-            d->up = d->unk_390;
+            d->up = d->unk_3b4;
             func_02069504(&d->up, &d->forward, &d->right);
             func_01ff89d0(&d->right);
             func_01ff89d0(&d->up);
             func_02069504(&d->right, &d->up, &d->forward);
             break;
         default:
-            func_02069634(&d->unk_390, &d->root, &d->up);
+            func_02069634(&d->unk_3b4, &d->root, &d->up);
             func_02069504(&d->up, &d->forward, &d->right);
             func_01ff89d0(&d->right);
             func_01ff89d0(&d->up);
@@ -1301,7 +1278,7 @@ void func_01ffb350(Dog *d) {
     if (data_0213930c[d->data->breed].unk_10 == 1) {
         if (d->isAlt[0] != 0) {
             if (d->unk_290 > 0) {
-                if (d->unk_130 != d->motion[0]) {
+                if (d->unk_144 != d->motion[0]) {
                     if (d->anim != NULL && d->anim->blend != 0) {
                         d->unk_298 = d->unk_290 / d->anim->blend;
                     } else {
@@ -1323,7 +1300,7 @@ void func_01ffb350(Dog *d) {
                 fx32 from;
                 fx32 height;
 
-                if (d->unk_130 != d->motion[0]) {
+                if (d->unk_144 != d->motion[0]) {
                     if (d->anim != NULL && d->anim->blend != 0) {
                         d->unk_298 = (0x1000 - d->unk_294) / d->anim->blend;
                     } else {
@@ -1342,7 +1319,7 @@ void func_01ffb350(Dog *d) {
             }
             d->unk_290 = 0x1000;
         }
-        d->unk_130 = d->motion[0];
+        d->unk_144 = d->motion[0];
         d->pos.y += d->unk_28c;
     }
 
@@ -1356,27 +1333,27 @@ void func_01ffb350(Dog *d) {
     d->rot.m[2][1] = d->forward.y;
     d->rot.m[2][2] = d->forward.z;
     if (d->upMode != d->oldUpMode) {
-        d->unk_460 = 0;
+        d->unk_484 = 0;
     }
-    if (d->unk_460 < 0x1000) {
-        d->unk_460 += 0x100;
-        func_01ff86bc(&oldRot, &d->rot, &d->rot, d->unk_460);
+    if (d->unk_484 < 0x1000) {
+        d->unk_484 += 0x100;
+        func_01ff86bc(&oldRot, &d->rot, &d->rot, d->unk_484);
     }
     d->oldUpMode = d->upMode;
     func_01ff810c(&d->rot, &d->scaleMtx, &d->scaledRot);
     VEC_Set(&d->unk_204, d->pos.x, d->pos.y, d->pos.z);
     func_020683dc(&d->rot, &d->unk_210);
     VEC_Set(&d->unk_234, -d->pos.x, -d->pos.y, -d->pos.z);
-    d->unk_928.x = (d->unk_2d0.x + d->root.x) >> 1;
-    d->unk_928.y = d->root.y + d->unk_91c;
-    d->unk_928.z = (d->unk_2d0.z + d->root.z) >> 1;
+    d->unk_2d0.x = (d->unk_2e8.x + d->root.x) >> 1;
+    d->unk_2d0.y = d->root.y + d->unk_934;
+    d->unk_2d0.z = (d->unk_2e8.z + d->root.z) >> 1;
     func_020095fc(d);
     {
         s32 c = (d->data->unk_26 >> 9) + 11;
         func_020c5184(d, (u16) (c | (c << 5) | (c << 10)));
     }
     SetColor(d, data_027c0460);
-    func_020c45e8(func_02106344(), &d->root, &d->unk_950);
+    func_020c45e8(func_02106344(), &d->root, &d->unk_2c4);
     {
         s16 i;
 
@@ -1384,6 +1361,6 @@ void func_01ffb350(Dog *d) {
             frames[i] = d->anim[data_02138344[i]].frame;
         }
     }
-    func_020eb124(d->unk_95c, &d->unk_950, frames, d->unk_8d);
+    func_020eb124(d->unk_958, &d->unk_2c4, frames, d->unk_a6);
     func_01ffee18(d);
 }

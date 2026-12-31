@@ -1,74 +1,60 @@
-/* from func_0211bd8c of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
+extern void func_0206dfbc(u16 v, void *dst, u32 n);
 
-extern void func_0206dfbc(u16 value, void *dst, u32 size);
-
-static inline void ClearText(void *dst, u32 size) {
-    vu16 zero = 0;
-    func_0206dfbc(zero, dst, size);
-}
-
-static inline s32 CountDigits(s32 value, s32 size) {
-    s32 pow = 1;
+static inline s32 Digits(s32 value, s32 size) {
     s32 i;
-    s32 count = 0;
+    s32 p = 1;
+    s32 n = 0;
 
     if (value == 0) {
-        count = 1;
+        n = 1;
     } else {
         for (i = 0; i < size - 1; i++) {
-            if (value >= pow) {
-                count++;
+            if (value >= p) {
+                n++;
             }
-            pow *= 10;
+            p *= 10;
         }
     }
-    return count;
+    return n;
 }
 
-/* Writes a price in cents as UTF-16 text: "$0.05", "$12.34" or "$1,234.56". */
-void func_020fb394(u16 *text, s32 size, s32 cents) {
-    s32 divisor = 1;
-    s32 count;
-    s32 i;
-    s32 j;
+void func_020fb394(u16 *buf, s32 size, s32 value) {
+    s32 n;
+    s32 comma;
+    s32 div;
+    s32 m;
 
-    ClearText(text, size * 2);
-    text[0] = '$';
-    if (cents < 100) {
-        text[1] = '0';
-        text[2] = '.';
-        text[3] = cents / 10 % 10 + '0';
-        text[4] = cents % 10 + '0';
-    } else if (cents < 100000) {
-        count = CountDigits(cents, size);
-        for (i = 1; i < count; i++) {
-            divisor *= 10;
+    div = 1;
+    {
+        u16 zero;
+        zero = 0;
+        func_0206dfbc(*(u16 *) &zero, buf, size * 2);
+    }
+    if (value > 0) {
+        n     = Digits(value, size);
+        m     = n - 1;
+        comma = 3;
+        if (m <= 0) {
+            m = 0;
         }
-        for (i = 1; i <= count - 2; i++) {
-            text[i] = cents / divisor % 10 + '0';
-            divisor /= 10;
+        n += m / 3;
+        while (n != 0) {
+            if (comma == 0) {
+                buf[n] = ',';
+                n--;
+                comma = 3;
+            } else {
+                comma--;
+                buf[n] = value / div % 10 + '0';
+                div    = div * 10;
+                n--;
+            }
         }
-        text[i]     = '.';
-        text[i + 1] = cents / 10 % 10 + '0';
-        text[i + 2] = cents % 10 + '0';
+        buf[0] = 0xa5;
     } else {
-        count = CountDigits(cents, size);
-        for (i = 1; i < count; i++) {
-            divisor *= 10;
-        }
-        for (i = 1; i <= count - 5; i++) {
-            text[i] = cents / divisor % 10 + '0';
-            divisor /= 10;
-        }
-        text[i] = ',';
-        for (j = 1; j <= 3; j++) {
-            text[i + j] = cents / divisor % 10 + '0';
-            divisor /= 10;
-        }
-        i += j;
-        text[i]     = '.';
-        text[i + 1] = cents / 10 % 10 + '0';
-        text[i + 2] = cents % 10 + '0';
+        buf[0] = 0xa5;
+        buf[1] = '0';
     }
 }

@@ -1,5 +1,5 @@
-/* compiler: 1.2/b56 */
-/* func_02108714 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0210b424 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 data_02153740[];
@@ -30,7 +30,7 @@ void func_020af014(int *param_1, int param_2) {
         q                        = (int *) (iVar2 + off);
         rv                       = *(int *) (iVar2 + 0x97c);
         if (rv != 4) {
-            q[0x97c] = rv;
+            q[1] = rv;
         }
     }
     func_020ab1d8();

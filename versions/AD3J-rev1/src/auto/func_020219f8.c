@@ -1,5 +1,9 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" -pragma "opt_strength_reduction off" -pragma
  * "opt_loop_invariants off" */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" -pragma "opt_strength_reduction off" -pragma
+ * "opt_loop_invariants off" */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" -pragma "opt_strength_reduction off" -pragma
+ * "opt_loop_invariants off" */
 /* func_020219d8 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 

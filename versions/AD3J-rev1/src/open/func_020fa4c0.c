@@ -1,29 +1,35 @@
-/* compiler: 1.2/base */
-/* func_0211aedc from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
-void func_020fa4c0(u8 *p, s16 *out) {
-    s32 v5  = p[3] + 2000;
-    u8 b3   = p[3];
-    u8 b4   = p[4];
-    u8 b2   = p[2];
-    u8 b1   = p[1];
-    out[0]  = (s16) ((b3 / 10) % 10 + 0x30);
-    out[1]  = (s16) ((b3 % 6) + 0x30);
-    out[6]  = 0x2f;
-    out[3]  = (s16) ((b4 / 10) % 10 + 0x30);
-    out[4]  = (s16) ((b4 % 10) + 0x30);
-    out[5]  = 0x2f;
-    out[6]  = (s16) ((v5 / 1000) % 10 + 0x30);
-    out[7]  = (s16) ((v5 / 100) % 10 + 0x30);
-    out[8]  = (s16) ((v5 / 10) % 10 + 0x30);
-    out[9]  = (s16) ((v5 % 10) + 0x30);
-    out[10] = 0x20;
-    out[11] = 0x20;
-    out[12] = 0x20;
-    out[13] = (s16) ((b2 / 10) % 10 + 0x30);
-    out[14] = (s16) ((b2 % 10) + 0x30);
-    out[15] = 0x3a;
-    out[16] = (s16) ((b1 / 10) % 10 + 0x30);
-    out[17] = (s16) ((b1 % 10) + 0x30);
-    out[18] = 0;
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
+void func_020fa4c0(u8 *arg0, u16 *arg1) {
+    s32 year;
+    s32 month;
+    s32 day;
+    s32 hour;
+    s32 min;
+
+    year  = arg0[5] + 2000;
+    month = arg0[4];
+    day   = arg0[3];
+    hour  = arg0[2];
+    min   = arg0[1];
+
+    arg1[0]  = (year / 1000) % 10 + '0';
+    arg1[1]  = (year / 100) % 10 + '0';
+    arg1[2]  = (year / 10) % 10 + '0';
+    arg1[3]  = year % 10 + '0';
+    arg1[4]  = '/';
+    arg1[5]  = (month / 10) % 10 + '0';
+    arg1[6]  = month % 10 + '0';
+    arg1[7]  = '/';
+    arg1[8]  = (day / 10) % 10 + '0';
+    arg1[9]  = day % 10 + '0';
+    arg1[10] = ' ';
+    arg1[11] = ' ';
+    arg1[12] = ' ';
+    arg1[13] = (hour / 10) % 10 + '0';
+    arg1[14] = hour % 10 + '0';
+    arg1[15] = ':';
+    arg1[16] = (min / 10) % 10 + '0';
+    arg1[17] = min % 10 + '0';
+    arg1[18] = 0;
 }

@@ -1,42 +1,79 @@
-/* compiler: 1.2/base */
-/* func_0207288c from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
-
+/* compiler: 1.2/sp2p3 */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef int BOOL;
 typedef struct {
-    u32 value : 24;
-    u32 top : 8;
-} P24;
+    u32 fileId;
+    u16 waveArcNo[4];
+} BankInfo;
+typedef struct {
+    u32 fileId : 24;
+    u32 flags : 8;
+} WaveArcInfo;
+typedef struct {
+    u32 fileId;
+    u16 bankNo;
+    u8 volume;
+    u8 channelPrio;
+    u8 playerPrio;
+    u8 playerNo;
+} SeqInfo;
+typedef struct {
+    u8 unk_00[0x18];
+    u32 baseOffset;
+} SeqFile;
+typedef void (*DisposeFunc)(void *, u32, u32, u32);
+extern const BankInfo *func_02073068(int bankNo);
+extern const WaveArcInfo *func_02073004(int waveArcNo);
+extern void *func_02072e68(u32 fileId);
+extern void func_02064d84(void *bank, int index, void *waveArc);
+extern void *func_02071c90(void *handle, int playerNo, int prio);
+extern void func_02071c84(void *player);
+extern void func_02071c08(void *player, const void *base, u32 offset, void *bank);
+extern void func_0207225c(void *handle, int volume);
+extern void func_020721e4(void *handle, int prio);
+extern void func_02072040(void *handle, int seqArcNo, int index);
 
-u8 *func_02071c90(u32 a);
-u32 func_02072e68(u32 a);
-u32 func_02073004(u32 a, s32 *b, s32 c);
-u32 func_02071c84(u32 a, s32 *b, s32 c);
+BOOL func_02074290(void *handle, int playerNo, int bankNo, int playerPrio, const SeqInfo *info, const SeqFile *seqArc,
+                   int seqArcNo, int index) {
+    const BankInfo *bankInfo;
+    void *player;
+    void *bank;
+    int i;
 
-u32 func_02074290(u32 param_1, u32 param_2, s32 *param_3, s32 param_4, u32 *param_5) {
-    u8 *puVar1;
-    u32 uVar2;
-
-    puVar1 = func_02071c90(param_1);
-    if (puVar1 == 0) {
-        return 5;
+    bankInfo = func_02073068(bankNo);
+    if (bankInfo == 0) {
+        return 0;
     }
-    if ((param_2 & 4) == 0) {
-        goto nobit;
+    player = func_02071c90(handle, playerNo, playerPrio);
+    if (player == 0) {
+        return 0;
     }
-    if (puVar1[3] & 1) {
-        uVar2 = func_02071c84(((P24 *) puVar1)->value, param_3, param_4);
-    } else {
-        uVar2 = func_02073004(((P24 *) puVar1)->value, param_3, param_4);
+    bank = func_02072e68(bankInfo->fileId);
+    if (bank == 0) {
+        func_02071c84(player);
+        return 0;
     }
-    if (uVar2 != 0) {
-        goto tail;
+    for (i = 0; i < 4; i++) {
+        if (bankInfo->waveArcNo[i] != 0xffff) {
+            const WaveArcInfo *waveInfo = func_02073004(bankInfo->waveArcNo[i]);
+            void *waveArc;
+            if (waveInfo == 0) {
+                func_02071c84(player);
+                return 0;
+            }
+            waveArc = func_02072e68(waveInfo->fileId);
+            if (waveArc == 0) {
+                func_02071c84(player);
+                return 0;
+            }
+            func_02064d84(bank, i, waveArc);
+        }
     }
-    return 9;
-nobit:
-    uVar2 = func_02072e68(((P24 *) puVar1)->value);
-tail:
-    if (param_5 != 0) {
-        *param_5 = uVar2;
-    }
-    return 0;
+    func_02071c08(player, (const u8 *) seqArc + seqArc->baseOffset, info->fileId, bank);
+    func_0207225c(handle, info->volume);
+    func_020721e4(handle, info->channelPrio);
+    func_02072040(handle, seqArcNo, index);
+    return 1;
 }

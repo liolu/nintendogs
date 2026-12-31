@@ -1,71 +1,63 @@
-/* compiler: 1.2/base */
-/* func_0208a240 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
-
-extern u32 data_0214b9ec;
-extern s32 data_0214b9fc;
-extern u32 data_0214ba0c[];
-extern u32 data_0214b9f8;
-extern u32 data_0214b9e8;
-extern u32 data_0214ba04;
-
+/* compiler: 1.2/b56 -O4,p -lang c99 -inline on,noauto */
+typedef unsigned int u32;
+typedef int s32;
 extern u32 func_0208120c(void);
-extern void func_02081220(u32 irq);
-extern void func_0208127c(u32 a);
+extern u32 func_02081220(u32 state);
+extern void func_0208127c(u32 count);
+typedef struct UnkSndCommand {
+    struct UnkSndCommand *next;
+    s32 id;
+    u32 arg[4];
+} UnkSndCommand;
+extern UnkSndCommand *func_020641c4(u32 flags);
 extern u32 func_02064570(void);
+extern u32 data_0214b9ec;
+extern UnkSndCommand *data_0214b9f8;
+extern UnkSndCommand *data_0214b9e8;
+extern s32 data_0214b9fc;
+extern s32 data_0214ba04;
+extern UnkSndCommand *data_0214ba0c[9];
 
-u32 *func_020641c4(u32 param_1) {
-    u32 irq;
-    u32 iVar3;
-    u32 iVar6;
-    u32 *piVar7;
-    u32 *piVar8;
-    u32 *puVar4;
+/* func_0207b090 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/snd/snd_command.c (license: none), reused
+ * by tools/donor_match.py */
+UnkSndCommand *func_020641c4(u32 flags) {
+    u32 enabled = func_0208120c();
+    UnkSndCommand *head;
+    UnkSndCommand *tail;
 
-    irq = func_0208120c();
-    if ((param_1 & 1) == 2) {
-        goto noflag;
+    if (flags == 0) {
+        if (data_0214b9ec == func_02064570()) {
+            func_02081220(enabled);
+            return 0;
+        }
+    } else {
+        while (data_0214b9ec == func_02064570()) {
+            func_02081220(enabled);
+            func_0208127c(100);
+            enabled = func_0208120c();
+        }
     }
-    iVar3 = func_02064570();
-    if (data_0214b9ec != iVar3) {
-        goto main;
-    }
-    do {
-        func_02081220(irq);
-        func_0208127c(100);
-        irq   = func_0208120c();
-        iVar3 = func_02064570();
-    } while (data_0214b9ec == iVar3);
-    goto main;
-noflag:
-    iVar3 = func_02064570();
-    if (data_0214b9ec == iVar3) {
-        func_02081220(irq);
-        return NULL;
-    }
-main:
-    iVar3  = data_0214b9fc + 0;
-    piVar8 = (u32 *) data_0214ba0c[data_0214b9fc];
-    if ((s32) iVar3 > 8) {
+
+    head = data_0214ba0c[data_0214b9fc];
+    data_0214b9fc++;
+    if (data_0214b9fc > 8) {
         data_0214b9fc = 0;
     }
-    iVar3  = *piVar8;
-    piVar7 = piVar8;
-    while (iVar3 != 0) {
-        piVar7 = (u32 *) *piVar7;
-        iVar3  = *piVar7;
+
+    tail = head;
+    while (tail->next != 0) {
+        tail = tail->next;
     }
-    puVar4 = (u32 *) data_0214b9f8;
-    if (puVar4 != NULL) {
-        *puVar4 = (u32) piVar8;
+
+    if (data_0214b9f8 != 0) {
+        data_0214b9f8->next = head;
     } else {
-        data_0214b9e8 = (u32) piVar8;
+        data_0214b9e8 = head;
     }
-    iVar3         = data_0214ba04;
-    iVar6         = data_0214b9ec;
-    data_0214b9f8 = (u32) piVar7;
-    data_0214ba04 = iVar3 - 1;
-    data_0214b9ec = iVar6 + 1;
-    func_02081220(irq);
-    return piVar8;
+    data_0214b9f8 = tail;
+    data_0214ba04--;
+    data_0214b9ec++;
+
+    func_02081220(enabled);
+    return head;
 }

@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
-/* func_02041f1c from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0204b894 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_0214b484;

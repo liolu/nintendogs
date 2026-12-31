@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" */
-/* func_0202c87c from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0202c850 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_0214b484;
@@ -67,11 +67,7 @@ s32 func_0202c4c0(u8 *p, s32 param_2) {
                     func_02105dbc(5, cVar1);
                     break;
                 case 1:
-                    if (*(u16 *) ((u8 *) p + 0xf2) == 0x1c) {
-                        func_02105dbc(7, cVar1);
-                    } else {
-                        func_02105dbc(12, cVar1);
-                    }
+                    func_02105dbc(7, cVar1);
                     break;
                 case 2:
                     func_02105dbc(9, cVar1);
@@ -79,9 +75,9 @@ s32 func_0202c4c0(u8 *p, s32 param_2) {
                 case 4:
                 case 5:
                 case 6:
-                case 12:
+                case 7:
                 case 8:
-                    func_02105dbc(0x6f, cVar1);
+                    func_02105dbc(11, cVar1);
                     break;
             }
             if ((*(s8 *) ((u8 *) (p) + (0x88))) == *(s8 *) (data_0214b484 + 12)) {
@@ -114,7 +110,7 @@ s32 func_0202c4c0(u8 *p, s32 param_2) {
                 *((u8 *) (p) + 0xc5)             = 0;
             } while (0);
             return 1;
-        case 12:
+        case 7:
             (*(s16 *) ((u8 *) (p) + (0xe8))) = param_2 + 0x134;
             do {
                 *((u8 *) (p) + 0xbe)             = 0;

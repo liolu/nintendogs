@@ -1,5 +1,5 @@
-/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
-/* func_0202d108 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" */
+/* func_0202d0dc from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef volatile s16 vs16;
@@ -13,7 +13,16 @@ extern void func_02105dbc(s32 a, s32 b);
 extern u8 *func_02106344(void);
 
 static inline void SwapByte(u32 v, vu8 *p) {
-    asm { swpb r0, v, [p] }
+    *(u8 *) p = (u8) v;
+}
+
+static inline u32 InRange(u8 *p) {
+    u32 r = 0;
+    s32 v = *(s16 *) (p + 240);
+    if (v > 12 && v < 111) {
+        r = 1;
+    }
+    return r;
 }
 
 s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
@@ -102,7 +111,11 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 g = 0;
                 goto g2e;
             }
-            g = (sV == 0x54) ? 0 : 1;
+            if (sV == 0x54) {
+                g = 0;
+            } else {
+                g = 1;
+            }
         g2e:
             if (g == 0) {
                 goto E2;
@@ -180,7 +193,11 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 g = 0;
                 goto g3e;
             }
-            g = (sV == 0x54) ? 0 : 1;
+            if (sV == 0x54) {
+                g = 0;
+            } else {
+                g = 1;
+            }
         g3e:
             if (g == 0) {
                 goto E3;
@@ -226,11 +243,7 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                     func_02105dbc(5, cVar1);
                     break;
                 case 1:
-                    if (*(u16 *) (param_1 + 0x7) == 9) {
-                        func_02105dbc(11, cVar1);
-                    } else {
-                        func_02105dbc(12, cVar1);
-                    }
+                    func_02105dbc(7, cVar1);
                     break;
                 case 2:
                     func_02105dbc(9, cVar1);
@@ -238,7 +251,7 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 case 4:
                 case 5:
                 case 6:
-                case 0xd5:
+                case 7:
                 case 8:
                     func_02105dbc(11, cVar1);
                     break;
@@ -280,7 +293,7 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
                 } while (0);
             }
             return 1;
-        case 12:
+        case 7:
             if (param_4 != 0) {
                 *(u16 *) (param_1 + 0xe8) = param_2 + 61;
                 do {
@@ -295,7 +308,7 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
             return 1;
         case 8:
             if (param_4 != 0) {
-                *(u16 *) (param_1 + 0xe8) = param_2 + 9;
+                *(u16 *) (param_1 + 0xe8) = param_2 + 16;
                 do {
                     u16 z = 0;
                     SwapByte(z, (vu8 *) ((param_1) + 0xbe));
@@ -318,17 +331,15 @@ s32 func_0202cd14(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
             goto LDEF;
     }
 LDEF: {
-    s32 bl;
-    s32 xl;
-    xl = *(s16 *) (param_1 + 240);
-    bl = 0;
-    if (xl > 12) {
-        if (xl < 111) {
-            bl = 1;
-        }
+    s32 fl;
+    s32 iw;
+    iw = *(s16 *) (param_1 + 240);
+    fl = 0;
+    if (iw > 12) {
+        fl = (iw < 111) ? 1 : fl;
     }
-    if (bl != 0) {
-        return func_0202d824(param_1, 0, param_2, (u16) (xl - 12), *(u8 *) (param_1 + 0xc4), param_4);
+    if (fl != 0) {
+        return func_0202d824(param_1, 0, param_2, (u16) (iw - 12), *(u8 *) (param_1 + 0xc4), param_4);
     }
 }
     if (param_4 != 0) {

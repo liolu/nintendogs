@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_0207f720 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020af394 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct OSThread OSThread;

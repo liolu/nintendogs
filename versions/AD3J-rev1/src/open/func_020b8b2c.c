@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "opt_loop_invariants off" */
-/* func_021127b8 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_021127c0 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u32 data_02153740;

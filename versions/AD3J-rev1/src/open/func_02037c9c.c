@@ -1,20 +1,26 @@
-/* compiler: 1.2/base */
-/* func_020381f0 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-typedef void (*TabFn)(u8 *p);
-extern TabFn data_021385a8[];
+typedef struct {
+    u8 pad_0[0xfc];
+    s16 unk_fc;
+    u8 pad_fe[0x52];
+    s16 unk_150;
+    u8 pad_152[0x2];
+} Obj;
 
-void func_02037c9c(u8 *param_1) {
-    s16 v = *(s16 *) (param_1 + 256 + 72);
-    u8 *q = param_1 + 256;
-    if (v < 17) {
+extern M2C_UNK (*data_021385a8[])(M2C_UNK);
+
+void func_02090508(void *p, s32 v);
+void func_02037c9c(Obj *arg0) {
+    s16 temp_r2;
+    s16 temp_r1;
+
+    temp_r2 = arg0->unk_fc;
+    if (temp_r2 < 0x11 || temp_r2 > 0x16) {
         return;
     }
-    if (v > 22) {
-        return;
-    }
-    *(s16 *) (q + 0x50) = v;
-    v                   = *(s16 *) (q + 72);
-    data_021385a8[v - 17](param_1);
+    arg0->unk_150 = temp_r2;
+    temp_r1       = arg0->unk_fc;
+    data_021385a8[temp_r1 - 0x11]((M2C_UNK) arg0);
 }

@@ -1,9 +1,8 @@
-/* from func_ov006_0216039c of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* from func_ov007_0216039c of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
 #include "ctx.h"
 
 extern s16 data_ov006_0215bc24;
-extern u32 data_ov006_0215e8c4_usa;
-extern u16 data_0214affc[];
 
 s32 func_ov006_0215a480(void);
 s32 func_ov006_0215a4a4(void);
@@ -30,7 +29,7 @@ static inline s32 IsLinkError20(void) {
     return 0;
 }
 
-/* Per-frame update of the wireless screen: run the current state, then the debug toggle. */
+/* Per-frame update of the wireless screen: run the current state. */
 void func_ov006_0215a7d4(void) {
     switch (data_ov006_0215bc24) {
         case 0:
@@ -58,12 +57,7 @@ void func_ov006_0215a7d4(void) {
             }
             break;
     }
-    if (data_ov006_0215e8c4_usa != 0) {
-        func_ov006_02159a6c(3);
-    }
-    if ((u16) (data_0214affc[1] & 0x200) != 0 && (u16) (data_0214affc[0] & 8) != 0) {
-        data_ov006_0215e8c4_usa = (data_ov006_0215e8c4_usa == 0);
-    }
+    func_ov006_02159a6c(3);
     func_ov006_0215a388();
     func_ov006_0215a4c8();
 }

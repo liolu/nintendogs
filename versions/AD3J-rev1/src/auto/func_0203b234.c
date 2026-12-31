@@ -1,230 +1,264 @@
-/* compiler: 1.2/b56 */
-/* func_0203b794 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0203b558 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-typedef void (*StateFn)(u8 *p);
+typedef struct {
+    u8 pad_00[0x18];
+    s16 param[18];
+} Stats;
 
-static inline u8 SwapByte(vu8 *p, u32 v) {
-    u8 old;
-    asm { swpb old, v, [p] }
-    return old;
-}
+typedef struct Dog {
+    u8 pad_000[0x88];
+    s8 slot;
+    u8 pad_089[0x2];
+    u8 dirty;
+    u8 pad_08c[0x16];
+    u8 unk_a2;
+    u8 pad_0a3;
+    s8 unk_a4;
+    u8 unk_a5;
+    u8 pad_0a6[0x2];
+    u8 unk_a8;
+    u8 unk_a9;
+    u8 unk_aa;
+    u8 unk_ab;
+    s8 unk_ac;
+    u8 unk_ad;
+    u8 pad_0ae[0x2];
+    u8 unk_b0;
+    u8 unk_b1;
+    u8 unk_b2;
+    u8 pad_0b3[0x4];
+    u8 unk_b7;
+    u8 pad_0b8[0x6];
+    u8 unk_be;
+    u8 unk_bf;
+    u8 pad_0c0[0x4];
+    u8 unk_c4;
+    u8 unk_c5;
+    u8 unk_c6;
+    u8 pad_0c7[0x21];
+    s16 anim;
+    s16 prev;
+    s16 prev2;
+    u8 pad_0ee[0x2];
+    s16 state;
+    u8 pad_0f2[0xa];
+    s16 unk_fc;
+    u8 pad_0fe[0xa];
+    s16 unk_108;
+    s16 unk_10a;
+    u8 pad_10c[0x14];
+    s16 unk_120;
+    u8 pad_122[0x24];
+    s16 unk_146;
+    u8 pad_148[0x8];
+    s16 unk_150;
+    s16 unk_152;
+    s16 unk_154;
+    s16 unk_156;
+    u8 pad_158[0x30];
+    s32 unk_188;
+    u8 pad_18c[0xd0];
+    s32 unk_25c;
+    u8 pad_260[0x228];
+    s32 unk_488[8];
+    u8 pad_4a8[0x53c];
+    Stats *so;
+} Dog;
 
-static inline void SwapR0(vu8 *p, u32 v) {
-    asm { swpb r0, v, [p] }
-}
+typedef struct {
+    u8 pad_0[0x4];
+    u8 unk_4;
+    u8 pad_5[0x3];
+    s16 anim;
+} Action;
 
-static inline void SwapR1(vu8 *p, u32 v) {
-    asm { swpb r1, v, [p] }
-}
+typedef struct {
+    s16 a;
+    s16 b;
+    u8 pad_4[0x4];
+} Gain;
 
-static inline void SwapR2(vu8 *p, u32 v) {
-    asm { swpb r2, v, [p] }
-}
+typedef struct {
+    s8 kind;
+    u8 pad_1[0x7];
+} Motion;
 
-extern s32 data_021377bc[];
-extern u8 data_0214b484[];
-extern s8 data_02139cd7[];
+typedef struct {
+    u8 pad_0[0xc];
+    s8 slot;
+} Sys;
+
+typedef void (*StateFn)(Dog *d);
+
+extern Action *data_021377bc[];
+extern Sys *data_0214b484;
+extern Motion data_02139cd7[];
 extern s32 data_021386c4[];
 extern StateFn data_021345b4[];
 extern s8 data_021340c4[];
-extern u8 data_02133be0[];
-extern u8 data_02133be2[];
+extern Gain data_02133be0[];
 
-void func_0203b234(u8 *p) {
-    s32 i;
-    s32 st;
-    s32 ea;
-    s32 bv;
-    s32 t;
-    s32 uVar5;
-    s8 *ap;
-    u8 *bp;
+static inline BOOL IsBusy(Dog *d) {
+    if (d->state >= 4 && d->state <= 8) {
+        return TRUE;
+    }
+    if (d->state == 87) {
+        return TRUE;
+    }
+    if (d->anim >= 15 && d->anim <= 75) {
+        return TRUE;
+    }
+    if (d->anim >= 0x119 && d->anim <= 316) {
+        return TRUE;
+    }
+    return FALSE;
+}
 
-    if (*(s16 *) (p + 0xea) == *(s16 *) (p + 0xe8)) {
+static inline BOOL CanReact(Dog *d) {
+    if (IsBusy(d)) {
+        return FALSE;
+    }
+    if (d->anim >= 0x477 && d->anim <= 0x47d) {
+        return FALSE;
+    }
+    if (d->anim >= 0x4c6 && d->anim <= 0x4c9) {
+        return FALSE;
+    }
+    if (d->state == 83) {
+        return FALSE;
+    }
+    if (d->state == 84) {
+        return FALSE;
+    }
+    return TRUE;
+}
+
+static inline void ForceState(Dog *d, s16 state, u8 a, u8 kind) {
+    d->unk_be  = a;
+    d->unk_120 = 0;
+    d->state   = state;
+    d->unk_c4  = kind;
+}
+
+static inline void SetState(Dog *d, s16 state, u8 a, u8 kind) {
+    if (CanReact(d)) {
+        ForceState(d, state, a, kind);
+    }
+}
+
+static inline Action *GetAction(u16 id, u8 kind) {
+    if (id >= 79 && id < 99) {
+        return &data_021377bc[79][kind];
+    }
+    return &data_021377bc[id][kind];
+}
+
+static inline s16 GetMotion(s16 i) {
+    return data_021386c4[data_02139cd7[i].kind];
+}
+
+static inline BOOL IsWalk(s16 n) {
+    if (n >= 0 && n <= 227) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static inline BOOL IsWalking(Dog *d) {
+    if (IsWalk(d->anim)) {
+        return TRUE;
+    }
+    if (d->anim >= 792 && d->anim <= 0x33b) {
+        if (IsWalk(d->prev2)) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static inline s16 GetParam(Dog *d, s16 id) {
+    return d->so->param[id];
+}
+
+static inline void SetParam(Dog *d, s16 id, s16 v) {
+    d->dirty = 1;
+    if (v < 0) {
+        v = 0;
+    }
+    if (v > 10000) {
+        v = 10000;
+    }
+    d->so->param[id] = v;
+}
+
+static inline BOOL IsFull(Dog *d) {
+    if (GetParam(d, 3) >= 10000) {
+        return TRUE;
+    }
+    if (GetParam(d, 4) >= 10000) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void func_0203b234(Dog *p) {
+    s16 i;
+    s16 gain;
+    BOOL ok;
+
+    if (p->prev == p->anim) {
         return;
     }
-    *(u16 *) (p + 0x10a) = 0;
-    i                    = 0;
-    do {
-        *(s32 *) (p + i * 4 + 0x488) = 0;
-        i                            = (s16) (i + 1);
-    } while (i < 8);
-    *(s16 *) (p + 0xec) = *(s16 *) (p + 0xea);
-    *(s16 *) (p + 0xea) = *(s16 *) (p + 0xe8);
-    st                  = *(s16 *) (p + 0xf0);
-    bv                  = 0;
-    if (st > 12 && st < 111) {
-        bv = 1;
+    p->unk_10a = 0;
+    for (i = 0; i < 8; i++) {
+        p->unk_488[i] = 0;
     }
-    if (bv != 0) {
-        u32 uVar2 = (u16) (st - 12);
-        s32 a     = *(u8 *) (p + 0xc4);
-        if (uVar2 < 79) {
-            goto LA;
-        }
-        if (uVar2 < 99) {
-            t = a * 10 + data_021377bc[79];
-            goto LB;
-        }
-    LA:
-        t = a * 10 + data_021377bc[uVar2];
-    LB:
-        if (t != 0 && *(s16 *) (p + 0xec) == *(s16 *) (t + 8)) {
-            SwapR1((vu8 *) (p + 0xbe), 0);
-            *(u16 *) (p + 0x120) = 0;
-            *(s16 *) (p + 0xf0)  = 111;
-            SwapR2((vu8 *) (p + 0xc4), 0);
-            SwapR2((vu8 *) (p + 0xc5), 0);
-            if (*(s8 *) (p + 0x88) == *(s8 *) (*(u8 **) data_0214b484 + 12) && *(u8 *) (t + 4) == 0) {
-                s32 ss = *(s16 *) (p + 0xf0);
-                s32 f1;
-                uVar5 = (u8) (s16) data_021386c4[data_02139cd7[*(s16 *) (p + 0x150) * 8]];
-                if (ss >= 4 && ss <= 8) {
-                    f1 = 1;
-                    goto J1;
-                }
-                if (ss == 87) {
-                    f1 = 1;
-                    goto J1;
-                }
-                ea = *(s16 *) (p + 0xe8);
-                if (ea >= 15 && ea <= 75) {
-                    f1 = 1;
-                    goto J1;
-                }
-                if (ea >= 281 && ea <= 316) {
-                    f1 = 1;
-                    goto J1;
-                }
-                f1 = 0;
-            J1:
-                if (f1) {
-                    ss = 0;
-                } else {
-                    ea = *(s16 *) (p + 0xe8);
-                    if (ea >= 0x477 && ea <= 0x47d) {
-                        ss = 0;
-                    } else if (ea >= 0x4c6 && ea <= 0x4c9) {
-                        ss = 0;
-                    } else if (ss == 83) {
-                        ss = 0;
-                    } else if (ss == 84) {
-                        ss = 0;
-                    } else {
-                        ss = 1;
-                    }
-                }
-                if (ss) {
-                    SwapR0((vu8 *) (p + 0xbe), 0);
-                    *(u16 *) (p + 0x120) = 0;
-                    *(s16 *) (p + 0xf0)  = 11;
-                    SwapR0((vu8 *) (p + 0xc4), uVar5);
-                }
-                *(u16 *) (p + 0x146) = 10;
+    p->prev2 = p->prev;
+    p->prev  = p->anim;
+    ok       = FALSE;
+    if (p->state > 12 && p->state < 111) {
+        ok = TRUE;
+    }
+    if (ok) {
+        Action *act = GetAction(p->state - 12, p->unk_c4);
+        if (act != NULL && p->prev2 == act->anim) {
+            ForceState(p, 111, 0, 0);
+            p->unk_c5 = 0;
+            if (p->slot == data_0214b484->slot && act->unk_4 == 0) {
+                SetState(p, 11, 0, GetMotion(p->unk_150));
+                p->unk_146 = 10;
             }
         }
     }
-    *(u16 *) (p + 0x154) = 0;
-    *(u16 *) (p + 0x156) = 0;
-    SwapR2((vu8 *) (p + 0xa8), 0);
-    SwapR2((vu8 *) (p + 0xa9), 0);
-    SwapR2((vu8 *) (p + 0xaa), 0);
-    SwapR2((vu8 *) (p + 0xab), 0);
-    SwapR2((vu8 *) (p + 0xac), 0);
-    SwapR2((vu8 *) (p + 0xb0), 0);
-    SwapR2((vu8 *) (p + 0xb1), 0);
-    SwapR2((vu8 *) (p + 0xb2), 0);
-    SwapR2((vu8 *) (p + 0xb7), 0);
-    *(u16 *) (p + 0x108) = 0;
-    *(s32 *) (p + 0x25c) = -0xfc;
-    SwapR0((vu8 *) (p + 0xbf), 0);
-    SwapR0((vu8 *) (p + 0xc6), 0);
-    *(s32 *) (p + 0x188) = 0;
-    SwapR0((vu8 *) (p + 0xa2), 0);
-
-    {
-        s32 b2;
-        s32 eb;
-        s32 ee;
-        eb = *(s16 *) (p + 0xe8);
-        if (eb >= 0 && eb <= 227) {
-            b2 = 1;
-            goto K1;
-        }
-        b2 = 0;
-    K1:
-        if (b2 != 0) {
-            b2 = 1;
-            goto KE;
-        }
-        if (eb < 792 || eb > 827) {
-            goto KZ;
-        }
-        ee = *(s16 *) (p + 0xec);
-        if (ee >= 0 && ee <= 227) {
-            b2 = 1;
-            goto K2;
-        }
-        b2 = 0;
-    K2:
-        if (b2 != 0) {
-            b2 = 1;
-            goto KE;
-        }
-    KZ:
-        b2 = 0;
-    KE:
-        if (b2 == 0) {
-            SwapR0((vu8 *) (p + 0xa5), *(s8 *) (p + 0xa4));
-        }
+    p->unk_152 = 0;
+    p->unk_154 = 0;
+    p->unk_156 = 0;
+    p->unk_a8  = 0;
+    p->unk_a9  = 0;
+    p->unk_aa  = 0;
+    p->unk_ab  = 0;
+    p->unk_ac  = 0;
+    p->unk_b0  = 0;
+    p->unk_b1  = 0;
+    p->unk_b2  = 0;
+    p->unk_b7  = 0;
+    p->unk_108 = 0;
+    p->unk_25c = -328;
+    p->unk_bf  = 0;
+    p->unk_c6  = 0;
+    p->unk_188 = 0;
+    p->unk_a2  = 0;
+    if (!IsWalking(p)) {
+        p->unk_a5 = p->unk_a4;
     }
-    (data_021345b4[*(s16 *) (p + 0xe8)])(p);
-    *(s16 *) (p + 0xfc) = *(s16 *) (p + 0x150);
-    ap                  = data_021340c4;
-    bp                  = data_02133be0;
-    SwapR0((vu8 *) (p + 0xad), *(s8 *) (p + 0xac));
-    ea = *(s16 *) (p + 0xe8);
-    {
-        s32 idx = ap[ea];
-        s32 t3  = *(s16 *) (bp + idx * 8);
-        s32 hit;
-        if (t3 < 0) {
-            goto BODY;
-        }
-        if (*(s16 *) (*(s32 *) (p + 0x9e4) + 0x1e) >= 10000) {
-            hit = 1;
-            goto JH;
-        }
-        hit = (*(s16 *) (*(s32 *) (p + 0x9e4) + 0x20) >= 10000);
-    JH:
-        if (hit != 0) {
-            goto SKIP;
-        }
-    BODY: {
-        s32 v = (s16) (t3 + *(s16 *) (*(s32 *) (p + 0x9e4) + 0x18));
-        SwapR0((vu8 *) (p + 0x8b), 1);
-        if (v < 0) {
-            v = 0;
-        }
-        if (v > 10000) {
-            v = 10000;
-        }
-        *(s16 *) (*(s32 *) (p + 0x9e4) + 0x18) = v;
+    data_021345b4[p->anim](p);
+    p->unk_fc = p->unk_150;
+    p->unk_ad = p->unk_ac;
+    gain      = data_02133be0[data_021340c4[p->anim]].a;
+    if (gain < 0 || !IsFull(p)) {
+        SetParam(p, 0, gain + GetParam(p, 0));
     }
-    SKIP:;
-    }
-    {
-        s32 idx2 = data_021340c4[*(s16 *) (p + 0xe8)];
-        s32 t4   = *(s16 *) (data_02133be2 + idx2 * 8);
-        s32 v2   = (s16) (t4 + *(s16 *) (*(s32 *) (p + 0x9e4) + 0x1a));
-        SwapR0((vu8 *) (p + 0x8b), 1);
-        if (v2 < 0) {
-            v2 = 0;
-        }
-        if (v2 > 10000) {
-            v2 = 10000;
-        }
-        *(s16 *) (*(s32 *) (p + 0x9e4) + 0x1a) = v2;
-    }
+    SetParam(p, 1, data_02133be0[data_021340c4[p->anim]].b + GetParam(p, 1));
 }

@@ -1,4 +1,4 @@
-/* compiler: 1.2/base */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_021258d4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
@@ -16,5 +16,5 @@ void func_02104a30(u8 *param_1, u32 param_2) {
     iVar1 = func_01ffda04((s16) * (u32 *) ((u8 *) data_02153740 + 0xa44));
     iVar1 = func_020240d0(iVar1, *(s16 *) (tb + param_2 * 2 + 104));
     func_020a8458(0, param_1 + 22);
-    func_020a82fc(0, *(u32 *) ((u8 *) data_02153740 + 0xa44 + 0xf9c), param_1 + 22, param_1 + 1, (u16 *) (iVar1 + 18));
+    func_020a82fc(0, *(u32 *) ((u8 *) data_02153740 + 0xf9c), param_1 + 22, param_1 + 1, (u16 *) (iVar1 + 18));
 }

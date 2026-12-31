@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_0202a65c from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_02033fd4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 static inline s32 FXM(s32 p, s32 v) {

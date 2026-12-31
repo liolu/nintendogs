@@ -1,27 +1,65 @@
-/* compiler: 1.2/base */
-/* func_02116c4c from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-extern u8 *data_02153740;
-extern void func_020be13c(u8 *p);
+#include "globals.h"
+
+typedef struct {
+    u8 pad_0[0x3ca4];
+    s32 unk_3ca4;
+    u8 pad_3ca8[0x1390];
+} Obj;
+extern s32 func_020c8f00(void);
+extern void func_020be07c(s32 arg0);
+extern void func_020be13c(s32 arg0);
+extern void func_020bd9f0(s32 arg0, s32 arg1);
+extern void func_020af7d4(void);
 extern void func_020af848(void);
-extern void func_020bd9f0(u8 *p, u32 v);
-extern void func_020b8b0c(u32 a, u32 b, u32 c);
+extern void func_020b8b0c(s32 arg0, s32 arg1, s32 arg2);
+void func_020bcea4(s32 arg0) {
+    s32 state;
+    s16 *prev_p;
 
-void func_020bcea4(u8 *param_1) {
-    s16 *puVar1;
-
-    puVar1 = (s16 *) (param_1 + 0x1cb8);
-    if (*(s16 *) (param_1 + 0x1cb8) != 2) {
-        func_020be13c(param_1 + 0x294);
-        func_020be13c(param_1 + 0x2b4);
-        func_020be13c(param_1 + 0x2d4);
-        *(u32 *) (data_02153740 + 0x5034) = 0;
-        func_020af848();
+    prev_p = (s16 *) (arg0 + 0x928);
+    state  = func_020c8f00();
+    if (state != *prev_p) {
+        switch (state) {
+            case 0:
+                func_020be07c(arg0 + 0x294);
+                func_020be07c(arg0 + 0x2B4);
+                func_020be07c(arg0 + 0x2D4);
+                func_020af7d4();
+                break;
+            case 1:
+                func_020be13c(arg0 + 0x294);
+                func_020be07c(arg0 + 0x2B4);
+                func_020be07c(arg0 + 0x2D4);
+                func_020af7d4();
+                break;
+            case 2:
+                func_020be13c(arg0 + 0x294);
+                func_020be13c(arg0 + 0x2B4);
+                func_020be13c(arg0 + 0x2D4);
+                ((Obj *) data_02153740)->unk_3ca4 = 0;
+                func_020af848();
+                break;
+        }
     }
-    func_020bd9f0(param_1 + 0x18, 1);
-    *(u32 *) (data_02153740 + 0x5034) = 0;
-    func_020b8b0c(2, 0x11, 1);
-    func_020bd9f0(param_1 + 0x54, 1);
-    *puVar1 = 2;
+    if (state != 0) {
+        func_020bd9f0(arg0 + 0x18, 1);
+    } else {
+        func_020bd9f0(arg0 + 0x18, 0);
+    }
+    if (state == 2) {
+        ((Obj *) data_02153740)->unk_3ca4 = 0;
+        func_020b8b0c(2, 0x11, 1);
+    } else {
+        ((Obj *) data_02153740)->unk_3ca4 = 1;
+        func_020b8b0c(2, 0x11, 0);
+    }
+    if (state == 2) {
+        func_020bd9f0(arg0 + 0x54, 1);
+    } else {
+        func_020bd9f0(arg0 + 0x54, 0);
+    }
+    *prev_p = state;
 }

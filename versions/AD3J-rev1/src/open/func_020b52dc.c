@@ -1,5 +1,5 @@
-/* compiler: 1.2/base */
-/* func_0210ed94 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0211167c from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_021538b4;
@@ -18,9 +18,6 @@ void func_020b52dc(u32 param_1, void *param_2) {
     iVar2 = 0x19000;
     switch (*(s32 *) (data_02153740 + 0xa8)) {
         case 9:
-            break;
-            iVar2 = 0x40000;
-        case 10:
             iVar2 = 0x40000;
             break;
     }

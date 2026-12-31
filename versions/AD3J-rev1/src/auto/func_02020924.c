@@ -1,115 +1,134 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_02020904 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_02020904 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+extern const u8 data_02138328[3];
 
 typedef s32 fx32;
 typedef struct {
-    fx32 x, y, z;
+    fx32 x;
+    fx32 y;
+    fx32 z;
 } VecFx32;
 typedef struct {
     fx32 m[3][3];
 } MtxFx33;
 
 typedef struct {
-    u16 id;                 /* 0x00 */
-    u16 count;              /* 0x02 */
-    u8 pad04[0x28 - 0x04];
-    u8 owner;               /* 0x28 */
-    u8 pad29[0x3c - 0x29];
+    u16 id;
+    u16 count;
+    u8 pad_4[0x24];
+    u8 owner;
+    u8 pad_29[0x13];
 } Item;
 
 typedef struct {
-    u8 pad00[0x13];
-    u8 level;               /* 0x13 */
-    u8 pad14[0x90 - 0x14];
-    Item items[20];         /* 0x90 */
+    u8 pad_0[0x13];
+    u8 level;
+    u8 pad_14[0x7c];
+    Item items[20];
 } Inv;
 
 typedef struct {
-    u8 pad000[0x88];
-    s8 b88;                 /* 0x088 */
-    u8 pad089[0x8b - 0x89];
-    s8 b8b;                 /* 0x08b */
-    u8 pad08c[0xa3 - 0x8c];
-    u8 ba3;                 /* 0x0a3 */
-    u8 pad0a4;
-    u8 ba5;                 /* 0x0a5 */
-    u8 ba6;                 /* 0x0a6 */
-    u8 ba7;                 /* 0x0a7 */
-    u8 ba8;                 /* 0x0a8 */
-    u8 pad0a9[0xea - 0xa9];
-    s16 hea;                /* 0x0ea */
-    u8 pad0ec[0xf0 - 0xec];
-    s16 anim;               /* 0x0f0 */
-    u8 pad0f2[2];
-    u16 hf4;                /* 0x0f4 */
-    s16 hf6;                /* 0x0f6 */
-    u8 pad0f8[0x112 - 0xf8];
-    u16 h112;               /* 0x112 */
-    u8 pad114[0x2dc - 0x114];
-    VecFx32 pos;            /* 0x2dc */
-    u8 pad2e8[0x940 - 0x2e8];
-    u32 w940;               /* 0x940 */
-    u32 w944;               /* 0x944 */
-    u8 pad948[0x9e4 - 0x948];
-    Inv *inv;               /* 0x9e4 */
+    u8 pad_0[0x88];
+    s8 b88;
+    u8 pad_89[0x2];
+    s8 b8b;
+    u8 pad_8c[0x17];
+    u8 ba3;
+    s8 unk_a4;
+    u8 ba5;
+    u8 ba6;
+    u8 ba7;
+    u8 ba8;
+    u8 pad_a9[0x15];
+    u8 unk_be;
+    u8 pad_bf[0x5];
+    u8 unk_c4;
+    u8 unk_c5;
+    u8 pad_c6[0x1];
+    u8 unk_c7;
+    u8 unk_c8;
+    u8 pad_c9[0x1f];
+    s16 hea;
+    s16 unk_ea;
+    u8 pad_ec[0x4];
+    s16 anim;
+    u8 pad_f2[0x2];
+    u16 hf4;
+    s16 hf6;
+    u8 pad_f8[0x28];
+    u16 h112;
+    u8 pad_122[0x1d2];
+    VecFx32 pos;
+    u8 pad_2f8[0x64c];
+    u32 w940;
+    u32 w944;
+    u8 pad_954[0x8];
+    u32 unk_95c;
+    u32 unk_960;
+    u8 pad_964[0x80];
+    Inv *inv;
+    u8 pad_9e8[0x1c];
+    Inv *unk_a04;
 } Pet;
 
 typedef struct {
-    u8 pad00[4];
-    VecFx32 ofs;            /* 0x04 */
+    u8 pad_0[0x4];
+    VecFx32 ofs;
 } Res;
 
 typedef struct {
-    u8 pad00[0x18];
-    Res **res;              /* 0x18 */
-    u32 flags;              /* 0x1c */
-    VecFx32 pos;            /* 0x20 */
-    u8 pad2c[0x5a - 0x2c];
-    u16 h5a;                /* 0x5a */
+    u8 pad_0[0x18];
+    Res **res;
+    u32 flags;
+    VecFx32 pos;
+    u8 pad_2c[0x2e];
+    u16 h5a;
 } Obj;
 
 typedef struct {
-    u8 pad00[5];
-    s8 cur;                 /* 0x05 */
-    u8 pad06;
-    s8 cur2;                /* 0x07 */
-    u8 pad08[2];
-    s8 b0a;                 /* 0x0a */
-    s8 b0b;                 /* 0x0b */
-    s8 mode2;               /* 0x0c */
-    s8 mode;                /* 0x0d */
-    u8 b0e;                 /* 0x0e */
-    u8 b0f;                 /* 0x0f */
-    u8 pad10[0x1c - 0x10];
-    s8 lock[4];             /* 0x1c */
-    s16 h20;                /* 0x20 */
-    u8 pad22[2];
-    u16 timer;              /* 0x24 */
-    u8 pad26[0x2a - 0x26];
-    u16 timer2;             /* 0x2a */
-    u8 pad2c[0x50 - 0x2c];
-    Pet *slots[3];          /* 0x54 */
-    u8 pad60[0x73c8 - 0x60];
-    fx32 scale[6];          /* 0x73c8 */
-    Obj *objs[9];           /* 0x73e0 */
+    u8 pad_0[0x5];
+    s8 b0b;
+    s8 mode2;
+    s8 mode;
+    u8 b0e;
+    u8 b0f;
+    s8 cur;
+    u8 pad_b[0x1];
+    s8 cur2;
+    u8 pad_d[0x2];
+    s8 b0a;
+    u8 pad_10[0x9];
+    s8 lock[4];
+    u8 pad_1d[0x3];
+    s16 h20;
+    u8 pad_22[0x2];
+    u16 timer;
+    u8 pad_26[0x4];
+    u16 timer2;
+    u8 pad_2c[0x24];
+    Pet *slots[3];
+    u8 pad_5c[0x7368];
+    fx32 scale[6];
+    Obj *objs[9];
 } Game;
 
 typedef struct {
-    u8 pad00[2];
-    u8 kind;                /* 0x02 */
+    u8 pad_0[0x2];
+    u8 kind;
 } ItemInfo;
 
 typedef struct {
-    u8 pad00[0x4c];
-    MtxFx33 rot;            /* 0x4c */
+    u8 pad_0[0x4c];
+    MtxFx33 rot;
 } Cam;
 
 typedef struct {
-    u8 pad00[0x84];
-    u16 flags;              /* 0x84 */
-    s16 tx;                 /* 0x86 */
-    s16 ty;                 /* 0x88 */
+    u8 pad_0[0x84];
+    u16 flags;
+    s16 tx;
+    s16 ty;
 } Pad;
 
 extern Game *data_0214b484;
@@ -117,7 +136,6 @@ extern u8 *data_021377bc[];
 extern const u8 data_02133928[][5];
 extern Cam data_02150330;
 extern Pad *data_02153720;
-extern const u8 data_02138328[3];
 
 extern s32 func_021060cc(void);
 extern void func_020f5fb8(s32 a, u32 b);
@@ -199,10 +217,10 @@ static inline BOOL IsBusy(Pet *p) {
 }
 
 static inline void SetAnim(Pet *p, s16 anim) {
-    p->ba8  = 0;
-    p->h112 = 0;
-    p->anim = anim;
-    p->ba5  = 0;
+    p->unk_be = 0;
+    p->h112   = 0;
+    p->anim   = anim;
+    p->unk_c4 = 0;
 }
 
 static inline void SetPos(Obj *o, const VecFx32 *v) {
@@ -258,9 +276,9 @@ void func_02020924(void) {
                     }
                 }
                 p = GetSlot(sel);
-                if (p != NULL && data_0214b484->lock[p->b88] == 0 && p->b8b != 5) {
+                if (p != NULL && data_0214b484->lock[p->b88] == 0 && p->unk_a4 != 5) {
                     u16 id   = func_02022de8(p, 0);
-                    u8 owner = p->ba6;
+                    u8 owner = p->unk_c7;
                     if (id != 0) {
                         s16 a    = FindItem(p, id, 0);
                         s16 b    = FindItem(p, id, owner);
@@ -323,7 +341,7 @@ void func_02020924(void) {
                         SetAnim(p, 6);
                         if (p->anim == 4) {
                             SetAnim(p, 0x6f);
-                            p->ba3 = 0;
+                            p->unk_c5 = 0;
                         }
                         func_02022a4c();
                     }
@@ -378,7 +396,7 @@ void func_02020924(void) {
                         }
                         if (p->anim == 4) {
                             SetAnim(p, 0x6f);
-                            p->ba3 = 0;
+                            p->unk_c5 = 0;
                         }
                         func_02022a4c();
                     }
@@ -393,7 +411,7 @@ void func_02020924(void) {
                 func_020f5fb8(p->b88, p->w944);
                 p->hf6               = -1;
                 p->hf4               = 0;
-                p->ba7               = 0;
+                p->unk_c8            = 0;
                 data_0214b484->timer = 0;
                 data_0214b484->cur   = -1;
                 data_0214b484->b0f   = 0;

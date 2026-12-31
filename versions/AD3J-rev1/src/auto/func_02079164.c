@@ -1,5 +1,5 @@
-/* compiler: 1.2/base */
-/* func_02078794 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0207900c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef s32 fx32;
@@ -27,19 +27,19 @@ extern BOOL func_02078fc4(MtxFx33 *pRot, const void *pArrayRot3, const void *pAr
 extern void func_020692f0(const VecFx32 *pSrc, VecFx32 *pDst);
 
 void func_02079164(MtxFx33 *pRot, fx32 Frame, const u32 *pData, const JntAnm *pJntAnm) {
-    u32 idx0;
+    s32 idx0;
     const void *pArrayRot3;
     u32 info;
     const void *pArrayRot5;
-    u32 idx1;
+    s32 idx1;
     fx32 remainder;
-    u32 frame;
+    s32 frame;
     s32 step;
     const u16 *pArray;
 
     pArrayRot3 = (const u8 *) pJntAnm + pJntAnm->ofsRot3;
     pArrayRot5 = (const u8 *) pJntAnm + pJntAnm->ofsRot5;
-    frame      = (u32) (Frame >> 12);
+    frame      = Frame >> 12;
     pArray     = (const u16 *) ((const u8 *) pJntAnm + pData[1]);
     info       = pData[0];
 
@@ -68,10 +68,10 @@ void func_02079164(MtxFx33 *pRot, fx32 Frame, const u32 *pData, const JntAnm *pJ
     }
 
     if (info & 0xc0000000) {
-        u32 last_interp = (info & 0x1fff0000) >> 16;
+        s32 last_interp = (s32) (info & 0x1fff0000) >> 16;
         if (info & 0x40000000) {
-            if (frame >= last_interp) {
-                idx0 = last_interp >> 1;
+            if ((u32) frame >= (u32) last_interp) {
+                idx0 = (u32) last_interp >> 1;
                 idx1 = idx0 + 1;
                 goto step1;
             }
@@ -80,7 +80,7 @@ void func_02079164(MtxFx33 *pRot, fx32 Frame, const u32 *pData, const JntAnm *pJ
             remainder = Frame & 0x1fff;
             step      = 2;
         } else {
-            if (frame >= last_interp) {
+            if ((u32) frame >= (u32) last_interp) {
                 idx0 = (frame >> 2) + (frame & 3);
                 idx1 = idx0 + 1;
                 goto step1;

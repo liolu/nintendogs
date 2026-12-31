@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_020d564c from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0210f4b4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {

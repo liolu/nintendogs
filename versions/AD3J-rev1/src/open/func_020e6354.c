@@ -1,32 +1,38 @@
-/* compiler: 1.2/base */
-/* func_020f880c from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-extern u8 *data_02153740;
-extern void func_02003b9c(s32 a);
-extern s32 func_020039d0(void);
-extern void func_020a5240(s32 a);
+#include "globals.h"
 
-void func_020e6354(s32 *param_1) {
-    u8 *r5;
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    u8 pad_8[0x40];
+    s32 unk_48;
+} Obj;
+s32 func_020039d0(void);
+void func_02003b9c(s32);
+void func_020a5240(s32);
+void func_020af728(s32);
+void func_020e6354(Obj *arg0) {
+    s32 *p = (s32 *) ((u8 *) arg0 + 0x978);
+    s32 state;
 
-    param_1[0] = param_1[1];
-    r5         = (u8 *) param_1 + 0x978;
-    switch (param_1[0]) {
+    arg0->unk_00 = arg0->unk_04;
+    state        = arg0->unk_00;
+    switch (state) {
         case 0:
-            if (*(s32 *) (data_02153740 + 0x352c) == 1) {
-                param_1[0x12] = -1;
-                param_1[1]    = 1;
+            func_020af728(1);
+            if (M2C_FIELD((u8 *) data_02153740 + 0x3000, s32 *, 0x52c) == 1) {
+                arg0->unk_48 = -1;
+                arg0->unk_04 = 1;
                 func_02003b9c(0x14);
-                return;
             }
-            return;
+            break;
         case 1:
-            if (func_020039d0()) {
-                *(s32 *) r5 = param_1[0x12];
-                func_020a5240(0x1e);
-                return;
+            if (func_020039d0() != 0) {
+                *p = arg0->unk_48;
+                func_020a5240(0x1E);
             }
-            return;
+            break;
     }
 }

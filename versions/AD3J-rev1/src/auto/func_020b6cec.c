@@ -1,29 +1,29 @@
-/* compiler: 1.2/base -pragma "opt_propagation off" -pragma "opt_loop_invariants off" */
-/* func_0211093c from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" -pragma "opt_loop_invariants off" */
+/* func_0208f2d0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
-    u16 w0;         /* 0x00 */
-    s16 id;         /* 0x02 */
-    u8 pad04[8];
-    u16 cnt;        /* 0x0c */
-    u8 pad0e[18];
+    u16 w0;
+    s16 id;
+    u8 pad_4[0x8];
+    u16 cnt;
+    u8 pad_e[0x12];
 } Rec;              /* 0x20 */
 
 typedef struct {
-    s32 num;        /* 0x00 */
-    u8 pad04[8];
-    s32 sel;        /* 0x0c */
-    u8 pad10[4];
-    s32 cur;        /* 0x14 */
-    u8 pad18[0x94 - 0x18];
-    Rec recs[70];   /* 0x94 */
-    unsigned int more_552[8];
-    s16 slot[2][3]; /* 0x954 */
+    s32 num;
+    u8 pad_4[0x8];
+    s32 sel;
+    u8 pad_10[0x4];
+    s32 cur;
+    u8 pad_18[0x7c];
+    Rec recs[54];
+    s16 slot[2][3];
+    u8 pad_960[0x14];
+    s16 unk_974[2][3];
 } Board;
-
-extern u16 data_02129268[];
-extern u16 data_02129270[];
 
 extern s32 func_020fa814(s32 a);
 extern s32 func_020fa770(s32 a);
@@ -46,7 +46,7 @@ s32 func_020b6cec(Board *b, s32 base) {
     Rec *rec = &b->recs[b->sel];
     s32 who  = func_020fa814(b->cur);
     s32 h    = func_020fa770(b->cur);
-    s32 old  = b->slot[0][who];
+    s32 old  = b->unk_974[0][who];
     s32 buf[9];
     s32 i;
 
@@ -58,17 +58,17 @@ s32 func_020b6cec(Board *b, s32 base) {
         id = rec->id;
         do {
             one = 1;
-            n += (id == b->slot[0][i]) ? one : 0;
-            n += (id == b->slot[1][i]) ? one : 0;
+            n += (id == b->unk_974[0][i]) ? one : 0;
+            n += (id == b->unk_974[1][i]) ? one : 0;
             i++;
         } while (i < 3);
         if (h != 0 && b->cur < b->num) {
-            if (id == b->slot[0][who]) {
+            if (id == b->unk_974[0][who]) {
                 func_020da204(who);
                 func_02028088(h, -1);
                 func_020b8b0c(2, base + data_02129268[b->cur], 0);
                 func_020b9120(2, base + data_02129270[b->cur], func_020b9144(2, 40));
-                b->slot[0][who] = -1;
+                b->unk_974[0][who] = -1;
                 func_020f07b4(38);
                 func_020b6fcc(b, old);
                 func_02105f84(who);
@@ -79,13 +79,13 @@ s32 func_020b6cec(Board *b, s32 base) {
                 func_020eef5c(rec->id);
                 func_020b8b0c(2, base + data_02129268[b->cur], 1);
                 func_020b9120(2, base + data_02129270[b->cur], func_020b9144(2, 41));
-                b->slot[0][who] = rec->id;
+                b->unk_974[0][who] = rec->id;
                 func_020b716c(b, buf, rec);
                 if (rec->cnt <= n + 1) {
                     i = 0;
                     if (b->num > 0) {
                         do {
-                            if (rec->id != b->slot[0][func_020fa814(i)]) {
+                            if (rec->id != b->unk_974[0][func_020fa814(i)]) {
                                 func_020b9120(2, base + data_02129270[i], func_020b9144(2, 42));
                             }
                             i++;

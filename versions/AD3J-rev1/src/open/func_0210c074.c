@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_020c20f4 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020fc254 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_02153708;
@@ -13,12 +13,12 @@ extern void func_0210c230(void);
 extern void func_0210d154(u8 *p);
 extern void func_0210cb84(u8 *p);
 extern void func_0210ce74(u8 *p);
-extern s32 func_021224c0(s32 v);
+extern s32 func_02087f20(s32 v);
 extern s32 func_01ffda04(s32 v);
-extern s32 func_02033dec(s32 v);
+extern s32 func_0203d764(s32 v);
 extern s32 func_02111cb4(u32 a, s32 b);
 extern void func_0210fe50(u8 *p, s32 a, void *b, void *c, s32 d, void *e, int f, void *g, void *h, void *i);
-extern void func_0210fbcc(u8 *p, s32 a, void *b, void *c, s32 d, void *e, int f, void *g, void *h, void *i);
+extern void func_0207536c(u8 *p, s32 a, void *b, void *c, s32 d, void *e, int f, void *g, void *h, void *i);
 extern void func_02112690(u8 *p, int v);
 extern void func_0210c2a4(u8 *p);
 extern void func_0211233c(u8 *p, void *a, void *b);
@@ -52,14 +52,14 @@ void func_0210c074(u8 *param_1) {
                     break;
             }
             goto L104;
-            iVar2 = func_021224c0(-1);
+            iVar2 = func_02087f20(-1);
             iVar2 = func_01ffda04(iVar2);
-            if (func_02033dec(iVar2) == 0) {
+            if (func_0203d764(iVar2) == 0) {
                 goto L104;
             }
             goto L150;
             iVar2 = func_02111cb4(*(u16 *) (param_1 + 0xa0), *(s32 *) (param_1 + 0xf8));
-            func_0210fbcc(param_1, *(s32 *) (param_1 + 0xf8), param_1 + 0xfc, param_1 + 0x108, iVar2, (void *) func_0210cb74,
+            func_0207536c(param_1, *(s32 *) (param_1 + 0xf8), param_1 + 0xfc, param_1 + 0x108, iVar2, (void *) func_0210cb74,
                           0, (void *) func_0210cac4, (void *) func_0210ca34, (void *) func_0210c96c);
         L104:
             iVar2 = func_02111cb4(*(u16 *) (param_1 + 0xa0), *(s32 *) (param_1 + 0xf8));

@@ -1,30 +1,35 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_0203e2c0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0203df94 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-typedef struct Sub {
-    u8 pad0[0x10];
+#include "globals.h"
+
+typedef struct {
+    u8 pad_0[0x10];
     u8 cnt[0x40];
     s16 val[5];
-    u8 pad5a[0x72 - 0x5a];
+    u8 pad_5a[0x18];
     u8 state;
+    u8 pad_73[0x1];
 } Sub;
 
-typedef struct Obj {
-    u8 pad0[0xa6];
+typedef struct {
+    u8 pad_0[0x8b];
+    u8 flag;
+    u8 pad_8c[0x1a];
     s8 sel;
     s8 best;
-    u8 pad8f[0xd2 - 0xa8];
-    u8 flag;
-    u8 padd3[0x9e4 - 0xd3];
+    u8 pad_a8[0x43];
+    u8 unk_eb;
+    u8 pad_ec[0x8f8];
     Sub *sub;
+    u8 pad_9e8[0x18];
+    Sub *unk_a00;
 } Obj;
 
-typedef struct Lim {
+typedef struct {
     s8 v[2];
 } Lim;
-
-extern s8 data_02138324[];
 
 void func_0203dc78(Obj *p, s32 which) {
     Lim lim = *(Lim *) data_02138324;

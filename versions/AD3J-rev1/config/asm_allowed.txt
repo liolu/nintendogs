@@ -136,3 +136,46 @@ _fmul  Metrowerks runtime, hand-written assembly: software float multiplication;
 _frsb  Metrowerks runtime, hand-written assembly: software float multiplication; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/fmul.c
 _u32_div_f  Metrowerks runtime, hand-written assembly: 32-bit unsigned division; add pc, pc, r2, lsl #2 jumps into an unrolled ladder; same instructions as in github.com/Sojews/fossil-fighters-decomp (CC0) libs/msl/src/runtime_arm_div.c
 _u32_div_not_0_f  Metrowerks runtime, hand-written assembly: 32-bit unsigned division; add pc, pc, r2, lsl #2 jumps into an unrolled ladder; same instructions as in github.com/Sojews/fossil-fighters-decomp (CC0) libs/msl/src/runtime_arm_div.c
+func_020807f4  DC_FlushAll loop: cp15 cache instruction (mcr p15) the compiler never emits
+func_02080858  DC range loop: cp15 cache instruction (mcr p15) the compiler never emits
+func_020845fc  debugger monitor: cp15 control register (mrc/mcr p15), two entry points; the compiler never emits this
+func_0208462c  cp15 instruction (mrc p15) the compiler never emits
+func_02084634  cp15 instruction (mrc p15) the compiler never emits
+func_0208463c  cp15 instruction (mrc p15) the compiler never emits
+func_02084644  cp15 instruction (mcr p15) the compiler never emits
+func_0208464c  bare word swp instruction, the compiler never emits it
+func_02084654  undefined instruction 0xe7ffffff on purpose (breakpoint), the compiler never emits it
+func_02080d84  hand-written assembly: calls two routines that read ip and lr of the caller; same instructions as func_0210e6f8 of github.com/sturmds/advance-wars-dual-strike-decomp (CC0)
+func_0205e004  Metrowerks runtime, hand-written assembly: keeps r0-r2 and ip across a call; same instructions as fp_status_update_packed.c of github.com/sturmds/advance-wars-dual-strike-decomp (CC0)
+func_0205a994  Metrowerks runtime, hand-written assembly: double to unsigned 64-bit conversion, keeps r0-r3 and ip across a call; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/msl, already used in ADGP
+func_0205dfa8  Metrowerks runtime, hand-written assembly: floating-point state set-up, pushes lr alone (the compiler keeps the stack 8-byte aligned); same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/msl, already used in ADGP
+func_0205dfdc  Metrowerks runtime, hand-written assembly: floating-point status update, keeps r0-r2 and ip across a call; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/msl, already used in ADGP
+func_02084564  debugger library, masks FIQ: mrs/msr CPSR and a jump to its own address + 8, which the compiler never emits; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/isd/isd_fiq.c
+func_02084574  debugger library, masks FIQ: mrs/msr CPSR and a jump to its own address + 8, which the compiler never emits; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/isd/isd_fiq.c
+func_020845b0  debugger library, masks IRQ: mrs/msr CPSR and a jump to its own address + 8, which the compiler never emits; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/isd/isd_irq.c
+func_020845c0  debugger library, masks IRQ: mrs/msr CPSR and a jump to its own address + 8, which the compiler never emits; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/isd/isd_irq.c
+func_02068bd0  NitroSDK MTX_Copy44To43_, hand-written assembly: ldmia r0!/stmia r1! blocks; same instructions as in github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/fx/fx_mtx44.c (func_0206276c, asm void)
+func_020683dc  matrix transpose, hand-written assembly: ldmia r0 of nine registers {r2-r9, ip} then stmia r1! {r2, r5, r8}; the compiler never emits it (the same code in C gives nine ldr and twelve str; no compiled function of the arm9 main module has an ldm/stm of 5 registers or more outside the stack)
+func_0206e0f8  NitroSDK MI_Copy64B, hand-written assembly: ldmia/stmia with writeback, the last ldmia overwrites its base r0; same instructions as in github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/mi/cpumem.c (MI_CpuCopy64, asm void)
+func_0206d670  NitroSDK GX_SendFifo48B, hand-written assembly: ldmia r0! and four stmia to the same fixed address; same instructions as in github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/gx/gx_sendfifo.c (asm void)
+func_0206e0d4  NitroSDK MI_Copy48B, hand-written assembly: ldmia/stmia with writeback; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/mi/mi_copy48b.c (asm void)
+func_0206e0b8  NitroSDK MI_Copy36B, hand-written assembly: ldmia/stmia with writeback; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/mi/mi_copy36b.c (asm void)
+func_0208127c  NitroSDK OS_SpinWait, hand-written assembly: subs + bcs loop on the carry, compiled C gives cmp + sub; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/os/os_spin_wait.c (asm void)
+func_02080820  NitroSDK DC_InvalidateRange, assembly: mcr p15 exists in no C; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/os/dc_invalidate_range.c (asm void)
+func_0208083c  NitroSDK DC_StoreRange, assembly: mcr p15 exists in no C; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/os/dc_store_range.c (asm void)
+func_02080880  NitroSDK IC_InvalidateRange, assembly: mcr p15 exists in no C; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/os/ic_invalidate_range.c (asm void)
+func_020633a4  Metrowerks runtime, semihosting write character, assembly: svc 0x123456 exists in no C; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/msl/semihost_write_char.c (asm void)
+func_020633b8  Metrowerks runtime, semihosting read character, assembly: svc 0x123456 exists in no C; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/msl/semihost_read_char.c (asm int)
+func_020633cc  Metrowerks runtime, semihosting exit, assembly: svc 0x123456 exists in no C; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/msl/semihost_exit.c (asm void)
+func_02080cd4  NitroSDK OS_GetDTCMAddress, assembly: mrc p15 exists in no C; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/os/cp15_data_tcm_base.c (asm u32)
+func_020811f8  NitroSDK OS_EnableInterrupts, assembly: mrs/msr CPSR exist in no C; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/os/os_enable_interrupts.c (asm int)
+func_0208120c  NitroSDK OS_DisableInterrupts, assembly: mrs/msr CPSR exist in no C; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/os/os_disable_interrupts.c (asm int)
+func_02081238  NitroSDK OS_DisableInterrupts_IrqAndFiq, assembly: mrs/msr CPSR exist in no C; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/os/os_disable_interrupts_irq_and_fiq.c (asm)
+func_02081264  NitroSDK OS_GetProcMode, assembly: mrs CPSR exists in no C; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/os/os_get_proc_mode.c (asm u32)
+func_02081270  NitroSDK DC_WaitWriteBufferEmpty, assembly: mcr p15 exists in no C; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/os/dc_wait_write_buffer_empty.c (asm void)
+func_02080e28  NitroSDK OSi_DisplayExContext, assembly: msr CPSR changes the processor mode and sp is carried across it; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/os/exception_run_user_hook.c (asm void)
+_s32_div_f  Metrowerks runtime, hand-written assembly: 32-bit signed division; add pc, pc, r2, lsl #2 jumps into an unrolled ladder; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/runtime/s32_div_f.c (asm s32)
+Entry  start-up code, assembly: msr CPSR sets the three stacks, jumps to main with lr = 0xffff0000; same instructions as in github.com/sturmds/advance-wars-dual-strike-decomp (CC0) src/sdk/crt0/crt0_entry.c (asm void), only the stack size constant differs
+IntrWait  BIOS call, assembly: svc 4 exists in no C; same instructions as in github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/init/secure_area.s
+IsDebugger  BIOS call, assembly: svc 15 exists in no C; same instructions as in github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/init/secure_area.s
+func_0206e1b8  NitroSDK MI_CpuCopyU8 (MI_CpuCopy8), hand-written assembly: conditional halfword loads, post-indexed copies and early bxeq lr; same instructions as in github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSDK/src/mi/cpumem.c (asm void)

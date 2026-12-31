@@ -1,128 +1,83 @@
-/* compiler: 1.2/base */
-/* func_0208a798 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/b56 -O4,p -lang c99 -inline on,noauto */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef int s32;
+typedef int BOOL;
 
-s32 func_020646ec(u8 *param_1, u8 *param_2, u32 *param_3) {
-    u32 uVar3;
-    s32 bVar1;
-    u32 zr;
-    u32 k16;
-    u32 k17;
-    u8 *pb;
-    u8 *pq;
+typedef struct {
+    u16 wave[2];
+    u8 key;
+    u8 attack;
+    u8 decay;
+    u8 sustain;
+    u8 release;
+    u8 pan;
+} InstParam;
 
-    uVar3 = param_3[0];
-    if (uVar3 >= *(u32 *) (param_1 + 0x38)) {
-        goto zero;
+typedef struct {
+    u8 type;
+    u8 pad;
+    InstParam param;
+} InstData;
+
+typedef struct {
+    u8 min;
+    u8 max;
+    InstData inst[1];
+} DrumSet;
+
+typedef struct {
+    u8 key[8];
+    InstData inst[1];
+} KeySplit;
+
+typedef struct {
+    u8 header[0x38];
+    u32 instCount;
+    u32 instOffset[1];
+} BankData;
+
+typedef struct {
+    u32 index;
+    u32 sub;
+} InstPos;
+
+BOOL func_020646ec(const BankData *bank, InstData *inst, InstPos *pos) {
+    while (pos->index < bank->instCount) {
+        u32 offset = bank->instOffset[pos->index];
+        inst->type = (u8) offset;
+        switch (inst->type) {
+            case 1: {
+                const InstParam *p = (const InstParam *) ((const u8 *) bank + (offset >> 8));
+                inst->param        = *p;
+                pos->index++;
+                return 1;
+            }
+            case 16: {
+                const DrumSet *set = (const DrumSet *) ((const u8 *) bank + (offset >> 8));
+                while (pos->sub < (u32) (set->max - set->min + 1)) {
+                    *inst = set->inst[pos->sub];
+                    pos->sub++;
+                    return 1;
+                }
+                break;
+            }
+            case 17: {
+                const KeySplit *set = (const KeySplit *) ((const u8 *) bank + (offset >> 8));
+                while (pos->sub < 8) {
+                    if (set->key[pos->sub] == 0) {
+                        break;
+                    }
+                    *inst = set->inst[pos->sub];
+                    pos->sub++;
+                    return 1;
+                }
+                break;
+            }
+        }
+        pos->index++;
+        pos->sub = 0;
     }
-    zr = 0;
-loop:
-    uVar3    = *(u32 *) (param_1 + uVar3 * 4 + 0x3c);
-    *param_2 = (u8) uVar3;
-    bVar1    = *param_2;
-    if (bVar1 > 1) {
-        goto hi;
-    }
-    if (bVar1 >= 16) {
-        goto c16;
-    }
-    switch (bVar1) {
-        case 0:
-            goto def;
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-            goto copy5;
-        default:
-            goto def;
-    }
-hi:
-    if (bVar1 != 17) {
-        goto def;
-    }
-    goto c17;
-copy5: {
-    u32 t1, t2;
-    pb                      = (u8 *) ((u32) param_1 + (uVar3 >> 8));
-    t1                      = *(u16 *) (param_1 + (uVar3 >> 8));
-    t2                      = *(u16 *) (pb + 2);
-    *(u16 *) (param_2 + 2)  = t1;
-    *(u16 *) (param_2 + 4)  = t2;
-    t2                      = *(vu16 *) (pb + 4);
-    t1                      = *(vu16 *) (pb + 6);
-    *(u16 *) (param_2 + 6)  = t2;
-    *(u16 *) (param_2 + 8)  = t1;
-    t1                      = *(u16 *) (pb + 8);
-    *(u16 *) (param_2 + 10) = t1;
-    param_3[0]              = param_3[0] + 1;
-    return 1;
-}
-c16:
-    pb = param_1 + (uVar3 >> 8);
-    goto t16;
-copy16: {
-    u32 e16, t1, t2;
-    e16                     = (u32) pb + k16 * 12;
-    t1                      = *(u16 *) (e16 + 2);
-    t2                      = *(u16 *) (e16 + 4);
-    *(u16 *) param_2        = t1;
-    *(u16 *) (param_2 + 2)  = t2;
-    t2                      = *(vu16 *) (e16 + 6);
-    t1                      = *(vu16 *) (e16 + 8);
-    *(u16 *) (param_2 + 4)  = t2;
-    *(u16 *) (param_2 + 6)  = t1;
-    t2                      = *(vu16 *) (e16 + 10);
-    t1                      = *(vu16 *) (e16 + 12);
-    *(u16 *) (param_2 + 8)  = t2;
-    *(u16 *) (param_2 + 10) = t1;
-    param_3[0]              = param_3[1] + 1;
-    return 1;
-}
-t16:
-    k16 = param_3[1];
-    if (k16 >= (u32) ((pb[1] - pb[0]) + 1)) {
-        goto def;
-    }
-    goto copy16;
-c17:
-    pq = param_1 + (uVar3 >> 8);
-    goto t17;
-copy17:
-    if (pq[k17] == 0) {
-        goto def;
-    }
-    {
-        u32 e17, t1, t2;
-        e17                     = (u32) pq + k17 * 12;
-        t1                      = *(u16 *) (e17 + 8);
-        t2                      = *(u16 *) (e17 + 10);
-        *(u16 *) param_2        = t1;
-        *(u16 *) (param_2 + 2)  = t2;
-        t2                      = *(vu16 *) (e17 + 12);
-        t1                      = *(vu16 *) (e17 + 14);
-        *(u16 *) (param_2 + 4)  = t2;
-        *(u16 *) (param_2 + 6)  = t1;
-        t2                      = *(vu16 *) (e17 + 16);
-        t1                      = *(vu16 *) (e17 + 18);
-        *(u16 *) (param_2 + 8)  = t2;
-        *(u16 *) (param_2 + 10) = t1;
-        param_3[0]              = param_3[1] + 1;
-        return 1;
-    }
-t17:
-    k17 = param_3[1];
-    if (k17 < 8) {
-        goto copy17;
-    }
-def:
-    param_3[0] = param_3[0] + 1;
-    param_3[1] = zr;
-    uVar3      = param_3[0];
-    if (uVar3 < *(u32 *) (param_1 + 0x38)) {
-        goto loop;
-    }
-zero:
     return 0;
 }

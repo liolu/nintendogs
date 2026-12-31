@@ -1,5 +1,5 @@
-/* compiler: 1.2/base */
-/* func_02113fec from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_021168d4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_02153740;
@@ -35,7 +35,7 @@ void func_020ba318(u8 *param_1) {
     b     = (s16) (s32) data_0214b024[1] + 0;
     iVar1 = func_020b86c0(2, a, b);
     if (iVar1 < 0) {
-        R = data_02153740 + 0x9e0;
+        *(s32 *) (data_02153740 + 0x9e0) = -1;
         return;
     }
     if (iVar1 == 0) {

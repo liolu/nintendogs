@@ -1,8 +1,8 @@
 /* compiler: 1.2/base -pragma "opt_propagation off" */
-/* func_02034250 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0203dbc8 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern s32 data_02033ef0;
+extern s32 data_0203d868;
 
 u32 func_02033dec(u8 *param_1) {
     s32 x;

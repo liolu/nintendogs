@@ -1,4 +1,4 @@
-/* compiler: 1.2/base */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020fcbb4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
@@ -38,8 +38,8 @@ void func_020a4074(void) {
     }
     {
         u8 *a5                 = piVar5 + 0x294;
-        (*(vu32 *) 0x04000000) = ((*(vu32 *) 0x04000000) & 0x200010) | 0x00200010;
-        piVar6                 = 0x1e10 + ob;
+        (*(vu32 *) 0x04000000) = ((*(vu32 *) 0x04000000) & 0xffcfffef) | 0x200010;
+        piVar6                 = 0xa80 + ob;
         if (*(u32 *) a5 != 0) {
             func_020b9580((u32 *) a5);
         }

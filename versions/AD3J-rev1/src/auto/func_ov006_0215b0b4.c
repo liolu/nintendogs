@@ -1,90 +1,112 @@
-/* compiler: 1.2/base */
-/* func_ov007_0215f774 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-extern u32 data_ov006_0215ba18;
-extern u32 data_ov006_0215bc38;
+typedef struct L {
+    s32 w0;
+    s16 w1;
+    s16 x;
+    s16 y;
+    s16 w2;
+    s32 w3;
+} L;
 
-extern u32 func_ov006_0215ad04();
-extern void func_020b1dc4();
-extern u32 func_020c8eb8();
-extern u32 func_020c952c();
+typedef struct P {
+    s16 x;
+    s16 y;
+} P;
 
-typedef struct {
-    u32 w[4];
-} T16;
+typedef struct G {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s16 unk_0c[2];
+    P a;
+    P b;
+    P c;
+    P d[8];
+    P e[8];
+    P f;
+    s32 f60;
+    s32 f64;
+} G;
+
+s32 func_020c8eb8();
+s32 func_020c952c();
+M2C_UNK func_020b1dc4(s32, s32, s32, L *, s32, s32);
+s32 func_ov006_0215ad04();
+extern L data_ov006_0215ba18;
+extern G *data_ov006_0215bc38;
 
 void func_ov006_0215b0b4(void) {
-    u32 blk[4];
-    u8 *P;
+    L loc;
+    G *g;
     s32 i;
-    s32 x;
-    s32 m;
-    u32 r;
+    s32 v;
+    s32 dg;
+    s32 v2;
+    s32 dg2;
+    G *g2;
 
-    *(T16 *) blk = *(T16 *) &data_ov006_0215ba18;
-    P            = (*(u8 **) &data_ov006_0215bc38);
-    *(s32 *) P   = *(s32 *) P + 1;
-    P            = (*(u8 **) &data_ov006_0215bc38);
-    if (*(s32 *) P > 30000) {
-        *(s32 *) P = 0;
+    loc = data_ov006_0215ba18;
+    data_ov006_0215bc38->f0++;
+    if (data_ov006_0215bc38->f0 > 30000) {
+        data_ov006_0215bc38->f0 = 0;
     }
-    P                         = (*(u8 **) &data_ov006_0215bc38);
-    *(u16 *) ((u8 *) blk + 6) = *(s16 *) (P + 16);
-    *(u16 *) ((u8 *) blk + 8) = *(s16 *) (P + 18);
-    r                         = func_ov006_0215ad04();
-    func_020b1dc4(*(u32 *) (P + 0x60), *(u32 *) (P + 0x64), r, blk, 0, 0);
-
-    P                         = (*(u8 **) &data_ov006_0215bc38);
-    *(u16 *) ((u8 *) blk + 6) = *(s16 *) (P + 20);
-    *(u16 *) ((u8 *) blk + 8) = *(s16 *) (P + 22);
-    r                         = func_ov006_0215ad04();
-    x                         = *(s32 *) P;
-    m                         = ((x / 9) % 3) + 2;
-    func_020b1dc4(*(u32 *) (P + 0x60), *(u32 *) (P + 0x64), r, blk, 0, m);
-
-    P                         = (*(u8 **) &data_ov006_0215bc38);
-    *(u16 *) ((u8 *) blk + 6) = *(s16 *) (P + 24);
-    *(u16 *) ((u8 *) blk + 8) = *(s16 *) (P + 26);
-    r                         = func_ov006_0215ad04();
-    func_020b1dc4(*(u32 *) (P + 0x60), *(u32 *) (P + 0x64), r, blk, 0, 1);
-
-    r                = func_020c8eb8();
-    P                = (*(u8 **) &data_ov006_0215bc38);
-    *(u32 *) (P + 4) = r;
-    P                = (*(u8 **) &data_ov006_0215bc38);
-    if (*(s32 *) (P + 4) < 0) {
-        *(s32 *) (P + 4) = 0;
+    g     = data_ov006_0215bc38;
+    loc.x = g->a.x;
+    loc.y = g->a.y;
+    func_020b1dc4(g->f60, g->f64, func_ov006_0215ad04(), &loc, 0, 0);
+    g     = data_ov006_0215bc38;
+    loc.x = g->b.x;
+    loc.y = g->b.y;
+    func_020b1dc4(g->f60, g->f64, func_ov006_0215ad04(), &loc, 0, g->f0 / 9 % 3 + 2);
+    g     = data_ov006_0215bc38;
+    loc.x = g->c.x;
+    loc.y = g->c.y;
+    func_020b1dc4(g->f60, g->f64, func_ov006_0215ad04(), &loc, 0, 1);
+    g = data_ov006_0215bc38;
+    if (g->f8 < func_020c8eb8()) {
+        g->f4 = g->f4 + (func_020c8eb8() - g->f8);
     }
-    P = (*(u8 **) &data_ov006_0215bc38);
-    if (*(s32 *) (P + 4) > 99999999) {
-        *(s32 *) (P + 4) = 99999999;
+    if (data_ov006_0215bc38->f4 < 0) {
+        data_ov006_0215bc38->f4 = 0;
     }
-    x = *(s32 *) ((*(u8 **) &data_ov006_0215bc38) + 4);
-    i = 0;
-    do {
-        P                         = (*(u8 **) &data_ov006_0215bc38);
-        m                         = x % 10;
-        x                         = x / 10;
-        *(u16 *) ((u8 *) blk + 6) = *(s16 *) (P + ((u32) i << 2) + 0x1c);
-        *(u16 *) ((u8 *) blk + 8) = *(s16 *) (P + ((u32) i << 2) + 0x1e);
-        if (i < 9) {
-            r = func_ov006_0215ad04();
-            func_020b1dc4(*(u32 *) (P + 0x60), *(u32 *) (P + 0x64), r, blk, 0, m + 21);
-        }
-        i++;
-    } while (i < 8);
-
-    P                         = (*(u8 **) &data_ov006_0215bc38);
-    *(u16 *) ((u8 *) blk + 6) = *(s16 *) (P + 0x5c);
-    *(u16 *) ((u8 *) blk + 8) = *(s16 *) (P + 0x5e);
+    if (data_ov006_0215bc38->f4 > 99999999) {
+        data_ov006_0215bc38->f4 = 99999999;
+    }
+    v = data_ov006_0215bc38->f4;
+    for (i = 0; i < 8; i++) {
+        g     = data_ov006_0215bc38;
+        loc.x = g->d[i].x;
+        dg    = v % 10;
+        loc.y = g->d[i].y;
+        v     = v / 10;
+        func_020b1dc4(g->f60, g->f64, func_ov006_0215ad04(), &loc, 0, dg + 21);
+    }
+    data_ov006_0215bc38->f8 = func_020c8eb8();
+    if (data_ov006_0215bc38->f8 < 0) {
+        data_ov006_0215bc38->f8 = 0;
+    }
+    if (data_ov006_0215bc38->f8 > 99999999) {
+        data_ov006_0215bc38->f8 = 99999999;
+    }
+    v2 = data_ov006_0215bc38->f8;
+    for (i = 0; i < 8; i++) {
+        g2    = data_ov006_0215bc38;
+        loc.x = g2->e[i].x;
+        dg2   = v2 % 10;
+        loc.y = g2->e[i].y;
+        v2    = v2 / 10;
+        func_020b1dc4(g2->f60, g2->f64, func_ov006_0215ad04(), &loc, 0, dg2 + 21);
+    }
+    g2    = data_ov006_0215bc38;
+    loc.x = g2->f.x;
+    loc.y = g2->f.y;
     if (func_020c952c() == 0) {
-        P = (*(u8 **) &data_ov006_0215bc38);
-        r = func_ov006_0215ad04();
-        func_020b1dc4(*(u32 *) (P + 0x60), *(u32 *) (P + 0x64), r, blk, 0, 0x1f);
+        g2 = data_ov006_0215bc38;
+        func_020b1dc4(g2->f60, g2->f64, func_ov006_0215ad04(), &loc, 0, 31);
         return;
     }
-    P = (*(u8 **) &data_ov006_0215bc38);
-    r = func_ov006_0215ad04();
-    func_020b1dc4(*(u32 *) (P + 0x60), *(u32 *) (P + 0x64), r, blk, 0, 0x20);
+    g2 = data_ov006_0215bc38;
+    func_020b1dc4(g2->f60, g2->f64, func_ov006_0215ad04(), &loc, 0, 32);
 }

@@ -1,8 +1,8 @@
-/* compiler: 1.2/base */
-/* func_0211cc90 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0211f574 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 *data_02153700;
+extern u8 *data_02154c70;
 extern u8 *data_02153700;
 extern void func_020fdc74(void);
 extern void func_020fd21c(s32 *p);
@@ -31,7 +31,7 @@ void func_020fbf68(s32 *param_1) {
     s16 st[2];
 
     piVar8 = (s32 *) ((u8 *) param_1 + 0x950);
-    piVar6 = param_1 + 0x24c;
+    piVar6 = (s32 *) ((u8 *) param_1 + 0x930);
     puVar5 = (s16 *) ((u8 *) param_1 + 0x958);
     switch (param_1[7]) {
         case 0:
@@ -75,7 +75,7 @@ void func_020fbf68(s32 *param_1) {
             func_020ae700(*piVar6);
             return;
         case 3:
-            if (*(s32 *) (data_02153700 + 0xa4) == 0) {
+            if (*(s32 *) (data_02154c70 + 0xa4) == 0) {
                 return;
             }
             psVar2 = func_020b54bc(*(s16 *) ((u8 *) piVar6 + 8), *(s16 *) ((u8 *) piVar6 + 10));
@@ -111,10 +111,10 @@ void func_020fbf68(s32 *param_1) {
                     return;
             }
         case 4:
-            if (*(s16 *) (data_02153700 + 0x9a) == 0) {
+            if (*(s16 *) (data_02154c70 + 0x9a) == 0) {
                 goto zero_arm;
             }
-            if (*(s16 *) (data_02153700 + 0x9a) == 1) {
+            if (*(s16 *) (data_02154c70 + 0x9a) == 1) {
                 goto one_arm;
             }
             return;

@@ -1,5 +1,5 @@
-/* compiler: 1.2/base */
-/* func_02032adc from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020329e0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef s32 fx32;
@@ -12,28 +12,38 @@ typedef struct {
 } VecFx32;
 
 typedef struct {
-    fx32 _00, _01, _02;
-    fx32 _10, _11, _12;
-    fx32 _20, _21, _22;
-    fx32 _30, _31, _32;
+    fx32 _00;
+    fx32 _01;
+    fx32 _02;
+    fx32 _10;
+    fx32 _11;
+    fx32 _12;
+    fx32 _20;
+    fx32 _21;
+    fx32 _22;
+    fx32 _30;
+    fx32 _31;
+    fx32 _32;
 } MtxFx43;
 
 typedef struct {
-    u8 pad0[8];
+    u8 pad_0[0x8];
     fx32 scale;
 } Sub;
 
 typedef struct {
-    u8 pad0[0x18c];
+    u8 pad_0[0x18c];
     VecFx32 v18c;
-    u8 pad198[0x1a4 - 0x198];
+    u8 pad_198[0xc];
     VecFx32 v1a4;
-    u8 pad1b0[0x1e0 - 0x1b0];
+    u8 pad_1b0[0x30];
     MtxFx43 mtx;
-    u8 pad210[0x2d0 - 0x210];
+    u8 pad_210[0xc0];
     VecFx32 v2d0;
     VecFx32 v2dc;
-    u8 pad2e8[0x9e4 - 0x2e8];
+    VecFx32 unk_2e8;
+    VecFx32 unk_2f4;
+    u8 pad_300[0x6e4];
     Sub *sub;
 } Obj;
 
@@ -82,7 +92,7 @@ void func_020326c0(Obj *obj, VecFx32 *out, s32 type) {
             fx32 t;
             VecFx32 v;
             t    = ((fx32) (((fx64) (obj->sub->scale) * (0xe6a) + 0x800) >> 12));
-            *out = obj->v2dc;
+            *out = obj->unk_2f4;
             v    = obj->v18c;
             func_01ff832c(t >> 1, &v, out, out);
             if (func_02051098(obj)) {
@@ -96,7 +106,7 @@ void func_020326c0(Obj *obj, VecFx32 *out, s32 type) {
             fx32 t;
             VecFx32 v;
             t    = ((fx32) (((fx64) (obj->sub->scale) * (0xe6a) + 0x800) >> 12));
-            *out = obj->v2dc;
+            *out = obj->unk_2f4;
             v    = obj->v18c;
             func_01ff832c(-(t >> 1), &v, out, out);
             if (func_02051098(obj)) {
@@ -142,7 +152,7 @@ void func_020326c0(Obj *obj, VecFx32 *out, s32 type) {
             fx32 t;
             VecFx32 v;
             t    = ((fx32) (((fx64) (obj->sub->scale) * (0xcd0) + 0x800) >> 12));
-            *out = obj->v2d0;
+            *out = obj->unk_2e8;
             v    = obj->v18c;
             func_01ff832c(t >> 1, &v, out, out);
             if (func_02051098(obj)) {
@@ -158,7 +168,7 @@ void func_020326c0(Obj *obj, VecFx32 *out, s32 type) {
             fx32 t;
             VecFx32 v;
             t    = ((fx32) (((fx64) (obj->sub->scale) * (0xcd0) + 0x800) >> 12));
-            *out = obj->v2d0;
+            *out = obj->unk_2e8;
             v    = obj->v18c;
             func_01ff832c(-(t >> 1), &v, out, out);
             if (func_02051098(obj)) {

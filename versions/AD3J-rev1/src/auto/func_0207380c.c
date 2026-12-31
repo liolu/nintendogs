@@ -1,41 +1,52 @@
-/* compiler: 1.2/base */
-/* func_02072160 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/b56 -O4,p -lang c99 -inline on,noauto */
+/* func_020756c0 from https://github.com/GoldieLeGenie/DQIV-DECOMP libs/NitroSystem/src/snd/snd_arcload.c (license: none),
+ * reused by tools/donor_match.py */
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef int s32;
+typedef s32 BOOL;
+typedef struct UnkSndWaveArc UnkSndWaveArc;
+typedef struct {
+    UnkSndWaveArc *waveArc;
+    struct UnkSndWaveArcLink *next;
+} UnkSndWaveArcLink;
+struct UnkSndWaveArc {
+    u8 unk_00[8];
+    u32 fileSize;
+    u8 unk_0c[4];
+    u8 blockHeader[8];
+    UnkSndWaveArcLink *topLink;
+    u32 reserved[7];
+    u32 waveCount;
+    u32 waveOffset[0];
+};
+typedef struct {
+    u32 prgNo;
+    u32 index;
+} UnkSndInstPos;
+typedef struct {
+    u8 type;
+    u8 unk_01;
+    u16 waveNo;
+    u16 waveArcNo;
+    u8 pad_6[0x6];
+} UnkSndInstData;
+extern UnkSndInstPos func_020648a0(const void *bank);
+extern BOOL func_020646ec(void *bank, UnkSndInstData *inst, UnkSndInstPos *pos);
+extern BOOL func_020738c8(UnkSndWaveArc *waveArc, u32 index, u32 fileId, void *heap);
+extern BOOL func_0207380c(UnkSndWaveArc *waveArc, void *bank, int index, u32 fileId, void *heap);
+BOOL func_020738c8(UnkSndWaveArc *waveArc, u32 index, u32 fileId, void *heap);
+BOOL func_0207380c(UnkSndWaveArc *waveArc, void *bank, int index, u32 fileId, void *heap) {
+    UnkSndInstPos pos = func_020648a0(bank);
+    UnkSndInstData inst;
 
-typedef struct Frame {
-    u32 l40;
-    u32 l3c;
-    u32 l38;
-    u32 l34;
-    u8 ab[2];
-    u16 s2e;
-    u16 s2c;
-    u8 pad[10];
-} Frame;
-
-extern void func_020648a0(u32 *p);
-extern s32 func_020646ec(s32 a, u8 *b, u32 *c);
-extern s32 func_020738c8(s32 a, u32 b, u32 c, s32 *d);
-
-u32 func_0207380c(s32 param_1, s32 param_2, u32 param_3, u32 param_4, s32 *param_5) {
-    s32 iVar1;
-    Frame F;
-    u32 *pl;
-
-    func_020648a0(&F.l38);
-    F.l40 = F.l38;
-    pl    = &F.l40;
-    if (param_2 == 0) {
-    }
-    iVar1 = func_020646ec(param_2, F.ab, pl);
-    while (iVar1 != 0) {
-        if (F.ab[0] == 1 && param_3 == F.s2c) {
-            iVar1 = func_020738c8(param_1, F.s2e, param_4, param_5);
-            if (iVar1 == 0) {
+    while (func_020646ec(bank, &inst, &pos)) {
+        if (inst.type == 1 && index == inst.waveArcNo) {
+            if (!func_020738c8(waveArc, inst.waveNo, fileId, heap)) {
                 return 0;
             }
         }
-        iVar1 = func_020646ec(param_2, F.ab, &F.l40);
     }
     return 1;
 }

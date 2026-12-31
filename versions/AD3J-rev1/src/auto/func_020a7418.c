@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "opt_lifetimes off" */
-/* func_021001e4 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_021001ec from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 /* the callees take only the arguments the caller sets (the target leaves r1-r3 alone for 1-arg calls) */

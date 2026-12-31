@@ -1,7 +1,10 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 #include "ctx.h"
 
 typedef struct {
-    s32 x, y, z;
+    s32 x;
+    s32 y;
+    s32 z;
 } Vec;
 typedef struct {
     s32 m[12];
@@ -25,30 +28,39 @@ extern s8 func_020273f0(void *dog);
 extern void func_01ff8894(s32 *a, s32 *m, s32 *out);
 
 typedef struct {
-    u8 unk_00[0x40];
+    u8 pad_0[0x40];
     s32 bodyMtx[12];
-    u8 unk_70[0x29];
+    u8 pad_70[0x29];
     s8 unk_99;
-    u8 unk_9a[0x146];
+    u8 pad_9a[0x18];
+    s8 unk_b2;
+    u8 pad_b3[0x12d];
     s32 worldMtx[12];
     s32 invMtx[12];
-    u8 unk_240[0x68];
+    u8 pad_240[0x44];
     s32 unk_284;
-    u8 unk_288[0xcc];
+    u8 pad_288[0xcc];
     Vec unk_354;
     Vec unk_360;
-    u8 unk_36c[0xb4];
+    Vec unk_36c;
+    Vec unk_378;
+    u8 pad_384[0x9c];
     Vec unk_420;
+    u8 pad_42c[0xc];
+    u8 pad_438[0xc];
+    Vec unk_444;
     Vec unk_42c;
-    u8 unk_438[0x24];
     s32 unk_45c;
-    u8 unk_460[0x300];
-    s32 unk_76c[12];
-    u8 unk_79c[0x24c];
+    u8 pad_460[0x20];
+    s32 unk_480;
+    u8 pad_484[0x300];
+    s32 unk_784[12];
+    u8 pad_7b4[0x230];
+    u16 *unk_9e4;
     u16 *unk_9e8;
 } Dog;
 
-/* Joint callback of the dog model: solves the two-bone limb (func_0200baac), rebuilds an orthogonal joint matrix scaled by
+/* Joint callback of the dog model: solves the two-bone limb (func_0200ba10), rebuilds an orthogonal joint matrix scaled by
  * 0.8, keeps the original translation and saves the matrix and the derived positions in the dog. */
 void func_01ff8e40(s32 unused, s32 *p) {
     Dog *g = (Dog *) data_027c0408;
@@ -63,10 +75,10 @@ void func_01ff8e40(s32 unused, s32 *p) {
     tz = p[11];
     ty = p[10];
     tx = p[9];
-    if (g->unk_99 == 0) {
+    if (g->unk_b2 == 0) {
         func_01ff9178(g, p, 0);
     } else {
-        s32 len = (s32) (((s64) * (s32 *) (data_02139318 + *g->unk_9e8 * 100) * func_020280f8(g) + 0x800) >> 12);
+        s32 len = (s32) (((s64) * (s32 *) (data_02139318 + *g->unk_9e4 * 100) * func_020280f8(g) + 0x800) >> 12);
         func_01ff810c(p, g->worldMtx, p);
         {
             s32 z = p[11], y = p[10], x = p[9];
@@ -86,7 +98,7 @@ void func_01ff8e40(s32 unused, s32 *p) {
             c.y = y;
             c.z = z;
         }
-        func_0200ba10(&g->unk_42c, pos.x, pos.y, pos.z, g->unk_420.x, g->unk_420.y, g->unk_420.z, len, len, b.x, b.y, b.z);
+        func_0200ba10(&g->unk_42c, pos.x, pos.y, pos.z, g->unk_444.x, g->unk_444.y, g->unk_444.z, len, len, b.x, b.y, b.z);
         func_02069634(&g->unk_42c, &pos, &a);
         func_01ff89d0(&a);
         func_02069504(&c, &a, &b);
@@ -106,18 +118,18 @@ void func_01ff8e40(s32 unused, s32 *p) {
         p[8] = c.z;
         func_01ff810c(p, g->invMtx, p);
     }
-    if (g->unk_45c < 0x1000) {
-        func_01ff86bc(g->unk_76c, p, p, g->unk_45c);
+    if (g->unk_480 < 0x1000) {
+        func_01ff86bc(g->unk_784, p, p, g->unk_480);
     }
     p[9]  = tx;
     p[10] = ty;
     p[11] = tz;
-    func_0206e0d4(p, g->unk_76c);
+    func_0206e0d4(p, g->unk_784);
     v = data_021382e8;
     func_01ff810c(p, g->worldMtx, world.m);
-    func_01ff8058(&v, world.m, &g->unk_354);
+    func_01ff8058(&v, world.m, &g->unk_36c);
     if (func_020273f0(g) == 0) {
-        func_01ff8894(p, g->worldMtx, (s32 *) &g->unk_360);
+        func_01ff8894(p, g->worldMtx, (s32 *) &g->unk_378);
     }
     g->unk_284 = (s32) ((((s64) p[9] * g->bodyMtx[0] + (s64) p[10] * g->bodyMtx[3] + (s64) p[11] * g->bodyMtx[6]) >> 12) +
                         g->bodyMtx[9]);

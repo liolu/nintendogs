@@ -1,19 +1,19 @@
-/* compiler: 1.2/base */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 #include "ctx.h"
 
 #include "globals.h"
 
 typedef struct {
-    u8 unk_00[0x2e8];
-    s32 unk_2d0;
-    s32 unk_2d4;
-    s32 unk_2d8;
-    u8 unk_2dc[0x174];
-    s32 unk_450;
-    u8 unk_454[0x384];
-    s32 unk_7d8;
-    s32 unk_7dc;
-    s32 unk_7e0;
+    u8 pad_0[0x2e8];
+    s32 unk_2e8;
+    s32 unk_2ec;
+    s32 unk_2f0;
+    u8 pad_2f4[0x180];
+    s32 unk_474;
+    u8 pad_478[0x378];
+    s32 unk_7f0;
+    s32 unk_7f4;
+    s32 unk_7f8;
 } Obj;
 
 extern void func_0206e0d4(s32 *a, s32 *b);
@@ -61,9 +61,9 @@ L1ac:
         s32 c                = o[11];
         s32 b                = o[10];
         s32 a                = o[9];
-        ((Obj *) s)->unk_2d0 = a;
-        ((Obj *) s)->unk_2d4 = b;
-        ((Obj *) s)->unk_2d8 = c;
+        ((Obj *) s)->unk_2e8 = a;
+        ((Obj *) s)->unk_2ec = b;
+        ((Obj *) s)->unk_2f0 = c;
     }
     {
         s32 c = o[5];
@@ -168,7 +168,7 @@ L3ec:
     func_01ff810c(o, s + 0x210, o);
 
 L474:
-    v = ((Obj *) s)->unk_450;
+    v = ((Obj *) s)->unk_474;
     func_01ff838c(s + 0x4e4, o, &L[0], o, (s32) (((s64) v * 0x802 + 0x800) >> 12), (s32) (((s64) v * 0x7fe + 0x800) >> 12));
     {
         s32 c = L[11];
@@ -185,17 +185,17 @@ L474:
             s32 c                = L[32];
             s32 b                = L[31];
             s32 a                = L[30];
-            ((Obj *) s)->unk_2d0 = a;
-            ((Obj *) s)->unk_2d4 = b;
-            ((Obj *) s)->unk_2d8 = c;
+            ((Obj *) s)->unk_2e8 = a;
+            ((Obj *) s)->unk_2ec = b;
+            ((Obj *) s)->unk_2f0 = c;
         }
         {
             s32 c                = L[23];
             s32 b                = L[22];
             s32 a                = L[21];
-            ((Obj *) s)->unk_7d8 = a;
-            ((Obj *) s)->unk_7dc = b;
-            ((Obj *) s)->unk_7e0 = c;
+            ((Obj *) s)->unk_7f0 = a;
+            ((Obj *) s)->unk_7f4 = b;
+            ((Obj *) s)->unk_7f8 = c;
         }
     } else {
         func_01ff8894(o, s + 0x1e0, s + 0x2e8);

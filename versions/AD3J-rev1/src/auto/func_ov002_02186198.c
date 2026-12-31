@@ -1,5 +1,5 @@
-/* compiler: 1.2/base */
-/* func_ov003_0218a3cc from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_0218a3cc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef s32 fx32;
@@ -13,32 +13,32 @@ typedef struct {
 } MtxFx33;
 
 typedef struct {
-    u8 pad[0x30];
+    u8 unk_00[0x30];
     VecFx32 pos;
 } Cam;
 
 typedef struct {
-    u8 pad[0x1c];
+    u8 unk_00[0x1c];
     Cam *cam;
 } CamMgr;
 
 typedef struct {
-    u8 pad[0x4c];
+    u8 unk_00[0x4c];
     MtxFx33 m;
 } View;
 
 typedef struct {
-    u8 pad0[0x12e];
+    u8 unk_00[0x108];
     u16 ang;
-    u8 pad130[0x2e8 - 0x130];
+    u8 pad10a[0x2e8 - 0x10a];
     VecFx32 v2d0;
-    u8 pad2dc[0x33c - 0x2dc];
+    u8 pad2f4[0x354 - 0x2f4];
     VecFx32 v33c;
-    u8 pad348[0x384 - 0x348];
+    u8 pad360[0x39c - 0x360];
     VecFx32 pos;
-    u8 pad390[0x30];
+    u8 pad3a8[0x3d8 - 0x3a8];
     VecFx32 eye;
-    u8 pad3c0[0x450 - 0x3c0];
+    u8 pad3e4[0x474 - 0x3e4];
     s32 rate;
 } Obj;
 
@@ -49,6 +49,7 @@ extern void func_02092ee8(s32 a, VecFx32 *b, VecFx32 *c);
 extern void func_02069634(VecFx32 *a, VecFx32 *b, VecFx32 *c);
 extern void func_01ff832c(fx32 a, VecFx32 *b, VecFx32 *c, VecFx32 *d);
 extern fx32 func_020695f0(VecFx32 *a, VecFx32 *b);
+extern void func_02026be8(Obj *p, s32 a);
 extern void func_ov002_021868b4(Obj *p, s32 a, u32 b, VecFx32 *c, s32 d, s32 e);
 
 void func_ov002_02186198(Obj *obj, s32 mode, u32 arg) {
@@ -133,9 +134,6 @@ b78: {
     VecFx32 col1;
     VecFx32 col2;
     VecFx32 dir;
-    fx32 k;
-    s16 a;
-
     neg    = (mode == 8);
     col0.x = data_02150330.m._00;
     col0.y = data_02150330.m._10;
@@ -157,11 +155,9 @@ b78: {
     }
     func_01ff832c((300 - d) * 41, &col2, &obj->eye, &obj->eye);
     if (func_020695f0(&dir, &col1) > 0) {
-        obj->ang = (s16) obj->ang + ((obj->rate * -(s16) obj->ang) >> 12);
+        func_02026be8(obj, 0);
     } else {
-        k        = neg ? -0x1800 : 0x1800;
-        a        = obj->ang;
-        obj->ang = a + ((obj->rate * (k - a)) >> 12);
+        func_02026be8(obj, neg ? -0x1800 : 0x1800);
     }
 }
 

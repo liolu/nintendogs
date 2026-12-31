@@ -1,10 +1,14 @@
-/* compiler: 1.2/base */
-/* func_ov005_0215ca04 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 #include "ctx.h"
 
-extern void data_027c0408(u8 *a, u8 *b, u32 c);
+#include "globals.h"
 
-void func_01ff9268(u8 *p) {
-    void (*fp)(u8 *, u8 *, u32) = data_027c0408;
-    fp(p, p + 0x360, 0x802);
+extern int func_01ff8894(int a, u8 *b, u8 *c);
+
+int func_01ff9268(int unused, int a) {
+    u8 *p = data_027c0408;
+    u8 *q;
+    q = p + 0x33c;
+    q = q + 0xc;
+    return func_01ff8894(a, p + 0x1e0, q);
 }

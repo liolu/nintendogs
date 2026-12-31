@@ -1,6 +1,20 @@
-/* compiler: 1.2/base */
-/* func_020a1a40 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020a1a40 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+typedef struct {
+    u8 pad_0[0x18];
+    u16 unk_18;
+    u8 pad_1a[0x26];
+    s32 unk_40;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x10];
+    u16 unk_10;
+    u8 pad_12[0x24];
+    u16 unk_36;
+} Obj;
 
 extern u8 data_02154dd8[];
 extern u8 data_02154eec[];
@@ -20,7 +34,7 @@ u32 func_020f07b4(s32 param_1) {
     s32 iVar2;
     switch (param_1) {
         case 115:
-            *(u16 *) (data_02154dd8 + 0x36) = 1;
+            ((Obj *) data_02154dd8)->unk_36 = 1;
             break;
         case 77:
             uVar1 = func_02071fd4(data_02154eec);
@@ -66,7 +80,7 @@ u32 func_020f07b4(s32 param_1) {
             if (uVar1 == 0x41) {
                 return 0xffffffff;
             }
-            if (*(s32 *) (data_02154cb8 + 0x40) != 0) {
+            if (((Unk1 *) data_02154cb8)->unk_40 != 0) {
                 func_020722b0(0x38, 0xd, 0);
                 func_020722b0(0x43, 5, 0);
             }
@@ -80,21 +94,9 @@ u32 func_020f07b4(s32 param_1) {
             }
             break;
         case 67:
-            if (*(u16 *) (data_02154cb8 + 0x18) == 0x1e) {
+            if (((Unk1 *) data_02154cb8)->unk_18 == 0x1e) {
                 func_020ee5d8(0x32, 0x3c);
-                *(u16 *) (data_02154dd8 + 0x10) = 0x32;
-            }
-            break;
-        case 6:
-            uVar1 = func_02071fd4(data_02154eec);
-            if (uVar1 == 10) {
-                return 0xffffffff;
-            }
-            break;
-        case 10:
-            uVar1 = func_02071fd4(data_02154eec);
-            if (uVar1 == 6) {
-                func_02072320(data_02154eec, 0);
+                ((Obj *) data_02154dd8)->unk_10 = 0x32;
             }
             break;
         default:

@@ -1,5 +1,5 @@
-/* compiler: 1.2/base */
-/* func_0209b18c from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020ecb60 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u32 data_02154cb8;
@@ -96,9 +96,12 @@ void func_020e9f58(u32 param_1) {
         case 28:
             func_020ee8c8(0x1c, 0x7f, 0);
             break;
-        case 29:
+        case 30:
             func_020ee8c8(0x17, 0x7f, 300);
             func_020f0ea8(0x44, 1, 0x7f, 0x3c);
+            break;
+        case 29:
+            func_020ee8c8(0x17, 0x7f, 300);
             break;
         case 27:
             func_020efb78(4);
@@ -115,7 +118,6 @@ void func_020e9f58(u32 param_1) {
         case 5:
         case 6:
         case 7:
-        case 30:
             *(u32 *) ((u8 *) &data_02154cb8 + 0x40) = 0;
             break;
     }

@@ -1,5 +1,5 @@
-/* compiler: 1.2/base */
-/* func_02090e7c from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020c9074 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {
@@ -10,7 +10,7 @@ typedef struct {
 extern u32 *data_02154c3c;
 extern u32 data_02144050;
 extern u32 *func_02003844(u8 *p, u32 n);
-extern void func_020c6850(u8 *buf, u32 n, u32 v);
+extern void func_020c6854(u8 *buf, u32 n, u32 v);
 extern s32 func_020c23f4(u8 *p, u8 *buf);
 extern void func_020c6580(u32 *p, s32 v);
 
@@ -18,7 +18,6 @@ void func_020c66f4(u8 *p) {
     Tbl *t;
     s16 i;
     u32 *v;
-    char buf[4];
 
     t      = (Tbl *) func_02003844(p, 60);
     t->pad = 0;
@@ -32,7 +31,7 @@ void func_020c66f4(u8 *p) {
         return;
     }
     v = func_02003844(p, 44);
-    func_020c6580(v, func_020c23f4(p, (u8 *) buf));
+    func_020c6580(v, func_020c23f4(p, (u8 *) data_02144050));
     data_02154c3c[1] = (u32) v;
     *data_02154c3c   = *data_02154c3c | 1;
 }

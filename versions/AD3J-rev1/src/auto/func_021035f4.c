@@ -1,19 +1,29 @@
-/* compiler: 1.2/base */
-/* func_02124480 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020a2c94 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 *data_02153740;
 extern u8 data_021485ac[];
 extern u8 data_021485c8[];
 extern u8 data_021485e4[];
 extern u8 data_02148600[];
 extern u8 data_02148624[];
-extern u8 data_02148688[];
-extern u8 data_02148664[];
 extern u8 data_02148644[];
+extern u8 data_02148664[];
 extern u8 data_02148684[];
+extern u8 data_02148688[];
 extern u8 data_021486a8[];
 extern u8 data_021486c8[];
+
+typedef struct {
+    u8 pad_0[0xaa0];
+    s32 unk_aa0;
+    u8 pad_aa4[0xaa04];
+    s32 unk_b4a8;
+    s32 unk_b4ac;
+    u8 pad_b4b0[0x1390];
+} Unk1;
+
+extern u8 *data_02153740;
 extern u8 data_02154c3c[];
 
 extern u64 func_020b50fc(s32 a, u8 *b);
@@ -106,12 +116,12 @@ void func_021035f4(Obj *p) {
     func_020b9218(2, iVar8);
     func_020b91bc(2, iVar9);
     func_020a3c40(0x2e, data_02148644, data_02148664, data_02148684, data_02148688);
-    *(s32 *) ((u8 *) data_02153740 + 0xb4a8) = 5;
-    *(s32 *) ((u8 *) data_02153740 + 0xb4ac) = 1;
-    p->n4                                    = func_020cac9c();
-    p->n8                                    = func_020c87e4();
-    p->n10                                   = -1;
-    p->n0c                                   = p->n10;
+    ((Unk1 *) data_02153740)->unk_b4a8 = 5;
+    ((Unk1 *) data_02153740)->unk_b4ac = 1;
+    p->n4                              = func_020cac9c();
+    p->n8                              = func_020c87e4();
+    p->n10                             = -1;
+    p->n0c                             = p->n10;
 
     i = 0;
     v = 128;
@@ -211,17 +221,15 @@ void func_021035f4(Obj *p) {
     func_020afc00();
     func_020af728(0);
 
-    *(s32 *) ((u8 *) data_02153740 + 0xaa0) = 3;
-    rec                                     = (u8 *) &p->sa[0];
+    ((Unk1 *) data_02153740)->unk_aa0 = 3;
     for (i = 0; i < 3; i++) {
         id = func_020fa9b8(i);
         if (id != 0) {
-            func_0206dfd4(id + 120, rec, 16);
+            func_0206dfd4(id + 120, p->sa[i].b, 16);
         } else {
             z40 = 0;
-            func_0206dfbc(z40, rec, 0);
+            func_0206dfbc(z40, p->sa[i].b, 16);
         }
-        rec += 0;
     }
     {
         u8 *q;

@@ -1,3 +1,4 @@
+/* compiler: 1.2/base -pragma "opt_propagation off" */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;

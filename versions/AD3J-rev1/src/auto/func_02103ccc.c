@@ -1,5 +1,5 @@
-/* compiler: 1.2/base -pragma "opt_common_subs off" */
-/* func_02124b5c from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" */
+/* func_02124b64 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 u16 *func_020fa9b8(s32 a);

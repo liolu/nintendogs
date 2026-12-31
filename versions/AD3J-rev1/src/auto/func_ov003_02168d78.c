@@ -1,13 +1,21 @@
-/* compiler: 1.2/base */
-/* func_ov004_0216d180 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-extern void func_02026b54(int);
-extern void func_020254f0(int);
+typedef struct {
+    u8 pad_0[0x150];
+    s16 unk_150;
+    s16 unk_152;
+    u8 pad_154[0x354];
+    s32 unk_4a8;
+} Obj;
 
-void func_ov003_02168d78(int param_1) {
-    *(u16 *) (param_1 + 0x152) = 0;
-    func_02026b54(param_1);
-    func_020254f0(param_1);
-    *(u32 *) (param_1 + 0x4a8) = 0;
+void func_02026b54(void *);
+void func_020254f0(void *);
+
+void func_ov003_02168d78(Obj *arg0) {
+    arg0->unk_150 = 0;
+    arg0->unk_152 = 2;
+    func_02026b54(arg0);
+    func_020254f0(arg0);
+    arg0->unk_4a8 = 0;
 }

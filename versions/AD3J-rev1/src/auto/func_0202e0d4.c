@@ -1,43 +1,50 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_0202e500 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0202e500 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 typedef struct {
-    u8 pad00[0x72];
+    u8 pad_0[0x72];
     u8 b72;
-    u8 pad73[0x64e - 0x73];
+    u8 pad_73[0x5db];
     u16 h64e;
 } Owner;
 
 typedef struct {
-    u8 pad00[0x8b];
+    u8 pad_0[0x8b];
     s8 b8b;
-    u8 pad8c[0xa5 - 0x8c];
+    u8 pad_8c[0x18];
+    s8 unk_a4;
     u8 ba5;
-    u8 pada6[2];
+    u8 pad_a6[0x2];
     u8 ba8;
-    u8 pada9[0xe8 - 0xa9];
+    u8 pad_a9[0x15];
+    u8 unk_be;
+    u8 pad_bf[0x5];
+    u8 unk_c4;
+    u8 pad_c5[0x23];
     s16 anim;
-    u8 padec[0x6];
+    u8 pad_ea[0x4];
     s16 state;
-    u8 padf2[0x112 - 0xf2];
+    s16 unk_f0;
+    u8 pad_f2[0x1e];
     s16 h112;
-    u8 pad114[0x9e4 - 0x114];
+    u8 pad_112[0xe];
+    s16 unk_120;
+    u8 pad_122[0x8c2];
     Owner *owner;
 } Dog;
-
-extern u16 *data_02153708;
-extern u32 *data_0214b484;
 
 static inline BOOL IsMode17(Dog *d) {
     return *data_02153708 == 17 && d->owner->b72 == 4;
 }
 
 static inline BOOL IsBusy(Dog *d) {
-    if (d->state >= 4 && d->state <= 8) {
+    if (d->unk_f0 >= 4 && d->unk_f0 <= 8) {
         return TRUE;
     }
-    if (d->state == 87) {
+    if (d->unk_f0 == 87) {
         return TRUE;
     }
     if (d->anim >= 15 && d->anim <= 75) {
@@ -59,10 +66,10 @@ static inline BOOL CanReact(Dog *d) {
     if (d->anim >= 0x4c6 && d->anim <= 0x4c9) {
         return FALSE;
     }
-    if (d->state == 83) {
+    if (d->unk_f0 == 83) {
         return FALSE;
     }
-    if (d->state == 84) {
+    if (d->unk_f0 == 84) {
         return FALSE;
     }
     return TRUE;
@@ -71,10 +78,10 @@ static inline BOOL CanReact(Dog *d) {
 static inline void React(Dog *d, u8 kind) {
     d->anim = 0x224;
     if (CanReact(d)) {
-        d->ba8   = 0;
-        d->h112  = 0;
-        d->state = 11;
-        d->ba5   = kind;
+        d->unk_be  = 0;
+        d->unk_120 = 0;
+        d->unk_f0  = 11;
+        d->unk_c4  = kind;
     }
 }
 
@@ -85,7 +92,6 @@ static inline u16 Rand(u16 max) {
 }
 
 BOOL func_0202e0d4(Dog *d, u32 cmd, u32 v) {
-    BOOL r;
 
     switch (cmd) {
         case 0:
@@ -94,7 +100,7 @@ BOOL func_0202e0d4(Dog *d, u32 cmd, u32 v) {
                     d->anim = 0x1e1;
                     return TRUE;
                 }
-                if (d->b8b != 5) {
+                if (d->unk_a4 != 5) {
                     d->anim = 0x225;
                     return TRUE;
                 }
@@ -106,7 +112,7 @@ BOOL func_0202e0d4(Dog *d, u32 cmd, u32 v) {
                     React(d, 3);
                     return TRUE;
                 }
-                if (d->b8b != 5) {
+                if (d->unk_a4 != 5) {
                     React(d, 3);
                     return TRUE;
                 }
@@ -118,7 +124,7 @@ BOOL func_0202e0d4(Dog *d, u32 cmd, u32 v) {
                     d->anim = 0x1e2;
                     return TRUE;
                 }
-                if (d->b8b != 5) {
+                if (d->unk_a4 != 5) {
                     d->anim = 0x226;
                     return TRUE;
                 }
@@ -129,7 +135,7 @@ BOOL func_0202e0d4(Dog *d, u32 cmd, u32 v) {
                 d->anim = 0x1df;
                 return TRUE;
             }
-            if (d->b8b != 5) {
+            if (d->unk_a4 != 5) {
                 if (Rand(5) == 0) {
                     React(d, 1);
                     return TRUE;
@@ -185,7 +191,7 @@ BOOL func_0202e0d4(Dog *d, u32 cmd, u32 v) {
                 d->anim = 0x1ee;
                 return TRUE;
             }
-            if (d->b8b != 5) {
+            if (d->unk_a4 != 5) {
                 d->anim = 0x235;
                 return TRUE;
             }
@@ -202,7 +208,7 @@ BOOL func_0202e0d4(Dog *d, u32 cmd, u32 v) {
                 d->anim = 0x23c;
                 return TRUE;
             }
-            if (d->b8b != 5) {
+            if (d->unk_a4 != 5) {
                 d->anim = 0x23a;
                 return TRUE;
             }
@@ -212,20 +218,20 @@ BOOL func_0202e0d4(Dog *d, u32 cmd, u32 v) {
                 return FALSE;
             }
             if (v > 0x9000 && v <= 0xe000) {
-                if (d->b8b != 5) {
+                if (d->unk_a4 != 5) {
                     d->anim = 0x241;
                     return TRUE;
                 }
                 return FALSE;
             }
-            if (d->b8b != 5) {
+            if (d->unk_a4 != 5) {
                 d->anim = 0x243;
                 return TRUE;
             }
             return FALSE;
         case 6:
             if (v > 0x2000 && v <= 0x7000) {
-                if (d->b8b != 5) {
+                if (d->unk_a4 != 5) {
                     d->anim = 0x242;
                     return TRUE;
                 }
@@ -234,7 +240,7 @@ BOOL func_0202e0d4(Dog *d, u32 cmd, u32 v) {
             if (v > 0x7000 && v <= 0xd000) {
                 return FALSE;
             }
-            if (d->b8b != 5) {
+            if (d->unk_a4 != 5) {
                 d->anim = 0x244;
                 return TRUE;
             }

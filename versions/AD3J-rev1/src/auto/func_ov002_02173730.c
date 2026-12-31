@@ -1,6 +1,14 @@
-/* compiler: 1.2/base */
-/* func_ov003_02177af8 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov002_021756cc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+typedef struct {
+    u8 pad_0[0xa];
+    u16 unk_0a;
+    u8 pad_c[0x144];
+    s16 unk_150;
+    u8 pad_152[0x2];
+} Obj;
 extern u8 data_0214b484[];
 extern void func_ov002_02175634(u8 *p);
 extern s32 func_020280ec(u8 *p);
@@ -9,7 +17,7 @@ extern s32 func_020351a0(u8 *p);
 extern void func_0203e280(u8 *p, s32 a, s32 b);
 extern void func_ov002_0217582c(u8 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
 
-void func_ov002_02173730(u8 *param_1) {
+void func_ov002_02173730(Obj *param_1) {
     s32 bVar1;
     s32 iVar2;
     u32 uVar3;
@@ -17,23 +25,18 @@ void func_ov002_02173730(u8 *param_1) {
     s32 iVar4;
 
     bVar1 = 0;
-    func_ov002_02175634(param_1);
-    if (*(s16 *) (param_1 + 0x150) == 0x167) {
-        goto blk1;
+    func_ov002_02175634((u8 *) param_1);
+    switch (param_1->unk_150) {
+        case 0x167:
+            uVar3 = (u32) func_020280ec((u8 *) param_1);
+            func_02024ec0((u8 *) param_1, 1, (s32) (((s64) (s32) uVar3 * 491 + 0x800) >> 12));
+            break;
+        case 360:
+            uVar3 = (u32) func_020280ec((u8 *) param_1);
+            func_02024ec0((u8 *) param_1, 1, -(s32) (((s64) (s32) uVar3 * 491 + 0x800) >> 12));
+            break;
     }
-    if (*(s16 *) (param_1 + 0x150) != 0x167) {
-        goto common;
-    }
-    goto blk2;
-blk1:
-    uVar3 = (u32) func_020280ec(param_1);
-    func_02024ec0(param_1, 1, (s32) (((s64) (s32) uVar3 * 491 + 0x800) >> 12));
-    goto common;
-blk2:
-    uVar3 = (u32) func_020280ec(param_1);
-    func_02024ec0(param_1, 1, -(s32) (((s64) (s32) uVar3 * 491 + 0x800) >> 12));
-common:
-    iVar2 = func_020351a0(param_1);
+    iVar2 = func_020351a0((u8 *) param_1);
     if (iVar2 != 0) {
         u16 sw;
         bVar1 = 1;
@@ -51,17 +54,17 @@ common:
         }
         goto after;
     c0:
-        func_0203e280(param_1, 0, 0x167);
+        func_0203e280((u8 *) param_1, 0, 0x167);
         goto after;
     c1:
-        func_0203e280(param_1, 0, 0x168);
+        func_0203e280((u8 *) param_1, 0, 360);
         goto after;
     c2:
-        func_0203e280(param_1, 0, 0x164);
+        func_0203e280((u8 *) param_1, 0, 356);
     after:;
     }
     iVar2 = 0;
-    if (*(u16 *) (param_1 + 0x10a) > 60 && bVar1 != 0) {
+    if (*(u16 *) ((u8 *) param_1 + 0x10a) > 60 && bVar1 != 0) {
         pc    = *(u32 **) data_0214b484;
         iVar4 = (s32) (*pc * 0x10dcd + 1);
         *pc   = (u32) iVar4;
@@ -69,5 +72,5 @@ common:
             iVar2 = 1;
         }
     }
-    func_ov002_0217582c(param_1, 0, 0x1ff, 1, 1, 1, 1, iVar2, 0x30, 0, 3, 0);
+    func_ov002_0217582c((u8 *) param_1, 0, 0x1ff, 1, 1, 1, 1, iVar2, 0x30, 0, 3, 0);
 }

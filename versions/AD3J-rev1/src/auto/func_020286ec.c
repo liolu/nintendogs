@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_020289d0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020289a8 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_0214b484;
@@ -104,17 +104,17 @@ L1f4:
     if (*(u16 *) data_02153708 == 12) {
         goto L264;
     }
-    *(s16 *) (p1 + 0x14c) = *(s16 *) (p1 + 0x14c);
-    *(s16 *) (p1 + 0x146) = *(s16 *) (p1 + 0x14c);
-    *(s16 *) (p1 + 0x14c) = *(s16 *) (p1 + 0x14c);
+    *(s16 *) (p1 + 0x14a) = *(s16 *) (p1 + 0x148);
+    *(s16 *) (p1 + 0x14e) = *(s16 *) (p1 + 0x14c);
+    *(s16 *) (p1 + 0x148) = *(s16 *) (p1 + 0x146);
     if (*(u16 *) data_02153708 == 3) {
         *(s16 *) (p1 + 0x14c) = 20;
     } else {
         *(s16 *) (p1 + 0x14c) = data_02138378[*(u8 *) (*(u8 **) (p1 + 0x9e4) + 0x12) - 1];
     }
-    *(s16 *) (p1 + 0x14c) = -1;
+    *(s16 *) (p1 + 0x146) = -1;
 L264:
-    *(s16 *) (p1 + 0x14c) = 10;
+    *(s16 *) (p1 + 0x146) = 10;
     func_ov002_021882a4(p1, p2);
 
     if (*(s16 *) (p1 + 0xf0) != 4) {
@@ -124,7 +124,7 @@ L264:
     r4 = (s32) data_021386c4[p2];
     r7 = 1;
     if (r6 != func_021060cc()) {
-        if (r6 != *(s8 *) (data_0214b484 + 7)) {
+        if (r6 != *(s8 *) (data_0214b484 + 12)) {
             r7 = 0;
         }
     }
@@ -138,11 +138,7 @@ L264:
             func_02105dbc(5, r6);
             goto L348;
         case 1:
-            if (*(u16 *) (p1 + 0x7) == 7) {
-                func_02105dbc(7, r6);
-            } else {
-                func_02105dbc(7, r6);
-            }
+            func_02105dbc(7, r6);
             goto L348;
         case 2:
             func_02105dbc(9, r6);
@@ -152,11 +148,11 @@ L264:
         case 6:
         case 7:
         case 8:
-            func_02105dbc(7, r6);
+            func_02105dbc(11, r6);
             goto L348;
     }
 L348:
-    if (*(s8 *) (p1 + 0x88) == *(s8 *) (data_0214b484 + 7)) {
+    if (*(s8 *) (p1 + 0x88) == *(s8 *) (data_0214b484 + 12)) {
         q                   = (u32) func_02106344() + 136;
         *(s32 *) (q + 0x6c) = 1;
     } else {

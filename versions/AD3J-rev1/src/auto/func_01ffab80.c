@@ -3,12 +3,15 @@
 
 #include "globals.h"
 
-extern int func_01ff8894(int a, u8 *b, u8 *c);
+extern void func_01ff8894(u8 *a, u8 *b, u8 *c);
 
-int func_01ffab80(int unused, int a) {
-    u8 *p = data_027c0408;
-    u8 *q;
-    q = p + 0x324;
-    q = q + 0xc;
-    return func_01ff8894(a, p + 0x1e0, q);
+void func_01ffab80(u8 *unused, u8 *x) {
+    u8 *base;
+    u8 *c;
+
+    base = data_027c0408;
+    c    = base + 0x324;
+    c    = c + 0xc;
+    base = base + 0x1e0;
+    func_01ff8894(x, base, c);
 }

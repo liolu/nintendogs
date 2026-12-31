@@ -1,67 +1,73 @@
-/* compiler: 1.2/base */
-/* func_0202a944 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-extern u32 *data_0214b484;
-extern void func_020f0050(int a, int b, int c, int *d);
-extern u8 func_02009e8c(int *a, int *b);
+#include "globals.h"
 
 typedef struct {
-    int w0;
-    int w1;
-    int w2;
-} Trip;
+    u8 pad_0[0xe8];
+    u16 unk_e8;
+    u8 pad_ea[0x176];
+    s32 unk_260;
+    s32 unk_264;
+    s32 unk_268;
+    u8 pad_26c[0x38];
+    s32 unk_2a4;
+} Obj;
 
-u32 func_0202a634(int param_1) {
-    u8 bVar2;
-    u16 sgn;
-    int iVar6;
-    int iVar5;
-    int iVar4;
-    int iVar3;
+typedef struct {
+    s32 f[3];
+} Blk3;
 
-    *(Trip *) (param_1 + 0x260) = *(Trip *) (param_1 + 0x3a8);
-    iVar3                       = *(int *) (param_1 + 0x264);
-    iVar4                       = *(int *) (param_1 + 0x260);
-    if (iVar3 <= 0) {
-        iVar3 = -iVar3;
+void func_020f0050(s32, s32, s32, s32);
+s32 func_02009e8c(s32, s32);
+s32 func_0202a634(s32 arg0) {
+    s32 c;
+    s32 b;
+    s32 a;
+    s32 sum;
+    s32 n;
+    s32 *seed;
+    u16 r;
+
+    *(Blk3 *) (arg0 + 0x260) = *(Blk3 *) (arg0 + 0x3a8);
+    a                        = ((Obj *) arg0)->unk_264;
+    b                        = ((Obj *) arg0)->unk_260;
+    if (a <= 0) {
+        a = -a;
     }
-    if (iVar4 <= 0) {
-        iVar4 = -iVar4;
+    if (b <= 0) {
+        b = -b;
     }
-    iVar5 = iVar4 + iVar3;
-    iVar6 = *(int *) (param_1 + 0x268);
-    if (iVar6 <= 0) {
-        iVar6 = -iVar6;
+    c   = ((Obj *) arg0)->unk_268;
+    sum = b + a;
+    if (c <= 0) {
+        c = -c;
     }
-    func_020f0050(0x2a, 2, iVar6 + iVar5, (int *) (param_1 + 0x2c4));
-    if (*(int *) (param_1 + 0x2a4) > 0x400) {
-        *(int *) (param_1 + 0x260) = *(int *) (param_1 + 0x260) >> 2;
-        *(int *) (param_1 + 0x264) = *(int *) (param_1 + 0x264) + 0x400;
-        *(int *) (param_1 + 0x268) = *(int *) (param_1 + 0x268) >> 2;
-        iVar4                      = *data_0214b484 * 0x10dcd + 1;
-        sgn                        = (u32) (iVar4 * 0x10000) >> 31;
-        *data_0214b484             = iVar4;
-        if (sgn == 0) {
-            goto s431;
+    c = c + sum;
+    func_020f0050(0x2A, 2, c, arg0 + 0x2c4);
+    if (((Obj *) arg0)->unk_2a4 > 0x400) {
+        ((Obj *) arg0)->unk_260 = ((Obj *) arg0)->unk_260 >> 2;
+        ((Obj *) arg0)->unk_264 = ((Obj *) arg0)->unk_264 + 0x400;
+        ((Obj *) arg0)->unk_268 = ((Obj *) arg0)->unk_268 >> 2;
+        seed                    = data_0214b484;
+        n                       = *seed * 0x10DCD + 1;
+        r                       = (u16) ((u32) (u16) n * 2 >> 16);
+        *seed                   = n;
+        switch (r) {
+            case 0:
+                ((Obj *) arg0)->unk_e8 = 0x430;
+                return 1;
+            case 1:
+                ((Obj *) arg0)->unk_e8 = 0x431;
+                return 1;
         }
-        if (sgn != 1) {
-            goto zero;
+    } else {
+        if (func_02009e8c(arg0 + 0x260, arg0 + 0x18C) != 0) {
+            ((Obj *) arg0)->unk_e8 = 0x433;
+            return 1;
         }
-        goto s432;
-    s431:
-        return 1;
-    s432:
-        *(s16 *) (param_1 + 0xe8) = 0x431;
+        ((Obj *) arg0)->unk_e8 = 0x434;
         return 1;
     }
-    bVar2 = func_02009e8c((int *) (param_1 + 0x260), (int *) (param_1 + 0x18c));
-    if (bVar2) {
-        *(s16 *) (param_1 + 0xe8) = 0x433;
-        return 1;
-    }
-    *(s16 *) (param_1 + 0xe8) = 0x434;
-    return 1;
-zero:
     return 0;
 }

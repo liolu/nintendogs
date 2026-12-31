@@ -1,52 +1,42 @@
-/* compiler: 1.2/base -pragma "opt_propagation off" */
-/* func_020802c0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/sp2p3 */
+/* func_020808d8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern int data_027c0000;
-extern u8 data_00001400[];
-extern u8 data_00000c00[];
+#include "globals.h"
+
 extern u32 func_020802e0(void);
 
-u32 func_020809f8(u32 param_1) {
-    u32 uVar1;
-    u32 d4;
-    s32 d8;
-    u32 e0;
-    u32 t;
+u32 func_020809f8(u32 id) {
+    u32 dtcm;
+    s32 sysSize;
+    u32 lo;
+    u32 hi;
 
-    switch (param_1) {
+    switch (id) {
         case 0:
-            return 0x23c0000;
+            return 0x023c0000;
         case 2:
-            if (data_027c0000 == 0) {
-                goto zero;
+            if (data_02153590 == 0 || (func_020802e0() & 3) == 1) {
+                return 0;
             }
-            uVar1 = func_020802e0();
-            if ((uVar1 & 3) != 1) {
-                goto big;
-            }
-        zero:
-            return 0;
-        big:
-            return 0x2700000;
+            return 0x02700000;
         case 3:
-            return 0x2000000;
+            return 0x02000000;
         case 4:
-            d4 = (u32) data_027c0000;
-            t  = (d4 + 0x3f80) - (s32) (u32) data_00000c00;
-            d8 = (s32) (u32) data_00001400;
-            if (d8 == 0) {
-                e0    = 0x27c0c80;
-                uVar1 = d4;
-                if (d4 < e0) {
-                    uVar1 = e0;
+            dtcm    = (u32) data_027c0000;
+            hi      = (dtcm + 0x3f80) - (s32) (u32) data_00000c00;
+            sysSize = (s32) (u32) data_00001400;
+            if (sysSize == 0) {
+                lo = 0x027c0c80;
+                if (dtcm < lo) {
+                    dtcm = lo;
                 }
-                return uVar1;
+                return dtcm;
             }
-            if (d8 < 0) {
-                return d4 - d8;
+            if (sysSize < 0) {
+                return dtcm - sysSize;
             }
-            return t - d8;
+            return hi - sysSize;
         case 5:
             return 0x027ff800;
         case 6:

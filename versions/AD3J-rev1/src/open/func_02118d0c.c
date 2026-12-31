@@ -1,9 +1,7 @@
-/* compiler: 1.2/base */
-/* func_020cf878 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
-
-u32 func_02118d0c(u32 param_1) {
-    switch (param_1) {
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
+s32 func_02118d0c(s32 sel) {
+    switch (sel) {
         case 0:
         case 1:
             return 1;
@@ -23,21 +21,23 @@ u32 func_02118d0c(u32 param_1) {
         case 11:
         case 12:
         case 13:
-        case 14:
-        case 15:
             return 3;
+        case 14:
+            return 4;
+        case 15:
+            return 4;
         case 16:
             return 4;
         case 17:
             return 4;
         case 18:
-            return 4;
+            return 3;
         case 19:
             return 4;
         case 20:
             return 3;
         case 21:
-            return 4;
+            return 3;
         case 22:
             return 3;
         case 23:
@@ -47,10 +47,6 @@ u32 func_02118d0c(u32 param_1) {
         case 25:
             return 3;
         case 26:
-            return 3;
-        case 27:
-            return 3;
-        case 28:
             return 2;
         default:
             return 0;

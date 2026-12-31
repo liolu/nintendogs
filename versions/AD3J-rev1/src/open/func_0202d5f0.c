@@ -1,5 +1,5 @@
-/* compiler: 1.2/base */
-/* func_0202da00 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_0202d9d4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u32 data_0214b484;
@@ -36,14 +36,10 @@ void func_0202d5f0(u8 *param_1, u32 param_2) {
             goto CD;
     }
 CD:
-    goto TAIL;
     func_02105dbc(5, cVar1);
+    goto TAIL;
 C1:
-    if (*(u16 *) (param_1 + 242) == 28) {
-        func_02105dbc(5, cVar1);
-    } else {
-        func_02105dbc(7, cVar1);
-    }
+    func_02105dbc(7, cVar1);
     goto TAIL;
 C2:
     func_02105dbc(9, cVar1);

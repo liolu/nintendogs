@@ -1,14 +1,56 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_0203b3fc from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0203b3fc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+#include "globals.h"
+
 extern u8 data_021384c4[];
-extern s8 data_021340c4[];
 extern u8 data_02133bdc[];
+extern s8 data_021340c4[];
 extern u8 data_02133bde[];
-extern s32 *data_02154c9c;
 extern u32 data_02136d2c[];
-extern u32 *data_0214b484;
+
+typedef struct {
+    u8 pad_0[0x148];
+    s16 unk_148;
+    u8 pad_14a[0x2];
+    s16 unk_14c;
+} Unk3;
+
+typedef struct {
+    u8 pad_0[0x14c];
+    s16 unk_14c;
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0x18];
+    s16 unk_18;
+    u8 pad_1a[0x4];
+    s16 unk_1e;
+    s16 unk_20;
+    u8 pad_22[0x4];
+    s16 unk_26;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x88];
+    s8 unk_88;
+    u8 pad_89[0x2];
+    u8 unk_8b;
+    u8 pad_8c[0x1a];
+    s8 unk_a6;
+    u8 pad_a7[0x41];
+    s16 unk_e8;
+    u8 pad_ea[0x2e];
+    u16 unk_118;
+    u8 pad_11a[0x6];
+    u16 unk_120;
+    u8 pad_122[0x8c2];
+    u8 *unk_9e4;
+    u8 pad_9e8[0x4];
+} Obj;
+
+extern s32 *data_02154c9c;
 typedef struct {
     u16 h[9];
 } H9;
@@ -16,10 +58,9 @@ extern void func_020416f8(u8 *p);
 extern void func_02084980(s32 a, s32 b, void *c);
 
 void func_0203ae9c(u8 *param_1) {
-    s16 asStack_20[24];
+    s16 asStack_20[10];
     u8 *obj;
     s32 sVar1;
-    s32 iVar8;
     s32 iVar6;
     s32 bVar;
     s32 i;
@@ -27,69 +68,69 @@ void func_0203ae9c(u8 *param_1) {
     u32 uVar10;
     s32 iVar3;
 
-    obj                = *(u8 **) (param_1 + 0x9e4);
-    sVar1              = *(s16 *) (obj + 0x26) >> 9;
+    obj                = ((Obj *) param_1)->unk_9e4;
+    sVar1              = ((Unk1 *) obj)->unk_26 >> 9;
     *(H9 *) asStack_20 = *(H9 *) data_021384c4;
 
-    iVar6 = *(s16 *) (data_02133bdc + data_021340c4[*(s16 *) (param_1 + 0xe8)] * 8);
+    iVar6 = *(s16 *) (data_02133bdc + data_021340c4[((Obj *) param_1)->unk_e8] * 8);
     if (iVar6 < 0) {
         goto L_90;
     }
-    if (*(s16 *) (obj + 0x1e) >= 10000) {
+    if (((Unk1 *) obj)->unk_1e >= 10000) {
         bVar = 1;
         goto L_88;
     }
-    bVar = (*(s16 *) (obj + 0x20) >= 10000);
+    bVar = (((Unk1 *) obj)->unk_20 >= 10000);
 L_88:
     if (bVar) {
         goto L_c4;
     }
 L_90:
-    iVar6                    = (s16) (iVar6 + *(s16 *) (obj + 0x18));
-    *(u8 *) (param_1 + 0x8b) = 1;
+    iVar6                     = (s16) (iVar6 + ((Unk1 *) obj)->unk_18);
+    ((Obj *) param_1)->unk_8b = 1;
     if (iVar6 < 0) {
         iVar6 = 0;
     }
     if (iVar6 > 10000) {
         iVar6 = 10000;
     }
-    *(s16 *) (*(u8 **) (param_1 + 0x9e4) + 0x18) = (s16) iVar6;
+    *(s16 *) (((Obj *) param_1)->unk_9e4 + 0x18) = (s16) iVar6;
 L_c4:
-    iVar6                    = *(s16 *) (data_02133bde + data_021340c4[*(s16 *) (param_1 + 0xe8)] * 8);
-    iVar6                    = (s16) (iVar6 + *(s16 *) (*(u8 **) (param_1 + 0x9e4) + 0x1a));
-    *(u8 *) (param_1 + 0x8b) = 1;
+    iVar6                     = *(s16 *) (data_02133bde + data_021340c4[((Obj *) param_1)->unk_e8] * 8);
+    iVar6                     = (s16) (iVar6 + *(s16 *) (((Obj *) param_1)->unk_9e4 + 0x1a));
+    ((Obj *) param_1)->unk_8b = 1;
     if (iVar6 < 0) {
         iVar6 = 0;
     }
     if (iVar6 > 10000) {
         iVar6 = 10000;
     }
-    *(s16 *) (*(u8 **) (param_1 + 0x9e4) + 0x1a) = (s16) iVar6;
-    iVar6                                        = asStack_20[*(s8 *) (param_1 + 0xa6)];
-    iVar6                                        = (s16) (iVar6 + *(s16 *) (*(u8 **) (param_1 + 0x9e4) + 0x22));
-    *(u8 *) (param_1 + 0x8b)                     = 1;
+    *(s16 *) (((Obj *) param_1)->unk_9e4 + 0x1a) = (s16) iVar6;
+    iVar6                                        = asStack_20[((Obj *) param_1)->unk_a6];
+    iVar6                                        = (s16) (iVar6 + *(s16 *) (((Obj *) param_1)->unk_9e4 + 0x22));
+    ((Obj *) param_1)->unk_8b                    = 1;
     if (iVar6 < 0) {
         iVar6 = 0;
     }
     if (iVar6 > 10000) {
         iVar6 = 10000;
     }
-    *(s16 *) (*(u8 **) (param_1 + 0x9e4) + 0x22) = (s16) iVar6;
+    *(s16 *) (((Obj *) param_1)->unk_9e4 + 0x22) = (s16) iVar6;
     func_020416f8(param_1);
-    if (*(u16 *) (param_1 + 0x120) != 0) {
-        *(u16 *) (param_1 + 0x120) = *(u16 *) (param_1 + 0x120) - 1;
+    if (((Obj *) param_1)->unk_120 != 0) {
+        ((Obj *) param_1)->unk_120 = ((Obj *) param_1)->unk_120 - 1;
     }
     i = 0;
     do {
         u8 *q1 = param_1 + i * 2;
-        sVar4  = *(s16 *) (q1 + 0x14c);
+        sVar4  = ((Unk2 *) q1)->unk_14c;
         if (sVar4 > 0) {
-            *(s16 *) (q1 + 0x14c) = sVar4 - 1;
+            ((Unk2 *) q1)->unk_14c = sVar4 - 1;
         }
         {
             u8 *q2 = (u8 *) ((u32) param_1 + (u32) i * 2);
-            if (*(s16 *) (q2 + 0x14c) == 0) {
-                *(s16 *) (q2 + 0x148) = -1;
+            if (((Unk3 *) q2)->unk_14c == 0) {
+                ((Unk3 *) q2)->unk_148 = -1;
             }
         }
         i = (s16) (i + 1);
@@ -97,21 +138,21 @@ L_c4:
     if (sVar1 >= 5) {
         return;
     }
-    if (*(u16 *) (param_1 + 0x118) == 0) {
+    if (((Obj *) param_1)->unk_118 == 0) {
         goto L_230;
     }
-    *(u16 *) (param_1 + 0x118) = *(u16 *) (param_1 + 0x118) - 1;
-    if (*(u16 *) (param_1 + 0x118) != 0) {
+    ((Obj *) param_1)->unk_118 = ((Obj *) param_1)->unk_118 - 1;
+    if (((Obj *) param_1)->unk_118 != 0) {
         return;
     }
     {
         s32 *pv = data_02154c9c;
         iVar3   = pv != 0 ? *pv : 0;
     }
-    func_02084980(iVar3, 0x33, (void *) data_02136d2c[*(s8 *) (param_1 + 0x88)]);
+    func_02084980(iVar3, 0x33, (void *) data_02136d2c[((Obj *) param_1)->unk_88]);
     return;
 L_230:
     uVar10                     = *data_0214b484 * 0x10dcd + 1;
     *data_0214b484             = uVar10;
-    *(u16 *) (param_1 + 0x118) = (u16) ((sVar1 + 1) * 40 + (u16) ((((u16) uVar10) * 13u) >> 16));
+    ((Obj *) param_1)->unk_118 = (u16) ((sVar1 + 1) * 40 + (u16) ((((u16) uVar10) * 13u) >> 16));
 }

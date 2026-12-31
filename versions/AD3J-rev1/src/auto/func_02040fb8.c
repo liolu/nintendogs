@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_0204160c from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020412d8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern s64 _ll_sdiv(s64 a, s64 b);
@@ -9,28 +9,32 @@ typedef struct {
 } Lim5;
 
 typedef struct {
-    u16 f0;
+    u16 unk_00;
     s16 val;
-    u8 pad04[60 - 4];
+    u8 pad_4[0x38];
 } Item;
 
 typedef struct {
-    u8 pad00[0x18];
+    u8 pad_0[0x18];
     s16 p[46];
-    u8 pad74;
-    u8 pad74b;
-    u8 pad76[0x88 - 0x76];
+    u8 unk_74;
+    u8 unk_75;
+    u8 pad_76[0x12];
     s16 p88;
-    u8 pad8a[0x90 - 0x8a];
+    u8 pad_8a[0x6];
     Item items[20];
 } Stat;
 
 typedef struct {
-    u8 pad00[0xa7];
-    s8 type;
-    u8 pad8f[0xd2 - 0xa8];
+    u8 pad_0[0x8b];
     u8 dirty;
-    u8 padd3[0x9e4 - 0xd3];
+    u8 pad_8c[0x2];
+    s8 type;
+    u8 pad_8f[0x18];
+    s8 unk_a7;
+    u8 pad_a8[0x2a];
+    u8 unk_d2;
+    u8 pad_d3[0x911];
     Stat *st;
 } Dog;
 
@@ -40,7 +44,7 @@ typedef struct {
 } Clock;
 
 typedef struct {
-    u8 pad00[0x2c];
+    u8 pad_0[0x2c];
     Clock clock;
 } Sys;
 
@@ -157,7 +161,7 @@ void func_02040fb8(Dog *d, s64 secs) {
         dh += 24;
     }
     dm += dh * 60;
-    if (dm < lim.v[d->type]) {
+    if (dm < lim.v[d->unk_a7]) {
         d->dirty    = 1;
         d->st->p[2] = 10000;
     }

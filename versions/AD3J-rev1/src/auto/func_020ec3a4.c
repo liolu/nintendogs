@@ -1,14 +1,22 @@
-/* compiler: 1.2/base -pragma "opt_dead_assignments off" */
-/* func_0209d5bc from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_dead_assignments off" */
+/* func_0209d5bc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-typedef struct Elem {
+extern u8 data_021470f0[];
+extern u32 data_02130678;
+
+typedef struct {
+    u8 pad_0[0x10];
+    u32 unk_10;
+} Unk1;
+
+typedef struct {
     u8 a0;
     u8 a1;
     s16 a2;
 } Elem;
 
-typedef struct Obj {
+typedef struct {
     s32 n;
     s16 h4;
     s16 h6;
@@ -24,7 +32,7 @@ typedef struct Obj {
     u32 c[3];
 } Obj;
 
-typedef struct G1 {
+typedef struct {
     s16 s0;
     u16 s2;
     s16 s4;
@@ -33,7 +41,7 @@ typedef struct G1 {
     u32 wc;
     u32 w10;
 } G1;
-typedef struct G2 {
+typedef struct {
     u32 p0;
     u32 p4;
     u8 r8[14];
@@ -42,7 +50,7 @@ typedef struct G2 {
     u8 r1a[22];
     u32 p30;
 } G2;
-typedef struct G3 {
+typedef struct {
     u8 r0[50];
     u16 h32;
     u8 r34[8];
@@ -50,15 +58,14 @@ typedef struct G3 {
     u8 r40[20];
     u32 w54;
     s16 h58;
+    u8 pad_5a[0x2];
 } G3;
 
 extern Elem *data_021471a0[];
 extern G1 data_02154d88;
 extern G2 data_02154cb8;
 extern G3 data_02154dd8;
-extern u8 data_021470f0[];
 extern u32 data_02154d84;
-extern u32 data_02130678;
 extern u8 data_02154dc4[];
 
 void func_020e9b94(s32 a);
@@ -133,24 +140,24 @@ u32 func_020ec3a4(Obj *p, s16 param_2) {
             if (sVar1 != 255) {
                 func_020740fc(e->a2, heap);
                 switch (sVar1) {
-                    case 64:
+                    case 63:
                         data_02154d84 = func_02073638(heap, 0x9c4c, 0, 0, 0);
                         func_020f9db4();
                         break;
-                    case 59:
+                    case 58:
                         k = func_02073638(heap, 0x13c40, 0, 0, 0);
                         func_020f8430(k, func_020e987c(), 33, 0, 10, 0);
                         break;
-                    case 60:
+                    case 59:
                         heapB = (s32 *) func_02073638(heap, 0x13c40, 0, 0, 0);
                         func_020f8430((s32) heapB, func_020e987c(), 34, 0, 10, 0);
                         break;
-                    case 61: {
+                    case 60: {
                         s32 a = func_02073638(heap, 0x13c40, 0, 0, 0);
                         func_020f8430(a, func_020e987c(), 35, 0, 10, 0);
                         break;
                     }
-                    case 62: {
+                    case 61: {
                         s32 a = func_02073638(heap, 0x13c40, 0, 0, 0);
                         func_020f8430(a, func_020e987c(), 36, 0, 10, 0);
                         break;
@@ -177,7 +184,7 @@ u32 func_020ec3a4(Obj *p, s16 param_2) {
                 }
                 if (e->a0 != 255) {
                     if (param_2 == 73 && func_020e97e4() == 0 && data_02154cb8.p30 == 0) {
-                        func_02074110(0x5f, heapB);
+                        func_02074110(95, heapB);
                         k = 1;
                     } else {
                         func_02074110(e->a0, heapB);
@@ -238,7 +245,7 @@ u32 func_020ec3a4(Obj *p, s16 param_2) {
             }
         }
     } else {
-        func_020ee6f8(0x7f, 30);
+        func_020ee6f8(127, 30);
         g3->h58 = -1;
     }
     p->n = 3;
@@ -253,9 +260,6 @@ u32 func_020ec3a4(Obj *p, s16 param_2) {
     p->h10 = 0;
     p->s26 = 0;
     g1->s4 = param_2;
-    if ((u32) (param_2 - 62) <= 1) {
-        *(u32 *) (data_02154dc4 + 0x10) = 1;
-    }
     return 1;
 ret0:
     return 0;

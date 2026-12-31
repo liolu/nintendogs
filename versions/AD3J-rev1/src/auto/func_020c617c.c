@@ -1,5 +1,5 @@
-/* compiler: 1.2/base */
-/* func_02090848 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020f1010 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {
@@ -52,15 +52,6 @@ u32 func_020c617c(Out *out, const u16 *tag, s32 base, s32 *next, u32 *flag, TagF
             break;
         case 0x00009:
             *flag = 1;
-            break;
-        case 0x00002:
-        case 0x00003:
-        case 0x00005:
-        case 0x00006:
-        case 0x00007:
-        case 0x00008:
-        case 0x10002:
-        case 0x10003:
             break;
         case 0x30000:
         case 0x30002:

@@ -1,56 +1,67 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_strength_reduction off" */
-/* func_0203d7d0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0203d7d0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {
-    u16 kind;        /* 0x00 */
-    u16 val;         /* 0x02 */
-    u8 pad04[0x24];
-    u8 fl;           /* 0x28 */
-    u8 pad29[0x13];
+    u16 kind;
+    u16 val;
+    u8 pad_4[0x24];
+    u8 fl;
+    u8 pad_29[0x13];
 } Ent;               /* 0x3c */
 
 typedef struct {
-    u8 pad00[0x13];
-    u8 f13;          /* 0x13 */
-    u8 pad14[0x6];
-    s16 f1a;         /* 0x1a */
-    u8 pad1c[0x22];
-    s16 center[2];   /* 0x3e */
-    u8 pad42[0x10];
-    s16 pos[2];      /* 0x52 */
-    u8 pad56[0x3a];
-    Ent ents[20];    /* 0x90 */
+    u8 pad_0[0x13];
+    u8 unk_13;
+    u8 pad_14[0x6];
+    s16 unk_1a;
+    u8 pad_1c[0x22];
+    s16 center[2];
+    u8 pad_42[0x10];
+    s16 pos[2];
+    u8 pad_56[0x3a];
+    Ent ents[20];
 } Save;
 
 typedef struct {
-    u8 pad00[0x8b];
-    s8 f8b;          /* 0x8b */
-    u8 pad8c[0x17];
-    u8 fa3;          /* 0xa3 */
-    u8 fa4;          /* 0xa4 */
-    u8 fa5;          /* 0xa5 */
-    u8 fa6;          /* 0xa6 */
-    u8 pada7[0x2b];
-    u8 fd2;          /* 0xd2 */
-    u8 padd3[0x1d];
-    s16 ff0;         /* 0xf0 */
-    u16 ff2;         /* 0xf2 */
-    u8 padf4[4];
-    s16 ff8;         /* 0xf8 */
-    u8 padfa[0x1e];
-    u16 f118;        /* 0x118 */
-    u8 pad11a[4];
-    u16 f11e;        /* 0x11e */
-    u8 pad120[2];
-    u16 f122;        /* 0x122 */
-    u8 pad124[0x9e4 - 0x124];
-    Save *save;      /* 0x9e4 */
+    u8 pad_0[0x8b];
+    u8 unk_8b;
+    u8 pad_8c[0x17];
+    u8 unk_a3;
+    s8 unk_a4;
+    u8 unk_a5;
+    u8 unk_a6;
+    u8 pad_a7[0x1d];
+    u8 unk_c4;
+    u8 unk_c5;
+    u8 unk_c6;
+    u8 unk_c7;
+    u8 pad_c8[0xa];
+    u8 unk_d2;
+    u8 pad_d3[0x1d];
+    s16 unk_f0;
+    u16 unk_f2;
+    u8 pad_f4[0x4];
+    s16 unk_f8;
+    u8 pad_fa[0x1e];
+    u16 unk_118;
+    u8 pad_11a[0x4];
+    u16 unk_11e;
+    u8 pad_120[0x2];
+    u16 unk_122;
+    u8 pad_124[0x2];
+    u16 unk_126;
+    u8 pad_128[0x4];
+    u16 unk_12c;
+    u8 pad_12e[0x2];
+    u16 unk_130;
+    u8 pad_132[0x8b2];
+    Save *save;
 } Dog;
 
 typedef struct {
-    u8 pad00[2];
-    u8 f2;
+    u8 pad_0[0x2];
+    u8 unk_02;
 } Info;
 
 extern Info *data_021377bc[];
@@ -82,7 +93,7 @@ static inline s32 GetState(Dog *dog, Ent *e) {
     if (e->val == 0) {
         return 0;
     }
-    if (e->val < data_02133928[GetInfo(e->kind)->f2 - 1][dog->save->f13 - 1]) {
+    if (e->val < data_02133928[GetInfo(e->kind)->unk_02 - 1][dog->save->unk_13 - 1]) {
         return 1;
     }
     return 2;
@@ -90,7 +101,7 @@ static inline s32 GetState(Dog *dog, Ent *e) {
 
 static inline BOOL IsCurrent(Dog *dog, s16 kind, u8 fl) {
     BOOL r = FALSE;
-    if (dog->ff0 == kind + 12 && dog->fa5 == fl) {
+    if (dog->unk_f0 == kind + 12 && dog->unk_c4 == fl) {
         r = TRUE;
     }
     return r;
@@ -110,9 +121,9 @@ static inline s16 FindEnt(Dog *dog, u16 kind, u8 fl) {
 
 static inline void SetPos(Dog *dog, s32 axis, s32 v) {
     s32 lo, hi;
-    dog->fd2 = 1;
-    lo       = dog->save->center[axis] - 5000;
-    hi       = dog->save->center[axis] + 5000;
+    dog->unk_8b = 1;
+    lo          = dog->save->center[axis] - 5000;
+    hi          = dog->save->center[axis] + 5000;
     if (v < lo) {
         v = lo;
     }
@@ -136,7 +147,7 @@ void func_0203d188(Dog *dog, s16 idx, BOOL flag) {
     if (GetState(dog, ent) != 2) {
         return;
     }
-    if (dog->fa4 != 0 && dog->ff2 == ent->kind && dog->fa6 == ent->fl) {
+    if (dog->unk_c6 != 0 && dog->unk_f2 == ent->kind && dog->unk_c7 == ent->fl) {
         return;
     }
     if (IsCurrent(dog, ent->kind, ent->fl)) {
@@ -144,27 +155,27 @@ void func_0203d188(Dog *dog, s16 idx, BOOL flag) {
     }
     if (!flag) {
         if (idx >= 0 && idx < 20) {
-            dog->fa3  = 1;
-            dog->ff8  = idx;
-            dog->f118 = 180;
-            dog->f11e = 0;
+            dog->unk_c5  = 1;
+            dog->unk_f8  = idx;
+            dog->unk_126 = 180;
+            dog->unk_12c = 0;
         }
-        if (dog->f8b == 3) {
-            dog->fd2       = 1;
-            dog->save->f1a = 10000;
+        if (dog->unk_a4 == 3) {
+            dog->unk_8b       = 1;
+            dog->save->unk_1a = 10000;
         }
         func_0203db58(dog);
-        dog->f122 = 0;
+        dog->unk_130 = 0;
         switch (ent->kind) {
             case 9:
-                e = GetEnt(dog, FindEnt(dog, dog->ff0 - 12, dog->fa5));
+                e = GetEnt(dog, FindEnt(dog, dog->unk_f0 - 12, dog->unk_c4));
                 if (e != NULL && e->val >= 2000 && e->kind == 4 && e->fl == 1) {
                     func_02028c5c(dog, 40, 1);
                     return;
                 }
                 break;
             case 35:
-                e = GetEnt(dog, FindEnt(dog, dog->ff0 - 12, dog->fa5));
+                e = GetEnt(dog, FindEnt(dog, dog->unk_f0 - 12, dog->unk_c4));
                 if (e != NULL && e->val >= 2000) {
                     if (e->kind == 9 && e->fl == 1) {
                         switch (ent->fl) {
@@ -193,7 +204,7 @@ void func_0203d188(Dog *dog, s16 idx, BOOL flag) {
                 }
                 break;
             case 37:
-                e = GetEnt(dog, FindEnt(dog, dog->ff0 - 12, dog->fa5));
+                e = GetEnt(dog, FindEnt(dog, dog->unk_f0 - 12, dog->unk_c4));
                 if (e != NULL && e->val >= 2000) {
                     if (e->kind == 9 && e->fl == 2) {
                         func_02028c5c(dog, 42, 1);
@@ -214,21 +225,21 @@ void func_0203d188(Dog *dog, s16 idx, BOOL flag) {
                 }
                 break;
             case 8:
-                e = GetEnt(dog, FindEnt(dog, dog->ff0 - 12, dog->fa5));
+                e = GetEnt(dog, FindEnt(dog, dog->unk_f0 - 12, dog->unk_c4));
                 if (e != NULL && e->val >= 2000 && e->kind == 7) {
                     func_02028c5c(dog, 43, 1);
                     return;
                 }
                 break;
             case 7:
-                e = GetEnt(dog, FindEnt(dog, dog->ff0 - 12, dog->fa5));
+                e = GetEnt(dog, FindEnt(dog, dog->unk_f0 - 12, dog->unk_c4));
                 if (e != NULL && e->val >= 2000 && e->kind == 8) {
                     func_02028c5c(dog, 43, 2);
                     return;
                 }
                 break;
             case 32:
-                e = GetEnt(dog, FindEnt(dog, dog->ff0 - 12, dog->fa5));
+                e = GetEnt(dog, FindEnt(dog, dog->unk_f0 - 12, dog->unk_c4));
                 if (e != NULL && e->val >= 2000 && e->kind == 32) {
                     if (ent->fl == 2 && e->fl == 1) {
                         func_02028c5c(dog, 43, 1);
@@ -246,7 +257,7 @@ void func_0203d188(Dog *dog, s16 idx, BOOL flag) {
     if (flag) {
         return;
     }
-    dog->fd2 = 1;
+    dog->unk_8b = 1;
     if (idx == 0) {
         SetPos(dog, 0, dog->save->pos[0] - 10);
         SetPos(dog, 1, dog->save->pos[1] + 10);

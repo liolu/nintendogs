@@ -1,74 +1,83 @@
-/* compiler: 1.2/base */
-/* func_02089f9c from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
-
-extern s32 data_0214b9f0;
-extern s32 data_0214ba04;
-extern u8 data_0214bcc0[];
+/* compiler: 1.2/b56 -O4,p -lang c99 -inline on,noauto */
+/* Sound_FlushCommand from https://github.com/RonyxDumb/mkds src/arm9/020211e4_Sound_FlushCommand.c (license: none), reused by
+ * tools/donor_match.py */
+typedef unsigned long u32;
+typedef signed long s32;
+typedef int BOOL;
+struct SNDCommand {
+    struct SNDCommand *llNext;
+    s32 id;
+    u32 arg[4];
+};
+extern const struct SNDCommand *func_020641c4(u32 flags);
+extern BOOL func_02063f40(u32 flags);
+typedef enum {
+    OS_INTRMODE_DISABLE_IRQ = 0x80,
+    OS_INTRMODE_DISABLE_FIQ = 0x40,
+    OS_INTRMODE_ENABLE      = 0
+} OSIntrMode;
+extern OSIntrMode func_0208120c(void);
+extern OSIntrMode func_02081220(OSIntrMode state);
+extern void func_0208127c(u32 cycles);
+extern void func_02080858(register const void *startAddr, register u32 nBytes);
+extern s32 func_0206e5b8(s32 fifotag, u32 data, BOOL err);
+extern struct SNDCommand data_0214bcc0[256];
+extern struct SNDCommand *data_0214ba0c[8 + 1];
+extern struct SNDCommand *data_0214b9f0;
+extern struct SNDCommand *data_0214b9f4;
 extern s32 data_0214ba00;
-extern s32 data_0214ba0c[];
-extern s32 data_0214ba08;
-extern s32 data_0214b9f4;
-extern u32 func_0208120c(void);
-extern void func_02081220(u32 v);
-extern void func_0208127c(int v);
-extern void func_020641c4(int v);
-extern void func_02080858(u8 *p, int v);
-extern s32 func_0206e5b8(int a, s32 b, int c);
-extern void func_02063c1c(void);
+extern s32 data_0214ba04;
+extern u32 data_0214ba08;
+const struct SNDCommand *func_020641c4(u32 flags);
+BOOL func_02063f40(u32 flags) {
+    s32 result;
+    OSIntrMode oldirq = func_0208120c();
 
-u32 func_02063f40(u32 param_1) {
-    s32 iVar4;
-    u32 saved;
-    s32 iVar6;
-    s32 iVar5;
-    s32 iVar7;
-
-    saved = func_0208120c();
-    if (data_0214b9f0 == 0) {
-        func_02081220((int) saved);
+    if (data_0214b9f0 == ((void *) 0)) {
+        (void) func_02081220(oldirq);
         return 1;
     }
+
     if (data_0214ba04 >= 8) {
-        if ((param_1 & 1) == 0) {
-            func_02081220(saved);
+        if (flags == 0) {
+            (void) func_02081220(oldirq);
             return 0;
         }
+
         do {
-            func_020641c4(1);
+            (void) func_020641c4(0x1);
         } while (data_0214ba04 >= 8);
     }
-    func_02080858(data_0214bcc0, 0x1800);
-    iVar4 = func_0206e5b8(7, data_0214b9f0, 0);
-    if (iVar4 < 0) {
-        if ((param_1 & 1) == 0) {
-            func_02081220(saved);
+
+    func_02080858(data_0214bcc0, sizeof(data_0214bcc0));
+
+    result = func_0206e5b8(7, (u32) data_0214b9f0, 0);
+    if (result < 0) {
+        if (flags == 0) {
+            (void) func_02081220(oldirq);
             return 0;
         }
-        iVar4 = func_0206e5b8(7, data_0214b9f0, 0);
-        while (iVar4 < 0) {
-            func_02081220(saved);
+
+        result = func_0206e5b8(7, (u32) data_0214b9f0, 0);
+        while (result < 0) {
+            (void) func_02081220(oldirq);
             func_0208127c(100);
-            saved = func_0208120c();
-            iVar4 = func_0206e5b8(7, data_0214b9f0, 0);
+            oldirq = func_0208120c();
+            result = func_0206e5b8(7, (u32) data_0214b9f0, 0);
         }
     }
-    if ((param_1 & 0) != 0) {
-        func_02063c1c();
-    }
-    iVar5                = *(volatile s32 *) &data_0214b9f0;
-    iVar6                = data_0214ba00;
-    data_0214ba0c[iVar6] = iVar5;
-    iVar7                = iVar6 + 1;
-    if (iVar7 > 8) {
+
+    data_0214ba0c[data_0214ba00] = data_0214b9f0;
+
+    if (++data_0214ba00 > 8) {
         data_0214ba00 = 0;
     }
-    iVar4         = data_0214ba04;
-    iVar5         = data_0214ba08;
-    data_0214b9f0 = 0;
-    data_0214b9f4 = 0;
-    data_0214ba04 = iVar4 + 1;
-    data_0214ba08 = iVar5 + 1;
-    func_02081220(saved);
+
+    data_0214b9f0 = ((void *) 0);
+    data_0214b9f4 = ((void *) 0);
+    data_0214ba04++;
+    data_0214ba08++;
+
+    (void) func_02081220(oldirq);
     return 1;
 }

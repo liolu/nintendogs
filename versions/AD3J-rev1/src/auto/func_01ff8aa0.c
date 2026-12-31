@@ -1,13 +1,13 @@
-/* compiler: 1.2/base */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 #include "ctx.h"
 
 #include "globals.h"
 
 typedef struct {
-    u8 unk_00[0xb2];
-    signed char unk_99;
-    u8 unk_9a[0x3ca];
-    s32 unk_45c;
+    u8 pad_0[0xb2];
+    signed char unk_b2;
+    u8 pad_b3[0x3cd];
+    s32 unk_480;
 } Unk1;
 
 typedef struct {
@@ -47,11 +47,11 @@ void func_01ff8aa0(u32 unused, Obj *p) {
     s8 = p->unk_2c;
     s4 = p->unk_28;
     s0 = p->unk_24;
-    if (g->unk_99 == 0) {
+    if (g->unk_b2 == 0) {
         func_01ff9178((u8 *) g, (u8 *) p, 1);
     } else {
         func_01ff810c((u8 *) p, (u8 *) g + 0x1e0, (u8 *) p);
-        func_02069634((u8 *) g + 0x450, (u8 *) g + 0x480, A);
+        func_02069634((u8 *) g + 0x444, (u8 *) g + 0x450, A);
         {
             u32 c2 = p->unk_20;
             u32 c1 = p->unk_1c;
@@ -84,8 +84,8 @@ void func_01ff8aa0(u32 unused, Obj *p) {
         p->unk_20 = C[2];
         func_01ff810c((u8 *) p, (u8 *) g + 0x210, (u8 *) p);
     }
-    if (g->unk_45c < 0x1000) {
-        func_01ff86bc((u8 *) g + 0x7b4, (u8 *) p, (u8 *) p, g->unk_45c);
+    if (g->unk_480 < 0x1000) {
+        func_01ff86bc((u8 *) g + 0x7b4, (u8 *) p, (u8 *) p, g->unk_480);
     }
     p->unk_24 = s0;
     p->unk_28 = s4;

@@ -1,10 +1,11 @@
 /* compiler: 1.2/base */
-/* func_0208d3a0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020c2e0c from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 data_0212cd3c[];
 extern s32 func_02061ba4(u32 *a, u32 *b);
-extern void func_0205e950(u8 *a, s32 b, u32 c, u32 d);
+extern u8 data_02141614[];
+extern void func_0205e950(u8 *a, s32 b, u8 *c, u32 d);
 extern s32 func_0208b744(u32 *a, u8 *b);
 extern u32 *func_020037ec(u32 *a, u32 b, u32 c);
 extern void func_0208b5f8(u32 *a, u32 b, u32 c);
@@ -34,8 +35,8 @@ u32 func_020c2e0c(u8 *param_1, u16 param_2, s32 param_3, u32 param_4) {
     sVar1    = *(s16 *) (param_1 + 0x32);
     iVar5    = sVar1;
     local_68 = -1;
-    piVar3   = (u32 *) (data_0212cd3c + param_2 * 12);
-    puVar10  = *(u32 **) (data_0212cd3c + param_2 * 12);
+    piVar3   = (u32 *) (data_0212cd3c + param_2 * 8);
+    puVar10  = *(u32 **) (data_0212cd3c + param_2 * 8);
     if (0 < iVar5) {
         iVar7 = param_1;
         do {
@@ -53,7 +54,7 @@ u32 func_020c2e0c(u8 *param_1, u16 param_2, s32 param_3, u32 param_4) {
         piVar8                    = (u32 *) (param_1 + 0x38 + sVar1 * 76);
         piVar8[0x11]              = *piVar3;
         local_68                  = iVar5;
-        func_0205e950(acStack_64, 0x40, piVar8[0x11], piVar3[2]);
+        func_0205e950(acStack_64, 0x40, data_02141614, piVar8[0x11]);
         iVar9 = func_0208b744(piVar8, acStack_64);
         if (iVar9 != 0) {
             len   = piVar8[9] - piVar8[8];

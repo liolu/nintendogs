@@ -1,205 +1,206 @@
-/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_strength_reduction off" -pragma "opt_common_subs off" */
-/* func_020f1f58 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020beff8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u16 data_02153740[];
-extern u8 *data_0214b024;
-extern u8 data_0212fcac[];
-extern s32 data_02153748[];
+typedef struct {
+    s32 x;
+    s32 y;
+} Vec2;
 
-extern u32 func_020b8ce8(s32 a, u32 b, s32 c, s32 d);
+typedef struct {
+    s32 unk_00[15];
+} Button;
+
+typedef struct {
+    s8 unk_00;
+    u8 pad_1[0x3];
+    s32 unk_04;
+    s32 unk_08;
+    Button unk_0c[4];
+    Vec2 unk_fc[4];
+    Vec2 unk_11c[4];
+    s32 unk_13c[4];
+    s32 unk_14c;
+    u8 pad_150[0x7b0];
+    s32 unk_900;
+} Menu;
+
+typedef struct {
+    u8 pad_0[0x34d0];
+    s32 unk_34d0;
+    u8 pad_34d4[0x54];
+    s32 unk_3528;
+    s32 unk_352c;
+} Sys;
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u16 unk_02;
+} Touch;
+
+extern Sys *data_02153740;
+extern Touch data_0214b024;
+extern u16 data_0212fca4[];
+extern s32 data_0212fcac[];
+
+extern void func_020b8ce8(s32 a, s32 b, s16 c, s16 d);
 extern void func_020af728(s32 a);
-extern u32 func_020f07b4(u32 a);
-extern u32 func_02003b9c(u32 a);
-extern s32 func_020bdb98(u8 *p);
-extern u32 func_020b86c0(u32 a, u32 b, u32 c);
-extern u32 func_020af914(void);
-extern u32 func_020ae5ac(void);
-extern u32 func_020a5240(u32 a);
-extern void func_020bdd48(u8 *p, u32 a, u32 b, u32 c, u32 d, u32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
-extern void func_020bdca0(u8 *p, s16 a, s16 b);
+extern void func_020f07b4(s32 a);
+extern void func_02003b9c(s32 a);
+extern s32 func_020bdb98(Button *p);
+extern s32 func_020b86c0(s32 a, s32 b, s32 c);
+extern void func_020af914(void);
+extern void func_020ae5ac(void);
+extern void func_020a5240(s32 a);
+extern void func_020bdd48(Button *a, s32 b, s32 c, s32 d, u16 e, u16 f, s32 g, s16 h, s16 i, s16 j, s16 k);
+extern void func_020bdca0(Button *a, s16 b, s16 c);
 
-void func_020dfb68(u8 *param_1) {
-    u32 uVar9;
-    u32 *puVar11;
+static inline BOOL Select(Menu *p, s32 hit) {
+    BOOL ok = TRUE;
 
-    puVar11 = (u32 *) (param_1 + 0x900);
-    uVar9   = 0x900;
-    switch ((s8) *param_1) {
-        case 0: {
-            s32 i0;
-            BOOL ok0;
-            s32 a0;
-            s32 b0;
-            ok0 = TRUE;
-            i0  = 0;
-            do {
-                *(s32 *) (param_1 + i0 * 8 + 0xfc) = *(s32 *) (param_1 + i0 * 8 + 0xfc) + *(s32 *) (param_1 + i0 * 8 + 0x11c);
-                *(s32 *) (param_1 + i0 * 8 + 0x100) =
-                    *(s32 *) (param_1 + i0 * 8 + 0x100) + *(s32 *) (param_1 + i0 * 8 + 0x120);
-                a0 = *(s32 *) (param_1 + i0 * 8 + 0xfc);
-                if (a0 >= 0) {
-                    *(s32 *) (param_1 + i0 * 8 + 0xfc) = 0;
-                } else {
-                    ok0 = FALSE;
-                }
-                b0 = *(s32 *) (param_1 + i0 * 8 + 0x100);
-                if (b0 >= 0) {
-                    *(s32 *) (param_1 + i0 * 8 + 0x100) = 0;
-                } else {
-                    ok0 = FALSE;
-                }
-                uVar9 = func_020b8ce8(2, data_02153740[i0], (s16) * (s32 *) (param_1 + i0 * 8 + 0xfc),
-                                      (s16) * (s32 *) (param_1 + i0 * 8 + 0x100));
-                i0    = i0 + 1;
-            } while (i0 < 4);
-            if (ok0) {
-                *(u8 *) (param_1) = (1);
-            }
-            return;
-        }
-        case 1: {
-            s32 bVar2;
-            s32 sVar5;
-            s32 iVar10;
-            BOOL bVar3;
-            u8 *Q;
-            s32 tn;
-            BOOL bVar4;
-            s32 zz;
-            func_020af728(1);
-            if (*(s32 *) (data_0214b024 + 0x48b8) == 1) {
-                {
-                    *(u8 *) (param_1) = (3);
-                    return;
-                }
-            }
-            uVar9 = *(s32 *) (data_0214b024 + 0x4860);
-            if (uVar9 == 0) {
-                return;
-            }
-            bVar3 = data_0212fcac[1];
-            bVar2 = data_0212fcac[0];
-            uVar9 = func_020b86c0(2, bVar2, bVar3);
-            if ((*(u16 *) (data_0212fcac + 2) & 2) == 0) {
-                return;
-            }
-            bVar4 = TRUE;
-            switch (uVar9) {
-                case 0:
-                    uVar9                  = 0;
-                    *(u32 *) (param_1 + 8) = 0;
-                    break;
-                case 1:
-                    *(u32 *) (param_1 + 8) = 1;
-                    break;
-                case 2:
-                    uVar9                  = 2;
-                    *(u32 *) (param_1 + 8) = 2;
-                    break;
-                case 3:
-                    uVar9                  = 3;
-                    *(u32 *) (param_1 + 8) = 3;
-                    break;
-                default:
-                    bVar4 = FALSE;
-            }
-            if (!bVar4) {
-                return;
-            }
-            iVar10 = *(s32 *) (param_1 + 8);
-            iVar10 = (s8) iVar10;
-            sVar5  = iVar10 * 2;
-            Q      = (u8 *) (param_1 + 12) + iVar10 * 60;
-            zz     = 0;
-            tn     = 10;
-            func_020bdd48(Q, 2, *(u16 *) ((u8 *) data_02153740 + sVar5), 1, (u16) (sVar5 + 1), (u16) (sVar5 + 2), zz, zz, zz,
-                          tn, tn);
-            func_020bdca0(Q, (s16) bVar2, (s16) bVar3);
-            *(u8 *) (param_1) = (2);
-            func_020af728(0);
-            uVar9 = func_020f07b4(0x14);
-            return;
-        }
-        case 2: {
-            s32 j2;
-            uVar9 = func_020bdb98((u8 *) (param_1 + 0xc) + *(s32 *) (param_1 + 8) * 0x3c);
-            if (uVar9 == 0) {
-                return;
-            }
-            j2 = 0;
-            do {
-                if (j2 == *(s32 *) (param_1 + 8)) {
-                    *(s32 *) (param_1 + j2 * 8 + 0x11c) = 0;
-                    *(s32 *) (param_1 + j2 * 8 + 0x120) = -data_02153748[j2];
-                } else {
-                    *(s32 *) (param_1 + j2 * 8 + 0x11c) = -16;
-                    *(s32 *) (param_1 + j2 * 8 + 0x120) = 0;
-                }
-                j2 = j2 + 1;
-            } while (j2 < 4);
-            *(u8 *) (param_1) = (4);
-            uVar9             = func_020af914();
-            return;
-        }
+    switch (hit) {
+        case 0:
+            p->unk_08 = 0;
+            break;
+        case 1:
+            p->unk_08 = 1;
+            break;
+        case 2:
+            p->unk_08 = 2;
+            break;
         case 3:
-            if (*(u32 *) (data_0214b024 + 0x352c) != 1) {
+            p->unk_08 = 3;
+            break;
+        default:
+            ok = FALSE;
+            break;
+    }
+    return ok;
+}
+
+void func_020dfb68(Menu *p) {
+    s32 i;
+    s32 done;
+    s32 ok;
+    s32 j;
+    s32 x;
+    s32 y;
+    s32 hit;
+    s32 *cur;
+
+    cur = &p->unk_900;
+    switch (p->unk_00) {
+        case 0:
+            done = 1;
+            for (i = 0; i < 4; i++) {
+                p->unk_fc[i].x += p->unk_11c[i].x;
+                p->unk_fc[i].y += p->unk_11c[i].y;
+                if (p->unk_fc[i].x >= 0) {
+                    p->unk_fc[i].x = 0;
+                } else {
+                    done = 0;
+                }
+                if (p->unk_fc[i].y >= 0) {
+                    p->unk_fc[i].y = 0;
+                } else {
+                    done = 0;
+                }
+                func_020b8ce8(2, data_0212fca4[i], p->unk_fc[i].x, p->unk_fc[i].y);
+            }
+            if (done) {
+                p->unk_00 = 1;
+            }
+            break;
+        case 1:
+            func_020af728(1);
+            if (data_02153740->unk_3528 == 1) {
+                p->unk_00 = 3;
                 return;
             }
-            *puVar11 = 0xffffffff;
-            func_020f07b4(0x2c);
-            uVar9 = func_02003b9c(0x14);
-            return;
-        case 4: {
-            BOOL ok4;
-            s32 i4;
-            ok4 = TRUE;
-            i4  = 0;
-            do {
-                *(s32 *) (param_1 + i4 * 8 + 0xfc) = *(s32 *) (param_1 + i4 * 8 + 0xfc) + *(s32 *) (param_1 + i4 * 8 + 0x11c);
-                *(s32 *) (param_1 + i4 * 8 + 0x100) =
-                    *(s32 *) (param_1 + i4 * 8 + 0x100) + *(s32 *) (param_1 + i4 * 8 + 0x120);
-                if (i4 != *(s32 *) (param_1 + 8)) {
-                    if (*(s32 *) (param_1 + i4 * 8 + 0xfc) <= -256) {
-                        *(s32 *) (param_1 + i4 * 8 + 0xfc) = -256;
+            if (data_02153740->unk_34d0 == 0) {
+                return;
+            }
+            x   = data_0214b024.unk_00;
+            y   = data_0214b024.unk_01;
+            hit = func_020b86c0(2, x, y);
+            if (!(data_0214b024.unk_02 & 2)) {
+                return;
+            }
+            if (!Select(p, hit)) {
+                return;
+            }
+            {
+                s8 n = p->unk_08;
+                func_020bdd48(&p->unk_0c[n], 2, data_0212fca4[n], 1, n * 2 + 1, n * 2 + 2, 0, 0, 0, 10, 10);
+                func_020bdca0(&p->unk_0c[n], x, y);
+            }
+            p->unk_00 = 2;
+            func_020af728(0);
+            func_020f07b4(20);
+            break;
+        case 2:
+            if (func_020bdb98(&p->unk_0c[p->unk_08]) == 0) {
+                return;
+            }
+            for (i = 0; i < 4; i++) {
+                if (i == p->unk_08) {
+                    p->unk_11c[i].x = 0;
+                    p->unk_11c[i].y = -data_0212fcac[i];
+                } else {
+                    p->unk_11c[i].x = -16;
+                    p->unk_11c[i].y = 0;
+                }
+            }
+            p->unk_00 = 4;
+            func_020af914();
+            break;
+        case 3:
+            if (data_02153740->unk_352c != 1) {
+                return;
+            }
+            *cur = -1;
+            func_020f07b4(44);
+            func_02003b9c(20);
+            break;
+        case 4:
+            ok = 1;
+            for (j = 0; j < 4; j++) {
+                p->unk_fc[j].x += p->unk_11c[j].x;
+                p->unk_fc[j].y += p->unk_11c[j].y;
+                if (j != p->unk_08) {
+                    if (p->unk_fc[j].x <= -256) {
+                        p->unk_fc[j].x = -256;
                     } else {
-                        ok4 = FALSE;
+                        ok = 0;
                     }
                 } else {
-                    s32 w;
-                    w = *(s32 *) (param_1 + 0x14c) - *(s32 *) (param_1 + i4 * 4 + 0x13c);
-                    if (*(s32 *) (param_1 + i4 * 8 + 0x100) <= w) {
-                        *(s32 *) (param_1 + i4 * 8 + 0x100) = w;
+                    if (p->unk_fc[j].y <= p->unk_14c - p->unk_13c[j]) {
+                        p->unk_fc[j].y = p->unk_14c - p->unk_13c[j];
                     } else {
-                        ok4 = FALSE;
+                        ok = 0;
                     }
                 }
-                uVar9 = func_020b8ce8(2, data_02153740[i4], (s16) * (s32 *) (param_1 + i4 * 8 + 0xfc),
-                                      (s16) * (s32 *) (param_1 + i4 * 8 + 0x100));
-                i4    = i4 + 1;
-            } while (i4 < 4);
-            if (!ok4) {
+                func_020b8ce8(2, data_0212fca4[j], p->unk_fc[j].x, p->unk_fc[j].y);
+            }
+            if (!ok) {
                 return;
             }
-            *puVar11 = *(u32 *) (param_1 + 8);
-            uVar9    = *puVar11;
-            switch (uVar9) {
+            *cur = p->unk_08;
+            switch (*cur) {
                 case 0:
-                    func_020a5240(0x11);
-                    return;
+                    func_020a5240(17);
+                    break;
                 case 1:
                     func_020ae5ac();
-                    return;
+                    break;
                 case 2:
-                    func_020a5240(0x15);
-                    return;
+                    func_020a5240(21);
+                    break;
                 case 3:
-                    uVar9 = func_020a5240(0x10);
-                default:
-                    return;
+                    func_020a5240(16);
+                    break;
             }
-        }
-        default:
-            return;
+            break;
     }
 }

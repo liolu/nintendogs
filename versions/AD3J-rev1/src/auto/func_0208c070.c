@@ -1,54 +1,69 @@
-/* compiler: 1.2/base */
-/* func_02088928 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* from func_0208c0d8 of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
+/* FS_StartOverlay (NitroSDK): checks the digest of a downloaded overlay, decompresses it and runs its static constructors. */
 #include "ctx.h"
 
-extern u32 data_0214a5ac;
-extern u32 data_0214a5ac;
-extern u32 func_0208c564(u8 *p);
-extern u32 func_0208c190(u8 *a, u8 *b, u32 c);
-extern void func_0206e124(u8 *p, u32 v, u32 n);
-extern void func_02081288(void);
-extern void func_02000914(u32 a);
-extern void func_02080858(u32 a, u32 b);
+typedef void (*FSOverlayInitFunc)(void);
 
-void func_0208c070(u8 *param_1) {
-    u32 uVar2;
-    s32 bVar1;
-    u32 *puVar4;
-    u32 *puVar3;
-    s32 diff;
-    s32 q;
-    u32 *tbl;
+typedef struct {
+    u32 id;
+    u8 *ramAddress;
+    u32 ramSize;
+    u32 bssSize;
+    FSOverlayInitFunc *initStart;
+    FSOverlayInitFunc *initEnd;
+    u32 fileId;
+    u32 compressedSize : 24;
+    u32 flags : 8;
+    u32 target;
+    u32 offset;
+    u32 length;
+} FSOverlayInfo;
 
-    uVar2 = func_0208c564(param_1);
-    if (*(vu16 *) 0x027ffc40 == 2) {
-        bVar1 = 0;
-        if ((param_1[0x1f] & 2) != 0) {
-            tbl  = (u32 *) &data_0214a5ac;
-            diff = (s32) &data_0214a5ac - (s32) &data_0214a5ac;
-            q    = diff / 20;
-            if (*(u32 *) param_1 < (u32) q) {
-                bVar1 = func_0208c190((u8 *) &data_0214a5ac + *(u32 *) param_1 * 20, *(u8 **) (param_1 + 4), uVar2);
+typedef enum MIProcessor {
+    MI_PROCESSOR_ARM9,
+    MI_PROCESSOR_ARM7
+} MIProcessor;
+extern void func_02083ec4(MIProcessor, void *, u32, u32);
+extern u8 data_0214a5ac[];
+extern u8 SDK_OVERLAY_DIGEST_END[];
+
+static inline u32 Size(const FSOverlayInfo *i) {
+    return i->ramSize;
+}
+void func_0208c070(FSOverlayInfo *info) {
+    u32 size = func_0208c564(info);
+
+    if (*(u16 *) 0x027ffc40 == 2) {
+        BOOL valid = FALSE;
+
+        if (info->flags & 2) {
+            if (info->id < (SDK_OVERLAY_DIGEST_END - data_0214a5ac) / 20) {
+                valid = func_0208c190(data_0214a5ac + info->id * 20, info->ramAddress, size);
             }
         }
-        if (bVar1 == 0) {
-            func_0206e124(*(u8 **) (param_1 + 4), 0, uVar2);
+        if (!valid) {
+            func_0206e124(info->ramAddress, 0, size);
             func_02081288();
             return;
         }
     }
-    if ((param_1[0x1f] & 1) != 0) {
-        func_02000914(*(u32 *) (param_1 + 4) + uVar2);
+
+    if (info->flags & 1) {
+        func_02000914(info->ramAddress + size);
     }
-    func_02080858(*(u32 *) (param_1 + 4), *(u32 *) (param_1 + 8));
-    puVar4 = *(u32 **) (param_1 + 16);
-    puVar3 = *(u32 **) (param_1 + 20);
-    if (puVar4 < puVar3) {
-        do {
-            if (*puVar4 != 0) {
-                ((void (*)(void)) *puVar4)();
+    func_02080858(info->ramAddress, info->ramSize);
+    func_02083ec4(info->target == MI_PROCESSOR_ARM9 ? MI_PROCESSOR_ARM9 : MI_PROCESSOR_ARM7, info->ramAddress, info->offset,
+                  Size(info));
+
+    {
+        FSOverlayInitFunc *p   = info->initStart;
+        FSOverlayInitFunc *end = info->initEnd;
+
+        for (; p < end; p++) {
+            if (*p != NULL) {
+                (**p)();
             }
-            puVar4 = puVar4 + 1;
-        } while (puVar4 < puVar3);
+        }
     }
 }

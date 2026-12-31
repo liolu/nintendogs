@@ -1,57 +1,70 @@
-/* compiler: 1.2/base */
-/* func_0211524c from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-extern u8 *data_02153740;
-extern u8 data_02124ad8[];
-extern s32 func_02003964(void);
-extern void func_020a3a70(s32, s32, s32);
-extern void func_020a43f8(void);
+#include "globals.h"
 
-void func_020bb558(s32 *p) {
-    u32 q;
-    s32 idx;
-    s16 v;
-    u32 uVar1;
-    s32 x;
-    s32 iVar5;
-    u32 t;
+typedef struct {
+    u8 pad_0[0xbc];
+    s32 unk_bc;
+    u8 pad_c0[0xb3e8];
+    s32 unk_b4a8;
+    s32 unk_b4ac;
+    u8 pad_b4b0[0x1390];
+} Unk1;
 
-    if (p[0xbd] != 0) {
-        if (*p > 0x19) {
-            goto c0;
+typedef struct {
+    s32 unk_00;
+    u8 pad_4[0x2f0];
+    s32 unk_2f4;
+    s32 unk_2f8;
+    s32 unk_2fc;
+    s32 unk_300;
+} Obj;
+M2C_UNK func_020a3a70(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK func_02003964(void);                        /* extern */
+void func_020a43f8(void);                           /* extern */
+void func_020bdb00(M2C_UNK);
+void func_020af728(M2C_UNK);
+s32 func_021060d4(M2C_UNK);
+void func_020b8b0c(M2C_UNK, M2C_UNK, M2C_UNK);
+void func_020bb558(Obj *arg0) {
+    u16 angle;
+    s16 sin;
+    s32 v;
+    s32 a;
+    s32 b;
+
+    if (arg0->unk_2f4 != 0) {
+        if ((s32) arg0->unk_00 < 0x19) {
+            func_020a3a70(2, 8, 1);
+            angle         = (u16) ((((u32) (arg0->unk_00 << 16)) >> 1) / 25 + 0xC000);
+            sin           = *(s16 *) (((char *) data_02124ad8) + ((angle >> 4) * 4));
+            v             = (s32) (((u32) ((sin + 0x1000) * 12) << 4) >> 16);
+            a             = v << 7;
+            b             = v * -192;
+            arg0->unk_2f8 = a / 25;
+            arg0->unk_2fc = b / 25;
+            arg0->unk_00  = arg0->unk_00 + 1;
+            return;
         }
-        func_020a3a70(2, 8, 1);
-        t       = (u32) (*p << 16) >> 1;
-        q       = t / 25u;
-        idx     = (s32) (u16) (q + 0xc000) >> 4;
-        v       = *(s16 *) (data_02124ad8 + idx * 4);
-        uVar1   = (((u32) ((s32) v + 0x1000) * 12) << 4) >> 16;
-        iVar5   = uVar1 * -0xc0;
-        x       = (s32) (uVar1 << 7);
-        p[0xbe] = x / 25;
-        p[0xbf] = iVar5 / 25;
-        *p      = *p + 1;
-        return;
-    c0:
-        *(s32 *) (data_02153740 + 0xb4a8) = 1;
-        *(s32 *) (data_02153740 + 0xb4ac) = 1;
+        ((Unk1 *) data_02153740)->unk_b4a8 = 1;
+        ((Unk1 *) data_02153740)->unk_b4ac = 1;
         func_020a3a70(2, 8, 0);
-        p[0xbd] = 0;
-        p[0xc0] = 1;
+        arg0->unk_2f4 = 0;
+        arg0->unk_300 = 1;
         func_020a43f8();
         return;
     }
-    if (*p < 16) {
-        *p = *p + 1;
+    if ((s32) arg0->unk_00 < 0x10) {
+        arg0->unk_00 = arg0->unk_00 + 1;
         return;
     }
-    if (*(s32 *) (data_02153740 + 0xbc) == 4) {
+    if (((Unk1 *) data_02153740)->unk_bc == 4) {
         func_020a43f8();
         return;
     }
-    if (func_02003964()) {
-        func_020a43f8();
+    if (func_02003964() == 0) {
+        return;
     }
-    return;
+    func_020a43f8();
 }

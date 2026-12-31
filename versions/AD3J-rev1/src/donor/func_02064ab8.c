@@ -1,119 +1,92 @@
-/* compiler: 1.2/base -pragma "opt_propagation off" -pragma "opt_common_subs off" */
-/* func_0208aba0 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
-
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef int s32;
+typedef int BOOL;
 extern void func_02063b64(void);
 extern void func_02063b50(void);
+typedef struct {
+    u16 wave[2];
+    u8 key;
+    u8 attack;
+    u8 decay;
+    u8 sustain;
+    u8 release;
+    u8 pan;
+} SndInstParam;
+typedef struct {
+    u8 type;
+    u8 padding_;
+    SndInstParam param;
+} SndInstData;
+typedef struct {
+    u8 fileHeader[0x10];
+    u8 blockHeader[8];
+    u32 waveArcLink[8];
+    u32 instCount;
+    u32 instOffset[1];
+} SndBankData;
+typedef struct {
+    u8 min;
+    u8 max;
+    SndInstData instOffset[1];
+} SndDrumSet;
+typedef struct {
+    u8 key[8];
+    SndInstData instOffset[1];
+} SndKeySplit;
 
-s32 func_02064ab8(u8 *p1, s32 p2, s32 p3, u16 *p4) {
-    u32 uVar4;
-    u8 *q;
-    u32 uVar3;
-    s32 iv6;
-    u8 b;
-    u8 h16;
-    u16 t0;
-    u16 t1;
+BOOL func_02064ab8(const SndBankData *bank, int prgNo, int key, SndInstData *inst) {
+    u32 instOffset;
+    int index;
 
-    if (p2 < 0) {
+    if (prgNo < 0) {
         return 0;
     }
     func_02063b64();
-    if ((u32) p2 < *(u32 *) (p1 + 0x38)) {
-        goto cont;
+    if ((u32) prgNo >= bank->instCount) {
+        func_02063b50();
+        return 0;
     }
-    func_02063b50();
-    return 0;
-cont:
-    uVar4      = *(u32 *) (p1 + p2 * 4 + 0x3c);
-    *(u8 *) p4 = (u8) uVar4;
-    switch (*(u8 *) p4) {
-        case 0:
-            break;
+    instOffset = bank->instOffset[prgNo];
+    inst->type = (u8) instOffset;
+    switch (inst->type) {
         case 1:
         case 2:
         case 3:
         case 4:
-        case 5:
-            q     = p1 + (uVar4 >> 8);
-            t0    = *(u16 *) (p1 + (uVar4 >> 8));
-            t1    = *(u16 *) (q + 2);
-            p4[1] = t0;
-            p4[2] = t1;
-            t0    = *(u16 *) (q + 4);
-            t1    = *(u16 *) (q + 6);
-            p4[3] = t0;
-            p4[4] = t1;
-            p4[5] = *(u16 *) (q + 8);
-            goto ok;
-        case 16:
-            q     = p1 + (uVar4 >> 8);
-            h16   = *(u8 *) (q + 1);
-            uVar3 = *(u8 *) (p1 + (uVar4 >> 8));
-            if (p3 < (s32) uVar3) {
-                goto f16;
-            }
-            if (p3 <= (s32) h16) {
-                goto ok16;
-            }
-        f16:
-            func_02063b50();
-            return 0;
-        ok16:
-            q     = q + (p3 - uVar3) * 12;
-            t0    = *(u16 *) (q + 2);
-            t1    = *(u16 *) (q + 4);
-            p4[0] = t0;
-            p4[1] = t1;
-            t0    = *(u16 *) (q + 6);
-            t1    = *(u16 *) (q + 8);
-            p4[2] = t0;
-            p4[3] = t1;
-            t0    = *(u16 *) (q + 10);
-            t1    = *(u16 *) (q + 12);
-            p4[4] = t0;
-            p4[5] = t1;
-            goto ok;
-        case 17:
-            q   = p1 + (uVar4 >> 8);
-            iv6 = 0;
-            b   = *(u8 *) q;
-            if (p3 <= (s32) b) {
-                goto f17;
-            }
-        lp17:
-            iv6 = iv6 + 1;
-            if (iv6 < 8) {
-                goto bd17;
-            }
-            func_02063b50();
-            return 0;
-        bd17:
-            b = *(u8 *) (q + iv6);
-            if (p3 > (s32) b) {
-                goto lp17;
-            }
-        f17:
-            q     = q + iv6 * 12;
-            t0    = *(u16 *) (q + 8);
-            t1    = *(u16 *) (q + 10);
-            p4[0] = t0;
-            p4[1] = t1;
-            t0    = *(u16 *) (q + 12);
-            t1    = *(u16 *) (q + 14);
-            p4[2] = t0;
-            p4[3] = t1;
-            t0    = *(u16 *) (q + 16);
-            t1    = *(u16 *) (q + 18);
-            p4[4] = t0;
-            p4[5] = t1;
-            goto ok;
-        default:
+            inst->param = *(const SndInstParam *) ((const u8 *) bank + (instOffset >> 8));
             break;
+        case 16: {
+            const SndDrumSet *set = (const SndDrumSet *) ((const u8 *) bank + (instOffset >> 8));
+            u8 min                = set->min;
+            u8 max                = set->max;
+            if (key < min || key > max) {
+                func_02063b50();
+                return 0;
+            }
+            *inst = set->instOffset[key - min];
+            break;
+        }
+        case 17: {
+            const SndKeySplit *split = (const SndKeySplit *) ((const u8 *) bank + (instOffset >> 8));
+            index                    = 0;
+            while (key > split->key[index]) {
+                index++;
+                if (index >= 8) {
+                    func_02063b50();
+                    return 0;
+                }
+            }
+            *inst = split->instOffset[index];
+            break;
+        }
+        case 0:
+        default:
+            func_02063b50();
+            return 0;
     }
-    func_02063b50();
-    return 0;
-ok:
     func_02063b50();
     return 1;
 }

@@ -1,7 +1,9 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_strength_reduction off" -pragma "opt_common_subs off" -pragma
  * "opt_loop_invariants off" */
-/* func_02039d08 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_02039ac8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+extern s8 data_02149e1c[][12];
 
 typedef struct {
     u16 kind;
@@ -10,9 +12,9 @@ typedef struct {
 } Rec;
 
 typedef struct {
-    u8 pad00[0x13];
+    u8 unk_00[0x13];
     u8 f13;
-    u8 pad14[4];
+    u8 unk_14[4];
     s16 param[18];
     s16 base[10];
     s16 cur[10];
@@ -30,22 +32,22 @@ typedef struct {
 } Stats;
 
 typedef struct {
-    u8 pad00[0x88];
+    u8 unk_00[0x88];
     s8 slot;
-    u8 pad89[4];
-    u8 f8d;
-    s8 f8e;
-    u8 pad8f[0xd2 - 0x8f];
+    u8 unk_89[2];
     u8 dirty;
-    u8 padd3[0xe8 - 0xd3];
-    s16 fea;
-    u8 padec[0x10c - 0xec];
-    u16 f10c;
-    u8 pad10e[0x114 - 0x10e];
-    s16 f114;
-    u8 pad116[0x13e - 0x116];
-    s16 f13e;
-    u8 pad140[0x9e4 - 0x140];
+    u8 pad8c[0xa6 - 0x8c];
+    u8 fa6;
+    s8 fa7;
+    u8 pada8[0xe8 - 0xa8];
+    s16 fe8;
+    u8 padea[0x11a - 0xea];
+    u16 f11a;
+    u8 pad11c[0x122 - 0x11c];
+    s16 f122;
+    u8 pad124[0x146 - 0x124];
+    s16 f146;
+    u8 pad148[0x9e4 - 0x148];
     Stats *so;
 } Dog;
 
@@ -72,7 +74,7 @@ typedef struct {
 } Item;
 
 typedef struct {
-    u32 pad;
+    u32 unk_00;
     Item *items[7];
     s16 count;
 } ItemTab;
@@ -85,7 +87,6 @@ extern u16 *data_02153708;
 extern Clock *data_0214b150;
 extern T5 data_02138360;
 extern ItemTab *data_02156080;
-extern s8 data_02149e1c[][12];
 extern Game *data_0214b484;
 extern u8 *data_021377bc[];
 extern u8 data_02133928[][5];
@@ -366,7 +367,7 @@ void func_020397a8(Dog *p) {
         if (h < 0) {
             h += 24;
         }
-        if ((s16) (h * 60 + m) < tab.w[p->f8e]) {
+        if ((s16) (h * 60 + m) < tab.w[p->fa7]) {
             SetParam(p, 2, so->param[2] + 1000);
         } else {
             SetParam(p, 2, so->param[2] + 100);
@@ -405,10 +406,10 @@ void func_020397a8(Dog *p) {
         }
     }
 
-    p->f114++;
-    if (p->f114 >= 60) {
+    p->f122++;
+    if (p->f122 >= 60) {
         s16 i;
-        p->f114 = 0;
+        p->f122 = 0;
         for (i = 0; i < 6; i++) {
             s16 v;
             s32 id = i + 8;
@@ -453,7 +454,7 @@ void func_020397a8(Dog *p) {
     }
 
     {
-        Item *e = GetItem(p->f13e - 3);
+        Item *e = GetItem(p->f146 - 3);
         if (e != NULL) {
             s32 i;
             for (i = 0; i < 5; i = (s16) (i + 1)) {
@@ -480,36 +481,36 @@ void func_020397a8(Dog *p) {
                 bi   = j;
             }
         }
-        p->f8e = bi;
-        p->f8d = p->f8e;
+        p->fa7 = bi;
+        p->fa6 = p->fa7;
     }
 
     switch (p->so->f72) {
         case 0:
         case 1:
         case 2:
-            if (p->f8e != 3 && p->f8e != 4) {
-                p->f8d = 5;
+            if (p->fa7 != 3 && p->fa7 != 4) {
+                p->fa6 = 5;
             } else {
-                p->f8d = 7;
+                p->fa6 = 7;
             }
             break;
         case 3:
         case 4:
-            if (p->f8e != 3 && p->f8e != 4) {
-                p->f8d = 6;
+            if (p->fa7 != 3 && p->fa7 != 4) {
+                p->fa6 = 6;
             } else {
-                p->f8d = 8;
+                p->fa6 = 8;
             }
             break;
     }
 
-    if (p->fea >= 944 && p->fea <= 951) {
+    if (p->fe8 >= 944 && p->fe8 <= 951) {
         SetParam(p, 11, GetParam(p, 11) + 50);
     }
 
-    if (p->f10c != 0) {
-        p->f10c--;
+    if (p->f11a != 0) {
+        p->f11a--;
     }
 
     {

@@ -1,4 +1,4 @@
-/* compiler: 1.2/base -pragma "opt_lifetimes off" */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_lifetimes off" */
 /* func_02109b84 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
@@ -95,7 +95,7 @@ void func_020b0478(u8 *param_1) {
                 return;
             }
             *(s32 *) (param_1 + 0x8c8) = 1;
-            *(s32 *) (param_1 + 0x244) = 1;
+            *(s32 *) (param_1 + 0x244) = 0;
             return;
         case 5:
             func_020ab54c(param_1, 0x1e);

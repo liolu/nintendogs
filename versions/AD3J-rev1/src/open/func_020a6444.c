@@ -1,90 +1,82 @@
-/* compiler: 1.2/base */
-/* func_02113fec from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-extern u8 *data_02153740;
-extern u8 data_0214b024[];
-extern void func_020bdaf4(u8 *p);
-extern s32 func_020b86c0(s32 a, s32 b, s32 c);
-extern s32 func_020bdca0(u8 *p, s32 a, s32 b);
-extern void func_020ab3fc(void);
-extern void func_020af728(s32 a);
+#include "globals.h"
 
-void func_020a6444(u8 *param_1) {
-    u8 *Q;
-    u8 *R;
-    s32 iVar1;
-    s32 a;
-    s32 b;
+extern s32 data_0213bf48;
+extern s32 data_0213bf38;
+extern s32 data_0213bf30;
+extern s32 data_0213bf28;
+extern s32 data_0213bf40;
 
-    Q = *(u8 **) &data_02153740;
-    Q = Q + 0x4000;
-    if (*(s32 *) (Q + 0x8b8) == 1) {
-        func_020bdaf4(param_1 + 8);
-        func_020bdaf4(param_1 + 0x44);
-        func_020bdaf4(param_1 + 0x80);
+typedef struct {
+    u8 unk_00[0x1d0];
+    M2C_UNK unk_1d0;
+} Unk2;
+
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u16 unk_02;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x34d0];
+    s32 unk_34d0;
+    u8 pad_34d4[0x1390];
+} Obj;
+M2C_UNK func_020b86c0(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 func_020bdca0(void *, s32, s32);
+void func_020ab3fc(void);
+extern void *data_02153740;
+
+void func_020a6444(Unk2 *arg0) {
+    s32 var_r7;
+    s32 var_r6;
+    s32 b0;
+    s32 b1;
+    s32 ret;
+
+    if (((Obj *) data_02153740)->unk_34d0 == 0) {
         return;
     }
-    if (*(s32 *) (Q + 0x860) == 0) {
+    if (!(((Unk1 *) &data_0214b024)->unk_02 & 2)) {
         return;
     }
-    if ((*(u16 *) (data_0214b024 + 2) & 2) == 0) {
-        return;
+    b0     = ((Unk1 *) &data_0214b024)->unk_00;
+    b1     = ((Unk1 *) &data_0214b024)->unk_01;
+    var_r7 = (s16) b0;
+    var_r6 = (s16) b1;
+    ret    = func_020b86c0(2, var_r7, var_r6);
+    switch (ret) {
+        case 3:
+            func_020bdca0((void *) ((s32) arg0 + 0xB8), var_r7, var_r6);
+            func_020ab3fc();
+            arg0->unk_1d0 = (M2C_UNK) &data_0213bf48;
+            break;
+        case 4:
+            func_020bdca0((void *) ((s32) arg0 + 0xF4), var_r7, var_r6);
+            func_020ab3fc();
+            arg0->unk_1d0 = (M2C_UNK) &data_0213bf38;
+            break;
+        case 1:
+            func_020bdca0((void *) ((s32) arg0 + 0x4), var_r7, var_r6);
+            func_020ab3fc();
+            arg0->unk_1d0 = (M2C_UNK) &data_0213bf30;
+            break;
+        case 0:
+            func_020bdca0((void *) ((s32) arg0 + 0x40), var_r7, var_r6);
+            func_020ab3fc();
+            arg0->unk_1d0 = (M2C_UNK) &data_0213bf28;
+            break;
+        case 2:
+            func_020bdca0((void *) ((s32) arg0 + 0x7C), var_r7, var_r6);
+            func_020ab3fc();
+            arg0->unk_1d0 = (M2C_UNK) &data_0213bf40;
+            break;
+        default:
+            M2C_FIELD((s8 *) data_02153740, s32 *, 0x950)  = 6;
+            M2C_FIELD((s8 *) data_02153740, s32 *, 0x3530) = 6;
+            break;
     }
-    a     = (s16) (s32) data_0214b024[0] + 0;
-    b     = (s16) (s32) data_0214b024[1] + 0;
-    iVar1 = func_020b86c0(2, a, b);
-    if (iVar1 < 0) {
-        R                    = data_02153740 + 0x1000;
-        *(s32 *) (R + 0xd70) = -1;
-        return;
-    }
-    if (iVar1 == 0) {
-        goto c0;
-    }
-    if (iVar1 == 1) {
-        goto c1;
-    }
-    if (iVar1 == 2) {
-        goto c2;
-    }
-    return;
-c0:
-    if (func_020bdca0(param_1 + 8, a, b) == 0) {
-        return;
-    }
-    func_020ab3fc();
-    if (param_1 + 8 != param_1 + 0x44) {
-        func_020bdaf4(param_1 + 0x44);
-    }
-    if (param_1 + 8 != param_1 + 0x80) {
-        func_020bdaf4(param_1 + 0x80);
-    }
-    func_020af728(0);
-    return;
-c1:
-    if (func_020bdca0(param_1 + 0x44, a, b) == 0) {
-        return;
-    }
-    func_020ab3fc();
-    if (param_1 + 0x44 != param_1 + 8) {
-        func_020bdaf4(param_1 + 8);
-    }
-    if (param_1 + 0x44 != param_1 + 0x80) {
-        func_020bdaf4(param_1 + 0x80);
-    }
-    func_020af728(0);
-    return;
-c2:
-    if (func_020bdca0(param_1 + 0x80, a, b) == 0) {
-        return;
-    }
-    func_020ab3fc();
-    if (param_1 + 0x80 != param_1 + 8) {
-        func_020bdaf4(param_1 + 8);
-    }
-    if (param_1 + 0x80 != param_1 + 0x44) {
-        func_020bdaf4(param_1 + 0x44);
-    }
-    func_020af728(0);
 }

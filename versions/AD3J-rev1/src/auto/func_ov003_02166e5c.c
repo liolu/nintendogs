@@ -1,54 +1,61 @@
-/* compiler: 1.2/base */
-/* func_ov004_0216b280 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-extern u32 *data_0214b484;
-extern void func_0203e280(int, int, int);
-extern int func_02034c88(int);
-extern void func_02026420(int);
-extern void func_02026420(int);
+#include "globals.h"
 
-void func_ov003_02166e5c(int param_1) {
-    u32 uVar2;
-    u32 uVar1;
+typedef struct {
+    u8 pad_0[0x490];
+    s32 unk_490;
+} Obj;
 
-    uVar2          = *data_0214b484 * 0x10dcd + 1;
-    *data_0214b484 = uVar2;
-    switch ((u16) (((u32) uVar2 << 16) >> 29)) {
+void func_0203e280(void *, s32, s32);
+s32 func_02034c88(void *);
+void func_02026420(void *);
+void func_02026420(void *);
+
+void func_ov003_02166e5c(void *arg0) {
+    Obj *a;
+    u32 v;
+    u16 idx;
+    s32 t;
+
+    a              = (Obj *) arg0;
+    v              = *data_0214b484 * 0x10DCD + 1;
+    idx            = (u16) (((u32) (v << 16)) >> 29);
+    *data_0214b484 = v;
+    switch (idx) {
         case 0:
-            func_0203e280(param_1, 0, 0x111);
-            uVar1 = func_02034c88(param_1);
-            func_0203e280(param_1, 3, uVar1);
-            func_02026420(param_1);
-            *(u32 *) (param_1 + 0x490) = 1;
+            func_0203e280(arg0, 0, 0x111);
+            t = func_02034c88(arg0);
+            func_0203e280(arg0, 3, t);
+            func_02026420(arg0);
+            a->unk_490 = 1;
             return;
         case 1:
-            func_0203e280(param_1, 0, 0x164);
-            func_0203e280(param_1, 3, 0);
-            func_02026420(param_1);
-            *(u32 *) (param_1 + 0x490) = 2;
+            func_0203e280(arg0, 0x0, 0x17f);
+            func_0203e280(arg0, 3, 0);
+            func_02026420(arg0);
+            a->unk_490 = 2;
             return;
-        case 2:
-        case 3:
-        case 4:
-            break;
         case 5:
-            func_0203e280(param_1, 0, 0x17f);
-            func_0203e280(param_1, 3, 0);
-            func_02026420(param_1);
-            *(u32 *) (param_1 + 0x490) = 6;
+            func_0203e280(arg0, 0, 0x164);
+            func_0203e280(arg0, 3, 0);
+            func_02025dfc(arg0);
+            a->unk_490 = 6;
             return;
         case 6:
-            func_0203e280(param_1, 0, 0x167);
-            func_0203e280(param_1, 3, 0);
-            func_02026420(param_1);
-            *(u32 *) (param_1 + 0x490) = 7;
+            func_0203e280(arg0, 0x0, 0x167);
+            func_0203e280(arg0, 3, 0);
+            func_02026420(arg0);
+            a->unk_490 = 7;
             return;
         case 7:
-            func_0203e280(param_1, 0, 0x168);
-            func_0203e280(param_1, 3, 0);
-            func_02026420(param_1);
-            *(u32 *) (param_1 + 0x490) = 8;
+            func_0203e280(arg0, 0, 0x168);
+            func_0203e280(arg0, 3, 0);
+            func_02026420(arg0);
+            a->unk_490 = 8;
             return;
+        default:
+            break;
     }
 }

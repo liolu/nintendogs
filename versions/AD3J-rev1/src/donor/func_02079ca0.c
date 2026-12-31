@@ -1,99 +1,150 @@
-/* compiler: 1.2/base */
-/* func_020792d0 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
-
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* getTransDataEx_ from https://github.com/RonyxDumb/mkds src/arm9/02013c78_func_02013c78.c (license: none), reused by
+ * tools/donor_match.py */
+typedef unsigned char u8;
+typedef unsigned short int u16;
+typedef unsigned long u32;
+typedef signed short int s16;
+typedef signed long s32;
 typedef s32 fx32;
 typedef s16 fx16;
+extern s32 FX_Whole(fx32 v);
+static inline s32 FX_Whole(fx32 v) {
+    return (s32) (v >> 12);
+}
+extern const u16(*ctrdgi_fl_maxtime);
 typedef struct {
-    u32 header;
+    u8 category0;
+    u8 revision;
+    u16 category1;
+} NNSG3dResAnmHeader;
+typedef enum {
+    NNS_G3D_JNTANM_TINFO_STEP_1            = 0x00000000,
+    NNS_G3D_JNTANM_TINFO_STEP_2            = 0x40000000,
+    NNS_G3D_JNTANM_TINFO_STEP_4            = 0x80000000,
+    NNS_G3D_JNTANM_TINFO_FX16ARRAY         = 0x20000000,
+    NNS_G3D_JNTANM_TINFO_LAST_INTERP_MASK  = 0x1fff0000,
+    NNS_G3D_JNTANM_TINFO_STEP_MASK         = 0xc0000000,
+    NNS_G3D_JNTANM_TINFO_LAST_INTERP_SHIFT = 16,
+    NNS_G3D_JNTANM_TINFO_STEP_SHIFT        = 30
+} NNSG3dJntAnmTInfo;
+typedef enum {
+    NNS_G3D_JNTANM_OPTION_INTERPOLATION              = 0x01,
+    NNS_G3D_JNTANM_OPTION_END_TO_START_INTERPOLATION = 0x02
+} NNSG3dJntAnmOption;
+typedef struct {
+    NNSG3dResAnmHeader anmHeader;
     u16 numFrame;
     u16 numNode;
     u32 flag;
-} JntAnm;
+    u32 ofsRot3;
+    u32 ofsRot5;
+} NNSG3dResJntAnm;
+extern void func_02079ca0(fx32 *pVal, fx32 Frame, const u32 *pData, const NNSG3dResJntAnm *pJntAnm);
+void func_02079ca0(fx32 *pVal, fx32 Frame, const u32 *pData, const NNSG3dResJntAnm *pJntAnm) {
+    const void *pArray     = (const void *) ((const u8 *) pJntAnm + *(pData + 1));
+    NNSG3dJntAnmTInfo info = (NNSG3dJntAnmTInfo) *pData;
 
-void func_02079ca0(fx32 *pVal, fx32 Frame, const u32 *pData, const JntAnm *pJntAnm) {
-    const void *pArray;
-    fx32 remainder;
-    s32 shift;
-    fx32 v0;
-    u32 info;
-    fx32 v1;
-    u32 frame;
+    u32 last_interp;
     u32 idx;
-    s32 step;
+    fx32 remainder;
+    int step;
+    u32 step_shift;
+    s32 frame;
 
-    pArray = (const u8 *) pJntAnm + pData[1];
-    frame  = (u32) (Frame >> 12);
-    info   = pData[0];
+    ((void) 0);
+    ((void) 0);
+
+    frame = (u32) FX_Whole(Frame);
 
     if (frame == pJntAnm->numFrame - 1) {
-        if (info & 0xc0000000) {
-            if (info & 0x40000000) {
-                frame = (frame >> 1) + (frame & 1);
-            } else {
-                frame = (frame >> 2) + (frame & 3);
-            }
+
+        if (!(info & NNS_G3D_JNTANM_TINFO_STEP_MASK)) {
+            idx = frame;
+        } else if (info & NNS_G3D_JNTANM_TINFO_STEP_2) {
+            idx = (frame >> 1) + (frame & 1);
+        } else {
+            idx = (frame >> 2) + (frame & 3);
         }
-        if (pJntAnm->flag & 2) {
-            remainder = Frame & 0xfff;
-            if (info & 0x20000000) {
-                v0 = ((const fx16 *) pArray)[frame];
-                v1 = ((const fx16 *) pArray)[0];
+
+        if (pJntAnm->flag & NNS_G3D_JNTANM_OPTION_END_TO_START_INTERPOLATION) {
+            fx32 v0, v1;
+            remainder = Frame & (((fx32) 0x0000000000001000L) - 1);
+
+            if (info & NNS_G3D_JNTANM_TINFO_FX16ARRAY) {
+                const fx16 *p_fx16 = (const fx16 *) pArray;
+
+                v0 = *(p_fx16 + idx);
+                v1 = *p_fx16;
             } else {
-                v0 = ((const fx32 *) pArray)[frame];
-                v1 = ((const fx32 *) pArray)[0];
+                const fx32 *p_fx32 = (const fx32 *) pArray;
+
+                v0 = *(p_fx32 + idx);
+                v1 = *p_fx32;
             }
-            *pVal = v0 + ((remainder * (v1 - v0)) >> 12);
+
+            *pVal = v0 + (((v1 - v0) * remainder) >> 12);
+            return;
+        } else {
+            if (info & NNS_G3D_JNTANM_TINFO_FX16ARRAY) {
+                *pVal = *((const fx16 *) pArray + idx);
+            } else {
+                *pVal = *((const fx32 *) pArray + idx);
+            }
             return;
         }
-        if (info & 0x20000000) {
-            *pVal = ((const fx16 *) pArray)[frame];
-        } else {
-            *pVal = ((const fx32 *) pArray)[frame];
-        }
-        return;
     }
 
-    if (info & 0xc0000000) {
-        u32 last_interp = (info & 0x1fff0000) >> 16;
-        if (info & 0x40000000) {
-            if (frame >= last_interp) {
-                idx = last_interp >> 1;
-                goto step1;
-            }
-            idx       = frame >> 1;
-            remainder = Frame & 0x1fff;
-            step      = 2;
-            shift     = 1;
+    if (!(info & NNS_G3D_JNTANM_TINFO_STEP_MASK)) {
+        goto TRANS_EX_0;
+    }
+
+    last_interp = (info & NNS_G3D_JNTANM_TINFO_LAST_INTERP_MASK) >> NNS_G3D_JNTANM_TINFO_LAST_INTERP_SHIFT;
+
+    if (info & NNS_G3D_JNTANM_TINFO_STEP_2) {
+        if (frame >= last_interp) {
+            idx = (last_interp >> 1);
+            goto TRANS_EX_0_1;
         } else {
-            if (frame >= last_interp) {
-                idx = (frame >> 2) + (frame & 3);
-                goto step1;
-            }
-            idx       = frame >> 2;
-            remainder = Frame & 0x3fff;
-            step      = 4;
-            shift     = 2;
+            idx        = frame >> 1;
+            remainder  = Frame & (((fx32) 0x0000000000001000L) * 2 - 1);
+            step       = 2;
+            step_shift = 1;
+            goto TRANS_EX;
         }
     } else {
-        idx = frame;
-    step1:
-        remainder = Frame & 0xfff;
-        step      = 1;
-        shift     = 0;
+        if (frame >= last_interp) {
+            idx = (frame >> 2) + (frame & 3);
+            goto TRANS_EX_0_1;
+        } else {
+            idx        = frame >> 2;
+            remainder  = Frame & (((fx32) 0x0000000000001000L) * 4 - 1);
+            step       = 4;
+            step_shift = 2;
+            goto TRANS_EX;
+        }
+    }
+    ((void) 0);
+TRANS_EX_0:
+    idx = (u32) frame;
+TRANS_EX_0_1:
+    remainder  = Frame & (((fx32) 0x0000000000001000L) - 1);
+    step       = 1;
+    step_shift = 0;
+TRANS_EX: {
+    fx32 v0, v1;
+    if (info & NNS_G3D_JNTANM_TINFO_FX16ARRAY) {
+        const fx16 *p_fx16 = (const fx16 *) pArray;
+
+        v0 = *(p_fx16 + idx);
+        v1 = *(p_fx16 + idx + 1);
+    } else {
+        const fx32 *p_fx32 = (const fx32 *) pArray;
+
+        v0 = *(p_fx32 + idx);
+        v1 = *(p_fx32 + idx + 1);
     }
 
-    {
-        fx32 a, b;
-        if (info & 0x20000000) {
-            const fx16 *p = &((const fx16 *) pArray)[idx];
-            a             = ((const fx16 *) pArray)[idx];
-            b             = p[1];
-        } else {
-            const fx32 *p = &((const fx32 *) pArray)[idx];
-            a             = p[0];
-            b             = p[1];
-        }
-        *pVal = (a * step + ((remainder * (b - a)) >> 12)) >> shift;
-    }
+    *pVal = ((v0 * step) + (((v1 - v0) * remainder) >> 12)) >> step_shift;
+}
 }

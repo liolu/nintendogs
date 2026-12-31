@@ -1,18 +1,11 @@
-/* compiler: 1.2/base */
-/* func_02036510 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-extern u8 *data_0214b484;
+#include "globals.h"
 
-u32 func_01ffda04(u8 *param_1) {
-    s32 i = *(s8 *) (param_1 + 0x50);
-    if (i < 0) {
-        goto ret0;
+s32 func_01ffda04(s32 arg0) {
+    if ((arg0 < 0) || (arg0 >= 3)) {
+        return 0;
     }
-    if (i < 3) {
-    }
-ret0:
-    return 0;
-body:
-    return *(u32 *) (data_0214b484 + i * 4 + 0x50);
+    return M2C_FIELD((((s32) data_0214b484) + (arg0 * 4)), s32 *, 0x50);
 }

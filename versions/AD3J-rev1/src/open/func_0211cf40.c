@@ -1,24 +1,35 @@
-/* compiler: 1.2/b56 */
-/* func_020d3abc from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-extern u8 *data_021560e8;
-extern s32 func_02065a48(u8 *p);
+#include "globals.h"
 
-u8 func_0211cf40(u8 param_1) {
+typedef struct {
+    u8 pad_0[0x28];
+    s32 unk_28;
+    u8 pad_2c[0x1c];
+    s32 unk_48;
+} Obj;
+
+s32 func_02065a48(void *arg0);
+
+s32 func_0211cf40(u8 arg0) {
     u8 buf[0x9b8];
+    Obj *p;
 
-    if (data_021560e8 == NULL) {
-        return param_1;
+    if (data_021560e8 == 0) {
+        return arg0;
     }
     if (func_02065a48(buf) == 0) {
-        param_1 += 2;
+        arg0 += 2;
     } else {
-        param_1 += 1;
+        arg0 += 1;
     }
-    param_1 += 6;
-    if (*(s32 *) (data_021560e8 + 0x48) == 1 && *(s32 *) (data_021560e8 + 0x28) == 2) {
-        param_1 += 1;
+    arg0 += 6;
+    p = (Obj *) data_021560e8;
+    if (p->unk_48 == 1) {
+        if (p->unk_28 == 2) {
+            arg0 += 1;
+        }
     }
-    return (u8) (param_1 + 1);
+    return arg0;
 }

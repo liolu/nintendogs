@@ -1,93 +1,83 @@
-/* compiler: 1.2/base */
-/* func_02036138 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-typedef s32 fx32;
-typedef struct {
-    fx32 x;
-    fx32 y;
-    fx32 z;
-} VecFx32;
-
-typedef struct Dog {
-    u8 pad00[0x88];
-    s8 f88;
-    u8 pad89[2];
-    s8 f8b;
-    u8 pad8c;
-    s8 f8d;
-    u8 pad8e[0x146 - 0x8e];
-    s16 f13e;
-    s16 f140[2];
-    u8 pad144[0x114];
-    VecFx32 f260;
-    u8 pad26c[0x2a0 - 0x26c];
-    VecFx32 f2a0;
-    u8 pad2ac[0x2f4 - 0x2ac];
-    VecFx32 f2dc;
-    u8 pad2e8[0xd8];
-    VecFx32 f3b4;
-} Dog;
+#include "globals.h"
 
 typedef struct {
-    u8 pad00[0x50];
-    Dog *dogs[3];
-} DogMgr;
+    u8 pad_0[0x88];
+    s8 unk_88;
+    u8 pad_89[0x1b];
+    s8 unk_a4;
+    u8 pad_a5[0x1];
+    s8 unk_a6;
+    u8 pad_a7[0x9f];
+    s16 unk_146;
+} Obj;
 
-extern DogMgr *data_0214b484;
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+} Struct12;
 
-extern fx32 func_02009b24(const VecFx32 *a, const VecFx32 *b);
+typedef struct {
+    s32 x[3];
+} S12;
 
-static inline Dog *GetDog(s32 i) {
-    if (i < 0 || i >= 3) {
-        return NULL;
-    }
-    return data_0214b484->dogs[i];
-}
+s32 func_02009b24(s32 *arg0, s32 *arg1);
+void func_02035c60(Obj *arg0, s32 *arg1, s32 arg2, s32 arg3) {
+    void *p         = NULL;
+    s16 j           = 0;
+    s32 in_list     = 0;
+    s32 not_in_list = 1;
+    S12 vec;
+    S12 pos;
+    s32 i;
+    s32 d;
+    s32 skip;
 
-static inline BOOL NotInList(Dog *dog, s32 idx) {
-    s16 j;
-    for (j = 0; j < 2; j++) {
-        if (dog->f140[j] == (s16) idx) {
-            return FALSE;
-        }
-    }
-    return TRUE;
-}
-
-void func_02035c60(Dog *dog, s32 *best, BOOL check, BOOL copy) {
-    s16 i;
-
-    for (i = 0; i < 3; i++) {
-        Dog *other;
-        VecFx32 pos;
-        VecFx32 v;
-        s32 val;
-
-        if (i == dog->f88) {
+    for (i = 0; i < 3; i = (s16) (i + 1)) {
+        if (i == arg0->unk_88) {
             continue;
         }
-        other = GetDog(i);
-        if (other == NULL) {
+        if ((i < 0) || (i >= 3)) {
+            p = NULL;
+        } else {
+            p = M2C_FIELD((((u8 *) data_0214b484) + (i * 4)), void **, 0x50);
+        }
+        if (p == NULL) {
             continue;
         }
-        pos = other->f2dc;
-        v   = other->f260;
-        val = func_02009b24(&pos, &dog->f2a0) - 0xa000 -
-              (((fx32) (((s64) (v.x) * (v.x) + 0x800) >> 12)) + ((fx32) (((s64) (v.y) * (v.y) + 0x800) >> 12)) +
-               ((fx32) (((s64) (v.z) * (v.z) + 0x800) >> 12))) *
-                  10000;
-        if (dog->f8d == 0 && dog->f8b == 2) {
-            val -= 4096000;
+        vec = *(S12 *) ((u8 *) p + 0x2f4);
+        pos = *(S12 *) ((u8 *) p + 0x260);
+        d   = func_02009b24(vec.x, (s32 *) ((u8 *) arg0 + 0x2A0)) - 0xA000 -
+            0x2710 *
+                (((s32) (((s64) pos.x[0] * pos.x[0] + 0x800) >> 12)) + ((s32) (((s64) pos.x[1] * pos.x[1] + 0x800) >> 12)) +
+                 ((s32) (((s64) pos.x[2] * pos.x[2] + 0x800) >> 12)));
+        if (arg0->unk_a6 == 0 && arg0->unk_a4 == 2) {
+            d -= 0x3E8000;
         }
-        if (val < *best) {
-            if (!check || NotInList(dog, i)) {
-                *best     = val;
-                dog->f13e = i;
+        if (d >= *arg1) {
+            continue;
+        }
+        if (arg2 != 0) {
+            for (j = 0; j < 2; j = (s16) (j + 1)) {
+                if ((s16) i == *(s16 *) ((u8 *) arg0 + 0x148 + j * 2)) {
+                    skip = in_list;
+                    goto test;
+                }
             }
-            if (copy) {
-                dog->f3b4 = pos;
+            skip = not_in_list;
+        test:
+            if (!skip) {
+                goto copy;
             }
+        }
+        *arg1         = d;
+        arg0->unk_146 = i;
+    copy:
+        if (arg3 != 0) {
+            *(S12 *) ((u8 *) arg0 + 0x3d8) = vec;
         }
     }
 }

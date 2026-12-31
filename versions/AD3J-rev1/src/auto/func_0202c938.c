@@ -1,5 +1,5 @@
-/* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" -pragma "opt_common_subs off" */
-/* func_0202cd10 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" */
+/* func_0202cce4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 data_021386c4[];
@@ -43,7 +43,7 @@ u32 func_0202c938(u8 *param_1, s32 param_2) {
             goto C5;
         case 6:
             goto C6;
-        case 12:
+        case 7:
             goto C7;
         case 8:
             goto C8;
@@ -92,18 +92,17 @@ Lf4:
     func_02105dbc(5, r4);
     goto L14c;
 L104:
-    if (*(u16 *) (p + 242) != 28) {
-    }
+    goto L120;
+    goto L14c;
+    func_02105dbc(11, r4);
+L120:
     func_02105dbc(7, r4);
     goto L14c;
-L120:
-    goto L14c;
-    func_02105dbc(12, r4);
 L130:
     func_02105dbc(9, r4);
     goto L14c;
 L140:
-    func_02105dbc(0xb, r4);
+    func_02105dbc(11, r4);
 L14c:
     if (*(s8 *) (p + 136) != *(s8 *) (data_0214b484 + 12)) {
         goto L178;
@@ -115,7 +114,7 @@ L178:
     q                   = func_02106344() + 136;
     *(s32 *) (q + 0x6c) = 0;
 L188:
-    *(u16 *) (p + 256 + 0x46) = 10;
+    *(u16 *) (p + 256 + 70) = 10;
     func_ov002_021882a4(p, param_2);
     return 1;
 C5:

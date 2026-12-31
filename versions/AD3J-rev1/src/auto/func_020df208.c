@@ -1,17 +1,53 @@
-/* compiler: 1.2/base */
-/* func_020f15ec from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020be68c from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+#include "globals.h"
+
+extern u8 data_021465f4[];
+extern u8 data_02146600[];
+extern u8 data_0214660c[];
+
+typedef struct {
+    u8 pad_0[0x30];
+    s32 unk_30;
+    s32 unk_34;
+    s32 unk_38;
+} Unk4;
+
+typedef struct {
+    u8 pad_0[0x3c];
+    s32 unk_3c;
+} Unk3;
+
+typedef struct {
+    u8 pad_0[0x10];
+    u16 unk_10;
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0x8];
+    s32 unk_08;
+    s32 unk_0c;
+    u16 unk_10;
+    u8 pad_12[0x2];
+    s32 unk_14;
+    s32 unk_18;
+    u32 unk_1c;
+    u32 unk_20;
+    u8 *unk_24;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x1b0];
+    u32 unk_1b0;
+} Obj;
 
 typedef struct {
     s32 a;
     s32 b;
     s32 c;
 } T3;
-
-extern u8 *data_02154ca8;
-extern u8 data_021465f4[];
-extern u8 data_02146600[];
-extern u8 data_0214660c[];
 
 u8 *func_020c4ffc(u32 a);
 void func_020c5148(u32 a, u32 b);
@@ -23,10 +59,10 @@ void func_020df208(u8 *param_1, s32 param_2, s32 param_3) {
     T3 t0;
     T3 t1;
     T3 t2;
-    u8 *X;
-    u8 *P;
-    u8 *t;
-    u8 *S;
+    Obj *X;
+    Unk2 *P;
+    Unk4 *t;
+    Unk3 *S;
     s32 *q;
     s32 v12;
     s32 kind;
@@ -34,16 +70,16 @@ void func_020df208(u8 *param_1, s32 param_2, s32 param_3) {
     if (param_2 != 0) {
         goto L_328;
     }
-    X                      = param_1 + (s16) param_3 * 12;
-    *(u32 *) data_02154ca8 = *(u32 *) (X + 0x1b0);
+    X                      = (Obj *) (param_1 + (s16) param_3 * 12);
+    *(u32 *) data_02154ca8 = X->unk_1b0;
     t0                     = *(T3 *) data_021465f4;
     t1                     = *(T3 *) data_02146600;
     t2                     = *(T3 *) data_0214660c;
-    P                      = *(u8 **) (data_02154ca8 + 0x24);
-    if (P == 0) {
+    P                      = (Unk2 *) (((Unk1 *) data_02154ca8)->unk_24);
+    if ((u8 *) P == 0) {
         goto L_23c;
     }
-    kind = *(u16 *) (P + 0x10);
+    kind = P->unk_10;
     switch (kind) {
         case 2:
         case 14:
@@ -77,8 +113,7 @@ void func_020df208(u8 *param_1, s32 param_2, s32 param_3) {
         case 165:
         case 170:
         case 177:
-        case 178:
-        case 40:
+        case 0xb2:
             goto L_1f4;
         default:
             goto L_23c;
@@ -94,9 +129,9 @@ L_1f4:
     t2.b = ~628;
     t2.c = 0xe73;
 L_23c:
-    S                                        = *(u8 **) data_02154ca8;
-    *(s32 *) (S + 0x3c)                      = t0.a;
-    q                                        = (s32 *) (S + 0x3c);
+    S                                        = (Unk3 *) (*(u8 **) data_02154ca8);
+    S->unk_3c                                = t0.a;
+    q                                        = (s32 *) ((u8 *) S + 0x3c);
     q[1]                                     = t0.b;
     q[2]                                     = t0.c;
     q[3]                                     = t1.a;
@@ -105,24 +140,24 @@ L_23c:
     q[6]                                     = t2.a;
     q[7]                                     = t2.b;
     q[8]                                     = t2.c;
-    t                                        = func_020c4ffc(*(u32 *) (data_02154ca8 + 0x20));
-    v12                                      = *(s32 *) (data_02154ca8 + 0xc);
-    *(s32 *) (t + 0x30)                      = 0;
-    *(s32 *) (t + 0x34)                      = 0;
-    *(s32 *) (t + 0x38)                      = v12;
-    *(s32 *) (*(u8 **) data_02154ca8 + 0x34) = *(s32 *) (data_02154ca8 + 0x8);
+    t                                        = (Unk4 *) (func_020c4ffc(((Unk1 *) data_02154ca8)->unk_20));
+    v12                                      = ((Unk1 *) data_02154ca8)->unk_0c;
+    t->unk_30                                = 0;
+    t->unk_34                                = 0;
+    t->unk_38                                = v12;
+    *(s32 *) (*(u8 **) data_02154ca8 + 0x34) = ((Unk1 *) data_02154ca8)->unk_08;
     func_020c5148((u32) * (u8 **) data_02154ca8, 0x39ce);
     func_020c5184((u32) * (u8 **) data_02154ca8, 0x7fff);
     func_020c5134((u32) * (u8 **) data_02154ca8, 3);
-    if (*(u16 *) (data_02154ca8 + 0x10) == 0xffff) {
-        *(s32 *) (data_02154ca8 + 0x18) = 0;
+    if (((Unk1 *) data_02154ca8)->unk_10 == 0xffff) {
+        ((Unk1 *) data_02154ca8)->unk_18 = 0;
     } else {
-        func_020c2dd4(*(u32 *) (data_02154ca8 + 0x1c));
+        func_020c2dd4(((Unk1 *) data_02154ca8)->unk_1c);
     }
 L_328:
     if (param_2 != 2) {
         return;
     }
-    *(s32 *) (data_02154ca8 + 0x14) = 1;
-    *(u32 *) data_02154ca8          = 0;
+    ((Unk1 *) data_02154ca8)->unk_14 = 1;
+    *(u32 *) data_02154ca8           = 0;
 }

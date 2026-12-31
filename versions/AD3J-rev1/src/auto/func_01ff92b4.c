@@ -1,3 +1,4 @@
+/* compiler: 1.2/base -pragma "opt_propagation off" */
 #include "ctx.h"
 typedef struct {
     s32 x, y, z;

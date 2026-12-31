@@ -1,8 +1,8 @@
-/* compiler: 1.2/base -pragma "optimization_level 2" */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020f88cc from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 data_00001d08[];
+extern u8 data_00000978[];
 extern u8 data_02146cec[];
 extern u8 data_02146cfc[];
 extern u8 data_02146d0c[];
@@ -38,6 +38,7 @@ extern void func_020a3928(s32 a, u8 *b);
 extern void func_020b8b0c(u32 a, u32 b, u32 c);
 extern void func_020a3c40(u32 a, u32 b, u32 c, u32 d, u32 e);
 
+extern void func_020af728(s32 a);
 void func_020e641c(u8 *param_1) {
     u8 *r10;
     s32 i;
@@ -57,7 +58,7 @@ void func_020e641c(u8 *param_1) {
     u32 ret;
     u8 buf[12];
 
-    func_01ffda04((s16) * (s32 *) (param_1 + (u32) data_00001d08 + 4));
+    func_01ffda04((s16) * (s32 *) (param_1 + (u32) data_00000978 + 4));
     b                          = func_02028144();
     arr[0]                     = b + 2000;
     arr[1]                     = b + 0x7d8;
@@ -161,4 +162,5 @@ void func_020e641c(u8 *param_1) {
     *(u32 *) (*(u8 **) data_02153740 + 0xb000 + 0x4a8) = 3;
     *(u32 *) (*(u8 **) data_02153740 + 0xb000 + 0x4ac) = 0;
     func_020a3c40(65, (u32) data_02146d50, (u32) data_02146d68, (u32) data_02146d80, (u32) data_02146d84);
+    func_020af728(0);
 }

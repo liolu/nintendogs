@@ -1,13 +1,13 @@
-/* compiler: 1.2/base */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 /* func_020fae9c from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-typedef struct Obj {
-    u8 pad0[12];
+typedef struct {
+    u8 pad_0[0xc];
     s16 kind;
-    u8 pad1[0x8c - 14];
+    u8 pad_e[0x7e];
     s32 slot[4];
-    u8 pad2[0xb4 - 0x9c];
+    u8 pad_9c[0x18];
     s32 link;
 } Obj;
 
@@ -98,15 +98,9 @@ void func_020e8768(Obj *param_1) {
             func_020b5508(2, *local_134, local_148 + 9, info[0], info[1], info[2], 0, 0);
             switch (param_1->kind) {
                 case 0:
-                    if ((s16) puVar4[11] < 1) {
-                        psVar6 = func_020c6530(*(s32 *) ((u8 *) data_02154c3c + 4), 0x588, 0);
-                    } else if ((s16) puVar4[11] == 1) {
-                        psVar6 = func_020c6530(*(s32 *) ((u8 *) data_02154c3c + 4), 0x588, 1);
-                    } else {
-                        psVar6 = func_020c6530(*(s32 *) ((u8 *) data_02154c3c + 4), 0x588, 1);
-                    }
-                    sVar2 = *psVar6;
-                    iVar3 = local_100;
+                    psVar6 = func_020c6530(*(s32 *) ((u8 *) data_02154c3c + 4), 0x588, 0);
+                    sVar2  = *psVar6;
+                    iVar3  = local_100;
                     while (sVar2 != 0) {
                         local_a8[iVar3] = psVar6[iVar3];
                         sVar2           = psVar6[iVar3 + 1];
@@ -206,15 +200,9 @@ void func_020e8768(Obj *param_1) {
                     }
                     break;
                 case 2:
-                    if ((s16) puVar4[11] < 100) {
-                        psVar6 = func_020c6530(*(s32 *) ((u8 *) data_02154c3c + 4), 0x58a, 0);
-                    } else if ((s16) puVar4[11] == 100) {
-                        psVar6 = func_020c6530(*(s32 *) ((u8 *) data_02154c3c + 4), 0x58a, 1);
-                    } else {
-                        psVar6 = func_020c6530(*(s32 *) ((u8 *) data_02154c3c + 4), 0x58a, 2);
-                    }
-                    sVar2 = *psVar6;
-                    iVar3 = local_e8;
+                    psVar6 = func_020c6530(*(s32 *) ((u8 *) data_02154c3c + 4), 0x58a, 0);
+                    sVar2  = *psVar6;
+                    iVar3  = local_e8;
                     while (sVar2 != 0) {
                         local_a8[iVar3] = psVar6[iVar3];
                         sVar2           = psVar6[iVar3 + 1];

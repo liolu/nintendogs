@@ -1,6 +1,45 @@
-/* compiler: 1.2/base */
-/* func_ov003_0218b1dc from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov003_0218b1dc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+extern u16 data_ov002_02196330[];
+
+typedef struct {
+    u8 pad_0[0x5c];
+    u32 unk_5c;
+    u8 pad_60[0x8];
+    u32 unk_68;
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0x1c];
+    u8 *unk_1c;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0xa];
+    u16 unk_0a;
+    u8 pad_c[0x87];
+    s8 unk_93;
+    u8 pad_94[0x10];
+    s8 unk_a4;
+    u8 pad_a5[0x4b];
+    s16 unk_f0;
+    u8 pad_f2[0x16];
+    u16 unk_108;
+    u8 pad_10a[0x20];
+    u16 unk_12a;
+    u16 unk_12c;
+    u8 pad_12e[0x2];
+    u16 unk_130;
+    u8 pad_132[0x172];
+    s32 unk_2a4;
+    u8 pad_2a8[0x204];
+    s32 unk_4ac;
+    u8 pad_4b0[0x534];
+    u8 *unk_9e4;
+    u8 pad_9e8[0x4];
+} Obj;
 
 typedef struct {
     u32 a;
@@ -13,7 +52,6 @@ extern u8 *data_0214b480;
 extern u8 data_02150330[];
 extern s8 data_0213931d[];
 extern u8 *data_02153708;
-extern u16 data_ov002_02196330[];
 
 extern s32 func_01ff832c(s32 a, void *b, void *c, void *d);
 extern void func_02092f20(u8 *a, void *b);
@@ -64,8 +102,8 @@ void func_ov002_02186f80(u8 *p1, s32 p2, s32 p3, u32 p4, u32 p5) {
     if (p2 == 8) {
         goto L7c;
     }
-    if (*(s16 *) (p1 + 0xf0) == 4) {
-        *(T3 *) (p1 + 0x3d8) = *(T3 *) (*(u8 **) (data_02153720 + 0x1c) + 0x30);
+    if (((Obj *) p1)->unk_f0 == 4) {
+        *(T3 *) (p1 + 0x3d8) = *(T3 *) (((Unk1 *) data_02153720)->unk_1c + 0x30);
         goto L130;
     }
     func_02092f20(data_0214b480, p1 + 0x3d8);
@@ -77,41 +115,39 @@ L7c:
     flag                 = (p2 == 8);
     l0                   = *(vu32 *) (data_02150330 + 0x4c);
     l1                   = *(vu32 *) (data_02150330 + 0x58);
-    l2                   = *(vu32 *) (data_02150330 + 0x64);
-    l3                   = *(vu32 *) (data_02150330 + 0x50);
-    l4                   = *(vu32 *) (data_02150330 + 0x5c);
-    l5                   = *(vu32 *) (data_02150330 + 0x68);
+    l2                   = *(u32 *) (data_02150330 + 0x64);
+    l3                   = *(u32 *) (data_02150330 + 0x50);
+    l4                   = ((Unk2 *) data_02150330)->unk_5c;
+    l5                   = ((Unk2 *) data_02150330)->unk_68;
     loc[0]               = l0;
     loc[1]               = l1;
     loc[2]               = l2;
     loc[3]               = l3;
     loc[4]               = l4;
     loc[5]               = l5;
-    *(T3 *) (p1 + 0x3d8) = *(T3 *) (*(u8 **) (data_02153720 + 0x1c) + 0x30);
+    *(T3 *) (p1 + 0x3d8) = *(T3 *) (((Unk1 *) data_02153720)->unk_1c + 0x30);
     iVar2                = flag ? -0x5000 : 0x5000;
     func_01ff832c(iVar2, &loc[0], p1 + 0x3d8, p1 + 0x3d8);
     func_01ff832c(0x1000, &loc[3], p1 + 0x3d8, p1 + 0x3d8);
-    if (*(s8 *) (p1 + 0xa4) != 0) {
-        *(u16 *) (p1 + 0x108) = flag ? 0x6000 : -0x6000;
-    }
+    ((Obj *) p1)->unk_108 = flag ? 0x6000 : -0x6000;
 L130:
     func_ov002_02187df0(p1, 0);
-    *(u16 *) (p1 + 0x12a) = 1;
-    *(u16 *) (p1 + 0x12c) = 0;
+    ((Obj *) p1)->unk_12a = 1;
+    ((Obj *) p1)->unk_12c = 0;
     func_ov002_021879a8(p1, p2);
-    if (*(s16 *) (p1 + 0xf0) == 4) {
-        func_0203e280(p1, 3, ((s32) data_0213931d[*(u16 *) *(u8 **) (p1 + 0x9e4) * 100] + 8) << 16 >> 16);
+    if (((Obj *) p1)->unk_f0 == 4) {
+        func_0203e280(p1, 3, ((s32) data_0213931d[*(u16 *) ((Obj *) p1)->unk_9e4 * 100] + 8) << 16 >> 16);
         func_0203e280(p1, 2, 0);
     }
-    *(s32 *) (p1 + 0x4ac) = *(s32 *) (p1 + 0x4ac) + 1;
+    ((Obj *) p1)->unk_4ac = ((Obj *) p1)->unk_4ac + 1;
     bVar1                 = func_02022dd0(p1, 1);
     if (bVar1) {
         if (*(u16 *) data_02153708 != 17) {
-            iVar2 = func_020234c4(p1, (u16) (*(s16 *) (p1 + 0xf0) - 12), p1[0xc4]);
+            iVar2 = func_020234c4(p1, (u16) (((Obj *) p1)->unk_f0 - 12), p1[0xc4]);
             func_0203dc40(p1, iVar2);
             func_02028e80(p1, 14, (u8) (p2 + 1));
         } else {
-            iVar2 = func_020234c4(p1, (u16) (*(s16 *) (p1 + 0xf0) - 12), p1[0xc4]);
+            iVar2 = func_020234c4(p1, (u16) (((Obj *) p1)->unk_f0 - 12), p1[0xc4]);
             func_0203dc40(p1, iVar2);
             func_02028e80(p1, 14, 1);
         }
@@ -128,13 +164,13 @@ L130:
         func_0202f894(p1, p2);
         return;
     }
-    if (*(s32 *) (p1 + 0x2a4) <= 0 && func_0202986c(p1, p2, p5, uVar7) != 0) {
+    if (((Obj *) p1)->unk_2a4 <= 0 && func_0202986c(p1, p2, p5, uVar7) != 0) {
         return;
     }
     if (p1[0xc5] != 0 && func_02022da8(p1, p3, p4) != 0) {
-        *(u16 *) (p1 + 0x130) = *(u16 *) (p1 + 0x130) + 1;
+        ((Obj *) p1)->unk_130 = ((Obj *) p1)->unk_130 + 1;
         iVar2                 = func_02022b78(p1);
-        if (*(u16 *) (p1 + 0x10a) <= iVar2) {
+        if ((*(u16 *) ((u8 *) (p1) + 0x10a)) <= iVar2) {
             return;
         }
         if (*(u16 *) data_02153708 == 17) {
@@ -166,10 +202,10 @@ L130:
     if (*(u16 *) data_02153708 == 10) {
         uVar6 -= 0x78;
     }
-    if (*(u16 *) (p1 + 0x10a) <= uVar6) {
+    if ((*(u16 *) ((u8 *) (p1) + 0x10a)) <= uVar6) {
         return;
     }
-    if (*(volatile s8 *) (p1 + 0xa4) != 1) {
+    if (((Obj *) p1)->unk_a4 != 1) {
         func_02035e20(p1);
     }
     func_ov002_0218a100(p1, p2);

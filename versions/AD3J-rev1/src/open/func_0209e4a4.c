@@ -1,104 +1,122 @@
-/* compiler: 1.2/base */
-/* func_020b67d0 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "m2c.h"
 
-extern u32 data_02153738;
-extern u32 data_02154c70;
-extern void func_0209e6b4(void);
-extern void func_0209e6a8(void);
+#include "globals.h"
 
-extern void func_0209e844(void);
-extern void func_02003d84(u32 a);
-extern void func_020040c8(void);
-extern s32 func_020e98bc(void);
-extern s32 func_0200399c(void);
-extern void func_020c890c(s32 a);
-extern void func_020cc194(u32 a);
-extern void func_020cb0cc(u32 a);
-extern s32 func_020cb05c(void);
-extern void func_020cd3d0(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern void func_020f0750(u32 a, u32 b);
-extern void func_02003f40(void);
-extern void func_0207d160(void);
-extern void func_02003e88(void);
-extern void func_02003c2c(u32 a);
-extern void func_02003c8c(u32 a);
-extern void func_02003a3c(u32 a, u32 b);
-extern void func_020cb050(void);
-extern u32 func_020cd37c(void);
-extern void func_020c21d4(void);
-extern void func_020c66a8(void);
-extern void func_02007540(void);
-extern void func_0200420c(void);
-extern void func_02006830(void);
-extern void func_02002708(void);
+typedef struct {
+    u8 pad_0[0x4];
+    s32 unk_04;
+    s32 unk_08;
+} Unk2;
 
-int func_0209e4a4(void) {
-    u32 loc[2];
-    s16 *p9;
-    s32 r8;
-    s16 sVar;
+typedef struct {
+    u8 pad_0[0x6c];
+    s16 unk_6c;
+    u8 pad_6e[0x2c];
+    s16 unk_9a;
+    u8 pad_9c[0x8];
+    s32 unk_a4;
+} Unk1;
 
-    loc[0] = 67;
-    loc[1] = 30;
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+    s32 unk_04;
+    s32 unk_08;
+} Obj;
+void func_0209e844(void);
+void func_02003d84(s32);
+void func_020040c8(void);
+s32 func_020e98bc(void);
+s32 func_0200399c(void);
+void func_020c890c(s32);
+void func_020cc194(s32);
+void func_020cb0cc(s32);
+s32 func_020cb05c(void);
+void func_020cd3d0(s32, s32, s32, s32, s32);
+void func_020f0750(s32, s32);
+void func_02003c8c(s32);
+void func_02003c2c(s32);
+void func_02003a3c(void *, void *);
+void func_020cb050(void);
+void func_020cd37c(void);
+void func_020c21d4(void);
+void func_020c66a8(void);
+void func_02007540(void);
+void func_0200420c(void);
+void func_02006830(void);
+void func_02002708(void);
+void func_0209e6b4(void);
+void func_0209e6a8(void);
+void func_02003f40(void);
+void func_0207d160(void);
+void func_02003e88(void);
+s32 func_0209e4a4(void) {
+    Obj *state;
+    s32 v8;
+
     func_0209e844();
-    func_02003d84(30);
+    func_02003d84(0x1E);
     do {
         func_020040c8();
-        p9 = *(s16 **) &data_02153738;
-        switch (*p9) {
+        state = (Obj *) ((s32 *) data_02153738);
+        switch (state->unk_00) {
             case 0:
-                r8 = func_020e98bc();
-                if (func_0200399c() != 0 && *(s16 *) (*(u8 **) &data_02154c70 + 108) == 2) {
-                    p9[0] = 2;
-                    p9[1] = 0;
-                    if (r8 != 0) {
-                        func_020c890c(r8);
-                    }
-                    func_020cc194(0);
-                    func_020cb0cc(1);
+                v8 = func_020e98bc();
+                if (func_0200399c() == 0) {
+                    break;
                 }
+                if (((Unk1 *) data_02154c70)->unk_6c != 2) {
+                    break;
+                }
+                state->unk_00 = 2;
+                state->unk_02 = 0;
+                if (v8 != 0) {
+                    func_020c890c(v8);
+                }
+                func_020cc194(0);
+                func_020cb0cc(1);
                 break;
             case 2:
-                p9[1] = p9[1] + 1;
+                state->unk_02 += 1;
                 if (func_020cb05c() != 0) {
-                    p9[0] = 3;
-                    p9[1] = 0;
+                    state->unk_00 = 3;
+                    state->unk_02 = 0;
                 }
                 break;
             case 3:
-                p9[1] = p9[1] + 1;
-                p9[0] = 4;
-                p9[1] = 0;
-                func_020cd3d0(0, 0x4c5, 0, 0, 0);
-                func_020f0750(loc[0], loc[1]);
+                state->unk_02 = state->unk_02 + 1;
+                state->unk_00 = 4;
+                state->unk_02 = 0;
+                func_020cd3d0(0, 0x4C5, 0, 0, 0);
+                func_020f0750(0x43, 0x1E);
                 break;
             case 4:
-                if (*(u32 *) (*(u8 **) &data_02154c70 + 0xa4) != 0) {
-                    sVar = *(s16 *) (*(u8 **) &data_02154c70 + 0x9a);
-                    if (sVar != 0) {
-                        if (sVar == 1) {
-                            *(u32 *) ((u8 *) p9 + 4) = 0;
-                        }
-                    } else {
-                        *(u32 *) ((u8 *) p9 + 4) = 1;
-                    }
-                    p9[0]                    = 5;
-                    p9[1]                    = 0;
-                    *(u32 *) ((u8 *) p9 + 8) = 1;
+                if (((Unk1 *) data_02154c70)->unk_a4 == 0) {
+                    break;
                 }
+                if (((Unk1 *) data_02154c70)->unk_9a != 0) {
+                    if (((Unk1 *) data_02154c70)->unk_9a == 1) {
+                        state->unk_04 = 1;
+                    }
+                } else {
+                    state->unk_04 = 0;
+                }
+                state->unk_00 = 5;
+                state->unk_02 = 0;
+                state->unk_08 = 1;
                 break;
         }
         func_02003f40();
         func_0207d160();
         func_02003e88();
-    } while (*(u32 *) (*(u8 **) &data_02153738 + 8) == 0);
-    if (*(u32 *) (*(u8 **) &data_02153738 + 4) != 0) {
-        func_02003c8c(60);
+    } while (((Unk2 *) data_02153738)->unk_08 == 0);
+    if (((Unk2 *) data_02153738)->unk_04 != 0) {
+        func_02003c8c(0x3C);
     } else {
-        func_02003c2c(60);
+        func_02003c2c(0x3C);
     }
-    func_02003a3c((u32) func_0209e6b4, (u32) func_0209e6a8);
+    func_02003a3c(func_0209e6b4, func_0209e6a8);
     func_020cb050();
     func_020cd37c();
     func_020c21d4();
@@ -106,9 +124,9 @@ int func_0209e4a4(void) {
     func_02007540();
     func_0200420c();
     func_02006830();
-    if (*(u32 *) (*(u8 **) &data_02153738 + 4) != 0) {
+    if (((Unk2 *) data_02153738)->unk_04 != 0) {
         func_02002708();
     }
-    *(vu32 *) &data_02153738 = 0;
+    data_02153738 = 0;
     return 0;
 }

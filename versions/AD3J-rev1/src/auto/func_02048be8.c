@@ -1,6 +1,8 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_02049304 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_02048f08 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+#include "globals.h"
 
 typedef struct {
     s32 x;
@@ -16,45 +18,55 @@ typedef struct {
     u32 seed;
 } RandState;
 typedef struct {
-    u8 pad0[0xaa];
-    u8 f91[2]; /* 0xaa */
-    u8 f93; /* 0x93 */
-    u8 pad94[0x3];
-    u8 f97; /* 0x97 */
-    u8 pad98[0xb];
-    u8 faf; /* 0xaf */
-    u8 padb0[0x4c];
-    u16 ffc; /* 0xfc */
-    u8 padfe[0x20];
-    u16 f12e; /* 0x12e */
-    u8 pad130[0x24];
-    s16 f154; /* 0x154 */
-    u8 pad156[0x10a];
-    s32 f260; /* 0x260 */
-    u8 pad264[0x4];
-    s32 f268; /* 0x268 */
-    u8 pad26c[0xc];
-    VecFx32 v278; /* 0x278 */
-    u8 pad284[0x1c];
-    VecFx32 v2a0; /* 0x2a0 */
-    u8 pad2ac[0xc];
-    s32 f2b8; /* 0x2b8 */
-    u8 pad2bc[0x4];
-    s32 f2c0; /* 0x2c0 */
-    VecFx32 v2c4; /* 0x2c4 */
-    u8 pad2d0[0xe4];
-    Anim a3b4; /* 0x3b4 */
-    u8 pad3c0[0x30];
-    Anim a3f0[2]; /* 0x3f0 */
+    u8 pad_0[0xaa];
+    u8 unk_aa[2];
+    u8 unk_ac;
+    u8 pad_ad[0x3];
+    u8 unk_b0;
+    u8 pad_b1[0xb];
+    u8 unk_bc;
+    u8 pad_bd[0xb];
+    u8 unk_c8;
+    u8 pad_c9[0x3f];
+    u16 unk_108;
+    u16 unk_10a;
+    u8 pad_10c[0xa];
+    u16 unk_116;
+    u8 pad_118[0x30];
+    u16 unk_148;
+    u8 pad_14a[0x8];
+    s16 unk_152;
+    u8 pad_154[0x1a];
+    s16 unk_16e;
+    u8 pad_170[0xf0];
+    s32 unk_260;
+    u8 pad_264[0x4];
+    s32 unk_268;
+    u8 pad_26c[0xc];
+    VecFx32 v278;
+    s32 unk_284;
+    u8 pad_288[0xc];
+    VecFx32 unk_294;
+    VecFx32 v2a0;
+    u8 pad_2ac[0xc];
+    s32 unk_2b8;
+    u8 pad_2bc[0x4];
+    s32 unk_2c0;
+    u8 pad_2c4[0x10];
+    s32 unk_2d4;
+    u8 pad_2d8[0x4];
+    VecFx32 v2c4;
+    u8 pad_2e8[0xf0];
+    Anim a3b4;
+    u8 pad_3e4[0x30];
+    Anim a3f0[2];
 } Dog;
 typedef struct {
-    u8 pad[0xe8];
-    s16 fea;
-    u8 pad2[0x4a8 - 0xec];
-    s32 f484;
+    u8 pad_0[0xe8];
+    s16 unk_e8;
+    u8 pad_ea[0x3be];
+    s32 unk_4a8;
 } Obj;
-
-extern RandState *data_0214b484;
 
 Obj *func_020360a0(Dog *p);
 void func_02027658(Obj *o, VecFx32 *v);
@@ -77,7 +89,7 @@ s32 func_020506f8(Dog *p, Obj *o, s32 v);
 s32 func_020276d8(Dog *p, Obj *o);
 
 static inline u16 Rand(void) {
-    RandState *r = data_0214b484;
+    RandState *r = ((RandState *) data_0214b484);
     u32 v        = r->seed * 0x10dcd + 1;
     r->seed      = v;
     return (u16) v;
@@ -106,7 +118,7 @@ static inline BOOL IsRangeB(s16 v) {
 
 static inline s32 Finish(Dog *p1, s32 next) {
     Obj *o = func_020360a0(p1);
-    u16 hp = p1->ffc;
+    u16 hp = p1->unk_10a;
     s32 r;
 
     if (hp > 0x1c20) {
@@ -175,43 +187,43 @@ BOOL func_02048be8(Dog *p1, u32 *p2, s32 p3, s16 p4, s16 p5, s32 next) {
         }
         switch (sel) {
             case 4:
-                p1->faf = 4;
-                a1      = (s16) (dir + 15);
-                a2      = (s16) (dir + 17);
-                p1->f93 = 22;
-                a3      = 10;
+                p1->unk_bc = 4;
+                a1         = (s16) (dir + 15);
+                a2         = (s16) (dir + 17);
+                p1->unk_ac = 22;
+                a3         = 10;
                 break;
             case 3:
-                p1->faf = 4;
-                a1      = (s16) (dir + 11);
-                a2      = (s16) (dir + 13);
-                p1->f93 = 21;
-                a3      = 1;
+                p1->unk_bc = 4;
+                a1         = (s16) (dir + 11);
+                a2         = (s16) (dir + 13);
+                p1->unk_ac = 21;
+                a3         = 1;
                 break;
             case 1:
-                p1->faf = 4;
-                a1      = (s16) (dir + 2);
-                a2      = (s16) (dir + 4);
-                p1->f93 = 21;
-                a3      = 0;
+                p1->unk_bc = 4;
+                a1         = (s16) (dir + 2);
+                a2         = (s16) (dir + 4);
+                p1->unk_ac = 21;
+                a3         = 0;
                 break;
             case 2:
-                p1->faf = 4;
-                a1      = (s16) (dir + 6);
-                a2      = (s16) (dir + 8);
-                p1->f93 = 21;
-                a3      = 0;
+                p1->unk_bc = 4;
+                a1         = (s16) (dir + 6);
+                a2         = (s16) (dir + 8);
+                p1->unk_ac = 21;
+                a3         = 0;
                 break;
             case 0:
-                p1->faf = 3;
-                a1      = (s16) (dir + 11);
-                a2      = (s16) (dir + 13);
-                p1->f93 = 21;
-                a3      = 0;
+                p1->unk_bc = 3;
+                a1         = (s16) (dir + 11);
+                a2         = (s16) (dir + 13);
+                p1->unk_ac = 21;
+                a3         = 0;
                 break;
         }
-        p1->f91[dir]     = 4;
-        p1->f91[1 - dir] = 0;
+        p1->unk_aa[dir]     = 4;
+        p1->unk_aa[1 - dir] = 0;
         func_020326c0(obj, &p1->a3f0[dir], a2);
         func_020326c0(obj, &p1->a3b4, a1);
         *p2 = p1->a3b4.w1;
@@ -240,14 +252,14 @@ BOOL func_02048be8(Dog *p1, u32 *p2, s32 p3, s16 p4, s16 p5, s32 next) {
             dx -= ((s32) (((s64) (vb.x) * (s) + 0x800) >> 12));
             a1_w5 -= ((s32) (((s64) (vb.z) * (s) + 0x800) >> 12));
         }
-        p1->f260 += ((s32) (((s64) (dx) * (0xcd) + 0x800) >> 12));
-        p1->f268 += ((s32) (((s64) (a1_w5) * (0xcd) + 0x800) >> 12));
+        p1->unk_260 += ((s32) (((s64) dx * (0xcd) + 0x800) >> 12));
+        p1->unk_268 += ((s32) (((s64) a1_w5 * (0xcd) + 0x800) >> 12));
         if (p3 == 0) {
-            dist = ((s32) (((s64) (dx) * (dx) + 0x800) >> 12)) + ((s32) (((s64) (a1_w5) * (a1_w5) + 0x800) >> 12));
+            dist = ((s32) (((s64) dx * (dx) + 0x800) >> 12)) + ((s32) (((s64) a1_w5 * (a1_w5) + 0x800) >> 12));
         }
         func_02038ef8(p1);
         func_02036fbc(p1, 0x300);
-        switch (p1->f154) {
+        switch (p1->unk_152) {
             case 34:
             case 35:
             case 36:
@@ -263,16 +275,16 @@ BOOL func_02048be8(Dog *p1, u32 *p2, s32 p3, s16 p4, s16 p5, s32 next) {
         }
         if (RandMax(80) == 0) {
             if (dir == 1) {
-                p1->f12e = 0xf000;
+                p1->unk_108 = 0xf000;
             } else {
-                p1->f12e = 0x1000;
+                p1->unk_108 = 0x1000;
             }
-            p1->f12e += (u16) ((RandMax(7) << 11) + 0xe800);
+            p1->unk_108 += (u16) ((RandMax(7) << 11) + 0xe800);
         }
         {
             s32 lim = ((s32) (((s64) (func_020280ec(p1)) * (0x10) + 0x800) >> 12));
-            s32 tz  = p1->f2c0;
-            s32 tx  = p1->f2b8;
+            s32 tz  = p1->unk_2c0;
+            s32 tx  = p1->unk_2b8;
             if (tz <= 0) {
                 tz = -tz;
             }
@@ -287,11 +299,11 @@ BOOL func_02048be8(Dog *p1, u32 *p2, s32 p3, s16 p4, s16 p5, s32 next) {
         }
     }
     {
-        u16 hp = p1->ffc;
+        u16 hp = p1->unk_10a;
         if (obj == NULL) {
             goto def;
         }
-        switch ((s8) obj->f484) {
+        switch ((s8) obj->unk_4a8) {
             case 2:
                 b = (hp < 100) ? 3 : 4;
                 break;
@@ -306,13 +318,13 @@ BOOL func_02048be8(Dog *p1, u32 *p2, s32 p3, s16 p4, s16 p5, s32 next) {
                 b = 1;
                 break;
         }
-        p1->f97 = b;
+        p1->unk_b0 = b;
     }
     if (func_020286ec(p1, 15, 0) != 0) {
         func_0203e2b8(p1, next);
         return TRUE;
     }
-    if (obj == NULL || (!IsRangeA(obj->fea) && !IsRangeB(obj->fea))) {
+    if (obj == NULL || (!IsRangeA(obj->unk_e8) && !IsRangeB(obj->unk_e8))) {
         func_0203e2b8(p1, next);
         return TRUE;
     }
@@ -320,7 +332,7 @@ BOOL func_02048be8(Dog *p1, u32 *p2, s32 p3, s16 p4, s16 p5, s32 next) {
         func_0203e2b8(p1, next);
         return TRUE;
     }
-    if (obj->fea == 0x2a9 && RandMax(100) == 0) {
+    if (obj->unk_e8 == 0x2a9 && RandMax(100) == 0) {
         func_0203e2b8(p1, 0x29d);
         return TRUE;
     }

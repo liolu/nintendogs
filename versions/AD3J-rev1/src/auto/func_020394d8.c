@@ -1,13 +1,37 @@
-/* compiler: 1.2/b56 */
-/* func_02039a28 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020397e8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+typedef struct {
+    u8 pad_0[0x18];
+    s16 unk_18;
+    u8 pad_1a[0x6];
+    s32 unk_20;
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0x74];
+    u8 *unk_74;
+    u8 pad_78[0x88];
+    s16 unk_100;
+    u8 pad_102[0x1];
+    s16 x1;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x150];
+    s16 unk_150;
+    u8 pad_152[0xe];
+    s16 unk_160;
+    u8 pad_162[0x2];
+} Obj;
 
 extern s32 data_0214b484;
 extern s32 data_0213846c;
 
-void func_020394d8(u8 *p, s32 ch, s16 v, s16 w, s16 p5, u16 p6) {
-    u32 iv  = (u32) p + (u32) ch * 2;
-    s32 cur = *(s16 *) (iv + 256 + 0x50);
+void func_020394d8(Unk1 *p, s32 ch, s16 v, s16 w, s16 p5, u16 p6) {
+    Obj *iv = (Obj *) ((u32) (u8 *) p + (u32) ch * 2);
+    s32 cur = iv->unk_150;
     u16 f;
     u32 uc;
 
@@ -29,7 +53,7 @@ void func_020394d8(u8 *p, s32 ch, s16 v, s16 w, s16 p5, u16 p6) {
     return;
 
 w_store:
-    *(s16 *) (iv + 256 + 0x50) = w;
+    iv->unk_150 = w;
     if (ch == 0) {
         goto w_ch0;
     }
@@ -38,17 +62,17 @@ w_store:
     }
     return;
 w_ch0:
-    *(s16 *) (p + 256 + 0xfc) = w;
+    *(s16 *) ((u8 *) p + 0xfc) = w;
     return;
 w_ch2:
     if (w >= 20) {
-        *(s16 *) (p + 256 + 76) = w;
+        p->unk_100 = w;
     }
     return;
 
 p5_store: {
-    s32 t5                     = *(volatile s16 *) &p5;
-    *(s16 *) (iv + 256 + 0x50) = t5;
+    s16 t5      = *(s16 *) &p5;
+    iv->unk_150 = t5;
     if (ch == 0) {
         goto p_ch0;
     }
@@ -57,11 +81,11 @@ p5_store: {
     }
     return;
 p_ch0:
-    *(s16 *) (p + 256 + 0xfc) = t5;
+    *(s16 *) ((u8 *) p + 0xfc) = t5;
     return;
 p_ch2:
     if (t5 >= 20) {
-        *(s16 *) (p + 256 + 76) = t5;
+        p->unk_100 = t5;
     }
     return;
 }
@@ -70,7 +94,7 @@ ne:
     if (cur != 0) {
         goto dpath;
     }
-    *(s16 *) (iv + 256 + 0x50) = v;
+    iv->unk_150 = v;
     if (ch == 0) {
         goto v_ch0;
     }
@@ -79,29 +103,29 @@ ne:
     }
     return;
 v_ch0:
-    *(s16 *) (p + 256 + 0xfc) = v;
+    *(s16 *) ((u8 *) p + 0xfc) = v;
     return;
 v_ch2:
     if (v >= 20) {
-        *(s16 *) (p + 256 + 76) = v;
+        p->unk_100 = v;
     }
     return;
 
 dpath: {
     s32 tb;
-    u8 *rec;
+    Unk2 *rec;
     s32 bv;
-    if (*(s16 *) (iv + 256 + 0x60) == cur) {
+    if (iv->unk_160 == cur) {
         tb  = *(s16 *) ((u8 *) &data_0213846c + ch * 4);
-        rec = *(u8 **) (p + 0x74) + tb * 0x24;
-        if (rec != 0) {
-            if (*(s8 *) (p + ch + 0xd3) > 0) {
-                if ((*(s32 *) (rec + 0x20) >> 12) >= *(s16 *) (rec + 24) - 1) {
+        rec = (Unk2 *) (p->unk_74 + tb * 36);
+        if ((u8 *) rec != 0) {
+            if (*(s8 *) ((u8 *) p + ch + 0xd3) > 0) {
+                if ((rec->unk_20 >> 12) >= rec->unk_18 - 1) {
                     bv = 1;
                     goto jn;
                 }
             } else {
-                if ((*(s32 *) (rec + 0x20) >> 12) <= 1) {
+                if ((rec->unk_20 >> 12) <= 1) {
                     bv = 1;
                     goto jn;
                 }
@@ -114,7 +138,7 @@ jn:
         return;
     }
 }
-    *(s16 *) (p + ch * 2 + 256 + 0x50) = v;
+    *(s16 *) ((u8 *) p + ch * 2 + 256 + 80) = v;
     if (ch == 0) {
         goto d_ch0;
     }
@@ -123,11 +147,11 @@ jn:
     }
     return;
 d_ch0:
-    *(s16 *) (p + 256 + 0xfc) = v;
+    *(s16 *) ((u8 *) p + 0xfc) = v;
     return;
 d_ch2:
     if (v >= 20) {
-        *(s16 *) (p + 256 + 76) = v;
+        p->unk_100 = v;
     }
     return;
 }
