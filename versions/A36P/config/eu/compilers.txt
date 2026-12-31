@@ -2409,7 +2409,7 @@ src/open/func_0206557c.c 1.2/sp2p3
 src/open/func_02065950.c 1.2/sp2p3
 src/open/func_02065a88.c 1.2/sp2p3
 src/open/func_02065eac.c 1.2/sp2p3
-src/open/func_02066ef4.c 1.2/sp2p3
+src/open/func_02066ef4.c 1.2/sp2p3 -O4,p
 src/open/func_020684ec.c 1.2/sp2p3
 src/open/func_0206abb0.c 1.2/sp2p3
 src/open/func_0206b9d0.c 1.2/sp2p3
