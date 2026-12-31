@@ -1,0 +1,253 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
+/* func_02121d48 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef s32 fx32;
+typedef s64 fx64;
+typedef struct {
+    fx32 x, y, z;
+} VecFx32;
+
+typedef struct {
+    u8 unk_00[8];
+    fx32 f8;
+} Param;
+
+typedef struct {
+    fx32 f0;          /* 0x00 */
+    fx32 f4;          /* 0x04 */
+    u16 f8;           /* 0x08 */
+    u16 fa;
+    fx32 fc;          /* 0x0c */
+    u8 unk_10[4];
+    Param *f14;       /* 0x14 */
+} Work;
+
+typedef struct {
+    u8 unk_00[0x9c];
+    s16 f9c;          /* 0x9c */
+    u16 unk_9e;
+    u16 fa0;          /* 0xa0 */
+    u8 unk_a2[0xe];
+    VecFx32 fb0;      /* 0xb0 */
+    VecFx32 fbc;      /* 0xbc */
+    VecFx32 fc8;      /* 0xc8 */
+    VecFx32 fd4;      /* 0xd4 */
+    VecFx32 fe0;      /* 0xe0 */
+    u8 padec[0xc];
+    fx32 ff8;         /* 0xf8 */
+    VecFx32 ffc;      /* 0xfc */
+    VecFx32 f108;     /* 0x108 */
+    u8 pad114[0x190 - 0x114];
+    u8 f190[0x214 - 0x190];   /* 0x190 */
+    Work *f214;       /* 0x214 */
+} Obj;
+
+typedef struct {
+    u8 unk_00[0x24];
+    s32 f24;
+} Game;
+
+typedef struct {
+    u8 unk_00[0x84];
+    u16 f84;
+    s16 f86;
+    u8 unk_88[0xc];
+    s32 f94;
+    s32 f98;
+} Sys;
+
+extern Game *data_0214b68c;
+extern Sys *data_021554c8;
+extern fx32 data_0213a59c;
+extern fx32 data_0213a5c0;
+extern fx32 data_0213a5d0;
+extern fx32 data_0214b6a0;
+extern fx32 data_0213a5d4;
+extern fx32 data_0213a5e4;
+extern fx32 data_0213a5e8;
+extern fx32 data_0213a5dc;
+extern fx32 data_0213a5e0;
+extern fx32 data_0214b6a4;
+extern fx32 data_0213a5d8;
+extern fx32 data_0213a5fc;
+extern fx32 data_0213a614;
+extern fx32 data_0213a618;
+extern fx32 data_0213a61c;
+extern fx32 data_0213a620;
+extern fx32 data_0213a624;
+
+extern void *func_0204dfbc(s16 a);
+extern void func_02075530(Obj *p);
+extern BOOL func_020ca064(void);
+extern void func_0206f4d8(void *dog, VecFx32 *pos, VecFx32 *a, VecFx32 *b, VecFx32 *c);
+extern fx32 func_02073ab0(fx32 a);
+extern void func_0206f3b8(VecFx32 *a, VecFx32 *b, VecFx32 *c, fx32 t1, fx32 t2, fx32 x, fx32 y, fx32 z, VecFx32 *out);
+extern fx32 func_02098c44(fx32 a);
+extern void func_02073898(Obj *p, VecFx32 *a, VecFx32 *b, fx32 t1, fx32 t2);
+extern fx32 func_02098cb0(fx32 a, fx32 b);
+extern fx32 func_02099048(VecFx32 *a);
+extern void func_0200a790(void *a, s32 b, fx32 c);
+extern void func_0204de74(void);
+extern void func_0206dbd4(Obj *p, VecFx32 *a, fx32 b);
+extern void func_020cdcec(void *dog, VecFx32 *a, VecFx32 *b);
+extern void func_01ff832c(fx32 a, VecFx32 *b, VecFx32 *c, VecFx32 *d);
+extern void func_020069bc(VecFx32 *a, VecFx32 *b);
+extern void func_0209911c(VecFx32 *a, VecFx32 *b, VecFx32 *c);
+extern s32 func_021224c8(s32 a);
+extern void *func_01ffda04(s32 a);
+extern BOOL func_02033dec(void *a);
+extern s32 func_02077454(u16 a, fx32 b);
+extern void func_020755f0(Obj *p, fx32 r, VecFx32 *a, VecFx32 *b, s32 c, void *onAny, void *onMove, void *onMtx, void *onEnd,
+                          void *onEach);
+extern void func_020755f0(Obj *p, fx32 r, VecFx32 *a, VecFx32 *b, s32 c, void *onAny, void *onMove, void *onMtx, void *onEnd,
+                          void *onEach);
+extern void func_02072314(void);
+extern void func_02072264(void);
+extern void func_020721d4(void);
+extern void func_0207210c(void);
+
+static inline void VEC_Set(VecFx32 *a, fx32 x, fx32 y, fx32 z) {
+    a->x = x;
+    a->y = y;
+    a->z = z;
+}
+
+static inline void UpdateTargetPos(Obj *p, void *dog, VecFx32 *a, VecFx32 *b, VecFx32 *c, fx32 *pt1, fx32 *pt2, fx32 xMin,
+                                   fx32 yMin, fx32 zMin, fx32 xMax, fx32 yMax, fx32 zMax) {
+    fx32 t1;
+    fx32 t2;
+    s32 sx;
+    s32 sy;
+    fx32 dx, dy, dz;
+
+    func_0206f4d8(dog, &p->fbc, a, b, c);
+    sx = data_021554c8->f94;
+    sy = data_021554c8->f98;
+    t1 = func_02073ab0(sx << 12);
+    t2 = func_02073ab0(sy << 12);
+    dx = xMax - xMin;
+    dy = yMax - yMin;
+    dz = zMax - zMin;
+    func_0206f3b8(a, b, c, t1, t2, xMin + (fx32) (((fx64) t1 * dx + 0x800) >> 12),
+                  yMin + (fx32) (((fx64) t2 * dy + 0x800) >> 12), zMin + (fx32) (((fx64) t2 * dz + 0x800) >> 12), &p->fb0);
+    *pt1 = t1;
+    *pt2 = t2;
+}
+
+/* Per-frame update of a dog's target: tilts its axes while bit 0 of f84 is set, otherwise moves the
+   target from the input position and derives the ratios stored in the work struct. */
+void func_02071a44(Obj *p) {
+    void *dog;
+    Work *w;
+    fx32 len;
+    fx32 t1;
+    fx32 t2;
+    VecFx32 v44;
+    VecFx32 v56;
+    VecFx32 v68;
+    VecFx32 v80;
+    VecFx32 up;
+    VecFx32 xAxis;
+    VecFx32 zAxis;
+    VecFx32 v128;
+    VecFx32 ca, cb, cc, da, db, dc;
+
+    dog = func_0204dfbc(p->f9c);
+    w   = p->f214;
+    if (data_0214b68c->f24 != 0) {
+        func_02075530(p);
+        return;
+    }
+    if (data_021554c8->f84 & 1) {
+        fx32 t;
+        fx32 upy;
+
+        func_0206f4d8(dog, &p->fbc, &v44, &v56, &v68);
+        func_0206dbd4(p, &v80, 0x7000);
+        func_020cdcec(dog, &p->fbc, &v80);
+        t = func_02098cb0((data_021554c8->f86 << 12) / 127, data_0213a59c);
+        if (t > 0x1000) {
+            t = 0x1000;
+        }
+        if (t < -0x1000) {
+            t = -0x1000;
+        }
+        up.x = 0;
+        up.y = 0x1000;
+        up.z = 0;
+        func_01ff832c((fx32) (((fx64) data_0213a5c0 * t + 0x800) >> 12), &v44, &up, &up);
+        func_01ff832c(0x1000, &v56, &up, &up);
+        func_020069bc(&up, &up);
+        VEC_Set(&xAxis, p->fc8.x, p->fc8.y, p->fc8.z);
+        VEC_Set(&zAxis, p->fe0.x, p->fe0.y, p->fe0.z);
+        func_0209911c(&xAxis, &up, &zAxis);
+        func_020069bc(&zAxis, &zAxis);
+        func_0209911c(&up, &zAxis, &xAxis);
+        func_020069bc(&xAxis, &xAxis);
+        p->fc8.x = xAxis.x;
+        p->fc8.y = xAxis.y;
+        p->fc8.z = xAxis.z;
+        p->fd4.x = up.x;
+        p->fd4.y = up.y;
+        p->fd4.z = up.z;
+        p->fe0.x = zAxis.x;
+        p->fe0.y = zAxis.y;
+        p->fe0.z = zAxis.z;
+        len      = func_02098c44((fx32) (((fx64) up.x * up.x + 0x800) >> 12) + (fx32) (((fx64) up.z * up.z + 0x800) >> 12));
+        upy      = up.y;
+        if (len > 0x199) {
+            w->f4 = func_02098cb0(upy, len);
+        } else {
+            w->f4 = func_02098c44(0x63000);
+        }
+        func_020755f0(p, p->ff8, &p->ffc, &p->f108, func_02077454(p->fa0, p->ff8), func_02072314, NULL, func_02072264,
+                      func_020721d4, func_0207210c);
+        return;
+    }
+    if (func_020ca064()) {
+        fx32 xMin, yMin, zMin, xMax, yMax, zMax;
+
+        zMax = data_0213a5e4;
+        yMax = data_0214b6a4;
+        xMax = data_0213a5e8;
+        zMin = data_0213a5d8;
+        yMin = data_0213a5dc;
+        xMin = data_0213a5e0;
+        UpdateTargetPos(p, dog, &ca, &cb, &cc, &t1, &t2, xMin, yMin, zMin, xMax, yMax, zMax);
+    } else {
+        fx32 z = data_0213a5d0;
+        fx32 y = data_0214b6a0;
+        fx32 x = data_0213a5d4;
+        UpdateTargetPos(p, dog, &da, &db, &dc, &t1, &t2, x, y, z, x, y, z);
+    }
+    len = func_02098c44((fx32) (((fx64) t1 * t1 + 0x800) >> 12) + (fx32) (((fx64) t2 * t2 + 0x800) >> 12));
+    VEC_Set(&v128, p->fd4.x, p->fd4.y, p->fd4.z);
+    func_02073898(p, &p->fb0, &v128, t1, t2);
+    if (func_020ca064()) {
+        if (len < data_0213a618) {
+            w->fc = data_0213a620;
+        } else if (len < data_0213a614) {
+            fx32 range = data_0213a614 - data_0213a618;
+            if (range == 0) {
+                w->fc = data_0213a614;
+            } else {
+                fx32 ratio = func_02098cb0(len - data_0213a618, range);
+                w->fc      = data_0213a620 + (fx32) (((fx64) ratio * (data_0213a624 - data_0213a620) + 0x800) >> 12);
+            }
+        } else {
+            w->fc = data_0213a624;
+        }
+    } else {
+        w->fc = data_0213a61c;
+    }
+    {
+        fx32 posX = p->fb0.x, posZ = p->fb0.z;
+        fx32 dist = func_02098c44((fx32) (((fx64) posX * posX + 0x800) >> 12) + (fx32) (((fx64) posZ * posZ + 0x800) >> 12));
+        w->f0     = (fx32) (((fx64) data_0213a5fc * (func_02098cb0(dist, w->f14->f8)) + 0x800) >> 12);
+    }
+    w->f8 = 0;
+    func_0200a790(p->f190, 4, func_02099048(&p->fb0));
+    func_0204de74();
+    func_02075530(p);
+}

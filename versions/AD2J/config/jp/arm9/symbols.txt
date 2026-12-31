@@ -1478,8 +1478,7 @@ func_0204d974 kind:function(arm,size=0x44) addr:0x0204d974
 func_0204d9b8 kind:function(arm,size=0x134) addr:0x0204d9b8
 func_0204daec kind:function(arm,size=0x174) addr:0x0204daec
 func_0204dc60 kind:function(arm,size=0x20) addr:0x0204dc60
-func_0204dc80 kind:function(arm,size=0x1c) addr:0x0204dc80
-func_0204dc9c kind:function(arm,size=0x14) addr:0x0204dc9c
+func_0204dc80 kind:function(arm,size=0x30) addr:0x0204dc80
 func_0204dcb0 kind:function(arm,size=0x20) addr:0x0204dcb0
 func_0204dcd0 kind:function(arm,size=0x18) addr:0x0204dcd0
 func_0204dce8 kind:function(arm,size=0x18) addr:0x0204dce8
@@ -2595,8 +2594,7 @@ func_02089c94 kind:function(arm,size=0x178) addr:0x02089c94
 func_02089e0c kind:function(arm,size=0xc) addr:0x02089e0c
 func_02089e18 kind:function(arm,size=0x128) addr:0x02089e18
 func_02089f40 kind:function(arm,size=0xa4) addr:0x02089f40
-func_02089fe4 kind:function(arm,size=0x28) addr:0x02089fe4
-func_0208a00c kind:function(arm,size=0x4) addr:0x0208a00c
+func_02089fe4 kind:function(arm,size=0x2c) addr:0x02089fe4
 _dadd kind:function(arm,size=0x10) addr:0x0208a010
 __dadd_same_sign kind:function(arm,size=0x58c) addr:0x0208a020
 func_0208a5ac kind:function(arm,size=0x16c) addr:0x0208a5ac
@@ -3769,6 +3767,7 @@ func_020b1068 kind:function(arm,size=0x8) addr:0x020b1068
 func_020b1070 kind:function(arm,size=0x88) addr:0x020b1070
 func_020b10f8 kind:function(arm,size=0x34) addr:0x020b10f8
 func_020b112c kind:function(arm,size=0x1364) addr:0x020b112c
+.L_020b248c kind:data(word[1]) addr:0x020b248c local
 func_020b2490 kind:function(arm,size=0x128) addr:0x020b2490
 func_020b25b8 kind:function(arm,size=0x490) addr:0x020b25b8
 func_020b2a48 kind:function(arm,size=0x2d8) addr:0x020b2a48
@@ -3795,10 +3794,10 @@ func_020b4074 kind:function(arm,size=0x28) addr:0x020b4074
 func_020b409c kind:function(arm,size=0x34) addr:0x020b409c
 func_020b40d0 kind:function(arm,size=0x7c) addr:0x020b40d0
 func_020b414c kind:function(arm,size=0x8c) addr:0x020b414c
-func_020b41d8 kind:function(arm,size=0x4c) addr:0x020b41d8
-lbl_020b41e8 kind:label(arm) addr:0x020b41e8
-func_020b4224 kind:function(arm,size=0x4c) addr:0x020b4224
-lbl_020b4234 kind:label(arm) addr:0x020b4234
+func_020b41d8 kind:function(arm,size=0x10) addr:0x020b41d8
+func_020b41e8 kind:function(arm,size=0x3c) addr:0x020b41e8
+func_020b4224 kind:function(arm,size=0x10) addr:0x020b4224
+func_020b4234 kind:function(arm,size=0x3c) addr:0x020b4234
 func_020b4270 kind:function(arm,size=0x30) addr:0x020b4270
 func_020b42a0 kind:function(arm,size=0x8) addr:0x020b42a0
 func_020b42a8 kind:function(arm,size=0x8) addr:0x020b42a8
@@ -3806,6 +3805,8 @@ func_020b42b0 kind:function(arm,size=0x8) addr:0x020b42b0
 func_020b42b8 kind:function(arm,size=0x8) addr:0x020b42b8
 func_020b42c0 kind:function(arm,size=0x8) addr:0x020b42c0
 func_020b42c8 kind:function(arm,size=0x8) addr:0x020b42c8
+.L_020b42c8 kind:data(word[1]) addr:0x020b42c8 local
+.L_020b42cc kind:label(arm) addr:0x020b42cc local
 func_020b42d0 kind:function(arm,size=0x2b0) addr:0x020b42d0
 func_020b4580 kind:function(arm,size=0xa4) addr:0x020b4580
 func_020b4624 kind:function(arm,size=0x94) addr:0x020b4624

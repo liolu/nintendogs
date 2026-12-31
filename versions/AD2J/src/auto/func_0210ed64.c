@@ -1,0 +1,201 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020e71ec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef s32 fx32;
+typedef s64 fx64;
+
+typedef struct {
+    fx32 x;
+    fx32 y;
+    fx32 z;
+} VecFx32;
+
+typedef struct {
+    s32 counter;
+    s32 level;
+    fx32 rate;
+    u16 phase;
+    u8 pad_e[0x2];
+} Work;
+
+typedef struct {
+    u8 pad_0[0x24];
+    VecFx32 scale;
+} Model;
+
+typedef struct {
+    u8 pad_0[0x9c];
+    s16 x9c;
+    u16 unk_9e;
+    u16 xa0;
+    u8 pad_a2[0xa];
+    fx32 xac;
+    VecFx32 vel;
+    VecFx32 pos;
+    VecFx32 right;
+    VecFx32 up;
+    VecFx32 front;
+    u8 pad_ec[0xc];
+    s32 xf8;
+    VecFx32 xfc;
+    VecFx32 x108;
+    u8 pad_114[0x78];
+    Model *model;
+    u8 x190[132];
+    Work *work;
+} Obj;
+
+typedef struct {
+    u16 trg;
+    u16 cont;
+} Pad;
+
+extern Pad data_02149e3c;
+extern void func_0204dfbc(s16 a);
+extern fx32 func_02098cb0(fx32 a, fx32 b);                                   /* FX_Div */
+extern void func_01ff832c(fx32 a, VecFx32 *axis, VecFx32 *v, VecFx32 *out);
+extern void func_02098f08(const VecFx32 *a, VecFx32 *b);                      /* VEC_Normalize */
+extern void func_0209911c(const VecFx32 *a, const VecFx32 *b, VecFx32 *c);    /* VEC_CrossProduct */
+extern void func_02099280(const VecFx32 *a, const VecFx32 *b, VecFx32 *c);    /* VEC_Add */
+extern s32 func_02077454(u16 a, s32 b);
+extern void func_020755f0(Obj *p, s32 a, VecFx32 *b, VecFx32 *c, ...);
+extern fx32 func_02098c44(fx32 a);                                           /* FX_Sqrt */
+extern void func_0200a254(void *a, s32 b, fx32 c);
+extern void func_0210f514(void);
+extern void func_0210f514(void);
+extern void func_0210f424(void);
+extern void func_0210f410(void);
+extern void func_0210f3e8(void);
+
+static inline u16 KeyHold(u16 key) {
+    return data_02149e3c.cont & key;
+}
+
+static inline void VEC_Set(VecFx32 *a, fx32 x, fx32 y, fx32 z) {
+    a->x = x;
+    a->y = y;
+    a->z = z;
+}
+
+void func_0210ed64(Obj *p) {
+    VecFx32 right;
+    VecFx32 up;
+    VecFx32 front;
+    VecFx32 d;
+    Work *w;
+    fx32 spd;
+    fx32 turn;
+    fx32 acc;
+    fx32 len;
+    fx32 k;
+
+    w = p->work;
+    func_0204dfbc(p->x9c);
+    spd = func_02098cb0(w->level << 12, 50 << 12);
+    VEC_Set(&right, p->right.x, p->right.y, p->right.z);
+    VEC_Set(&up, p->up.x, p->up.y, p->up.z);
+    VEC_Set(&front, p->front.x, p->front.y, p->front.z);
+    w->counter = (w->counter + 1) % 65535;
+    if (KeyHold(1)) {
+        if (w->level < 60) {
+            w->level++;
+        }
+    } else if (w->level > 0 && w->counter % 2 == 0) {
+        w->level--;
+    }
+    if (w->level > 50) {
+        w->level = 50;
+    }
+    k       = func_02098cb0(w->level << 12, 50 << 12);
+    w->rate = ((fx32) (((fx64) (k) * (0x2000) + 0x800) >> 12));
+    w->phase += w->rate;
+    turn = ((fx32) (((fx64) (spd * 2) * (41) + 0x800) >> 12));
+    if (turn > 41) {
+        turn = 41;
+    }
+    if (KeyHold(0x40)) {
+        func_01ff832c(-turn, &up, &front, &front);
+    } else if (front.y < -20) {
+        front.y += 20;
+    }
+    if (KeyHold(0x80)) {
+        func_01ff832c(turn, &up, &front, &front);
+    } else if (front.y > 20) {
+        front.y -= 20;
+    }
+    if (front.y > 0x800 || front.y < -0x800) {
+        VEC_Set(&front, p->front.x, p->front.y, p->front.z);
+    }
+    if (KeyHold(0x10)) {
+        func_01ff832c(-turn * 2, &right, &front, &front);
+    }
+    if (KeyHold(0x20)) {
+        func_01ff832c(turn << 1, &right, &front, &front);
+    }
+
+    acc = ((fx32) (((fx64) (spd) * (6) + 0x800) >> 12));
+    p->vel.y += acc - ((fx32) (((fx64) (0x1000 - spd) * (18) + 0x800) >> 12));
+    if (p->vel.y < 0) {
+        fx32 *vy = &p->vel.y;
+        *vy += acc;
+        if (p->pos.y < 0x1000) {
+            *vy += acc;
+        }
+        if (p->pos.y < 0x800) {
+            p->vel.y += acc;
+        }
+    }
+    {
+        fx32 s = -((fx32) (((fx64) (front.y) * (((fx32) (((fx64) (spd) * (10) + 0x800) >> 12)) << 2) + 0x800) >> 12));
+        d      = front;
+        d.y    = 0;
+        d.x    = ((fx32) (((fx64) (d.x) * (s) + 0x800) >> 12));
+        d.y    = ((fx32) (((fx64) (d.y) * (s) + 0x800) >> 12));
+        d.z    = ((fx32) (((fx64) (d.z) * (s) + 0x800) >> 12));
+    }
+    func_02099280(&d, &p->vel, &p->vel);
+
+    len = func_02098c44(((fx32) (((fx64) (p->vel.x) * (p->vel.x) + 0x800) >> 12)) +
+                        ((fx32) (((fx64) (p->vel.z) * (p->vel.z) + 0x800) >> 12)));
+    if (len > 492) {
+        fx32 k   = func_02098cb0(492, len);
+        p->vel.x = ((fx32) (((fx64) (p->vel.x) * (k) + 0x800) >> 12));
+        p->vel.z = ((fx32) (((fx64) (p->vel.z) * (k) + 0x800) >> 12));
+    }
+    p->vel.x -= p->vel.x >> 6;
+    p->vel.z -= p->vel.z >> 6;
+    if ((float) (p->vel.x > 0 ? p->vel.x : -p->vel.x) < 0.01f) {
+        p->vel.x = 0;
+    }
+    if ((float) (p->vel.z > 0 ? p->vel.z : -p->vel.z) < 0.01f) {
+        p->vel.z = 0;
+    }
+    if (p->vel.y > 328) {
+        p->vel.y = 328;
+    }
+    func_02098f08(&front, &front);
+    right.x = front.z;
+    right.z = -front.x;
+    func_02098f08(&right, &right);
+    func_0209911c(&front, &right, &up);
+    p->right.x = right.x;
+    p->right.y = right.y;
+    p->right.z = right.z;
+    p->up.x    = up.x;
+    p->up.y    = up.y;
+    p->up.z    = up.z;
+    p->front.x = front.x;
+    p->front.y = front.y;
+    p->front.z = front.z;
+    func_02099280(&p->pos, &p->vel, &p->pos);
+    func_020755f0(p, p->xf8, &p->xfc, &p->x108, func_02077454(p->xa0, p->xf8), func_0210f514, 0, func_0210f424, func_0210f410,
+                  func_0210f3e8);
+    if (p->pos.y >= 0x9f80) {
+        p->pos.y = 0x9f80;
+        p->vel.y = 0;
+    }
+    p->xac = 2000 - ((fx32) (((fx64) (func_02098cb0(p->pos.y, 0x9f80)) * (1000) + 0x800) >> 12));
+    VEC_Set(&p->model->scale, p->xac, p->xac, p->xac);
+    func_0200a254(p->x190, 4, w->rate);
+}

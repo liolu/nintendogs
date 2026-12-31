@@ -1,72 +1,89 @@
-/* compiler: 1.2/b56 */
+/* compiler: 1.2/b56 -pragma "opt_propagation off" -pragma "opt_loop_invariants off" */
 /* func_020fd878 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u32 data_021554e8;
+typedef struct Item {
+    s32 dirty;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+} Item;
+
+typedef struct Layer {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    u8 pad10[0x38];
+    Item items[18];
+    u8 pad288[0xc];
+} Layer;
+
+extern u8 *data_021554e8;
 extern void func_020eb4d8(void);
 extern void func_020acd54(s32 a, s32 b, s32 c, s32 d);
 extern void func_020e323c(s32 a);
 extern void func_020e2e70(void);
 extern void func_020ec510(s32 a, s32 b, u16 *c, u8 *d, s32 e);
 
+static inline Layer *LayerOf(u8 *w, s32 n) {
+    Layer *l = (Layer *) (w + 0xa58);
+
+    return l + n;
+}
+
+static inline u8 *GetBuf(u8 *w, s32 n) {
+    return (u8 *) ((u32) w + 0x14a8) + n * 0x800;
+}
+
+static inline u32 GetSize(u8 *w, s32 n) {
+    return ((u32 *) (w + 0x34a8))[n] >> 7;
+}
+
+static inline void Draw(s32 n) {
+    u8 *w    = data_021554e8;
+    Layer *l = LayerOf(w, n);
+    u16 *c   = *(u16 **) (w + 0xa50);
+
+    if (l->unkC != 0 && l->unk8 != 0) {
+        func_020ec510(l->unkC, l->unk8, c, GetBuf(w, n), GetSize(w, n));
+    }
+}
+
 void func_020df6ec(void) {
-    s32 k14;
-    s32 k32;
-    u32 *pd;
-    s32 *piVar6;
+    s32 palKind;
+    s32 palSize;
+    u8 **work;
+    Item *it;
     s32 i;
+    Layer *l;
     s32 zero;
-    s32 k19;
-    u8 *base;
-    u8 *base2;
-    s32 *pB;
-    s32 *pB2;
-    s32 iVar4;
-    s32 iVar2;
-    u16 *puVar3;
+    s32 charKind;
 
     func_020eb4d8();
-    asm { ldr pd, =data_021554e8 }
-    piVar6 = (s32 *) (*(u8 **) pd + 0xa58);
-    piVar6 = (s32 *) ((u8 *) piVar6 + 0x294);
-    piVar6 = (s32 *) ((u8 *) piVar6 + 72);
-    i      = 0;
-    asm { mov zero, i }
-    k19 = 19;
-    k14 = 14;
-    k32 = 32;
+    work = &data_021554e8;
+    l    = LayerOf(*work, 1);
+    it   = l->items;
+    i    = 0;
     do {
-        if (piVar6[0] != 0) {
-            piVar6[0] = zero;
-            func_020acd54(k19, *(s32 *) (*(u8 **) pd + 0x34ac) + piVar6[6] * 0x80, piVar6[1], piVar6[5]);
-            func_020acd54(k14, piVar6[7] << 5, piVar6[4], k32);
+        zero = 0;
+        if (it->dirty != 0) {
+            it->dirty = zero;
+            charKind  = 19;
+            palKind   = 14;
+            palSize   = 32;
+            func_020acd54(charKind, *(s32 *) (*work + 0x34ac) + it->unk18 * 0x80, it->unk4, it->unk14);
+            func_020acd54(palKind, it->unk1C << 5, it->unk10, palSize);
         }
-        i      = i + 1;
-        piVar6 = piVar6 + 8;
+        i++;
+        it++;
     } while (i < 18);
     func_020e323c(1);
     func_020e2e70();
-    base   = (u8 *) data_021554e8;
-    pB     = (s32 *) (base + 0xa58);
-    pB     = (s32 *) ((u8 *) pB + 0x294);
-    iVar4  = pB[3];
-    puVar3 = *(u16 **) (base + 0xa50);
-    if (iVar4 != 0) {
-        iVar2 = pB[2];
-        if (iVar2 != 0) {
-            func_020ec510(iVar4, iVar2, puVar3, (u8 *) ((u32) base + 0x14a8) + 0x800, *(u32 *) (base + 0x34ac) >> 7);
-        }
-    }
-    base2  = (u8 *) data_021554e8;
-    pB2    = (s32 *) (base2 + 0xa58);
-    iVar4  = pB2[3];
-    puVar3 = *(u16 **) (base2 + 0xa50);
-    if (iVar4 == 0) {
-        return;
-    }
-    iVar2 = pB2[2];
-    if (iVar2 == 0) {
-        return;
-    }
-    func_020ec510(iVar4, iVar2, puVar3, base2 + 0x14a8, *(u32 *) (base2 + 0x34a8) >> 7);
+    Draw(1);
+    Draw(0);
 }
