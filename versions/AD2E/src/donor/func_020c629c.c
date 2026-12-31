@@ -1,146 +1,100 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* SND_ReadInstData from https://github.com/ntrtwl/NitroSDK libraries/snd/src/snd_bank.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short int u16;
-typedef unsigned long u32;
-typedef int BOOL;
-typedef struct SNDBinaryFileHeader {
-    char signature[4];
-    u16 byteOrder;
-    u16 version;
-    u32 fileSize;
-    u16 headerSize;
-    u16 dataBlocks;
-} SNDBinaryFileHeader;
-typedef struct SNDBinaryBlockHeader {
-    u32 kind;
+#include "m2c.h"
+
+/* Ten bytes of sound settings, copied as a block. */
+typedef struct {
+    u16 half[5];
+} Settings;
+
+/* One instrument: its kind, then its settings. */
+typedef struct {
+    u8 kind;
+    u8 unused;
+    Settings settings;
+} Instrument;
+
+/* One instrument per key, for the keys first..last. */
+typedef struct {
+    u8 first;
+    u8 last;
+    Instrument items[1];
+} KeyRange;
+
+/* Up to eight key zones, each ending at last_key[i]. */
+typedef struct {
+    u8 last_key[8];
+    Instrument items[1];
+} KeyZones;
+
+typedef struct {
+    u8 head[8];
     u32 size;
-} SNDBinaryBlockHeader;
-typedef enum SNDInstType {
-    SND_INST_INVALID = 0,
-    SND_INST_PCM     = 0x01,
-    SND_INST_PSG,
-    SND_INST_NOISE,
-    SND_INST_DIRECTPCM,
-    SND_INST_NULL,
-    SND_INST_DRUM_SET = 0x10,
-    SND_INST_KEY_SPLIT
-} SNDInstType;
-typedef struct SNDWaveArcLink {
-    struct SNDWaveArc *waveArc;
-    struct SNDWaveArcLink *next;
-} SNDWaveArcLink;
-typedef struct SNDWaveArc {
-    struct SNDBinaryFileHeader fileHeader;
-    struct SNDBinaryBlockHeader blockHeader;
-    struct SNDWaveArcLink *topLink;
-    u32 reserved[7];
-    u32 waveCount;
-    u32 waveOffset[0];
-} SNDWaveArc;
-typedef struct SNDBankData {
-    struct SNDBinaryFileHeader fileHeader;
-    struct SNDBinaryBlockHeader blockHeader;
-    struct SNDWaveArcLink waveArcLink[4];
-    u32 instCount;
-    u32 instOffset[0];
-} SNDBankData;
-typedef struct SNDInstParam {
-    u16 wave[2];
-    u8 original_key;
-    u8 attack;
-    u8 decay;
-    u8 sustain;
-    u8 release;
-    u8 pan;
-} SNDInstParam;
-typedef struct SNDInstData {
-    u8 type;
-    u8 unk_01;
-    struct SNDInstParam param;
-} SNDInstData;
-typedef struct SNDKeySplit {
-    u8 key[8];
-    struct SNDInstData instOffset[0];
-} SNDKeySplit;
-typedef struct SNDDrumSet {
-    u8 min;
-    u8 max;
-    struct SNDInstData instOffset[0];
-} SNDDrumSet;
-extern BOOL func_020c629c(const struct SNDBankData *bank, int prgNo, int key, struct SNDInstData *inst);
-static inline u8 MI_ReadByte(const void *address) {
-    return *(u8 *) address;
-}
-extern void func_020c52bc(void);
-extern void func_020c52a8(void);
-BOOL func_020c629c(const SNDBankData *bank, int prgNo, int key, SNDInstData *inst) {
-    u32 instOffset;
+    u8 gap[44];
+    u32 count;
+    u32 entries[1]; /* low byte: kind, upper 24 bits: offset from the bank start */
+} Bank;
 
-    ((void) 0);
-    ((void) 0);
+extern void func_020c52bc(void); /* lock */
+extern void func_020c52a8(void); /* unlock */
 
-    if (prgNo < 0) {
+/* Read one instrument from the bank. */
+s32 func_020c629c(Bank *bank, s32 index, s32 key, Instrument *dst) {
+    u32 entry;
+
+    if (index < 0) {
         return 0;
     }
-#line 176
     func_020c52bc();
-
-    if (prgNo >= bank->instCount) {
+    if ((u32) index >= bank->count) {
         func_020c52a8();
         return 0;
     }
+    entry     = bank->entries[index];
+    dst->kind = (u8) entry;
+    switch (dst->kind) {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5: {
+            Settings *settings = (Settings *) ((u8 *) bank + (entry >> 8));
 
-    instOffset = bank->instOffset[prgNo];
-    inst->type = (u8) (instOffset & 0xff);
-    instOffset >>= 8;
-
-    switch (inst->type) {
-        case SND_INST_PCM:
-        case SND_INST_PSG:
-        case SND_INST_NOISE:
-        case SND_INST_DIRECTPCM:
-        case SND_INST_NULL: {
-            const SNDInstParam *param = (const SNDInstParam *) ((u8 *) bank + instOffset);
-
-            inst->param = *param;
+            dst->settings = *settings;
             break;
         }
-        case SND_INST_DRUM_SET: {
-            const SNDDrumSet *drumSet = (const SNDDrumSet *) ((u8 *) bank + instOffset);
-            u8 min                    = MI_ReadByte(&drumSet->min);
-            u8 max                    = MI_ReadByte(&drumSet->max);
+        case 16: {
+            KeyRange *range = (KeyRange *) ((u8 *) bank + (entry >> 8));
+            u8 first        = range->first;
+            u8 last         = range->last;
 
-            if (key < min || key > max) {
+            if (key < first || key > last) {
                 func_020c52a8();
                 return 0;
             }
-
-            *inst = drumSet->instOffset[key - min];
+            *dst = range->items[key - first];
             break;
         }
-        case SND_INST_KEY_SPLIT: {
-            int index                   = 0;
-            const SNDKeySplit *keySplit = (const SNDKeySplit *) ((u8 *) bank + instOffset);
+        case 17: {
+            s32 i;
+            KeyZones *zones = (KeyZones *) ((u8 *) bank + (entry >> 8));
 
-            while (key > MI_ReadByte(&keySplit->key[index])) {
-                index++;
-                if (index >= 8) {
+            i = 0;
+
+            while (key > zones->last_key[i]) {
+                i++;
+                if (i >= 8) {
                     func_020c52a8();
                     return 0;
                 }
             }
-
-            *inst = keySplit->instOffset[index];
+            *dst = zones->items[i];
             break;
         }
-        case SND_INST_INVALID:
+        case 0:
         default:
             func_020c52a8();
             return 0;
     }
-
     func_020c52a8();
     return 1;
 }
