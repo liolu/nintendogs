@@ -1,271 +1,78 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* MicCommonCallback from https://github.com/ntrtwl/NitroSDK libraries/spi/src/mic.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned short int u16;
-typedef unsigned long u32;
-typedef unsigned long long int u64;
-typedef signed long s32;
-typedef int BOOL;
-typedef struct CPContext {
-    u64 div_numer;
-    u64 div_denom;
-    u64 sqrt;
-    u16 div_mode;
-    u16 sqrt_mode;
-} CPContext;
-typedef struct OSContext {
-    u32 cpsr;
-    u32 r[13];
-    u32 sp;
-    u32 lr;
-    u32 pc_plus4;
+#include "m2c.h"
 
-    u32 sp_svc;
+typedef void (*DoneFn)(s32 result, void *arg);
 
-    CPContext cp_context;
+typedef struct Request {
+    s32 busy;
+    DoneFn done;
+    void *doneArg;
+    s32 unk_0c;
+    DoneFn notify;
+    void *notifyArg;
+    u16 *valueOut;
+} Request;
 
-} OSContext;
-typedef struct _OSThread OSThread;
-typedef struct _OSThreadQueue OSThreadQueue;
-typedef struct _OSThreadLink OSThreadLink;
-typedef struct _OSMutexQueue OSMutexQueue;
-typedef struct _OSMutexLink OSMutexLink;
-typedef struct OSMutex OSMutex;
-typedef struct OSiAlarm OSAlarm;
-struct _OSThreadQueue {
-    OSThread *head;
-    OSThread *tail;
-};
-struct _OSThreadLink {
-    OSThread *prev;
-    OSThread *next;
-};
-struct _OSMutexQueue {
-    OSMutex *head;
-    OSMutex *tail;
-};
-struct _OSMutexLink {
-    OSMutex *next;
-    OSMutex *prev;
-};
-typedef enum {
-    OS_THREAD_STATE_WAITING    = 0,
-    OS_THREAD_STATE_READY      = 1,
-    OS_THREAD_STATE_TERMINATED = 2
-} OSThreadState;
-typedef void (*OSThreadDestructor)(void *);
-struct _OSThread {
-    OSContext context;
-    OSThreadState state;
-    OSThread *next;
-    u32 id;
-    u32 priority;
-    void *profiler;
+extern Request data_0214cce0;
 
-    OSThreadQueue *queue;
-    OSThreadLink link;
-
-    OSMutex *mutex;
-    OSMutexQueue mutexQueue;
-
-    u32 stackTop;
-    u32 stackBottom;
-    u32 stackWarningOffset;
-
-    OSThreadQueue joinQueue;
-    void *specific[3];
-    OSAlarm *alarmForSleep;
-    OSThreadDestructor destructor;
-    void *userParameter;
-    int systemErrno;
-};
-typedef struct OSThreadInfo {
-    u16 isNeedRescheduling;
-
-    u16 irqDepth;
-
-    OSThread *current;
-    OSThread *list;
-    void *switchCallback;
-
-} OSThreadInfo;
-typedef struct OSLockWord {
-    u32 lockFlag;
-    u16 ownerID;
-    u16 extension;
-} OSLockWord;
-struct OSMutex {
-    OSThreadQueue queue;
-    OSThread *thread;
-    s32 count;
-
-    OSMutexLink link;
-};
-typedef u64 OSTick;
-typedef void (*OSAlarmHandler)(void *);
-struct OSiAlarm {
-    OSAlarmHandler handler;
-    void *arg;
-    u32 tag;
-    OSTick fire;
-    OSAlarm *prev;
-    OSAlarm *next;
-    OSTick period;
-    OSTick start;
-};
-typedef struct {
-    u8 bootCheckInfo[0x20];
-    u32 resetParameter;
-    u8 unk_24[0x8];
-    u32 romBaseOffset;
-    u8 cartridgeModuleInfo[12];
-    u32 vblankCount;
-    u8 wmBootBuf[0x40];
-    u8 nvramUserInfo[0x100];
-    u8 isd_reserved1[0x20];
-    u8 arenaInfo[0x48];
-    u8 real_time_clock[8];
-    u32 dmaClearBuf[4];
-    u8 rom_header[0x160];
-    u8 isd_reserved2[32];
-    u32 pxiSignalParam[2];
-    u32 pxiHandleChecker[2];
-    u32 mic_last_address;
-    u16 mic_sampling_data;
-    u16 wm_callback_control;
-    u16 wm_rssi_pool;
-    u8 ctrdg_SetModuleInfoFlag;
-    u8 ctrdg_IsExisting;
-    u32 component_param;
-    OSThreadInfo *threadinfo_mainp;
-    OSThreadInfo *threadinfo_subp;
-    u16 button_XY;
-    u8 touch_panel[4];
-    u16 autoloadSync;
-    u32 lockIDFlag_mainp[2];
-    u32 lockIDFlag_subp[2];
-    struct OSLockWord lock_VRAM_C;
-    struct OSLockWord lock_VRAM_D;
-    struct OSLockWord lock_WRAM_BLOCK0;
-    struct OSLockWord lock_WRAM_BLOCK1;
-    struct OSLockWord lock_CARD;
-    struct OSLockWord lock_CARTRIDGE;
-    struct OSLockWord lock_INIT;
-    u16 mmem_checker_mainp;
-    u16 mmem_checker_subp;
-    u8 padding4[2];
-    u16 command_area;
-} OSSystemWork;
-typedef enum {
-    PXI_FIFO_TAG_EX = 0,
-    PXI_FIFO_TAG_USER_0,
-    PXI_FIFO_TAG_USER_1,
-    PXI_FIFO_TAG_SYSTEM,
-    PXI_FIFO_TAG_NVRAM,
-    PXI_FIFO_TAG_RTC,
-    PXI_FIFO_TAG_TOUCHPANEL,
-    PXI_FIFO_TAG_SOUND,
-    PXI_FIFO_TAG_PM,
-    PXI_FIFO_TAG_MIC,
-    PXI_FIFO_TAG_WM,
-    PXI_FIFO_TAG_FS,
-    PXI_FIFO_TAG_OS,
-    PXI_FIFO_TAG_CTRDG,
-    PXI_FIFO_TAG_CARD,
-    PXI_FIFO_TAG_WVR,
-    PXI_FIFO_TAG_CTRDG_Ex,
-    PXI_FIFO_TAG_CTRDG_PHI,
-    PXI_MAX_FIFO_TAG = 32
-} PXIFifoTag;
-typedef enum MICResult {
-    MIC_RESULT_SUCCESS = 0,
-    MIC_RESULT_BUSY,
-    MIC_RESULT_ILLEGAL_PARAMETER,
-    MIC_RESULT_SEND_ERROR,
-    MIC_RESULT_INVALID_COMMAND,
-    MIC_RESULT_ILLEGAL_STATUS,
-    MIC_RESULT_FATAL_ERROR,
-    MIC_RESULT_MAX
-} MICResult;
-typedef void (*MICCallback)(MICResult result, void *arg);
-typedef enum MICLock {
-    MIC_LOCK_OFF = 0,
-    MIC_LOCK_ON,
-    MIC_LOCK_MAX
-} MICLock;
-typedef struct MICWork {
-    MICLock lock;
-    MICCallback callback;
-    void *callbackArg;
-    MICResult commonResult;
-    MICCallback full;
-    void *fullArg;
-    void *dst_buf;
-} MICWork;
-extern MICWork data_0214cce0;
-extern void func_02001db4(PXIFifoTag tag, u32 data, BOOL err);
-void func_02001db4(PXIFifoTag tag, u32 data, BOOL err) {
-
-#pragma unused(tag)
-    u16 command;
-    u16 pxiresult;
-    MICResult result;
-    MICCallback cb;
-
-    if (err) {
-        if (data_0214cce0.lock != MIC_LOCK_OFF) {
-            data_0214cce0.lock = MIC_LOCK_OFF;
-        }
-        if (data_0214cce0.callback) {
-            cb                     = data_0214cce0.callback;
-            data_0214cce0.callback = ((void *) 0);
-            cb(MIC_RESULT_FATAL_ERROR, data_0214cce0.callbackArg);
-        }
+static inline void clear_busy(void) {
+    if (data_0214cce0.busy) {
+        data_0214cce0.busy = 0;
     }
+}
 
-    command   = (u16) ((data & 0x00007f00) >> 8);
-    pxiresult = (u16) ((data & 0x000000ff) >> 0);
+/* Forget the pending callback, then call it. */
+static inline void finish(s32 result) {
+    DoneFn fn = data_0214cce0.done;
+    if (fn) {
+        data_0214cce0.done = 0;
+        fn(result, data_0214cce0.doneArg);
+    }
+}
 
-    switch (pxiresult) {
-        case 0x0000:
-            result = MIC_RESULT_SUCCESS;
+/* Handler for the words received on the channel. */
+void func_02001db4(s32 channel, u32 word, s32 failed) {
+    u16 status;
+    u16 kind;
+    s32 result;
+
+    if (failed) {
+        clear_busy();
+        finish(6);
+    }
+    status = word & 0xff;
+    kind   = (word & 0x7f00) >> 8;
+    switch (status) {
+        case 0:
+            result = 0;
             break;
-        case 0x0001:
-            result = MIC_RESULT_INVALID_COMMAND;
+        case 1:
+            result = 4;
             break;
-        case 0x0002:
-            result = MIC_RESULT_ILLEGAL_PARAMETER;
+        case 2:
+            result = 2;
             break;
-        case 0x0003:
-            result = MIC_RESULT_ILLEGAL_STATUS;
+        case 3:
+            result = 5;
             break;
-        case 0x0004:
-            result = MIC_RESULT_BUSY;
+        case 4:
+            result = 1;
             break;
         default:
-            result = MIC_RESULT_FATAL_ERROR;
+            result = 6;
+            break;
     }
-
-    if (command == 0x0051) {
-        if (data_0214cce0.full) {
-            data_0214cce0.full(result, data_0214cce0.fullArg);
+    if (kind == 0x51) {
+        if (data_0214cce0.notify) {
+            data_0214cce0.notify(result, data_0214cce0.notifyArg);
         }
-    } else {
-        if (command == 0x0040) {
-            if (data_0214cce0.dst_buf) {
-                *(u16 *) (data_0214cce0.dst_buf) = ((OSSystemWork *) (0x02000000 + 0x007ffc00))->mic_sampling_data;
-            }
-        }
-
-        if (data_0214cce0.lock != MIC_LOCK_OFF) {
-            data_0214cce0.lock = MIC_LOCK_OFF;
-        }
-
-        if (data_0214cce0.callback) {
-            cb                     = data_0214cce0.callback;
-            data_0214cce0.callback = ((void *) 0);
-            cb(result, data_0214cce0.callbackArg);
+        return;
+    }
+    if (kind == 0x40) {
+        if (data_0214cce0.valueOut) {
+            *data_0214cce0.valueOut = *(u16 *) 0x027fff94;
         }
     }
+    clear_busy();
+    finish(result);
 }
