@@ -41959,3 +41959,7 @@ src/auto/func_020af708.c:
 src/auto/func_020d734c.c:
     complete
     .text       start:0x020d734c end:0x020d74b4
+
+src/auto/func_0200a638.c:
+    complete
+    .text       start:0x0200a638 end:0x0200aa64
