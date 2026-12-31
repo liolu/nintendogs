@@ -1,31 +1,21 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* NNS_G3dGetChildNodeIDList from https://github.com/ntrtwl/NitroSystem libraries/g3d/src/util.c (license: none), reused by
- * tools/donor_match.py */
-typedef unsigned char u8;
-typedef unsigned long u32;
-extern int func_020a82e8(const u8 *c);
-extern const u8 *func_020a8288(const u8 *c, u8 cmd);
-extern int func_020a821c(u8 *idList, const u8 *sbc, u32 nodeID);
-int func_020a82e8(const u8 *c);
-const u8 *func_020a8288(const u8 *c, u8 cmd);
-int func_020a821c(u8 *idList, const u8 *sbc, u32 nodeID) {
-    const u8 *tmp = sbc;
-    int num       = 0;
+#include "m2c.h"
 
-    ((void) 0);
-    ((void) 0);
+int func_020a82e8(u8 *record);
+u8 *func_020a8288(u8 *record, int type);
 
-    while ((tmp = func_020a8288(tmp, 0x06)) != 0) {
-        if (*(tmp + 2) == nodeID && *(tmp + 2) != *(tmp + 1)) {
-            *(idList + num++) = *(tmp + 1);
+/* Collect byte 1 of every type 6 record whose byte 2 equals `key`,
+   leaving out the records where both bytes are the same. */
+int func_020a821c(u8 *out, u8 *list, int key) {
+    u8 *record;
+    int count = 0;
+
+    record = func_020a8288(list, 6);
+    while (record != 0) {
+        if (record[2] == key && record[2] != record[1]) {
+            out[count++] = record[1];
         }
-
-        {
-            int cmdLen = func_020a82e8(tmp);
-            ((void) 0);
-            tmp += cmdLen;
-        }
+        record = func_020a8288(record + func_020a82e8(record), 6);
     }
-
-    return num;
+    return count;
 }
