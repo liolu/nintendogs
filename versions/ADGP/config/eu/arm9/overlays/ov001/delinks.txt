@@ -151,3 +151,7 @@ src/data/ov001_data_0215e088.c:
 src/auto/func_ov001_0215dcf4.c:
     complete
     .text       start:0x0215dcf4 end:0x0215de1c
+
+src/auto/func_ov001_0215cbdc.c:
+    complete
+    .text       start:0x0215cbdc end:0x0215d450
