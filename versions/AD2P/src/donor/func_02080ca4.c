@@ -1,15 +1,13 @@
 /* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_020a523c from https://github.com/sturmds/advance-wars-dual-strike-decomp src/sdk/os/func_020a523c.c (license: CC0-1.0),
- * reused by tools/donor_match.py */
-extern void func_02080cb8(void);
-extern void func_02080d48(void);
+/* Hand-written assembly in the original: see config/asm_allowed.txt. */
+extern void func_02080cb8();
+extern void func_02080d48();
 // clang-format off
-asm void func_02080ca4(void)
-{
-    stmdb sp!, {lr}
+asm void func_02080ca4(void) {
+    stmfd sp!, {lr}
     bl func_02080cb8
     bl func_02080d48
-    ldmia sp!, {lr}
+    ldmfd sp!, {lr}
     bx lr
 }
 // clang-format on

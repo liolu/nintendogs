@@ -1,55 +1,107 @@
 /* compiler: 1.2/base */
-/* func_020a1f14 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
-extern u32 data_02158e70;
-extern u32 data_02159148;
+typedef struct {
+    u16 group[4];
+    u16 index[4];
+    u16 volume[4];
+    u16 usedMask;
+    u8 pad_1a[0x2];
+    s32 unk_1c;
+    u8 pad_20[0x8];
+    void *handles[4];
+} SeqTable;
 
-void func_02073738(u32 *p, u32 a, u32 b);
-void func_02071260(u32 *p, u32 a, u32 b);
+typedef struct {
+    u8 pad_0[0x4];
+    u16 language;
+} Settings;
 
-u32 func_020a2014(u32 param_1, u32 param_2) {
-    u8 *base;
-    u8 *b2;
-    s32 iVar2;
-    s32 uVar5;
-    s32 off;
-    u16 uVar1;
-    u16 v;
-    u32 *piVar4;
+typedef struct {
+    u8 pad_0[0x1c];
+    s32 muted;
+} SoundState;
 
-    base  = (u8 *) &data_02158e70;
-    iVar2 = 0;
-    do {
-        if (*(u32 *) (base + 0x28 + iVar2 * 4) != 0) {
-            if (param_1 == ((u16 *) base)[iVar2] && param_2 == ((u16 *) (base + 8))[iVar2]) {
-                return 0xffffffff;
-            }
-        }
-        iVar2 = (s16) (iVar2 + 1);
-    } while (iVar2 < 4);
-    b2    = (u8 *) &data_02158e70;
-    v     = *(u16 *) (b2 + 0x18);
-    uVar5 = 0;
-    do {
-        uVar1 = (u16) (1 << uVar5);
-        if ((v & uVar1) == 0) {
-            *(vu16 *) (b2 + 0x18) = *(vu16 *) (b2 + 0x18) | uVar1;
-            goto found;
-        }
-        uVar5 = (s16) (uVar5 + 1);
-    } while (uVar5 < 4);
-    uVar5 = 0xffffffff;
-found:
-    if (uVar5 != 0xffffffff) {
-        piVar4 = (u32 *) (base + 0x28 + uVar5 * 4);
-        func_02073738(piVar4, param_1, param_2);
-        *(u16 *) (base + uVar5 * 2)        = param_1;
-        *(u16 *) (base + uVar5 * 2 + 8)    = param_2;
-        *(u16 *) (base + uVar5 * 2 + 0x10) = 0x7f;
-        if (*(u32 *) ((u8 *) &data_02159148 + 0x1c) != 0) {
-            func_02071260(piVar4, 0, 0);
+extern Settings data_02158e70;
+extern SeqTable data_02159148;
+extern SoundState data_02158ed8;
+void func_02071260(void **handle, s32 volume, s32 frames);
+void func_02073738(void **handle, s32 group, s32 index);
+
+static inline s16 AllocSlot(void) {
+    SeqTable *table = &data_02159148;
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        u16 mask = 1 << i;
+
+        if ((table->usedMask & mask) == 0) {
+            table->usedMask |= mask;
+            return i;
         }
     }
-    return uVar5;
+    return -1;
+}
+
+s32 func_020a2014(s32 group, s32 index) {
+    SeqTable *table = &data_02159148;
+    u16 language    = data_02158e70.language;
+    void **handle;
+    s16 i;
+    s16 slot;
+
+    if (group == 74) {
+        switch (language) {
+            case 0:
+            case 1:
+                break;
+            case 2:
+                group = 75;
+                break;
+            case 3:
+                group = 76;
+                break;
+            case 4:
+                group = 77;
+                break;
+            case 5:
+                group = 78;
+                break;
+        }
+    } else if (group == 69) {
+        switch (language) {
+            case 0:
+            case 1:
+                break;
+            case 2:
+                group = 70;
+                break;
+            case 3:
+                group = 71;
+                break;
+            case 4:
+                group = 72;
+                break;
+            case 5:
+                group = 73;
+                break;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (table->handles[i] != NULL && group == table->group[i] && index == table->index[i]) {
+            return -1;
+        }
+    }
+    slot = AllocSlot();
+    if (slot != -1) {
+        handle = &table->handles[slot];
+        func_02073738(&table->handles[slot], group, index);
+        table->group[slot]  = group;
+        table->index[slot]  = index;
+        table->volume[slot] = 127;
+        if (data_02158ed8.muted != 0) {
+            func_02071260(handle, 0, 0);
+        }
+    }
+    return slot;
 }

@@ -5593,6 +5593,7 @@ src/auto/func_020806a4.c:
     .text       start:0x020806a4 end:0x020806d0
 
 src/auto/func_020806d0.c:
+    complete
     .text       start:0x020806d0 end:0x02080704
 
 src/auto/func_02080704.c:
@@ -17296,6 +17297,7 @@ src/open/func_020a1f70.c:
     .text       start:0x020a1f70 end:0x020a2008
 
 src/open/func_020a2014.c:
+    complete
     .text       start:0x020a2014 end:0x020a21cc
 
 src/open/func_020a21cc.c:
@@ -17459,6 +17461,7 @@ src/open/func_020e23ac.c:
     .text       start:0x020e23ac end:0x020e2480
 
 src/open/func_0211adf4.c:
+    complete
     .text       start:0x0211adf4 end:0x0211b0b0
 
 src/open/func_0211b0b0.c:
@@ -40491,6 +40494,7 @@ src/auto/func_02119150.c:
     .text       start:0x02119150 end:0x02119350
 
 src/auto/func_0211961c.c:
+    complete
     .text       start:0x0211961c end:0x02119a18
 
 src/auto/func_0211a6b4.c:
@@ -40990,6 +40994,7 @@ src/auto/func_020808e4.c:
     .text       start:0x020808e4 end:0x02080a10
 
 src/auto/func_020b4388.c:
+    complete
     .text       start:0x020b4388 end:0x020b455c
 
 src/auto/func_0211a318.c:
@@ -41037,6 +41042,7 @@ src/auto/func_02103308.c:
     .text       start:0x02103308 end:0x02103478
 
 src/auto/func_0209af18.c:
+    complete
     .text       start:0x0209af18 end:0x0209b1f4
 
 src/auto/func_020dd010.c:
@@ -41044,6 +41050,7 @@ src/auto/func_020dd010.c:
     .text       start:0x020dd010 end:0x020dd304
 
 src/auto/func_020b3768.c:
+    complete
     .text       start:0x020b3768 end:0x020b3968
 
 src/auto/func_02111b34.c:
@@ -42105,3 +42112,7 @@ src/data/main_rodata_0212fbe8.c:
 src/data/main_rodata_0212fc50.c:
     complete
     .rodata     start:0x0212fc50 end:0x0212fca0
+
+src/auto/func_0200a648.c:
+    complete
+    .text       start:0x0200a648 end:0x0200aa74

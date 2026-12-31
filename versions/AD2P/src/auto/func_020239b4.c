@@ -1,21 +1,21 @@
-/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
-/* func_020239c4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_strength_reduction off" */
+/* func_020239b4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 /* One dog's record in the 20-entry table at sub + 0x90 (60 bytes). */
 typedef struct {
     u16 a;
     u16 cnt;
-    u8 pad4[4];
+    u8 pad_4[0x4];
     u8 b8[8];
-    u8 pad16[0x28 - 0x10];
+    u8 pad_10[0x18];
     u8 pts[20];
 } Elem;
 
 typedef struct {
-    u8 pad0[0x13];
-    u8 f13;
-    u8 pad14[0x90 - 0x14];
+    u8 pad_0[0x13];
+    u8 unk_13;
+    u8 pad_14[0x7c];
     Elem el[20];
 } Sub;
 
@@ -27,10 +27,45 @@ extern u8 *func_020a29e8(void);
 extern void func_0206d070(u8 *dst, u8 *src, u32 n);
 extern void func_0202322c(u8 *p);
 
-static inline void SwPB0(vu8 *p, u32 v) {
-    asm {
-        swpb r0, v, [p]
+static inline Elem *GetElem(u8 *p, s16 i) {
+    if (i < 0 || i >= 20) {
+        return 0;
     }
+    return &(*(Sub **) (p + 0x9e8))->el[i];
+}
+
+static inline u8 *GetInfo(u16 a) {
+    if (a >= 79 && a < 99) {
+        return data_0213a874[79];
+    }
+    return data_0213a874[a];
+}
+
+static inline s32 Need(u8 *p, u16 a) {
+    u8 *f = GetInfo(a);
+    s32 k;
+    s32 n;
+    k = f[2];
+    n = (*(Sub **) (p + 0x9e8))->unk_13;
+    k--;
+    n--;
+    return data_02136948[k][n];
+}
+
+static inline s32 State(u8 *p, Elem *e) {
+    if (e == 0) {
+        return 0;
+    }
+    if (e->a == 0) {
+        return 0;
+    }
+    if (e->cnt == 0) {
+        return 0;
+    }
+    if (e->cnt < Need(p, e->a)) {
+        return 1;
+    }
+    return 2;
 }
 
 void func_020239b4(u8 *p, s32 param_2) {
@@ -60,7 +95,7 @@ void func_020239b4(u8 *p, s32 param_2) {
             } else {
                 pA = data_0213a874[uA];
             }
-            if ((s32) uC < (s32) data_02136948[pA[2] - 1][(*(Sub **) ((p) + 0x9e8))->f13 - 1] - 1) {
+            if ((s32) uC < (s32) data_02136948[pA[2] - 1][(*(Sub **) ((p) + 0x9e8))->unk_13 - 1] - 1) {
                 bA = 1;
                 goto J1;
             }
@@ -123,74 +158,16 @@ void func_020239b4(u8 *p, s32 param_2) {
         }
     }
 
-    if (pe == 0) {
-        st = 0;
-    } else {
-        u32 uB;
-        u32 uC2;
-        u8 *pe2;
-        if ((uB = pe->a) == 0) {
-            st = 0;
-        } else if ((uC2 = pe->cnt) == 0) {
-            st = 0;
-        } else {
-            if (uB >= 79 && uB < 99) {
-                pe2 = data_0213a874[79];
-            } else {
-                pe2 = data_0213a874[uB];
-            }
-            if ((s32) uC2 < (s32) data_02136948[pe2[2] - 1][(*(Sub **) ((p) + 0x9e8))->f13 - 1]) {
-                st = 1;
-            } else {
-                st = 2;
-            }
-        }
-    }
+    st = State(p, pe);
 
     if (st == 2) {
-        s32 iVar12;
-        s32 cnt;
-        u8 *pe79;
-        pe79   = data_0213a874[79];
-        cnt    = 0;
-        iVar12 = 0;
-        do {
-            Elem *pz;
-            u8 *pe;
-            u32 uV;
-            u32 uD;
-            s32 iVar10;
-            if (iVar12 < 0 || iVar12 >= 20) {
-                pz = 0;
-            } else {
-                pz = &(*(Sub **) ((p) + 0x9e8))->el[(s16) iVar12];
+        s16 i;
+        s16 cnt = 0;
+        for (i = 0; i < 20; i++) {
+            if (State(p, GetElem(p, i)) == 2) {
+                cnt++;
             }
-            if (pz == 0) {
-                iVar10 = 0;
-            } else {
-                uV = pz->a;
-                if (uV == 0) {
-                    iVar10 = 0;
-                } else if ((uD = pz->cnt) == 0) {
-                    iVar10 = 0;
-                } else {
-                    if (uV >= 79 && uV < 99) {
-                        pe = pe79;
-                    } else {
-                        pe = data_0213a874[uV];
-                    }
-                    if ((s32) uD < (s32) data_02136948[pe[2] - 1][(*(Sub **) ((p) + 0x9e8))->f13 - 1]) {
-                        iVar10 = 1;
-                    } else {
-                        iVar10 = 2;
-                    }
-                }
-            }
-            if (iVar10 == 2) {
-                cnt = (s16) (cnt + 1);
-            }
-            iVar12 = (s16) (iVar12 + 1);
-        } while (iVar12 < 20);
+        }
 
         if (cnt <= 15) {
             u32 uMaxI;
@@ -234,7 +211,7 @@ void func_020239b4(u8 *p, s32 param_2) {
         *(u16 *) (p + 0x112) = 0;
         *(u16 *) (p + 0xf0)  = 5;
         p[0xa5]              = 0;
-        SwPB0((vu8 *) (data_0214f384 + 0xf), 3);
+        data_0214f384[0xf]   = 3;
         return;
     }
 }
