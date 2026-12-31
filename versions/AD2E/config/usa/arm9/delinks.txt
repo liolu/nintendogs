@@ -41959,3 +41959,7 @@ src/data/main_rodata_021314f0.c:
 src/data/main_rodata_02131558.c:
     complete
     .rodata     start:0x02131558 end:0x021315a8
+
+src/auto/func_0200a638.c:
+    complete
+    .text       start:0x0200a638 end:0x0200aa64

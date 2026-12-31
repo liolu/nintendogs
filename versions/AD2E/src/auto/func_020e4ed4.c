@@ -1,116 +1,86 @@
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" */
 #include "m2c.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_02006c64();
-extern void func_02085c58();
-extern void func_02085ca0();
-extern void func_02085d14();
-extern void func_02085d3c();
-extern void func_02085d64();
-// clang-format off
-asm void func_020e4ed4(void) {
-    stmfd sp!, {r0, r1, r2, r3}
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0xc
-    mov r10, r1
-    ldr r1, [sp, #0x40]
-    mov r4, r0
-    ldr r11, [sp, #0x44]
-    bl func_02085d14
-    ldrb r8, [r0, #0x0]
-    ldrb r5, [r0, #0x1]
-    ldrh r0, [sp, #0x38]
-    cmp r8, #0x0
-    moveq r8, #0x100
-    sub r2, sp, #0x4
-    strh r0, [r2, #0x0]
-    mov r1, r8
-    ldmia r2, {r0}
-    bl func_02085ca0
-    ldrh r1, [sp, #0x3c]
-    sub r2, sp, #0x4
-    mov r7, r0
-    strh r1, [r2, #0x0]
-    mov r1, r5
-    ldmia r2, {r0}
-    bl func_02085c58
-    mov r6, r0
-    cmp r7, #0x100
-    bge L_020e4f5c
-    cmp r6, #0xc0
-    bge L_020e4f5c
-    adds r0, r7, r8
-    bmi L_020e4f5c
-    adds r0, r6, r5
-    bpl L_020e4f70
-L_020e4f5c:
-    add sp, sp, #0xc
-    mov r0, #0x0
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    add sp, sp, #0x10
-    bx lr
-L_020e4f70:
-    ldr r1, [sp, #0x40]
-    mov r0, r4
-    bl func_02085d64
-    mov r8, r0
-    ldr r1, [sp, #0x40]
-    mov r0, r4
-    bl func_02085d3c
-    mov r5, r0
-    cmp r8, #0x0
-    mov r9, #0x0
-    ble L_020e5048
-    ldr r0, [sp, #0x48]
-    add r4, sp, #0x4
-    mov r0, r0, lsl #0xa
-    str r0, [sp, #0x0]
-L_020e4fac:
-    ldr r2, [r5, #0x0]
-    ldr r1, [r5, #0x4]
-    mov r0, #0x400
-    str r2, [sp, #0x4]
-    str r1, [sp, #0x8]
-    ldrh r1, [r5, #0x8]
-    ldrh r2, [sp, #0x8]
-    rsb r0, r0, #0x0
-    add r1, r1, r11
-    and r0, r2, r0
-    orr r0, r0, r1
-    strh r0, [sp, #0x8]
-    ldrh r0, [sp, #0x8]
-    bic r1, r0, #0xc00
-    ldr r0, [sp, #0x0]
-    orr r0, r1, r0
-    strh r0, [sp, #0x8]
-    ldr r2, [r4, #0x0]
-    mov r0, r2, lsl #0x7
-    add r1, r7, r0, lsr #0x17
-    ldr r0, =0xfe00ffff
-    and r2, r2, r0
-    ldr r0, =0x1ff
-    and r0, r1, r0
-    orr r0, r2, r0, lsl #0x10
-    str r0, [r4, #0x0]
-    ldrb r0, [sp, #0x4]
-    add r0, r0, r6
-    swpb r0, r0, [r4]
-    ldrh r0, [r10, #0x2]
-    cmp r0, #0x78
-    bhi L_020e5038
-    mov r0, r10
-    mov r1, r4
-    bl func_02006c64
-L_020e5038:
-    add r9, r9, #0x1
-    cmp r9, r8
-    add r5, r5, #0xc
-    blt L_020e4fac
-L_020e5048:
-    mov r0, r8
-    add sp, sp, #0xc
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    add sp, sp, #0x10
-    bx lr
+typedef struct {
+    u16 v;
+} H16;
+
+typedef struct {
+    union {
+        u32 attr01;
+        struct {
+            u32 y : 8;
+            u32 mode : 8;
+            u32 x : 9;
+            u32 size : 7;
+        } b;
+        u8 y;
+    } u;
+    u16 attr2;
+    u16 attr3;
+} Oam;
+
+typedef struct {
+    Oam oam;
+    u16 chr;
+    u16 pad;
+} Part;
+
+typedef struct {
+    u16 max;
+    u16 count;
+    Oam *buf;
+} OamBuf;
+
+typedef struct {
+    u8 w;
+    u8 h;
+    u16 first;
+    u16 count;
+} Cell;
+
+typedef struct Bank Bank;
+
+extern void func_02006c64(OamBuf *buf, Oam *oam);
+extern s32 func_02085c58(H16 v, s32 size);
+extern s32 func_02085ca0(H16 v, s32 size);
+extern Cell *func_02085d14(Bank *bank, u32 idx);
+extern Part *func_02085d3c(Bank *bank, u32 idx);
+extern s32 func_02085d64(Bank *bank, u32 idx);
+
+s32 func_020e4ed4(Bank *bank, OamBuf *buf, H16 px, H16 py, u32 idx, s32 chr, s32 pri, s32 unused) {
+    Part *part;
+    s32 v;
+    s32 i;
+    s32 w;
+    Cell *cell;
+    s32 n;
+    Part *q;
+    s32 h;
+    s32 x;
+    s32 y;
+    Oam oam;
+    cell = func_02085d14(bank, idx);
+    v    = cell->w;
+    h    = cell->h;
+    w    = (v == 0) ? 256 : v;
+    x    = func_02085ca0(px, w);
+    y    = func_02085c58(py, h);
+    if (x >= 256 || y >= 192 || x + w < 0 || y + h < 0) {
+        return 0;
+    }
+    n    = func_02085d64(bank, idx);
+    part = func_02085d3c(bank, idx);
+    for (i = 0; i < n; i++) {
+        q         = &part[i];
+        oam       = q->oam;
+        oam.attr2 = (oam.attr2 & ~0x3ff) | (q->chr + chr);
+        oam.attr2 = (oam.attr2 & ~0xc00) | (pri << 10);
+        oam.u.b.x += x;
+        oam.u.y += y;
+        if (buf->count <= 120) {
+            func_02006c64(buf, &oam);
+        }
+    }
+    return n;
 }
-// clang-format on
