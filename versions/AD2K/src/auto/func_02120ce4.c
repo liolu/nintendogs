@@ -1,56 +1,50 @@
 /* compiler: 1.2/base */
-/* compiler: 1.2/base */
-/* func_021204e8 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
-extern u8 data_0215ec98[];
-extern u16 *func_02111680(s32 a, s32 b);
-extern u8 *func_01ffd77c(s32 a);
-extern u8 func_020231d0(u8 *p);
-extern s32 func_02090460(u32 a, u32 b);
-extern s32 func_020fd9b0(s32 a, s32 b, u32 c, s32 d);
+#include "m2c.h"
 
-s32 func_02120ce4(s32 param_1, u32 param_2) {
-    s32 iVar4;
-    u8 bVar1;
-    u16 *psVar2;
-    s32 iVar3;
-    u8 *puVar4;
-    s32 sv;
+#include "globals.h"
 
-    puVar4 = *(u8 **) data_0215ec98 + 0x1d88;
-    iVar3  = 0;
-    iVar4  = 0;
-    psVar2 = func_02111680((s16) * (s16 *) (puVar4 + 8), (s16) * (s16 *) (puVar4 + 10));
-    if (param_1 != 0x30006) {
-        goto END;
+typedef struct {
+    u8 pad_0[0x1dac];
+    s16 unk_1dac;
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0x6];
+    u16 unk_06;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x8];
+    s16 unk_08;
+    s16 unk_0a;
+} Obj;
+extern s32 func_01ffd77c(s32);
+extern s32 func_020231d0(s32);
+extern s32 func_02090460(s32, s32);
+extern u8 *func_02111680(s32, s32);
+extern s32 func_020fd9b0(s32, s32, s32, s32);
+s32 func_02120ce4(s32 arg0, s32 arg1) {
+    s32 r;
+    Obj *p;
+    Unk1 *v;
+
+    r = 0;
+    p = (Obj *) ((u8 *) data_0215ec98 + 0x1d88);
+    v = (Unk1 *) func_02111680(p->unk_08, p->unk_0a);
+    switch (arg0) {
+        case 0x30006:
+            switch (*(s32 *) (u8 *) p) {
+                case 0:
+                case 1:
+                case 2:
+                    r = func_020fd9b0(2, 0, v->unk_06, 0);
+                    break;
+                case 3:
+                case 4:
+                    r = func_020fd9b0(2, 1, v->unk_06, 0);
+                    break;
+            }
+            break;
     }
-    sv = *(s32 *) puVar4;
-    switch (sv) {
-        case 0:
-        case 1:
-        case 2:
-            goto L012;
-        case 3:
-            goto L3;
-        case 4:
-            goto L4;
-        default:
-            goto END;
-    }
-
-L012:
-    iVar4 = func_020fd9b0(2, iVar4, (u32) (u16) psVar2[3], iVar4);
-    goto END;
-L4:
-    iVar4 = func_020fd9b0(2, 1, (u32) (u16) psVar2[3], iVar4);
-    goto END;
-L3:
-    goto END;
-    iVar4 = func_020fd9b0(2, 2, (u32) (u16) psVar2[3] + 0xffffe0e8u, iVar4);
-C5:
-    bVar1 = func_020231d0((u8 *) iVar3);
-    iVar3 = (s32) func_01ffd77c((s16) * (s16 *) (*(u8 **) data_0215ec98 + 0x1db0));
-    iVar4 = func_02090460((u32) bVar1, param_2);
-END:
-    return iVar4;
+    return r;
 }

@@ -1,3 +1,4 @@
+/* compiler: 1.2/base */
 /* from func_ov001_0215cd7c_usa of https://github.com/chasmlol/nintendogs-decomp, reworked for this version */
 #include "ctx.h"
 
@@ -99,7 +100,7 @@ static inline s32 LoadMainFile(s32 heap, const char *name) {
     char path[64];
 
     func_0205a120(dir, 64, "Main/");
-    func_0205a120(path, 64, "TrainingBook/%s%s\0", dir, name);
+    func_0205a120(path, 64, "TrainingBook/%s%s", dir, name);
     return func_0208d128(heap, path);
 }
 

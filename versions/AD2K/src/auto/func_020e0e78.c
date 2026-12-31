@@ -1,56 +1,44 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020dfdd0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020e0f30();
-extern void func_020e1048();
-// clang-format off
-asm void func_020e0e78(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x14
-    mov r10, r1
-    mov r11, #0x0
-    mov r1, #0x1
-    str r0, [sp, #0x0]
-    mov r8, r11
-    strh r10, [sp, #0x6]
-    strh r1, [sp, #0x8]
-    mov r9, #0x10000
-    add r7, sp, #0x4
-    add r5, sp, #0xe
-    mov r6, #0x2
-    add r4, sp, #0x10
-L_020e0eb0:
-    swpb r0, r8, [r4]
-    mov r1, r7
-    add r0, sp, #0x6
-    mov r2, r6
-    mov r3, r5
-    strh r10, [sp, #0xe]
-    bl func_020e1048
-    swpb r0, r8, [r4]
-    add r1, sp, #0xa
-    mov r0, r7
-    mov r2, r6
-    mov r3, r5
-    bl func_020e0f30
-    ldrsh r0, [sp, #0xa]
-    subs r0, r0, r10
-    rsbmi r0, r0, #0x0
-    cmp r0, r9
-    movlt r9, r0
-    add r0, r8, #0x1
-    mov r0, r0, lsl #0x18
-    movlt r11, r8
-    mov r8, r0, asr #0x18
-    cmp r8, #0x59
-    blt L_020e0eb0
-    ldr r0, [sp, #0x0]
-    mov r1, #0x0
-    strh r1, [r0, #0x0]
-    add r1, r0, #0x2
-    swpb r0, r11, [r1]
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+typedef struct {
+    s16 value;
+    s8 index;
+} State;
+
+extern s32 func_020e0f30(u8 *src, s16 *dst, s32 n, State *st);
+extern u32 func_020e1048(s16 *src, u8 *dst, u32 n, State *st);
+
+void func_020e0e78(State *out, s16 sample) {
+    u8 buf[2];
+    s16 src[2];
+    s16 dec[2];
+    State st;
+    s32 diff;
+    s32 min;
+    s8 i;
+    s8 best;
+
+    best   = 0;
+    src[0] = sample;
+    src[1] = 1;
+    min    = 0x10000;
+    for (i = 0; i < 89; i++) {
+        st.value = sample;
+        st.index = i;
+        func_020e1048(src, buf, 2, &st);
+        st.index = i;
+        func_020e0f30(buf, dec, 2, &st);
+        diff = dec[0] - sample;
+        if (diff < 0) {
+            diff = -diff;
+        }
+        if (diff < min) {
+            min  = diff;
+            best = i;
+        }
+    }
+    out->value = 0;
+    out->index = best;
 }
-// clang-format on
