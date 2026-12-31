@@ -1,375 +1,245 @@
-#include "m2c.h"
+/* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" */
+/* func_020ee3f8 (A36P) from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
 
-extern char data_0214a25c[];
-extern char data_0214a26c[];
-extern char data_0214a27c[];
-extern char data_0214a294[];
-extern char data_0214a2a8[];
-extern char data_0214a2b8[];
-extern char data_0214a2cc[];
-extern char data_0214a2dc[];
-extern char data_0214a2ec[];
-extern char data_0214a300[];
-extern char data_021317a8[];
+typedef struct {
+    u16 a;
+} H16;
+typedef struct {
+    u32 w;
+    u16 h[6];
+} E16;
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_020038a8();
-extern void _s32_div_f();
-extern void func_0205ece8();
-extern void func_02073978();
-extern void func_020739e8();
-extern void func_02073a38();
-extern void func_0207e0d0();
-extern void func_02085ca0();
-extern void func_02085d14();
-extern void func_0208c660();
-extern void func_020d2c64();
-extern char data_021317ac[];
-extern char data_02154350[];
-extern char func_02115c08[];
-extern char func_02115c1c[];
-extern char func_02115e04[];
-extern char func_02115e58[];
-extern char func_02116ec4[];
-extern char func_02116ec8[];
-// clang-format off
-asm void func_02117310(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, lr}
-    sub sp, sp, #0x48
-    ldr r4, =func_02116ec4
-    mov r6, r0
-    str r4, [r6, #0x1f4]
-    ldr r3, =func_02115e58
-    ldr r0, =func_02116ec8
-    str r3, [r6, #0x1f8]
-    str r0, [r6, #0x1f0]
-    ldr r4, =func_02115e04
-    mov r0, r1
-    ldr r3, =func_02115c1c
-    str r4, [r6, #0x20c]
-    ldr r1, =func_02115c08
-    str r3, [r6, #0x208]
-    str r1, [r6, #0x204]
-    mov r1, #0x158
-    mov r5, r2
-    bl func_020038a8
-    str r0, [r6, #0x214]
-    ldr r3, [r6, #0x1ec]
-    ldr r2, =data_0214a25c
-    add r0, sp, #0x4
-    mov r1, #0x40
-    ldr r4, [r6, #0x214]
-    bl func_0205ece8
-    add r0, sp, #0x4
-    bl func_0207e0d0
-    str r0, [r4, #0x60]
-    ldr r2, =data_0214a26c
-    ldr r3, [r6, #0x1ec]
-    add r0, sp, #0x4
-    mov r1, #0x40
-    bl func_0205ece8
-    add r0, sp, #0x4
-    bl func_0207e0d0
-    str r0, [r4, #0x64]
-    ldr r2, =data_0214a27c
-    ldr r3, [r6, #0x1ec]
-    add r0, sp, #0x4
-    mov r1, #0x40
-    bl func_0205ece8
-    add r0, sp, #0x4
-    bl func_0207e0d0
-    str r0, [r4, #0x68]
-    ldr r2, =data_0214a294
-    ldr r3, [r6, #0x1ec]
-    add r0, sp, #0x4
-    mov r1, #0x40
-    bl func_0205ece8
-    add r0, sp, #0x4
-    bl func_0207e0d0
-    str r0, [r4, #0x6c]
-    ldr r2, =data_0214a2a8
-    ldr r3, [r6, #0x1ec]
-    add r0, sp, #0x4
-    mov r1, #0x40
-    bl func_0205ece8
-    add r0, sp, #0x4
-    bl func_0207e0d0
-    str r0, [r4, #0x70]
-    ldr r2, =data_0214a2b8
-    ldr r3, [r6, #0x1ec]
-    add r0, sp, #0x4
-    mov r1, #0x40
-    bl func_0205ece8
-    add r0, sp, #0x4
-    bl func_0207e0d0
-    str r0, [r4, #0x74]
-    ldr r2, =data_0214a2cc
-    ldr r3, [r6, #0x1ec]
-    add r0, sp, #0x4
-    mov r1, #0x40
-    bl func_0205ece8
-    add r0, sp, #0x4
-    bl func_0207e0d0
-    str r0, [r4, #0x78]
-    ldr r2, =data_0214a2dc
-    ldr r3, [r6, #0x1ec]
-    add r0, sp, #0x4
-    mov r1, #0x40
-    bl func_0205ece8
-    add r0, sp, #0x4
-    bl func_0207e0d0
-    str r0, [r4, #0x7c]
-    ldr r2, =data_0214a2ec
-    ldr r3, [r6, #0x1ec]
-    add r0, sp, #0x4
-    mov r1, #0x40
-    bl func_0205ece8
-    add r0, sp, #0x4
-    bl func_0207e0d0
-    str r0, [r4, #0x80]
-    ldr r2, =data_0214a300
-    ldr r3, [r6, #0x1ec]
-    add r0, sp, #0x4
-    mov r1, #0x40
-    bl func_0205ece8
-    add r0, sp, #0x4
-    bl func_0207e0d0
-    str r0, [r4, #0x84]
-    ldr r0, [r4, #0x6c]
-    add r1, r4, #0x88
-    bl func_020739e8
-    ldr r0, [r4, #0x70]
-    add r1, r4, #0x8c
-    bl func_02073978
-    ldr r0, [r4, #0x74]
-    add r1, r4, #0x90
-    bl func_02073978
-    ldr r0, [r4, #0x78]
-    add r1, r4, #0x94
-    bl func_020739e8
-    ldr r0, [r4, #0x7c]
-    add r1, r4, #0x98
-    bl func_02073a38
-    ldr r0, [r4, #0x80]
-    add r1, r4, #0x9c
-    bl func_02073a38
-    ldr r0, [r4, #0x84]
-    add r1, r4, #0xa0
-    bl func_02073a38
-    mov r3, #0x0
-    mov r0, r3
-    mov r8, r3
-    mov ip, r3
-    mov r1, r3
-    mov r2, #0x1
-L_02117510:
-    add lr, r4, r3, lsl #0x4
-    sub r7, r3, #0x1
-    str r2, [lr, #0xa4]
-    cmp r7, #0x1
-    strls r0, [lr, #0xa4]
-    ldrsh r7, [r6, #0x94]
-    cmp r7, #0x64
-    bne L_02117550
-    cmp r3, #0x9
-    beq L_02117544
-    sub r7, r3, #0x5
-    cmp r7, #0x1
-    bhi L_02117560
-L_02117544:
-    add r7, r4, r3, lsl #0x4
-    str ip, [r7, #0xa4]
-    b L_02117560
-L_02117550:
-    sub r7, r3, #0x3
-    cmp r7, #0x7
-    addls r7, r4, r3, lsl #0x4
-    strls r8, [r7, #0xa4]
-L_02117560:
-    add r7, r4, r3, lsl #0x4
-    strh r1, [r7, #0xaa]
-    strh r1, [r7, #0xac]
-    strh r1, [r7, #0xae]
-    strh r1, [r7, #0xb0]
-    add r3, r3, #0x1
-    strh r2, [r7, #0xa8]
-    cmp r3, #0xb
-    blt L_02117510
-    ldr r7, [r4, #0x64]
-    ldr r0, [r4, #0x68]
-    add r8, r7, #0x8
-    bl func_02085d14
-    ldrb r2, [r0, #0x0]
-    sub r1, sp, #0x4
-    str r2, [r4, #0x40]
-    ldrb r0, [r0, #0x1]
-    str r0, [r4, #0x44]
-    ldrh r0, [r7, #0x8]
-    strh r0, [r1, #0x0]
-    ldmia r1, {r0}
-    ldr r1, [r4, #0x40]
-    bl func_02085ca0
-    str r0, [r4, #0x38]
-    ldrh r0, [r8, #0x2]
-    sub r1, sp, #0x4
-    strh r0, [r1, #0x0]
-    ldmia r1, {r0}
-    ldr r1, [r4, #0x44]
-    bl func_02085ca0
-    str r0, [r4, #0x3c]
-    ldr r0, [r4, #0x40]
-    ldr r1, [r4, #0x38]
-    add r0, r0, r0, lsr #0x1f
-    add r0, r1, r0, asr #0x1
-    str r0, [r4, #0x38]
-    ldr r0, [r4, #0x44]
-    ldr r1, [r4, #0x3c]
-    add r0, r0, r0, lsr #0x1f
-    add r0, r1, r0, asr #0x1
-    str r0, [r4, #0x3c]
-    ldr r1, [r4, #0x64]
-    ldr r0, [r4, #0x68]
-    add r8, r1, #0x8
-    mov r1, #0x1
-    add r7, r8, #0x8
-    bl func_02085d14
-    mov r2, r0
-    ldrh r0, [r8, #0x8]
-    ldrb r8, [r2, #0x1]
-    sub r1, sp, #0x4
-    strh r0, [r1, #0x0]
-    ldmia r1, {r0}
-    ldrb r1, [r2, #0x0]
-    bl func_02085ca0
-    ldrh r0, [r7, #0x2]
-    sub r2, sp, #0x4
-    mov r1, r8
-    strh r0, [r2, #0x0]
-    ldmia r2, {r0}
-    bl func_02085ca0
-    add r1, r8, r8, lsr #0x1f
-    add r2, r0, r1, asr #0x1
-    ldr r0, [r4, #0x3c]
-    mov r1, #0x2
-    sub r0, r2, r0
-    str r0, [r4, #0x34]
-    ldr r2, [r4, #0x64]
-    ldr r0, [r4, #0x68]
-    add r7, r2, #0x8
-    add r8, r7, #0x10
-    bl func_02085d14
-    ldrh r1, [r7, #0x10]
-    mov r2, r0
-    ldrb r7, [r2, #0x1]
-    sub r0, sp, #0x4
-    strh r1, [r0, #0x0]
-    ldmia r0, {r0}
-    ldrb r1, [r2, #0x0]
-    bl func_02085ca0
-    ldrh r0, [r8, #0x2]
-    sub r2, sp, #0x4
-    mov r1, r7
-    strh r0, [r2, #0x0]
-    ldmia r2, {r0}
-    bl func_02085ca0
-    add r1, r7, r7, lsr #0x1f
-    add r2, r0, r1, asr #0x1
-    ldr r1, [r4, #0x3c]
-    mov r0, #0x1
-    sub r1, r2, r1
-    str r1, [r4, #0x30]
-    str r0, [r4, #0x54]
-    mov r0, #0x0
-    str r0, [r4, #0x154]
-    mov r0, #0x7f
-    strh r0, [r4, #0x6]
-    ldrsh r0, [r6, #0x94]
-    bl func_0208c660
-    str r0, [r4, #0x8]
-    ldr r0, =data_02154350
-    ldr r0, [r0, #0x3c]
-    mov r2, r0, asr #0x8
-    cmp r2, #0x0
-    ble L_0211779c
-    ldr r0, =0x11c7
-    mov r1, #0x1
-    mul r0, r2, r0
-    str r1, [r4, #0x18]
-    ldr r1, [r4, #0x8]
-    bl _s32_div_f
-    ldr r1, =0xeef
-    ldr r2, =0x20b6
-    add r0, r0, r1
-    mov r0, r0, lsl #0x10
-    mov r0, r0, lsr #0x10
-    cmp r0, r2
-    movhi r0, r2
-    ldr r2, =data_02154350
-    strh r0, [r4, #0x1c]
-    ldrsh r0, [r2, #0x32]
-    ldr r1, =0x51eb851f
-    add r0, r0, #0x100
-    mov r3, r0, lsl #0xa
-    mov r0, r3, asr #0x7
-    add r0, r3, r0, lsr #0x18
-    mov r0, r0, asr #0x8
-    strh r0, [r4, #0xe]
-    ldrsh r0, [r2, #0x32]
-    ldr r3, [r4, #0x30]
-    ldr r2, [r4, #0x34]
-    rsb r0, r0, #0x0
-    sub r2, r3, r2
-    mov r2, r2, asr #0x1
-    mul r3, r2, r0
-    smull r0, r2, r1, r3
-    mov r2, r2, asr #0x5
-    mov r0, r3, lsr #0x1f
-    add r2, r0, r2
-    str r2, [r4, #0x2c]
-    ldr r0, [r4, #0x2c]
-    strh r0, [r4, #0xb0]
-    b L_021177b4
-L_0211779c:
-    mov r1, #0x0
-    str r1, [r4, #0x18]
-    strh r1, [r4, #0x1c]
-    mov r0, #0x400
-    strh r0, [r4, #0xe]
-    str r1, [r4, #0x2c]
-L_021177b4:
-    mov r3, #0x0
-    strh r3, [r4, #0x0]
-    ldrsh r0, [r4, #0x0]
-    add r1, r4, #0x4
-    ldr r2, =data_021317a8
-    strh r0, [r4, #0x2]
-    swpb r0, r5, [r1]
-    strh r3, [r4, #0xc]
-    str r3, [r4, #0x14]
-    str r3, [r4, #0x5c]
-    str r3, [r4, #0x50]
-    str r3, [r4, #0x58]
-    ldr r0, =data_021317ac
-    ldrb r5, [r2, #0x0]
-    ldrb r1, [r0, #0x2]
-    sub r1, r5, r1
-    str r1, [r4, #0x20]
-    ldrb r1, [r2, #0x1]
-    ldrb r0, [r0, #0x3]
-    sub r0, r1, r0
-    str r0, [r4, #0x24]
-    ldrsh r0, [r6, #0x94]
-    cmp r0, #0x64
-    addne sp, sp, #0x48
-    ldmnefd sp!, {r4, r5, r6, r7, r8, lr}
-    bxne lr
-    ldr r1, =0xdac
-    mov r2, #0x1
-    mov r0, #0x2
-    str r2, [sp, #0x0]
-    bl func_020d2c64
-    add sp, sp, #0x48
-    ldmfd sp!, {r4, r5, r6, r7, r8, lr}
-    bx lr
+typedef struct {
+    u8 pad0[0x94];
+    s16 f94;
+    u8 pad96[0x1ec - 0x96];
+    s32 f1ec;
+    u32 f1f0;
+    u32 f1f4;
+    u32 f1f8;
+    u32 pad1fc;
+    u32 pad200;
+    u32 f204;
+    u32 f208;
+    u32 f20c;
+    u32 pad210;
+    u8 *P;
+} Dog;
+
+typedef struct {
+    u16 h0;
+    s16 s2;
+    u8 b4;
+    u8 pad5;
+    u16 h6;
+    s32 w8;
+    u16 h12;
+    u16 h14;
+    u32 w10;
+    u32 w14;
+    u32 w18;
+    u16 h1c;
+    u16 pad1e;
+    s32 w20;
+    s32 w24;
+    s32 w28;
+    s32 w2c;
+    s32 w30;
+    s32 w34;
+    s32 w38;
+    s32 w3c;
+    s32 w40;
+    s32 w44;
+    u32 pad48[2];
+    u32 w50;
+    u32 w54;
+    u32 w58;
+    u32 w5c;
+    u32 p60[10];
+    u8 s88[28];
+    E16 el[11];
+    u32 w154;
+} Obj;
+
+extern u8 data_0214a25c[], data_0214a26c[], data_0214a27c[], data_0214a294[], data_0214a2a8[];
+extern u8 data_0214a2b8[], data_0214a2cc[], data_0214a2dc[], data_0214a2ec[], data_0214a300[];
+extern u8 data_02154350[];
+extern u8 data_021317a8[];
+extern u8 data_021317ac[];
+
+extern s32 func_02116ec4(void);
+extern s32 func_02115e58(void);
+extern s32 func_02116ec8(void);
+extern s32 func_02115e04(void);
+extern s32 func_02115c1c(void);
+extern s32 func_02115c08(void);
+extern u8 *func_020038a8(u8 *a, s32 b);
+extern void func_0205ece8(u8 *a, s32 b, u8 *c, s32 d);
+extern s32 func_0207e0d0(u8 *a);
+extern void func_020739e8(s32 a, u8 *b);
+extern void func_02073978(s32 a, u8 *b);
+extern void func_02073a38(s32 a, u8 *b);
+extern u8 *func_02085d14(s32 a, s32 b);
+extern s32 func_02085ca0(H16 h, s32 b);
+extern s32 func_0208c660(s32 a);
+extern void func_020d2c64(s32 a, s32 b, s32 c, s32 d, s32 e);
+
+static inline s32 Mid(s32 a, s32 b) {
+    return a + b / 2;
 }
-// clang-format on
+void func_02117310(Dog *d, u8 *param_2, u8 param_3) {
+    u8 *pb;
+    u8 buf[64];
+    Obj *P;
+    s32 i;
+    u32 t;
+    int v;
+    u8 zr;
+
+    d->f1f4 = (u32) func_02116ec4;
+    d->f1f8 = (u32) func_02115e58;
+    d->f1f0 = (u32) func_02116ec8;
+    d->f20c = (u32) func_02115e04;
+    d->f208 = (u32) func_02115c1c;
+    d->f204 = (u32) func_02115c08;
+    d->P    = func_020038a8(param_2, 344);
+    P       = (Obj *) d->P;
+
+    func_0205ece8(buf, 64, data_0214a25c, d->f1ec);
+    P->p60[0] = func_0207e0d0(buf);
+    func_0205ece8(buf, 64, data_0214a26c, d->f1ec);
+    P->p60[1] = func_0207e0d0(buf);
+    func_0205ece8(buf, 64, data_0214a27c, d->f1ec);
+    P->p60[2] = func_0207e0d0(buf);
+    func_0205ece8(buf, 64, data_0214a294, d->f1ec);
+    P->p60[3] = func_0207e0d0(buf);
+    func_0205ece8(buf, 64, data_0214a2a8, d->f1ec);
+    P->p60[4] = func_0207e0d0(buf);
+    func_0205ece8(buf, 64, data_0214a2b8, d->f1ec);
+    P->p60[5] = func_0207e0d0(buf);
+    func_0205ece8(buf, 64, data_0214a2cc, d->f1ec);
+    P->p60[6] = func_0207e0d0(buf);
+    func_0205ece8(buf, 64, data_0214a2dc, d->f1ec);
+    P->p60[7] = func_0207e0d0(buf);
+    func_0205ece8(buf, 64, data_0214a2ec, d->f1ec);
+    P->p60[8] = func_0207e0d0(buf);
+    func_0205ece8(buf, 64, data_0214a300, d->f1ec);
+    P->p60[9] = func_0207e0d0(buf);
+
+    func_020739e8(P->p60[3], P->s88);
+    func_02073978(P->p60[4], P->s88 + 4);
+    func_02073978(P->p60[5], P->s88 + 8);
+    func_020739e8(P->p60[6], P->s88 + 12);
+    func_02073a38(P->p60[7], P->s88 + 16);
+    func_02073a38(P->p60[8], P->s88 + 20);
+    func_02073a38(P->p60[9], P->s88 + 24);
+
+    i = 0;
+    do {
+        P->el[i].w = 1;
+        if ((u32) (i - 1) <= 1) {
+            P->el[i].w = 0;
+        }
+        if (d->f94 == 100) {
+            if (i == 9 || (u32) (i - 5) <= 1) {
+                P->el[i].w = 0;
+            }
+        } else if ((u32) (i - 3) <= 7) {
+            P->el[i].w = 0;
+        }
+        P->el[i].h[1] = 0;
+        P->el[i].h[2] = 0;
+        P->el[i].h[3] = 0;
+        P->el[i].h[4] = 0;
+        P->el[i].h[0] = 1;
+        i++;
+    } while (i < 11);
+
+    {
+        u8 *q8;
+        u8 *Q  = (u8 *) P->p60[1];
+        q8     = Q + 8;
+        pb     = func_02085d14(P->p60[2], 0);
+        P->w40 = pb[0];
+        P->w44 = pb[1];
+        P->w38 = func_02085ca0(*(H16 *) (Q + 8), P->w40);
+        P->w3c = func_02085ca0(*(H16 *) (q8 + 2), P->w44);
+    }
+    P->w38 = Mid(P->w38, P->w40);
+    P->w3c = Mid(P->w3c, P->w44);
+
+    {
+        s32 pb1;
+        u8 *q8;
+        u8 *q7 = (u8 *) P->p60[1] + 8;
+        q8     = q7 + 8;
+        pb     = func_02085d14(P->p60[2], 1);
+        pb1    = pb[1];
+        func_02085ca0(*(H16 *) (q7 + 8), pb[0]);
+        t      = func_02085ca0(*(H16 *) (q8 + 2), pb1);
+        P->w34 = (t + pb1 / 2) - P->w3c;
+    }
+
+    {
+        u8 *q9;
+        s32 pb1;
+        u8 *q7 = (u8 *) P->p60[1] + 8;
+        q9     = q7 + 16;
+        pb     = func_02085d14(P->p60[2], 2);
+        pb1    = pb[1];
+        func_02085ca0(*(H16 *) (q7 + 16), pb[0]);
+        t      = func_02085ca0(*(H16 *) (q9 + 2), pb1);
+        P->w30 = (t + pb1 / 2) - P->w3c;
+    }
+
+    P->w54  = 1;
+    P->w154 = 0;
+    P->h6   = 127;
+    P->w8   = func_0208c660(d->f94);
+
+    v = *(s32 *) (data_02154350 + 0x3c) >> 8;
+    if (v > 0) {
+        u16 x;
+        P->w18 = 1;
+        {
+            u32 q = (0x11c7 * v) / P->w8;
+            x     = (0xeef + q);
+        }
+        if (x > 0x20b6) {
+            x = 0x20b6;
+        }
+        P->h1c = x;
+        {
+            int t3 = (*(s16 *) (50 + (int) data_02154350) + 256) << 10;
+            s32 q2 = t3 + (s32) (((u32) (t3 >> 7)) >> 24);
+            P->h14 = (u16) (q2 >> 8);
+        }
+        {
+            s32 dd   = (P->w30 - P->w34) >> 1;
+            s32 prod = (s32) dd * -(*(s16 *) (50 + data_02154350));
+            P->w2c   = prod / 100;
+        }
+        P->el[0].h[4] = (u16) P->w2c;
+    } else {
+        P->w18 = 0;
+        P->h1c = 0;
+        P->h14 = 1024;
+        P->w2c = 0;
+    }
+
+    zr     = 0;
+    P->h0  = zr;
+    P->s2  = *(s16 *) &P->h0;
+    P->b4  = param_3;
+    P->h12 = zr;
+    P->w14 = zr;
+    P->w5c = zr;
+    P->w50 = zr;
+    P->w58 = zr;
+    P->w20 = data_021317a8[0] - data_021317ac[2];
+    P->w24 = data_021317a8[1] - data_021317ac[3];
+    if (d->f94 == 100) {
+        func_020d2c64(2, 0xdac, 1, zr, 1);
+    }
+}

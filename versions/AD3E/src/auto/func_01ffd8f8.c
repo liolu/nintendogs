@@ -1,152 +1,104 @@
-#include "m2c.h"
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" */
+#include "ctx.h"
 
-#include "globals.h"
+/* one layer of the skeleton animation */
+typedef struct {
+    u8 unk_00[0x4];
+    s16 unk_04;
+    s16 blend;
+    u8 unk_08[0xc];
+    u8 kind;
+    u8 unk_15[0x3];
+    s16 length;
+    u8 unk_1a[0x2];
+    s32 speed;
+    s32 frame;
+} Anim;
 
-extern char data_02139c70[];
-extern char data_02139d94[];
-extern char data_02139a84[];
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_01ffd8f8();
-extern void func_0208aa80();
-extern void func_020c95fc();
-// clang-format off
-asm void func_01ffd8f8(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x14
-    mov r7, r0
-    ldr r4, [r7, #0x74]
-    mov r6, r1
-    mov r0, #0x24
-    smlabb r8, r6, r0, r4
-    mov r11, r2
-    mov r0, r8
-    mov r1, r11
-    mov r5, r3
-    ldr r4, [sp, #0x38]
-    bl func_020c95fc
-    ldrsh r2, [sp, #0x3c]
-    ldrsh r0, [sp, #0x44]
-    ldr r1, [sp, #0x40]
-    mov r2, r2, lsl #0xc
-    str r2, [r8, #0x1c]
-    add r2, r8, #0x14
-    swpb r1, r1, [r2]
-    mov r2, #0x0
-    add r3, r0, #0x1
-    ldrsh r1, [sp, #0x48]
-    strh r2, [r8, #0x4]
-    cmp r3, #0x3
-    strh r1, [r8, #0x6]
-    addls pc, pc, r3, lsl #0x2
-    b L_01ffd9e4
-L_01ffd968:
-    b L_01ffd978
-    b L_01ffd9f0
-    b L_01ffd984
-    b L_01ffd994
-L_01ffd978:
-    mov r0, r4, lsl #0xc
-    str r0, [r8, #0x20]
-    b L_01ffd9f0
-L_01ffd984:
-    ldrsh r0, [r8, #0x18]
-    mov r0, r0, lsl #0xc
-    str r0, [r8, #0x20]
-    b L_01ffd9f0
-L_01ffd994:
-    mvn r0, #0x0
-    cmp r4, r0
-    bne L_01ffd9d8
-    ldr r0, =data_0214da84
-    ldr r2, =0x10dcd
-    ldr r0, [r0, #0x0]
-    ldrh r1, [r8, #0x18]
-    ldr r3, [r0, #0x0]
-    mul r2, r3, r2
-    add r3, r2, #0x1
-    mov r2, r3, lsl #0x10
-    mov r2, r2, lsr #0x10
-    mul r2, r1, r2
-    mov r1, r2, lsr #0x10
-    mov r1, r1, lsl #0x10
-    str r3, [r0, #0x0]
-    mov r4, r1, lsr #0x10
-L_01ffd9d8:
-    mov r0, r4, lsl #0xc
-    str r0, [r8, #0x20]
-    b L_01ffd9f0
-L_01ffd9e4:
-    sub r0, r0, #0x3
-    mov r0, r0, lsl #0xc
-    str r0, [r8, #0x20]
-L_01ffd9f0:
-    mov r10, #0x0
-    mov r8, r10
-    mov r9, #0x1
-L_01ffd9fc:
-    ldr r0, =data_02139c70
-    mov r1, r10, lsl #0x1
-    add r0, r0, r6, lsl #0x2
-    ldrsh r1, [r1, r0]
-    mvn r0, #0x0
-    cmp r1, r0
-    beq L_01ffda4c
-    ldrsh r0, [sp, #0x3c]
-    mov r2, r5
-    cmp r0, #0x0
-    ldr r0, =0x95c
-    movlt r3, r9
-    movge r3, r8
-    add r0, r7, r0
-    bl func_0208aa80
-    add r0, r10, #0x1
-    mov r0, r0, lsl #0x18
-    mov r10, r0, asr #0x18
-    cmp r10, #0x2
-    blt L_01ffd9fc
-L_01ffda4c:
-    mov r0, #0xc
-    mul r2, r6, r0
-    ldr r0, =data_02139d94
-    mvn r6, #0x0
-    ldrsh r1, [r0, r2]
-    add r8, r0, r2
-    mov r9, #0x0
-    cmp r1, r6
-    addeq sp, sp, #0x14
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxeq lr
-    ldr r10, =data_02139a84
-L_01ffda7c:
-    mov r0, r1, lsl #0x1
-    ldrsh r0, [r10, r0]
-    add r0, r7, r0, lsl #0x2
-    ldr r0, [r0, #0x17c]
-    cmp r0, #0x0
-    bne L_01ffdac8
-    ldrsh r0, [sp, #0x3c]
-    str r4, [sp, #0x0]
-    ldr r2, [sp, #0x40]
-    str r0, [sp, #0x4]
-    ldrsh r0, [sp, #0x44]
-    str r2, [sp, #0x8]
-    ldrsh ip, [sp, #0x48]
-    str r0, [sp, #0xc]
-    mov r0, r7
-    mov r2, r11
-    mov r3, r5
-    str ip, [sp, #0x10]
-    bl func_01ffd8f8
-L_01ffdac8:
-    mov r0, r9, lsl #0x1
-    ldrsh r1, [r8, r0]
-    add r0, r9, #0x1
-    mov r0, r0, lsl #0x10
-    cmp r1, r6
-    mov r9, r0, asr #0x10
-    bne L_01ffda7c
-    add sp, sp, #0x14
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x74];
+    Anim *anims;
+    u8 unk_78[0x104];
+    s32 busy[1];
+} Model;
+
+typedef struct {
+    s16 v[2];
+} Pair;
+
+typedef struct {
+    s16 v[6];
+} Children;
+
+extern u32 *data_0214da84;
+extern Pair data_02139c70[];
+extern Children data_02139d94[];
+extern s16 data_02139a84[];
+
+extern void func_020c95fc(Anim *anim, void *res);
+extern void func_0208aa80(void *link, s32 index, s32 value, s32 back);
+
+static inline u16 Random(u16 max) {
+    u32 s          = *data_0214da84 * 0x10dcd + 1;
+    *data_0214da84 = s;
+    return (max * (u32) (u16) s) >> 16;
 }
-// clang-format on
+
+static inline Anim *GetAnim(Model *model, s16 index) {
+    return &model->anims[index];
+}
+
+static inline BOOL IsBack(s16 speed) {
+    return speed < 0 ? TRUE : FALSE;
+}
+
+void func_01ffd8f8(Model *model, s16 index, void *res, s32 link, s32 frame, s16 speed, s32 kind, s16 mode, s16 blend) {
+    Anim *anim = GetAnim(model, index);
+    s8 i;
+    s16 j;
+    s16 *list;
+    s32 type;
+    s16 child;
+
+    func_020c95fc(anim, res);
+    anim->speed  = speed << 12;
+    anim->kind   = kind;
+    anim->unk_04 = 0;
+    anim->blend  = blend;
+    type         = mode;
+    switch (type) {
+        case -1:
+            anim->frame = frame << 12;
+            break;
+        case 0:
+            break;
+        case 1:
+            anim->frame = anim->length << 12;
+            break;
+        case 2:
+            if (frame == -1) {
+                frame = Random(anim->length);
+            }
+            anim->frame = frame << 12;
+            break;
+        default:
+            anim->frame = (type - 3) << 12;
+            break;
+    }
+    for (i = 0; i < 2; i++) {
+        s16 sub = data_02139c70[index].v[i];
+        if (sub == -1) {
+            break;
+        }
+        func_0208aa80((u8 *) model + 0x95c, sub, link, IsBack(speed));
+    }
+    child = data_02139d94[(s32) index].v[0];
+    list  = data_02139d94[(s32) index].v;
+    j     = 0;
+    while (child != -1) {
+        if (model->busy[data_02139a84[child]] == 0) {
+            func_01ffd8f8(model, child, res, link, frame, speed, kind, mode, blend);
+        }
+        child = list[j++];
+    }
+}
