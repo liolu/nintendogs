@@ -1,40 +1,42 @@
 /* compiler: 1.2/base */
-/* func_0211fc68 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020fc0d8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {
-    s16 f0;
-    s16 id;     /* 0x02 */
-    s16 type;   /* 0x04 */
-    u16 name;   /* 0x06 */
-    u32 icon;   /* 0x08 */
-    u16 count;  /* 0x0c */
-    u8 pad[0x12];
+    s16 unk_00;
+    s16 id;
+    s16 type;
+    u16 name;
+    u32 icon;
+    u16 count;
+    u8 pad_e[0x12];
 } Entry; /* 0x20 */
 
 typedef struct {
-    s32 a, b, c;
+    s32 a;
+    s32 b;
+    s32 c;
 } Item; /* 0x0c */
 
 typedef struct {
-    u8 pad0[0x68];
-    Entry entries[70];          /* 0x68 */
-    u8 pad1[0x940 - 0x68 - 70 * 0x20];
-    Item items[70];             /* 0x940 */
+    u8 pad_0[0x68];
+    Entry entries[70];
+    u8 pad_928[0x18];
+    Item items[21];
 } Sub;
 
 typedef struct {
-    u8 pad0[0xc4];
+    u8 unk_00[0xc4];
     Sub sub;                    /* 0xc4 */
-    u8 pad1[0x1150 - 0xc4 - sizeof(Sub)];
-    s32 state;                  /* 0x1150 */
-    s32 state2;                 /* 0x1d88 */
-    u8 pad2[0x232c - 0x1d8c];
-    u32 font;                   /* 0x232c */
+    u8 pad1[0xba8 - 0xc4 - sizeof(Sub)];
+    s32 state;                  /* 0xba8 */
+    s32 state2;                 /* 0xbac */
+    u8 pad2[0x1150 - 0xbb0];
+    u32 font;                   /* 0x1150 */
 } Work;
 
 typedef struct {
-    u8 pad[6];
+    u8 pad_0[0x6];
     s16 id;
 } Obj;
 

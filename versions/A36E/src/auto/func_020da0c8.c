@@ -1,8 +1,60 @@
 /* compiler: 1.2/base */
-/* func_020fcbb4 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020c87ec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 *data_02154940;
+#include "globals.h"
+
+typedef struct {
+    u8 pad_0[0xc0];
+    u8 *unk_c0;
+} Unk7;
+
+typedef struct {
+    u8 pad_0[0x838];
+    s32 unk_838;
+} Unk6;
+
+typedef struct {
+    u8 pad_0[0x65c];
+    s32 unk_65c;
+    u8 pad_660[0x1d8];
+    s32 unk_838;
+} Unk5;
+
+typedef struct {
+    u8 pad_0[0x7bc];
+    s32 unk_7bc;
+} Unk4;
+
+typedef struct {
+    u8 pad_0[0xa8];
+    s32 unk_a8;
+    u8 pad_ac[0xc];
+    s32 unk_b8;
+} Unk3;
+
+typedef struct {
+    u8 pad_0[0xb8];
+    s32 unk_b8;
+    u8 pad_bc[0xfec8];
+    u16 unk_ff84;
+    u8 pad_ff86[0x2];
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0xac];
+    s32 unk_ac;
+    u8 pad_b0[0xfed4];
+    u16 unk_ff84;
+    u16 unk_ff86;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x15c];
+    s32 unk_15c;
+    u8 pad_160[0xe20];
+    s32 unk_f80;
+} Obj;
 
 extern void func_020ef830(u32 *p);
 extern void func_020ef954(u8 *p);
@@ -51,16 +103,16 @@ void func_020da0c8(void) {
         func_020ef890((u32 *) piVar6);
     }
     {
-        u8 *ob2 = data_02154940;
-        u8 *q   = ob2 + 0xf000;
-        if (*(s32 *) (q + 0xf80) != 0) {
-            switch (*(s32 *) (ob2 + 0xac)) {
+        Unk1 *ob2 = (Unk1 *) (data_02154940);
+        Obj *q    = (Obj *) ((u8 *) ob2 + 0xf000);
+        if (q->unk_f80 != 0) {
+            switch (ob2->unk_ac) {
                 case 1:
                 case 2: {
-                    u16 cnt = *(u16 *) (ob2 + 0xff80);
+                    u16 cnt = ob2->unk_ff84;
                     if (cnt < 16) {
-                        *(u16 *) (ob2 + 0xff80) = cnt + *(u16 *) (ob2 + 0xff86);
-                        func_020d95b4(*(u16 *) (data_02154940 + 0xff80));
+                        ob2->unk_ff84 = cnt + ob2->unk_ff86;
+                        func_020d95b4(((Unk2 *) data_02154940)->unk_ff84);
                     }
                 }
                     goto dflt;
@@ -71,17 +123,17 @@ void func_020da0c8(void) {
                     goto dflt;
             }
             {
-                u16 cnt2 = *(u16 *) (ob2 + 0xff80);
+                u16 cnt2 = ob2->unk_ff84;
                 if (cnt2 != 0) {
-                    *(u16 *) (ob2 + 0xff80) = cnt2 - *(u16 *) (ob2 + 0xff86);
-                    func_020d95b4(*(u16 *) (data_02154940 + 0xff80));
+                    ob2->unk_ff84 = cnt2 - ob2->unk_ff86;
+                    func_020d95b4(((Unk2 *) data_02154940)->unk_ff84);
                 }
             }
         }
     }
 dflt: {
-    u8 *ob3   = data_02154940;
-    s32 iVar2 = *(s32 *) (ob3 + 0xb8);
+    Unk3 *ob3 = (Unk3 *) (data_02154940);
+    s32 iVar2 = ob3->unk_b8;
     if (iVar2 == 1) {
         (*(vu32 *) 0x04000000) = (*(vu32 *) 0x04000000) & 0xfffffbff;
         (*(vu32 *) 0x04001000) = (*(vu32 *) 0x04001000) & 0xfffffdff;
@@ -94,13 +146,13 @@ dflt: {
     if (iVar2 == 0x29) {
         return;
     }
-    if (*(s32 *) (ob3 + 0xa8) == 0xb) {
+    if (ob3->unk_a8 == 0xb) {
         return;
     }
     if (iVar2 == 0x2a) {
-        u8 *q42 = ob3 + 0xc10;
-        s32 v42 = *(s32 *) (q42 + 0x7bc);
-        u8 *p42 = q42 + 0x7bc;
+        Unk4 *q42 = (Unk4 *) ((u8 *) ob3 + 0xc10);
+        s32 v42   = q42->unk_7bc;
+        u8 *p42   = (u8 *) q42 + 0x7bc;
         if (v42 == 0) {
             return;
         }
@@ -109,15 +161,15 @@ dflt: {
         return;
     }
     {
-        u8 *q7 = ob3 + 0xc10;
+        u8 *q7 = (u8 *) ob3 + 0xc10;
         pA     = q7 + 0x528;
         pB     = q7 + 0x7bc;
     }
     (*(vu32 *) 0x04001000) = ((*(vu32 *) 0x04001000) & 0xffcfffef) | 0x00200010;
     pC                     = pA + 36;
     {
-        u8 *q8 = data_02154940 + 0xb000;
-        switch (*(s32 *) (q8 + 0x65c)) {
+        Unk5 *q8 = (Unk5 *) (data_02154940 + 0xb000);
+        switch (q8->unk_65c) {
             case 0:
                 break;
             case 1:
@@ -144,15 +196,15 @@ dflt: {
         }
     }
     {
-        u8 *ob4               = data_02154940;
-        u8 *q9                = ob4 + 0xb000;
-        *(s32 *) (q9 + 0x65c) = 0;
+        u8 *ob4     = data_02154940;
+        Unk5 *q9    = (Unk5 *) (ob4 + 0xb000);
+        q9->unk_65c = 0;
     }
     if (*(u32 *) pB != 0) {
         func_020f0358(pB);
     }
     {
-        s32 iVar9 = *(s32 *) (data_02154940 + 0xb8);
+        s32 iVar9 = ((Unk2 *) data_02154940)->unk_b8;
         switch (iVar9) {
             case 10:
                 return;
@@ -173,8 +225,8 @@ dflt: {
         func_020f00dc(pC);
     }
     {
-        u8 *ob5 = data_02154940;
-        ((void (*)(u8 *))(*(u32 *) (*(u8 **) (ob5 + 0xc0) + 0x1c)))(ob5 + 0xc4);
+        Unk7 *ob5 = (Unk7 *) (data_02154940);
+        ((void (*)(u8 *))(*(u32 *) (ob5->unk_c0 + 0x1c)))((u8 *) ob5 + 0xc4);
     }
 }
 }

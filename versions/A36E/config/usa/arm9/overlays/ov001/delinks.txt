@@ -53,6 +53,7 @@ src/auto/func_ov001_021597b8.c:
     .text       start:0x021597b8 end:0x02159e24
 
 src/auto/func_ov001_02158388.c:
+    complete
     .text       start:0x02158388 end:0x02158598
 
 src/auto/func_ov001_02158598.c:
@@ -122,3 +123,7 @@ src/data/ov001_data_0215a07c.c:
 src/data/ov001_data_0215a0c8.c:
     complete
     .data       start:0x0215a0c8 end:0x0215a120
+
+src/auto/func_ov001_02158d48.c:
+    complete
+    .text       start:0x02158d48 end:0x021595a0

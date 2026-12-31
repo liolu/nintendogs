@@ -1,62 +1,71 @@
 /* compiler: 1.2/base */
-/* func_ov012_0215c4d0 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
-extern u32 *data_ov012_02158740;
-extern void func_0208a028(s32 *p, s32 a, s32 b, u32 c);
-extern u32 *func_020038a8(s32 *p, s32 a);
-extern s32 func_020db4fc(s32 a, s32 *p);
-extern u32 *func_02006cb4(s32 *p, s32 a);
-extern void func_020d9dbc(u32 a);
-extern void func_020d9da8(u32 a);
+#include "globals.h"
 
-void func_ov012_021584dc(s32 *param_1, s32 param_2, s32 param_3, u32 param_4) {
-    u32 *puVar1;
-    s32 iVar2;
-    u32 *puVar3;
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    u32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+} Obj;
 
-    func_0208a028(param_1, param_2, param_3, param_4);
-    puVar1    = func_020038a8(param_1, 0x24);
-    puVar1[0] = 0;
-    puVar1[1] = 0;
-    puVar1[3] = 0;
-    puVar1[4] = 0;
-    puVar1[5] = 0;
-    switch (puVar1[2]) {
+void *func_020038a8(M2C_UNK, M2C_UNK);              /* extern */
+s32 func_02006cb4(M2C_UNK, M2C_UNK);                /* extern */
+M2C_UNK func_0208a028();                            /* extern */
+M2C_UNK func_020d9da8(s32);                         /* extern */
+M2C_UNK func_020d9dbc(s32);                         /* extern */
+s32 func_020db4fc(M2C_UNK, M2C_UNK);                /* extern */
+
+void func_ov012_021584dc(M2C_UNK arg0) {
+    u32 temp_r1;
+    Obj *temp_r0;
+
+    func_0208a028();
+    temp_r0         = (Obj *) func_020038a8(arg0, 0x24);
+    temp_r0->unk_00 = 0;
+    temp_r0->unk_04 = 0;
+    temp_r0->unk_08 = 1U;
+    temp_r0->unk_0c = 0;
+    temp_r0->unk_10 = 0;
+    temp_r0->unk_14 = 0;
+    temp_r1         = temp_r0->unk_08;
+    switch (temp_r1) {
+        default:
+            break;
         case 0:
-            iVar2     = func_020db4fc(2, param_1);
-            puVar1[6] = iVar2;
+            temp_r0->unk_18 = func_020db4fc(2, arg0);
             break;
         case 1:
-            iVar2     = func_020db4fc(9, param_1);
-            puVar1[6] = iVar2;
+            temp_r0->unk_18 = func_020db4fc(2, arg0);
             break;
         case 2:
-            iVar2     = func_020db4fc(9, param_1);
-            puVar1[6] = iVar2;
+            temp_r0->unk_18 = func_020db4fc(9, arg0);
             break;
         case 3:
-            iVar2     = func_020db4fc(0, param_1);
-            puVar1[6] = iVar2;
+            temp_r0->unk_18 = func_020db4fc(9, arg0);
             break;
         case 4:
-            iVar2     = func_020db4fc(0, param_1);
-            puVar1[6] = iVar2;
-            break;
-        case 7:
-            iVar2     = func_020db4fc(1, param_1);
-            puVar1[6] = iVar2;
+            temp_r0->unk_18 = func_020db4fc(0, arg0);
             break;
         case 5:
-            iVar2     = func_020db4fc(2, param_1);
-            puVar1[6] = iVar2;
+            temp_r0->unk_18 = func_020db4fc(0, arg0);
+            break;
+        case 7:
+            temp_r0->unk_18 = func_020db4fc(1, arg0);
+            break;
+        case 6:
+            temp_r0->unk_18 = func_020db4fc(2, arg0);
             break;
     }
-    puVar3    = func_02006cb4(param_1, 0x80);
-    puVar1[7] = (u32) puVar3;
-    puVar3    = func_02006cb4(param_1, 0x80);
-    puVar1[8] = (u32) puVar3;
-    func_020d9dbc(puVar1[7]);
-    func_020d9da8(puVar1[8]);
-    data_ov012_02158740 = puVar1;
+    temp_r0->unk_1c = func_02006cb4(arg0, 0x80);
+    temp_r0->unk_20 = func_02006cb4(arg0, 0x80);
+    func_020d9dbc(temp_r0->unk_1c);
+    func_020d9da8(temp_r0->unk_20);
+    data_ov012_02158740 = (u8 *) temp_r0;
 }

@@ -1,24 +1,39 @@
-/* compiler: 1.2/b56 */
-/* func_020d3abc from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base */
+#include "m2c.h"
 
-extern u8 *data_02154b50;
-extern s32 func_020643c8(u8 *p);
+#include "globals.h"
 
-u8 func_0211a660(u8 param_1) {
-    u8 buf[0x7b8];
+typedef struct {
+    u8 pad_0[0x20];
+    s32 unk_20;
+    u8 pad_24[0x4];
+    s32 unk_28;
+    u8 pad_2c[0x14];
+    s32 unk_40;
+    u8 pad_44[0x4];
+    s32 unk_48;
+} Obj;
 
-    if (data_02154b50 == NULL) {
-        return param_1;
+s32 func_020643c8(void *arg0);
+
+s32 func_0211a660(u8 arg0) {
+    u8 buf[0x7B8];
+    Obj *p;
+
+    if (data_02154b50 == 0) {
+        return arg0;
     }
     if (func_020643c8(buf) == 0) {
-        param_1 += 2;
+        arg0 += 2;
     } else {
-        param_1 += 1;
+        arg0 += 1;
     }
-    param_1 += 6;
-    if (*(s32 *) (data_02154b50 + 0x48) == 1 && *(s32 *) (data_02154b50 + 0x28) == 2) {
-        param_1 += 1;
+    arg0 += 6;
+    p = (Obj *) data_02154b50;
+    if (p->unk_48 == 1) {
+        if (p->unk_28 == 2) {
+            arg0 += 1;
+        }
     }
-    return (u8) (param_1 + 1);
+    return arg0;
 }

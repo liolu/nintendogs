@@ -1,18 +1,96 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_02037450 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_02037050 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+extern u32 data_0213831c[];
+extern u32 data_02138338[];
+extern u32 data_02138354[];
+
+typedef struct {
+    u8 pad_0[0x4];
+    s8 unk_04;
+} Unk7;
+
+typedef struct {
+    u8 pad_0[0x18];
+    s16 unk_18;
+} Unk6;
+
+typedef struct {
+    u8 pad_0[0x18];
+    s16 unk_18;
+} Unk5;
+
+typedef struct {
+    u8 pad_0[0x18];
+    s16 unk_18;
+} Unk4;
+
+typedef struct {
+    u8 pad_0[0x18];
+    s16 unk_18;
+} Unk3;
+
+typedef struct {
+    u8 pad_0[0x18];
+    s16 unk_18;
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0x18];
+    s16 unk_18;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x74];
+    u8 *unk_74;
+    u8 pad_78[0x13];
+    s8 unk_8b;
+    u8 pad_8c[0x14];
+    u8 unk_a0;
+    u8 unk_a1;
+    s8 unk_a2;
+    u8 pad_a3[0x1b];
+    s8 unk_be;
+    u8 pad_bf[0x89];
+    s16 unk_148;
+    u8 pad_14a[0x4];
+    s16 unk_14e;
+    u8 pad_150[0x2];
+    s16 unk_152;
+    u8 pad_154[0xe];
+    s16 unk_162;
+    u8 pad_164[0x40];
+    s32 unk_1a4;
+    u8 pad_1a8[0x4];
+    s32 unk_1ac;
+    u8 pad_1b0[0x90];
+    u32 unk_240;
+    u32 unk_244;
+    u8 pad_248[0x4];
+    u32 unk_24c;
+    u32 unk_250;
+    u32 unk_254;
+    u32 unk_258;
+    u8 pad_25c[0x10];
+    s32 unk_26c;
+    u8 pad_270[0x4];
+    s32 unk_274;
+    u8 pad_278[0x28];
+    s32 unk_2a0;
+    u8 pad_2a4[0x4];
+    s32 unk_2a8;
+    u8 pad_2ac[0x73c];
+    u8 *unk_9e8;
+} Obj;
 
 typedef struct {
     u32 w[3];
 } T3;
 
-extern u32 data_02138338[];
-extern u32 data_02138354[];
-extern u32 data_02138370[];
-extern u32 data_0213831c[];
+extern u32 data_021382d4[];
 extern u32 *data_0214b904;
 extern u8 *data_021538c0;
-extern u32 data_02138338[];
 
 extern void func_02038be8(u8 *p, u8 *q, u32 *a, u32 *b, u32 *c);
 extern void func_020386f0(u8 *p, u32 *a, u32 *b, u32 *c, s32 d, s32 e, s32 f, u32 g);
@@ -26,7 +104,7 @@ extern void func_0203798c(u8 *p, u32 a);
 /* byte store through swpb with the old value in the value register */
 
 s32 func_02037050(u8 *P0, u32 p20) {
-    u8 *P  = P0;
+    Obj *P = (Obj *) (P0);
     u32 p2 = p20;
     s32 iVar12;
     s32 r4;
@@ -44,7 +122,7 @@ s32 func_02037050(u8 *P0, u32 p20) {
     r4          = 0;
     local_38[1] = 0;
     local_38[2] = 0;
-    v           = *(s16 *) (P + 0x148);
+    v           = P->unk_148;
     if (v < 17) {
         goto L34;
     }
@@ -52,14 +130,14 @@ s32 func_02037050(u8 *P0, u32 p20) {
         r4 = 1;
     }
 L34:
-    iVar10 = *(s32 *) (P + 0x26c) - *(s32 *) (P + 0x2a0);
-    iVar9  = *(s32 *) (P + 0x274) - *(s32 *) (P + 0x2a8);
+    iVar10 = P->unk_26c - P->unk_2a0;
+    iVar9  = P->unk_274 - P->unk_2a8;
     lv     = (s64) iVar10 * iVar10;
     lv     = lv + 0x800;
     k      = (s32) ((u32) ((u64) lv >> 12));
     lv     = (s64) iVar9 * iVar9 + 0x800;
     iVar12 = k + (s32) ((u32) ((u64) lv >> 12));
-    state  = *(s8 *) (P + 0xa0);
+    state  = (s8) P->unk_a0;
     if (state != 0) {
         goto L8e4;
     }
@@ -71,49 +149,43 @@ L8e4:
     goto L16c;
 
 L94:
-    func_02038be8(P, P + 0x278, &local_38[0], &local_38[1], &local_38[2]);
-    if (r4 == 0) {
-        goto Ld0;
+    func_02038be8((u8 *) P, (u8 *) P + 0x278, &local_38[0], &local_38[1], &local_38[2]);
+    {
+        s32 x0 = *(s32 *) (P->unk_9e8 + 0xc);
+        if (iVar12 <= x0 * 2) {
+            goto L130;
+        }
     }
-    *(u32 *) (P + 0x240) = 0;
-    *(u32 *) (P + 0x244) = 0x111;
-    *(u32 *) (P + 0x24c) = 0x99c;
-Ld0: {
-    s32 x0 = *(s32 *) (*(u8 **) (P + 0x9e8) + 0xc);
-    if (iVar12 <= x0 * 2) {
-        goto L130;
-    }
-}
-    *(vu8 *) (P + 0xa0) = 1;
-    *(vu8 *) (P + 0xa1) = 5;
-    v                   = *(s16 *) (P + 0x148);
+    P->unk_a0 = 1;
+    P->unk_a1 = 5;
+    v         = P->unk_148;
     if (v < 17) {
         goto L910;
     }
     if (v > 22) {
         goto L910;
     }
-    *(s16 *) (P + 0x152) = v;
-    ((void (*)(u8 *)) data_0213831c[*(s16 *) (P + 0x148) - 17])(P);
+    P->unk_152 = v;
+    ((void (*)(u8 *)) data_021382d4[P->unk_148 - 17])((u8 *) P);
     goto L910;
 
 L130:
-    a2 = *(s8 *) (P + 0xa2);
+    a2 = P->unk_a2;
     if (a2 > 1) {
         goto L15c;
     }
     if (r4 != 0) {
-        *(s16 *) (P + 0x152) = 0;
+        P->unk_152 = 0;
     } else {
-        *(s16 *) (P + 0x152) = *(s16 *) (P + 0x148);
+        P->unk_152 = P->unk_148;
     }
     goto L910;
 L15c:
-    *(s16 *) (P + 0x152) = a2 + 0x260;
+    P->unk_152 = a2 + 0x260;
     goto L910;
 
 L16c:
-    func_020386f0(P, &local_38[0], &local_38[1], &local_38[2], iVar10, iVar9, iVar12, p2);
+    func_020386f0((u8 *) P, &local_38[0], &local_38[1], &local_38[2], iVar10, iVar9, iVar12, p2);
     if (r4 == 0) {
         goto L778;
     }
@@ -126,11 +198,11 @@ L16c:
         if (*(u16 *) data_021538c0 == 3) {
             idx = 6;
         } else {
-            idx = *(s8 *) (P + 0x8b);
+            idx = P->unk_8b;
         }
-        xt = *(s32 *) (*(u8 **) (P + 0x9e8) + 0xc);
+        xt = *(s32 *) (P->unk_9e8 + 0xc);
         {
-            s32 ent1 = (s32) data_02138338[idx];
+            s32 ent1 = (s32) data_0213831c[idx];
             lv       = (s64) ent1 * xt + 0x800;
         }
         t1 = (s32) ((u32) ((u64) lv >> 12));
@@ -141,27 +213,27 @@ L16c:
         /* bVar5 gate, value 0x11 */
         {
             s32 bA;
-            u8 *XA;
+            Unk1 *XA;
             s32 xA;
             s64 lA;
             bA = 0;
-            if (*(s16 *) (P + 0x162) != *(s16 *) (P + 0x152)) {
+            if (P->unk_162 != P->unk_152) {
                 goto B5f_1;
             }
-            XA = *(u8 **) (P + 0x74);
-            if (XA == 0) {
+            XA = (Unk1 *) (P->unk_74);
+            if ((u8 *) XA == 0) {
                 goto B5f_1;
             }
-            if (*(s8 *) (P + 0xbe) <= 0) {
+            if (P->unk_be <= 0) {
                 goto B234_1;
             }
-            if (*(s16 *) (P + 0x14e) < *(s16 *) (XA + 0x18) - 1) {
+            if (P->unk_14e < XA->unk_18 - 1) {
                 goto B5f_1;
             }
             bA = 1;
             goto B248_1;
         B234_1:
-            if (*(s16 *) (P + 0x14e) > 1) {
+            if (P->unk_14e > 1) {
                 goto B5f_1;
             }
             bA = 1;
@@ -172,28 +244,28 @@ L16c:
             if (bA == 0) {
                 goto F1_1;
             }
-            *(s16 *) (P + 0x152) = 0x11;
+            P->unk_152 = 0x11;
         F1_1:
-            xA                   = *(s32 *) (*(u8 **) (P + 0x9e8) + 0xc);
-            lA                   = (s64) xA * 86 + 0x800;
-            *(u32 *) (P + 0x240) = (u32) ((u64) lA >> 12);
-            *(u32 *) (P + 0x244) = 0x111;
-            *(u32 *) (P + 0x24c) = 0xb36;
-            *(u32 *) (P + 0x250) = *(u32 *) (P + 0x240);
-            *(u32 *) (P + 0x254) = *(u32 *) (P + 0x244);
-            *(u32 *) (P + 0x258) = *(u32 *) (P + 0x24c);
+            xA         = *(s32 *) (P->unk_9e8 + 0xc);
+            lA         = (s64) xA * 86 + 0x800;
+            P->unk_240 = (u32) ((u64) lA >> 12);
+            P->unk_244 = 0x111;
+            P->unk_24c = 0xb36;
+            P->unk_250 = P->unk_240;
+            P->unk_254 = P->unk_244;
+            P->unk_258 = P->unk_24c;
         }
         goto L778;
 
     L2bc: {
-        s32 ent2 = (s32) data_02138354[idx];
+        s32 ent2 = (s32) data_02138338[idx];
         lv       = (s64) ent2 * xt + 0x800;
     }
         t2 = (s32) ((u32) ((u64) lv >> 12));
         if (iVar12 >= t2) {
             goto L494;
         }
-        v = *(s16 *) (P + 0x148);
+        v = P->unk_148;
         if (v != 17) {
             goto L3c8;
         }
@@ -201,27 +273,27 @@ L16c:
         /* bVar5 gate, value 0x11 (second copy) */
         {
             s32 bB;
-            u8 *XB;
+            Unk2 *XB;
             s32 xB;
             s64 lB;
             bB = 0;
-            if (*(s16 *) (P + 0x162) != *(s16 *) (P + 0x152)) {
+            if (P->unk_162 != P->unk_152) {
                 goto B5f_2;
             }
-            XB = *(u8 **) (P + 0x74);
-            if (XB == 0) {
+            XB = (Unk2 *) (P->unk_74);
+            if ((u8 *) XB == 0) {
                 goto B5f_2;
             }
-            if (*(s8 *) (P + 0xbe) <= 0) {
+            if (P->unk_be <= 0) {
                 goto B234_2;
             }
-            if (*(s16 *) (P + 0x14e) < *(s16 *) (XB + 0x18) - 1) {
+            if (P->unk_14e < XB->unk_18 - 1) {
                 goto B5f_2;
             }
             bB = 1;
             goto B248_2;
         B234_2:
-            if (*(s16 *) (P + 0x14e) > 1) {
+            if (P->unk_14e > 1) {
                 goto B5f_2;
             }
             bB = 1;
@@ -232,16 +304,16 @@ L16c:
             if (bB == 0) {
                 goto F1_2;
             }
-            *(s16 *) (P + 0x152) = 0x11;
+            P->unk_152 = 0x11;
         F1_2:
-            xB                   = *(s32 *) (*(u8 **) (P + 0x9e8) + 0xc);
-            lB                   = (s64) xB * 86 + 0x800;
-            *(u32 *) (P + 0x240) = (u32) ((u64) lB >> 12);
-            *(u32 *) (P + 0x244) = 0x111;
-            *(u32 *) (P + 0x24c) = 0xb36;
-            *(u32 *) (P + 0x250) = *(u32 *) (P + 0x240);
-            *(u32 *) (P + 0x254) = *(u32 *) (P + 0x244);
-            *(u32 *) (P + 0x258) = *(u32 *) (P + 0x24c);
+            xB         = *(s32 *) (P->unk_9e8 + 0xc);
+            lB         = (s64) xB * 86 + 0x800;
+            P->unk_240 = (u32) ((u64) lB >> 12);
+            P->unk_244 = 0x111;
+            P->unk_24c = 0xb36;
+            P->unk_250 = P->unk_240;
+            P->unk_254 = P->unk_244;
+            P->unk_258 = P->unk_24c;
         }
         goto L778;
 
@@ -249,27 +321,27 @@ L16c:
         /* bVar5 gate, value 0x12 */
         {
             s32 bC;
-            u8 *XC;
+            Unk3 *XC;
             s32 xC;
             s64 lC;
             bC = 0;
-            if (*(s16 *) (P + 0x162) != *(s16 *) (P + 0x152)) {
+            if (P->unk_162 != P->unk_152) {
                 goto B5f_3;
             }
-            XC = *(u8 **) (P + 0x74);
-            if (XC == 0) {
+            XC = (Unk3 *) (P->unk_74);
+            if ((u8 *) XC == 0) {
                 goto B5f_3;
             }
-            if (*(s8 *) (P + 0xbe) <= 0) {
+            if (P->unk_be <= 0) {
                 goto B234_3;
             }
-            if (*(s16 *) (P + 0x14e) < *(s16 *) (XC + 0x18) - 1) {
+            if (P->unk_14e < XC->unk_18 - 1) {
                 goto B5f_3;
             }
             bC = 1;
             goto B248_3;
         B234_3:
-            if (*(s16 *) (P + 0x14e) > 1) {
+            if (P->unk_14e > 1) {
                 goto B5f_3;
             }
             bC = 1;
@@ -280,28 +352,28 @@ L16c:
             if (bC == 0) {
                 goto F1_3;
             }
-            *(s16 *) (P + 0x152) = 0x12;
+            P->unk_152 = 0x12;
         F1_3:
-            xC                   = *(s32 *) (*(u8 **) (P + 0x9e8) + 0xc);
-            lC                   = (s64) xC * 109 + 0x800;
-            *(u32 *) (P + 0x240) = (u32) ((u64) lC >> 12);
-            *(u32 *) (P + 0x244) = 448;
-            *(u32 *) (P + 0x24c) = 3280;
-            *(u32 *) (P + 0x250) = *(u32 *) (P + 0x240);
-            *(u32 *) (P + 0x254) = *(u32 *) (P + 0x244);
-            *(u32 *) (P + 0x258) = *(u32 *) (P + 0x24c);
+            xC         = *(s32 *) (P->unk_9e8 + 0xc);
+            lC         = (s64) xC * 109 + 0x800;
+            P->unk_240 = (u32) ((u64) lC >> 12);
+            P->unk_244 = 448;
+            P->unk_24c = 3280;
+            P->unk_250 = P->unk_240;
+            P->unk_254 = P->unk_244;
+            P->unk_258 = P->unk_24c;
         }
         goto L778;
 
     L494: {
-        s32 ent3 = (s32) data_02138370[idx];
+        s32 ent3 = (s32) data_02138354[idx];
         lv       = (s64) ent3 * xt + 0x800;
     }
         t3 = (s32) ((u32) ((u64) lv >> 12));
         if (iVar12 >= t3) {
             goto L744;
         }
-        v = *(s16 *) (P + 0x148);
+        v = P->unk_148;
         if (v == 17) {
             goto L4e0;
         }
@@ -314,27 +386,27 @@ L16c:
         /* bVar5 gate, value 0x11 (third copy) */
         {
             s32 bD;
-            u8 *XD;
+            Unk4 *XD;
             s32 xD;
             s64 lD;
             bD = 0;
-            if (*(s16 *) (P + 0x162) != *(s16 *) (P + 0x152)) {
+            if (P->unk_162 != P->unk_152) {
                 goto B5f_4;
             }
-            XD = *(u8 **) (P + 0x74);
-            if (XD == 0) {
+            XD = (Unk4 *) (P->unk_74);
+            if ((u8 *) XD == 0) {
                 goto B5f_4;
             }
-            if (*(s8 *) (P + 0xbe) <= 0) {
+            if (P->unk_be <= 0) {
                 goto B234_4;
             }
-            if (*(s16 *) (P + 0x14e) < *(s16 *) (XD + 0x18) - 1) {
+            if (P->unk_14e < XD->unk_18 - 1) {
                 goto B5f_4;
             }
             bD = 1;
             goto B248_4;
         B234_4:
-            if (*(s16 *) (P + 0x14e) > 1) {
+            if (P->unk_14e > 1) {
                 goto B5f_4;
             }
             bD = 1;
@@ -345,16 +417,16 @@ L16c:
             if (bD == 0) {
                 goto F1_4;
             }
-            *(s16 *) (P + 0x152) = 0x11;
+            P->unk_152 = 0x11;
         F1_4:
-            xD                   = *(s32 *) (*(u8 **) (P + 0x9e8) + 0xc);
-            lD                   = (s64) xD * 86 + 0x800;
-            *(u32 *) (P + 0x240) = (u32) ((u64) lD >> 12);
-            *(u32 *) (P + 0x244) = 0x111;
-            *(u32 *) (P + 0x24c) = 0xb36;
-            *(u32 *) (P + 0x250) = *(u32 *) (P + 0x240);
-            *(u32 *) (P + 0x254) = *(u32 *) (P + 0x244);
-            *(u32 *) (P + 0x258) = *(u32 *) (P + 0x24c);
+            xD         = *(s32 *) (P->unk_9e8 + 0xc);
+            lD         = (s64) xD * 86 + 0x800;
+            P->unk_240 = (u32) ((u64) lD >> 12);
+            P->unk_244 = 0x111;
+            P->unk_24c = 0xb36;
+            P->unk_250 = P->unk_240;
+            P->unk_254 = P->unk_244;
+            P->unk_258 = P->unk_24c;
         }
         goto L778;
 
@@ -362,27 +434,27 @@ L16c:
         /* bVar5 gate, value 0x12 (second copy) */
         {
             s32 bE;
-            u8 *XE;
+            Unk5 *XE;
             s32 xE;
             s64 lE;
             bE = 0;
-            if (*(s16 *) (P + 0x162) != *(s16 *) (P + 0x152)) {
+            if (P->unk_162 != P->unk_152) {
                 goto B5f_5;
             }
-            XE = *(u8 **) (P + 0x74);
-            if (XE == 0) {
+            XE = (Unk5 *) (P->unk_74);
+            if ((u8 *) XE == 0) {
                 goto B5f_5;
             }
-            if (*(s8 *) (P + 0xbe) <= 0) {
+            if (P->unk_be <= 0) {
                 goto B234_5;
             }
-            if (*(s16 *) (P + 0x14e) < *(s16 *) (XE + 0x18) - 1) {
+            if (P->unk_14e < XE->unk_18 - 1) {
                 goto B5f_5;
             }
             bE = 1;
             goto B248_5;
         B234_5:
-            if (*(s16 *) (P + 0x14e) > 1) {
+            if (P->unk_14e > 1) {
                 goto B5f_5;
             }
             bE = 1;
@@ -393,16 +465,16 @@ L16c:
             if (bE == 0) {
                 goto F1_5;
             }
-            *(s16 *) (P + 0x152) = 0x12;
+            P->unk_152 = 0x12;
         F1_5:
-            xE                   = *(s32 *) (*(u8 **) (P + 0x9e8) + 0xc);
-            lE                   = (s64) xE * 109 + 0x800;
-            *(u32 *) (P + 0x240) = (u32) ((u64) lE >> 12);
-            *(u32 *) (P + 0x244) = 448;
-            *(u32 *) (P + 0x24c) = 3280;
-            *(u32 *) (P + 0x250) = *(u32 *) (P + 0x240);
-            *(u32 *) (P + 0x254) = *(u32 *) (P + 0x244);
-            *(u32 *) (P + 0x258) = *(u32 *) (P + 0x24c);
+            xE         = *(s32 *) (P->unk_9e8 + 0xc);
+            lE         = (s64) xE * 109 + 0x800;
+            P->unk_240 = (u32) ((u64) lE >> 12);
+            P->unk_244 = 448;
+            P->unk_24c = 3280;
+            P->unk_250 = P->unk_240;
+            P->unk_254 = P->unk_244;
+            P->unk_258 = P->unk_24c;
         }
         goto L778;
 
@@ -410,27 +482,27 @@ L16c:
         /* bVar5 gate, value 0x13 */
         {
             s32 bF;
-            u8 *XF;
+            Unk6 *XF;
             s32 xF;
             s64 lF;
             bF = 0;
-            if (*(s16 *) (P + 0x162) != *(s16 *) (P + 0x152)) {
+            if (P->unk_162 != P->unk_152) {
                 goto B5f_6;
             }
-            XF = *(u8 **) (P + 0x74);
-            if (XF == 0) {
+            XF = (Unk6 *) (P->unk_74);
+            if ((u8 *) XF == 0) {
                 goto B5f_6;
             }
-            if (*(s8 *) (P + 0xbe) <= 0) {
+            if (P->unk_be <= 0) {
                 goto B234_6;
             }
-            if (*(s16 *) (P + 0x14e) < *(s16 *) (XF + 0x18) - 1) {
+            if (P->unk_14e < XF->unk_18 - 1) {
                 goto B5f_6;
             }
             bF = 1;
             goto B248_6;
         B234_6:
-            if (*(s16 *) (P + 0x14e) > 1) {
+            if (P->unk_14e > 1) {
                 goto B5f_6;
             }
             bF = 1;
@@ -441,49 +513,49 @@ L16c:
             if (bF == 0) {
                 goto F1_6;
             }
-            *(s16 *) (P + 0x152) = 0x13;
+            P->unk_152 = 0x13;
         F1_6:
-            xF                   = *(s32 *) (*(u8 **) (P + 0x9e8) + 0xc);
-            lF                   = (s64) xF * 186 + 0x800;
-            *(u32 *) (P + 0x240) = (u32) ((u64) lF >> 12);
-            *(u32 *) (P + 0x244) = 384;
-            *(u32 *) (P + 0x24c) = 3280;
-            *(u32 *) (P + 0x250) = *(u32 *) (P + 0x240);
-            *(u32 *) (P + 0x254) = *(u32 *) (P + 0x244);
-            *(u32 *) (P + 0x258) = *(u32 *) (P + 0x24c);
+            xF         = *(s32 *) (P->unk_9e8 + 0xc);
+            lF         = (s64) xF * 186 + 0x800;
+            P->unk_240 = (u32) ((u64) lF >> 12);
+            P->unk_244 = 384;
+            P->unk_24c = 3280;
+            P->unk_250 = P->unk_240;
+            P->unk_254 = P->unk_244;
+            P->unk_258 = P->unk_24c;
         }
         goto L778;
     }
 
 L744:
-    v = *(s16 *) (P + 0x148);
+    v = P->unk_148;
     if (v < 17) {
         goto L778;
     }
     if (v > 22) {
         goto L778;
     }
-    *(s16 *) (P + 0x152) = v;
-    ((void (*)(u8 *)) data_0213831c[*(s16 *) (P + 0x148) - 17])(P);
+    P->unk_152 = v;
+    ((void (*)(u8 *)) data_021382d4[P->unk_148 - 17])((u8 *) P);
 
 L778: {
-    s32 x7 = *(s32 *) (*(u8 **) (P + 0x9e8) + 0xc);
+    s32 x7 = *(s32 *) (P->unk_9e8 + 0xc);
     if (iVar12 >= x7) {
         goto L7e0;
     }
 }
-    *(vu8 *) (P + 0xa0) = 0;
-    *(vu8 *) (P + 0xa1) = 5;
+    P->unk_a0 = 0;
+    P->unk_a1 = 5;
     if (r4 == 0) {
         goto L910;
     }
-    *(s16 *) (P + 0x152) = 0;
-    *(u32 *) (P + 0x240) = 0;
-    *(u32 *) (P + 0x244) = 0x111;
-    *(u32 *) (P + 0x24c) = 0x99c;
-    *(u32 *) (0x250 + P) = *(u32 *) (P + 0x240);
-    *(u32 *) (P + 0x254) = *(u32 *) (P + 0x244);
-    *(u32 *) (P + 0x258) = *(u32 *) (P + 0x24c);
+    P->unk_152                  = 0;
+    P->unk_240                  = 0;
+    P->unk_244                  = 0x111;
+    P->unk_24c                  = 0x99c;
+    *(u32 *) (0x250 + (u8 *) P) = P->unk_240;
+    P->unk_254                  = P->unk_244;
+    P->unk_258                  = P->unk_24c;
     goto L910;
 
 L7e0:
@@ -493,7 +565,7 @@ L7e0:
     if (r4 == 0) {
         goto L910;
     }
-    r12 = func_0203252c(P);
+    r12 = func_0203252c((u8 *) P);
     if (r12 < 0) {
         goto L808;
     }
@@ -524,11 +596,11 @@ L820:
         u8 *Y;
         s64 lf;
         *(T3 *) &local_38[3] = *(T3 *) (((u8 *) r4) + 0x2a0);
-        d1                   = (s32) local_38[3] - *(s32 *) (P + 0x2a0);
-        d2                   = (s32) local_38[5] - *(s32 *) (P + 0x2a8);
-        lf                   = (s64) d1 * *(s32 *) (P + 0x1a4) + 0x800;
+        d1                   = (s32) local_38[3] - P->unk_2a0;
+        d2                   = (s32) local_38[5] - P->unk_2a8;
+        lf                   = (s64) d1 * P->unk_1a4 + 0x800;
         fa                   = (s32) ((u32) ((u64) lf >> 12));
-        lf                   = (s64) d2 * *(s32 *) (P + 0x1ac) + 0x800;
+        lf                   = (s64) d2 * P->unk_1ac + 0x800;
         fb                   = (s32) ((u32) ((u64) lf >> 12));
         sum                  = fa + fb;
         if (sum < 0) {
@@ -541,10 +613,10 @@ L820:
         if (v3 == 0) {
             goto L8d4;
         }
-        func_0203903c(P, &local_38[3], r12);
+        func_0203903c((u8 *) P, &local_38[3], r12);
         goto L910;
     L8d4:
-        kk = *(s8 *) ((u8 *) data_0214b904 + 4);
+        kk = ((Unk7 *) data_0214b904)->unk_04;
         if (kk == 0) {
             goto L8f0;
         }
@@ -553,16 +625,16 @@ L820:
         }
         goto L900;
     L8f0:
-        func_0205532c(P, r4, 0);
+        func_0205532c((u8 *) P, r4, 0);
         goto L910;
     L900:
-        func_0205532c(P, r4, 10);
+        func_0205532c((u8 *) P, r4, 10);
     }
 L910:
     if ((p2 & 0x100) == 0) {
         goto L924;
     }
-    func_0203798c(P, local_38[0]);
+    func_0203798c((u8 *) P, local_38[0]);
 L924:
     return iVar12;
 }

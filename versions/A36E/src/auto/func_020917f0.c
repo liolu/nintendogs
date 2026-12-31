@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_loop_invariants off" */
-/* func_020942c0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020cc580 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {
@@ -9,14 +9,14 @@ typedef struct {
 } Rec;
 
 typedef struct {
-    u8 pad0[0x248];
+    u8 pad_0[0x248];
     Rec recs[200];
-    u8 pad1[0x146];
+    u8 pad_568[0x146];
     u16 flags;
 } Tbl;
 
 typedef struct {
-    u8 pad0[0x141c];
+    u8 pad_0[0x141c];
     Tbl *tbl;
 } Glob;
 
@@ -57,11 +57,10 @@ static inline s32 GetCount(s32 type, s32 key) {
 
 void func_020917f0(s16 *param_1, s32 param_2) {
     s32 i;
-    s16 asA[9];
+    s16 asA[2];
     Rec *rec;
     s32 v;
     s32 empty;
-    s16 asB[2];
     Tbl *tbl;
     s32 found;
 
@@ -129,13 +128,6 @@ void func_020917f0(s16 *param_1, s32 param_2) {
                 asA[0] = 4;
                 asA[1] = 18;
                 func_020917f0(asA, 1);
-            }
-        }
-        if (param_1[0] == 1 && param_1[1] == 58) {
-            if (GetCount(4, 19) <= 0) {
-                asB[0] = 4;
-                asB[1] = 19;
-                func_020917f0(asB, 1);
             }
         }
     }

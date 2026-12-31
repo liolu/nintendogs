@@ -1,5 +1,5 @@
-/* compiler: 1.2/base */
-/* func_020ab2cc from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_02095eb4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {
@@ -11,6 +11,12 @@ extern u8 data_021538d8[];
 extern u8 data_021538bc[];
 extern u8 data_02154ae8[];
 
+static inline s32 get(s32 idx) {
+    if (idx < 0 || *(s16 *) (*(u8 **) data_02154ae8 + 32) <= idx) {
+        return 0;
+    }
+    return *(s32 *) (*(u8 **) data_02154ae8 + idx * 4 + 4);
+}
 s32 func_020a8564(s32 param_1, s32 *param_2, s32 *param_3) {
     s32 iv3 = 0;
     s32 lrv;
@@ -27,23 +33,10 @@ s32 func_020a8564(s32 param_1, s32 *param_2, s32 *param_3) {
 
     b2  = *(u8 **) data_021538bc;
     lrv = *(s32 *) (b2 + 12);
-    iv2 = *(s16 *) (*(u8 **) data_021538d8 + 122);
-    if (iv2 < 0) {
-        goto zero;
-    }
-    tb = *(u8 **) data_02154ae8;
-    if (*(s16 *) (tb + 32) > iv2) {
-        goto valid;
-    }
-zero:
-    goto join;
-    iv2 = 0;
-valid:
-    iv2 = *(s32 *) (tb + iv2 * 4 + 4);
-join:
-    if (iv2 != 0 && *(s16 *) (iv2 + 144) != 0) {
+    iv2 = get(*(s16 *) (*(u8 **) data_021538d8 + 122));
+    if (iv2 != 0) {
         t   = *(T3 *) (iv2 + 188);
-        iv1 = (lrv + *(s32 *) (b2 + 12)) - t.w[2];
+        iv1 = (lrv + *(s32 *) (b2 + 16)) - t.w[2];
         if (iv1 < 0) {
             iv1 = 0;
         }

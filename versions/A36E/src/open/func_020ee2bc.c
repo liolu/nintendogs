@@ -1,15 +1,28 @@
 /* compiler: 1.2/base */
-/* func_02111be4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u32 data_02154940;
-extern void func_020d9acc(u32, u32, u32);
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s16 unk_08;
+    s16 unk_0a;
+    s16 unk_0c;
+} Sub;
 
-void func_020ee2bc(u16 param_1, u16 param_2, u16 param_3) {
-    u8 *iVar1             = (u8 *) data_02154940 + 0xb664;
-    *(u32 *) (iVar1 + 4)  = 2;
-    *(u16 *) (iVar1 + 8)  = param_1;
-    *(u16 *) (iVar1 + 10) = param_2;
-    *(u16 *) (iVar1 + 12) = param_3;
+typedef struct {
+    u8 pad_0[0xb664];
+    Sub unk_b664;
+} Obj;
+
+extern Obj *data_02154940;
+void func_020d9acc(s32 a, s32 b, s32 c);
+
+void func_020ee2bc(s32 arg0, s32 arg1, s32 arg2) {
+    Sub *s = &data_02154940->unk_b664;
+
+    s->unk_04 = 2;
+    s->unk_08 = arg0;
+    s->unk_0a = arg1;
+    s->unk_0c = arg2;
     func_020d9acc(2, 8, 1);
 }

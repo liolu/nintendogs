@@ -7,18 +7,18 @@ No game assets in this repository: see `extract/README.md`.
 ## Progress
 
 <!-- progress:start -->
-`███████████████████░` **94.45%** of the code matched · data 100.00% · 8547/8675 functions
+`████████████████████` **100.00%** of the code matched · data 100.00% · 8674/8674 functions
 
 | Part of the code | Files | Functions | Share of all code |
 |---|---|---|---|
-| Auto-matched (raw m2c output, to clean up) | 6819 | 6795/6882 | 71.58% |
-| Game code: `src/open/` | 1410 | 1386/1410 | 18.99% |
+| Auto-matched (raw m2c output, to clean up) | 6834 | 6897/6897 | 76.64% |
+| Game code: `src/open/` | 1410 | 1410/1410 | 19.49% |
 | Reused from other decompilations, not merged into files yet | 273 | 273/273 | 2.93% |
-| Game code: `src/prev/` | 93 | 92/93 | 0.94% |
+| Game code: `src/prev/` | 93 | 93/93 | 0.94% |
 | NitroSDK (Nintendo's system library) | 1 | 1/1 | 0.00% |
 | Game code: `src/data/` | 4841 | 0/0 | 0.00% |
 
-*Updated 2026-12-29 by `python tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
+*Updated 2026-12-31 by `python tools/match.py progress` ([DS Decomp Studio](https://github.com/liolu/ds-decomp-studio)). A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
 <!-- progress:end -->
 
 ```shell

@@ -1,58 +1,69 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_021094ac from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020e5e70 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u32 data_02154940;
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    u8 unk_0c;
+    s32 unk_10;
+} Msg;
+
+typedef struct {
+    u8 pad_0[0x240];
+    s32 unk_240;
+    u8 pad_244[0x10];
+    Msg unk_254;
+} Port;
+
+typedef struct {
+    u8 pad_0[0xc4];
+    Port unk_c4;
+    u8 pad_32c[0x814];
+    s32 unk_b40;
+    u8 pad_b44[0xf444];
+    u8 unk_ff88;
+    s32 unk_ff8c;
+} Obj;
+
+extern Obj *data_02154940;
 void func_020e49a0(u32 v);
 void func_020e11d8(void);
 u32 func_020e4e70(void);
 void func_020e4d5c(u32 v);
 
-void func_020e5e70(void) {
-    u8 **G;
-    u8 *P;
-    u8 *S;
-    u8 *L;
-    u8 *Q;
-    u8 *R;
-    u32 v;
-    u32 w;
+static inline void SetMsg(u8 a, s32 b) {
+    data_02154940->unk_ff88 = a;
+    data_02154940->unk_ff8c = b;
+}
 
-    G = (u8 **) &data_02154940;
-    P = *G;
-    S = P + 196;
-    v = *(s32 *) (S + 0x240);
-    L = S + 596;
-    if (v == 0) {
+void func_020e5e70(void) {
+    Port *s = &data_02154940->unk_c4;
+    Msg *m  = &s->unk_254;
+
+    if (s->unk_240 == 0) {
         return;
     }
-    v                    = *(u8 *) (L + 0xc);
-    Q                    = P + 0xf000;
-    w                    = *(u32 *) (L + 0x10);
-    *(u8 *) (Q + 0x164)  = (u8) v;
-    R                    = *(u8 **) &data_02154940 + 0xf000;
-    *(u32 *) (R + 0xf8c) = w;
-    switch (*(s32 *) (L + 0x8)) {
+    SetMsg(m->unk_0c, m->unk_10);
+    switch (m->unk_08) {
         case 0:
             func_020e49a0(27);
-            R                    = *(u8 **) &data_02154940 + 0x0;
-            *(u32 *) (R + 0xb40) = 10;
-            return;
+            data_02154940->unk_b40 = 10;
+            break;
         case 1:
             func_020e49a0(31);
-            R                    = *(u8 **) &data_02154940 + 0x0;
-            *(u32 *) (R + 0xb40) = 15;
+            data_02154940->unk_b40 = 15;
             func_020e11d8();
-            return;
+            break;
         case 2:
             func_020e49a0(37);
-            R                    = *(u8 **) &data_02154940 + 0x0;
-            *(u32 *) (R + 0xb40) = 20;
+            data_02154940->unk_b40 = 20;
             if (func_020e4e70() < 4) {
                 func_020e4d5c(2);
-                return;
+            } else {
+                func_020e4d5c(3);
             }
-            func_020e4d5c(3);
-            return;
+            break;
     }
 }

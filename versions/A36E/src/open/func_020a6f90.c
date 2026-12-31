@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_020a9cf4 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020a6f90 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern s32 func_020936d0(s32 *p);
@@ -17,7 +17,6 @@ extern void func_02090644(s32 a);
 extern s32 func_020927a8(void);
 extern s32 func_020915bc(void);
 extern void func_02091550(s32 a);
-extern s32 data_0212be6c;
 
 typedef struct {
     s16 id;
@@ -169,7 +168,7 @@ s32 func_020a6f90(s32 *param_1) {
     } while (u < 5);
     if (func_020927a8() == 0) {
         if (func_020915bc() != 0) {
-            func_02091550(data_0212be6c);
+            func_02091550(500000);
         }
     }
     return ok;

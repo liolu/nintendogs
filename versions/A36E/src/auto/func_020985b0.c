@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_0209b18c from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020985b0 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u32 data_02153508;
@@ -115,7 +115,6 @@ void func_020985b0(u32 param_1) {
         case 5:
         case 6:
         case 7:
-        case 29:
             *(u32 *) ((u8 *) &data_02153508 + 0x40) = 0;
             break;
     }

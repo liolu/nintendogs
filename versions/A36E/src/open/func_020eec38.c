@@ -1,28 +1,37 @@
-/* compiler: 1.2/base */
-/* func_021125a0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "opt_common_subs off" */
 #include "ctx.h"
 
-extern u8 *data_02154940;
+typedef struct {
+    u16 unk_00;
+    u16 unk_02;
+    u16 unk_04;
+    s16 unk_06;
+    s16 unk_08;
+    s16 unk_0a;
+    s16 unk_0c;
+    u16 unk_0e;
+} Item;
 
-void func_020eec38(s32 param_1, u16 *param_2, s16 param_3, s16 param_4) {
-    u32 first;
-    s32 a;
-    s32 b;
-    u16 *p;
-    s32 S;
+typedef struct {
+    Item unk_00[4][128];
+} Tab;
 
-    first = *param_2;
-    if (first == 0xffff) {
-        return;
+typedef struct {
+    u8 pad_0[0x1660];
+    Tab unk_1660;
+} Obj;
+
+extern Obj *data_02154940;
+
+static inline void SetPos(s32 a, s32 n, s16 x, s16 y) {
+    Item *p = &data_02154940->unk_1660.unk_00[a][n];
+
+    p->unk_0a = x;
+    p->unk_0c = y;
+}
+
+void func_020eec38(s32 arg0, u16 *arg1, s32 arg2, s32 arg3) {
+    for (; *arg1 != 0xffff; arg1++) {
+        SetPos(arg0, *arg1, arg2, arg3);
     }
-    a = param_3;
-    b = param_4;
-    S = param_1 << 11;
-    p = param_2;
-    do {
-        u8 *e             = data_02154940 + 0x1660 + S + (*p << 4);
-        *(s16 *) (e + 10) = a;
-        *(s16 *) (e + 12) = b;
-        p                 = p + 1;
-    } while (*p != 0xffff);
 }

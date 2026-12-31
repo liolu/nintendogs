@@ -1,59 +1,81 @@
 /* compiler: 1.2/base */
-/* func_0210a2f0 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 data_021538b8[];
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+} Sub;
 
-extern void func_020e15fc(u8 *p, u32 n);
+typedef struct {
+    u8 pad_0[0x18];
+    s32 unk_18;
+    u8 pad_1c[0x214];
+    s32 unk_230;
+    u8 pad_234[0x8];
+    s32 unk_23c;
+    u8 pad_240[0x82c];
+    Sub unk_a6c;
+} Self;
 
-void func_020e6c74(u8 *param_1) {
-    u8 *iVar1;
-    iVar1 = param_1 + 0xa6c;
-    if (*(u32 *) (param_1 + 0x18) == 0) {
+typedef struct {
+    s16 unk_00;
+    s16 unk_02;
+} Info;
+
+typedef struct {
+    s32 unk_00;
+    Info *unk_04;
+} Mgr;
+
+extern Mgr *data_021538b8;
+void func_020e15fc(Self *self, s32 v);
+
+void func_020e6c74(Self *self) {
+    Sub *s = &self->unk_a6c;
+
+    if (self->unk_18 == 0) {
         return;
     }
-    if (*(u32 *) (param_1 + 0x230) == 0 && *(s16 *) (*(u8 **) (*(u32 *) data_021538b8 + 4) + 2) <= 0) {
-        if (*(u32 *) (iVar1 + 0xc) == 14) {
+    if (self->unk_230 == 0 && data_021538b8->unk_04->unk_02 <= 0) {
+        if (s->unk_0c == 14) {
             return;
         }
-        if (*(u32 *) (iVar1 + 0xc) == 15) {
+        if (s->unk_0c == 15) {
             return;
         }
-        func_020e15fc(param_1, 14);
+        func_020e15fc(self, 14);
         return;
     }
-    switch (*(u32 *) (iVar1 + 0xc)) {
+    switch (s->unk_0c) {
         case 9:
-            if (*(u16 *) (*(u8 **) (*(u32 *) data_021538b8 + 4) + 2) != 0) {
-                *(u32 *) (iVar1 + 0xc) = 13;
-                return;
+            if ((u16) data_021538b8->unk_04->unk_02 != 0) {
+                s->unk_0c = 13;
+            } else if (self->unk_23c == 0) {
+                self->unk_23c = 1;
+                func_020e15fc(self, 12);
             }
-            if (*(u32 *) (param_1 + 0x23c) != 0) {
-                return;
-            }
-            *(u32 *) (param_1 + 0x23c) = 1;
-            func_020e15fc(param_1, 12);
-            return;
+            break;
         case 13:
-            if (*(u16 *) (*(u8 **) (*(u32 *) data_021538b8 + 4) + 2) != 0) {
-                return;
+            if ((u16) data_021538b8->unk_04->unk_02 == 0) {
+                func_020e15fc(self, 14);
             }
-            func_020e15fc(param_1, 14);
-            return;
+            break;
         case 12:
-            func_020e15fc(param_1, 14);
-            return;
+            func_020e15fc(self, 14);
+            break;
         case 10:
-            func_020e15fc(param_1, 11);
-            return;
+            func_020e15fc(self, 11);
+            break;
         case 11:
-            *(u32 *) (iVar1 + 0xc)     = 0;
-            *(u32 *) (param_1 + 0x230) = 0;
-            return;
-        case 14:
+            s->unk_0c     = 0;
+            self->unk_230 = 0;
             break;
         default:
-            *(u32 *) (iVar1 + 0xc) = 0;
-            return;
+            s->unk_0c = 0;
+            break;
+        case 14:
+            break;
     }
 }

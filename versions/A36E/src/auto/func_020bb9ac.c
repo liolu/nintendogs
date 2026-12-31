@@ -1,41 +1,42 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_020de098 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020bb9ac from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+extern u32 data_02153940;
+extern u32 data_0213f2a8;
+extern u32 data_0215396c;
+extern u32 data_02153964;
+extern u32 data_02153960;
+extern u32 data_02153934;
+extern u32 data_02153968;
+extern s32 data_02153974;
+extern s16 data_0215391c;
+extern s8 data_0215390c;
+extern s16 data_02153918;
+extern u32 data_0215395c;
+extern u32 data_02153938;
 
 typedef struct {
     u32 w[34];
 } B136;
 
 extern u32 data_02153958;
-extern u32 data_02153940;
 extern B136 data_021539c4[];
 extern B136 data_02153b5c[];
-extern u32 data_0213f2a8;
 extern s32 data_0213f2b0;
 extern u32 data_02153954;
 extern u32 data_02153944;
 extern s32 data_0215397c;
 extern u8 data_02153908;
 extern u16 data_02153920;
-extern u32 data_0215396c;
 extern s32 data_02153924;
 extern u32 data_02153980;
 extern u32 data_0215392c;
-extern u32 data_02153960;
-extern u32 data_02153964;
-extern u32 data_02153934;
 extern u32 data_02153970;
-extern u32 data_02153968;
-extern s32 data_02153974;
 extern s16 data_02153914;
 extern s32 data_0215393c;
 extern s16 data_02153910;
 extern s8 data_02153904;
-extern s16 data_02153918;
-extern s16 data_0215391c;
-extern s8 data_0215390c;
-extern u32 data_0215395c;
-extern u32 data_02153938;
 extern s32 data_02153978;
 extern u32 data_02153928;
 
@@ -52,6 +53,19 @@ extern void func_020bda64(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern void func_020bdaf8(u32 a, u32 b, u32 c, u32 d);
 extern void func_02072a18(void *p, s32 a, s32 b);
 extern void func_02070580(void *p, s32 a);
+
+static inline s32 Known(B136 *p, B136 *q) {
+    u32 i     = 0;
+    s32 found = 0;
+    *p        = *q;
+    for (; i < 2; i++) {
+        if (p->w[32] != 0 && i == p->w[0]) {
+            found = 1;
+            break;
+        }
+    }
+    return found;
+}
 
 void func_020bb9ac(void) {
     s16 *psVar15;
@@ -99,19 +113,18 @@ void func_020bb9ac(void) {
         best  = 0;
         bestK = -1;
         for (k = 0; k < 3; k++) {
-            if (data_02153958 & (8 << k)) {
-                data_02153b5c[k] = data_021539c4[k];
-                if (data_02153b5c[k].w[32] != 0 && data_02153b5c[k].w[0] == 0) {
-                    if (best < (s32) data_02153b5c[k].w[3]) {
+            if (data_02153958 & (1 << k)) {
+                if (Known(&data_021539c4[k], &data_02153b5c[k]) == 1) {
+                    if (best < (s32) data_021539c4[k].w[3]) {
                         if (bestK != -1) {
-                            data_02153b5c[bestK].w[32] = 0;
-                            data_02153b5c[bestK].w[33] = -1;
+                            data_021539c4[bestK].w[32] = 0;
+                            data_021539c4[bestK].w[33] = -1;
                         }
                         bestK = k;
-                        best  = data_02153b5c[k].w[3];
+                        best  = data_021539c4[k].w[3];
                     } else {
-                        data_02153b5c[k].w[32] = 0;
-                        data_02153b5c[k].w[33] = -1;
+                        data_021539c4[k].w[32] = 0;
+                        data_021539c4[k].w[33] = -1;
                     }
                 }
             }
@@ -126,11 +139,11 @@ void func_020bb9ac(void) {
         }
         for (kB = 0; kB < 3; kB++) {
             if (data_02153958 & (1 << kB)) {
-                data_02153b5c[kB] = data_021539c4[kB];
-                if (data_02153b5c[kB].w[32] != 0) {
-                    data_0213f2b0 = data_02153b5c[kB].w[0];
+                data_021539c4[kB] = data_02153b5c[kB];
+                if (data_021539c4[kB].w[32] != 0) {
+                    data_0213f2b0 = data_021539c4[kB].w[0];
                 } else {
-                    data_0213f2b0 = data_021539c4[kB].w[33];
+                    data_0213f2b0 = data_02153b5c[kB].w[33];
                 }
             }
         }
@@ -150,7 +163,7 @@ void func_020bb9ac(void) {
 
     L208: {
         s32 vv = data_0215397c;
-        (*(vu8 *) (&data_02153908) = (u8) (2));
+        (*(u8 *) (&data_02153908) = (u8) 2);
         data_02153920 = 0;
         data_02153924 = vv;
         data_0215396c = 0;
@@ -203,7 +216,7 @@ Jb4:
         if (data_0215396c == 0) {
             data_02153960 = 0;
         }
-        s4            = *(vu32 *) &data_0215396c + 1;
+        s4            = *(u32 *) &data_0215396c + 1;
         data_02153960 = data_02153960 + data_02153964;
         data_0215396c = s4;
         if (s4 != 5) {
@@ -269,7 +282,7 @@ Jb4:
     switch (c) {
         case 0:
             if (r5 == 1) {
-                (*(vu8 *) (&data_02153908) = (u8) (1));
+                (*(u8 *) (&data_02153908) = (u8) 1);
                 break;
             }
             data_02153924 = data_0215397c;
@@ -295,9 +308,9 @@ Jb4:
                 data_0215390c = 0;
                 data_02153918 = sv;
                 if (c == 2) {
-                    (*(vu8 *) (&data_02153908) = (u8) (4));
+                    (*(u8 *) (&data_02153908) = (u8) 4);
                 } else {
-                    (*(vu8 *) (&data_02153908) = (u8) (6));
+                    (*(u8 *) (&data_02153908) = (u8) 6);
                 }
                 data_0215395c = data_02153960;
                 break;
@@ -310,7 +323,7 @@ Jb4:
         case 6:
             r8v = data_0215397c;
             r1v = (r8v != 0) ? r8v + 48000 : 0;
-            r7  = *(vu32 *) &data_02153924;
+            r7  = *(u32 *) &data_02153924;
             if (r7 == r1v) {
                 if (func_020bc550() == 0) {
                     return;
@@ -318,7 +331,7 @@ Jb4:
                 break;
             }
             v = (s8) data_02153904 + 1;
-            (*(vu8 *) (&data_02153904) = (u8) (v));
+            (*(u8 *) (&data_02153904) = (u8) v);
             if (r5 != 0) {
                 goto L9e0;
             }
@@ -336,11 +349,11 @@ Jb4:
             }
             s5  = (s16) psVar15[0];
             ret = _s32_div_f(14, s5 / 130);
-            (*(vu8 *) (&data_0215390c) = (u8) (ret));
+            (*(u8 *) (&data_0215390c) = (u8) ret);
             goto L728;
         L714:
             if ((s8) data_0215390c != 0) {
-                (*(vu8 *) (&data_0215390c) = (u8) (0));
+                (*(u8 *) (&data_0215390c) = (u8) 0);
             }
         L728:
             r0v = data_0215393c;
@@ -357,13 +370,13 @@ Jb4:
             }
         }
             if ((s8) data_0215390c != 0) {
-                (*(vu8 *) (&data_0215390c) = (u8) ((s8) data_0215390c - 1));
+                (*(u8 *) (&data_0215390c) = (u8) ((s8) data_0215390c - 1));
                 if ((s8) data_0215390c == 0) {
                     data_02153924 = r8v;
                     if (c == 6) {
-                        (*(vu8 *) (&data_02153908) = (u8) (5));
+                        (*(u8 *) (&data_02153908) = (u8) 5);
                     } else {
-                        (*(vu8 *) (&data_02153908) = (u8) (2));
+                        (*(u8 *) (&data_02153908) = (u8) 2);
                     }
                     data_02153920 = 0;
                     data_0215396c = 0;
@@ -409,8 +422,8 @@ Jb4:
                 goto L98c;
             }
             {
-                vu16 usStack = 0;
-                func_0206c218(usStack, r8v, r5 << 1);
+                u16 usStack = 0;
+                func_0206c218(*(u16 *) &usStack, r8v, r5 << 1);
             }
             func_020bda64(data_02153928, 1, 0, 8000, 0, data_02153978);
             func_020bdaf8(57, 1, 60, data_02153928);
@@ -425,7 +438,7 @@ Jb4:
                 }
                 {
                     s32 vw = data_0215397c;
-                    (*(vu8 *) (&data_02153908) = (u8) (2));
+                    (*(u8 *) (&data_02153908) = (u8) 2);
                     data_02153924 = vw;
                     data_02153920 = 0;
                     data_0215396c = 0;
@@ -463,5 +476,4 @@ Jb4:
 
 a18:
     data_02153978 = (data_02153924 - data_0215397c) / 2;
-    return;
 }

@@ -1,10 +1,26 @@
 /* compiler: 1.2/base */
-/* func_020a90b0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020a6438 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
+typedef struct {
+    u16 flags;
+    u16 unk_02;
+    s32 unk_04;
+    s32 unk_08;
+} Flg;
+
+extern Flg *data_021534f8;
+extern s32 data_02153504;
+extern s32 func_0209138c(void);
+extern void func_020ab8a8(void);
+extern void func_02090758(s32 a);
+extern void func_0209129c(void);
+extern void func_020bce84(void);
+extern s32 func_02091160(void);
+extern s32 func_020927a8(void);
 extern u8 *data_021538c8;
 extern u8 *data_021534f4;
-extern u8 data_021534f8[];
+extern u8 data_021534a8[];
 
 extern s32 func_02003a00(void);
 extern void func_0209f7b0(void);
@@ -22,7 +38,7 @@ extern s32 func_020a6f90(u8 *p);
 extern s32 func_02093818(void);
 extern void func_02094fb4(void);
 extern void func_0209ed50(s32 a, s32 b);
-extern void func_02094640(u8 *p);
+extern void func_02094640(void);
 extern void func_02093514(s32 *p);
 extern void func_02093ed8(s32 a);
 extern void func_0209edb4(s32 a);
@@ -199,6 +215,22 @@ void func_020a6438(void) {
                 return;
             }
         case 10:
+            func_02094640();
+            if (func_0209138c() != 0) {
+                func_020ab8a8();
+            }
+            func_02090758(data_02153504);
+            func_0209129c();
+            func_020bce84();
+            if (func_02091160() != 0) {
+                data_021534f8->flags |= 1;
+                data_021534f8->unk_08 = 0;
+            } else {
+                data_021534f8->flags &= ~1;
+            }
+            *(s32 *) (iVar4 + 0x28) = func_020927a8();
+            *(s16 *) (iVar4 + 4)    = 13;
+            *(s16 *) (iVar4 + 6)    = 0;
             return;
         case 13:
             iVar3 = func_020912ec();
@@ -222,7 +254,7 @@ void func_020a6438(void) {
             return;
         case 16:
             func_0211db5c();
-            *(u16 *) (data_021534f8 + 2) = 1;
+            *(u16 *) (data_021534a8 + 2) = 1;
             *(s16 *) (iVar4 + 4)         = 17;
             *(s16 *) (iVar4 + 6)         = 0;
             return;

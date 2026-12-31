@@ -1,5 +1,5 @@
-/* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" -pragma "opt_common_subs off" */
-/* func_0202cd10 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" */
+/* func_0202cce4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 data_021383f0[];
@@ -26,7 +26,7 @@ u32 func_0202c964(u8 *param_1, s32 param_2) {
     u8 *q;
 
     p = param_1;
-    if (*(u16 *) (p + 274) != 0) {
+    if (*(u16 *) (p + 0x112) != 0) {
         return 0;
     }
     iv = *(s16 *) (p + 240);
@@ -92,10 +92,6 @@ Lf4:
     func_021030ac(5, r4);
     goto L14c;
 L104:
-    goto L120;
-    goto L14c;
-    func_021030ac(11, r4);
-L120:
     func_021030ac(7, r4);
     goto L14c;
 L130:
@@ -118,59 +114,59 @@ L188:
     func_ov003_02188474(p, param_2);
     return 1;
 C5:
-    *(u16 *) (p + 234) = param_2 + 31;
-    p[168]             = 0;
-    *(u16 *) (p + 274) = 0;
-    *(u16 *) (p + 240) = 111;
-    p[165]             = 0;
-    p[163]             = 0;
+    *(u16 *) (p + 0xea)  = param_2 + 31;
+    p[0xa8]              = 0;
+    *(u16 *) (p + 0x112) = 0;
+    *(u16 *) (p + 240)   = 111;
+    p[0xa5]              = 0;
+    p[0xa3]              = 0;
     return 1;
 C6:
-    *(u16 *) (p + 234) = param_2 + 46;
-    p[168]             = 0;
-    *(u16 *) (p + 274) = 0;
-    *(u16 *) (p + 240) = 111;
-    p[165]             = 0;
-    p[163]             = 0;
+    *(u16 *) (p + 0xea)  = param_2 + 46;
+    p[0xa8]              = 0;
+    *(u16 *) (p + 0x112) = 0;
+    *(u16 *) (p + 240)   = 111;
+    p[0xa5]              = 0;
+    p[0xa3]              = 0;
     return 1;
 C7:
-    *(u16 *) (p + 234) = param_2 + 61;
-    p[168]             = 0;
-    *(u16 *) (p + 274) = 0;
-    *(u16 *) (p + 240) = 111;
-    p[165]             = 0;
-    p[163]             = 0;
+    *(u16 *) (p + 0xea)  = param_2 + 61;
+    p[0xa8]              = 0;
+    *(u16 *) (p + 0x112) = 0;
+    *(u16 *) (p + 240)   = 111;
+    p[0xa5]              = 0;
+    p[0xa3]              = 0;
     return 1;
 C8:
-    *(u16 *) (p + 234) = param_2 + 16;
-    p[168]             = 0;
-    *(u16 *) (p + 274) = 0;
-    *(u16 *) (p + 240) = 111;
-    p[165]             = 0;
-    p[163]             = 0;
+    *(u16 *) (p + 0xea)  = param_2 + 16;
+    p[0xa8]              = 0;
+    *(u16 *) (p + 0x112) = 0;
+    *(u16 *) (p + 240)   = 111;
+    p[0xa5]              = 0;
+    p[0xa3]              = 0;
     return 1;
 C10:
     row = p[0xa5];
     t   = data_02138c2c[row][param_2];
     if (t != -1) {
-        *(s16 *) (p + 234) = (s16) t;
-        t                  = 1;
+        *(s16 *) (p + 0xea) = (s16) t;
+        t                   = 1;
     } else {
         t = 0;
     }
     if (t != 0) {
         return 1;
     }
-    p[168]             = 0;
-    *(u16 *) (p + 274) = 0;
-    *(u16 *) (p + 240) = 111;
-    p[165]             = 0;
-    p[163]             = 0;
+    p[0xa8]              = 0;
+    *(u16 *) (p + 0x112) = 0;
+    *(u16 *) (p + 240)   = 111;
+    p[0xa5]              = 0;
+    p[0xa3]              = 0;
     return 1;
 C11:
-    row                = p[0xa5];
-    t                  = data_0213887c[row][param_2];
-    *(u16 *) (p + 234) = (u16) t;
+    row                 = p[0xa5];
+    t                   = data_0213887c[row][param_2];
+    *(u16 *) (p + 0xea) = (u16) t;
     return 1;
 DEF:
     iw = *(s16 *) (p + 240);
@@ -183,10 +179,10 @@ DEF:
             return func_0202d850(p, 0, param_2, (u16) (iw - 12), p[0xa5], 1);
         }
     }
-    p[168]             = 0;
-    *(u16 *) (p + 274) = 0;
-    *(u16 *) (p + 240) = 111;
-    p[165]             = 0;
-    p[163]             = 0;
+    p[0xa8]              = 0;
+    *(u16 *) (p + 0x112) = 0;
+    *(u16 *) (p + 240)   = 111;
+    p[0xa5]              = 0;
+    p[0xa3]              = 0;
     return 0;
 }

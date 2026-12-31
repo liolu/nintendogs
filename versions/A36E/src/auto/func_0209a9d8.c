@@ -1,14 +1,14 @@
 /* compiler: 1.2/base -pragma "opt_dead_assignments off" */
-/* func_0209d5bc from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0209a9d8 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-typedef struct Elem {
+typedef struct {
     u8 a0;
     u8 a1;
     s16 a2;
 } Elem;
 
-typedef struct Obj {
+typedef struct {
     s32 n;
     s16 h4;
     s16 h6;
@@ -24,7 +24,7 @@ typedef struct Obj {
     u32 c[3];
 } Obj;
 
-typedef struct G1 {
+typedef struct {
     s16 s0;
     u16 s2;
     s16 s4;
@@ -33,7 +33,7 @@ typedef struct G1 {
     u32 wc;
     u32 w10;
 } G1;
-typedef struct G2 {
+typedef struct {
     u32 p0;
     u32 p4;
     u8 r8[14];
@@ -42,7 +42,7 @@ typedef struct G2 {
     u8 r1a[22];
     u32 p30;
 } G2;
-typedef struct G3 {
+typedef struct {
     u8 r0[50];
     u16 h32;
     u8 r34[8];
@@ -50,6 +50,7 @@ typedef struct G3 {
     u8 r40[20];
     u32 w54;
     s16 h58;
+    u8 pad_5a[0x2];
 } G3;
 
 extern Elem *data_0213ec58[];
@@ -177,7 +178,7 @@ u32 func_0209a9d8(Obj *p, s16 param_2) {
                 }
                 if (e->a0 != 255) {
                     if (param_2 == 73 && func_02097e3c() == 0 && data_02153508.p30 == 0) {
-                        func_0207275c(0x5f, heapB);
+                        func_0207275c(95, heapB);
                         k = 1;
                     } else {
                         func_0207275c(e->a0, heapB);
@@ -238,7 +239,7 @@ u32 func_0209a9d8(Obj *p, s16 param_2) {
             }
         }
     } else {
-        func_0209ccf8(0x7f, 30);
+        func_0209ccf8(127, 30);
         g3->h58 = -1;
     }
     p->n = 3;
@@ -253,9 +254,6 @@ u32 func_0209a9d8(Obj *p, s16 param_2) {
     p->h10 = 0;
     p->s26 = 0;
     g1->s4 = param_2;
-    if ((u32) (param_2 - 62) <= 1) {
-        *(u32 *) (data_02153618 + 0x10) = 1;
-    }
     return 1;
 ret0:
     return 0;

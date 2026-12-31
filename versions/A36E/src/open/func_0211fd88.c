@@ -1,5 +1,5 @@
-/* compiler: 1.2/base */
-/* func_020d91c4 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020e9334 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 void func_0211feec(s32 *a, s32 b);
@@ -40,18 +40,15 @@ void func_0211fd88(s32 *param_1, s32 param_2) {
             loc.c = iVar1;
             switch (param_1[0x11]) {
                 case 0:
-                    break;
                     func_02112514(loc.arr, &loc.a, *(s16 *) ((u8 *) param_1 + 0x42));
+                    break;
                 case 1:
-                    func_02112514(loc.arr, &loc.a, *(s16 *) ((u8 *) param_1 + 0x42));
-                    break;
-                case 2:
                     func_02111ea8(loc.arr, &loc.a, *(s16 *) ((u8 *) param_1 + 0x42));
                     break;
-                case 3:
+                case 2:
                     func_021122f0(loc.arr, &loc.a, *(s16 *) ((u8 *) param_1 + 0x42));
                     break;
-                case 4:
+                case 3:
                     func_021120cc(loc.arr, &loc.a, *(s16 *) ((u8 *) param_1 + 0x42));
                     break;
             }

@@ -41,6 +41,7 @@ src/data/ov011_rodata_02159298.c:
     .rodata     start:0x02159298 end:0x021592d8
 
 src/auto/func_ov011_021580c4.c:
+    complete
     .text       start:0x021580c4 end:0x021586ac
 
 src/auto/func_ov011_02158e0c.c:

@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_020da4d0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_02114338 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 extern void func_02104ad8(u8 *p);
 extern u64 func_02080198(void);

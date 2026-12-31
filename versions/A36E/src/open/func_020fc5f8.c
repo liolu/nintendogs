@@ -1,112 +1,135 @@
-/* compiler: 1.2/base -pragma "opt_propagation off" */
-/* func_0212018c from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base */
+#include "m2c.h"
 
-extern u8 data_0214b4a4[];
-extern s16 data_021484fc[];
-extern u8 *data_02154940;
+#include "globals.h"
 
-s32 func_020ee9e0(s32 a, s32 b, s32 c);
-s32 func_01ffdb08(s32 a);
-void func_0209edb4(s32 a);
-void func_020eee24(s32 a, s32 b, s32 c);
-void func_020eefe8(s32 a, s32 b, s32 c, s32 d);
-void func_020e57f0(s32 a);
-void func_020e46ec(s32 a);
-void func_02103274(s32 a);
-void func_020e47c8(s32 a);
+typedef struct {
+    s16 unk_00;
+} Unk3;
 
-void func_020fc5f8(s32 *param_1) {
-    int iVar4;
-    s16 *psVar5;
+typedef struct {
+    u8 unk_00;
+    u8 unk_01;
+    u16 unk_02;
+} Unk2;
 
-    psVar5 = (s16 *) ((u8 *) param_1 + 0xb0c);
-    switch (param_1[1]) {
-        case 0: {
-            s32 bVar2;
-            u32 bVar1;
-            if (*(s32 *) ((u8 *) data_02154940 + 0x36dc) == 1) {
-                u32 bVar1;
-                s32 bVar2;
-                param_1[1]                        = 3;
-                bVar1                             = data_0214b4a4[1];
-                bVar2                             = data_0214b4a4[0];
-                *(u16 *) ((u8 *) param_1 + 0xa3c) = bVar2;
-                *(u16 *) ((u8 *) param_1 + 0xa3e) = bVar1;
+typedef struct {
+    u8 pad_0[0x3684];
+    s32 unk_3684;
+    u8 pad_3688[0x54];
+    s32 unk_36dc;
+    s32 unk_36e0;
+} Unk1;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    u8 pad_8[0xa10];
+    u16 unk_0a18;
+    u16 unk_0a1a;
+    u8 pad_1c1c[0x20];
+    u16 unk_0a3c;
+    u16 unk_0a3e;
+} Obj;
+
+s32 func_020ee9e0(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 func_01ffdb08(M2C_UNK);
+void func_0209edb4(M2C_UNK);
+void func_020eee24(M2C_UNK, M2C_UNK, M2C_UNK);
+void func_020eefe8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void func_020e57f0(M2C_UNK);
+void func_020e46ec(M2C_UNK);
+void func_02103274(M2C_UNK);
+void func_020e47c8(M2C_UNK);
+
+void func_020fc5f8(Obj *arg0) {
+    Unk3 *p;
+    s32 b0;
+    s32 b1;
+    s32 r;
+
+    p = (Unk3 *) ((s16 *) ((u8 *) (s32) arg0 + 0xb0c));
+    switch (arg0->unk_04) {
+        case 0:
+            if (((Unk1 *) data_02154940)->unk_36dc == 1) {
+                arg0->unk_04   = 3;
+                b1             = ((Unk2 *) data_0214b4a4)->unk_01;
+                b0             = ((volatile u8 *) data_0214b4a4)[0];
+                arg0->unk_0a3c = b0;
+                arg0->unk_0a3e = b1;
                 return;
             }
-            if (*(s32 *) ((u8 *) data_02154940 + 0x4860) == 0) {
+            if (((Unk1 *) data_02154940)->unk_3684 == 0) {
                 return;
             }
-            bVar2 = data_0214b4a4[0];
-            bVar1 = data_0214b4a4[1];
-            iVar4 = func_020ee9e0(2, (s32) bVar2, bVar1);
-            if ((*(u16 *) (data_0214b4a4 + 2) & 2) == 0) {
+            b0 = data_0214b4a4[1];
+            b1 = data_0214b4a4[0];
+            r  = func_020ee9e0(2, b1, b0);
+            if ((((Unk2 *) data_0214b4a4)->unk_02 & 2) == 0) {
                 return;
             }
-            *psVar5 = -1;
-            switch (iVar4) {
+            p->unk_00 = -1;
+            switch (r) {
                 case 0:
                     if (func_01ffdb08(0) != 0) {
-                        *psVar5 = 0;
+                        p->unk_00 = 0;
                     }
                     break;
                 case 1:
                     if (func_01ffdb08(1) != 0) {
-                        *psVar5 = 1;
+                        p->unk_00 = 1;
                     }
                     break;
                 case 2:
                     if (func_01ffdb08(2) != 0) {
-                        *psVar5 = 2;
+                        p->unk_00 = 2;
                     }
                     break;
             }
-            if (*psVar5 < 0) {
+            if (p->unk_00 < 0) {
                 return;
             }
-            param_1[0] = 0;
-            param_1[1] = 1;
+            arg0->unk_00 = 0;
+            arg0->unk_04 = 1;
             func_0209edb4(3);
             func_020eee24(2, 0x12, 1);
-            func_020eee24(2, (u16) (*psVar5 + 3), 0);
-            func_020eee24(2, (u16) (*psVar5 + 6), 1);
-            func_020eefe8(2, 0x12, data_021484fc[*psVar5], 0);
-            func_020eefe8(2, (u16) (*psVar5 + 9), 2, 2);
-            func_020eefe8(2, (u16) (*psVar5 * 2 + 12), 2, 2);
-            func_020eefe8(2, (u16) (*psVar5 * 2 + 13), 2, 2);
-            *(u16 *) ((u8 *) param_1 + 0xa3c) = bVar2;
-            *(u16 *) ((u8 *) param_1 + 0xa3e) = (u16) bVar1;
+            func_020eee24(2, (u16) (p->unk_00 + 3), 0);
+            func_020eee24(2, (u16) (p->unk_00 + 6), 1);
+            func_020eefe8(2, 0x12, data_021484fc[p->unk_00], 0);
+            func_020eefe8(2, (u16) (p->unk_00 + 9), 2, 2);
+            func_020eefe8(2, (u16) (p->unk_00 * 2 + 0xC), 2, 2);
+            func_020eefe8(2, (u16) (p->unk_00 * 2 + 0xD), 2, 2);
+            arg0->unk_0a3c = b1;
+            arg0->unk_0a3e = b0;
             func_020e57f0(0);
             return;
-        }
         case 1:
-            param_1[0] += 1;
-            if (10 >= param_1[0]) {
+            arg0->unk_00 = arg0->unk_00 + 1;
+            if (arg0->unk_00 <= 0xA) {
                 return;
             }
-            param_1[0] = 0;
-            param_1[1] = 2;
+            arg0->unk_00 = 0;
+            arg0->unk_04 = 2;
             func_020eee24(2, 0x12, 0);
-            func_020eee24(2, (u16) (*psVar5 + 3), 1);
-            func_020eee24(2, (u16) (*psVar5 + 6), 0);
-            func_020eefe8(2, (u16) (*psVar5 + 9), 0, 0);
-            func_020eefe8(2, (u16) (*psVar5 * 2 + 12), 0, 0);
-            func_020eefe8(2, (u16) (*psVar5 * 2 + 13), 0, 0);
+            func_020eee24(2, (u16) (p->unk_00 + 3), 1);
+            func_020eee24(2, (u16) (p->unk_00 + 6), 0);
+            func_020eefe8(2, (u16) (p->unk_00 + 9), 0, 0);
+            func_020eefe8(2, (u16) (p->unk_00 * 2 + 0xC), 0, 0);
+            func_020eefe8(2, (u16) (p->unk_00 * 2 + 0xD), 0, 0);
             return;
         case 2:
-            param_1[0] += 1;
-            if (param_1[0] <= 10) {
+            arg0->unk_00 = arg0->unk_00 + 1;
+            if (arg0->unk_00 <= 0xA) {
                 return;
             }
             func_020e46ec(1);
-            func_02103274(*psVar5);
+            func_02103274(p->unk_00);
             return;
         case 3:
-            if (*(s32 *) ((u8 *) data_02154940 + 0x36e0) != 1) {
+            if (((Unk1 *) data_02154940)->unk_36e0 != 1) {
                 return;
             }
             func_020e47c8(4);
-            break;
+            return;
     }
 }

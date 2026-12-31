@@ -1,44 +1,53 @@
 /* compiler: 1.2/base */
-/* func_020bb5b8 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
-extern u32 data_02154940;
-extern s32 func_020aa9f4(u8 *p);
-extern s32 func_020a8738(u8 *p);
-extern void func_020aaa40(u8 *p, u32 a);
-extern u32 func_020aa974(u8 *p, u32 a);
-extern s32 func_02003a34(void);
-extern u32 func_020aab68(u8 *p);
+#include "globals.h"
 
-u32 func_020b8724(u8 *param_1) {
-    s32 r;
-    u32 uVar2;
+typedef struct {
+    u8 pad_0[0xb8];
+    s32 unk_b8;
+    u8 pad_bc[0xb2c];
+    s32 unk_1be8;
+    u8 pad_1bec[0x1d8];
+    s32 unk_1dc4;
+} Unk1;
 
-    switch (*(s16 *) (param_1 + 0x2e)) {
+typedef struct {
+    u8 pad_0[0x2e];
+    s16 unk_2e;
+} Obj;
+s32 func_020a8738(s32);
+void func_020aa974(s32, s32);
+s32 func_020aa9f4(s32);
+void func_020aaa40(M2C_UNK, M2C_UNK);
+void func_020aab68(M2C_UNK);
+s32 func_02003a34(void);
+void func_020b8724(Obj *arg0) {
+    switch (arg0->unk_2e) {
         case 0:
-            if (*(s32 *) (*(u8 **) &data_02154940 + 0xb8) == 30) {
-                return func_020aa9f4(param_1);
+            if (((Unk1 *) data_02154940)->unk_b8 != 0x1E) {
+                return;
             }
-            break;
+            func_020aa9f4((s32) arg0);
+            return;
         case 1:
-            r = func_020a8738(param_1);
-            if (r != 0) {
-                return r;
+            if (func_020a8738((s32) arg0) != 0) {
+                return;
             }
-            if (*(u32 *) (*(u8 **) &data_02154940 + 0xbe8) != 0xffffffff) {
-                return *(u32 *) (*(u8 **) &data_02154940 + 0x1dc4);
+            if (((Unk1 *) data_02154940)->unk_1be8 != -1) {
+                return;
             }
-            func_020aaa40(param_1, 2);
-            uVar2 = func_020aa974(param_1, 0);
-            return uVar2;
+            func_020aaa40((s32) arg0, 2);
+            func_020aa974((s32) arg0, 0);
+            return;
         case 2:
         case 3:
             break;
         case 4:
-            r = func_02003a34();
-            if (r == 0) {
-                return r;
+            if (func_02003a34() == 0) {
+                return;
             }
-            return func_020aab68(param_1);
+            func_020aab68((s32) arg0);
+            return;
     }
 }

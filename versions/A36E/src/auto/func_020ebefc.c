@@ -1,18 +1,81 @@
-/* compiler: 1.2/base -pragma "opt_strength_reduction off" */
-/* func_0210f818 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base */
+/* func_020ebefc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 *data_0214b4a4;
-extern u8 data_02132920[];
-extern u16 data_02132918[];
-extern u16 data_02132910[];
-extern u16 data_021534f4[];
+typedef struct {
+    u8 pad_0[0x48];
+    s32 unk_48;
+    u8 pad_4c[0x1c];
+} List;
 
-extern void func_020fd568(void *p);
+typedef struct {
+    u8 pad_0[0x6];
+    u16 unk_06;
+    s32 unk_08;
+    u8 pad_c[0x14];
+} Entry;
+
+typedef struct {
+    u8 pad_0[0xc];
+    s16 unk_0c;
+} Sub;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+    s32 unk_24;
+    s32 unk_28;
+    List unk_2c;
+    Entry unk_94[1];
+    u8 pad_b4[0x8ac];
+    s16 unk_960[3];
+    u8 pad_966[0xd6];
+    u16 unk_a3c;
+    u16 unk_a3e;
+    u8 pad_a40[0x50];
+    Sub unk_a90;
+} Self;
+
+typedef struct {
+    u8 x;
+    u8 y;
+    u16 flags;
+} Touch;
+
+typedef struct {
+    u8 pad_0[0x3684];
+    s32 unk_3684;
+    u8 pad_3688[0x54];
+    s32 unk_36dc;
+    s32 unk_36e0;
+} Work;
+
+typedef struct {
+    u8 pad_0[0x6c];
+    s16 unk_6c;
+    u8 pad_6e[0x36];
+    s32 unk_a4;
+} Comm;
+
+extern Work *data_02154940;
+extern Touch data_0214b4a4;
+extern Comm *data_021534f4;
+extern const u16 data_02132920[];
+extern const u16 data_02132918[];
+extern const u16 data_02132910[];
+
+extern void func_020fd568(List *p);
 extern s32 func_020ee9e0(s32 a, s32 b, s32 c);
-extern s32 func_020fd534(void *p, s32 b);
-extern s32 func_020fd508(void *p, s32 b);
-extern s32 func_020ed018(s32 *p, s32 b);
+extern s32 func_020fd534(List *p, s32 b);
+extern s32 func_020fd508(List *p, s32 b);
+extern s32 func_020ed018(Self *p, s32 b);
 extern void func_020eefe8(s32 a, s32 b, s32 c, s32 d);
 extern void func_020e57f0(s32 a);
 extern void func_0209edb4(s32 a);
@@ -37,274 +100,228 @@ extern void func_020931f8(s32 a, s32 b, s32 c, s32 d);
 extern void func_02092e78(void);
 extern void func_02094fb4(void);
 
-void func_020ebefc(s32 *param_1) {
-    int iVar7;
-    s32 sI;
-    s32 bVar2;
-    int iVar9;
-    s32 iVar8;
-    void *pv;
-    u8 *pb = (u8 *) param_1 + 0xa90;
+void func_020ebefc(Self *self) {
+    Sub *sub = &self->unk_a90;
+    s32 n;
+    s32 i;
+    s32 changed;
+    s32 id;
+    void *str;
+    Entry *e;
 
-    switch (param_1[10]) {
-        case 0: {
-            u8 *gb;
-            func_020fd568(param_1 + 11);
-            gb = data_0214b4a4;
-            gb = gb + 0x3000;
-            if (*(s32 *) (gb + 0x6dc) == 1) {
-                u16 u1                            = *(vu8 *) (data_02132920 + 1);
-                u16 u0                            = *(vu8 *) (data_02132920 + 0);
-                *(u16 *) ((u8 *) param_1 + 0xa3c) = u0;
-                *(u16 *) ((u8 *) param_1 + 0xa3e) = u1;
-                param_1[10]                       = 3;
+    switch (self->unk_28) {
+        case 0:
+            func_020fd568(&self->unk_2c);
+            if (data_02154940->unk_36dc == 1) {
+                u8 x          = data_0214b4a4.x;
+                u8 y          = data_0214b4a4.y;
+                self->unk_a3c = x;
+                self->unk_a3e = y;
+                self->unk_28  = 3;
                 return;
             }
-            if (*(s32 *) (gb + 0x684) == 0) {
+            if (data_02154940->unk_3684 == 0) {
                 return;
             }
-        }
-            iVar7      = func_020ee9e0(2, data_02132920[0], data_02132920[1]);
-            param_1[4] = -1;
-            param_1[5] = -1;
-            param_1[6] = -1;
-            if ((*(u16 *) (data_02132920 + 2) & 2) == 0) {
+            n            = func_020ee9e0(2, data_0214b4a4.x, data_0214b4a4.y);
+            self->unk_10 = -1;
+            self->unk_14 = -1;
+            self->unk_18 = -1;
+            if ((data_0214b4a4.flags & 2) == 0) {
                 return;
             }
-            switch (iVar7) {
+            switch (n) {
                 case 9:
-                    param_1[4] = 0;
-                    param_1[5] = 0;
+                    self->unk_10 = 0;
+                    self->unk_14 = 0;
                     break;
                 case 10:
-                    param_1[4] = 1;
-                    param_1[5] = 0;
+                    self->unk_10 = 1;
+                    self->unk_14 = 0;
                     break;
                 case 11:
-                    param_1[4] = 2;
-                    param_1[5] = 0;
+                    self->unk_10 = 2;
+                    self->unk_14 = 0;
                     break;
                 case 6:
-                    param_1[4] = 0;
-                    param_1[5] = 1;
+                    self->unk_10 = 0;
+                    self->unk_14 = 1;
                     break;
                 case 7:
-                    param_1[4] = 1;
-                    param_1[5] = 1;
+                    self->unk_10 = 1;
+                    self->unk_14 = 1;
                     break;
                 case 8:
-                    param_1[4] = 2;
-                    param_1[5] = 1;
+                    self->unk_10 = 2;
+                    self->unk_14 = 1;
                     break;
                 case 3:
-                    param_1[4] = 0;
-                    param_1[5] = 2;
+                    self->unk_10 = 0;
+                    self->unk_14 = 2;
                     break;
                 case 4:
-                    param_1[4] = 1;
-                    param_1[5] = 2;
+                    self->unk_10 = 1;
+                    self->unk_14 = 2;
                     break;
                 case 5:
-                    param_1[4] = 2;
-                    param_1[5] = 2;
+                    self->unk_10 = 2;
+                    self->unk_14 = 2;
                     break;
                 case 12:
-                    param_1[6] = 0;
+                    self->unk_18 = 0;
                     break;
                 case 13:
-                    param_1[6] = 1;
+                    self->unk_18 = 1;
                     break;
                 case 14:
-                    param_1[6] = 2;
-                    break;
-                default:
+                    self->unk_18 = 2;
                     break;
             }
-            if (param_1[4] < 0) {
-                goto L2f8;
+            if (self->unk_10 >= 0) {
+                self->unk_0c = func_020fd534(&self->unk_2c, self->unk_10);
+                if (self->unk_0c < 0) {
+                    return;
+                }
+                n = func_020fd508(&self->unk_2c, self->unk_10);
+                if (func_020ed018(self, n) == 0) {
+                    return;
+                }
+                func_020eefe8(2, (u16) (n + data_02132920[self->unk_14]), 1, 1);
+                func_020eefe8(2, (u16) (n + data_02132918[self->unk_14]), 1, 1);
+                func_020eefe8(2, (u16) (n + data_02132910[self->unk_14]), 1, 1);
+                self->unk_28 = 1;
+                func_020e57f0(0);
+                sub->unk_0c = self->unk_2c.unk_48;
+            } else {
+                if (self->unk_18 < 0) {
+                    return;
+                }
+                self->unk_0c = func_020fd534(&self->unk_2c, self->unk_18);
+                if (self->unk_0c < 0) {
+                    return;
+                }
+                n = func_020fd508(&self->unk_2c, self->unk_18);
+                func_0209edb4(24);
+                func_020ef408(2, n + 12, func_020ef42c(2, 17));
+                sub->unk_0c  = self->unk_2c.unk_48;
+                self->unk_28 = 1;
+                func_020e57f0(0);
             }
-            iVar7      = func_020fd534(param_1 + 11, param_1[4]);
-            param_1[3] = iVar7;
-            if (0 > param_1[3]) {
-                return;
-            }
-            iVar7 = func_020fd508(param_1 + 11, param_1[4]);
-            iVar8 = func_020ed018(param_1, iVar7);
-            if (iVar8 == 0) {
-                return;
-            }
-            func_020eefe8(2, (u16) (iVar7 + data_02132918[param_1[5]]), 1, 1);
-            func_020eefe8(2, (u16) (iVar7 + data_02132910[param_1[5]]), 1, 1);
-            func_020eefe8(2, (u16) (iVar7 + data_021534f4[param_1[5]]), 1, 1);
-            param_1[10] = 1;
-            func_020e57f0(0);
-            *(s16 *) (pb + 12) = (s16) param_1[0x1d];
-            return;
-        L2f8:
-            if (param_1[6] < 0) {
-                return;
-            }
-            iVar7      = func_020fd534(param_1 + 11, param_1[6]);
-            param_1[3] = iVar7;
-            if (param_1[3] < 0) {
-                return;
-            }
-            iVar7 = func_020fd508(param_1 + 11, param_1[6]);
-            func_0209edb4(60);
-            iVar8 = (s32) func_020ef42c(2, 17);
-            func_020ef408(2, iVar7 + 12, (u32) iVar8);
-            *(s16 *) (pb + 12) = (s16) param_1[0x1d];
-            param_1[10]        = 1;
-            func_020e57f0(0);
-            return;
+            break;
         case 1:
-            param_1[2] = param_1[2] + 1;
-            if (param_1[2] <= 10) {
+            self->unk_08++;
+            if (self->unk_08 <= 10) {
                 return;
             }
-            if (0 > param_1[4]) {
-                goto C1B;
+            if (self->unk_10 >= 0) {
+                n = func_020fd508(&self->unk_2c, self->unk_10);
+                func_020eefe8(2, (u16) (n + data_02132920[self->unk_14]), 0, 0);
+                func_020eefe8(2, (u16) (n + data_02132918[self->unk_14]), 0, 0);
+                func_020eefe8(2, (u16) (n + data_02132910[self->unk_14]), 0, 0);
+                self->unk_08 = 0;
+                self->unk_28 = 0;
+                func_020e57f0(1);
+            } else {
+                if (self->unk_18 < 0) {
+                    return;
+                }
+                n = func_020fd508(&self->unk_2c, self->unk_18);
+                func_020ef408(2, n + 12, func_020ef42c(2, 18));
+                self->unk_08 = 0;
+                self->unk_28 = 2;
             }
-            iVar9 = func_020fd508(param_1 + 11, param_1[4]);
-            func_020eefe8(2, (u16) (iVar9 + data_02132918[param_1[5]]), 0, 0);
-            func_020eefe8(2, (u16) (iVar9 + data_02132910[param_1[5]]), 0, 0);
-            func_020eefe8(2, (u16) (iVar9 + data_021534f4[param_1[5]]), 0, 0);
-            param_1[2]  = 0;
-            param_1[10] = 0;
-            func_020e57f0(1);
-            return;
-        C1B:
-            if (param_1[6] < 0) {
-                return;
-            }
-            iVar9 = func_020fd508(param_1 + 11, param_1[6]);
-            iVar8 = (s32) func_020ef42c(2, 18);
-            func_020ef408(2, iVar9 + 12, (u32) iVar8);
-            param_1[2]  = 0;
-            param_1[10] = 2;
-            return;
+            break;
         case 2:
-            param_1[2] += 1;
-            if (param_1[2] <= 10) {
+            self->unk_08++;
+            if (self->unk_08 <= 10) {
                 return;
             }
-            iVar7 = param_1[3];
-            {
-                u8 *pe = ((u8 *) param_1 + 148) + (iVar7 << 5);
-                pv     = func_020d9e50(2, 0, *(u16 *) ((int) pe + 6), 2);
-                func_020de528(0, param_1[8], 11);
-                iVar8 = func_020ef450(2);
-                func_020dda8c(0, iVar8, param_1[8], 11, pv);
-                pv = func_020d9e50(2, 0, *(u16 *) (pe + 6), 0);
-                func_020de480(0, 60);
-                iVar9 = func_020ef450(2);
-                func_020de324(0, iVar9, 60, 10, pv);
-                func_020eb9a8(5, 2, 83, *(s32 *) (pe + 8), 11);
-            }
-            param_1[2]  = 0;
-            param_1[10] = 4;
-            return;
-        case 3: {
-            u8 *gb = data_0214b4a4;
-            gb += 0x3000;
-            if (*(s32 *) (gb + 0x6e0) != 1) {
+            e   = &self->unk_94[self->unk_0c];
+            str = func_020d9e50(2, 0, e->unk_06, 2);
+            func_020de528(0, self->unk_20, 11);
+            func_020dda8c(0, func_020ef450(2), self->unk_20, 11, str);
+            str = func_020d9e50(2, 0, e->unk_06, 0);
+            func_020de480(0, 24);
+            func_020de324(0, func_020ef450(2), 24, 10, str);
+            func_020eb9a8(5, 2, 83, e->unk_08, 11);
+            self->unk_08 = 0;
+            self->unk_28 = 4;
+            break;
+        case 3:
+            if (data_02154940->unk_36e0 != 1) {
                 return;
             }
-        }
-            bVar2 = 0;
-            sI    = 0;
-        L5d0:
-            iVar7 = func_01ffdb08(sI);
-            if (iVar7 == 0) {
-                goto L618;
-            }
-            iVar8 = func_020448b0(sI);
-            if (iVar8 != 0) {
-                goto L618;
-            }
-            iVar7 = func_020280c8(iVar7);
-            {
-                s32 v = *(s16 *) ((u8 *) param_1 + sI * 2 + 0x960);
-                if (v != iVar7) {
-                    bVar2 = 1;
-                    goto L624;
+            changed = 0;
+            for (i = 0; i < 3; i++) {
+                id = func_01ffdb08(i);
+                if (id != 0 && func_020448b0(i) == 0) {
+                    if (self->unk_960[i] != func_020280c8(id)) {
+                        changed = 1;
+                        break;
+                    }
                 }
             }
-        L618:
-            sI = sI + 1;
-            if (sI < 3) {
-                goto L5d0;
+            if (changed) {
+                self->unk_28 = 8;
+                func_02094fe0(0, 1200, 0, 0, 0);
+            } else {
+                func_020e4cb8();
             }
-        L624:
-            if (bVar2 == 0) {
-                goto L658;
-            }
-            param_1[10] = 8;
-            func_02094fe0(0, 0x4b0, 0, 0, 0);
-            return;
-        L658:
-            func_020e4cb8();
-            return;
+            break;
         case 4:
-            param_1[7] = param_1[7] + 0x20;
-            func_020eefe8(2, 0x3c, (s16) param_1[7], 0);
-            func_020eefe8(2, 0x52, (s16) param_1[7], 0);
-            func_020eefe8(2, 0x53, (s16) param_1[7], 0);
-            if (param_1[7] <= 0) {
+            self->unk_1c += 32;
+            func_020eefe8(2, 24, (s16) self->unk_1c, 0);
+            func_020eefe8(2, 82, (s16) self->unk_1c, 0);
+            func_020eefe8(2, 83, (s16) self->unk_1c, 0);
+            if (self->unk_1c > 0) {
+                self->unk_1c = 0;
+                self->unk_28 = 5;
+                func_020e57f0(1);
+            }
+            break;
+        case 5:
+            if (data_02154940->unk_36e0 != 1) {
                 return;
             }
-            param_1[7]  = 0;
-            param_1[10] = 5;
-            func_020e57f0(1);
-            return;
-        case 5: {
-            u8 *gb = data_0214b4a4;
-            gb += 0x3000;
-            if (*(s32 *) (gb + 0x6e0) != 1) {
-                return;
-            }
-        }
             func_020e57f0(0);
-            param_1[10] = 6;
-            return;
+            self->unk_28 = 6;
+            break;
         case 6:
-            param_1[7] = param_1[7] - 0x20;
-            func_020eefe8(2, 0x3c, (s16) param_1[7], 0);
-            func_020eefe8(2, 0x52, (s16) param_1[7], 0);
-            func_020eefe8(2, 0x53, (s16) param_1[7], 0);
-            if (-255 > param_1[7]) {
-                param_1[7]  = -255;
-                param_1[10] = 7;
+            self->unk_1c -= 32;
+            func_020eefe8(2, 24, (s16) self->unk_1c, 0);
+            func_020eefe8(2, 82, (s16) self->unk_1c, 0);
+            func_020eefe8(2, 83, (s16) self->unk_1c, 0);
+            if (self->unk_1c < -255) {
+                self->unk_1c = -255;
+                self->unk_28 = 7;
             }
-            return;
+            break;
         case 7:
             func_020e57f0(1);
-            param_1[10] = 0;
-            return;
+            self->unk_28 = 0;
+            break;
         case 8:
-            if (*(s16 *) (data_021534f4 + 0x6c) != 2) {
+            if (data_021534f4->unk_6c != 2) {
                 return;
             }
             func_020940ac(0, 0, 0);
-            for (iVar9 = 0; iVar9 < 3; iVar9++) {
-                func_02041d98((s8) iVar9);
-                func_020940ac(1, (u16) (s16) iVar9, 0);
+            for (i = 0; i < 3; i++) {
+                func_02041d98((s8) i);
+                func_020940ac(1, (u16) (s16) i, 0);
             }
             func_02092e98();
             func_020931f8(0, 0, 0, 1);
-            for (iVar8 = 0; 3 > iVar8; iVar8++) {
-                func_020931f8(1, (u16) (s16) iVar8, 0, 1);
+            for (i = 0; i < 3; i++) {
+                func_020931f8(1, (u16) (s16) i, 0, 1);
             }
             func_02092e78();
-            param_1[10] = 9;
+            self->unk_28 = 9;
             func_02094fb4();
-            return;
+            break;
         case 9:
-            if (*(s32 *) (data_021534f4 + 0xa4) == 0) {
-                return;
+            if (data_021534f4->unk_a4 != 0) {
+                func_020e4cb8();
             }
-            func_020e4cb8();
-        default:
-            return;
+            break;
     }
 }

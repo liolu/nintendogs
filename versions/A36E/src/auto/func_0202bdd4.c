@@ -1,5 +1,5 @@
-/* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" -pragma "opt_common_subs off" */
-/* func_0202c110 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off" */
+/* func_0202c0e4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 static inline u32 InRange(u8 *p) {
@@ -15,15 +15,6 @@ extern u8 *data_0214b904;
 extern s32 func_021033bc(void);
 extern void func_021030ac(u32 a, u32 b);
 extern u8 *func_02103634(void);
-
-typedef struct {
-    u32 lo;
-    u32 hi;
-} LoHi;
-typedef union {
-    u64 v;
-    LoHi p;
-} R64;
 
 s32 func_0202bdd4(u8 *param_1, u32 param_2, s32 param_3) {
     s32 n;
@@ -90,10 +81,6 @@ C5:
     func_021030ac(5, cls);
     goto L13c;
 C1:
-    goto C7;
-    goto L13c;
-    func_021030ac(11, cls);
-C7:
     func_021030ac(7, cls);
     goto L13c;
 C9:

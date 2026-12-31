@@ -1,6 +1,31 @@
 /* compiler: 1.2/base -pragma "opt_lifetimes off" */
-/* func_021001e4 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020dd440 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+#include "globals.h"
+
+extern u8 data_02142308[];
+extern u8 data_02142318[];
+extern u8 data_02142328[];
+extern u8 data_0214233c[];
+extern u8 data_0214238c[];
+extern u8 data_02142360[];
+extern u8 data_02142374[];
+extern u8 data_0214234c[];
+extern u8 data_02142288[];
+extern u8 data_021422f8[];
+extern u8 data_02142280[];
+
+typedef struct {
+    u8 unk_00[0x8];
+    s16 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0xb65c];
+    u32 unk_b65c;
+    u32 unk_b660;
+} Obj;
 
 /* the callees take only the arguments the caller sets (the target leaves r1-r3 alone for 1-arg calls) */
 extern s32 func_020ebaec(s32 a);
@@ -28,23 +53,11 @@ extern void func_020eefe8(s32 a, s32 b, s32 c, s32 d);
 extern void func_020e57f0(s32 a);
 extern void func_020dd7fc(void);
 
-extern u8 data_02142308[];
-extern u8 data_02142318[];
-extern u8 data_02142328[];
-extern u8 data_0214233c[];
-extern u8 data_0214238c[];
-extern u8 data_0214234c[];
-extern u8 data_02142360[];
-extern u8 data_02142374[];
-extern u8 data_02154940[];
-extern s32 *data_02142280;
-extern u8 data_02142288[];
-
 typedef struct {
     u32 w[4];
 } Quad;
 typedef struct {
-    u16 h[2];
+    u16 h[4];
 } H4;
 
 void func_020dd440(s32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
@@ -53,37 +66,34 @@ void func_020dd440(s32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
     s32 iVar4;
     s32 iVar7;
     s32 iVar1;
-    s16 sVar3;
     s32 iVar5;
     s32 iVar6;
     s32 iVar8;
     u8 *pb;
-    u16 local_3c[4];
-    Quad local_34;
 
     piVar9     = (s32 *) ((u8 *) param_1 + 0xa4c);
-    iVar1      = 0x1c6c;
+    iVar1      = 0xa90;
     pb         = (u8 *) param_1 + iVar1;
     iVar4      = func_020ebaec(param_1[0x293]);
     param_1[0] = iVar4;
     func_020eb2b4(param_1[0]);
     func_020eb2b4(0xb);
-    iVar5 = func_020eb1dc(0xb, (u32) data_02142308);
-    iVar4 = func_020eb1dc(0xb, (u32) data_02142318);
-    iVar6 = func_020eb1dc(0xb, (u32) data_02142328);
-    iVar7 = func_020eb1dc(0xb, (u32) data_0214233c);
-    iVar8 = func_020eb1dc(0xb, (u32) data_0214238c);
+    iVar5 = func_020eb1dc(0xb, (u32) data_021422f8);
+    iVar4 = func_020eb1dc(0xb, (u32) data_02142308);
+    iVar6 = func_020eb1dc(0xb, (u32) data_02142318);
+    iVar7 = func_020eb1dc(0xb, (u32) data_02142328);
+    iVar8 = func_020eb1dc(0xb, (u32) data_0214233c);
     func_020ef69c(2, iVar5);
     func_020ef6c8(2, iVar4);
     func_020ef670(2, iVar6);
     func_020ef4f8(2, iVar7);
     func_020ef4a4(2, iVar8);
     func_020d9dd0(2, 0, 3);
-    func_020d9c9c(0xb, (s32) data_02142360, (s32) data_02142374, (s32) data_02154940, (s32) data_0214234c);
-    *(u32 *) ((u8 *) data_02142280 + 0xb65c) = 7;
-    *(u32 *) ((u8 *) data_02142280 + 0xb660) = 1;
-    param_1[0x250]                           = 0;
-    param_1[0x252]                           = 0;
+    func_020d9c9c(0xb, (s32) data_0214234c, (s32) data_02142360, (s32) data_02142374, (s32) data_0214238c);
+    ((Obj *) data_02154940)->unk_b65c = 7;
+    ((Obj *) data_02154940)->unk_b660 = 1;
+    param_1[0x250]                    = 0;
+    param_1[0x252]                    = 0;
     func_020deef0();
     func_020dea90(0, iVar7, iVar4, 6, 0);
     func_020de480(0, 6);
@@ -111,15 +121,15 @@ void func_020dd440(s32 *param_1, u32 param_2, u32 param_3, u32 param_4) {
         iVar5          = func_020f7fc8(param_1 + 0x1b, 0x46, *piVar9);
         param_1[0x24e] = iVar5;
     }
-    if (*(s16 *) ((u8 *) piVar9 + 8) != -1) {
-        iVar5 = func_020f7cb8(param_1 + 0x1b, param_1[0x24e], (s32) * (s16 *) ((u8 *) piVar9 + 8));
+    if (((Unk1 *) piVar9)->unk_08 != -1) {
+        iVar5 = func_020f7cb8(param_1 + 0x1b, param_1[0x24e], (s32) ((Unk1 *) piVar9)->unk_08);
         if (iVar5 >= 0) {
             *(s16 *) (pb + *piVar9 * 2 + 4) = (s16) iVar5;
         }
     }
     {
-        H4 h   = *(const H4 *) data_02142288;
-        Quad q = *(const Quad *) func_020dd7fc;
+        H4 h   = *(const H4 *) data_02142280;
+        Quad q = *(const Quad *) data_02142288;
         func_020fd5dc(param_1 + 1, (s32) func_020dd7fc, (u32 *) &q, h.h, 4, 6, 0x24, param_1[0x24e],
                       (s32) * (s16 *) (pb + *piVar9 * 2 + 4));
     }

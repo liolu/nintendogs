@@ -1,109 +1,86 @@
-/* compiler: 1.2/base */
-/* func_020f1314 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020bb04c from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 data_0212f4c8[];
+typedef struct {
+    u8 unk_0;
+    u8 unk_1;
+    u8 unk_2[6];
+} Entry;
+
+extern u16 data_0212f4c8[][6];
 extern s32 data_0212f4c4;
-extern u8 data_0212f200[];
-extern u8 data_0212f534[];
-extern u8 data_0212f535[];
+extern u8 data_0212f200[][3];
+extern Entry data_0212f534[];
 
 extern s32 func_02080198(s32 a, s32 b, s32 c);
-extern s32 func_02090f1c(void);
 
-u8 *func_020cebf4(s32 a, s32 b, s32 c) {
-    s32 sum;
-    u8 *tb;
-    u8 *e;
-    s32 thr;
-    s32 cnt;
-    u32 x;
-    u32 v1;
-    s32 r;
-    s32 pb;
-    s32 pcc;
-    s32 r6;
-    s32 pa;
+Entry *func_020cebf4(s32 a, s32 b, s32 c) {
     s32 i;
-    u8 m;
+    s32 sum;
+    u16 thr;
+    s32 r;
+    s32 k;
+    u32 v;
+    u32 x;
 
-    asm { mov pb, b }
-    asm {
-        mov pa, a
-    }
-    asm { mov pcc, c }
     r   = func_02080198(a, b, c);
     sum = 0;
-    if (pb != 0) {
-        if (pa < 300) {
-            r6 = 0;
+    if (b != 0) {
+        if (a < 300) {
+            k = 0;
         }
-        if (pa >= 300 && pa < 5000) {
-            r6 = 1;
+        if (a >= 300 && a < 5000) {
+            k = 1;
         }
-        if (pa >= 5000) {
-            r6 = 2;
+        if (a >= 5000) {
+            k = 2;
         }
     } else {
-        if (pa < 300) {
-            r6 = 3;
+        if (a < 300) {
+            k = 3;
         }
-        if (pa >= 300 && pa < 5000) {
-            r6 = 4;
+        if (a >= 300 && a < 5000) {
+            k = 4;
         }
-        if (pa >= 5000) {
-            r6 = 5;
+        if (a >= 5000) {
+            k = 5;
         }
     }
-    v1  = *(u16 *) (data_0212f4c8 + pcc * 12 + r6 * 2);
+    v   = data_0212f4c8[c][k];
     x   = (u16) (r * 0x10dcd + 1);
-    thr = (u16) ((v1 * x) >> 16);
-    cnt = data_0212f4c4;
-    i   = 0;
-    if (cnt > 0) {
-        e  = data_0212f200 + pcc * 3;
-        tb = data_0212f534 + r6;
-        do {
-            switch ((tb + i * 8)[2]) {
-                case 0:
-                    break;
-                    sum += e[0];
-                case 1:
-                    sum += e[1];
-                    break;
-                case 2:
-                    sum += e[2];
-                    break;
-                case 3:
-                    sum += e[0];
-                    break;
-                case 4:
-                    sum += e[1];
-                    break;
-                case 5:
-                    sum += e[2];
-                    break;
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                case 10:
-                case 11:
-                    break;
-                default:
-                    break;
-            }
-            if (thr < sum) {
-                m = data_0212f534[i * 8];
-                if ((m == 1 && data_0212f535[i * 8] == 52) || (m == 1 && data_0212f535[i * 8] == 53)) {
-                    if (func_02090f1c() < 20000) {
-                        return data_0212f534;
-                    }
-                }
-                return data_0212f534 + i * 8;
-            }
-            i = i + 1;
-        } while (i < cnt);
+    thr = ((v * x) >> 16);
+    for (i = 0; i < data_0212f4c4; i++) {
+        switch (data_0212f534[i].unk_2[k]) {
+            case 0:
+                sum += data_0212f200[c][0];
+                break;
+            case 1:
+                sum += data_0212f200[c][1];
+                break;
+            case 2:
+                sum += data_0212f200[c][2];
+                break;
+            case 3:
+                sum += data_0212f200[c][0];
+                break;
+            case 4:
+                sum += data_0212f200[c][1];
+                break;
+            case 5:
+                sum += data_0212f200[c][2];
+                break;
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+                break;
+        }
+        if (thr < sum) {
+            return &data_0212f534[i];
+        }
     }
     return 0;
 }

@@ -1,8 +1,8 @@
-/* compiler: 1.2/base */
-/* func_02080068 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
-
-void func_0207f988(void) {
-    u32 z = 0;
-    asm { mcr p15, 0, z, c7, c6, 0 }
+/* compiler: 1.2/sp2p3 */
+// clang-format off
+asm void func_0207f988(void) {
+    mov r0, #0
+    mcr p15, 0, r0, c7, c6, 0
+    bx lr
 }
+// clang-format on

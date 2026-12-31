@@ -1,16 +1,16 @@
-/* compiler: 1.2/base -pragma "opt_propagation off" */
-/* func_020d1524 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
+/* func_020cbccc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct Obj {
-    u8 pad0[0x34];
+    u8 unk_00[0x34];
     s32 state;      /* 0x34 */
-    u8 pad1[0x28];
+    u8 unk_38[0x28];
     s32 f60;        /* 0x60 */
     s32 f64;        /* 0x64 */
     s32 f68;        /* 0x68 */
     s32 f6c;        /* 0x6c */
-    u8 pad2[6];
+    u8 unk_70[6];
     s16 f76;        /* 0x76 */
 } Obj;
 
@@ -27,7 +27,7 @@ typedef struct A {
 } A;
 
 typedef struct B {
-    s32 pad;
+    s32 unk_00;
     s32 arr[7];
     s16 count;      /* 0x20 */
 } B;
@@ -75,7 +75,6 @@ void func_021180d0(Obj *p) {
         case 8:
         case 10:
         case 12:
-        case 14:
             bVar1 = 1;
             break;
         default:

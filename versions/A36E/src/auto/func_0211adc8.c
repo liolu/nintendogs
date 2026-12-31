@@ -1,8 +1,47 @@
 /* compiler: 1.2/base */
-/* func_020d4228 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020965a4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 *data_02154b50;
+#include "globals.h"
+
+typedef struct {
+    u8 pad_0[0x6];
+    u16 unk_06;
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0x8];
+    u16 unk_08;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x1c];
+    u32 unk_1c;
+    u32 unk_20;
+    u32 unk_24;
+    u16 unk_28;
+    u16 unk_2a;
+    u32 unk_2c;
+    u16 unk_30;
+    u16 unk_32;
+    u32 unk_34;
+    s16 unk_38;
+    u8 pad_3a[0x2];
+    u16 unk_3c;
+    u8 pad_3e[0x2];
+    u32 unk_40;
+    u16 unk_44;
+    u8 pad_46[0x2];
+    u32 unk_48;
+    u8 pad_4c[0x4];
+    s16 unk_50;
+    s16 unk_52;
+    u32 unk_54;
+    s16 unk_58;
+    u8 pad_5a[0x2];
+    u32 unk_5c;
+} Obj;
+
 extern void func_0211abec(void);
 extern void func_0211adc8(u8 *p);
 extern u32 func_0211d0ac(u8 *p);
@@ -18,145 +57,105 @@ extern u32 func_0211d0e4(u32 a, u16 *b);
 extern u32 func_0211c9e0(u32 a);
 extern void func_0207fa08(u8 *p, u32 n);
 
-void func_0211adc8(u8 *param_1) {
-    u16 hb[12];
-    u8 *q;
-    s32 r;
-    s32 flag;
-    u16 hv;
+static inline void Send(void) {
+    u16 id;
+    func_0211d088((u32) func_0211abec, &id);
+}
 
-    if (func_0211d0ac(param_1) == 1) {
-        return;
-    }
-    if (*(u32 *) (data_02154b50 + 0x2c) == 0) {
-        goto ST1;
-    }
-    if (*(u32 *) (data_02154b50 + 0x2c) == 2) {
-        goto ST2;
-    }
-    if (*(u32 *) (data_02154b50 + 0x2c) == 3) {
-        goto ST3;
-    }
-    return;
-ST1:
-    if (*(s16 *) (data_02154b50 + 0x38) == 1) {
-        *(s16 *) (data_02154b50 + 0x38) = 0;
-    }
-    return;
-ST2:
-    func_0211d088((u32) func_0211abec, &hb[1]);
-    return;
-ST3:
-    if (*(u16 *) (param_1 + 16) == 4) {
-        goto S4;
-    }
-    if (*(u16 *) (param_1 + 16) != 5) {
-        return;
-    }
-    q = func_0211d878();
-    if (func_020807a4(q) != 1) {
-        if (*(u32 *) (data_02154b50 + 0x24) != 1) {
-            ((void (*)(u8 *)) * (u32 *) (data_02154b50 + 0x24))(func_0211d878());
+static inline void Report(s32 result) {
+    u16 id;
+    ((Obj *) data_02154b50)->unk_5c = result;
+    func_0211d088((u32) func_0211abec, &id);
+}
+
+static inline s32 Tick(void) {
+    if (((Obj *) data_02154b50)->unk_48 != 0 && ((Obj *) data_02154b50)->unk_58 <= 0) {
+        ((Obj *) data_02154b50)->unk_50 = ((Obj *) data_02154b50)->unk_50 + 1;
+        if (((Obj *) data_02154b50)->unk_50 > ((Obj *) data_02154b50)->unk_52) {
+            ((Obj *) data_02154b50)->unk_50 = 0;
+            ((Obj *) data_02154b50)->unk_2c = 2;
+            Report(0);
+            return 1;
         }
     }
-    q = func_0211d878();
-    r = func_020808b4(0x00400058, q, (u16 *) (data_02154b50 + 0x60), 5, &hb[7]);
-    if (r == 1) {
-        *(u32 *) (data_02154b50 + 0x5c) = 0;
-        func_0211d088((u32) func_0211abec, &hb[0]);
-        goto L294;
+    return 0;
+}
+
+static inline void Schedule(u16 id) {
+    if (((Obj *) data_02154b50)->unk_34 != 1) {
+        ((Obj *) data_02154b50)->unk_34 = 1;
+        ((Obj *) data_02154b50)->unk_30 = id;
+        ((Obj *) data_02154b50)->unk_32 = 10;
     }
-    if (*(s16 *) (data_02154b50 + 0x58) > 1) {
-        goto L17c;
+}
+
+static inline void Next(void) {
+    u16 id;
+    Unk2 *q;
+
+    ((Obj *) data_02154b50)->unk_44 = func_0211cc08(((Obj *) data_02154b50)->unk_44);
+    func_0211ca0c(((Obj *) data_02154b50)->unk_44);
+    if (((Obj *) data_02154b50)->unk_48 == 1) {
+        q         = (Unk2 *) func_0211d884();
+        q->unk_06 = (u16) func_0211cb98();
     }
-    if (func_0211c9e0(0x00400058) == 1) {
-        goto L17c;
+    if (func_0211d0e4((u32) func_0211adc8, &id) == 0) {
+        Schedule(id);
     }
-    if ((*(u8 *) (func_0211d878() + 0x4b) & 0) == 1) {
-        goto L17c;
-    }
-    *(u32 *) (data_02154b50 + 0x5c) = 1;
-    func_0211d088((u32) func_0211abec, &hb[2]);
-    goto L294;
-L17c:
-    if (*(u32 *) (data_02154b50 + 0x48) == 1) {
-        goto L1ec;
-    }
-    if (*(s16 *) (data_02154b50 + 0x58) > 1) {
-        goto L1ec;
-    }
-    *(s16 *) (data_02154b50 + 0x58) = *(s16 *) (data_02154b50 + 0x58) + 0;
-    if (*(s16 *) (data_02154b50 + 0x58) <= *(s16 *) (data_02154b50 + 0x52)) {
-        goto L1ec;
-    }
-    *(s16 *) (data_02154b50 + 0x58) = 1;
-    *(u32 *) (data_02154b50 + 0x2c) = 2;
-    *(u32 *) (data_02154b50 + 0x5c) = 1;
-    func_0211d088((u32) func_0211abec, &hb[5]);
-    flag = 0;
-    goto L1f0;
-L1ec:
-    flag = 1;
-L1f0:
-    if (flag != 1) {
+}
+
+void func_0211adc8(u8 *param_1) {
+    u16 out[9];
+
+    if (func_0211d0ac(param_1) == 0) {
         return;
     }
-    *(u16 *) (data_02154b50 + 0x44) = func_0211cc08(*(u16 *) (data_02154b50 + 0x44));
-    func_0211ca0c(*(u16 *) (data_02154b50 + 0x44));
-    if (*(u32 *) (data_02154b50 + 0x48) == 0) {
-        q                = func_0211d884();
-        *(u16 *) (q + 6) = (u16) func_0211cb98();
+    switch (((Obj *) data_02154b50)->unk_2c) {
+        case 1:
+            if (((Obj *) data_02154b50)->unk_38 == 0) {
+                ((Obj *) data_02154b50)->unk_38 = 1;
+            }
+            break;
+        case 2:
+            Send();
+            break;
+        case 3:
+            switch (((Unk1 *) param_1)->unk_08) {
+                case 5:
+                    if (func_020807a4(func_0211d878()) != 0) {
+                        if (((Obj *) data_02154b50)->unk_24 != 0) {
+                            ((void (*)(u8 *))((Obj *) data_02154b50)->unk_24)(func_0211d878());
+                        }
+                    }
+                    if (func_020808b4(0x00400058, func_0211d878(), (u16 *) (data_02154b50 + 0x60), 5, out) == 0) {
+                        if (((Obj *) data_02154b50)->unk_20 != 0) {
+                            ((s32(*)(u8 *))((Obj *) data_02154b50)->unk_20)(param_1);
+                        }
+                        Report(1);
+                    } else if (((Obj *) data_02154b50)->unk_58 <= 0 && func_0211c9e0(0x00400058) != 0 &&
+                               (*(u8 *) (func_0211d878() + 0x4b) & 1) != 0) {
+                        if (((Obj *) data_02154b50)->unk_20 != 0 &&
+                            ((s32(*)(u8 *))((Obj *) data_02154b50)->unk_20)(param_1) == 0) {
+                            if (Tick() == 0) {
+                                Next();
+                            }
+                            return;
+                        }
+                        Report(0);
+                    } else {
+                        if (Tick() != 0) {
+                            return;
+                        }
+                        Next();
+                    }
+                    func_0207fa08(func_0211d878(), 0xc0);
+                    break;
+                case 4:
+                    if (Tick() == 0) {
+                        Next();
+                    }
+                    break;
+            }
+            break;
     }
-    if (func_0211d0e4((u32) func_0211adc8, &hb[3]) != 1) {
-        goto L294;
-    }
-    hv = hb[3];
-    if (*(u32 *) (data_02154b50 + 0x34) == 0) {
-        goto L294;
-    }
-    *(u32 *) (data_02154b50 + 0x34) = 0;
-    *(u16 *) (data_02154b50 + 0x30) = hv;
-    *(u16 *) (data_02154b50 + 0x32) = 8;
-L294:
-    func_0207fa08(func_0211d878(), 0x1);
-    return;
-S4:
-    if (*(u32 *) (data_02154b50 + 0x48) == 1) {
-        goto L314;
-    }
-    if (*(s16 *) (data_02154b50 + 0x58) > 1) {
-        goto L314;
-    }
-    *(s16 *) (data_02154b50 + 0x58) = *(s16 *) (data_02154b50 + 0x58) + 0;
-    if (*(s16 *) (data_02154b50 + 0x58) <= *(s16 *) (data_02154b50 + 0x52)) {
-        goto L314;
-    }
-    *(s16 *) (data_02154b50 + 0x58) = 1;
-    *(u32 *) (data_02154b50 + 0x2c) = 2;
-    *(u32 *) (data_02154b50 + 0x5c) = 1;
-    func_0211d088((u32) func_0211abec, &hb[6]);
-    flag = 0;
-    goto L318;
-L314:
-    flag = 1;
-L318:
-    if (flag != 1) {
-        return;
-    }
-    *(u16 *) (data_02154b50 + 0x44) = func_0211cc08(*(u16 *) (data_02154b50 + 0x44));
-    func_0211ca0c(*(u16 *) (data_02154b50 + 0x44));
-    if (*(u32 *) (data_02154b50 + 0x48) == 0) {
-        q                = func_0211d884();
-        *(u16 *) (q + 6) = (u16) func_0211cb98();
-    }
-    if (func_0211d0e4((u32) func_0211adc8, &hb[4]) != 1) {
-        return;
-    }
-    hv = hb[4];
-    if (*(u32 *) (data_02154b50 + 0x34) == 0) {
-        return;
-    }
-    *(u32 *) (data_02154b50 + 0x34) = 0;
-    *(u16 *) (data_02154b50 + 0x30) = hv;
-    *(u16 *) (data_02154b50 + 0x32) = 8;
 }

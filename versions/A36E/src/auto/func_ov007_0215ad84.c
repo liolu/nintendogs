@@ -1,12 +1,15 @@
-/* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
-/* func_ov007_02160520 from chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_ov007_02160520 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+typedef struct {
+    u8 pad_0[0x2];
+    u16 unk_02;
+} Obj;
 
 extern u8 data_ov007_0215bfe8[];
 extern u8 data_0214b47c[];
 extern u8 data_ov007_0215bff4[];
-extern u8 data_ov007_0215bff8[];
-extern u8 data_ov007_0215bfec[];
 extern u32 func_02080448(void);
 extern void func_0208045c(u32 a);
 extern u32 func_ov007_0215a67c(void);
@@ -16,10 +19,7 @@ extern u32 func_ov007_0215a950(void);
 extern u32 func_ov007_0215a728(void);
 extern u32 func_ov007_0215a6ac(void);
 extern u32 func_ov007_0215a8d4(void);
-extern u32 func_ov007_02159a94(void);
-extern u32 func_ov007_02159b10(void);
-extern u32 func_ov007_0215aa14(u32 a);
-extern u32 func_ov007_0215a9f8(u32 a, u32 b);
+extern void func_ov007_0215af44(u32 a);
 extern void func_02091334(void);
 extern u8 *func_0211d878(void);
 extern s32 func_0205eac0(u32 *a, u32 *b, u32 c);
@@ -34,8 +34,7 @@ void func_ov007_0215ad84(void) {
     s32 bVar6;
     u8 *r0p;
     s32 kk;
-    s32 sw;
-    s32 *pd;
+
     r6    = func_02080448();
     iVar4 = (s32) func_ov007_0215a67c();
     iVar5 = (s32) func_ov007_0215a77c();
@@ -62,21 +61,14 @@ J6:
             break;
         case 1:
             bVar2 = 0;
-            uVar1 = *(u16 *) data_0214b47c;
+            uVar1 = ((Obj *) data_0214b47c)->unk_02;
             if ((u16) (uVar1 & 0x200) == 0) {
                 goto J1;
             }
-            uVar1 = *(u16 *) (data_0214b47c + 2);
-            if ((u16) (uVar1 & 1) == 0) {
+            if ((u16) (uVar1 & 0x100) == 0) {
                 goto J1;
             }
-            if ((u16) (uVar1 & 2) == 0) {
-                goto J1;
-            }
-            if ((u16) (uVar1 & 0x400) == 0) {
-                goto J1;
-            }
-            if ((u16) (uVar1 & 0x800) != 0) {
+            if ((u16) (*(u16 *) data_0214b47c & 0x1) != 0) {
                 bVar2 = 1;
             }
         J1:
@@ -85,14 +77,12 @@ J6:
             }
             if (func_ov007_0215a728() != 0) {
                 r0p   = func_0211d878();
-                iVar4 = func_0205eac0((u32 *) (*(u8 **) data_ov007_0215bff4 + 0x74f2), (u32 *) (r0p + 4), 6);
-                if (iVar4 == 0) {
-                    func_ov007_0215a8d4();
-                    *(s32 *) data_ov007_0215bfe8 = 0;
-                } else {
-                    if (func_ov007_0215a6ac() != 0) {
-                        *(s32 *) data_ov007_0215bfe8 = 2;
-                    }
+                sVar3 = func_0205eac0((u32 *) (*(u8 **) data_ov007_0215bff4 + 0x74f2), (u32 *) (r0p + 4), 6);
+                if (sVar3 == 0) {
+                    func_ov007_0215af44(2);
+                }
+                if (func_ov007_0215a6ac() != 0) {
+                    *(s32 *) data_ov007_0215bfe8 = 2;
                 }
             }
             break;
@@ -102,27 +92,7 @@ J6:
             }
             break;
         case 3:
-            sw                           = 3;
-            *(s32 *) data_ov007_0215bff8 = sw;
-            switch (sw) {
-                case 0:
-                    func_ov007_02159a94();
-                    break;
-                case 1:
-                    func_ov007_02159b10();
-                    break;
-                case 4:
-                    *(s32 *) data_ov007_0215bfec = 0;
-                    break;
-                case 2:
-                    func_ov007_0215aa14(0);
-                    func_ov007_0215a9f8(*(u32 *) data_ov007_0215bff4, 0x74f8);
-                    *(s32 *) data_ov007_0215bfe8 = 0;
-                    break;
-                case 3:
-                    func_ov007_0215a8d4();
-                    break;
-            }
+            func_ov007_0215af44(4);
             break;
     }
     if (*(s32 *) data_ov007_0215bfe8 == 3) {

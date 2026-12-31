@@ -24,9 +24,11 @@ src/auto/func_ov012_02158148.c:
     .text       start:0x02158148 end:0x02158168
 
 src/auto/func_ov012_021584dc.c:
+    complete
     .text       start:0x021584dc end:0x02158628
 
 src/auto/func_ov012_02158248.c:
+    complete
     .text       start:0x02158248 end:0x02158448
 
 src/auto/func_ov012_02157fe0.c:

@@ -1,25 +1,29 @@
 /* compiler: 1.2/base */
-/* func_0211497c from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
-extern u8 *data_02154940;
-extern void func_020ef69c(s32 a, s32 b);
-extern void func_020ef6c8(s32 a, s32 b);
-extern void func_020ef4f8(s32 a, s32 b);
-extern void func_020ef4a4(s32 a, s32 b);
-extern void func_020d9754(u32 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+#include "globals.h"
 
-void func_020f0f58(u32 *param_1) {
-    u8 *iVar1;
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+} Obj;
+void func_020ef69c(s32, s32);
+void func_020ef6c8(s32, s32);
+void func_020ef4f8(s32, s32);
+void func_020ef4a4(s32, s32);
+void func_020d9754(void *, s32, s32, s32, s32, s32, s32, s32);
+void func_020f0f58(Obj *arg0) {
+    s32 *p;
+    s32 *q;
 
-    iVar1 = data_02154940 + 0xff60;
+    p = (s32 *) ((u8 *) data_02154940 + 0xff60);
     func_020ef69c(0, 0);
-    func_020ef6c8(0, *(s32 *) (iVar1 + 4));
-    func_020ef4f8(0, *(s32 *) (iVar1 + 8));
-    func_020ef4a4(0, *(s32 *) (iVar1 + 0xc));
-    iVar1 = data_02154940 + 0x4218;
-    func_020d9754(param_1 + 2, 0, 4, 15, 2, *(u32 *) (iVar1 + 4), 0, 12);
-    func_020d9754(param_1 + 12, 0, 4, 18, 2, *(u32 *) (iVar1 + 8), 0, 12);
-    *param_1   = 0;
-    param_1[1] = 1;
+    func_020ef6c8(0, p[1]);
+    func_020ef4f8(0, p[2]);
+    func_020ef4a4(0, p[3]);
+    q = (s32 *) ((u8 *) data_02154940 + 0x4218);
+    func_020d9754((u8 *) arg0 + 8, 0, 4, 0xF, 2, q[1], 0, 0xC);
+    func_020d9754((u8 *) arg0 + 0x30, 0, 4, 0x12, 2, q[2], 0, 0xC);
+    arg0->unk_00 = 0;
+    arg0->unk_04 = 1;
 }

@@ -1,11 +1,9 @@
 /* compiler: 1.2/base */
-/* func_02112e14 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "engine.h"
+#include "m2c.h"
 
-extern u32 data_02154940;
+#include "globals.h"
 
-u32 func_020ef450(s32 i) {
-    u8 *r = *(u8 **) &data_02154940 + i * 660;
-    u8 *q = r + 0x1000;
-    return *(u32 *) (q + 0xe04);
+s32 func_020ef450(s32 arg0) {
+    return M2C_FIELD(((arg0 * 0x294) + data_02154940), s32 *, 0xc28);
 }

@@ -1,54 +1,83 @@
 /* compiler: 1.2/base */
-/* func_02112c20 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
-extern u8 *data_02154940;
-extern s16 data_02123800[];
+#include "globals.h"
 
-extern void func_02065d6c(s32 *a, s32 b, s32 c);
-extern void func_02065d60(u32 *a, u32 b, u32 c);
-extern void func_02065d78(s32 *a, u32 *b, s32 *c);
-extern u32 func_0208560c(u32 a, u32 b);
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+} Unk3;
 
-void func_020ef274(int param_1, int param_2, u32 param_3, u32 param_4, u32 param_5, u32 param_6, u16 param_7, int param_8,
-                   int param_9) {
-    u32 uVar1;
-    u32 *puVar2;
-    int iVar3;
-    int iVar4;
-    s32 aiStack_50[4];
-    u32 auStack_40[4];
-    s32 tmp[4];
+typedef struct {
+    u8 unk_00[0x6];
+    s16 unk_06;
+    u8 unk_08[0x6];
+    s16 unk_0e;
+    u8 unk_10[0x6];
+    s16 unk_16;
+    u8 unk_18[0x6];
+    s16 unk_1e;
+} Unk2;
 
-    if (param_8 < 0) {
+typedef struct {
+    u32 unk_00;
+    u16 unk_04;
+} Unk1;
+
+typedef struct {
+    u8 unk_00[0x8];
+    s32 unk_08;
+    s32 unk_0c;
+} Obj;
+void func_02065d6c(void *, s32, s32);
+void func_02065d60(void *, s32, s32);
+void func_02065d78(void *, void *, void *);
+void *func_0208560c(s32, s32);
+void func_020ef274(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u16 arg6, s32 arg7, s32 arg8) {
+    s32 v;
+    Unk2 *ent;
+    Obj *base;
+    Unk1 *ptr;
+    s32 c[4];
+    s32 a[4];
+    s32 b[4];
+
+    if (arg7 < 0) {
         return;
     }
-    if (param_8 > 0x1f) {
+    if (arg7 > 0x1f) {
         return;
     }
-    iVar3 = 0;
-    switch (param_1) {
+
+    v = 0;
+    switch (arg0) {
         case 0:
         case 1:
-            iVar3 = *(int *) (data_02154940 + 0xc08);
+            v = M2C_FIELD((u8 *) data_02154940, s32 *, 0xC08);
             break;
         case 2:
         case 3:
-            iVar3 = *(int *) (data_02154940 + 0xc0c);
+            v = M2C_FIELD((u8 *) data_02154940, s32 *, 0xC0C);
             break;
     }
-    iVar4 = *(int *) (iVar3 + 4) + param_8 * 0x20;
-    func_02065d6c(aiStack_50, data_02123800[((s32) param_7 >> 4) * 2], data_02123800[((s32) param_7 >> 4) * 2 + 1]);
-    func_02065d60(auStack_40, param_5, param_6);
-    func_02065d78(aiStack_50, auStack_40, tmp);
-    iVar3                = (int) data_02154940 + 0xc10 + param_1 * 0x294;
-    puVar2               = (u32 *) func_0208560c(*(u32 *) (iVar3 + 0xc), *(u32 *) (*(int *) (iVar3 + 8) + param_2 * 8 + 0xc));
-    uVar1                = 0xc1fffcff;
-    *puVar2              = (*puVar2 & 0xfe00ff00) | (param_4 & 0xff) | ((param_3 & 0x1ff) << 16);
-    *(s16 *) (iVar4 + 6) = (s16) (tmp[0] >> 4);
-    *(s16 *) (iVar4 + 0xe)       = (s16) (tmp[1] >> 4);
-    *(s16 *) (iVar4 + 0x16)      = (s16) (tmp[2] >> 4);
-    *(s16 *) (iVar4 + 0x1e)      = (s16) (tmp[3] >> 4);
-    *puVar2                      = (*puVar2 & uVar1) | 0x300 | (param_8 << 25);
-    *(u16 *) ((u8 *) puVar2 + 4) = (*(u16 *) ((u8 *) puVar2 + 4) & ~0xc00) | (param_9 << 10);
+
+    ent = (Unk2 *) ((u8 *) M2C_FIELD((u8 *) v, s32 *, 4) + arg7 * 32);
+    func_02065d6c(c, data_02123800[(arg6 >> 4) * 2], data_02123800[(arg6 >> 4) * 2 + 1]);
+    func_02065d60(a, arg4, arg5);
+    func_02065d78(c, a, b);
+
+    base = (Obj *) ((u8 *) data_02154940 + 0xc10 + arg0 * 0x294);
+    ptr  = (Unk1 *) ((u32 *) func_0208560c(base->unk_0c, M2C_FIELD((u8 *) base->unk_08 + arg1 * 8, s32 *, 0xc)));
+
+    ptr->unk_00 = (ptr->unk_00 & 0xfe00ff00) | (arg3 & 0xff) | ((arg2 & 0x1ff) << 16);
+
+    ent->unk_06 = ((Unk3 *) b)->unk_00 >> 4;
+    ent->unk_0e = ((Unk3 *) b)->unk_04 >> 4;
+    ent->unk_16 = ((Unk3 *) b)->unk_08 >> 4;
+    ent->unk_1e = ((Unk3 *) b)->unk_0c >> 4;
+
+    ptr->unk_00 = (ptr->unk_00 & 0xc1fffcff) | 0x300 | (arg7 << 25);
+    ptr->unk_04 = (ptr->unk_04 & ~0xc00) | (arg8 << 10);
 }

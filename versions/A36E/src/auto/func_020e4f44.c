@@ -1,36 +1,68 @@
 /* compiler: 1.2/base */
-/* func_0210856c from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020e4f44 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u32 data_02154940;
-extern u32 data_02154a94;
-void func_020e71d0(u32 v);
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+} Sub;
+
+typedef struct {
+    u8 pad_0[0xa8];
+    s32 unk_a8;
+    u8 pad_ac[0xc];
+    s32 unk_b8;
+    u8 pad_bc[0xa74];
+    Sub unk_b30;
+    u8 pad_b38[0x8];
+    s32 unk_b40;
+} Obj;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+    s32 unk_10;
+    s16 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+    s32 unk_20;
+} Unk2;
+
+typedef struct {
+    s32 unk_00;
+    u8 pad_4[0x15c];
+    Unk2 unk_160;
+} Work;
+
+extern Obj *data_02154940;
+extern Work *data_02154a94;
+void func_020e71d0(s32 v);
+void func_020e6c24(s32 v);
 void func_020e1288(void);
-u32 func_020d9e14(u32 a, u32 b, u32 c, u32 d);
+s32 func_020d9e14(s32 a, s32 b, s32 c, s32 d);
 
 void func_020e4f44(void) {
-    u8 *P;
-    u8 *Q;
-    u8 *R;
-    u8 *S;
-    u32 uVar1;
+    Obj *p;
+    Sub *r;
+    Unk2 *s;
 
-    if (*(u32 *) (*(u8 **) &data_02154940 + 0xa8) == 6 && **(u32 **) &data_02154a94 != 9) {
+    if (data_02154940->unk_a8 == 6 && data_02154a94->unk_00 != 9) {
         func_020e71d0(9);
     }
-    *(u32 *) (*(u8 **) &data_02154940 + 0xb40) = 19;
+    data_02154940->unk_b40 = 19;
     func_020e71d0(9);
-    P = *(u8 **) &data_02154940;
-    if (*(u32 *) (P + 0xb8) == 2) {
-        R = P + 0xb40;
-        if (*(u32 *) (P + 0x1000 + 0xd0c) != 4) {
-            *(u32 *) (R + 4) = *(u32 *) (P + 0x1000 + 0xd0c);
+    p = data_02154940;
+    if (p->unk_b8 == 2) {
+        p->unk_b30.unk_00 = 3;
+        r                 = &p->unk_b30;
+        if (r->unk_00 != 4) {
+            r->unk_04 = r->unk_00;
         }
     }
     func_020e1288();
-    Q                   = *(u8 **) &data_02154a94;
-    S                   = Q + 0x160;
-    uVar1               = func_020d9e14(0, 0, 0x1af7, 0);
-    *(u32 *) (S + 0x1c) = uVar1;
-    *(u32 *) (S + 0x20) = 1;
+    s         = &data_02154a94->unk_160;
+    s->unk_1c = func_020d9e14(0, 0, 0x1af7, 0);
+    s->unk_20 = 1;
 }

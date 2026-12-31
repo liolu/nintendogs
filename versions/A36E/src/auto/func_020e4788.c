@@ -1,12 +1,26 @@
 /* compiler: 1.2/base */
-/* func_02107d50 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
-extern u32 data_02154940;
-extern void func_020db26c(u32 p);
+#include "globals.h"
 
-void func_020e4788(u32 param_1) {
+typedef struct {
+    u8 pad_0[0xba8];
+    s32 unk_0ba8;
+    s32 unk_0bac;
+    u8 pad_1bb0[0x10];
+    s32 unk_0bc0;
+    u8 pad_1bc4[0x1c0];
+    s32 unk_1d84;
+    s32 unk_1d88;
+    u8 pad_1d8c[0x10];
+    s32 unk_1d9c;
+} Obj;
+
+M2C_UNK func_020db26c(M2C_UNK);                     /* extern */
+
+void func_020e4788(s32 arg0) {
     func_020db26c(0x17);
-    *(u32 *) (*(u8 **) &data_02154940 + 0x0 + 0xbc0) = 0;
-    *(u32 *) (*(u8 **) &data_02154940 + 0x0 + 0xbac) = param_1;
+    ((Obj *) data_02154940)->unk_0ba8 = 2;
+    ((Obj *) data_02154940)->unk_0bc0 = 0;
+    ((Obj *) data_02154940)->unk_0bac = arg0;
 }

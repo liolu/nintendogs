@@ -1,6 +1,29 @@
 /* compiler: 1.2/base */
-/* func_0211e2d8 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020b1f78 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
+
+typedef struct {
+    u8 pad_0[0xae4];
+    s32 unk_ae4;
+} Unk3;
+
+typedef struct {
+    u8 pad_0[0x6];
+    s16 unk_06;
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0x4];
+    s32 unk_04;
+    s16 unk_08;
+    u8 pad_a[0x2];
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x2];
+    s8 unk_02;
+    u8 unk_03;
+} Obj;
 
 extern u8 data_02154940[];
 extern u32 func_020dea90(u32 a, u32 b, u32 c, u32 d, u32 e);
@@ -27,7 +50,6 @@ void func_020fa7ac(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
     u16 local_40[4];
     u16 local_38[8];
     s16 *psVar3;
-    s32 iVar4;
     s32 iVar6;
     s32 iVar5;
     u32 uVar7;
@@ -43,7 +65,8 @@ void func_020fa7ac(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
     (*(u16 *) (param_1 + (46))) = 1;
     (*(u16 *) (param_1 + (48))) = 16;
     (*(u16 *) (param_1 + (50))) = 2;
-    (*(u16 *) (param_1 + (52))) = 0;
+    (*(u16 *) (param_1 + (52))) = 17;
+    (*(u16 *) (param_1 + (54))) = 3;
     (*(u16 *) (param_1 + (56))) = 18;
     (*(u16 *) (param_1 + (58))) = 4;
     (*(u16 *) (param_1 + (60))) = 19;
@@ -52,7 +75,7 @@ void func_020fa7ac(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
     (*(u16 *) (param_1 + (66))) = 6;
     (*(u16 *) (param_1 + (68))) = 21;
     (*(u16 *) (param_1 + (70))) = 7;
-    S                           = param_1 + 7360;
+    S                           = param_1 + 0xae4;
     {
         sI = 0;
         do {
@@ -67,16 +90,16 @@ void func_020fa7ac(u8 *param_1, s32 param_2, s32 param_3, s32 param_4) {
     iVar6 = 0;
     for (;;) {
         psVar3 = (s16 *) func_02091a94((s16) iVar6);
-        if (!((*(s8 *) ((u8 *) psVar3 + 2)) != (s16) (*(s16 *) (S + 8)) || psVar3[0] != (*(s16 *) (10 + S)))) {
+        if (!((((Obj *) psVar3)->unk_02) != (s16) (((Unk1 *) S)->unk_08) || psVar3[0] != (*(s16 *) (10 + S)))) {
             bVar1                          = 1;
-            (*(s32 *) (param_1 + 4 * (0))) = (s8) ((u8 *) psVar3)[3];
-            if ((*(s32 *) (S + 4)) == 4) {
+            (*(s32 *) (param_1 + 4 * (0))) = (s8) ((Obj *) psVar3)->unk_03;
+            if ((((Unk1 *) S)->unk_04) == 4) {
                 iVar5 = 0;
                 if (0 < func_02092aa8()) {
                     do {
                         pb    = func_020f7998(iVar5);
                         iVar5 = iVar5 + 1;
-                        if (psVar3[0] == *(s16 *) (pb + 6)) {
+                        if (psVar3[0] == ((Unk2 *) pb)->unk_06) {
                             (*(s32 *) (param_1 + 4 * (0))) = (*(s32 *) (param_1 + 4 * (0))) - 1;
                         }
                     } while (iVar5 < func_02092aa8());
@@ -109,10 +132,10 @@ LAB_out:
                       local_38, 7);
     }
     (*(s32 *) (param_1 + 4 * (1))) = 0;
-    sq                             = (s16 *) (param_1 + 7360);
+    sq                             = (s16 *) (param_1 + 0xae4);
     psVar3                         = (s16 *) func_020eb7f0((s16) (sq[4]), sq[5]);
-    uVar7                          = func_020f8794((u8 *) psVar3, (*(s32 *) (param_1 + 0x1cc0)));
-    if ((*(s32 *) (param_1 + 0x1cc0)) == 2) {
+    uVar7                          = func_020f8794((u8 *) psVar3, (((Unk3 *) param_1)->unk_ae4));
+    if ((((Unk3 *) param_1)->unk_ae4) == 2) {
         bVar1 = 0;
         if ((*(s32 *) (param_1 + 4 * (1))) < (*(s32 *) (param_1 + 4 * (0)))) {
             bVar1 = ((*(s32 *) (param_1 + 4 * (1))) + 1) * (s32) uVar7 + (*(s32 *) (param_1 + 4 * (2))) <= 0x05f5e0ff;
@@ -141,10 +164,10 @@ LAB_out:
     func_020eee24(2, 5, 0);
     func_020eee24(2, 6, 0);
     func_020eee24(2, 7, 0);
-    sq     = (s16 *) (param_1 + 7360);
+    sq     = (s16 *) (param_1 + 0xae4);
     psVar3 = (s16 *) func_020eb7f0((sq[4]), sq[5]);
-    uVar7  = func_020f8794((u8 *) psVar3, (*(s32 *) (param_1 + 0x1cc0)));
-    if ((*(s32 *) (param_1 + 0x1cc0)) == 2) {
+    uVar7  = func_020f8794((u8 *) psVar3, (((Unk3 *) param_1)->unk_ae4));
+    if ((((Unk3 *) param_1)->unk_ae4) == 2) {
         bVar1 = 0;
         if ((*(s32 *) (param_1 + 4 * (1))) < (*(s32 *) (param_1 + 4 * (0)))) {
             bVar1 = ((*(s32 *) (param_1 + 4 * (1))) + 1) * (s32) uVar7 + (*(s32 *) (param_1 + 4 * (2))) <= 0x05f5e0ff;

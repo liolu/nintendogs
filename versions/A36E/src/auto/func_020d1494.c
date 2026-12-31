@@ -1,130 +1,70 @@
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
 #include "m2c.h"
 
-#include "globals.h"
+typedef struct Node Node;
 
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_0208cc64();
-extern void func_0208cca0();
-// clang-format off
-asm void func_020d1494(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0x4
-    ldr r4, =data_0215493c
-    ldr r3, [r4, #0x0]
-    ldr r1, [r3, #0x18]
-    cmp r1, r0
-    addeq sp, sp, #0x4
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxeq lr
-    ldrsb r2, [r3, #0x12]
-    mvn r1, #0x0
-    cmp r2, r1
-    addne sp, sp, #0x4
-    ldmnefd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxne lr
-    mov r1, #0x18
-    mul r2, r0, r1
-    str r0, [r3, #0x18]
-    ldr r1, =data_0212f2c0
-    ldr r0, [r4, #0x0]
-    ldrsb r3, [r1, r2]
-    add r1, r0, #0x12
-    ldr r2, =data_0212f268
-    swpb r0, r3, [r1]
-    mov r8, #0x0
-    ldrb r9, [r2, #0x2]
-    mov r6, r8
-    mov r5, r8
-L_020d1504:
-    mov r7, r5
-    cmp r9, #0x0
-    ble L_020d153c
-L_020d1510:
-    ldr r2, [r4, #0x0]
-    add r0, r6, r2
-    add r0, r0, r7, lsl #0x2
-    ldr r1, [r0, #0x190]
-    cmp r1, #0x0
-    beq L_020d1530
-    add r0, r2, #0x230
-    bl func_0208cc64
-L_020d1530:
-    add r7, r7, #0x1
-    cmp r7, r9
-    blt L_020d1510
-L_020d153c:
-    add r8, r8, #0x1
-    cmp r8, #0x8
-    add r6, r6, #0x14
-    blt L_020d1504
-    mov r8, #0x0
-    mov r10, r8
-    ldr r5, =data_0215493c
-    ldr r6, =data_0212f2b0
-    mov r11, r8
-    mov r4, #0x18
-L_020d1564:
-    mov r7, r11
-    cmp r9, #0x0
-    ble L_020d15b0
-L_020d1570:
-    ldr r0, [r5, #0x0]
-    ldr r2, [r0, #0x14]
-    mla r1, r2, r4, r6
-    ldrsb r1, [r1, #0x10]
-    cmp r8, r1
-    bne L_020d15a4
-    add r1, r10, r0
-    add r1, r1, r7, lsl #0x2
-    ldr r1, [r1, #0x190]
-    cmp r1, #0x0
-    beq L_020d15a4
-    add r0, r0, #0x230
-    bl func_0208cca0
-L_020d15a4:
-    add r7, r7, #0x1
-    cmp r7, r9
-    blt L_020d1570
-L_020d15b0:
-    add r8, r8, #0x1
-    cmp r8, #0x8
-    add r10, r10, #0x14
-    blt L_020d1564
-    mov r8, #0x0
-    mov r10, r8
-    ldr r5, =data_0215493c
-    ldr r6, =data_0212f2b0
-    mov r11, r8
-    mov r4, #0x18
-L_020d15d8:
-    mov r7, r11
-    cmp r9, #0x0
-    ble L_020d1624
-L_020d15e4:
-    ldr r0, [r5, #0x0]
-    ldr r2, [r0, #0x14]
-    mla r1, r2, r4, r6
-    ldrsb r1, [r1, #0x10]
-    cmp r8, r1
-    beq L_020d1618
-    add r1, r10, r0
-    add r1, r1, r7, lsl #0x2
-    ldr r1, [r1, #0x190]
-    cmp r1, #0x0
-    beq L_020d1618
-    add r0, r0, #0x230
-    bl func_0208cca0
-L_020d1618:
-    add r7, r7, #0x1
-    cmp r7, r9
-    blt L_020d15e4
-L_020d1624:
-    add r8, r8, #0x1
-    cmp r8, #0x8
-    add r10, r10, #0x14
-    blt L_020d15d8
-    add sp, sp, #0x4
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+typedef struct {
+    u8 unk_00[0x10];
+    Node *unk_10;
+} List;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    u8 unk_08[8];
+    u16 unk_10;
+    s8 unk_12;
+    u8 unk_13;
+    s32 unk_14;
+    s32 unk_18;
+    u8 unk_1c[0x34];
+    Node *unk_50[3][8][5];
+    List unk_230;
+} Work;
+
+typedef struct {
+    s32 unk_00[4];
+    s8 unk_10;
+    u8 unk_11[7];
+} Info;
+
+extern Work *data_0215493c;
+extern const u8 data_0212f268[];
+extern Info data_0212f2b0[];
+extern void func_0208cc64(List *list, Node *node);
+extern void func_0208cca0(List *list, Node *node);
+
+void func_020d1494(s32 arg0) {
+    s32 i;
+    s32 j;
+
+    if (data_0215493c->unk_18 == arg0) {
+        return;
+    }
+    if (data_0215493c->unk_12 != -1) {
+        return;
+    }
+    data_0215493c->unk_18 = arg0;
+    data_0215493c->unk_12 = data_0212f2b0[arg0].unk_10;
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < data_0212f268[2]; j++) {
+            if (data_0215493c->unk_50[2][i][j] != NULL) {
+                func_0208cc64(&data_0215493c->unk_230, data_0215493c->unk_50[2][i][j]);
+            }
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < data_0212f268[2]; j++) {
+            if (i == data_0212f2b0[data_0215493c->unk_14].unk_10 && data_0215493c->unk_50[2][i][j] != NULL) {
+                func_0208cca0(&data_0215493c->unk_230, data_0215493c->unk_50[2][i][j]);
+            }
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < data_0212f268[2]; j++) {
+            if (i != data_0212f2b0[data_0215493c->unk_14].unk_10 && data_0215493c->unk_50[2][i][j] != NULL) {
+                func_0208cca0(&data_0215493c->unk_230, data_0215493c->unk_50[2][i][j]);
+            }
+        }
+    }
 }
-// clang-format on

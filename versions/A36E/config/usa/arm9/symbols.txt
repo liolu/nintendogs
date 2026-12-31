@@ -3912,7 +3912,7 @@ func_020ba6b8 kind:function(arm,size=0x70) addr:0x020ba6b8
 func_020ba728 kind:function(arm,size=0xd4) addr:0x020ba728
 func_020ba7fc kind:function(arm,size=0x7c) addr:0x020ba7fc
 func_020ba878 kind:function(arm,size=0x324) addr:0x020ba878
-func_020bab9c kind:function(arm,size=0x4) addr:0x020bab9c
+func_020bab9c kind:function(arm,size=0x10) addr:0x020bab9c
 func_020babac kind:function(arm,size=0x38) addr:0x020babac
 func_020babe4 kind:function(arm,size=0x90) addr:0x020babe4
 func_020bac74 kind:function(arm,size=0x10) addr:0x020bac74
@@ -5974,8 +5974,7 @@ func_021230dc kind:function(arm,size=0x210) addr:0x021230dc
 func_021232ec kind:function(arm,size=0x1f8) addr:0x021232ec
 func_021234e4 kind:function(arm,size=0x4c) addr:0x021234e4
 func_02123530 kind:function(arm,size=0xa0) addr:0x02123530
-func_021235d0 kind:function(arm,size=0xd8) addr:0x021235d0
-func_021236a8 kind:function(arm,size=0x4) addr:0x021236a8
+func_021235d0 kind:function(arm,size=0xdc) addr:0x021235d0
 data_021236ac kind:data(any) addr:0x021236ac
 data_021236c0 kind:data(any) addr:0x021236c0
 data_021236c8 kind:data(any) addr:0x021236c8

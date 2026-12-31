@@ -1,14 +1,17 @@
 /* compiler: 1.2/base */
-/* func_02112a50 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
-extern u8 *data_02154940;
+#include "globals.h"
 
-void func_020ef0bc(s32 param_1, s32 param_2, u16 param_3, u16 param_4) {
-    u8 *q;
-    q                 = data_02154940;
-    q                 = q + 0x1660;
-    q                 = q + param_1 * 0x800 + param_2 * 0x10;
-    *(u16 *) (q + 10) = param_3;
-    *(u16 *) (q + 12) = param_4;
+typedef struct {
+    u8 pad_0[10];
+    u16 x;
+    u16 y;
+    u8 pad_a[2];
+} Cell;
+
+void func_020ef0bc(s32 i, s32 j, u16 a, u16 b) {
+    Cell *c = &((Cell(*)[128])((u8 *) data_02154940 + 0x1660))[i][j];
+    c->x    = a;
+    c->y    = b;
 }

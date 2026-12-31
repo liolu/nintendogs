@@ -1,60 +1,50 @@
 /* compiler: 1.2/base */
-/* func_02108cb4 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern int data_02154940;
-extern void func_020eaac4(int a);
-extern void func_020eaab0(int a);
-extern void func_020db26c(int a);
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+} Sub;
 
-void func_020e5654(int param_1, int param_2, int param_3) {
-    int iVar2;
-    int uVar1;
-    int v;
+typedef struct {
+    u8 pad_0[0xa8];
+    s32 unk_a8;
+    u8 pad_ac[0xa98];
+    Sub unk_b44;
+} Obj;
 
-    iVar2                  = data_02154940 + 0xb44;
-    *(int *) (iVar2 + 0xc) = param_3;
-    *(int *) (iVar2 + 8)   = param_2;
-    uVar1                  = 2;
-    if (param_1 <= 8) {
-        uVar1 = 0;
-    } else if (param_1 <= 11) {
-        uVar1 = 1;
+extern Obj *data_02154940;
+void func_020eaac4(s32 a);
+void func_020eaab0(s32 a);
+void func_020db26c(s32 a);
+
+static inline s32 GetKind(s32 x) {
+    s32 r = 2;
+
+    if (x <= 8) {
+        r = 0;
+    } else if (x <= 11) {
+        r = 1;
     }
-    func_020eaac4(uVar1);
-    v = *(int *) (data_02154940 + 0xa8);
-    if (v > 10) {
-        goto HI;
+    return r;
+}
+
+void func_020e5654(s32 arg0, s32 arg1, s32 arg2) {
+    Sub *s = &data_02154940->unk_b44;
+
+    s->unk_0c = arg2;
+    s->unk_08 = arg1;
+    func_020eaac4(GetKind(arg0));
+    switch (data_02154940->unk_a8) {
+        case 0:
+        case 4:
+        case 9:
+        case 10:
+        case 14:
+            func_020eaab0(0);
+            func_020db26c(38);
+            break;
     }
-    if (v < 9) {
-        goto LO;
-    }
-    if (v == 9) {
-        goto ACT;
-    }
-    if (v == 10) {
-        goto ACT;
-    }
-    return;
-LO:
-    if (v > 4) {
-        return;
-    }
-    if (v < 0) {
-        return;
-    }
-    if (v == 0) {
-        goto ACT;
-    }
-    if (v == 4) {
-        goto ACT;
-    }
-    return;
-HI:
-    if (v != 14) {
-        return;
-    }
-ACT:
-    func_020eaab0(0);
-    func_020db26c(0x26);
 }

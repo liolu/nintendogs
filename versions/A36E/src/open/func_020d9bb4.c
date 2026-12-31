@@ -1,41 +1,55 @@
 /* compiler: 1.2/base */
-/* func_020fc684 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u32 data_02154940;
+typedef struct {
+    u8 pad_0[0xc];
+    s32 unk_0c;
+    s32 unk_10;
+    s32 unk_14;
+} Res;
 
-extern u32 func_020eb1dc(u8 *p, u8 *q);
-extern u32 *func_02006b9c(u32 a);
-extern u32 *func_02006b68(u32 a);
-extern s32 func_020731d4(u32 a, u32 *b);
+typedef struct {
+    s32 active;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0c;
+    u8 *screens[2];
+    s32 unk_18;
+    s32 unk_1c;
+} Bg;
 
-void func_020d9bb4(u8 *param_1, u8 *param_2, u8 *param_3, u8 *param_4, u8 *param_5) {
+extern u8 *data_02154940;
+extern u8 *func_020eb1dc(s32 a, void *b);
+extern Res *func_02006b9c(u8 *a);
+extern Res *func_02006b68(u8 *a);
+extern s32 func_020731d4(u8 *a, u8 **b);
+
+/* Loads a background: characters, palette and two screens */
+void func_020d9bb4(s32 file, void *palName, void *charName, void *scr0, void *scr1) {
     s32 i;
-    u32 *puVar4;
-    u32 *piVar3;
-    u32 iVar1;
-    u32 iVar2;
-    u32 local_28[3];
-    puVar4      = (u32 *) (*(u8 **) &data_02154940 + 0xc34);
-    iVar1       = func_020eb1dc(param_1, param_2);
-    iVar2       = func_020eb1dc(param_1, param_3);
-    local_28[0] = func_020eb1dc(param_1, param_4);
-    local_28[1] = func_020eb1dc(param_1, param_5);
-    piVar3      = func_02006b9c(iVar2);
-    puVar4[2]   = piVar3[5];
-    puVar4[1]   = piVar3[4];
-    piVar3      = func_02006b68(iVar1);
-    puVar4[3]   = piVar3[3];
-    puVar4[6]   = 0;
-    puVar4[7]   = 0;
+    Bg *bg = (Bg *) (data_02154940 + 0xc34);
+    u8 *pal;
+    u8 *chr;
+    u8 *scr[2];
+    u8 *data;
+    Res *r;
+
+    pal        = func_020eb1dc(file, palName);
+    chr        = func_020eb1dc(file, charName);
+    scr[0]     = func_020eb1dc(file, scr0);
+    scr[1]     = func_020eb1dc(file, scr1);
+    r          = func_02006b9c(chr);
+    bg->unk_08 = r->unk_14;
+    bg->unk_04 = r->unk_10;
+    r          = func_02006b68(pal);
+    bg->unk_0c = r->unk_0c;
+    bg->unk_18 = 0;
+    bg->unk_1c = 0;
     for (i = 0; i < 2; i++) {
-        if (func_020731d4(local_28[i], &local_28[2]) != 0) {
-            local_28[i] = local_28[2] + 12;
+        if (func_020731d4(scr[i], &data) != 0) {
+            scr[i] = data + 12;
         }
-        {
-            u32 *q = puVar4 + i;
-            q[4]   = local_28[i];
-        }
+        bg->screens[i] = scr[i];
     }
-    *puVar4 = 1;
+    bg->active = 1;
 }

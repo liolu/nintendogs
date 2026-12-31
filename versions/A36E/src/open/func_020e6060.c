@@ -1,40 +1,51 @@
 /* compiler: 1.2/base */
-/* func_021096a0 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
-extern u8 data_02154940[];
-extern void func_020e15fc(u32 a, u32 b);
-extern void func_020e2d30(u32 *p);
-extern void func_020e6c74(u32 a);
-extern void func_020e6540(u32 a);
-void func_020e6060(u32 param_1) {
-    u8 *iVar2;
-    u32 iVar1;
-    iVar2 = (u8 *) (param_1 + 0xa6c);
-    iVar1 = *(u32 *) (iVar2 + 8);
-    if (iVar1 != 0) {
-        func_020e15fc(param_1, iVar1);
-        *(u32 *) (iVar2 + 8) = 0;
+
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+} Sub;
+
+typedef struct {
+    u8 pad_0[0xc];
+    u8 unk_0c[0xa60];
+    Sub unk_a6c;
+} Self;
+
+typedef struct {
+    u8 pad_0[0xa8];
+    s32 unk_a8;
+} Obj;
+
+extern Obj *data_02154940;
+void func_020e15fc(Self *self);
+void func_020e2d30(void *p);
+void func_020e6c74(Self *self);
+void func_020e6540(Self *self);
+
+void func_020e6060(Self *self) {
+    Sub *s = &self->unk_a6c;
+
+    if (s->unk_08 != 0) {
+        func_020e15fc(self);
+        s->unk_08 = 0;
     }
-    func_020e2d30((u32 *) (param_1 + 12));
-    switch (*(u32 *) (*(u8 **) data_02154940 + 0xa8)) {
+    func_020e2d30(self->unk_0c);
+    switch (data_02154940->unk_a8) {
         case 0:
-            break;
         case 1:
-            break;
         case 2:
-            break;
         case 3:
-            break;
         case 4:
             break;
         case 5:
-            func_020e6c74(param_1);
-            return;
+            func_020e6c74(self);
+            break;
         case 6:
-            func_020e6540(param_1);
+            func_020e6540(self);
             break;
         case 7:
-            break;
         case 8:
             break;
     }

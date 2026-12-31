@@ -1,61 +1,67 @@
 /* compiler: 1.2/base */
-/* func_0202da00 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
-extern u32 data_0214b904;
-extern s32 func_021033bc(void);
-extern void func_021030ac(u32 a, s32 b);
-extern u8 *func_02103634(void);
+#include "globals.h"
 
-void func_0202d61c(u8 *param_1, u32 param_2) {
-    s32 v5;
-    s32 cVar1;
-    u8 *q;
-    v5    = 1;
-    cVar1 = (s8) param_1[136];
-    if (cVar1 != func_021033bc()) {
-        if (cVar1 != (s8) (*(u8 **) &data_0214b904)[7]) {
-            v5 = 0;
+typedef struct {
+    u8 pad_0[0x6c];
+    s32 unk_6c;
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0x7];
+    s8 unk_07;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x88];
+    s8 unk_88;
+    u8 pad_89[0x69];
+    u16 unk_f2;
+} Obj;
+s32 func_021033bc(void);
+void func_021030ac(s32 a, s32 b);
+s32 func_02103634(void);
+void func_0202d61c(Obj *arg0, s32 arg1) {
+    Unk2 *base;
+    s32 ok;
+    s8 type;
+
+    type = arg0->unk_88;
+    ok   = 1;
+    if (type != func_021033bc()) {
+        if (type != ((Unk1 *) data_0214b904)->unk_07) {
+            ok = 0;
         }
     }
-    if (v5 == 0) {
+    if (!ok) {
         return;
     }
-    switch (param_2) {
+    switch (arg1) {
+        case 0:
+        case 3:
+        default:
+            func_021030ac(5, type);
+            break;
         case 1:
-            goto C1;
+            func_021030ac(7, type);
+            break;
         case 2:
-            goto C2;
+            func_021030ac(9, type);
+            break;
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            goto C4;
-        default:
-            goto CD;
+            func_021030ac(0xb, type);
+            break;
     }
-CD:
-    goto TAIL;
-    func_021030ac(5, cVar1);
-C1:
-    if (*(u16 *) (param_1 + 242) == 28) {
-        func_021030ac(5, cVar1);
+    if (arg0->unk_88 == ((Unk1 *) data_0214b904)->unk_07) {
+        base         = (Unk2 *) ((s8 *) func_02103634() + 0x88);
+        base->unk_6c = 1;
     } else {
-        func_021030ac(7, cVar1);
+        base         = (Unk2 *) ((s8 *) func_02103634() + 0x88);
+        base->unk_6c = 0;
     }
-    goto TAIL;
-C2:
-    func_021030ac(9, cVar1);
-    goto TAIL;
-C4:
-    func_021030ac(11, cVar1);
-TAIL:
-    if ((s8) param_1[136] == (s8) (*(u8 **) &data_0214b904)[7]) {
-        q                   = (u8 *) func_02103634() + 136;
-        *(u32 *) (q + 0x6c) = 1;
-        return;
-    }
-    q                   = (u8 *) func_02103634() + 136;
-    *(u32 *) (q + 0x6c) = 0;
 }
