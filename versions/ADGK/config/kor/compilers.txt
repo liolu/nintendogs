@@ -2416,7 +2416,7 @@ src/open/func_02060644.c 1.2/sp2p3
 src/open/func_02061844.c 1.2/base -pragma "opt_propagation off"
 src/open/func_02060be4.c 1.2/base
 src/open/func_02061078.c 1.2/base
-src/open/func_02062718.c 1.2/sp2p3
+src/open/func_02062718.c 1.2/sp2p3 -O4,p
 src/open/func_02063d10.c 1.2/sp2p3
 src/open/func_020663d4.c 1.2/sp2p3
 src/open/func_020671f4.c 1.2/sp2p3
