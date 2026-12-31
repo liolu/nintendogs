@@ -123,3 +123,11 @@ src/data/ov001_data_02158afc.c:
 src/data/ov001_data_02158b48.c:
     complete
     .data       start:0x02158b48 end:0x02158ba0
+
+src/auto/func_ov001_02156e08.c:
+    complete
+    .text       start:0x02156e08 end:0x02157018
+
+src/auto/func_ov001_021577c8.c:
+    complete
+    .text       start:0x021577c8 end:0x02158020

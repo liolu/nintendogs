@@ -239,3 +239,7 @@ src/auto/func_ov026_021581ec.c:
 src/auto/func_ov026_02158664.c:
     complete
     .text       start:0x02158664 end:0x021587e8
+
+src/auto/func_ov026_02156ee8.c:
+    complete
+    .text       start:0x02156ee8 end:0x021570f0

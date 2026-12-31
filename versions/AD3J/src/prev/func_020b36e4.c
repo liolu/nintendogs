@@ -6,9 +6,9 @@ typedef unsigned int u32;
 typedef int BOOL;
 extern BOOL func_020b36e4(u32 *saved);
 extern BOOL func_020b4224(void);
-extern BOOL lbl_020b4234(BOOL enable);
+extern BOOL func_020b4234(BOOL enable);
 extern BOOL func_020b41d8(void);
-extern BOOL lbl_020b41e8(BOOL enable);
+extern BOOL func_020b41e8(BOOL enable);
 extern int func_020af3a0(u16 lockId);
 extern u16 func_020af300(void *lock);
 BOOL func_020b36e4(u32 *saved) {
@@ -37,8 +37,8 @@ BOOL func_020b36e4(u32 *saved) {
         }
         *saved = result;
     } else {
-        lbl_020b41e8(savedA);
-        lbl_020b4234(savedB);
+        func_020b41e8(savedA);
+        func_020b4234(savedB);
         *saved = 0;
     }
     return locked;

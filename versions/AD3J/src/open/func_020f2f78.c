@@ -1,47 +1,64 @@
-/* compiler: 1.2/b56 -pragma "opt_loop_invariants off" */
+/* compiler: 1.2/b56 -pragma "opt_loop_invariants off" -pragma "opt_dead_assignments off" */
 /* func_02112670 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern s32 data_021554e8;
+typedef struct Cell {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+} Cell;
+
+typedef struct Entry {
+    s32 unk0;
+    s32 unk4;
+} Entry;
+
+typedef struct Table {
+    u8 pad0[0xc];
+    Entry e[1];
+} Table;
+
+typedef struct Layer {
+    u8 pad0[8];
+    Table *tbl;
+    s32 unkC;
+    u8 pad10[660 - 16];
+} Layer;
+
+typedef struct Work {
+    u8 pad0[0xa58];
+    Layer layers[2];
+} Work;
+
+extern Work *data_021554e8;
 extern u16 func_020c4500(s32 a, s32 b);
-extern u8 *func_020c44d8(s32 a, s32 b);
+extern Cell *func_020c44d8(s32 a, s32 b);
 
-void func_020f2f78(s32 param_1, u16 *param_2, u32 param_3) {
-    u32 lim = 0xffff;
+static inline u16 GetId(u16 *p) {
+    return *p;
+}
+
+void func_020f2f78(s32 n, u16 *ids, u32 pal) {
     u16 *walk;
-    u16 uVar3;
-    s32 iVar5;
+    s32 num;
+    s32 id;
     s32 base;
-    u32 sh;
-    s32 *gp;
-    s32 cnt;
-    u8 *iVar4;
+    s32 i;
+    Cell *c;
 
-    walk = param_2;
-    if (*walk != lim) {
-        base = param_1 * 660;
-        sh   = (param_3 & 0xf) << 12;
-        gp   = &data_021554e8;
-        asm { mov r6, #0 }
+    walk = ids;
+    if (*walk != 0xffff) {
+        base = n * 660;
         do {
-            iVar4 = (u8 *) (*gp + 0xa58 + base);
-            {
-                u16 wv = *walk;
-                iVar5  = *(s32 *) (*(u8 **) (iVar4 + 8) + (u32) wv * 8 + 0xc);
+            Layer *l = (Layer *) ((u8 *) data_021554e8 + 0xa58 + base);
+
+            id  = l->tbl->e[GetId(walk)].unk0;
+            num = func_020c4500(l->unkC, id);
+            c   = func_020c44d8(((Work *) ((u8 *) data_021554e8 + base))->layers[0].unkC, id);
+            for (i = 0; i < num; i++, c++) {
+                c->unk4 = (c->unk4 & ~0xf000) | ((pal & 0xf) << 12);
             }
-            uVar3 = func_020c4500(*(s32 *) (iVar4 + 0xc), iVar5);
-            iVar4 = func_020c44d8(*(s32 *) ((u8 *) (*gp + base) + 0xa64), iVar5);
-            asm { mov cnt, r6 }
-            if ((s32) uVar3 > 0) {
-                do {
-                    cnt                  = cnt + 1;
-                    *(u32 *) (iVar4 + 4) = (*(u32 *) (iVar4 + 4) & 0xffff0fff) | sh;
-                    iVar4                = iVar4 + 12;
-                } while (cnt < (s32) (u32) uVar3);
-            }
-            walk = walk + 1;
-        }
-        while (*walk != lim)
-            ;
+            walk++;
+        } while (*walk != 0xffff);
     }
 }
