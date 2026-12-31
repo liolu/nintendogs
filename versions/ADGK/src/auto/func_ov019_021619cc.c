@@ -1,141 +1,111 @@
-#include "m2c.h"
-/* Uses instructions the compiler never generates: written in assembly. */
-extern void func_ov019_0215f928();
-extern void func_ov019_0215fba8();
-extern void func_ov019_0215fbd8();
-extern void func_ov019_021640a0();
-// clang-format off
-asm void func_ov019_021619cc(void) {
-    stmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    sub sp, sp, #0xc
-    mov r9, r0
-    ldrsh r0, [r9, #0x2c]
-    bl func_ov019_0215fba8
-    mov r4, r0
-    mov r0, r9
-    bl func_ov019_0215fbd8
-    cmp r0, #0x0
-    beq L_0215cbb0_usa
-    ldrh r2, [r0, #0x20]
-    add r1, r0, #0x1
-    bic r2, r2, #0x1
-    strh r2, [r0, #0x20]
-    ldrb r0, [r0, #0x1]
-    bic r0, r0, #0x1
-    swpb r0, r0, [r1]
-L_0215cbb0_usa:
-    cmp r4, #0x0
-    addeq sp, sp, #0xc
-    ldmeqfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bxeq lr
-    mov r0, r4
-    add r1, r9, #0x3c
-    bl func_ov019_0215f928
-    mov r0, #0x3
-    strh r0, [r9, #0x1e]
-    mov r8, #0x0
-    add r11, sp, #0x0
-    mov r7, r8
-    mov r5, r8
-    mov r4, r8
-    mvn r6, #0x0
-L_0215cbec_usa:
-    cmp r8, #0x0
-    blt L_0215cbfc_usa
-    cmp r8, #0x32
-    blt L_0215cc04_usa
-L_0215cbfc_usa:
-    mov r3, r7
-    b L_0215cc10_usa
-L_0215cc04_usa:
-    bl func_ov019_021640a0
-    add r0, r0, r8, lsl #0x2
-    ldr r3, [r0, #0x4]
-L_0215cc10_usa:
-    ldrsh r0, [r9, #0x1c]
-    cmp r8, r0
-    beq L_0215cd30_usa
-    cmp r3, #0x0
-    beq L_0215cd30_usa
-    cmp r3, #0x0
-    ldrnesh r0, [r3, #0x24]
-    moveq r0, r6
-    cmp r0, #0x7
-    bne L_0215cd30_usa
-    cmp r3, #0x0
-    ldrnesh r0, [r3, #0x1e]
-    moveq r0, r6
-    cmp r0, #0x1
-    beq L_0215cc60_usa
-    cmp r3, #0x0
-    ldrnesh r0, [r3, #0x1e]
-    moveq r0, r6
-    cmp r0, #0x3
-    bne L_0215cd30_usa
-L_0215cc60_usa:
-    cmp r3, #0x0
-    addne r0, r3, #0x3c
-    ldmneia r0, {r0, r1, r2}
-    stmneia r11, {r0, r1, r2}
-    ldr r10, [sp, #0x0]
-    ldr r0, [r9, #0x3c]
-    ldr r2, [sp, #0x8]
-    ldr r1, [r9, #0x44]
-    sub r0, r10, r0
-    sub r10, r2, r1
-    smull r1, ip, r0, r0
-    mov r0, #0x800
-    adds lr, r1, r0
-    smull r2, r1, r10, r10
-    adc r10, ip, #0x0
-    adds r0, r2, r0
-    mov r2, lr, lsr #0xc
-    adc r1, r1, #0x0
-    mov r0, r0, lsr #0xc
-    orr r2, r2, r10, lsl #0x14
-    orr r0, r0, r1, lsl #0x14
-    add r0, r2, r0
-    cmp r0, #0x2400
-    bge L_0215cd30_usa
-    ldrsh lr, [r3, #0x1c]
-    ldr r10, [r9, #0xac]
-    mov ip, r5
-L_0215cccc_usa:
-    add r2, r10, ip, lsl #0x1
-    ldrsh r1, [r2, #0x8]
-    mvn r0, #0x0
-    cmp r1, r0
-    streqh lr, [r2, #0x8]
-    beq L_0215ccf8_usa
-    add r0, ip, #0x1
-    mov r0, r0, lsl #0x10
-    mov ip, r0, asr #0x10
-    cmp ip, #0x8
-    blt L_0215cccc_usa
-L_0215ccf8_usa:
-    ldrsh r1, [r9, #0x1c]
-    ldr r0, [r3, #0xac]
-    mov ip, r4
-L_0215cd04_usa:
-    add r10, r0, ip, lsl #0x1
-    ldrsh r3, [r10, #0x8]
-    mvn r2, #0x0
-    cmp r3, r2
-    streqh r1, [r10, #0x8]
-    beq L_0215cd30_usa
-    add r2, ip, #0x1
-    mov r2, r2, lsl #0x10
-    mov ip, r2, asr #0x10
-    cmp ip, #0x8
-    blt L_0215cd04_usa
-L_0215cd30_usa:
-    add r0, r8, #0x1
-    mov r0, r0, lsl #0x10
-    mov r8, r0, asr #0x10
-    cmp r8, #0x32
-    blt L_0215cbec_usa
-    add sp, sp, #0xc
-    ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+#include "ctx.h"
+
+typedef struct {
+    s32 x, y, z;
+} Vec;
+
+typedef struct {
+    u8 unk_00[8];
+    s16 ids[8];
+} Links;
+
+typedef struct {
+    u8 unk_00[0x1c];
+    s16 id;
+    s16 state;
+    u8 unk_20[4];
+    s16 kind;
+    u8 unk_26[6];
+    s16 unk_2c;
+    u8 unk_2e[0xe];
+    Vec pos;
+    u8 unk_48[0xac - 0x48];
+    Links *links;
+} Obj;
+
+typedef struct {
+    u8 unk_00;
+    u8 flags;
+    u8 unk_02[0x1e];
+    u16 bits;
+} Slot;
+
+typedef struct {
+    s32 unk_00;
+    Obj *objs[50];
+} Mgr;
+
+extern void *func_ov019_0215fba8(s32 id);
+extern Slot *func_ov019_0215fbd8(Obj *o);
+extern void func_ov019_0215f928(void *p, Vec *pos);
+extern Mgr *func_ov019_021640a0(void);
+
+static inline Obj *GetObj(s16 i) {
+    if (i < 0 || i >= 50) {
+        return 0;
+    }
+    return func_ov019_021640a0()->objs[i];
 }
-// clang-format on
+
+static inline s32 GetKind(Obj *o) {
+    return o ? o->kind : -1;
+}
+
+static inline s32 GetState(Obj *o) {
+    return o ? o->state : -1;
+}
+
+static inline void GetPos(Obj *o, Vec *v) {
+    if (o) {
+        *v = o->pos;
+    }
+}
+
+static inline s32 Mul(s32 a, s32 b) {
+    return (s32) (((s64) a * b + 0x800) >> 12);
+}
+
+static inline void AddLink(Obj *o, s16 id) {
+    s16 i;
+    for (i = 0; i < 8; i++) {
+        if (o->links->ids[i] == -1) {
+            o->links->ids[i] = id;
+            break;
+        }
+    }
+}
+
+void func_ov019_021619cc(Obj *self) {
+    Vec pos;
+    void *p;
+    Slot *slot;
+    s16 i;
+    Obj *o;
+    s32 dx;
+    s32 dz;
+
+    p    = func_ov019_0215fba8(self->unk_2c);
+    slot = func_ov019_0215fbd8(self);
+    if (slot) {
+        slot->bits &= ~1;
+        slot->flags &= ~1;
+    }
+    if (p == 0) {
+        return;
+    }
+    func_ov019_0215f928(p, &self->pos);
+    self->state = 3;
+    for (i = 0; i < 50; i++) {
+        o = GetObj(i);
+        if (i != self->id && o && GetKind(o) == 7 && (GetState(o) == 1 || GetState(o) == 3)) {
+            GetPos(o, &pos);
+            dx = pos.x - self->pos.x;
+            dz = pos.z - self->pos.z;
+            if (Mul(dx, dx) + Mul(dz, dz) < 0x2400) {
+                AddLink(self, o->id);
+                AddLink(o, self->id);
+            }
+        }
+    }
+}
