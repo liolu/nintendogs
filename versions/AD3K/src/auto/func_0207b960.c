@@ -1,21 +1,21 @@
-/* func_0203f678 from battle-of-giants-dinosaurs/src/auto/func_0203f678.c (same code in another game of this workspace), reused
- * by tools/donor_match.py */
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* Hand-written assembly in the original: see config/asm_allowed.txt. */
 // clang-format off
 asm void func_0207b960(void) {
-    mov ip, #0x0
-    mov r1, #0x0
-L_02007a00:
-    mov r0, #0x0
-L_02007a04:
+    mov ip, #0
+    mov r1, #0
+L_020800a8:
+    mov r0, #0
+L_020800ac:
     orr r2, r1, r0
     mcr p15, 0, ip, c7, c10, 4
     mcr p15, 0, r2, c7, c14, 2
-    add r0, r0, #0x20
-    cmp r0, #0x400
-    blt L_02007a04
-    add r1, r1, #0x40000000
-    cmp r1, #0x0
-    bne L_02007a00
+    add r0, r0, #32
+    cmp r0, #1024
+    blt L_020800ac
+    add r1, r1, #1073741824
+    cmp r1, #0
+    bne L_020800a8
     bx lr
 }
 // clang-format on

@@ -1,29 +1,31 @@
-/* compiler: 2.0/sp1p5 */
-/* func_0200e644 from thrillville-off-the-rails/src/auto/func_0200e644.c (close code in another game of this workspace),
- * adapted by gamesim.py */
-typedef long s32;
-typedef s32 M2C_UNK;
-extern void func_0207aa4c(void *, s32);
-extern void func_0207ac34(void *);
-extern M2C_UNK data_02152ec0;
-// clang-format off
-asm void func_020609ac(void) {
-    stmdb sp!, {r4, r5, lr}
-    sub sp, sp, #0x4
-    ldr r4, =data_02152ec0
-    mov r5, r0
-    ldr r1, [r4, #0x108]
-    add r0, r4, #0x44
-    bl func_0207aa4c
-    add r0, r4, #0x44
-    str r0, [r4, #0x104]
-    str r5, [r4, #0x40]
-    ldr r1, [r4, #0x114]
-    orr r1, r1, #0x8
-    str r1, [r4, #0x114]
-    bl func_0207ac34
-    add sp, sp, #0x4
-    ldmia sp!, {r4, r5, lr}
-    bx lr
+/* compiler: 1.2/base -pragma "opt_propagation off" */
+/* func_020658c0 from chasmlol/nintendogs-decomp (demoport.py) */
+#include "ctx.h"
+
+typedef struct {
+    u8 pad0[0x40];
+    u32 f30;
+    u8 f3c[0xc0];
+    u32 fd0;
+    u32 f38;
+    u8 pad1[8];
+    u32 f34;
+} Obj;
+
+extern Obj data_02152ec0;
+
+void func_0207aa4c(u8 *p, u32 v);
+void func_0207ac34(u8 *p, u32 v);
+
+void func_020609ac(u32 param_1) {
+    Obj *o;
+    u32 flags;
+
+    o = &data_02152ec0;
+    func_0207aa4c(o->f3c, o->f38);
+    o->fd0 = (u32) o->f3c;
+    o->f30 = param_1;
+    flags  = o->f34 | 8;
+    o->f34 = flags;
+    func_0207ac34(o->f3c, flags);
 }
-// clang-format on
