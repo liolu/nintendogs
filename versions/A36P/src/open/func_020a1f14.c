@@ -1,55 +1,61 @@
-/* compiler: 1.2/base */
-/* func_020a1f14 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/sp2p3 */
+#include "m2c.h"
 
-extern u32 data_021592e4;
-extern u32 data_021592e4;
+typedef struct {
+    u8 unk_00[0x1c];
+    s32 unk_1c;
+} Unk1;
 
-void func_02072fe4(u32 *p, u32 a, u32 b);
-void func_02070ac8(u32 *p, u32 a, u32 b);
-
-u32 func_020a1f14(u32 param_1, u32 param_2) {
+typedef struct {
+    u8 unk_00[0x18];
+    u16 unk_18;
+} Obj;
+extern u8 data_021592e4[];
+extern u8 data_02159074[];
+extern void func_02072fe4(void *, s32, s32);
+extern void func_02070ac8(void *, s32, s32);
+void func_02070ac8(void *arg0, s32 arg1, s32 arg2);
+void func_02070678(void *arg0, s32 arg1);
+void func_02072fe4(void *, s32, s32);
+s32 func_020a1f14(s32 arg0, s32 arg1) {
     u8 *base;
-    u8 *b2;
-    s32 iVar2;
-    s32 uVar5;
+    Obj *base2;
+    s16 i;
+    s16 j;
     s32 off;
-    u16 uVar1;
-    u16 v;
-    u32 *piVar4;
+    u16 mask;
+    u8 *p;
 
-    base  = (u8 *) &data_021592e4;
-    iVar2 = 0;
-    do {
-        if (*(u32 *) (base + 0x28 + iVar2 * 4) != 0) {
-            if (param_1 == ((u16 *) base)[iVar2] && param_2 == ((u16 *) (base + 8))[iVar2]) {
-                return 0xffffffff;
+    base = data_021592e4;
+    for (i = 0; i < 4; i = (s16) (i + 1)) {
+        if (M2C_FIELD(base + i * 4, s32 *, 0x28) != 0) {
+            off = i * 2;
+            if (M2C_FIELD(base, u16 *, off) == arg0) {
+                if (M2C_FIELD(base + off, u16 *, 8) == arg1) {
+                    return -1;
+                }
             }
         }
-        iVar2 = (s16) (iVar2 + 1);
-    } while (iVar2 < 4);
-    b2    = (u8 *) &data_021592e4;
-    v     = *(u16 *) (b2 + 0x18);
-    uVar5 = 0;
-    do {
-        uVar1 = (u16) (1 << uVar5);
-        if ((v & uVar1) == 0) {
-            *(vu16 *) (b2 + 0x18) = *(vu16 *) (b2 + 0x18) | uVar1;
+    }
+    base2 = (Obj *) data_021592e4;
+    for (j = 0; j < 4; j = (s16) (j + 1)) {
+        mask = (u16) (1 << j);
+        if ((base2->unk_18 & mask) == 0) {
+            base2->unk_18 |= mask;
             goto found;
         }
-        uVar5 = (s16) (uVar5 + 1);
-    } while (uVar5 < 4);
-    uVar5 = 0xffffffff;
+    }
+    j = -1;
 found:
-    if (uVar5 != 0xffffffff) {
-        piVar4 = (u32 *) (base + 0x28 + uVar5 * 4);
-        func_02072fe4(piVar4, param_1, param_2);
-        *(u16 *) (base + uVar5 * 2)        = param_1;
-        *(u16 *) (base + uVar5 * 2 + 8)    = param_2;
-        *(u16 *) (base + uVar5 * 2 + 0x10) = 0x7f;
-        if (*(u32 *) ((u8 *) &data_021592e4 + 0x1c) != 0) {
-            func_02070ac8(piVar4, 0, 0);
+    if (j != -1) {
+        p = base + 0x28 + j * 4;
+        func_02072fe4(p, arg0, arg1);
+        M2C_FIELD(base + j * 2, u16 *, 0)    = arg0;
+        M2C_FIELD(base + j * 2, u16 *, 8)    = arg1;
+        M2C_FIELD(base + j * 2, u16 *, 0x10) = 0x7F;
+        if (((Unk1 *) data_02159074)->unk_1c != 0) {
+            func_02070ac8(p, 0, 0);
         }
     }
-    return uVar5;
+    return j;
 }

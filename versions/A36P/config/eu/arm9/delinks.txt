@@ -5573,6 +5573,7 @@ src/auto/func_02080074.c:
     .text       start:0x02080074 end:0x020800a0
 
 src/auto/func_020800a0.c:
+    complete
     .text       start:0x020800a0 end:0x020800d4
 
 src/auto/func_020800d4.c:
@@ -16864,6 +16865,7 @@ src/open/func_0207fd5c.c:
     .text       start:0x0207fd5c end:0x0207fe04
 
 src/open/func_020801d8.c:
+    complete
     .text       start:0x020801d8 end:0x020802c0
 
 src/open/func_02081310.c:
@@ -17235,6 +17237,7 @@ src/open/func_020a1e70.c:
     .text       start:0x020a1e70 end:0x020a1f08
 
 src/open/func_020a1f14.c:
+    complete
     .text       start:0x020a1f14 end:0x020a202c
 
 src/open/func_020a202c.c:
@@ -42197,3 +42200,11 @@ src/auto/func_02080068.c:
 src/auto/func_0208013c.c:
     complete
     .text       start:0x0208013c end:0x02080148
+
+src/auto/func_0207ee48.c:
+    complete
+    .text       start:0x0207ee48 end:0x0207ee54
+
+src/auto/func_0200a648.c:
+    complete
+    .text       start:0x0200a648 end:0x0200aa74
