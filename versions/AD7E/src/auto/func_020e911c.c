@@ -1,203 +1,245 @@
 /* compiler: 1.2/base */
-/* func_02110218 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
 typedef struct {
-    u8 unk_00[0xc];
-    u16 unk_0c;
-    u8 unk_0e[0x22];
+    s16 id;
+    s16 timer;
+} KeyAnim;
+
+typedef struct {
+    s32 type;
+    s32 prevType;
+    u8 pad_8[0x4];
+    s32 canSwitch;
+    u16 *text;
+} KeyboardSub;
+
+typedef struct {
+    s32 state;
+    s32 unk_04;
+    s32 key;
+    u16 chr;
+    u8 pad_e[0x6];
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+    u8 pad_20[0x8];
+    u16 unk_28;
+    u16 unk_2a;
+    u16 unk_2c;
+    u16 cursor;
     u16 unk_30;
-} Unk1;
+    u8 pad_32[0x6];
+    KeyAnim anims[10];
+    u8 pad_60[0x4];
+    u8 screen[0x800];
+    s32 shift;
+    s32 caps;
+    s32 unk_86c;
+    s32 unk_870;
+    s32 unk_874;
+    s32 maxLength;
+    u16 left;
+    u16 top;
+    u8 pad_880[0x4];
+    u16 columns;
+    s16 cursorX;
+    s16 cursorY;
+    u16 unk_88a;
+    u8 pad_88c[0x24];
+    s32 changeRequest;
+    s32 nextType;
+    s32 unk_8b8;
+    u8 pad_8bc[0x13a0];
+    KeyboardSub sub;
+} Keyboard;
 
-typedef struct {
-    u8 unk_00[0x2];
-    s16 unk_02;
-} Obj;
-
-extern u8 data_021470ec[];
-extern u8 data_02147170[];
-extern u8 data_021471f4[];
 extern u16 data_02145b80[];
-extern s32 func_020ef1bc(s32 a, s32 b, s32 c);
-extern s32 func_020ef2f4(s32 a, s32 b, s32 c, s32 d);
-extern void func_020e9d9c(u32 *p);
-extern void func_020e9f20(u32 *p, s32 a, s32 b);
-extern void func_020e0f40(void);
-extern void func_020e0f50(void);
-extern void func_020e0f30(void);
-extern void func_020ea03c(u32 *p);
-extern void func_020ea7c0(u32 *p, s32 a, s32 b);
-extern void func_020e0f70(void);
-extern void func_020e0f80(void);
-extern void func_020ef81c(s32 a, s32 b, s32 c, s32 d);
+void func_020e0f30(void);
+void func_020e0f40(void);
+void func_020e0f50(void);
+void func_020e0f70(void);
+void func_020e0f80(void);
+void func_020e9f20(Keyboard *kb, s32 key, s32 on);
+void func_020ea03c(Keyboard *kb);
+s32 func_020ef1bc(s32 screen, s32 x, s32 y);
+s32 func_020ef2f4(s32 screen, s32 id, s32 x, s32 y);
+void func_020ef81c(s32 screen, s32 id, s32 x, s32 y);
 
-static inline void SlotAdd(u32 *p) {
-    u32 v;
-    u32 *q;
+static inline void Highlight(Keyboard *kb) {
+    s32 key;
+    KeyAnim *anim;
     s32 i;
 
-    v = p[2];
-    q = p + 14;
-    i = 0;
-    do {
-        if (((Obj *) q)->unk_02 == 0) {
-            *(s16 *) q          = (s16) v;
-            ((Obj *) q)->unk_02 = 5;
+    func_020e9f20(kb, kb->key, 1);
+    key  = kb->key;
+    anim = kb->anims;
+    for (i = 0; i < 10; i++, anim++) {
+        if (anim->timer == 0) {
+            anim->id    = key;
+            anim->timer = 5;
             break;
         }
-        i = i + 0;
-        q = q + 1;
-    } while (i < 10);
+    }
 }
 
-void func_020e911c(u32 *param_1, s32 param_2, s32 param_3) {
-    s32 iVar1;
-    s32 iVar2;
-    s32 *piVar4;
-
-    piVar4 = (s32 *) ((u8 *) param_1 + 0x1c5c);
-    iVar1  = func_020ef1bc(2, param_2, param_3);
-    if (iVar1 < 0) {
-        return;
-    }
-    if (iVar1 > 0x41) {
-        return;
-    }
-    iVar2 = *piVar4;
-    switch (iVar2) {
-        case 5:
-            ((Unk1 *) param_1)->unk_0c = *(u16 *) (data_021470ec + iVar1 * 2);
-            break;
-        case 6:
-            ((Unk1 *) param_1)->unk_0c = *(u16 *) (data_02147170 + iVar1 * 2);
-            break;
-        case 7:
-            ((Unk1 *) param_1)->unk_0c = *(u16 *) (data_021471f4 + iVar1 * 2);
-            break;
-        default:
-            ((Unk1 *) param_1)->unk_0c = *(u16 *) (data_021470ec + iVar1 * 2);
-            break;
-    }
-    param_1[2] = iVar1;
-
-    if (iVar1 == 13) {
-        goto TAIL;
-    }
-    iVar2 = *piVar4;
-    if (iVar2 != 5) {
-        goto Lcc;
-    }
-    if (iVar1 < 55) {
-        goto Lcc;
-    }
-    if (iVar1 <= 57) {
-        goto TAIL;
-    }
-Lcc:
-    if (iVar1 < 1) {
-        goto Le8;
-    }
-    if (iVar1 > 57) {
-        goto Le8;
-    }
-    func_020e9d9c(param_1);
-    goto TAIL;
-Le8:
-    if (iVar1 > 0) {
-        goto Lfc;
-    }
-    if (iVar1 != 0) {
-        goto TAIL;
-    }
-    goto L120;
-Lfc:
-    switch (iVar1) {
-        case 0x3c:
-            goto C3c;
-        case 0x3d:
-            goto C3d;
-        case 0x3e:
-            goto C3e;
-        case 0x3f:
-            goto C3f;
-        case 0x40:
-            goto C40;
-        default:
-            goto TAIL;
-    }
-L120:
-    if (((Unk1 *) param_1)->unk_30 == 0) {
-        goto Z0;
-    }
-    func_020e9f20(param_1, param_1[2], 1);
-    SlotAdd(param_1);
+static inline void TypeChar(Keyboard *kb) {
     func_020e0f50();
-    ((Unk1 *) param_1)->unk_30                = ((Unk1 *) param_1)->unk_30 - 1;
-    data_02145b80[((Unk1 *) param_1)->unk_30] = 0;
-    func_020ea03c(param_1);
-    goto TAIL;
-Z0:
-    func_020e0f40();
-    goto TAIL;
-C3d:
-    func_020ea7c0(param_1, 3, 1);
-    goto TAIL;
-C3c:
-    func_020ea7c0(param_1, 0, 1);
-    goto TAIL;
-C3e:
-    if (iVar2 == 5) {
-        func_020e0f30();
+    Highlight(kb);
+    if (kb->cursor < kb->maxLength - 1) {
+        if (kb->chr != 0) {
+            data_02145b80[kb->cursor]     = kb->chr;
+            data_02145b80[kb->cursor + 1] = 0;
+            kb->cursor++;
+            func_020ea03c(kb);
+        }
+    } else if (kb->cursor == kb->maxLength - 1) {
+        if (kb->chr != 0) {
+            data_02145b80[kb->cursor - 1] = kb->chr;
+            func_020ea03c(kb);
+        }
+    }
+}
+
+static inline void RequestType(Keyboard *kb, s32 type) {
+    kb->changeRequest = 1;
+    kb->nextType      = type;
+    kb->unk_8b8       = 1;
+}
+
+static inline void Backspace(Keyboard *kb) {
+    if (kb->cursor != 0) {
+        Highlight(kb);
+        func_020e0f50();
+        kb->cursor--;
+        data_02145b80[kb->cursor] = 0;
+        func_020ea03c(kb);
     } else {
-        func_020ea7c0(param_1, 5, 1);
+        func_020e0f40();
     }
-    goto TAIL;
-C3f:
-    if (iVar2 == 6) {
-        func_020e0f30();
-    } else {
-        func_020ea7c0(param_1, 6, 1);
-    }
-    goto TAIL;
-C40:
-    if (iVar2 == 7) {
-        func_020e0f30();
-    } else {
-        func_020ea7c0(param_1, 7, 1);
-    }
-TAIL:
-    if (piVar4[2] == 0) {
-        goto Lzero;
-    }
-    if (iVar1 == 0x3a) {
-        goto L5;
-    }
-    if (iVar1 == 0x3b) {
-        goto L6;
-    }
-    return;
-L5:
+}
+
+static inline void PressOk(Keyboard *kb) {
     func_020e0f70();
-    *param_1 = 2;
-    func_020ef81c(2, 5, 2, 2);
-    func_020ef81c(2, 7, 2, 2);
-    param_1[0x21c] = 5;
-    return;
-L6:
-    func_020e0f80();
-    *param_1 = 3;
-    func_020ef81c(2, 6, 2, 2);
-    func_020ef81c(2, 8, 2, 2);
-    param_1[0x21c] = 5;
-    return;
-Lzero:
-    iVar1 = func_020ef2f4(2, 0x41, param_2, param_3);
-    if (iVar1 != 0x41) {
-        return;
+    kb->state = 2;
+    switch (kb->sub.type) {
+        case 5:
+        case 6:
+        case 7:
+            func_020ef81c(2, 5, 2, 2);
+            func_020ef81c(2, 7, 2, 2);
+            break;
+        default:
+            func_020ef81c(2, 5, 2, 2);
+            func_020ef81c(2, 7, 2, 2);
     }
+    kb->unk_874 = 5;
+}
+
+static inline void PressCancel(Keyboard *kb) {
     func_020e0f80();
-    *param_1 = 3;
+    kb->state = 3;
+    switch (kb->sub.type) {
+        case 5:
+        case 6:
+        case 7:
+            func_020ef81c(2, 6, 2, 2);
+            func_020ef81c(2, 8, 2, 2);
+            break;
+        default:
+            func_020ef81c(2, 6, 2, 2);
+            func_020ef81c(2, 8, 2, 2);
+    }
+    kb->unk_874 = 5;
+}
+
+static inline void PressBack(Keyboard *kb) {
+    func_020e0f80();
+    kb->state = 3;
     func_020ef81c(2, 9, 2, 2);
     func_020ef81c(2, 10, 2, 2);
-    param_1[0x21c] = 5;
+    kb->unk_874 = 5;
+}
+
+extern u16 data_021470ec[];
+extern u16 data_02147170[];
+extern u16 data_021471f4[];
+
+void func_020e911c(Keyboard *kb, s32 x, s32 y) {
+    s32 key;
+    KeyboardSub *sub = &kb->sub;
+
+    key = func_020ef1bc(2, x, y);
+
+    if (key < 0) {
+        return;
+    }
+    if (key > 64) {
+        return;
+    }
+    switch (sub->type) {
+        case 5:
+            kb->chr = data_021470ec[key];
+            break;
+        case 6:
+            kb->chr = data_02147170[key];
+            break;
+        case 7:
+            kb->chr = data_021471f4[key];
+            break;
+        default:
+            kb->chr = data_021470ec[key];
+            break;
+    }
+    kb->key = key;
+    if (key != 13 && (sub->type != 5 || key < 55 || key > 57)) {
+        if (key >= 1 && key <= 57) {
+            TypeChar(kb);
+        } else {
+            switch (key) {
+                case 0:
+                    Backspace(kb);
+                    break;
+                case 61:
+                    RequestType(kb, 3);
+                    break;
+                case 60:
+                    RequestType(kb, 0);
+                    break;
+                case 62:
+                    if (sub->type == 5) {
+                        func_020e0f30();
+                    } else {
+                        RequestType(kb, 5);
+                    }
+                    break;
+                case 63:
+                    if (sub->type == 6) {
+                        func_020e0f30();
+                    } else {
+                        RequestType(kb, 6);
+                    }
+                    break;
+                case 64:
+                    if (sub->type == 7) {
+                        func_020e0f30();
+                    } else {
+                        RequestType(kb, 7);
+                    }
+                    break;
+            }
+        }
+    }
+    if (sub->canSwitch != 0) {
+        switch (key) {
+            case 58:
+                PressOk(kb);
+                break;
+            case 59:
+                PressCancel(kb);
+                break;
+        }
+    } else if (func_020ef2f4(2, 65, x, y) == 65) {
+        PressBack(kb);
+    }
 }

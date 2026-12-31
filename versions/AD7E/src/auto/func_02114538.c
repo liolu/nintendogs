@@ -1,22 +1,22 @@
 /* compiler: 1.2/base -pragma "opt_dead_assignments off" */
-/* func_0209d5bc_usa from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0209d5bc from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 data_0214d470[];
 extern u32 data_02134524;
 
 typedef struct {
-    u8 unk_00[0x10];
+    u8 pad_0[0x10];
     u32 unk_10;
 } Unk1;
 
-typedef struct Elem {
+typedef struct {
     u8 a0;
     u8 a1;
     s16 a2;
 } Elem;
 
-typedef struct Obj {
+typedef struct {
     s32 n;
     s16 h4;
     s16 h6;
@@ -32,7 +32,7 @@ typedef struct Obj {
     u32 c[3];
 } Obj;
 
-typedef struct G1 {
+typedef struct {
     s16 s0;
     u16 s2;
     s16 s4;
@@ -41,7 +41,7 @@ typedef struct G1 {
     u32 wc;
     u32 w10;
 } G1;
-typedef struct G2 {
+typedef struct {
     u32 p0;
     u32 p4;
     u8 r8[14];
@@ -50,7 +50,7 @@ typedef struct G2 {
     u8 r1a[22];
     u32 p30;
 } G2;
-typedef struct G3 {
+typedef struct {
     u8 r0[50];
     u16 h32;
     u8 r34[8];
@@ -58,6 +58,7 @@ typedef struct G3 {
     u8 r40[20];
     u32 w54;
     s16 h58;
+    u8 pad_5a[0x2];
 } G3;
 
 extern Elem *data_0214d520[];
@@ -129,7 +130,7 @@ u32 func_02114538(Obj *p, s16 param_2) {
             g3->h58           = -1;
             func_02088ad4(st);
             if (func_02088784(st, (u8 *) name)) {
-                s32 len = st[9] - st[8];
+                s32 len = st[10] - st[9];
                 s32 buf = func_020726a0(heap, len, 0, 0, 0);
                 func_02088600(st, buf, len);
                 func_0208873c(st);

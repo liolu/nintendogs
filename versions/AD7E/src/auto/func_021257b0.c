@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_02125080 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_02126ba0 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_0215b864;
@@ -61,7 +61,7 @@ L74:
         *(s32 *) (p + 0x94) = 3;
         return;
     }
-    if (*(s32 *) (data_0215b8b4 + 0x4860) == 0) {
+    if (*(s32 *) (data_0215b8b4 + 0x4864) == 0) {
         return;
     }
     r = func_020ef1bc(2, data_0214f728[0], data_0214f728[1]);

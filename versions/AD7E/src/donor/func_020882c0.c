@@ -1,93 +1,154 @@
 /* compiler: 1.2/base */
-/* func_02087ad0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* FSi_NextCommand from https://github.com/pret/pokediamond arm9/lib/NitroSDK/src/FS_archive.c */
 #include "ctx.h"
 
+typedef struct FSFile FSFile;
+typedef struct FSArchive FSArchive;
+
+typedef struct {
+    void *head;
+    void *tail;
+} OSThreadQueue;
+
+typedef struct {
+    FSFile *prev;
+    FSFile *next;
+} FSFileLink;
+
+typedef enum {
+    FS_RESULT_SUCCESS = 0,
+    FS_RESULT_FAILURE,
+    FS_RESULT_BUSY,
+    FS_RESULT_CANCELED,
+    FS_RESULT_UNSUPPORTED,
+    FS_RESULT_ERROR,
+    FS_RESULT_PROC_ASYNC,
+    FS_RESULT_PROC_DEFAULT,
+    FS_RESULT_PROC_UNKNOWN
+} FSResult;
+
+struct FSArchive {
+    u32 name;
+    FSArchive *next;
+    FSArchive *prev;
+    OSThreadQueue sync_q;
+    OSThreadQueue stat_q;
+    u32 flag;
+    FSFileLink list;
+    u32 base;
+    u32 fat;
+    u32 fat_size;
+    u32 fnt;
+    u32 fnt_size;
+    u32 fat_bak;
+    u32 fnt_bak;
+    void *load_mem;
+    void *read_func;
+    void *write_func;
+    void *table_func;
+    FSResult (*proc)(FSFile *file, u32 command);
+    u32 proc_flag;
+};
+
+struct FSFile {
+    FSFileLink link;
+    FSArchive *arc;
+    u32 stat;
+    u32 command;
+    FSResult error;
+    OSThreadQueue queue[1];
+    u8 prop[0x10];
+    u8 arg[0x18];
+};
+
 extern u32 func_0208134c(void);
-extern void func_02081360(u32 s);
-extern void func_02086fe0(s32 *p, s32 n);
-extern void func_02088ad4(u32 *p);
-extern void func_0207fc08(u16 *p);
+extern u32 func_02081360(u32 state);
+extern void func_02086fe0(FSFile *file, FSResult ret);
 
-s32 func_020882c0(u8 *param_1) {
-    s32 *piVar1;
-    u32 uVar5;
-    s32 *piVar2;
-    s32 iVar3;
-    u32 bVar4;
-    u32 f;
-    u32 auStack_60[28];
+extern void func_0207fc08(OSThreadQueue *queue);
+extern void func_02088ad4(FSFile *file);
 
-    uVar5 = func_0208134c();
-    f     = (*(vu32 *) (param_1 + 0x1c) & 0x20) != 0;
-    if (f != 0) {
-        *(vu32 *) (param_1 + 0x1c) = *(vu32 *) (param_1 + 0x1c) & 0xffffffdf;
-        piVar1                     = *(s32 **) (param_1 + 0x18);
-        if (piVar1 != 0) {
-            do {
-                piVar2 = (s32 *) piVar1[1];
-                f      = (piVar1[3] & 2) != 0;
-                if (f != 0) {
-                    if (*(s32 **) (param_1 + 0x18) == piVar1) {
-                        *(s32 **) (param_1 + 0x18) = piVar2;
-                    }
-                    func_02086fe0(piVar1, 3);
-                    if (piVar2 == 0) {
-                        piVar2 = *(s32 **) (param_1 + 0x18);
-                    }
+static inline BOOL FS_IsCanceling(volatile const FSFile *file) {
+    return (file->stat & 2) ? TRUE : FALSE;
+}
+
+static inline BOOL FS_IsFileSyncMode(volatile const FSFile *file) {
+    return (file->stat & 4) ? TRUE : FALSE;
+}
+
+static inline BOOL FSi_IsArchiveCanceling(volatile const FSArchive *arc) {
+    return (arc->flag & 0x20) != 0;
+}
+
+static inline BOOL FS_IsArchiveSuspended(volatile const FSArchive *arc) {
+    return (arc->flag & 8) ? TRUE : FALSE;
+}
+
+static inline BOOL FSi_IsArchiveSuspending(volatile const FSArchive *arc) {
+    return (arc->flag & 0x40) != 0;
+}
+
+static inline BOOL FSi_IsArchiveRunning(volatile const FSArchive *arc) {
+    return (arc->flag & 0x10) != 0;
+}
+
+FSFile *func_020882c0(FSArchive *arc) {
+    u32 bak_psr = func_0208134c();
+    if (FSi_IsArchiveCanceling(arc)) {
+        FSFile *p;
+        FSFile *q;
+        arc->flag &= ~0x20;
+        for (p = arc->list.next; p; p = q) {
+            q = p->link.next;
+            if (FS_IsCanceling(p)) {
+                if (arc->list.next == p) {
+                    arc->list.next = q;
                 }
-                piVar1 = piVar2;
-            } while (piVar2 != 0);
+                func_02086fe0(p, FS_RESULT_CANCELED);
+                if (!q) {
+                    q = arc->list.next;
+                }
+            }
         }
     }
-    f = (*(vu32 *) (param_1 + 0x1c) & 0x40) != 0;
-    if (f != 0) {
-        goto L18c;
-    }
-    f = (*(vu32 *) (param_1 + 0x1c) & 0xe) != 0;
-    if (f != 0) {
-        goto L18c;
-    }
-    iVar3 = *(s32 *) (param_1 + 0x18);
-    if (iVar3 == 0) {
-        goto L18c;
-    }
-    f     = (*(vu32 *) (param_1 + 0x1c) & 0x1c) != 0;
-    bVar4 = (f == 0);
-    if (bVar4 != 0) {
-        *(vu32 *) (param_1 + 0x1c) = *(vu32 *) (param_1 + 0x1c) | 0x1c;
-    }
-    func_02081360(uVar5);
-    if (bVar4 != 0) {
-        if ((*(u32 *) (param_1 + 0x4c) & 0x200) != 0) {
-            (*(void (**)(s32, s32))(param_1 + 0x48))(iVar3, 9);
+    if (!FSi_IsArchiveSuspending(arc) && !FS_IsArchiveSuspended(arc)) {
+        FSFile *file = arc->list.next;
+        if (file) {
+            const BOOL is_start = !FSi_IsArchiveRunning(arc);
+            if (is_start) {
+                arc->flag |= 0x10;
+            }
+            (void) func_02081360(bak_psr);
+            if (is_start) {
+                if ((arc->proc_flag & 0x200) != 0) {
+                    (void) arc->proc(file, 9);
+                }
+            }
+            bak_psr = func_0208134c();
+            file->stat |= 0x40;
+            if (FS_IsFileSyncMode(file)) {
+                func_0207fc08(file->queue);
+                (void) func_02081360(bak_psr);
+                return NULL;
+            }
+            (void) func_02081360(bak_psr);
+            return file;
         }
     }
-    uVar5                  = func_0208134c();
-    *(u32 *) (iVar3 + 0xc) = *(u32 *) (iVar3 + 0xc) | 0x40;
-    f                      = (*(u32 *) (iVar3 + 0xc) & 0x7) != 0;
-    if (f != 0) {
-        func_0207fc08((u16 *) (iVar3 + 0x18));
-        func_02081360(uVar5);
-        return 0;
-    }
-    func_02081360(uVar5);
-    return iVar3;
-L18c:
-    f = (*(vu32 *) (param_1 + 0x1c) & 0x1c) != 0;
-    if (f != 0) {
-        *(vu32 *) (param_1 + 0x1c) = *(vu32 *) (param_1 + 0x1c) & 0xffffffef;
-        if ((*(u32 *) (param_1 + 0x4c) & 0x400) != 0) {
-            func_02088ad4(auStack_60);
-            auStack_60[2] = (u32) param_1;
-            (*(void (**)(u32 *, s32))(param_1 + 0x48))(auStack_60, 10);
+    if (FSi_IsArchiveRunning(arc)) {
+        arc->flag &= ~0x10;
+        if (arc->proc_flag & 0x400) {
+            FSFile tmp;
+            func_02088ad4(&tmp);
+            tmp.arc = arc;
+            (void) arc->proc(&tmp, 10);
         }
     }
-    f = (*(vu32 *) (param_1 + 0x1c) & 0x40) != 0;
-    if (f != 0) {
-        *(vu32 *) (param_1 + 0x1c) = *(vu32 *) (param_1 + 0x1c) & 0xffffffbf;
-        *(vu32 *) (param_1 + 0x1c) = *(vu32 *) (param_1 + 0x1c) | 14;
-        func_0207fc08((u16 *) (param_1 + 0xe));
+    if (FSi_IsArchiveSuspending(arc)) {
+        arc->flag &= ~0x40;
+        arc->flag |= 8;
+        func_0207fc08(&arc->stat_q);
     }
-    func_02081360(uVar5);
-    return 0;
+    (void) func_02081360(bak_psr);
+    return NULL;
 }

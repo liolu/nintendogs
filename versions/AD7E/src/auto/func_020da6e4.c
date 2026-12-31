@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_020fdc24 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020e859c from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 *data_0215b8b4;
@@ -31,6 +31,7 @@ void func_020da6e4(s32 param_1) {
     *(u32 *) (base + 0x48c8) = 0;
     *(u32 *) (base + 0x4868) = 0;
     *(u32 *) (base + 0x486c) = 0;
+    *(u32 *) (base + 0x4870) = 0;
     {
         volatile u16 z0 = 0;
         func_0206cf80(z0, data_0215b8b4 + 0xc4, 0x1c18);

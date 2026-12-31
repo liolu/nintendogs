@@ -54,6 +54,9 @@ void func_020d7fac(void) {
             break;
     }
     func_020badd4(local_10, 1);
+    local_10[0] = 1;
+    local_10[1] = 58;
+    func_020badd4(local_10, 1);
     local_10[0] = 0;
     local_10[1] = 69;
     func_020badd4(local_10, 1);

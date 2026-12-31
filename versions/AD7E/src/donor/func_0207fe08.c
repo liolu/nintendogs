@@ -1,49 +1,169 @@
-/* compiler: 1.2/base */
-/* func_0207f618 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
+/* func_02022324 from thrillville-off-the-rails/src/donor/func_02022324.c (close code in another game of this workspace),
+ * adapted by gamesim.py */
+typedef unsigned short int u16;
+typedef unsigned long u32;
+typedef unsigned long long int u64;
+typedef signed long s32;
+typedef u32 OSIntrMode;
+extern OSIntrMode func_0208134c(void);
+extern OSIntrMode func_02081360(OSIntrMode state);
+typedef struct CPContext {
+    u64 div_numer;
+    u64 div_denom;
+    u64 sqrt;
+    u16 div_mode;
+    u16 sqrt_mode;
+} CPContext;
+typedef struct OSContext {
+    u32 cpsr;
+    u32 r[13];
+    u32 sp;
+    u32 lr;
+    u32 pc_plus4;
 
-extern void *data_021563a0[];
-extern u32 func_0208134c(void);
-extern void func_02081360(u32);
-extern s32 func_020801ec(void);
-extern void func_020800a8(u32 *);
-extern void func_02080204(u32 *, s32, u32);
-extern void func_0206cfb4(u32, u8 *, u32);
-extern void func_0207fd7c(void);
+    u32 sp_svc;
 
-void func_0207fe08(u32 *p, s32 a, u32 b, u32 c, s32 d, u32 e) {
-    s32 i;
-    u32 h;
-    u32 s;
+    CPContext cp_context;
 
-    h = func_0208134c();
-    i = func_020801ec();
-    if (i < 0) {
-        func_02081360(h);
-        return;
-    }
-    p[0x1c]          = e;
-    p[0x1b]          = i;
-    p[0x19]          = 0;
-    p[0x1d]          = 0;
-    data_021563a0[i] = p;
-    func_020800a8(p);
-    p[0x22]                = c;
-    s                      = c - d;
-    p[0x21]                = s;
-    p[0x23]                = 0;
-    *(u32 *) (p[0x22] - 4) = 0xfddb597d;
-    *(u32 *) p[0x21]       = 0x7bf9dd5b;
-    *(u16 *) (p + 0x24)    = 0;
-    func_02080204(p, a, c - 4);
-    p[1]   = b;
-    p[0xf] = (u32) func_0207fd7c;
-    {
-        volatile u32 z = 0;
-        func_0206cfb4(z, (u8 *) (s + 4), d - 8);
-    }
-    p[0x1e] = 0;
-    p[0x1f] = 0;
-    p[0x20] = 0;
-    func_02081360(h);
+} OSContext;
+extern void func_02080204(OSContext *context, u32 newpc, u32 newsp);
+typedef struct _OSThread OSThread;
+typedef struct _OSThreadQueue OSThreadQueue;
+typedef struct _OSThreadLink OSThreadLink;
+typedef struct _OSMutexQueue OSMutexQueue;
+typedef struct _OSMutexLink OSMutexLink;
+typedef struct OSMutex OSMutex;
+typedef struct OSiAlarm OSAlarm;
+struct _OSThreadQueue {
+    OSThread *head;
+    OSThread *tail;
+};
+struct _OSThreadLink {
+    OSThread *prev;
+    OSThread *next;
+};
+struct _OSMutexQueue {
+    OSMutex *head;
+    OSMutex *tail;
+};
+struct _OSMutexLink {
+    OSMutex *next;
+    OSMutex *prev;
+};
+typedef enum {
+    OS_THREAD_STATE_WAITING    = 0,
+    OS_THREAD_STATE_READY      = 1,
+    OS_THREAD_STATE_TERMINATED = 2
+} OSThreadState;
+typedef void (*OSThreadDestructor)(void *);
+struct _OSThread {
+    OSContext context;
+    OSThreadState state;
+    OSThread *next;
+    u32 id;
+    u32 priority;
+    void *profiler;
+
+    OSThreadQueue *queue;
+    OSThreadLink link;
+
+    OSMutex *mutex;
+    OSMutexQueue mutexQueue;
+
+    u32 stackTop;
+    u32 stackBottom;
+    u32 stackWarningOffset;
+
+    OSThreadQueue joinQueue;
+    void *specific[3];
+    OSAlarm *alarmForSleep;
+    OSThreadDestructor destructor;
+    void *userParameter;
+    int systemErrno;
+};
+extern void func_0207fe08(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
+extern void func_0207fddc(void);
+static inline void OS_InitThreadQueue(OSThreadQueue *queue) {
+
+    queue->head = queue->tail = ((void *) 0);
 }
+extern void func_0207f92c(OSThread *thread, OSThreadDestructor dtor);
+struct OSMutex {
+    OSThreadQueue queue;
+    OSThread *thread;
+    s32 count;
+
+    OSMutexLink link;
+};
+typedef u64 OSTick;
+typedef void (*OSAlarmHandler)(void *);
+struct OSiAlarm {
+    OSAlarmHandler handler;
+    void *arg;
+    u32 tag;
+    OSTick fire;
+    OSAlarm *prev;
+    OSAlarm *next;
+    OSTick period;
+    OSTick start;
+};
+extern void func_0206cfb4(u32 data, void *destp, u32 size);
+static inline void MI_CpuFill32(void *dest, u32 data, u32 size) {
+    ((void) 0);
+    ((void) 0);
+
+    volatile u32 value = data;
+    func_0206cfb4(value, dest, size);
+}
+static inline void MI_CpuClear32(void *dest, u32 size) {
+    MI_CpuFill32(dest, 0, size);
+}
+extern void func_020800a8(OSThread *thread);
+extern int func_020801ec(void);
+extern void func_020800a8(OSThread *thread);
+void func_0207fe08(OSThread *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio) {
+
+    OSIntrMode enable;
+    int index;
+
+    ((void) 0);
+    ((void) 0);
+    ((void) 0);
+    ((void) 0);
+
+    enable = func_0208134c();
+    index  = func_020801ec();
+
+    thread->priority = prio;
+    thread->id       = (u32) index;
+    thread->state    = OS_THREAD_STATE_WAITING;
+    thread->profiler = ((void *) 0);
+
+    func_020800a8(thread);
+
+    thread->stackBottom        = (u32) stack;
+    thread->stackTop           = (u32) stack - stackSize;
+    thread->stackWarningOffset = 0;
+
+    *(u32 *) (thread->stackBottom - sizeof(u32)) = 0xfddb597dUL;
+    *(u32 *) thread->stackTop                    = 0x7bf9dd5bUL;
+
+    OS_InitThreadQueue(&thread->joinQueue);
+    func_02080204(&thread->context, (u32) func, (u32) stack - sizeof(u32));
+
+    thread->context.r[0] = (u32) arg;
+    thread->context.lr   = (u32) func_0207fddc;
+
+    MI_CpuClear32((void *) ((u32) stack - stackSize + sizeof(u32)), stackSize - sizeof(u32) * 2);
+
+    func_0207f92c(thread, ((void *) 0));
+
+    thread->queue     = ((void *) 0);
+    thread->link.prev = thread->link.next = ((void *) 0);
+
+    thread->alarmForSleep = ((void *) 0);
+    (void) func_02081360(enable);
+}
+extern void func_0207fddc(void);
+extern void func_0207f92c(OSThread *thread, OSThreadDestructor dtor);

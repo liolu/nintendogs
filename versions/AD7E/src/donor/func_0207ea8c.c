@@ -1,31 +1,72 @@
-/* compiler: 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto */
-/* func_0205e7e0_usa from https://github.com/tangosdev/sm64ds-decomp src/unnamed/arm9/0205/func_0205e7e0_usa.c (license: MIT),
- * reused by tools/donor_match.py */
-extern int func_0207e524_usa(char *c);
-int func_0207ea8c(unsigned int *thiz, unsigned char *out) {
-    int i;
-    unsigned int r;
-    if (thiz == 0 || out == 0) {
-        return 1;
+/* compiler: 1.2/base */
+#include "ctx.h"
+
+typedef struct {
+    u32 h[5];
+    u32 lengthLow;
+    u32 lengthHigh;
+    int num;
+    u8 data[64];
+} SHA1Context;
+
+extern void (*data_0213ef54)(SHA1Context *context, const void *data, u32 size);
+extern void func_0206cfb4(u32 data, void *dest, u32 size);
+
+static inline void MI_CpuFill32(void *dest, u32 data, u32 size) {
+    vu32 fill = data;
+    func_0206cfb4(fill, dest, size);
+}
+
+static inline void PutBigEndian(u8 *dst, u32 value) {
+    dst[0] = (u8) (value >> 24);
+    dst[1] = (u8) (value >> 16);
+    dst[2] = (u8) (value >> 8);
+    dst[3] = (u8) value;
+}
+
+static inline void PutLength(u8 *dst, u32 value) {
+    dst[3] = (u8) value;
+    dst[2] = (u8) (value >> 8);
+    dst[1] = (u8) (value >> 16);
+    dst[0] = (u8) (value >> 24);
+}
+
+void func_0207ea8c(SHA1Context *context, u8 *digest) {
+    u32 *words = (u32 *) context->data;
+    int pos    = context->num;
+    int index  = pos >> 2;
+    u8 *bytes;
+
+    if ((pos & 3) == 0) {
+        words[index] = 0;
     }
-    r = thiz[0x19];
-    if (r != 0) {
-        return r;
+    bytes        = context->data;
+    bytes[pos++] = 0x80;
+    while (pos & 3) {
+        bytes[pos++] = 0;
     }
-    if (thiz[0x18] == 0) {
-        char *p = (char *) thiz;
-        func_0207e524_usa(p);
-        for (i = 0; i < 0x40; i++) {
-            (p + i)[0x20] = 0;
+    index++;
+    if (context->num >= 56) {
+        while (index < 16) {
+            words[index] = 0;
+            index++;
         }
-        thiz[5]    = 0;
-        thiz[6]    = 0;
-        thiz[0x18] = 1;
+        data_0213ef54(context, words, 64);
+        index = 0;
     }
-    for (i = 0; i < 0x14; i++) {
-        unsigned int idx = i >> 2;
-        int shift        = (3 - (i & 3)) * 8;
-        out[i]           = (unsigned char) (thiz[idx] >> shift);
+    while (index < 14) {
+        words[index] = 0;
+        index++;
     }
-    return 0;
+    PutLength(bytes + 60, context->lengthLow);
+    PutLength(bytes + 56, context->lengthHigh);
+    data_0213ef54(context, words, 64);
+
+    PutBigEndian(digest, context->h[0]);
+    PutBigEndian(digest + 4, context->h[1]);
+    PutBigEndian(digest + 8, context->h[2]);
+    PutBigEndian(digest + 12, context->h[3]);
+    PutBigEndian(digest + 16, context->h[4]);
+    context->num = 0;
+    MI_CpuFill32(&context, 0, sizeof(context));
 }

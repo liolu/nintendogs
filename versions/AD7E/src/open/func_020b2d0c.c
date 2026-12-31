@@ -1,58 +1,61 @@
 /* compiler: 1.2/base */
-/* func_0208c230 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
+
+typedef struct {
+    u8 pad_0[0x24];
+    u32 start;
+    u32 end;
+    u8 pad_2c[0x1c];
+} FS_FileL;
 
 extern u8 data_021305b8[];
+extern void func_02088ad4(FS_FileL *file);
+extern s32 func_02088784(FS_FileL *file, const char *path);
+extern void func_02088600(FS_FileL *file, s32 dest, u32 size);
+extern s32 func_0208873c(FS_FileL *file);
+extern s32 func_02003928(s32 *arg0, u32 size);
+extern s32 func_020b2dfc(char *buffer, s32 bufsz, const char *format, ...);
+s32 func_02066934(void);
+s32 func_020aaa10(void);
+s32 func_020aa9f4(void);
+void func_020668f4(void);
+void func_0207f0d8(s32 a, s32 b);
 
-extern void func_02088ad4(u32 *st);
-extern void func_020b2dfc(u8 *buf, u32 n, u32 v, u32 idx);
-extern s32 func_02088784(u32 *st, u8 *buf);
-extern u32 func_02003928(u8 *p, u32 n);
-extern void func_02088600(u32 *st, u32 a, u32 b);
-extern void func_0208873c(u32 *st);
-extern u32 func_02066934(void);
-extern s32 func_020aaa10(void);
-extern s32 func_020aa9f4(void);
-extern void func_020668f4(void);
-extern void func_0207f0d8(u32 a, u32 b);
+static inline void CheckCard(void) {
+    if (func_02066934() != 0) {
+        s32 pulled = 0;
 
-u32 func_020b2d0c(u8 *p, u32 p2) {
-    u8 buf[64];
-    u32 st[18];
-    u32 r4;
-    u32 r5;
-    u32 r;
-    u32 uVar4;
-
-    r5 = 0;
-    func_02088ad4(st);
-    uVar4 = *(u32 *) (data_021305b8 + p2 * 28 + 4);
-    if (uVar4 != 0) {
-        func_020b2dfc(buf, 64, uVar4, p2);
-        if (func_02088784(st, buf) != 0) {
-            r4 = st[9] - st[8];
-            r5 = func_02003928(p, r4);
-            func_02088600(st, r5, r4);
-            func_0208873c(st);
+        while (1) {
+            if (!pulled && func_020aaa10() != 0) {
+                pulled = 1;
+            }
+            if (pulled && func_020aa9f4() != 0) {
+                func_020668f4();
+            }
+            func_0207f0d8(1, 1);
         }
     }
-    r = func_02066934();
-    if (r != 0) {
-        r5 = 0;
-        r4 = 1;
-        for (;;) {
-            if (r5 == 0) {
-                if (func_020aaa10() != 0) {
-                    r5 = r4;
-                }
-            }
-            if (r5 != 0) {
-                if (func_020aa9f4() != 0) {
-                    func_020668f4();
-                }
-            }
-            func_0207f0d8(r4, r4);
+}
+
+s32 func_020b2d0c(s32 *arg0, s32 arg1) {
+    FS_FileL file;
+    char buf[0x40];
+    s32 result;
+    u32 size;
+    char *name;
+
+    result = 0;
+    func_02088ad4(&file);
+    name = *(char **) (data_021305b8 + arg1 * 0x1C + 4);
+    if (name != NULL) {
+        func_020b2dfc(buf, 0x40, name, arg1);
+        if (func_02088784(&file, buf) != 0) {
+            size   = file.end - file.start;
+            result = func_02003928(arg0, size);
+            func_02088600(&file, result, size);
+            func_0208873c(&file);
         }
     }
-    return r5;
+    CheckCard();
+    return result;
 }

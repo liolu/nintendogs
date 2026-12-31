@@ -33,7 +33,7 @@ u32 func_020b2c18(u8 *param_1, s32 param_2) {
         func_0205f0c0(acStack_98, 64, data_021416dc, uVar4);
         iVar3 = func_02088784(aiStack_58, acStack_98);
         if (iVar3 != 0) {
-            size   = aiStack_58[9] - aiStack_58[8];
+            size   = aiStack_58[10] - aiStack_58[9];
             puVar5 = func_02003928(param_1, size);
             uVar5  = (u32) puVar5;
             func_02088600(aiStack_58, puVar5, size);

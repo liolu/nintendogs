@@ -1,33 +1,53 @@
 /* compiler: 1.2/base */
-/* func_0210be10 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
-extern u32 func_020d9418(int a, int b, int c, int d);
-extern void func_020de690(u32 a, int b);
-extern u32 func_020efc88(int a);
-extern void func_020ddbc4(int a, u32 b, u32 c, int d, u16 *e);
-extern void func_020de128(int a);
+typedef struct {
+    u8 pad_0[0x4];
+    s32 unk_04;
+    u8 pad_8[0x10];
+    s32 unk_18;
+    s32 unk_1c;
+    u16 unk_20;
+    u16 unk_22;
+    u8 pad_24[0x4];
+    u16 unk_28;
+    u16 unk_2a;
+    u8 pad_2c[0x840];
+    s32 unk_86c;
+    s32 unk_870;
+} Obj;
 
-void func_020e8880(u8 *param_1) {
-    u16 *puVar1;
-    u32 iVar2;
+s32 func_020d9418(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK func_020ddbc4(M2C_UNK, s32, u16, M2C_UNK, s32); /* extern */
+M2C_UNK func_020de128(M2C_UNK);                     /* extern */
+M2C_UNK func_020de690(s32, M2C_UNK);                /* extern */
+s32 func_020efc88(M2C_UNK);                         /* extern */
 
-    if (*(int *) (param_1 + 4) < 2) {
-        *(int *) (param_1 + 4) = *(int *) (param_1 + 4) + 1;
+void func_020e8880(Obj *arg0) {
+    s32 temp_r0;
+    s32 temp_r4;
+    s32 temp_r4_2;
+
+    temp_r0 = arg0->unk_04;
+    if (temp_r0 < 2) {
+        arg0->unk_04 = (s32) (temp_r0 + 1);
         return;
     }
-    puVar1 = (u16 *) func_020d9418(2, 0, 0xc9, 0);
-    func_020de690(*(u32 *) (param_1 + 0x18), 0);
-    if (puVar1 != (u16 *) 0) {
-        iVar2 = func_020efc88(2);
-        func_020ddbc4(0, iVar2, *(u16 *) (param_1 + 0x20), 0, puVar1);
+    if (arg0->unk_86c != 0) {
+        arg0->unk_86c = 0;
+        arg0->unk_870 = 1;
+        temp_r4       = func_020d9418(2, 0, 0xC9, 0);
+        func_020de690(arg0->unk_18, 0);
+        if (temp_r4 != 0) {
+            func_020ddbc4(0, func_020efc88(2), arg0->unk_28, 0, temp_r4);
+        }
+        temp_r4_2 = func_020d9418(2, 0, 0xC9, 1);
+        func_020de690(arg0->unk_1c, 0);
+        if (temp_r4_2 != 0) {
+            func_020ddbc4(0, func_020efc88(2), arg0->unk_2a, 1, temp_r4_2);
+        }
+        func_020de128(0);
+    } else if (arg0->unk_870 != 0) {
+        arg0->unk_870 = 0;
     }
-    puVar1 = (u16 *) func_020d9418(2, 0, 0xc9, 1);
-    func_020de690(*(u32 *) (param_1 + 0x1c), 0);
-    if (puVar1 != (u16 *) 0) {
-        iVar2 = func_020efc88(2);
-        func_020ddbc4(0, iVar2, *(u16 *) (param_1 + 0x22), 1, puVar1);
-    }
-    func_020de128(0);
-    return;
 }

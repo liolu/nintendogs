@@ -1,11 +1,18 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off" */
-/* func_0208c3f4 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_0209f0b0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern s32 *data_0215a4c8;
+#include "globals.h"
+
 extern u8 data_02141724[];
 extern u8 data_02141738[];
 extern u8 data_02141750[];
+
+typedef struct {
+    u8 pad_0[0xa];
+    u16 unk_0a;
+} Obj;
+
 extern s32 *func_02003928(s32 *a, s32 b);
 extern s32 func_02088b40(s32 a, s32 b);
 extern void func_02088ad4(s32 *a);
@@ -26,16 +33,16 @@ void func_020b2ed0(s32 *param_1, s32 param_2, s32 param_3, s32 param_4) {
     if (piVar1 == 0) {
         return;
     }
-    iVar2                         = func_02088b40(0, 0);
-    iVar3                         = (s32) func_02003928(param_1, iVar2);
-    piVar1[0]                     = iVar2;
-    piVar1[1]                     = iVar3;
-    *(u16 *) (piVar1 + 2)         = 0xffff;
-    *(u16 *) ((u8 *) piVar1 + 10) = 0;
-    piVar1[3]                     = 0;
-    piVar1[4]                     = 0;
-    piVar1[5]                     = 0;
-    piVar1[6]                     = 0;
+    iVar2                    = func_02088b40(0, 0);
+    iVar3                    = (s32) func_02003928(param_1, iVar2);
+    piVar1[0]                = iVar2;
+    piVar1[1]                = iVar3;
+    *(u16 *) (piVar1 + 2)    = 0xffff;
+    ((Obj *) piVar1)->unk_0a = 0;
+    piVar1[3]                = 0;
+    piVar1[4]                = 0;
+    piVar1[5]                = 0;
+    piVar1[6]                = 0;
     func_02088b40(piVar1[1], piVar1[0]);
     name = (u32) data_02141724;
     func_02088ad4(aiStack_98);
@@ -51,7 +58,7 @@ void func_020b2ed0(s32 *param_1, s32 param_2, s32 param_3, s32 param_4) {
         goto zarm;
     }
     {
-        iVar2  = aiStack_54[9] - aiStack_54[8];
+        iVar2  = aiStack_54[10] - aiStack_54[9];
         pcVar4 = (u8 *) func_02003928(param_1, iVar2);
         func_02088600(aiStack_54, (s32) pcVar4, iVar2);
         func_0208873c(aiStack_54);

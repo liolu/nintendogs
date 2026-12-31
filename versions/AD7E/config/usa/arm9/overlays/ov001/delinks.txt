@@ -149,6 +149,7 @@ src/auto/func_ov001_0215c1f4.c:
     .text       start:0x0215c1f4 end:0x0215c208
 
 src/auto/func_ov001_0215cbdc.c:
+    complete
     .text       start:0x0215cbdc end:0x0215d450
 
 src/auto/func_ov001_0215d56c.c:

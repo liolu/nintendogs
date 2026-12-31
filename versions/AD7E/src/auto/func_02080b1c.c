@@ -45,7 +45,7 @@ u32 func_02080b1c(u32 param_1) {
                 return uVar1;
             }
             if (d8 < 0) {
-                return d4 - d8;
+                return 0x027c0be0 - d8;
             }
             return t - d8;
         case 5:

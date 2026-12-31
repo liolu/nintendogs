@@ -20,72 +20,44 @@ typedef struct {
     u16 a[10];
 } Tab10;
 
-void func_020e0160(u32 param_1) {
-    Tab9 t9;
-    Tab10 t10;
-    u32 uVar6;
-    u32 uVar7;
-    u32 uVar8;
-    s32 iVar9;
-    s32 iVar10;
-    u32 uVar16;
-    u16 v;
-    s32 iVar11;
+void func_020e0160(u32 num) {
+    s32 n;
+    u32 div   = 1;
+    Tab9 t9   = *(Tab9 *) data_02145484;
+    Tab10 t10 = *(Tab10 *) data_02145498;
+    s32 i;
+    s32 dx;
 
-    t9     = *(Tab9 *) data_02145484;
-    t10    = *(Tab10 *) data_02145498;
-    uVar16 = 4;
-    iVar10 = 0;
-    do {
-        func_020ef63c(3, t9.a[iVar10], 1);
-        iVar10 = iVar10 + 1;
-    } while (iVar10 < 9);
+    for (i = 0; i < 9; i++) {
+        func_020ef63c(3, t9.a[i], 1);
+    }
     func_020ef63c(3, 0xc, 1);
     func_020ef63c(3, 0xd, 1);
     func_020ef63c(3, 0xb, 1);
-    func_020ef63c(3, 1, 1);
-    uVar6  = func_0211c8a4(param_1, 9);
-    iVar10 = 0;
-    if ((s32) uVar6 > 0) {
-        do {
-            uVar7 = _u32_div_f(param_1, uVar16);
-            uVar8 = func_020efc60(3, t10.a[uVar7 % 10]);
-            func_020efc38(3, t9.a[iVar10], uVar8);
-            uVar16 = uVar16 * 10;
-            iVar10 = iVar10 + 1;
-        } while (iVar10 < (s32) uVar6);
+    n = func_0211c8a4(num, 9);
+    for (i = 0; i < n; i++) {
+        func_020efc38(3, t9.a[i], func_020efc60(3, t10.a[_u32_div_f(num, div) % 10]));
+        div *= 10;
     }
-    uVar16 = uVar6;
-    if ((s32) uVar6 < 9) {
-        v = t10.a[0];
-        do {
-            uVar8 = func_020efc60(3, v);
-            func_020efc38(3, t9.a[uVar16], uVar8);
-            uVar16 = uVar16 + 1;
-        } while ((s32) uVar16 < 9);
+    for (i = n; i < 9; i++) {
+        func_020efc38(3, t9.a[i], func_020efc60(3, t10.a[0]));
     }
-    if ((s32) uVar6 < 3) {
-        uVar6 = 3;
+
+    if (n < 3) {
+        n = 3;
     }
-    uVar16 = uVar6;
-    for (iVar11 = uVar6; iVar11 < 9; iVar11++) {
-        func_020ef63c(3, t9.a[iVar11], 0);
+    for (i = n; i < 9; i++) {
+        func_020ef63c(3, t9.a[i], 0);
     }
     func_020ef63c(3, 0xd, 0);
-    if (param_1 < 0x186a0) {
+    if (num < 100000) {
         func_020ef63c(3, 0xc, 0);
     }
-    iVar10 = func_020efa64(3, 10);
-    iVar9  = func_020efa64(3, t9.a[uVar16 - 1]);
-    iVar10 = iVar10 - iVar9;
-    iVar9  = 0;
-    do {
-        func_020ef81c(3, t9.a[iVar9], (s16) iVar10, 0);
-        iVar9 = iVar9 + 1;
-    } while (iVar9 < 9);
-    func_020ef81c(3, 0xc, (s16) iVar10, 0);
-    func_020ef81c(3, 0xd, (s16) iVar10, 0);
-    func_020ef81c(3, 0xb, (s16) iVar10, 0);
-    return;
-    func_020ef81c(3, 1, (s16) iVar10, 0);
+    dx = func_020efa64(3, 10) - func_020efa64(3, t9.a[n - 1]);
+    for (i = 0; i < 9; i++) {
+        func_020ef81c(3, t9.a[i], (s16) dx, 0);
+    }
+    func_020ef81c(3, 0xc, (s16) dx, 0);
+    func_020ef81c(3, 0xd, (s16) dx, 0);
+    func_020ef81c(3, 0xb, (s16) dx, 0);
 }

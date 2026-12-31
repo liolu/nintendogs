@@ -87,7 +87,7 @@ TAIL:
         (((s32 *) p)[0x253]) = 3;
         return;
     }
-    if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x4860) == 0) {
+    if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x4864) == 0) {
         return;
     }
     iVar5                = func_020ef1bc(2, data_0214f728[0], data_0214f728[1]);

@@ -1,121 +1,103 @@
-/* compiler: 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" */
-/* func_020e29f4 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* compiler: 1.2/base -pragma "avoid_byte strb" */
+/* func_020df6ec from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-#include "globals.h"
+typedef struct {
+    s32 done;
+    s32 active;
+    s16 peak;
+    u16 count;
+} Result;
 
-void func_0208dae4(s16 *param_1, s32 param_2, u32 *param_3) {
-    s16 *psVar12;
-    s32 iVar10;
-    s32 iVar9;
-    u32 bVar6;
-    u32 uVar8;
-    u16 uVar11;
+extern u8 data_02156b70[16];
+extern s16 *data_02156b5c;
+extern s16 *data_02156b54;
+extern s32 data_02156b60;
+extern s32 data_02156b58;
+
+void func_0208dae4(s16 *cur, s32 num, Result *res) {
+    u32 dist;
+    s32 amp;
+    s32 peak;
+    u8 zeros;
+    u8 last;
     u8 i;
-    u32 uVar13;
-    u8 ch;
-    u8 k;
-    u32 sum;
-
-    iVar9      = 0;
-    param_3[0] = 0;
-    param_3[1] = 0;
-    bVar6      = 0;
-    uVar8      = 0;
-    asm { mov uVar11, iVar9 }
-    i                      = 0;
-    *(u16 *) (param_3 + 2) = 0;
-    do {
+    u8 sum;
+    u16 n;
+    peak        = 0;
+    res->done   = 0;
+    res->active = 0;
+    zeros       = 0;
+    last        = 0;
+    n           = 0;
+    res->peak   = 0;
+    for (i = 0; i < 16; i++) {
         data_02156b70[i] = 0;
-        i                = (u8) (i + 1);
-    } while (i < 16);
-    uVar11        = (u16) (uVar11 + 1);
-    data_02156b5c = param_1;
-    if (uVar11 < param_2) {
-        data_02156b5c = param_1 + 1;
     }
-    if (uVar11 < param_2) {
-        do {
-            iVar10 = *param_1;
-            if (iVar10 >= 0 && *data_02156b5c >= 0 && iVar10 > *data_02156b5c) {
-                if (iVar10 < 0) {
-                    iVar10 = -iVar10;
+    data_02156b5c = cur;
+    n++;
+    if (n < num) {
+        data_02156b5c++;
+    }
+    while (n < num) {
+        if (*cur >= 0 && *data_02156b5c >= 0 && *cur > *data_02156b5c) {
+            amp = *cur;
+            if (amp < 0) {
+                amp = -amp;
+            }
+            if (amp > 24000) {
+                if (data_02156b54 != 0) {
+                    if (cur > data_02156b54) {
+                        dist = ((u32) cur - (u32) data_02156b54) >> 1;
+                    } else {
+                        dist = ((u32) cur + 0x20000 - (u32) data_02156b54) >> 1;
+                    }
+                    if (dist > 31) {
+                        dist = 31;
+                    }
+                    data_02156b70[dist >> 1]++;
                 }
-                if (iVar10 > 0x5dc0) {
-                    psVar12 = data_02156b54;
-                    if (psVar12 != 0) {
-                        if (param_1 > psVar12) {
-                            uVar13 = ((u32) param_1 - (u32) psVar12) >> 1;
-                        } else {
-                            uVar13 = ((u32) param_1 + 0x20000 - (u32) psVar12) >> 1;
-                        }
-                        if (uVar13 > 31) {
-                            uVar13 = 31;
-                        }
-                        data_02156b70[uVar13 >> 1] = (u8) (data_02156b70[uVar13 >> 1] + 1);
-                    }
-                    data_02156b54 = param_1;
-                    if (iVar9 < iVar10) {
-                        iVar9 = iVar10;
-                    }
+                data_02156b54 = cur;
+                if (peak < amp) {
+                    peak = amp;
                 }
             }
-            param_1       = data_02156b5c;
-            data_02156b5c = param_1 + 1;
-            uVar11        = (u16) (uVar11 + 1);
-        } while (uVar11 < param_2);
-    }
-    k = 0;
-    do {
-        ch = data_02156b70[k];
-        if (ch == 0) {
-            bVar6 = (u8) (bVar6 + 1);
         }
-        if (k != 15 && ch != 0) {
-            uVar8 = k;
+        cur = data_02156b5c++;
+        n++;
+    }
+    for (i = 0; i < 16; i++) {
+        if (data_02156b70[i] == 0) {
+            zeros++;
         }
-        k = (u8) (k + 1);
-    } while (k < 16);
-    sum = (u8) (data_02156b70[0] + data_02156b70[1]);
-    if (iVar9 < 0x5dc0) {
-        goto T;
-    }
-    if (sum >= 60) {
-        goto T;
-    }
-    if (bVar6 <= 10) {
-        goto E;
-    }
-    if (sum >= 25) {
-        goto E;
-    }
-    if (uVar8 < 13) {
-        goto T;
-    }
-E:
-    *(u16 *) ((u8 *) param_3 + 10) = *(u16 *) ((u8 *) param_3 + 10) + 1;
-    if (*(u16 *) ((u8 *) param_3 + 10) >= 5) {
-        param_3[1] = 1;
-    }
-    if (data_02156b60 < iVar9) {
-        data_02156b60 = iVar9;
-    }
-    data_02156b58 = 1;
-    goto END;
-T:
-    if (data_02156b58 == 0) {
-        if (6 < *(u16 *) ((u8 *) param_3 + 10) && *(u16 *) ((u8 *) param_3 + 10) < 60 && data_02156b60 >= 30000) {
-            param_3[0] = 1;
+        if (i != 15 && data_02156b70[i] != 0) {
+            last = i;
         }
-        *(u16 *) ((u8 *) param_3 + 10) = 0;
-        data_02156b60                  = 0;
+    }
+    sum = data_02156b70[0] + data_02156b70[1];
+    if (peak >= 24000 && sum < 60 && (zeros <= 10 || sum >= 25 || last >= 13)) {
+        res->count++;
+        if (res->count >= 5) {
+            res->active = 1;
+        }
+        if (data_02156b60 < peak) {
+            data_02156b60 = peak;
+        }
+        data_02156b58 = 1;
     } else {
-        *(u16 *) ((u8 *) param_3 + 10) = *(u16 *) ((u8 *) param_3 + 10) + 1;
-        if (*(u16 *) ((u8 *) param_3 + 10) >= 5) {
-            param_3[1] = 1;
+        if (data_02156b58 == 0) {
+            if (res->count > 6 && res->count < 60 && data_02156b60 >= 30000) {
+                res->done = 1;
+            }
+            res->count    = 0;
+            data_02156b60 = 0;
+        } else {
+            res->count++;
+            if (res->count >= 5) {
+                res->active = 1;
+            }
         }
+        data_02156b58 = 0;
     }
-    data_02156b58 = 0;
-END:
-    *(s16 *) (param_3 + 2) = (s16) iVar9;
+    res->peak = peak;
 }

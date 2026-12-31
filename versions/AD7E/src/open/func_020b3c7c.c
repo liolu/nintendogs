@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_0208d1a0 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020dfe58 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 extern u8 data_0215a4cc[];
@@ -9,6 +9,9 @@ extern void func_02088ad4(void *a);
 extern void func_02006770(int a, void *b);
 extern void func_020b3d60(void);
 
+typedef struct {
+    u8 b[0x504c];
+} E;
 void func_020b3c7c(int *param_1, s16 param_2) {
     u16 w;
     s16 *psVar1;
@@ -20,7 +23,7 @@ void func_020b3c7c(int *param_1, s16 param_2) {
 
     psVar1                = (s16 *) func_02003928(param_1, 8);
     *psVar1               = param_2 * 4 + 1;
-    uVar2                 = func_02003928(param_1, (s32) *psVar1 * 0x504c);
+    uVar2                 = func_02003928(param_1, *psVar1 * sizeof(E));
     *(u32 *) (psVar1 + 2) = uVar2;
     w                     = 0xffff;
     iVar5                 = 0;

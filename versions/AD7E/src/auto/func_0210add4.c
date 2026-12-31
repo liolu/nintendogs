@@ -1,5 +1,5 @@
 /* compiler: 1.2/base -pragma "avoid_byte strb" */
-/* func_020f5460 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020f56f0 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef volatile s32 vs32;
@@ -158,7 +158,7 @@ void func_0210add4(Obj *self) {
                 self->next = 3;
                 return;
             }
-            if (*(s32 *) (data_0215b8b4 + 0x4860) != 0) {
+            if (*(s32 *) (data_0215b8b4 + 0x4864) != 0) {
                 bVar1 = data_0214f728[0];
                 bVar2 = data_0214f728[1];
                 if (func_020ef1bc(2, bVar1, bVar2) == 0) {
@@ -304,7 +304,7 @@ void func_0210add4(Obj *self) {
                 self->next = 8;
                 return;
             }
-            if (*(s32 *) (data_0215b8b4 + 0x4860) != 0) {
+            if (*(s32 *) (data_0215b8b4 + 0x4864) != 0) {
                 bVar1 = data_0214f728[0];
                 bVar2 = data_0214f728[1];
                 if ((*(u16 *) (data_0214f728 + 2) & 2) != 0) {

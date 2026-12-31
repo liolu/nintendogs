@@ -16,13 +16,13 @@ void func_020d15e8(u8 *param_1, s16 param_2) {
     q                        = param_1 + 4;
     s                        = (Pair *) (q + 0x640);
     s->a                     = 0xbeef;
-    s->b                     = 0xbeef;
-    *(u16 *) (q + 1536 + 76) = 0xbeef;
+    s->b                     = 0x2222;
+    *(u16 *) (q + 1536 + 76) = 0x450;
     if (0xea5f < *(u16 *) (q + 1536 + 76)) {
         *(u16 *) (q + 1536 + 76) = 0xea5f;
     }
     s                           = (Pair *) (param_1 + 0x2614);
     s->a                        = 0xbeef;
     s->b                        = 0x2222;
-    *(u16 *) (param_1 + 0x74f0) = 2;
+    *(u16 *) (param_1 + 0x74f0) = 0;
 }

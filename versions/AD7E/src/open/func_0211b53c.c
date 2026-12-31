@@ -1,34 +1,54 @@
+/* compiler: 1.2/base */
 #include "m2c.h"
-void func_0211b53c(u8 *arg0, u16 *arg1) {
-    s32 a1;
-    s32 a2;
-    s32 a3;
-    s32 a4;
-    s32 t;
 
-    a4 = arg0[4];
-    a3 = arg0[3];
-    t  = arg0[5] + 0x7D0;
-    a2 = arg0[2];
-    a1 = arg0[1];
+typedef struct {
+    u8 second;
+    u8 minute;
+    u8 hour;
+    u8 day;
+    u8 month;
+    u8 year;
+} DateTime;
 
-    arg1[0]  = (a4 / 10) % 10 + '0';
-    arg1[1]  = a4 % 10 + '0';
-    arg1[2]  = '/';
-    arg1[3]  = (a3 / 10) % 10 + '0';
-    arg1[4]  = a3 % 10 + '0';
-    arg1[5]  = '/';
-    arg1[6]  = (t / 1000) % 10 + '0';
-    arg1[7]  = (t / 100) % 10 + '0';
-    arg1[8]  = (t / 10) % 10 + '0';
-    arg1[9]  = t % 10 + '0';
-    arg1[10] = ' ';
-    arg1[11] = ' ';
-    arg1[12] = ' ';
-    arg1[13] = (a2 / 10) % 10 + '0';
-    arg1[14] = a2 % 10 + '0';
-    arg1[15] = ':';
-    arg1[16] = (a1 / 10) % 10 + '0';
-    arg1[17] = a1 % 10 + '0';
-    arg1[18] = 0;
+typedef struct {
+    u8 pad_0[0x4];
+    u16 language;
+} Settings;
+
+extern Settings data_0215b810;
+
+void func_0211b53c(DateTime *time, u16 *text) {
+    s32 year   = time->year + 2000;
+    s32 month  = time->month;
+    s32 day    = time->day;
+    s32 hour   = time->hour;
+    s32 minute = time->minute;
+
+    if (data_0215b810.language == 1) {
+        text[0] = month / 10 % 10 + '0';
+        text[1] = month % 10 + '0';
+        text[2] = '/';
+        text[3] = day / 10 % 10 + '0';
+        text[4] = day % 10 + '0';
+    } else {
+        text[0] = day / 10 % 10 + '0';
+        text[1] = day % 10 + '0';
+        text[2] = '/';
+        text[3] = month / 10 % 10 + '0';
+        text[4] = month % 10 + '0';
+    }
+    text[5]  = '/';
+    text[6]  = year / 1000 % 10 + '0';
+    text[7]  = year / 100 % 10 + '0';
+    text[8]  = year / 10 % 10 + '0';
+    text[9]  = year % 10 + '0';
+    text[10] = ' ';
+    text[11] = ' ';
+    text[12] = ' ';
+    text[13] = hour / 10 % 10 + '0';
+    text[14] = hour % 10 + '0';
+    text[15] = ':';
+    text[16] = minute / 10 % 10 + '0';
+    text[17] = minute % 10 + '0';
+    text[18] = 0;
 }

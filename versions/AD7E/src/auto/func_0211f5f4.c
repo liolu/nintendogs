@@ -3,15 +3,15 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 unk_00[0x8];
+    u8 pad_0[0x8];
     u16 unk_08;
     u16 unk_0a;
 } Unk2;
 
 typedef struct {
-    u8 unk_00[0x93c];
+    u8 pad_0[0x93c];
     u16 unk_93c;
-    u8 unk_93e[0x12da];
+    u8 pad_93e[0x12da];
     u16 unk_1c18;
     u16 unk_1c1a;
 } Unk1;
@@ -22,8 +22,9 @@ typedef struct {
 } Obj;
 
 extern u32 data_0215b864;
-extern u32 data_0215b8b4;
+extern u32 data_0215b864;
 extern u8 data_0214f728[];
+extern u32 data_0215b8b4;
 
 extern void func_020be988(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void func_0212182c(u32 *p);
@@ -82,7 +83,7 @@ void func_0211f5f4(u32 *param_1) {
                 param_1[0x24e] = 3;
                 return;
             }
-            if (*(s32 *) (0x4860 + (*(u8 **) &data_0215b8b4)) == 0) {
+            if (*(s32 *) (0x4864 + (*(u8 **) &data_0215b8b4)) == 0) {
                 return;
             }
             bVar3 = data_0214f728[0];

@@ -1,4 +1,5 @@
 # <source path> <mwccarm version> [extra flags]
+
 src/auto/main.c 1.2/sp2p3
 src/auto/func_02000c14.c 1.2/sp2p3
 src/auto/func_02000e94.c 1.2/sp2p3
@@ -628,7 +629,7 @@ src/auto/func_02073450.c 1.2/sp2p3
 src/auto/func_0207370c.c 1.2/sp2p3
 src/auto/func_020737a4.c 1.2/sp2p3
 src/auto/func_020738a0.c 1.2/sp2p3
-src/auto/func_02073a00.c 1.2/base
+src/auto/func_02073a00.c 1.2/sp2p3
 src/auto/func_02073c68.c 1.2/sp2p3
 src/auto/func_02073ca4.c 1.2/sp2p3
 src/auto/func_02073da0.c 1.2/sp2p3
@@ -681,11 +682,11 @@ src/auto/func_0207f6b4.c 1.2/sp2p3
 src/auto/func_0207f744.c 1.2/sp2p3
 src/auto/func_0207f7e4.c 1.2/sp2p3
 src/auto/func_0207fbd4.c 1.2/sp2p3
-src/auto/func_0207fc88.c 1.2/base
+src/auto/func_0207fc88.c 1.2/sp2p3
 src/auto/func_020802f8.c 1.2/sp2p3
 src/auto/func_02080400.c 1.2/sp2p3
 src/auto/func_0208082c.c 1.2/sp2p3
-src/auto/func_020809b8.c 1.2/base
+src/auto/func_020809b8.c 1.2/sp2p3
 src/auto/func_02080c74.c 1.2/sp2p3
 src/auto/func_02080cf4.c 1.2/sp2p3
 src/auto/func_020811d4.c 1.2/sp2p3
@@ -704,10 +705,10 @@ src/auto/func_02086314.c 1.2/sp2p3
 src/auto/func_020865bc.c 1.2/sp2p3
 src/auto/func_0208662c.c 1.2/sp2p3
 src/auto/func_02086718.c 1.2/sp2p3
-src/auto/func_02086fe0.c 1.2/base
-src/auto/func_02087b3c.c 1.2/base
+src/auto/func_02086fe0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_02087b3c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02087e38.c 1.2/sp2p3
-src/auto/func_02087fe0.c 1.2/base
+src/auto/func_02087fe0.c 1.2/sp2p3
 src/auto/func_020881d4.c 1.2/sp2p3
 src/auto/func_020884b8.c 1.2/sp2p3
 src/auto/func_020884dc.c 1.2/sp2p3
@@ -974,7 +975,7 @@ src/auto/func_020b0c28.c 1.2/sp2p3
 src/auto/func_020b0f58.c 1.2/sp2p3
 src/auto/func_020b10b8.c 1.2/sp2p3
 src/auto/func_020b10ec.c 1.2/base
-src/auto/func_020b1140.c 1.2/base
+src/auto/func_020b1140.c 1.2/sp2p3
 src/auto/func_020b1234.c 1.2/sp2p3
 src/auto/func_020b1874.c 1.2/sp2p3
 src/auto/func_020b1a3c.c 1.2/sp2p3
@@ -1585,7 +1586,7 @@ src/auto/func_02048b88.c 1.2/sp2p3
 src/auto/func_02048c68.c 1.2/sp2p3
 src/auto/func_02048d48.c 1.2/sp2p3
 src/auto/func_0204bd50.c 1.2/sp2p3
-src/auto/func_02065dc0.c 1.2/base
+src/auto/func_02065dc0.c 1.2/sp2p3
 src/auto/func_02066890.c 1.2/sp2p3
 src/auto/func_02071194.c 1.2/sp2p3
 src/auto/func_02078394.c 1.2/sp2p3
@@ -1700,7 +1701,7 @@ src/donor/func_02001584.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_020016c0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02001760.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_020019e4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_020024d4.c 1.2/base
+src/donor/func_020024d4.c 1.2/sp2p3
 src/donor/func_020029ec.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02002aa8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02002b20.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
@@ -1716,7 +1717,7 @@ src/donor/func_0205e778.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0205ebe0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0205ec5c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02062208.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_02063bd4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/donor/func_02063bd4.c 1.2/base -pragma "avoid_byte strb"
 src/donor/func_02063c98.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02063d68.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02064238.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
@@ -1727,13 +1728,13 @@ src/donor/func_02064ae8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0206565c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0206580c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_020658b0.c 1.2/base
-src/donor/func_0206594c.c 1.2/base
+src/donor/func_0206594c.c 1.2/base -pragma "opt_propagation off"
 src/donor/func_02066840.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02065994.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02065cc8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_02065f94.c 1.2/base
+src/donor/func_02065f94.c 1.2/sp2p3
 src/donor/func_020661e4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_02066440.c 1.2/base
+src/donor/func_02066440.c 1.2/sp2p3
 src/donor/func_02066610.c 1.2/base
 src/donor/func_02066ae0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02067120.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
@@ -1893,8 +1894,8 @@ src/donor/func_0207e4a4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0207e4d4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0207e4ec.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0207e568.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_0207ec98.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_0207ea8c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/donor/func_0207ec98.c 1.2/sp2p3
+src/donor/func_0207ea8c.c 1.2/base
 src/donor/func_0207f2ac.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0207f2e0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0207f328.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
@@ -1902,13 +1903,13 @@ src/donor/func_0207f83c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0207f9b8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0207f9ec.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0207faa0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_0207fabc.c 1.2/base
+src/donor/func_0207fabc.c 1.2/sp2p3
 src/donor/func_0207fba8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_0207fc08.c 1.2/base
-src/donor/func_0207fe08.c 1.2/base
+src/donor/func_0207fc08.c 1.2/sp2p3
+src/donor/func_0207fe08.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02080060.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_020800a8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_02080110.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
+src/donor/func_02080110.c 1.2/sp2p3
 src/donor/func_02080204.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/donor/func_0208032c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02080700.c 1.2/base
@@ -1936,23 +1937,23 @@ src/donor/func_020876cc.c 1.2/base
 src/donor/func_020877dc.c 1.2/base
 src/donor/func_02087874.c 1.2/base
 src/donor/func_020878ac.c 1.2/base
-src/donor/func_020879bc.c 1.2/base
-src/donor/func_02087918.c 1.2/base
+src/donor/func_020879bc.c 1.2/sp2p3
+src/donor/func_02087918.c 1.2/sp2p3
 src/donor/func_02086e64.c 1.2/base
 src/donor/func_02087bcc.c 1.2/base
 src/donor/func_02087ed0.c 1.2/base
-src/donor/func_02087a20.c 1.2/base
-src/donor/func_02088018.c 1.2/base
+src/donor/func_02087a20.c 1.2/sp2p3
+src/donor/func_02088018.c 1.2/sp2p3
 src/donor/func_020882c0.c 1.2/base
-src/donor/func_02088594.c 1.2/base
+src/donor/func_02088594.c 1.2/sp2p3
 src/donor/func_020887d4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_020888ec.c 1.2/base
-src/donor/func_02088974.c 1.2/base
+src/donor/func_02088974.c 1.2/sp2p3
 src/donor/func_02088b60.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_02089128.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_020891cc.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_0208926c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/donor/func_02089380.c 1.2/base
+src/donor/func_02089380.c 1.2/sp2p3
 src/donor/func_020969c0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_020b146c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/donor/func_020b167c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
@@ -2612,7 +2613,7 @@ src/open/func_0208e78c.c 1.2/sp2p3
 src/open/func_02090024.c 1.2/sp2p3
 src/open/func_02090584.c 1.2/sp2p3
 src/open/func_02090748.c 1.2/sp2p3
-src/open/func_0211b53c.c 1.2/sp2p3
+src/open/func_0211b53c.c 1.2/base
 src/open/func_0211b8b0.c 1.2/sp2p3
 src/open/func_0211b954.c 1.2/sp2p3
 src/open/func_0211b9e8.c 1.2/sp2p3
@@ -2849,7 +2850,7 @@ src/open/func_020af9ac.c 1.2/sp2p3
 src/open/func_020afb08.c 1.2/sp2p3
 src/open/func_020afd24.c 1.2/sp2p3
 src/open/func_020b1c38.c 1.2/base
-src/open/func_020b1f64.c 1.2/b56
+src/open/func_020b1f64.c 1.2/base
 src/open/func_020b22fc.c 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off"
 src/open/func_020b23c4.c 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off"
 src/open/func_020b24c4.c 1.2/sp2p3
@@ -2872,13 +2873,13 @@ src/open/func_020b352c.c 1.2/sp2p3
 src/open/func_020b3578.c 1.2/sp2p3
 src/open/func_020b35a4.c 1.2/sp2p3
 src/open/func_020b3670.c 1.2/sp2p3
-src/open/func_020b38d8.c 1.2/sp2p3
+src/open/func_020b38d8.c 1.2/base
 src/open/func_020b3b2c.c 1.2/sp2p3
 src/open/func_020b3c7c.c 1.2/base
 src/open/func_020b3e18.c 1.2/sp2p3
 src/open/func_020b4804.c 1.2/sp2p3
 src/open/func_020b4860.c 1.2/sp2p3
-src/open/func_020b4bac.c 1.2/sp2p3
+src/open/func_020b4bac.c 1.2/base
 src/open/func_020b550c.c 1.2/sp2p3
 src/open/func_020b5650.c 1.2/sp2p3
 src/open/func_020b576c.c 1.2/sp2p3
@@ -2960,11 +2961,11 @@ src/open/func_020bc5bc.c 1.2/sp2p3
 src/open/func_020bc5fc.c 1.2/sp2p3
 src/open/func_020bcc5c.c 1.2/sp2p3
 src/open/func_020bcff0.c 1.2/sp2p3
-src/open/func_020bd47c.c 1.2/sp2p3
+src/open/func_020bd47c.c 1.2/base
 src/open/func_020bd6e4.c 1.2/sp2p3
 src/open/func_020bd9d0.c 1.2/sp2p3
 src/open/func_020be2a0.c 1.2/sp2p3
-src/open/func_020be5a4.c 1.2/sp2p3
+src/open/func_020be5a4.c 1.2/base
 src/open/func_020be84c.c 1.2/sp2p3
 src/open/func_020be8a4.c 1.2/sp2p3
 src/open/func_020be934.c 1.2/sp2p3
@@ -3049,8 +3050,8 @@ src/open/func_020e7f30.c 1.2/sp2p3
 src/open/func_020e8578.c 1.2/sp2p3
 src/open/func_020e86f0.c 1.2/sp2p3
 src/open/func_020e8994.c 1.2/base
-src/open/func_020e8c4c.c 1.2/sp2p3
-src/open/func_020e9d9c.c 1.2/sp2p3
+src/open/func_020e8c4c.c 1.2/base
+src/open/func_020e9d9c.c 1.2/base
 src/open/func_020ea03c.c 1.2/base
 src/open/func_020ea5f4.c 1.2/base
 src/open/func_020eb40c.c 1.2/sp2p3
@@ -3828,7 +3829,7 @@ src/auto/func_ov007_0215d6c0.c 1.2/sp2p3
 src/auto/func_ov007_0215e73c.c 1.2/sp2p3
 src/auto/func_ov007_0215eb48.c 1.2/sp2p3
 src/auto/func_ov007_0215ed28.c 1.2/sp2p3
-src/auto/func_ov007_0215f068.c 1.2/sp2p3
+src/auto/func_ov007_0215f068.c 1.2/base
 src/auto/func_ov008_0215c41c.c 1.2/sp2p3
 src/auto/func_ov009_0215caa4.c 1.2/sp2p3
 src/auto/func_ov010_0215bf1c.c 1.2/sp2p3
@@ -4506,7 +4507,7 @@ src/auto/func_0202066c.c 1.2/b56 -pragma "avoid_byte strb"
 src/auto/func_020206a0.c 1.2/b56 -pragma "avoid_byte strb"
 src/auto/func_0202c8ec.c 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off"
 src/auto/func_0202cd80.c 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" -pragma "opt_common_subs off"
-src/auto/func_0202d178.c 1.2/b56 -pragma "avoid_byte strb"
+src/auto/func_0202d178.c 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off"
 src/auto/func_02029470.c 1.2/b56 -pragma "avoid_byte strb"
 src/auto/func_02029bec.c 1.2/base
 src/auto/func_0202a6cc.c 1.2/base -pragma "avoid_byte strb"
@@ -4525,7 +4526,7 @@ src/auto/func_02028a40.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_02029300.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_02022e9c.c 1.2/base
 src/auto/func_0202305c.c 1.2/base
-src/auto/func_02023a24.c 1.2/b56 -pragma "avoid_byte strb"
+src/auto/func_02023a24.c 1.2/base -pragma "avoid_byte strb" -pragma "opt_strength_reduction off"
 src/auto/func_02023f10.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_0202e388.c 1.2/base
 src/auto/func_0202e570.c 1.2/base -pragma "avoid_byte strb"
@@ -4708,8 +4709,8 @@ src/auto/func_02077134.c 1.2/base
 src/auto/func_02078e84.c 1.2/base
 src/auto/func_02063acc.c 1.2/base -pragma "avoid_byte all"
 src/auto/func_02063c0c.c 1.2/base -pragma "avoid_byte all"
-src/auto/func_02065704.c 1.2/base -pragma "opt_common_subs off"
-src/auto/func_020662e4.c 1.2/base
+src/auto/func_02065704.c 1.2/base
+src/auto/func_020662e4.c 1.2/sp2p3
 src/auto/func_02081708.c 1.2/base
 src/auto/func_02081d20.c 1.2/base
 src/auto/func_020638ec.c 1.2/base -pragma "avoid_byte all"
@@ -4718,15 +4719,15 @@ src/auto/func_0208300c.c 1.2/base
 src/auto/func_0208329c.c 1.2/base
 src/auto/func_021124b0.c 1.2/base
 src/auto/func_0207da84.c 1.2/base
-src/auto/func_0207e6bc.c 1.2/base
+src/auto/func_0207e6bc.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0208395c.c 1.2/base
 src/auto/func_02083d8c.c 1.2/base
 src/auto/func_02084078.c 1.2/base
 src/auto/func_02086948.c 1.2/base
 src/auto/func_02086cb0.c 1.2/base
-src/auto/func_020870f0.c 1.2/base
+src/auto/func_020870f0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020874b0.c 1.2/base -pragma "unsigned_char on"
-src/auto/func_02087cf8.c 1.2/base
+src/auto/func_02087cf8.c 1.2/sp2p3
 src/auto/func_02112fd0.c 1.2/base
 src/auto/func_02113288.c 1.2/base
 src/auto/func_0211365c.c 1.2/base
@@ -4863,7 +4864,7 @@ src/auto/func_020ad510.c 1.2/base -pragma "opt_propagation off" -pragma "opt_lif
 src/auto/func_020b7330.c 1.2/base
 src/auto/func_020b7d74.c 1.2/base
 src/auto/func_020b7e94.c 1.2/base
-src/auto/func_020bb704.c 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off"
+src/auto/func_020bb704.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_020bb86c.c 1.2/b56 -pragma "avoid_byte strb"
 src/auto/func_020bbb4c.c 1.2/base
 src/auto/func_020b8010.c 1.2/base
@@ -4895,7 +4896,7 @@ src/auto/func_020bded8.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_020d9694.c 1.2/base
 src/auto/func_020d9a5c.c 1.2/base
 src/auto/func_020d9bb0.c 1.2/base
-src/auto/func_020d9dd0.c 1.2/base -pragma "opt_dead_assignments off" -pragma "opt_propagation off"
+src/auto/func_020d9dd0.c 1.2/base -pragma "opt_propagation off"
 src/auto/func_020dde90.c 1.2/base -pragma "opt_strength_reduction off"
 src/auto/func_020de340.c 1.2/base
 src/auto/func_020da898.c 1.2/base
@@ -5353,14 +5354,14 @@ src/auto/func_ov003_021955b4.c 1.2/base
 src/auto/func_020f9e38.c 1.2/base
 src/auto/func_ov006_02164e10.c 1.2/base
 src/auto/func_ov010_0215bf50.c 1.2/base
-src/auto/func_0203b804.c 1.2/b56
+src/auto/func_0203b804.c 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off"
 src/auto/func_01ffdb98.c 1.2/base
 src/auto/func_0207ff04.c 1.2/base
 src/auto/func_0211288c.c 1.2/base
 src/auto/func_0210e240.c 1.2/base -pragma "optimization_level 2"
 src/auto/func_02080b1c.c 1.2/base -pragma "opt_propagation off"
 src/auto/func_020d1414.c 1.2/base
-src/auto/func_02080e50.c 1.2/base
+src/auto/func_02080e50.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02113788.c 1.2/base
 src/auto/func_01ff8980.c 1.2/base
 src/auto/func_01ffab98.c 1.2/base
@@ -5528,7 +5529,7 @@ src/auto/func_02027ffc.c 1.2/b56 -pragma "avoid_byte strb"
 src/auto/func_0202809c.c 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" -pragma "opt_common_subs off"
 src/auto/func_02028130.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_020281f4.c 1.2/base -pragma "avoid_byte strb"
-src/auto/func_02028e20.c 1.2/b56
+src/auto/func_02028e20.c 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off"
 src/auto/func_02028fcc.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_020291f0.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_02029334.c 1.2/b56 -pragma "avoid_byte strb"
@@ -5643,7 +5644,7 @@ src/auto/func_0208d54c.c 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagat
 src/auto/func_0208d71c.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_0208d830.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_0208d8b0.c 1.2/base -pragma "avoid_byte strb"
-src/auto/func_0208dae4.c 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off"
+src/auto/func_0208dae4.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_0208dfe8.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_0208e00c.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_0208e50c.c 1.2/b56 -pragma "avoid_byte strb"
@@ -6397,9 +6398,9 @@ src/auto/func_ov003_021979bc.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_ov003_02197df4.c 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_common_subs off"
 src/auto/func_ov003_02198d0c.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_ov003_0219a4f0.c 1.2/base -pragma "avoid_byte strb"
-src/auto/func_ov004_0215bf68.c 1.2/base
+src/auto/func_ov004_0215bf68.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_ov004_0215bf90.c 1.2/base -pragma "avoid_byte strb"
-src/auto/func_ov004_0215c008.c 1.2/base
+src/auto/func_ov004_0215c008.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_ov004_0215c05c.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_ov004_0215c0b8.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_ov004_0215c114.c 1.2/base -pragma "avoid_byte strb"
@@ -6607,26 +6608,26 @@ src/auto/func_ov019_0215fb88.c 1.2/base
 src/auto/func_ov024_0215c018.c 1.2/base
 src/auto/func_0210add4.c 1.2/base -pragma "avoid_byte strb"
 src/auto/func_01ffb34c.c 1.2/base -pragma "avoid_byte strb"
-src/auto/func_0209aa64.c 1.2/b56
+src/auto/func_0209aa64.c 1.2/b56 -pragma "opt_common_subs off" -pragma "opt_dead_assignments off"
 src/auto/func_020da344.c 1.2/base -pragma "opt_propagation off"
 src/auto/func_0202820c.c 1.2/base -pragma "avoid_byte strb" -pragma "opt_propagation off"
 src/auto/func_0202acf8.c 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" -pragma "opt_common_subs off"
-src/auto/func_0205e900.c 1.2/base
-src/auto/func_0205e964.c 1.2/base
-src/auto/func_0205e9cc.c 1.2/base
-src/auto/func_0205ea24.c 1.2/base
-src/auto/func_0205ea80.c 1.2/base
+src/auto/func_0205e900.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_0205e964.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_0205e9cc.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_0205ea24.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_0205ea80.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0205f20c.c 1.2/base -pragma "avoid_byte all" -pragma "unsigned_char on"
 src/auto/func_0206077c.c 1.2/base -pragma "avoid_byte all"
-src/auto/func_02070ab0.c 1.2/base
-src/auto/func_02070c00.c 1.2/base
-src/auto/func_0207160c.c 1.2/base
-src/auto/func_0207190c.c 1.2/base
-src/auto/func_020738d8.c 1.2/base
-src/auto/func_02073fac.c 1.2/base
-src/auto/func_02079cc8.c 1.2/base
+src/auto/func_02070ab0.c 1.2/sp2p3
+src/auto/func_02070c00.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_0207160c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_0207190c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_020738d8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_02073fac.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_02079cc8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02086738.c 1.2/base
-src/auto/func_0208821c.c 1.2/base
+src/auto/func_0208821c.c 1.2/sp2p3
 src/auto/func_02088b40.c 1.2/base
 src/auto/func_020964b0.c 1.2/base
 src/auto/func_020ab01c.c 1.2/base
@@ -6634,9 +6635,9 @@ src/auto/func_020ab238.c 1.2/base
 src/auto/func_020ab634.c 1.2/base
 src/auto/func_020ab8f0.c 1.2/base
 src/auto/func_020b06c0.c 1.2/base
-src/auto/func_020b0808.c 1.2/base
+src/auto/func_020b0808.c 1.2/sp2p3
 src/auto/func_020b09d8.c 1.2/base
-src/auto/func_020b0c70.c 1.2/base
+src/auto/func_020b0c70.c 1.2/sp2p3
 src/auto/func_020b20e0.c 1.2/b56 -pragma "avoid_byte strb" -pragma "opt_propagation off" -pragma "opt_common_subs off"
 src/auto/func_020b30e0.c 1.2/base
 src/auto/func_020b3a64.c 1.2/base
@@ -6646,7 +6647,7 @@ src/auto/func_020b7964.c 1.2/base
 src/auto/func_020be814.c 1.2/base
 src/auto/func_020beaa8.c 1.2/base
 src/auto/func_020bf8e0.c 1.2/base -pragma "opt_propagation off" -pragma "opt_common_subs off"
-src/auto/func_020c1980.c 1.2/base
+src/auto/func_020c1980.c 1.2/b56
 src/auto/func_020cb5c8.c 1.2/base
 src/auto/func_020ce4cc.c 1.2/base
 src/auto/func_020d122c.c 1.2/base
@@ -6724,15 +6725,8 @@ src/auto/func_02088ad4.c 1.2/base
 src/auto/func_020eb270.c 1.2/base
 src/auto/func_02000c3c.c 1.2/sp2p3
 src/auto/func_02000f50.c 1.2/sp2p3 -pragma "opt_common_subs off"
-src/auto/func_0205e900.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0205e964.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0205e9cc.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0205ea24.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0205ea80.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0205ead4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_020649d4.c 1.2/sp2p3
 src/auto/func_0206538c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02065640.c 1.2/sp2p3
 src/auto/func_02065b84.c 1.2/sp2p3
 src/auto/func_02065ccc.c 1.2/sp2p3 -O4,p
 src/auto/func_02066018.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
@@ -6766,22 +6760,14 @@ src/auto/func_02070104.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0207015c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020701a4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02070338.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02070ab0.c 1.2/sp2p3
-src/auto/func_02070c00.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0207160c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0207190c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02071d44.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02071da4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02071ec8.c 1.2/sp2p3
 src/auto/func_02071f74.c 2.0/sp1p5 -O4,p -lang c99 -ipa file -inline on,noauto
 src/auto/func_02072bdc.c 1.2/sp2p3
-src/auto/func_020738d8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0207394c.c 1.2/sp2p3
 src/auto/func_02073994.c 1.2/sp2p3
-src/auto/func_02073a00.c 1.2/sp2p3
 src/auto/func_02073cf4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02073f04.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02073fac.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020745dc.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02074b40.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020751f8.c 1.2/sp2p3
@@ -6792,7 +6778,6 @@ src/auto/func_02077bb0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02078060.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020786a4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020786ec.c 1.2/sp2p3
-src/auto/func_02079cc8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0207a0b0.c 1.2/sp2p3
 src/auto/func_0207a278.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0207a2e0.c 1.2/sp2p3
@@ -6803,7 +6788,6 @@ src/auto/func_0207add4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0207c3f4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0207d510.c 1.2/sp2p3
 src/auto/func_0207d8a4.c 1.2/sp2p3
-src/auto/func_0207e6bc.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0207e900.c 1.2/sp2p3
 src/auto/func_0207f1d8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0207f360.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
@@ -6811,7 +6795,6 @@ src/auto/func_0207f42c.c 1.2/sp2p3
 src/auto/func_0207f4b8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0207f934.c 1.2/sp2p3
 src/auto/func_0207f96c.c 1.2/sp2p3
-src/auto/func_0207fc88.c 1.2/sp2p3
 src/auto/func_0207fd28.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_0207fd6c.c 1.2/sp2p3
 src/auto/func_0207fddc.c 1.2/sp2p3
@@ -6820,24 +6803,8 @@ src/auto/func_02080480.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02080534.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_020805e0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02080774.c 1.2/sp2p3
-src/auto/func_0208082c.c 1.2/sp2p3
-src/auto/func_020809b8.c 1.2/sp2p3
-src/auto/func_02080c74.c 1.2/sp2p3
-src/auto/func_02080e50.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02084508.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02086fe0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_020870f0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_020874b0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
 src/auto/func_02087ac0.c 1.2/sp2p3
-src/auto/func_02087b3c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02087cf8.c 1.2/sp2p3
-src/auto/func_02087e38.c 1.2/sp2p3
-src/auto/func_02087fe0.c 1.2/sp2p3
-src/auto/func_0208821c.c 1.2/sp2p3
-src/auto/func_020884dc.c 1.2/sp2p3
-src/auto/func_02088508.c 1.2/sp2p3
-src/auto/func_02088620.c 1.2/sp2p3
-src/auto/func_02088850.c 1.2/sp2p3
 src/auto/func_02088bb4.c 1.2/sp2p3 -flag no-opt_foldconstants
 src/auto/func_02088dfc.c 1.2/sp2p3
 src/auto/func_02088f24.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
@@ -6845,49 +6812,8 @@ src/auto/func_0208e75c.c 1.2/sp2p3
 src/auto/func_020b0634.c 1.2/sp2p3
 src/auto/func_020b0660.c 1.2/sp2p3
 src/auto/func_020b0734.c 1.2/sp2p3
-src/auto/func_020b0808.c 1.2/sp2p3
-src/auto/func_020b0c70.c 1.2/sp2p3
-src/auto/func_020b10b8.c 1.2/sp2p3
-src/auto/func_020b1140.c 1.2/sp2p3
-src/auto/func_020c1980.c 1.2/b56
 src/auto/func_0208e78c.c 1.2/sp2p3
-src/auto/func_0207f278.c 2.0/sp2p2
-src/auto/func_02000f50.c 1.2/sp2p3 -pragma "opt_common_subs off"
-src/auto/func_0205e900.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0205e964.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0205e9cc.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0205ea24.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0205ea80.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02065ccc.c 1.2/sp2p3 -O4,p
-src/auto/func_02066018.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_020667e4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02070ab0.c 1.2/sp2p3
-src/auto/func_02070c00.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0207160c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0207190c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_020738d8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02073a00.c 1.2/sp2p3
-src/auto/func_02073cf4.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02073fac.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02079cc8.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_0207a2e0.c 1.2/sp2p3
-src/auto/func_0207fc88.c 1.2/sp2p3
-src/auto/func_02080480.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02080534.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_020805e0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_020809b8.c 1.2/sp2p3
-src/auto/func_02080e50.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02086fe0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_020870f0.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02087b3c.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_02087cf8.c 1.2/sp2p3
-src/auto/func_02087fe0.c 1.2/sp2p3
-src/auto/func_0208821c.c 1.2/sp2p3
-src/auto/func_02088f24.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
-src/auto/func_020b0808.c 1.2/sp2p3
-src/auto/func_020b0c70.c 1.2/sp2p3
-src/auto/func_020b1140.c 1.2/sp2p3
-src/auto/func_020c1980.c 1.2/b56
+src/auto/func_0207f278.c 1.2/base
 src/auto/func_0207fcdc.c 1.2/b56
 src/auto/func_020efca8.c 1.2/sp3
 src/auto/func_01ffdcec.c 2.0/sp1p5
@@ -6915,4 +6841,23 @@ src/auto/func_ov007_0215f264.c 1.2/base
 src/auto/func_ov007_0215f898.c 1.2/base
 src/auto/func_ov007_021601b8.c 1.2/base
 src/auto/func_ov007_0216061c.c 1.2/base
-
+src/auto/Entry.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_020e8b3c.c 1.2/base
+src/auto/func_ov007_0215fdec.c 1.2/base -pragma "opt_propagation off"
+src/auto/func_ov007_021601fc.c 1.2/b56 -pragma "opt_propagation off"
+src/auto/func_ov007_02160380.c 1.2/base -pragma "opt_propagation off"
+src/auto/func_020b3490.c 1.2/base
+src/auto/func_020ff028.c 1.2/base -pragma "avoid_byte strb"
+src/auto/func_02000b48.c 1.2/base
+src/auto/func_01ffd8f8.c 1.2/base -pragma "avoid_byte strb" -pragma "opt_common_subs off"
+src/auto/func_0200a6b8.c 1.2/base
+src/auto/func_02037e1c.c 1.2/base -pragma "avoid_byte strb"
+src/auto/func_0207ee58.c 2.0/sp1p5
+src/auto/func_02080900.c 1.2/sp2p3 -O4,p -lang c99 -inline on,noauto
+src/auto/func_0208d98c.c 1.2/base -pragma "avoid_byte strb"
+src/auto/func_0208e1c8.c 1.2/base -pragma "avoid_byte strb"
+src/auto/func_020c6ef4.c 1.2/base -pragma "avoid_byte strb"
+src/auto/func_021095b4.c 1.2/base -pragma "avoid_byte strb"
+src/auto/func_ov019_0215e92c.c 1.2/base -pragma "avoid_byte strb"
+src/auto/func_020b8c28.c 1.2/base -pragma "avoid_byte strb"
+src/auto/func_ov016_0215be60.c 1.2/base -pragma "avoid_byte strb"

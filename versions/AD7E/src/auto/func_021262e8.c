@@ -125,7 +125,7 @@ C2:
         P[0x3c] = 5;
         goto END;
     }
-    if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x4860) == 0) {
+    if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x4864) == 0) {
         goto END;
     }
     iVar3 = func_020ef1bc(2, data_0214f728[0], data_0214f728[1]);

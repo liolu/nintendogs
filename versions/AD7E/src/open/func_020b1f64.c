@@ -1,85 +1,83 @@
-/* compiler: 1.2/b56 */
-/* func_0208b488 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+/* compiler: 1.2/base */
+#include "m2c.h"
 
-extern u32 data_0213095c[];
-extern u8 data_0214154c[];
-extern u32 data_0215b830[];
+#include "globals.h"
 
-void func_0205f0c0(u8 *buf, u32 n, u8 *fmt, u32 a, s32 b);
-void func_02088ad4(s32 *a);
-u64 func_02066934(void);
-u32 func_020aaa10(u32 a, u32 b);
-u32 func_020aa9f4(void);
+typedef struct {
+    u8 pad_0[0x66];
+    s16 unk_66;
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0x38];
+    s32 unk_38;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x2];
+    s8 unk_02;
+    u8 unk_03;
+    s16 unk_04;
+} Obj;
+
+typedef struct {
+    u8 pad_0[0x24];
+    u32 unk_20;
+    u32 startPosition;
+    u8 pad_2c[0x20];
+} FS_FileL;
+
+void func_0205f0c0(void *dst, s32 size, const void *fmt, ...);
+void func_02088ad4(void *file);
+s32 func_02088784(void *file, const void *name);
+u8 *func_02003928(s32 arg0, s32 size);
+void func_02088600(void *file, void *dst, s32 size);
+void func_0208873c(void *file);
+s32 func_020b7794(s32 arg0, s32 arg1, s32 arg2);
+void func_020bbe48(u8 *p, s32 arg1);
+void func_020bbeb4(u8 *p);
+s32 func_02066934(void);
+s32 func_020aaa10(void);
+s32 func_020aa9f4(void);
 void func_020668f4(void);
-u64 func_0207f0d8(u32 a, u32 b);
-s32 func_02088784(s32 *a, u8 *b);
-s32 func_02003928(s32 *p, s32 n);
-void func_02088600(s32 *a, s32 b, s32 c);
-void func_0208873c(s32 *a);
-u32 func_020b7794(u32 a, u32 b, u32 c);
-void func_020bbe48(s32 a, u16 *b);
-void func_020bbeb4(s32 a);
+void func_0207f0d8(s32 a, s32 b);
 
-s32 func_020b1f64(s32 *param_1, s16 param_2) {
-    u8 acStack_94[64];
-    s32 aiStack_54[16];
-    s32 iVar3;
-    s32 iVar4;
-    s32 iVar6;
-    s32 iVar8;
-    s32 bVar1;
-    u8 *tbl;
-    u64 uVar9;
-    u16 *psVar4;
-    u32 uVar5;
+static inline void CheckCard(void) {
+    if (func_02066934() != 0) {
+        s32 pulled = 0;
 
-    tbl   = (u8 *) data_0213095c;
-    iVar6 = (s32) tbl + param_2 * 12;
-    uVar5 = *(u16 *) (tbl + param_2 * 12);
-    func_0205f0c0(acStack_94, 0x40, data_0214154c, uVar5, *(s8 *) (iVar6 + 2));
-    iVar8 = 0;
-    func_02088ad4(aiStack_54);
-    uVar9 = func_02066934();
-    iVar3 = (s32) uVar9;
-    if (iVar3 != 0) {
-        bVar1 = 0;
-        for (;;) {
-            if (bVar1 == 0 && func_020aaa10((u32) uVar9, (u32) (uVar9 >> 32)) != 0) {
-                bVar1 = 1;
+        while (1) {
+            if (!pulled && func_020aaa10() != 0) {
+                pulled = 1;
             }
-            if (bVar1 != 0 && func_020aa9f4() != 0) {
+            if (pulled && func_020aa9f4() != 0) {
                 func_020668f4();
             }
-            uVar9 = func_0207f0d8(1, 1);
+            func_0207f0d8(1, 1);
         }
     }
-    iVar3 = func_02088784(aiStack_54, acStack_94);
-    if (iVar3 != 0) {
-        iVar4 = aiStack_54[9] - aiStack_54[8];
-        iVar8 = func_02003928(param_1, iVar4);
-        func_02088600(aiStack_54, iVar8, iVar4);
-        func_0208873c(aiStack_54);
+}
+
+u8 *func_020b1f64(s32 arg0, s16 arg1) {
+    char name[0x40];
+    FS_FileL file;
+    Unk2 *p;
+    u32 size;
+    s32 *rec = (s32 *) (data_0213095c + arg1 * 0xC);
+
+    func_0205f0c0(name, 0x40, data_0214154c, *(u16 *) rec, ((Obj *) rec)->unk_02);
+    p = (Unk2 *) 0;
+    func_02088ad4(&file);
+    CheckCard();
+    if (func_02088784(&file, name) != 0) {
+        size = file.startPosition - file.unk_20;
+        p    = (Unk2 *) func_02003928(arg0, size);
+        func_02088600(&file, (u8 *) p, size);
+        func_0208873c(&file);
     }
-    uVar9 = func_02066934();
-    iVar3 = (s32) uVar9;
-    if (iVar3 == 0) {
-        goto LAB_ret;
-    }
-    bVar1 = 0;
-    for (;;) {
-        if (bVar1 == 0 && func_020aaa10((u32) uVar9, (u32) (uVar9 >> 32)) != 0) {
-            bVar1 = 1;
-        }
-        if (bVar1 != 0 && func_020aa9f4() != 0) {
-            func_020668f4();
-        }
-        uVar9 = func_0207f0d8(1, 1);
-    }
-LAB_ret:
-    psVar4 = (u16 *) func_020b7794(*(u32 *) (data_0215b830[0] + 0x38), *(u32 *) (iVar6 + 8), 0);
-    func_020bbe48(iVar8, psVar4);
-    *(u16 *) (iVar8 + 0x66) = *(s16 *) (iVar6 + 4);
-    func_020bbeb4(iVar8);
-    return iVar8;
+    CheckCard();
+    func_020bbe48((u8 *) p, func_020b7794(((Unk1 *) data_0215b830)->unk_38, rec[2], 0));
+    p->unk_66 = ((Obj *) rec)->unk_04;
+    func_020bbeb4((u8 *) p);
+    return (u8 *) p;
 }

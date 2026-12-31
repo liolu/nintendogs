@@ -1,10 +1,11 @@
 /* compiler: 1.2/base */
-/* func_020fc898 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
 extern u8 *data_0215b8b4;
 
-void func_020eb270(u32 param_1) {
-    u8 *q                 = data_0215b8b4 + 0x1000;
-    *(vu32 *) (q + 0xc5c) = param_1;
+void func_020eb270(s32 arg0) {
+    u8 *work = data_0215b8b4 + 0xc4;
+
+    *(s32 *) (work + 0x1c60) = *(s32 *) (work + 0x1c5c);
+    *(s32 *) (work + 0x1c5c) = arg0;
 }

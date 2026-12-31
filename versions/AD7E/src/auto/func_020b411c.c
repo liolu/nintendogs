@@ -1,11 +1,11 @@
 /* compiler: 1.2/base */
-/* func_0208d640 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020e02f8 from chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {
-    u8 pad00[0xe];
-    u32 stat;          /* 0xe */
-    u8 pad10[0x38];
+    u8 pad00[0xc];
+    u32 stat;          /* 0xc */
+    u8 pad10[0x3c];
 } FSFile;              /* 0x48 */
 
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
     u16 pad;
     const char *name;  /* 0x04 */
     void *data;        /* 0x08 */
-    void *res;         /* 0xe */
+    void *res;         /* 0xc */
 } ResEnt;              /* 0x10 */
 
 typedef struct {
@@ -26,7 +26,7 @@ typedef struct {
     s16 idx;           /* 0x02 */
     void *src;         /* 0x04 */
     void *obj;         /* 0x08 */
-} ObjEnt;              /* 0xe */
+} ObjEnt;              /* 0xc */
 
 typedef struct Loader {
     s16 state;         /* 0x00 */

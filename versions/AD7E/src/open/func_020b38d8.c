@@ -1,3 +1,4 @@
+/* compiler: 1.2/base */
 #include "m2c.h"
 
 #include "globals.h"
@@ -5,9 +6,9 @@
 typedef struct {
     u8 unk_00[0x2];
     u16 unk_02;
-    u8 unk_04[0xe];
+    u8 unk_04[0xc];
     u32 unk_10;
-    u8 unk_14[0x66];
+    u8 unk_14[0x6a];
     u16 unk_7a;
     u16 unk_7c;
     u8 unk_7e[0x6];

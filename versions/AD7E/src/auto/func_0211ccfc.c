@@ -1,5 +1,5 @@
 /* compiler: 1.2/base */
-/* func_020d02f0 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020b42b8 from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
 typedef struct {
@@ -50,7 +50,7 @@ void func_0211ccfc(Obj *param_1) {
                 param_1->unk_0c = 5;
                 return;
             }
-            if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x4860) == 0) {
+            if (*(s32 *) (*(u8 **) data_0215b8b4 + 0x4864) == 0) {
                 return;
             }
             bVar1 = data_0214f728[1];

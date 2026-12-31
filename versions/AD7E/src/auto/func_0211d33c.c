@@ -1,8 +1,26 @@
 /* compiler: 1.2/base */
-/* func_0211cc90 from chasmlol/nintendogs-decomp (demoport.py) */
+/* func_020b48ac from https://github.com/chasmlol/nintendogs-decomp (demoport.py) */
 #include "ctx.h"
 
-extern u8 *data_0215b864;
+typedef struct {
+    u8 pad_0[0x4];
+    u8 *unk_04;
+} Unk2;
+
+typedef struct {
+    u8 pad_0[0x8];
+    s16 unk_08;
+    s16 unk_0a;
+} Unk1;
+
+typedef struct {
+    u8 pad_0[0x9a];
+    s16 unk_9a;
+    u8 pad_9c[0x8];
+    s32 unk_a4;
+} Obj;
+
+extern u8 *data_0215b874;
 extern u8 *data_0215b864;
 extern void func_0211f158(void);
 extern void func_0211e6a8(s32 *p);
@@ -31,7 +49,8 @@ void func_0211d33c(s32 *param_1) {
     s16 st[2];
 
     piVar8 = (s32 *) ((u8 *) param_1 + 0x1ce4);
-    puVar5 = (s16 *) ((u8 *) param_1 + 0x1cc4);
+    piVar6 = param_1 + 0x731;
+    puVar5 = (s16 *) ((u8 *) param_1 + 0x1cec);
     switch (param_1[7]) {
         case 0:
             func_0211e6a8(param_1);
@@ -74,13 +93,13 @@ void func_0211d33c(s32 *param_1) {
             func_020e4808(*piVar6);
             return;
         case 3:
-            if (*(s32 *) (data_0215b864 + 0xa4) == 0) {
+            if (((Obj *) data_0215b864)->unk_a4 == 0) {
                 return;
             }
-            psVar2 = func_020ebfd0(*(s16 *) ((u8 *) piVar6 + 8), *(s16 *) ((u8 *) piVar6 + 10));
+            psVar2 = func_020ebfd0(((Unk1 *) piVar6)->unk_08, ((Unk1 *) piVar6)->unk_0a);
             iVar4  = func_0211c8f4(psVar2, *piVar6);
-            hi     = *(s16 *) ((u8 *) piVar6 + 10);
-            lo     = *(s16 *) ((u8 *) piVar6 + 8);
+            hi     = ((Unk1 *) piVar6)->unk_0a;
+            lo     = ((Unk1 *) piVar6)->unk_08;
             st[0]  = lo;
             st[1]  = hi;
             switch (*piVar6) {
@@ -91,7 +110,7 @@ void func_0211d33c(s32 *param_1) {
                     return;
                 case 4:
                     func_020bab30(param_1[2] - param_1[1] * iVar4);
-                    *(s16 *) (*(u8 **) (data_0215b864 + 4) + 10) = *puVar5;
+                    *(s16 *) (((Unk2 *) data_0215b874)->unk_04 + 10) = *puVar5;
                     return;
                 case 3:
                     func_020bab30(param_1[2] - param_1[1] * iVar4);
@@ -110,10 +129,10 @@ void func_0211d33c(s32 *param_1) {
                     return;
             }
         case 4:
-            if (*(s16 *) (data_0215b864 + 0x9a) == 0) {
+            if (((Obj *) data_0215b864)->unk_9a == 0) {
                 goto zero_arm;
             }
-            if (*(s16 *) (data_0215b864 + 0x9a) == 1) {
+            if (((Obj *) data_0215b864)->unk_9a == 1) {
                 goto one_arm;
             }
             return;

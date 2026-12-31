@@ -1,47 +1,44 @@
 /* compiler: 1.2/base */
-/* func_0211200c from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
-extern u8 *data_0215b8b4;
+#include "globals.h"
 
+typedef struct {
+    u8 pad_0[0x4];
+    u16 unk_04;
+    u8 pad_6[0xa];
+} Ent;
 void func_020eeee4(void) {
-    u8 *p;
-    s32 i;
-    u32 k;
-    k = 0x283c;
-    p = data_0215b8b4;
-    p = p + k;
-    p = (u8 *) ((u32) p + 0x800);
-    i = 0;
-    do {
-        i                = i + 1;
-        *(u16 *) (p + 4) = 1;
-        p                = p + 16;
-    } while (i < 128);
-    p = data_0215b8b4;
-    p = p + k;
-    i = 0;
-    do {
-        i                = i + 1;
-        *(u16 *) (p + 4) = 1;
-        p                = p + 16;
-    } while (i < 128);
-    p = data_0215b8b4;
-    p = p + k;
-    p = (u8 *) ((u32) p + 0x1800);
-    i = 0;
-    do {
-        i                = i + 1;
-        *(u16 *) (p + 4) = 1;
-        p                = p + 16;
-    } while (i < 128);
-    p = data_0215b8b4;
-    p = p + k;
-    p = (u8 *) ((u32) p + 0x1000);
-    i = 0;
-    do {
-        i                = i + 1;
-        *(u16 *) (p + 4) = 2;
-        p                = p + 16;
-    } while (i < 128);
+    {
+        int i;
+        Ent *p;
+        p = (Ent *) ((u8 *) data_0215b8b4 + 0x2840) + 0x80;
+        for (i = 0; i < 0x80; i++, p++) {
+            p->unk_04 = 1;
+        }
+    }
+    {
+        int i;
+        Ent *p;
+        p = (Ent *) ((u8 *) data_0215b8b4 + 0x2840);
+        for (i = 0; i < 0x80; i++, p++) {
+            p->unk_04 = 1;
+        }
+    }
+    {
+        int i;
+        Ent *p;
+        p = (Ent *) ((u8 *) data_0215b8b4 + 0x2840) + 0x180;
+        for (i = 0; i < 0x80; i++, p++) {
+            p->unk_04 = 1;
+        }
+    }
+    {
+        int i;
+        Ent *p;
+        p = (Ent *) ((u8 *) data_0215b8b4 + 0x2840) + 0x100;
+        for (i = 0; i < 0x80; i++, p++) {
+            p->unk_04 = 2;
+        }
+    }
 }

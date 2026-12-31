@@ -25,7 +25,7 @@ s32 func_020b2a14(u8 *param_1, s32 param_2) {
     s32 diff;
     u64 uVar7;
     s8 acStack_90[64];
-    s32 blk[17];
+    s32 blk[19];
 
     iVar3 = param_2 * 28 + (s32) &data_021305b8;
     iVar5 = 0;
@@ -35,7 +35,7 @@ s32 func_020b2a14(u8 *param_1, s32 param_2) {
         func_02088ad4(blk);
         iVar3 = func_02088784(blk, acStack_90);
         if (iVar3 != 0) {
-            diff  = blk[9] - blk[8];
+            diff  = blk[10] - blk[9];
             iVar5 = func_02003928(param_1, diff);
             func_02088600(blk, iVar5, diff);
             func_0208873c(blk);

@@ -1,133 +1,159 @@
 /* compiler: 1.2/base */
-/* func_0210d294 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "m2c.h"
 
 typedef struct {
-    u8 pad0[8];
-    s32 n8;
-    u16 *src;
-} Sub;
+    s16 id;
+    s16 timer;
+} KeyAnim;
 
 typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 w8;
-    u8 pad0c[0x17 - 0x0c];
-    u32 w18;
-    u32 w1c;
-    u16 h20;
-    u16 h22;
-    u16 h24;
-    u8 pad26[0x2e - 0x26];
-    u16 cnt;
-    u16 h32;
-    u8 pad34[0x38 - 0x34];
-    u8 buf38[40];
-    u8 pad60[0x86c - 0x60];
-    u32 w86c;
-    u32 w870;
-    u32 bound;
-    u16 h878;
-    u16 h87a;
-    u8 pad87c[0x880 - 0x87c];
-    u16 div;
-    s16 o882;
-    s16 o884;
-    u16 z886;
-    u8 pad888[0x1c5c - 0x888];
-    Sub sub;
-} Obj;
+    s32 type;
+    s32 prevType;
+    u8 pad_8[0x4];
+    s32 canSwitch;
+    u16 *text;
+} KeyboardSub;
 
-extern u16 data_0215b8b4[];
-extern u8 *data_02145b80;
+typedef struct {
+    s32 state;
+    s32 unk_04;
+    s32 key;
+    u16 chr;
+    u8 pad_e[0x6];
+    s32 unk_14;
+    s32 cursorCells[2];
+    u8 pad_20[0x8];
+    u16 cellCount[2];
+    u16 unk_2c;
+    u16 cursor;
+    u16 unk_30;
+    u8 pad_32[0x6];
+    KeyAnim anims[10];
+    u8 pad_60[0x4];
+    u8 screen[0x800];
+    s32 shift;
+    s32 caps;
+    s32 unk_86c;
+    s32 unk_870;
+    s32 unk_874;
+    s32 maxLength;
+    u16 left;
+    u16 top;
+    u8 pad_880[0x4];
+    u16 columns;
+    s16 cursorX;
+    s16 cursorY;
+    u16 unk_88a;
+    u8 pad_88c[0x24];
+    s32 changeRequest;
+    s32 nextType;
+    s32 unk_8b8;
+    u8 pad_8bc[0x13a0];
+    KeyboardSub sub;
+} Keyboard;
 
-extern void func_0206cf80(u16 a, void *b, s32 c);
-extern void func_020eba8c(s32 a, u16 *b, s32 c);
-extern void func_020e5ca4(void);
-extern void func_020d9390(s32 a, s32 b, s32 c);
-extern void func_020ea5f4(Obj *p);
-extern void func_020ea7c0(Obj *p, s32 a, s32 b);
-extern s32 func_020efca8(s32 a);
-extern s32 func_020efcc8(s32 a);
-extern s32 func_020de340(s32 a, s32 b, s32 c, u32 d, s32 e);
-extern void func_020de690(s32 a, s32 b);
-extern void func_020de280(s32 a, s32 b, s32 c);
-extern void func_020ef63c(s32 a, s32 b, s32 c);
-extern void func_020e9d9c(s32 a, s32 b, s32 c);
-extern void func_020ea03c(Obj *p);
-extern void func_020ef840(s32 a, s32 b, s32 c, s32 d);
-extern void func_020ef81c(s32 a, s32 b, s32 c, s32 d);
-extern s32 _s32_div_f(s32 a, s32 b);
+typedef struct {
+    u8 pad_0[0xc4];
+    Keyboard keyboard;
+    u8 pad_1d34[0x2b14];
+    s32 unk_4848;
+    u8 pad_484c[0x7ff0];
+    s32 unk_c83c;
+    s32 unk_c840;
+} Work;
 
-void func_020ea250(Obj *p) {
-    Sub *pB;
+extern Work *data_0215b8b4;
+extern u16 data_02145b80[];
+extern u16 data_02145a30[];
+extern u16 data_02145ae0[];
+void func_0206cf80(u16 value, void *dst, u32 size);
+void func_020d9390(s32 a, s32 b, s32 c);
+s32 func_020de340(s32 a, s32 b, s32 c, s32 d, s32 e);
+void func_020de690(s32 a, u32 b);
+void func_020de280(s32 a, s32 b, s32 c);
+void func_020e5ca4(void);
+void func_020e9d9c(s32 canSwitch, s32 type);
+void func_020ea03c(Keyboard *kb);
+void func_020ea5f4(Keyboard *kb);
+void func_020ea7c0(Keyboard *kb, s32 type, s32 sound);
+void func_020eba8c(s32 id);
+s32 func_020efca8(s32 screen);
+s32 func_020efcc8(s32 screen);
+void func_020ef81c(s32 screen, s32 id, s32 x, s32 y);
+void func_020ef840(s32 screen, s32 id, s32 x, s32 y);
+
+static inline void Clear16(void *dst, u32 size) {
+    volatile u16 zero = 0;
+
+    func_0206cf80(zero, dst, size);
+}
+
+static inline void MoveCursor(Keyboard *kb) {
+    s32 pos = kb->cursor;
+    s32 columns;
+
+    if (pos >= kb->maxLength - 2) {
+        pos = kb->maxLength - 2;
+    }
+    columns     = kb->columns;
+    kb->cursorX = kb->left * 8 + (u16) (pos % columns) * 16;
+    kb->cursorY = kb->top * 8 + (u16) (pos / columns) * 16 + 3;
+    func_020ef840(2, 14, 0, 0);
+    func_020ef81c(2, 14, kb->cursorX, kb->cursorY);
+}
+
+void func_020ea250(Keyboard *kb) {
+    KeyboardSub *sub = &kb->sub;
     u16 *src;
-    s32 iVar3;
-    s32 iVar6;
-    s32 iVar9;
-    s32 iVar4;
-    u32 uVar8;
-    vu16 zero;
+    s32 i;
+    s32 a;
+    s32 b;
+    s32 c;
 
-    p->w4  = 0;
-    p->w8  = 0;
-    p->h32 = 0;
-    p->w0  = 0;
-    zero   = 0;
-    pB     = &p->sub;
-    func_0206cf80(zero, p->buf38, 40);
-    p->w86c          = 0;
-    p->w870          = 0;
-    p->h20           = 8;
-    p->h22           = 7;
-    p->h24           = 10;
-    p->bound         = 27;
-    p->z886          = 0;
-    p->cnt           = 0;
-    data_0215b8b4[0] = 0;
-    func_020eba8c(8, data_0215b8b4, 0);
+    kb->unk_04 = 0;
+    kb->key    = 0;
+    kb->unk_30 = 0;
+    kb->state  = 0;
+    Clear16(kb->anims, 40);
+    kb->unk_86c       = 0;
+    kb->unk_870       = 0;
+    kb->unk_874       = 0;
+    kb->cellCount[0]  = 8;
+    kb->cellCount[1]  = 7;
+    kb->unk_2c        = 10;
+    kb->maxLength     = 27;
+    kb->unk_88a       = 0;
+    kb->changeRequest = 0;
+    kb->nextType      = 0;
+    kb->unk_8b8       = 0;
+    sub->prevType     = data_0215b8b4->keyboard.sub.type;
+    kb->cursor        = 0;
+    data_02145b80[0]  = 0;
+    data_02145a30[0]  = 0;
+    data_02145ae0[0]  = 0;
+    func_020eba8c(8);
     func_020e5ca4();
     func_020d9390(2, 0, 0);
-    func_020ea5f4(p);
-    func_020ea7c0(p, *(s32 *) (data_02145b80 + 0x1d20), 0);
-    src = pB->src;
-    if (src != 0) {
-        iVar6 = 0;
-        for (; (*src != 0 && (iVar6 < (s32) p->bound - 1));) {
-            data_0215b8b4[iVar6] = *src;
-            iVar6++;
-            src++;
+    func_020ea5f4(kb);
+    func_020ea7c0(kb, data_0215b8b4->keyboard.sub.type, 0);
+    src = sub->text;
+    if (src != NULL) {
+        for (i = 0; *src != 0 && i < kb->maxLength - 1; i++, src++) {
+            data_02145b80[i] = *src;
         }
-        data_0215b8b4[iVar6] = 0;
-        p->cnt               = iVar6;
-        func_020ea03c(p);
+        data_02145b80[i] = 0;
+        kb->cursor       = i;
+        func_020ea03c(kb);
     }
-    iVar6  = func_020efca8(2);
-    iVar3  = func_020efcc8(2);
-    iVar9  = *(s32 *) (data_02145b80 + 0x4844);
-    p->w18 = func_020de340(0, iVar6, iVar3, p->h20, iVar9);
-    func_020de690(p->w18, 0);
-    func_020de280(0, p->w18, 14);
-    p->w1c = func_020de340(0, iVar6, iVar3, p->h22, iVar9);
-    func_020de690(p->w1c, 0);
-    func_020de280(0, p->w1c, 14);
-    iVar6 = pB->n8;
-    func_020ef63c(2, 5, iVar6);
-    func_020ef63c(2, 7, iVar6);
-    func_020ef63c(2, 6, iVar6);
-    func_020ef63c(2, 8, iVar6);
-    func_020ef63c(2, 9, (u32) (iVar6 == 0));
-    func_020ef63c(2, 10, (u32) (iVar6 == 0));
-    func_020e9d9c(2, 5, 0);
-    func_020e9d9c(2, 6, 0);
-    func_020e9d9c(2, 9, 0);
-    uVar8 = p->cnt;
-    if ((s32) uVar8 >= (s32) (p->bound - 2)) {
-        uVar8 = p->bound - 2;
-    }
-    iVar4   = p->div;
-    p->o882 = (s16) (p->h878 * 8 + (((u32) (((s32) uVar8 % (s32) iVar4) << 16)) >> 12));
-    p->o884 = (s16) (p->h87a * 8 + (((u32) (((s32) uVar8 / (s32) iVar4) << 16)) >> 12) + 3);
-    func_020ef840(2, 14, 0, 0);
-    func_020ef81c(2, 14, p->o882, p->o884);
+    a                  = func_020efca8(2);
+    b                  = func_020efcc8(2);
+    c                  = data_0215b8b4->unk_4848;
+    kb->cursorCells[0] = func_020de340(0, a, b, kb->cellCount[0], c);
+    func_020de690(kb->cursorCells[0], 0);
+    func_020de280(0, kb->cursorCells[0], 14);
+    kb->cursorCells[1] = func_020de340(0, a, b, kb->cellCount[1], c);
+    func_020de690(kb->cursorCells[1], 0);
+    func_020de280(0, kb->cursorCells[1], 14);
+    func_020e9d9c(sub->canSwitch, sub->type);
+    MoveCursor(kb);
 }

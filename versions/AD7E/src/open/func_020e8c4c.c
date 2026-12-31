@@ -1,189 +1,265 @@
+/* compiler: 1.2/base */
 #include "m2c.h"
 
-#include "globals.h"
+typedef struct {
+    s16 id;
+    s16 timer;
+} KeyAnim;
 
 typedef struct {
-    u8 unk_00[0x2];
-    s16 unk_02;
-} Unk2;
+    s32 type;
+    s32 prevType;
+    u8 pad_8[0x4];
+    s32 canSwitch;
+    u16 *text;
+} KeyboardSub;
 
 typedef struct {
-    s32 unk_00;
-    u8 unk_04[0x4];
-    s32 unk_08;
-    u16 unk_0c;
-    u8 unk_0e[0x22];
+    s32 state;
+    s32 unk_04;
+    s32 key;
+    u16 chr;
+    u8 pad_e[0x6];
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1c;
+    u8 pad_20[0x8];
+    u16 unk_28;
+    u16 unk_2a;
+    u16 unk_2c;
+    u16 cursor;
     u16 unk_30;
-    u8 unk_32[0x832];
-    s32 unk_864;
-    s32 unk_868;
-    u8 unk_86c[0x4];
+    u8 pad_32[0x6];
+    KeyAnim anims[10];
+    u8 pad_60[0x4];
+    u8 screen[0x800];
+    s32 shift;
+    s32 caps;
+    s32 unk_86c;
     s32 unk_870;
-} Unk1;
+    s32 unk_874;
+    s32 maxLength;
+    u16 left;
+    u16 top;
+    u8 pad_880[0x4];
+    u16 columns;
+    s16 cursorX;
+    s16 cursorY;
+    u16 unk_88a;
+    u8 pad_88c[0x24];
+    s32 changeRequest;
+    s32 nextType;
+    s32 unk_8b8;
+    u8 pad_8bc[0x13a0];
+    KeyboardSub sub;
+} Keyboard;
 
-typedef struct {
-    s32 unk_00;
-    u8 unk_04[0x4];
-    s32 unk_08;
-} Obj;
-s32 func_020ef1bc(s32 a, s32 b, s32 c);
-s32 func_020ef2f4(s32 a, s32 b, s32 c, s32 d);
-void func_020e9f20(void *p, s32 a, s32 b);
-void func_020ea7c0(void *p, s32 a, s32 b);
-void func_020e9d9c(void *p);
-void func_020ea03c(void *p);
+extern u16 data_02145b80[];
 void func_020e0f30(void);
 void func_020e0f40(void);
 void func_020e0f50(void);
 void func_020e0f70(void);
 void func_020e0f80(void);
-void func_020ef81c(s32 a, s32 b, s32 c, s32 d);
-s32 func_020eb9b4(s32, void *);
-void func_020eff04(s32, s32);
-void func_020eff38(s32, s32);
-void func_020efd44(s32, s32);
-void func_020efce8(s32, s32);
-s32 func_020c85ec(void);
-void func_020d8ba4(s32, s32, s32, u16, u16, s32, s32, u16);
-void func_020efa94(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_020d8a38(s32, void *, u16, s32, s32);
-void func_020d8c34(s32, void *, s32, s32);
-void func_020e8c4c(Unk1 *arg0, s32 arg1, s32 arg2) {
-    s32 idx;
-    Obj *q;
-    s32 v;
-    u8 *e;
+void func_020e9f20(Keyboard *kb, s32 key, s32 on);
+void func_020ea03c(Keyboard *kb);
+s32 func_020ef1bc(s32 screen, s32 x, s32 y);
+s32 func_020ef2f4(s32 screen, s32 id, s32 x, s32 y);
+void func_020ef81c(s32 screen, s32 id, s32 x, s32 y);
+
+static inline void Highlight(Keyboard *kb) {
+    s32 key;
+    KeyAnim *anim;
     s32 i;
 
-    q   = (Obj *) ((u8 *) (u8 *) arg0 + 0x1C5C);
-    idx = func_020ef1bc(2, arg1, arg2);
-    if (idx < 0) {
+    func_020e9f20(kb, kb->key, 1);
+    key  = kb->key;
+    anim = kb->anims;
+    for (i = 0; i < 10; i++, anim++) {
+        if (anim->timer == 0) {
+            anim->id    = key;
+            anim->timer = 5;
+            break;
+        }
+    }
+}
+
+static inline void TypeChar(Keyboard *kb) {
+    func_020e0f50();
+    Highlight(kb);
+    if (kb->cursor < kb->maxLength - 1) {
+        if (kb->chr != 0) {
+            data_02145b80[kb->cursor]     = kb->chr;
+            data_02145b80[kb->cursor + 1] = 0;
+            kb->cursor++;
+            func_020ea03c(kb);
+        }
+    } else if (kb->cursor == kb->maxLength - 1) {
+        if (kb->chr != 0) {
+            data_02145b80[kb->cursor - 1] = kb->chr;
+            func_020ea03c(kb);
+        }
+    }
+}
+
+static inline void RequestType(Keyboard *kb, s32 type) {
+    kb->changeRequest = 1;
+    kb->nextType      = type;
+    kb->unk_8b8       = 1;
+}
+
+static inline void Backspace(Keyboard *kb) {
+    if (kb->cursor != 0) {
+        Highlight(kb);
+        func_020e0f50();
+        kb->cursor--;
+        data_02145b80[kb->cursor] = 0;
+        func_020ea03c(kb);
+    } else {
+        func_020e0f40();
+    }
+}
+
+static inline void PressOk(Keyboard *kb) {
+    func_020e0f70();
+    kb->state = 2;
+    switch (kb->sub.type) {
+        case 5:
+        case 6:
+        case 7:
+            func_020ef81c(2, 5, 2, 2);
+            func_020ef81c(2, 7, 2, 2);
+            break;
+        default:
+            func_020ef81c(2, 5, 2, 2);
+            func_020ef81c(2, 7, 2, 2);
+    }
+    kb->unk_874 = 5;
+}
+
+static inline void PressCancel(Keyboard *kb) {
+    func_020e0f80();
+    kb->state = 3;
+    switch (kb->sub.type) {
+        case 5:
+        case 6:
+        case 7:
+            func_020ef81c(2, 6, 2, 2);
+            func_020ef81c(2, 8, 2, 2);
+            break;
+        default:
+            func_020ef81c(2, 6, 2, 2);
+            func_020ef81c(2, 8, 2, 2);
+    }
+    kb->unk_874 = 5;
+}
+
+static inline void PressBack(Keyboard *kb) {
+    func_020e0f80();
+    kb->state = 3;
+    func_020ef81c(2, 9, 2, 2);
+    func_020ef81c(2, 10, 2, 2);
+    kb->unk_874 = 5;
+}
+
+extern u16 data_0214707c[];
+extern u16 data_02146f9c[];
+extern u16 data_0214700c[];
+void func_020e8b3c(Keyboard *kb);
+
+void func_020e8c4c(Keyboard *kb, s32 x, s32 y) {
+    s32 key;
+    KeyboardSub *sub = &kb->sub;
+
+    key = func_020ef1bc(2, x, y);
+
+    if (key < 0) {
         return;
     }
-    if (idx > 0x38) {
+    if (key > 56) {
         return;
     }
-    switch (q->unk_00) {
+    switch (sub->type) {
         case 0:
-            arg0->unk_0c = data_0214707c[idx];
+            kb->chr = data_0214707c[key];
             break;
         case 1:
-            arg0->unk_0c = data_02146f9c[idx];
+            kb->chr = data_02146f9c[key];
             break;
         case 2:
-            arg0->unk_0c = data_0214700c[idx];
+            kb->chr = data_0214700c[key];
             break;
         default:
-            arg0->unk_0c = data_0214707c[idx];
+            kb->chr = data_0214707c[key];
             break;
     }
-    arg0->unk_08 = idx;
-
-    switch (idx) {
+    kb->key = key;
+    switch (key) {
         case 3:
-            if (arg0->unk_30 != 0) {
-                func_020e9f20(arg0, arg0->unk_08, 1);
-                v = arg0->unk_08;
-                e = (u8 *) (u8 *) arg0 + 0x38;
-                for (i = 0; i < 0xA; i++, e += 4) {
-                    if (((Unk2 *) e)->unk_02 == 0) {
-                        *(s16 *) e           = v;
-                        ((Unk2 *) e)->unk_02 = 5;
-                        break;
-                    }
-                }
-                func_020e0f50();
-                arg0->unk_30                = arg0->unk_30 - 1;
-                data_02145b80[arg0->unk_30] = 0;
-                func_020ea03c(arg0);
-            } else {
-                func_020e0f40();
-            }
+            Backspace(kb);
             break;
-        case 0x34:
-            func_020ea7c0(arg0, 1, 1);
+        case 52:
+            RequestType(kb, 3);
             break;
-        case 0x33:
+        case 51:
             func_020e0f30();
             break;
-        case 0x35:
-            func_020ea7c0(arg0, 5, 1);
+        case 53:
+            RequestType(kb, 5);
             break;
-        case 0x36:
-            func_020ea7c0(arg0, 6, 1);
+        case 54:
+            RequestType(kb, 6);
             break;
-        case 0x37:
-            func_020ea7c0(arg0, 7, 1);
+        case 55:
+            RequestType(kb, 7);
             break;
         case 1:
-            if (arg0->unk_864 == 0) {
-                arg0->unk_864 = 1;
-                func_020e9f20(arg0, 1, 1);
-                if (arg0->unk_868 != 0) {
-                    arg0->unk_868 = 0;
-                    func_020e9f20(arg0, 0, 0);
+            if (kb->shift == 0) {
+                kb->shift = 1;
+                func_020e9f20(kb, 1, 1);
+                if (kb->caps != 0) {
+                    kb->caps = 0;
+                    func_020e9f20(kb, 0, 0);
                 }
-                func_020ea7c0(arg0, 1, 1);
+                RequestType(kb, 1);
             } else {
-                arg0->unk_864 = 0;
-                func_020e9f20(arg0, 1, 0);
-                func_020ea7c0(arg0, 0, 1);
+                kb->shift = 0;
+                func_020e9f20(kb, 1, 0);
+                RequestType(kb, 0);
             }
             break;
         case 0:
-            if (arg0->unk_868 != 0) {
-                arg0->unk_868 = 0;
-                func_020e9f20(arg0, 0, 0);
-                func_020ea7c0(arg0, 0, 1);
+            if (kb->caps != 0) {
+                kb->caps = 0;
+                func_020e9f20(kb, 0, 0);
+                RequestType(kb, 0);
             } else {
-                arg0->unk_868 = 1;
-                func_020e9f20(arg0, 0, 1);
-                func_020ea7c0(arg0, 2, 1);
-                if (arg0->unk_864 != 0) {
-                    arg0->unk_864 = 0;
-                    func_020e9f20(arg0, 1, 0);
+                kb->caps = 1;
+                func_020e9f20(kb, 0, 1);
+                RequestType(kb, 2);
+                if (kb->shift != 0) {
+                    kb->shift = 0;
+                    func_020e9f20(kb, 1, 0);
                 }
             }
             break;
-        case 0x31:
-        case 0x32:
-        case 0x38:
+        case 49:
+        case 50:
+        case 56:
             break;
         default:
-            func_020e9d9c(arg0);
-            if (arg0->unk_864 != 0) {
-                arg0->unk_864 = 0;
-                func_020ea7c0(arg0, 0, 1);
-                func_020e9f20(arg0, 1, 0);
-            }
+            func_020e8b3c(kb);
             break;
     }
-
-    if (q->unk_08 != 0) {
-        switch (idx) {
-            case 0x31:
-                func_020e0f70();
-                arg0->unk_00 = 2;
-                func_020ef81c(2, 5, 2, 2);
-                func_020ef81c(2, 7, 2, 2);
-                arg0->unk_870 = 5;
-                return;
-            case 0x32:
-                func_020e0f80();
-                arg0->unk_00 = 3;
-                func_020ef81c(2, 6, 2, 2);
-                func_020ef81c(2, 8, 2, 2);
-                arg0->unk_870 = 5;
-                return;
+    if (sub->canSwitch != 0) {
+        switch (key) {
+            case 49:
+                PressOk(kb);
+                break;
+            case 50:
+                PressCancel(kb);
+                break;
         }
-    } else {
-        if (func_020ef2f4(2, 0x38, arg1, arg2) != 0x38) {
-            return;
-        }
-        func_020e0f80();
-        arg0->unk_00 = 3;
-        func_020ef81c(2, 9, 2, 2);
-        func_020ef81c(2, 0xA, 2, 2);
-        arg0->unk_870 = 5;
+    } else if (func_020ef2f4(2, 56, x, y) == 56) {
+        PressBack(kb);
     }
 }

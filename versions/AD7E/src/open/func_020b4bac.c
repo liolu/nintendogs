@@ -1,3 +1,4 @@
+/* compiler: 1.2/base */
 #include "m2c.h"
 
 #include "globals.h"
@@ -31,5 +32,14 @@ void func_020b4bac(void) {
     ((Obj *) data_0215b810)->unk_04 = 1;
     func_0206cf80(pad, &data_0215b818, 8);
     func_0208149c(&info);
-    ((Obj *) data_0215b810)->unk_04 = 1;
+    switch (info.language) {
+        case 1:
+        case 2:
+        case 5:
+            ((Obj *) data_0215b810)->unk_04 = info.language;
+            break;
+        default:
+            ((Obj *) data_0215b810)->unk_04 = 1;
+            break;
+    }
 }

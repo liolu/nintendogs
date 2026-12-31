@@ -1,31 +1,37 @@
 /* compiler: 1.2/base */
-/* func_0210ada0 from chasmlol/nintendogs-decomp (demoport.py) */
-#include "ctx.h"
+#include "engine.h"
+#include "m2c.h"
 
-extern u8 data_021457c4[];
-extern u8 data_021457d4[];
-extern u8 data_021457e8[];
-extern s32 func_020eb9b4(s32 a, u8 *b);
-extern void func_020eff04(s32 a, s32 b);
-extern void func_020eff38(s32 a, s32 b);
-extern void func_020efd44(s32 a, s32 b);
-extern void func_020efce8(s32 a, s32 b);
-extern void func_020ef63c(s32 a, s32 b, s32 c);
+#include "globals.h"
 
-void func_020e780c(s32 *param_1) {
-    s32 iVar1;
-    s32 iVar2;
-    s32 iVar3;
+typedef struct {
+    s32 unk_00;
+    s32 unk_04;
+} Obj;
 
-    param_1[1] = 0;
-    param_1[0] = 0;
-    iVar1      = func_020eb9b4(0, data_021457c4);
-    iVar2      = func_020eb9b4(0, data_021457d4);
-    iVar3      = func_020eb9b4(0, data_021457e8);
+M2C_UNK func_020eb9b4(M2C_UNK, M2C_UNK);
+void func_020ef63c(M2C_UNK, M2C_UNK, M2C_UNK);
+void func_020ef060(void);
+void func_020efce8(M2C_UNK, M2C_UNK);
+void func_020efd44(M2C_UNK, M2C_UNK);
+void func_020eff04(M2C_UNK, M2C_UNK);
+void func_020eff38(M2C_UNK, M2C_UNK);
+
+void func_020e780c(Obj *arg0) {
+    s32 temp_r4;
+    s32 temp_r5;
+    s32 temp_r6;
+
+    arg0->unk_04 = 0;
+    arg0->unk_00 = 0;
+    temp_r6      = func_020eb9b4(0, (s32) &data_021457c4);
+    temp_r5      = func_020eb9b4(0, (s32) &data_021457d4);
+    temp_r4      = func_020eb9b4(0, (s32) &data_021457e8);
     func_020eff04(0, 0);
-    func_020eff38(0, iVar1);
-    func_020efd44(0, iVar2);
-    func_020efce8(0, iVar3);
+    func_020eff38(0, temp_r6);
+    func_020efd44(0, temp_r5);
+    func_020efce8(0, temp_r4);
     func_020ef63c(0, 1, 0);
     func_020ef63c(0, 0, 1);
+    func_020ef060();
 }

@@ -1,3 +1,4 @@
+/* compiler: 2.0/sp1p5 */
 /* Hand-written assembly: registers outside the calling convention, shared epilogues. */
 // clang-format off
 asm void func_0207ee58(void) {
