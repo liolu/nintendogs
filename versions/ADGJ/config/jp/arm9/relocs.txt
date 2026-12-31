@@ -15796,6 +15796,12 @@ from:0x020b4148 kind:load to:0x0212b0f8 module:main
 from:0x020b4178 kind:arm_call to:0x020b3548 module:main
 from:0x020b41d0 kind:load to:0x0212afec module:main
 from:0x020b41d4 kind:load to:0x0212b120 module:main
+from:0x020b41dc kind:arm_branch to:0x020b41e8 module:main
+from:0x020b41e4 kind:arm_branch to:0x020b41e8 module:main
+from:0x020b4220 kind:load to:0x020b41e8 add:0x8 module:main
+from:0x020b4228 kind:arm_branch to:0x020b4234 module:main
+from:0x020b4230 kind:arm_branch to:0x020b4234 module:main
+from:0x020b426c kind:load to:0x020b4234 add:0x8 module:main
 from:0x020b45bc kind:arm_call to:0x01ffda04 module:itcm
 from:0x020b45cc kind:arm_call to:0x0204e000 module:main
 from:0x020b45dc kind:arm_call to:0x0203d74c module:main
